@@ -1,0 +1,11 @@
+.idea
+.vscode
+__pycache__
+.pytest_cache
+dist
+node_modules
+runs/
+*.bak
+.obsidian/
+validacion_*/
+respaldos/

@@ -1,0 +1,38 @@
+{
+  "name": "factory-design",
+  "description": "Fase 3 de la fábrica: diseña el paquete PL/SQL a partir del catálogo de reglas aprobado.",
+  "prompt": "file://../../agents/design.md",
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 2,
+    "fingerprint": "sha256:87cf9a7653c09eb93a496ed8cc52997d0beac0b2828148756424d0421a8520bc",
+    "source": "sha256:3558bf7e7b13a5e0bd3b68708e33000f463b18c65aed9267adef70160a818c8c"
+  }
+}

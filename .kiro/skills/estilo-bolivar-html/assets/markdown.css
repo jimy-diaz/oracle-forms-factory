@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Vista previa de markdown con apariencia tipo Obsidian dentro del tablero.
+   Es una convención de lectura de documentos (oscuro por defecto, con modo claro), no del sistema sb-ui,
+   por eso los colores propios viven en variables --md-* y no en los tokens corporativos. El acento sí es el verde sb-ui.
+   ========================================================================== */
+.docdlg {
+  --md-radius: var(--sb-radius-md);
+  --md-accent: var(--sb-primary-l100);
+  width: min(78rem, 96vw); height: min(92vh, 60rem); max-width: none; padding: 0; border: 1px solid var(--md-border);
+  border-radius: var(--sb-radius-lg); box-shadow: var(--sb-shadow-l); background: var(--md-bg); color: var(--md-text);
+  flex-direction: column; overflow: hidden;
+}
+.docdlg[open] { display: flex; }
+.docdlg::backdrop { background: rgba(0, 0, 0, 0.55); }
+.md--dark {
+  --md-bg: #1e1e1e; --md-bg-2: #262626; --md-border: #363636; --md-text: #dadada; --md-muted: #9a9a9a;
+  --md-heading: #f2f2f2; --md-code-bg: #2b2b2b; --md-code-text: #e6c07b; --md-row: #232323; --md-link: var(--sb-primary-l100);
+}
+.md--light {
+  --md-bg: #ffffff; --md-bg-2: #f6f6f6; --md-border: #e3e3e3; --md-text: #2e3338; --md-muted: #6b7075;
+  --md-heading: #1b1b1b; --md-code-bg: #f1f1f1; --md-code-text: #a4452a; --md-row: #fafafa; --md-link: var(--sb-primary-d200);
+}
+.docdlg__bar { display: flex; align-items: center; gap: var(--sb-space-2); padding: var(--sb-space-2) var(--sb-space-4); background: var(--md-bg-2); border-bottom: 1px solid var(--md-border); }
+.docdlg__bar h2 { margin: 0; font-size: var(--sb-font-size-label); font-weight: 500; color: var(--md-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.docdlg__bar .sb-btn--ghost { color: var(--md-text); border-color: var(--md-border); }
+.docdlg__bar .sb-btn--ghost:hover:not(:disabled) { background: var(--md-bg); }
+.docdlg__body { display: grid; grid-template-columns: minmax(11rem, 16rem) 1fr; flex: 1 1 auto; min-height: 0; }
+.docdlg__outline { overflow-y: auto; padding: var(--sb-space-4) var(--sb-space-3); background: var(--md-bg-2); border-right: 1px solid var(--md-border); display: flex; flex-direction: column; gap: 2px; }
+.outline__item { text-align: left; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--sb-font-size-caption); color: var(--md-muted); padding: 3px var(--sb-space-2); border-radius: var(--sb-radius-sm); }
+.outline__item:hover { background: var(--md-bg); color: var(--md-text); }
+.outline__item--2 { padding-left: var(--sb-space-4); } .outline__item--3 { padding-left: var(--sb-space-6); }
+.md { overflow-y: auto; padding: var(--sb-space-6) var(--sb-space-8) var(--sb-space-12); line-height: 1.65; font-size: 1rem; }
+.md > * { max-width: 62rem; }
+.md h3, .md h4, .md h5, .md h6, .md .md-h1, .md .md-h2 { color: var(--md-heading); margin: 1.6em 0 0.5em; line-height: 1.25; }
+.md .md-h1 { font-size: 2rem; font-weight: 700; } .md .md-h2 { font-size: 1.5rem; font-weight: 600; border-bottom: 1px solid var(--md-border); padding-bottom: 0.25em; }
+.md .md-h3 { font-size: 1.25rem; } .md .md-h4 { font-size: 1.1rem; } .md .md-h5, .md .md-h6 { font-size: 1rem; color: var(--md-muted); }
+.md > :first-child { margin-top: 0; }
+.md p { margin: 0.7em 0; } .md a { color: var(--md-link); text-decoration: underline; text-underline-offset: 2px; }
+.md code { background: var(--md-code-bg); color: var(--md-code-text); padding: 0.1em 0.4em; border-radius: var(--sb-radius-sm); font-family: Consolas, 'Courier New', monospace; font-size: 0.875em; }
+.md .md-code { background: var(--md-code-bg); border: 1px solid var(--md-border); border-radius: var(--md-radius); padding: var(--sb-space-3) var(--sb-space-4); overflow-x: auto; }
+.md .md-code code { background: none; color: var(--md-text); padding: 0; }
+.md blockquote { margin: 1em 0; padding: 0.1em var(--sb-space-4); border-left: 4px solid var(--md-accent); background: var(--md-bg-2); border-radius: 0 var(--md-radius) var(--md-radius) 0; color: var(--md-muted); }
+.md ul, .md ol { padding-left: 1.6rem; margin: 0.6em 0; } .md li { margin: 0.2em 0; } .md li::marker { color: var(--md-accent); }
+.md hr { border: 0; border-top: 1px solid var(--md-border); margin: 1.6em 0; }
+.md .md-table { overflow-x: auto; margin: 1em 0; }
+.md table { border-collapse: collapse; font-size: 0.9rem; min-width: 60%; }
+.md th, .md td { border: 1px solid var(--md-border); padding: 0.4rem 0.75rem; text-align: left; vertical-align: top; }
+.md th { background: var(--md-bg-2); color: var(--md-heading); font-weight: 600; } .md tbody tr:nth-child(even) { background: var(--md-row); }
+.md .md-note { color: var(--md-muted); }
+@media (max-width: 62rem) { .docdlg__body { grid-template-columns: 1fr; } .docdlg__outline { display: none; } .md { padding: var(--sb-space-4); } }
+.md td:first-child a, .md td:first-child { white-space: nowrap; }

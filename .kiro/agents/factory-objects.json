@@ -1,0 +1,33 @@
+{
+  "name": "factory-objects",
+  "description": "Fase objetos_resumen de la fábrica: explica en lenguaje de negocio qué hacen los triggers y rutinas de la base de datos que la forma dispara o invoca.",
+  "prompt": "file://../../agents/objects.md",
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  }
+}

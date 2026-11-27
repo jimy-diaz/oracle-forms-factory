@@ -1,0 +1,6 @@
+# Excepciones al hook proteger-codigo-ajeno.
+# Una ruta absoluta por línea. Solo la persona edita este archivo; el hook pide confirmación si el agente intenta hacerlo.
+# Cada línea levanta la protección para ese archivo exacto (no para su carpeta). Bórrala cuando termine el cambio.
+#
+# Ejemplo:
+# C:\Proyectos\Bolivar-SAI-apis\comunes-adapter-sai-ms\docs\PKG_X.sql

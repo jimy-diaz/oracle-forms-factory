@@ -1,0 +1,38 @@
+{
+  "name": "factory-extract-req",
+  "description": "Fase 1b de la fábrica: extrae reglas de negocio de un requerimiento (documento de especificación).",
+  "prompt": "file://../../agents/extract_req.md",
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:87cf9a7653c09eb93a496ed8cc52997d0beac0b2828148756424d0421a8520bc",
+    "source": "sha256:f0ee4b94d76b0909df9cfe63773e3cda9489c8ca7584fafd309eae0a0bc8c7b0"
+  }
+}

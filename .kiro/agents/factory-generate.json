@@ -1,0 +1,38 @@
+{
+  "name": "factory-generate",
+  "description": "Fase 4 de la fábrica: genera el código PL/SQL del paquete a partir del diseño aprobado.",
+  "prompt": "file://../../agents/generate.md",
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 2,
+    "fingerprint": "sha256:87cf9a7653c09eb93a496ed8cc52997d0beac0b2828148756424d0421a8520bc",
+    "source": "sha256:a1051cb6b49f635cca06ed5ff92b3665a8ecb2837419645db7def7d05cc75311"
+  }
+}

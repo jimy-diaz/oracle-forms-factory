@@ -1,0 +1,38 @@
+{
+  "name": "factory-extract",
+  "description": "Fase 1 de la fábrica: extrae reglas de negocio de una forma Oracle Forms.",
+  "prompt": "file://../../agents/extract.md",
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 2,
+    "fingerprint": "sha256:87cf9a7653c09eb93a496ed8cc52997d0beac0b2828148756424d0421a8520bc",
+    "source": "sha256:3ff30f7048f3c4ade940f18e23f42d0108ce5a893677d3abd35f7fbb5d98b3a9"
+  }
+}

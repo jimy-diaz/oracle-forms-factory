@@ -1,0 +1,33 @@
+{
+  "name": "factory-extract-func",
+  "description": "Fase 1 de la fábrica (perfil funcionalidades): extrae reglas de negocio de un grupo de funcionalidades de una forma Oracle Forms.",
+  "prompt": "file://../../agents/extract_func.md",
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  }
+}

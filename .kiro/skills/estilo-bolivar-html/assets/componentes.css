@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Componentes sb-ui para HTML de un solo archivo (Grupo Bolívar).
+   Replica los componentes `.sb-*` de td-libertador-consulta-frontend-sai (src/styles.scss).
+   Solo usa variables de tokens.css. Nada de colores fijos.
+   ========================================================================== */
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--sb-font-family);
+  font-size: var(--sb-font-size-body);
+  color: var(--sb-black);
+  background: var(--sb-gray-l300);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+h1, h2, h3, h4 { margin: 0 0 var(--sb-space-3); font-weight: 500; color: var(--sb-black); line-height: 1.25; }
+a { color: var(--sb-primary-d200); text-decoration: none; }
+a:hover { text-decoration: underline; }
+[hidden] { display: none; }
+
+/* --- Encabezado de aplicación --- */
+.sb-header {
+  display: flex; align-items: center; gap: var(--sb-space-3);
+  min-height: var(--sb-header-height); padding: 0 var(--sb-space-6);
+  background: var(--sb-gradient-primary); color: var(--sb-white); box-shadow: var(--sb-shadow-s);
+}
+.sb-brand__mark {
+  font-weight: 700; font-size: 1.1rem; letter-spacing: 1px; padding: 4px 10px;
+  background: var(--sb-secondary); color: var(--sb-primary-d300); border-radius: var(--sb-radius-sm);
+}
+.sb-header h1 { margin: 0; color: var(--sb-white); font-size: var(--sb-font-size-body); font-weight: 500; }
+.sb-header__spacer { flex: 1 1 auto; }
+.sb-header__badge {
+  background: rgba(255, 255, 255, 0.18); padding: 6px 14px; border-radius: var(--sb-radius-pill);
+  font-size: var(--sb-font-size-caption);
+}
+
+/* --- Botones --- */
+.sb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sb-space-2);
+  border: 1px solid transparent; border-radius: var(--sb-radius-pill); padding: 0.5rem 1.25rem;
+  font-family: inherit; font-size: var(--sb-font-size-label); font-weight: 500; cursor: pointer;
+  transition: background var(--sb-transition), color var(--sb-transition), border-color var(--sb-transition);
+}
+.sb-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.sb-btn--primary { background: var(--sb-primary); color: var(--sb-white); }
+.sb-btn--primary:hover:not(:disabled) { background: var(--sb-primary-d200); }
+.sb-btn--secondary { background: var(--sb-secondary); color: var(--sb-black); }
+.sb-btn--secondary:hover:not(:disabled) { background: var(--sb-secondary-d400); }
+.sb-btn--ghost { background: transparent; color: var(--sb-primary-d200); border-color: var(--sb-primary-l100); }
+.sb-btn--ghost:hover:not(:disabled) { background: var(--sb-primary-l400); }
+
+/* --- Tarjeta --- */
+.sb-card {
+  background: var(--sb-white); border: 1px solid var(--sb-gray-l200);
+  border-radius: var(--sb-radius-lg); box-shadow: var(--sb-shadow-xs);
+}
+.sb-card__body { padding: var(--sb-space-6); }
+
+/* --- Campos --- */
+.sb-field { display: flex; flex-direction: column; gap: var(--sb-space-1); }
+.sb-field > span, .sb-field > label { font-size: var(--sb-font-size-caption); font-weight: 500; color: var(--sb-gray-d300); }
+.sb-input {
+  min-height: 2.25rem; border: 1px solid var(--sb-gray-l100); border-radius: var(--sb-radius-sm);
+  padding: 0.25rem var(--sb-space-3); font-family: inherit; font-size: var(--sb-font-size-label);
+  color: var(--sb-black); background: var(--sb-white);
+  transition: border-color var(--sb-transition), box-shadow var(--sb-transition);
+}
+.sb-input:focus { border-color: var(--sb-primary); box-shadow: 0 0 0 3px var(--sb-primary-l200); outline: none; }
+textarea.sb-input { min-height: 4rem; resize: vertical; }
+
+/* --- Tabla --- */
+.sb-table-wrap { overflow-x: auto; border-radius: var(--sb-radius-md); border: 1px solid var(--sb-gray-l200); background: var(--sb-white); }
+.sb-table { width: 100%; border-collapse: collapse; font-size: var(--sb-font-size-label); }
+.sb-table thead th {
+  background: var(--sb-primary-l400); color: var(--sb-primary-d300); text-align: left; font-weight: 500;
+  padding: var(--sb-space-3) var(--sb-space-4); border-bottom: 2px solid var(--sb-primary-l200); white-space: nowrap;
+}
+.sb-table tbody td { padding: var(--sb-space-2) var(--sb-space-4); border-bottom: 1px solid var(--sb-gray-l200); color: var(--sb-gray-d200); vertical-align: top; }
+.sb-table tbody tr:hover { background: var(--sb-primary-l400); }
+.sb-table tbody tr:last-child td { border-bottom: none; }
+.sb-table--dense thead th, .sb-table--dense tbody td { padding: var(--sb-space-1) var(--sb-space-3); font-size: var(--sb-font-size-caption); }
+
+/* --- Etiquetas de estado --- */
+.sb-badge {
+  display: inline-block; padding: 2px var(--sb-space-3); border-radius: var(--sb-radius-pill);
+  font-size: var(--sb-font-size-caption); font-weight: 500; line-height: 1.6;
+}
+.sb-badge--success { background: var(--sb-success-l400); color: var(--sb-success); }
+.sb-badge--error { background: var(--sb-error-l400); color: var(--sb-error); }
+.sb-badge--warning { background: var(--sb-warning-l400); color: var(--sb-gray-d300); }
+.sb-badge--info { background: var(--sb-info-l400); color: var(--sb-info); }
+.sb-badge--neutral { background: var(--sb-gray-l300); color: var(--sb-gray-d200); }
+
+/* --- Utilidades --- */
+.sb-muted { color: var(--sb-gray-d100); }
+.sb-section-title { font-size: var(--sb-font-size-h6); color: var(--sb-primary-d300); margin: var(--sb-space-6) 0 var(--sb-space-3); }

@@ -1,0 +1,29 @@
+{
+  "name": "factory-titles",
+  "description": "Fase titulos de la fábrica: escribe títulos cortos en lenguaje de negocio para las reglas, las reglas implícitas y los objetos de base de datos.",
+  "prompt": "file://../../agents/titles.md",
+  "tools": [
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "factory-design-func",
+  "description": "Fase 3 de la fábrica (perfil funcionalidades): diseña el paquete PL/SQL a partir del catálogo de reglas aprobado.",
+  "prompt": "file://../../agents/design_funcionalidades.md",
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "fs_read",
+    "fs_write",
+    "grep",
+    "glob"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  }
+}
