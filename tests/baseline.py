@@ -104,6 +104,8 @@ def compare(base: dict, current: dict) -> tuple[list[str], list[str]]:
 
 def _selected_runs(name: str | None) -> list[Path]:
     """Corridas a procesar: la indicada o todas las de runs/."""
+    if not name and not RUNS_DIR.is_dir():
+        return []  # checkout sin corridas (runs/ no se versiona): no hay nada que congelar ni comparar
     runs = [RUNS_DIR / name] if name else sorted(path for path in RUNS_DIR.iterdir() if path.is_dir())
     missing = [run for run in runs if not run.is_dir()]
     if missing:
@@ -113,8 +115,12 @@ def _selected_runs(name: str | None) -> list[Path]:
 
 def cmd_snapshot(name: str | None) -> int:
     """Congela la línea base de las corridas seleccionadas."""
+    runs = _selected_runs(name)
+    if not runs:
+        print("No hay corridas en runs/: no se congeló ninguna línea base.")
+        return 0
     BASELINES_DIR.mkdir(exist_ok=True)
-    for run in _selected_runs(name):
+    for run in runs:
         data = snapshot_run(run)
         (BASELINES_DIR / f"{run.name}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
         print(f"{run.name}: {len(data['reglas_aplican'])} reglas aplican, {len(data['procedimientos'])} procedimientos, hallazgos={data['hallazgos_verify']}")
@@ -123,8 +129,12 @@ def cmd_snapshot(name: str | None) -> int:
 
 def cmd_check(name: str | None) -> int:
     """Compara las corridas con su línea base; devuelve 1 si hay regresiones."""
+    runs = _selected_runs(name)
+    if not runs:
+        print("No hay corridas en runs/: nada que comparar (esto no valida ninguna corrida).")
+        return 0
     failed = False
-    for run in _selected_runs(name):
+    for run in runs:
         baseline = _load(BASELINES_DIR / f"{run.name}.json")
         if baseline is None:
             print(f"{run.name}: sin línea base (ejecuta snapshot)")

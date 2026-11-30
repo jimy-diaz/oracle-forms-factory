@@ -1,8 +1,12 @@
 """Pruebas de la regla de objetos nuevos de la fase compilar (sin conexión a la base)."""
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 from factory.compile_phase import CompileError, check_may_write, check_only_package_ddl
 
+ROOT = Path(__file__).resolve().parent.parent
 SPEC = "CREATE OR REPLACE PACKAGE ADMSISA.PKG_X AS\n  PROCEDURE P;\nEND PKG_X;"
 BODY = "CREATE OR REPLACE PACKAGE BODY ADMSISA.PKG_X AS\n  PROCEDURE P IS BEGIN NULL; END P;\nEND PKG_X;"
 STATES = {"PACKAGE": {"estado": "VALID", "ddl": "2026-11-25 10:00:00"}, "PACKAGE BODY": {"estado": "VALID", "ddl": "2026-11-25 10:05:00"}}
@@ -54,6 +58,26 @@ class TestMayWrite(unittest.TestCase):
         changed = {**STATES, "PACKAGE BODY": {"estado": "VALID", "ddl": "2026-11-25 11:00:00"}}
         with self.assertRaises(CompileError):
             check_may_write("ADMSISA", "PKG_X", changed, [], CREATED, replace=True)
+
+
+class TestOptionalDriver(unittest.TestCase):
+    """El orquestador y la fase compilar se importan sin `oracledb`; solo conectar exige el driver."""
+
+    BLOCK_DRIVER = "import sys; sys.modules['oracledb'] = None; "
+
+    def run_python(self, code: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, "-c", self.BLOCK_DRIVER + code], cwd=ROOT, capture_output=True, text=True, timeout=60)
+
+    def test_given_no_driver_when_importing_orchestrator_then_works(self) -> None:
+        result = self.run_python("import orchestrator, factory.compile_phase")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_given_no_driver_when_connecting_then_explains_how_to_install(self) -> None:
+        code = ("from factory.compile_phase import CompileError, connect\n"
+                "try:\n    connect({})\nexcept CompileError as error:\n    print(error)\n")
+        result = self.run_python(code)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("requirements-oracle.txt", result.stdout)
 
 
 if __name__ == "__main__":

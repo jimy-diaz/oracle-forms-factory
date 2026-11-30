@@ -1,7 +1,11 @@
 """Pruebas de la comparación contra la línea base y verificación de las corridas reales."""
+import contextlib
+import io
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -72,6 +76,22 @@ class RedesignTests(unittest.TestCase):
         regressions, _ = baseline.compare(sample(), sample(design_sha256="bbb", procedimientos=["PRC_B"]))
         self.assertEqual(len(regressions), 1)
 
+
+class MissingRunsTests(unittest.TestCase):
+    """Un checkout sin runs/ no debe terminar con excepción: informa que no hay nada que comparar."""
+
+    def test_given_no_runs_folder_when_checking_then_reports_and_succeeds(self) -> None:
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(baseline, "RUNS_DIR", Path(folder) / "runs"), \
+                mock.patch.object(baseline, "BASELINES_DIR", Path(folder) / "baselines"), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(baseline.cmd_check(None), 0)
+            self.assertEqual(baseline.cmd_snapshot(None), 0)
+            self.assertIn("No hay corridas", out.getvalue())
+            self.assertFalse((Path(folder) / "baselines").exists())
+
+    def test_given_no_runs_folder_when_naming_a_run_then_still_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(baseline, "RUNS_DIR", Path(folder) / "runs"):
+            with self.assertRaises(SystemExit):
+                baseline.cmd_check("INEXISTENTE")
 
 class RealRunsTests(unittest.TestCase):
     """Las corridas locales no deben regresar respecto a su línea base (se omite si no hay corridas)."""

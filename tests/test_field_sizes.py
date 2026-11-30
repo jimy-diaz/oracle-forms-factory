@@ -2,7 +2,7 @@
 import unittest
 
 from factory.field_sizes import (
-    check_field_sizes, find_narrowing_copies, fix_private_record_fields, parse_declared, record_fields,
+    check_field_sizes, find_narrowing_copies, find_unverifiable_fetches, fix_private_record_fields, parse_declared, record_fields,
 )
 
 SIZES = {
@@ -128,6 +128,112 @@ class TestFieldSizes(unittest.TestCase):
         findings, _ = check_field_sizes("", fixed, SIZES)
         self.assertFalse(any("CNC_VLOR_BSE" in item for item in findings))
 
+
+CURSOR_BODY = """
+  PROCEDURE PRC_CURSOR IS
+    CURSOR C_VALORES IS
+      SELECT VPR_TPO_VLOR, VPR_DSCRPCION, VPR_VLOR_BSE FROM VLRES_PRDCTO WHERE VPR_RAM_CDGO = '12';
+    V_TIPO  VARCHAR2(1);
+    V_DESC  VARCHAR2(10);
+    V_BASE  VARCHAR2(4);
+  BEGIN
+    OPEN C_VALORES;
+    LOOP
+      FETCH C_VALORES INTO V_TIPO, V_DESC, V_BASE;
+      EXIT WHEN C_VALORES%NOTFOUND;
+    END LOOP;
+    CLOSE C_VALORES;
+  END PRC_CURSOR;
+"""
+
+
+class TestFetchInto(unittest.TestCase):
+    """`FETCH cursor INTO ...` se compara igual que `SELECT ... INTO`, usando el SELECT del cursor explícito."""
+
+    def test_given_short_variable_in_fetch_when_checking_then_finding(self) -> None:
+        findings, _ = check_field_sizes("", CURSOR_BODY, SIZES)
+        self.assertTrue(any("V_DESC VARCHAR2(10) recibe VARCHAR2(50)" in item and "FETCH C_VALORES" in item for item in findings), findings)
+        self.assertFalse(any("V_TIPO" in item or "V_BASE" in item for item in findings), findings)
+
+    def test_given_cursor_with_parameters_when_checking_then_still_finding(self) -> None:
+        body = CURSOR_BODY.replace("CURSOR C_VALORES IS", "CURSOR C_VALORES(P_RAMO IN VARCHAR2, P_N IN NUMBER(5)) IS")
+        findings, _ = check_field_sizes("", body, SIZES)
+        self.assertTrue(any("V_DESC" in item for item in findings), findings)
+
+    def test_given_fetch_into_record_field_when_checking_then_finding(self) -> None:
+        body = BODY.replace("    SELECT COUNT(*) INTO V_RAMO FROM AVSOS;", (
+            "    OPEN C_X;\n    FETCH C_X INTO P_CTX.CNC_VLOR_BSE;\n"))
+        body = body.replace("  PROCEDURE PRC_OTRO(P_CTX IN OUT T_CONTEXTO) IS\n",
+                            "  PROCEDURE PRC_OTRO(P_CTX IN OUT T_CONTEXTO) IS\n    CURSOR C_X IS SELECT VPR_VLOR_BSE FROM VLRES_PRDCTO;\n")
+        findings, _ = check_field_sizes("", body, SIZES)
+        self.assertTrue(any("PRC_OTRO: P_CTX.CNC_VLOR_BSE VARCHAR2(2) recibe VARCHAR2(4)" in item and "FETCH C_X" in item for item in findings), findings)
+
+    def test_given_fetch_that_cannot_be_paired_when_checking_then_ignored(self) -> None:
+        unsupported = (
+            CURSOR_BODY.replace("INTO V_TIPO, V_DESC, V_BASE", "INTO V_TIPO"),                      # distinta cantidad
+            CURSOR_BODY.replace("FETCH C_VALORES INTO", "FETCH C_OTRO INTO"),                         # cursor desconocido
+            CURSOR_BODY.replace("FETCH C_VALORES INTO V_TIPO, V_DESC, V_BASE", "FETCH C_VALORES BULK COLLECT INTO V_DESC"),
+            CURSOR_BODY.replace("SELECT VPR_TPO_VLOR, VPR_DSCRPCION, VPR_VLOR_BSE", "SELECT *"),    # sin lista de columnas
+        )
+        for body in unsupported:
+            self.assertEqual(check_field_sizes("", body, SIZES), ([], []), body)
+
+    def test_given_same_cursor_name_in_two_procedures_when_checking_then_uses_the_one_in_scope(self) -> None:
+        other = CURSOR_BODY.replace("PRC_CURSOR", "PRC_OTRO2").replace("VPR_DSCRPCION", "VPR_TPO_VLOR")
+        findings, _ = check_field_sizes("", CURSOR_BODY + other, SIZES)
+        self.assertEqual(sum("V_DESC" in item for item in findings), 1, findings)
+
+    def test_given_cursor_declaration_before_select_into_when_checking_then_select_into_still_checked(self) -> None:
+        body = ("  PROCEDURE PRC_A IS\n    CURSOR C_A IS SELECT VPR_TPO_VLOR FROM VLRES_PRDCTO;\n    V_X VARCHAR2(1);\n  BEGIN\n    NULL;\n  END PRC_A;\n"
+                "  PROCEDURE PRC_B IS\n    V_RAMO VARCHAR2(1);\n  BEGIN\n    SELECT AVS_RAM INTO V_RAMO FROM AVSOS WHERE ROWNUM = 1;\n  END PRC_B;\n")
+        findings, _ = check_field_sizes("", body, SIZES)
+        self.assertTrue(any("PRC_B: V_RAMO VARCHAR2(1) recibe VARCHAR2(2)" in item for item in findings), findings)
+
+    def test_given_insert_select_before_select_into_when_checking_then_select_into_still_checked(self) -> None:
+        body = ("  PROCEDURE PRC_B IS\n    V_RAMO VARCHAR2(1);\n  BEGIN\n    INSERT INTO AVSOS (AVS_RAM) SELECT VPR_RAM_CDGO FROM VLRES_PRDCTO;\n"
+                "    SELECT AVS_RAM INTO V_RAMO FROM AVSOS WHERE ROWNUM = 1;\n  END PRC_B;\n")
+        findings, _ = check_field_sizes("", body, SIZES)
+        self.assertTrue(any("V_RAMO" in item for item in findings), findings)
+
+    def test_given_short_private_field_fetched_when_fixing_then_anchored_to_column(self) -> None:
+        body = ("  TYPE T_CTX IS RECORD (\n    CNC_DSC VARCHAR2(10)\n  );\n"
+                "  PROCEDURE PRC_F(P_CTX IN OUT T_CTX) IS\n    CURSOR C_F IS SELECT VPR_DSCRPCION FROM VLRES_PRDCTO;\n  BEGIN\n"
+                "    OPEN C_F;\n    FETCH C_F INTO P_CTX.CNC_DSC;\n  END PRC_F;\n")
+        fixed, changes = fix_private_record_fields("", body, SIZES)
+        self.assertIn("CNC_DSC VLRES_PRDCTO.VPR_DSCRPCION%TYPE", fixed)
+        self.assertEqual([(c["record"], c["campo"]) for c in changes], [("T_CTX", "CNC_DSC")])
+
+
+class TestUnverifiableFetches(unittest.TestCase):
+    """Los FETCH que no se comparan se informan como "no verificable" en lugar de darse por buenos."""
+
+    def test_given_comparable_fetch_when_listing_then_nothing(self) -> None:
+        self.assertEqual(find_unverifiable_fetches(CURSOR_BODY), [])
+
+    def test_given_bulk_collect_when_listing_then_reported(self) -> None:
+        body = CURSOR_BODY.replace("FETCH C_VALORES INTO V_TIPO, V_DESC, V_BASE", "FETCH C_VALORES BULK COLLECT INTO T_LISTA")
+        notes = find_unverifiable_fetches(body)
+        self.assertEqual(len(notes), 1)
+        self.assertIn("PRC_CURSOR", notes[0])
+        self.assertIn("BULK COLLECT", notes[0])
+
+    def test_given_unknown_cursor_when_listing_then_reported(self) -> None:
+        notes = find_unverifiable_fetches(CURSOR_BODY.replace("FETCH C_VALORES INTO", "FETCH C_REF INTO"))
+        self.assertEqual(len(notes), 1)
+        self.assertIn("C_REF", notes[0])
+        self.assertIn("REF CURSOR", notes[0])
+
+    def test_given_fetch_into_one_record_when_listing_then_reported(self) -> None:
+        notes = find_unverifiable_fetches(CURSOR_BODY.replace("INTO V_TIPO, V_DESC, V_BASE", "INTO R_FILA"))
+        self.assertEqual(len(notes), 1)
+        self.assertIn("cantidad de destinos", notes[0])
+
+    def test_given_same_unverifiable_fetch_twice_when_listing_then_once(self) -> None:
+        body = CURSOR_BODY.replace("FETCH C_VALORES INTO V_TIPO, V_DESC, V_BASE;", "FETCH C_X INTO V_A;\n      FETCH C_X INTO V_A;")
+        self.assertEqual(len(find_unverifiable_fetches(body)), 1)
+
+    def test_given_commented_fetch_when_listing_then_ignored(self) -> None:
+        self.assertEqual(find_unverifiable_fetches("  -- FETCH C_X INTO V_A;\n  /* FETCH C_Y BULK COLLECT INTO T; */\n"), [])
 
 if __name__ == "__main__":
     unittest.main()

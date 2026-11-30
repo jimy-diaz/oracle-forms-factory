@@ -164,13 +164,25 @@ function hero() {
       heroStat(applying, 'reglas aplican', 'layers'),
       heroStat(open, 'preguntas abiertas', 'help')));
 }
+// Corridas que no se pudieron leer (JSON dañado, archivo ilegible) y mensaje cuando no hay ninguna: el tablero sigue funcionando con el resto.
+function unreadableRuns() {
+  const failed = DATA.corridas_con_error || [];
+  return [
+    DATA.corridas.length || failed.length ? null : el('div', { class: 'note' }, 'No hay corridas en runs/. Ejecuta la fábrica para crear la primera.'),
+    failed.length ? el('section', { class: 'sb-card section' },
+      el('h3', { class: 'section__title' }, 'Corridas que no se pudieron leer (' + failed.length + ')'),
+      el('div', { class: 'note' }, 'Revisa o regenera los archivos de la corrida; el resto del tablero no se ve afectado.'),
+      el('ul', {}, failed.map((item) => el('li', {}, el('strong', {}, item.nombre), ': ', item.error)))) : null,
+  ];
+}
 function renderSummary() {
   const root = document.getElementById('tab-resumen');
   const run = DATA.corridas.find((r) => r.nombre === state.detail);
   if (run) { renderRunDetail(root, run); return; }
   root.replaceChildren(hero(), el('h2', { class: 'group__title' }, 'Corridas'),
     el('div', { class: 'note' }, 'Haz clic en una corrida para ver su detalle: reglas de negocio, reglas de triggers, inventario, diseño, preguntas y documentos.'),
-    el('div', { class: 'grid' }, DATA.corridas.map(card)));
+    el('div', { class: 'grid' }, DATA.corridas.map(card)),
+    unreadableRuns());
 }
 function openRun(name) { state.detail = name; renderSummary(); window.scrollTo(0, 0); }
 function goTo(tab, setup) { if (setup) setup(); show(tab); }

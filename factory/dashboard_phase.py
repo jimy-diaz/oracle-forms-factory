@@ -3,7 +3,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from factory.config import RunParams
+from factory.config import RUNS_ROOT, RunParams
 from factory.dashboard_detail import documents, run_detail
 from factory.dashboard_docs import embed_documents
 from factory.dashboard_html import render_dashboard
@@ -14,6 +14,8 @@ from factory.questions_registry import QUESTIONS_FILE, build_registry, load_answ
 from factory.run_summary_doc import SUMMARY_FILE, render_run_summary
 
 DASHBOARD_FILE = "TABLERO.html"
+# Fallas de lectura de los artefactos de una corrida (JSON inválido o con otra forma, archivo ilegible): se aíslan por corrida.
+RUN_READ_ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError)
 
 
 def _is_run(path: Path) -> bool:
@@ -35,9 +37,19 @@ def build_run_payload(run_dir: Path) -> dict:
 
 
 def build_payload(runs_root: Path) -> dict:
-    """Todas las corridas de `runs_root`."""
-    runs = [build_run_payload(path) for path in sorted(runs_root.iterdir()) if _is_run(path)]
-    return {"generado": date.today().isoformat(), "corridas": runs}
+    """Todas las corridas de `runs_root`; las que no se pueden leer van en `corridas_con_error`, sin detener el resto.
+
+    Una carpeta `runs_root` inexistente se trata como sin corridas.
+    """
+    runs: list[dict] = []
+    failed: list[dict] = []
+    candidates = sorted(path for path in runs_root.iterdir() if _is_run(path)) if runs_root.is_dir() else []
+    for path in candidates:
+        try:
+            runs.append(build_run_payload(path))
+        except RUN_READ_ERRORS as error:
+            failed.append({"nombre": path.name, "error": f"{type(error).__name__}: {error}"})
+    return {"generado": date.today().isoformat(), "corridas": runs, "corridas_con_error": failed}
 
 
 def run_summary(params: RunParams) -> Path:
@@ -50,20 +62,37 @@ def run_summary(params: RunParams) -> Path:
     return params.run_dir / SUMMARY_FILE
 
 
-def run_dashboard(params: RunParams) -> Path:
-    """Escribe TABLERO.html en la carpeta `runs/` y, por cada corrida, preguntas_negocio.json y RESUMEN_CORRIDA.md.
+def build_dashboard(runs_root: Path) -> Path:
+    """Escribe TABLERO.html en `runs_root` y, por cada corrida legible, preguntas_negocio.json y RESUMEN_CORRIDA.md.
 
-    Args:
-        params: parámetros de cualquier corrida; solo se usa para ubicar la carpeta `runs/`.
+    Crea `runs_root` si no existe, para que el tablero salga también sin corridas. Una corrida ilegible se informa en el
+    tablero y por la salida de error; no impide generar las demás.
+
     Returns:
         Ruta del HTML.
     """
-    runs_root = params.run_dir.parent
+    runs_root.mkdir(parents=True, exist_ok=True)
     payload = build_payload(runs_root)
     for run in payload["corridas"]:
         target = runs_root / run["nombre"] / QUESTIONS_FILE
         data = {"generado": payload["generado"], "corrida": run["nombre"], "preguntas": run["preguntas"]}
         target.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+    for item in payload["corridas_con_error"]:
+        print(f"[tablero] corrida {item['nombre']} no se pudo leer: {item['error']}")
     target = runs_root / DASHBOARD_FILE
     target.write_text(render_dashboard(payload), encoding="utf-8")
     return target
+
+
+def run_dashboard(params: RunParams) -> Path:
+    """Fase tablero con los parámetros de una corrida; solo se usa para ubicar la carpeta `runs/`.
+
+    Returns:
+        Ruta del HTML.
+    """
+    return build_dashboard(params.run_dir.parent)
+
+
+def run_dashboard_all() -> Path:
+    """Fase tablero sin parámetros de corrida: usa la carpeta `runs/` de la fábrica."""
+    return build_dashboard(RUNS_ROOT)

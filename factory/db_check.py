@@ -9,6 +9,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import NamedTuple
 
 RECORD_DECLARATION_RE = re.compile(r"(?is)\bTYPE\s+\w+\s+IS\s+RECORD\s*\(.*?\)\s*;")
 IDENTIFIER_RE = re.compile(r"[A-Z][A-Z0-9_$]*")
@@ -17,12 +18,18 @@ ROUTINE_DECLARATION_RE = re.compile(r"\b(?:PROCEDURE|FUNCTION)\s+([A-Z][A-Z0-9_$
 NEXTVAL_RE = re.compile(r"\b([A-Z][A-Z0-9_]*)\.NEXTVAL\b")
 TABLE_REFERENCE_RE = re.compile(r"(?i)\b(?:FROM|JOIN|INTO|UPDATE)\s+(?:ADMSISA\.)?([A-Z][A-Z0-9_$]*)\b")
 SCHEMA = "ADMSISA"
+DICTIONARY_NAME = "db_dictionary.json"
 # Tabla seguida de un alias en FROM o JOIN: `FROM AMPROS_SNSTROS A`, `INNER JOIN VLRES_PRDCTO P ON ...`.
 ALIASED_TABLE_RE = re.compile(r"\b(?:FROM|JOIN)\s+(?:ADMSISA\.)?([A-Z][A-Z0-9_$]*)\s+([A-Z][A-Z0-9_$]*)\b")
 ALIAS_KEYWORDS = frozenset({"ON", "WHERE", "INNER", "LEFT", "RIGHT", "FULL", "JOIN", "CROSS", "GROUP", "ORDER", "UNION", "SET",
                             "CONNECT", "START", "FOR", "INTO", "VALUES", "HAVING", "MINUS", "INTERSECT", "PARTITION", "AS"})
 ALIASED_COLUMN_RE = re.compile(r"(?<![\w.])([A-Z][A-Z0-9_$]*)\.([A-Z][A-Z0-9_$]*)\b(?!\s*\()")
 PREFIX_SHARE_MINIMUM = 0.8
+NOT_VERIFIABLE = "NO VERIFICABLE: "  # prefijo de lo que el análisis no pudo comprobar; verify lo separa de los hallazgos
+SIGNATURE_RETURN_RE = re.compile(r"\)\s*RETURN\s+.+$", re.DOTALL)
+LITERAL_ARGUMENT_RE = re.compile(r"^(?:''|NULL|[-+]?\d+(?:\.\d+)?)$")  # `''` es un literal de texto ya enmascarado por `_code_only`
+PACKAGE_CALL_RE = re.compile(r"(?:(?<![\w.])|(?<=ADMSISA\.))((?:PKG|PK)_[A-Z0-9_$]*)\.([A-Z][A-Z0-9_$]*)\s*\(")
+REMOTE_CALL_RE = re.compile(r"(?<![\w.@])([A-Z][A-Z0-9_$]*(?:\.[A-Z][A-Z0-9_$]*)*)@([A-Z][A-Z0-9_$.]*)\s*\(")
 NOT_TABLES = frozenset({"DUAL", "TABLE", "SET", "SELECT", "THE", "LOOP", "V_RECIBO", "VALUES"})
 
 
@@ -34,6 +41,7 @@ class Dictionary:
     routines: dict[str, list[int]]
     sequences: frozenset[str]
     remote: dict[str, str] = field(default_factory=dict)
+    signatures: dict[str, list[tuple["Param", ...]]] = field(default_factory=dict)
 
     @property
     def prefixes(self) -> dict[str, str]:
@@ -54,6 +62,28 @@ class Dictionary:
         return {column for columns in self.tables.values() for column in columns}
 
 
+class Param(NamedTuple):
+    """Parámetro de una rutina según ALL_ARGUMENTS."""
+
+    name: str
+    mode: str       # IN, OUT o IN/OUT
+    data_type: str
+
+
+def parse_signatures(raw: dict[str, str]) -> dict[str, list[tuple[Param, ...]]]:
+    """Convierte las firmas de `db_dictionary.json` ("(P_A IN NUMBER, P_B OUT DATE) RETURN X | (...)") en parámetros por sobrecarga."""
+    result: dict[str, list[tuple[Param, ...]]] = {}
+    for routine, text in raw.items():
+        overloads = []
+        for variant in text.split(" | "):
+            inner = SIGNATURE_RETURN_RE.sub(")", variant.strip()).strip()
+            inner = inner[1:-1] if inner.startswith("(") and inner.endswith(")") else inner
+            tokens = [token.split(None, 2) for token in inner.split(", ") if token.strip()]
+            overloads.append(tuple(Param(*token) for token in tokens if len(token) == 3))
+        result[routine] = overloads
+    return result
+
+
 def load_dictionary(path: Path) -> Dictionary:
     """Lee db_dictionary.json."""
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -61,10 +91,10 @@ def load_dictionary(path: Path) -> Dictionary:
         table: {item.rstrip("!"): item.endswith("!") for item in columns.split(",")}
         for table, columns in raw["tablas"].items()
     }
-    return Dictionary(tables, raw.get("rutinas", {}), frozenset(raw.get("secuencias", [])), raw.get("remotas", {}))
+    return Dictionary(tables, raw.get("rutinas", {}), frozenset(raw.get("secuencias", [])), raw.get("remotas", {}), parse_signatures(raw.get("firmas", {})))
 
 
-def check_database(code: str, dictionary: Dictionary) -> list[str]:
+def check_database(code: str, dictionary: Dictionary, skip_packages: frozenset[str] = frozenset()) -> list[str]:
     """Hallazgos del código (sin comentarios ni literales, en mayúsculas) contra el diccionario."""
     code = RECORD_DECLARATION_RE.sub("", code)
     return (
@@ -73,7 +103,9 @@ def check_database(code: str, dictionary: Dictionary) -> list[str]:
         + _check_aliased_columns(code, dictionary)
         + _check_inserts(code, dictionary)
         + _check_routines(code, dictionary)
+        + _check_signatures(code, dictionary)
         + _check_sequences(code, dictionary)
+        + _unverifiable_calls(code, dictionary, skip_packages)
     )
 
 
@@ -250,6 +282,70 @@ def _check_routines(code: str, dictionary: Dictionary) -> list[str]:
             if count not in arities:
                 findings.append(f"{routine}: llamada con {count} argumentos; la base declara {arities}")
     return findings
+
+
+def _routine_pattern(routine: str) -> re.Pattern[str]:
+    """Patrón de una llamada a la rutina; el grupo 1 es el paréntesis de apertura si lo hay."""
+    schema = re.escape(SCHEMA)
+    # Una rutina suelta se reconoce sola o calificada con el esquema (ADMSISA.RUTINA), no como rutina de un paquete.
+    standalone = rf"(?:(?<![\w.])|(?<=\b{schema}\.)){re.escape(routine)}\b\s*(\()?"
+    return re.compile(standalone if "." not in routine else rf"\b{re.escape(routine)}\b\s*(\()?")
+
+
+def _check_signatures(code: str, dictionary: Dictionary) -> list[str]:
+    """Nombres de parámetro inexistentes y literales pasados a parametros OUT / IN OUT, según la firma de la base.
+
+    Solo compara llamadas cuya cantidad de argumentos coincide con alguna sobrecarga (la cantidad ya la informa
+    `_check_routines`). No compara tipos de dato: Oracle convierte implícitamente muchos de ellos.
+    """
+    findings: list[str] = []
+    for routine, overloads in dictionary.signatures.items():
+        for match in _routine_pattern(routine).finditer(code):
+            if not match.group(1):
+                continue
+            arguments = [argument.strip() for argument in _split_arguments(_balanced(code, match.end() - 1)[0])]
+            candidates = [overload for overload in overloads if len(overload) == len(arguments)]
+            if candidates:
+                findings += _call_findings(routine, arguments, candidates)
+    return sorted(set(findings))
+
+
+def _call_findings(routine: str, arguments: list[str], candidates: list[tuple[Param, ...]]) -> list[str]:
+    """Hallazgos de una llamada contra las sobrecargas posibles."""
+    declared = sorted({param.name for overload in candidates for param in overload})
+    findings: list[str] = []
+    for index, argument in enumerate(arguments):
+        name, arrow, value = argument.partition("=>")
+        if arrow:
+            name, expression = name.strip(), value.strip()
+            if name not in declared:
+                findings.append(f"{routine}: el parámetro {name} no existe (declara {declared})")
+                continue
+            modes = {param.mode for overload in candidates for param in overload if param.name == name}
+        else:
+            expression = argument
+            modes = {overload[index].mode for overload in candidates}
+            names = {overload[index].name for overload in candidates}
+            name = names.pop() if len(names) == 1 else f"#{index + 1}"
+        if modes and all("OUT" in mode for mode in modes) and LITERAL_ARGUMENT_RE.match(expression):
+            findings.append(f"{routine}: el parámetro {name} es OUT o IN/OUT y recibe un literal ({expression}); debe ser una variable")
+    return findings
+
+
+def _unverifiable_calls(code: str, dictionary: Dictionary, skip_packages: frozenset[str]) -> list[str]:
+    """Llamadas que el diccionario local no describe: rutinas de paquetes PKG_/PK_ sin firma y rutinas por DB link.
+
+    `skip_packages` son los paquetes que se contrastan por otro camino (hermanos del diseño y el propio paquete). Una
+    llamada sin parentesis (función sin argumentos) no se detecta.
+    """
+    notes: set[str] = set()
+    for package, routine in PACKAGE_CALL_RE.findall(code):
+        name = f"{package}.{routine}"
+        if package not in skip_packages and name not in dictionary.routines:
+            notes.add(f"{NOT_VERIFIABLE}{name}: sin firma en {DICTIONARY_NAME}; no se comprobaron cantidad, nombres ni modos de los argumentos")
+    for routine, link in REMOTE_CALL_RE.findall(code):
+        notes.add(f"{NOT_VERIFIABLE}{routine}@{link}: rutina por DB link; el diccionario local no la describe")
+    return sorted(notes)
 
 
 def _check_sequences(code: str, dictionary: Dictionary) -> list[str]:

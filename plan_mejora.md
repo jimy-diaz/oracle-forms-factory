@@ -10,7 +10,7 @@ Cada corrida debe mostrar estados separados y verificables: aprobación humana v
 
 ## 1. Diagnóstico del proyecto
 
-El repositorio contiene análisis estático, gates humanos, caché por paso, generación PL/SQL, compilación opcional en Oracle y pruebas de solo lectura. `ESTADO.md` documenta que las operaciones de escritura todavía no se ejecutan en la fase `ejecutar_pruebas`, y que existen casos utPLSQL deshabilitados por falta de escenarios. El checkout revisado no contiene `runs/`; por tanto, las cifras de corridas y resultados siguientes provienen de la documentación existente y deben refrescarse antes de usarse como medición actual.
+El repositorio contiene análisis estático, gates humanos, caché por paso, generación PL/SQL, compilación opcional en Oracle y pruebas de solo lectura. `ESTADO.md` documenta que las operaciones de escritura todavía no se ejecutan en la fase `ejecutar_pruebas`, y que existen casos utPLSQL deshabilitados por falta de escenarios. El checkout revisado el 2026-11-27 sí contiene `runs/` con cuatro corridas (`ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES`, `IRGSTROSNSTROS__PKG_LQDCN_SNSTROS`, `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS`, `ORGSNVDDES__PKG_NVDDES_AMPRS`), pero `runs/` está en `.gitignore`: un clon limpio no lo tiene. Por eso las pruebas y los controles deben comportarse bien con y sin corridas. Las cifras de resultados de corridas que aparecen abajo siguen viniendo de la documentación y deben refrescarse antes de usarse como medición actual.
 
 | Hallazgo | Evidencia en código/documentación | Recomendación |
 |---|---|---|
@@ -22,7 +22,7 @@ El repositorio contiene análisis estático, gates humanos, caché por paso, gen
 | Verificación de tamaños no cubre todos los destinos | `factory/field_sizes.py` indica que no revisa `FETCH INTO` ni asignaciones | Ampliar gradualmente con casos de regresión y reportar explícitamente el alcance analizado |
 | Tablero vuelve a procesar las corridas y falla ante ciertos artefactos inválidos | `factory/dashboard_phase.py` recorre todas las corridas; `build_run_payload` lee y genera documentos sin aislamiento por corrida | Añadir caché incremental, manejo de errores por corrida y modo sin parámetros de corrida |
 
-Los errores de `unittest` y los avisos de documentación descritos en versiones previas de este plan son resultados observados entonces, no una ejecución realizada durante esta revisión. Antes de cerrar tareas P0 hay que volver a ejecutar los comandos en un entorno limpio y registrar versión de Python, dependencias y salida (ver “Línea base” en la sección 2 y el anexo A).
+Los errores de `unittest` y los avisos de documentación descritos en versiones previas de este plan fueron medidos en otra máquina (Anexo A, medición 1); en esta (medición 2) la suite pasa completa porque `oracledb` está instalado, `runs/` existe y el checkout está en `C:\Proyectos\...`. Eso confirma que los fallos dependen del entorno, que es justo lo que P0 corrige. Antes de cerrar tareas P0 hay que repetir los comandos en un entorno limpio y registrar versión de Python, dependencias y salida (ver "Línea base" en la sección 2 y el anexo A).
 
 ## 2. Prioridad inmediata: entorno reproducible, verificaciones estáticas y tablero resiliente
 
@@ -39,6 +39,17 @@ Ejecutar los comandos de la sección 7 en un entorno limpio y registrar el resul
 3. Corregir la resolución de rutas del hook para que funcione en distintos checkouts y sistemas operativos. Las rutas de proyectos protegidos externos deben configurarse explícitamente, no inferirse de una máquina de desarrollo concreta. El hook es un control de seguridad: el cambio pide confirmación explícita, no puede debilitar el bloqueo, y se acompaña de pruebas que demuestren que sigue bloqueando las rutas protegidas.
 4. Hacer que `tests/baseline.py check` maneje la ausencia de `runs/` y de líneas base sin lanzar excepciones inesperadas.
 
+**Estado (2026-11-27):**
+
+| Punto | Estado | Evidencia |
+|---|---|---|
+| 1. `oracledb` opcional | Hecho | `load_driver()` en `factory/compile_phase.py`; `tests/test_compile_phase.py::TestOptionalDriver`; suite completa en verde con `oracledb` bloqueado |
+| 2. Dependencias por grupos | Hecho parcial | Se mantiene el formato ya usado (`requirements-sheets.txt`) y se agregó `requirements-oracle.txt` con `oracledb==4.0.2`. No hay `pyproject.toml`; la suite solo usa `unittest`, así que no hace falta un grupo `test`. Decisión del formato pendiente del equipo |
+| 3. Hook sin rutas fijas | Hecho | Raíces derivadas de `__file__`; sobrescribibles con `FACTORY_HOOK_APIS_ROOT` y `FACTORY_HOOK_SAI_ROOT`, que solo mueven las raíces y no quitan proyectos protegidos. Pruebas sobre copias en dos disposiciones (una con espacios) y sobre el hook real |
+| 4. `baseline.py` sin `runs/` | Hecho | Informa "No hay corridas" y sale en 0; una corrida pedida por nombre que no existe sigue fallando |
+
+Límites conocidos del punto 3: el hook ahora falla cerrado. Si no puede leer el evento de Kiro (JSON inválido o vacío) devuelve `ask` en lugar de permitir (2026-11-27, con pruebas en `TestFailClosed`).
+
 **Salida P0:** pruebas unitarias puras importan y corren sin credenciales Oracle; pruebas que requieren dependencias externas se identifican y omiten con explicación o corren en un job separado. Los fallos no se silencian. Criterio medible: `python -m unittest discover -s tests -p "test_*.py"` termina sin errores de importación en un entorno sin `oracledb` ni credenciales, y las pruebas del hook pasan desde dos ubicaciones distintas del checkout.
 
 ### P1-A. Extender verificaciones estáticas sobre defectos observados
@@ -49,6 +60,22 @@ Ejecutar los comandos de la sección 7 en un entorno limpio y registrar el resul
 4. **Semillas de contexto:** en `locate`, registrar qué semillas hicieron match. Si no hay coincidencias relevantes, detener antes de invocar agentes o pedir configuración; incluir bloques y triggers detectados para orientar la corrección.
 5. **Ediciones manuales:** mantener el guardado actual que evita pisar cambios; exponer en el reporte el diff y si la edición requiere llevarse al diseño.
 
+**Orden dentro de P1-A** (por defectos ya observados y por riesgo): primero `FETCH INTO` y tamaños (punto 2), luego aridad de firmas externas (punto 1, sin nombres/modos/tipos hasta que el diccionario lo permita con certeza), luego constantes (punto 3) y semillas de `locate` (punto 4).
+
+**Estado de P1-A (2026-11-27, cierre):** los cinco puntos tienen implementación y fixtures.
+
+| Punto | Hecho | Fuera de alcance (documentado) |
+|---|---|---|
+| 1. Firmas externas | Nombres de parámetro inexistentes y literales en `OUT`/`IN/OUT` contra `firmas` del diccionario (con sobrecargas). Llamadas a `PKG_`/`PK_` sin firma y rutinas por DB link van a "No verificable". `tests/test_db_check_calls.py` | Tipos de dato de los parámetros (Oracle convierte implícitamente); funciones sin paréntesis |
+| 2. Tamaños | `FETCH cursor INTO` para cursores explícitos; `BULK COLLECT`, cursor no declarado y destino único de tipo record van a "No verificable". `tests/test_field_sizes.py` | Asignaciones `:=` entre variables; colecciones |
+| 3. Constantes | `factory/constant_lengths.py`: `||`, `q'[...]'`, comillas escapadas, `CHAR`/`BYTE`, `NVARCHAR2`, campos de `RECORD` con valor inicial; constante con expresión va a "No verificable". `tests/test_constant_lengths.py` | Expresiones que no son solo literales |
+| 4. Semillas | `sources/semillas.json`, aviso por semillas sin coincidencia y `SeedError` (detiene `locate`) si ninguna coincide, con los bloques y triggers de la forma. `tests/test_context_seeds.py` | — |
+| 5. Ediciones manuales | `verify` escribe "Ediciones manuales (no bloquean)" con líneas agregadas/quitadas y ruta del diff; sin `generado.json`, el `.pks` va a "No verificable". `tests/test_generate_guard.py`, `tests/test_verify_report.py` | — |
+
+Efecto medido sobre el código actual de las 4 corridas, sin escribir: 0 hallazgos nuevos. "No verificable": 4 `FETCH` en `PKG_RGSTRO_SNSTROS` (los 4 son `FETCH ... INTO <record>`, revisados a mano). Ediciones manuales detectadas en liquidación, registro y AMPRS. Los `report.md` no se regeneraron: hay que ejecutar `--fase verify` en cada corrida para verlo en el reporte y en el tablero.
+
+Estado anterior (histórico de esta sesión): punto 2 iniciado. Hecho: `FETCH cursor INTO` para cursores explícitos del mismo código, con fixtures (`tests/test_field_sizes.py::TestFetchInto`), y la corrección de un defecto previo (un `SELECT` de cursor o de `INSERT ... SELECT` ocultaba un `SELECT ... INTO` posterior). Sin efecto en los hallazgos de las cuatro corridas actuales. Pendiente: cursores con `BULK COLLECT` y REF CURSOR (hoy no se analizan y no se informan como "no verificable"), asignaciones entre variables, y los puntos 1, 3, 4 y 5.
+
 **Salida P1-A:** cada defecto observado tiene un fixture de regresión que falla sin la mejora y pasa con ella; los límites no soportados se informan en el reporte como “no verificable”, no como aprobado.
 
 ### P1-B. Robustecer `TABLERO.html` (resiliencia y caché)
@@ -56,6 +83,8 @@ Ejecutar los comandos de la sección 7 en un entorno limpio y registrar el resul
 1. Permitir `--fase tablero` sin `--forma`, `--alcance` ni `--paquete`; manejar `runs/` inexistente o vacío con un tablero válido y mensaje claro.
 2. Aislar errores por corrida. Un JSON inválido debe producir una tarjeta de estado de lectura fallida y permitir que el resto del tablero se genere.
 3. Añadir caché incremental con huellas de los insumos reales por corrida. Incluir en la clave las entradas de documentos, preguntas, objetos, métricas y recursos incrustados; invalidarla cuando cambie cualquier entrada. No reutilizar payload comprimido si sus dependencias no coinciden.
+
+**Estado de P1-B (2026-11-27):** puntos 1 y 2 hechos, punto 3 (caché) no hecho a propósito. `python orchestrator.py --fase tablero` funciona sin parámetros de corrida; `runs/` ausente o vacía genera un tablero válido con un mensaje; una corrida cuyos artefactos no se pueden leer (`OSError`, `ValueError`, `KeyError`, `TypeError`, `AttributeError`, `IndexError`) se lista en `corridas_con_error` y en el Resumen, y las demás se generan. Un error de otro tipo (un bug propio) no se oculta. Pruebas en `tests/test_dashboard_phase.py`. **Caché:** con las 4 corridas actuales el tablero tarda 1,7 a 1,9 s (3 ejecuciones, 2,4 MB), así que la caché incremental no se justifica todavía; se reevalúa si el tiempo supera unos 10 s o si crece el número de corridas. Pendiente: abrir el HTML en un navegador con una corrida dañada y con `runs/` vacía (hoy solo se verificó la sintaxis del JavaScript con `node --check` y el contenido del payload).
 
 **Salida P1-B:** tablero generable sin corrida seleccionada, tolerante a una corrida dañada y con caché que se invalida al cambiar cualquier insumo. Se mide el tiempo en un conjunto representativo antes y después de la caché, partiendo de la línea base; no se fija un objetivo como `<1 s` sin esa medición.
 
@@ -72,6 +101,8 @@ Dependen de que P1-B esté estable, porque reutilizan el aislamiento por corrida
 5. Indicar por qué un documento no se incrustó (no existe o supera el límite) y mostrar su ruta relativa dentro de la corrida. El HTML abierto desde disco no puede abrir arbitrariamente rutas del sistema; ofrecer descarga local incluida o una instrucción copiable.
 6. Mostrar si el `.pkb` difiere de la salida generada según `generate_guard`, y enlazar el diff/revisión correspondiente.
 7. Permitir importar el JSON de respuestas exportado, con validación de esquema y una vista previa antes de reemplazar respuestas locales.
+
+**Prioridad dentro de P2-A:** primero los puntos 1 (compilación), 2 (pruebas ejecutadas frente a definidas) y la detección de evidencia obsoleta, porque alimentan a `certificar`. Los puntos 3 a 6 siguen después. El punto 7 (importar respuestas) es una función nueva sin relación con la robustez: se trata como entrega aparte.
 
 **Salida P2-A:** cada vista tiene prueba con fixtures de evidencia ausente, vieja y vigente.
 
@@ -159,12 +190,14 @@ Revisar con negocio las reglas que cambiaron de clasificación antes de recomend
 
 ## 6. Hoja de ruta
 
-Los dueños y estimaciones están por asignar: el equipo los completa al aceptar el plan. Los niveles 4 y 5 dependen de infraestructura (sandbox) y de negocio (casos golden) fuera del repositorio.
+Los dueños y estimaciones están por asignar: el equipo los completa al aceptar el plan. Antes de empezar P1-A y P1-B debe quedar asignado al menos un dueño por fila. Los niveles 4 y 5 dependen de infraestructura (sandbox) y de negocio (casos golden) fuera del repositorio.
+
+**Criterio de salida común a toda fila que cambie `factory/`, `orchestrator.py` o `tests/`:** `python -m unittest discover -s tests -p "test_*.py"` en verde, `python tests/baseline.py check` sin regresiones, `python tests/docs_check.py check` sin problemas, y actualizados `CHANGELOG.md` (`[No publicado]`), `README.md` si cambia una fase o bandera, y la fila correspondiente de `ESTADO.md`.
 
 | Prioridad | Entregable | Dueño | Esfuerzo | Criterio de salida |
 |---|---|---|---|---|
 | **Previo** | Línea base medida (pruebas, baseline, docs_check, tiempo del tablero) | _por asignar_ | _por estimar_ | Anexo A completo con entorno y salidas |
-| **P0** | Imports opcionales, dependencias separadas, hook configurable y baseline sin `runs/` | _por asignar_ | _por estimar_ | Suite unitaria sin servicios ni `oracledb`; errores externos claros; pruebas de hook pasan en dos ubicaciones del checkout; controles de seguridad intactos |
+| **P0** | Imports opcionales, dependencias separadas, hook configurable y baseline sin `runs/` | _por asignar_ | _por estimar_ | **Hecho el 2026-11-27** (ver estado en la sección 2). Queda abierta la decisión del formato de dependencias (`pyproject.toml` o `requirements-*.txt`) |
 | **P1-A** | Pruebas de regresión para firmas, `FETCH INTO`, constantes y semillas | _por asignar_ | _por estimar_ | Cada defecto observado queda cubierto por un fixture; límites no soportados se informan |
 | **P1-B** | Tablero sin parámetros de corrida, resiliente y con caché medida | _por asignar_ | _por estimar_ | Funciona con `runs/` ausente/vacío, una corrida corrupta y varias válidas; tiempo medido frente a la línea base |
 | **P2-A** | Vistas nuevas del tablero (compilación, pruebas, tamaños, métricas, diff, importar respuestas) | _por asignar_ | _por estimar_ | Evidencia ausente, vieja y vigente distinguibles, con pruebas |
@@ -186,7 +219,11 @@ El baseline y `docs_check` deben ejecutarse con las corridas locales disponibles
 
 ## Anexo A. Línea base medida
 
-Medida en esta máquina, sin `runs/` y sin `oracledb` instalado. Python 3.13.2 (Windows). No hay `ruff` ni `mypy`; sí `pytest` 9.1.1.
+Hay dos mediciones. Ninguna sustituye a la otra: muestran cómo cambia el resultado según el entorno.
+
+### Medición 1: otra máquina, sin `runs/` y sin `oracledb`
+
+Python 3.13.2 (Windows). Sin `ruff` ni `mypy`; con `pytest` 9.1.1.
 
 | Comando | Resultado |
 |---|---|
@@ -196,8 +233,24 @@ Medida en esta máquina, sin `runs/` y sin `oracledb` instalado. Python 3.13.2 (
 
 Causas identificadas:
 
-- Errores de importación (visible en `test_scenario`): `factory.compile_phase` hace `import oracledb` en el nivel superior y el módulo no está instalado. Los otros errores de importación no se listaron completos en esta salida; revisar al empezar P0.
-- Fallos de `test_hook_proteger_codigo_ajeno`: `test_given_registered_package_when_writing_then_allowed` devuelve `deny` en lugar de `allow`, y `test_given_security_controls_when_writing_then_asks` devuelve `allow` en lugar de `ask` para `.kiro\hooks\proteger_codigo_ajeno.py`. Coincide con las raíces `C:\Proyectos\...` fijas del hook.
+- Errores de importación (visible en `test_scenario`): `factory.compile_phase` hacía `import oracledb` en el nivel superior y el módulo no estaba instalado. Los otros errores de importación no se listaron completos; esta salida no se conserva.
+- Fallos de `test_hook_proteger_codigo_ajeno`: `test_given_registered_package_when_writing_then_allowed` devolvía `deny` en lugar de `allow` (dependía de `runs/` local), y `test_given_security_controls_when_writing_then_asks` devolvía `allow` en lugar de `ask` (raíces `C:\Proyectos\...` fijas del hook).
 - Avisos `[generate] sin db_tamanos.json` durante las pruebas: ruido esperado en el entorno de prueba, no un fallo.
 
-Pendiente: tiempo de generación de `TABLERO.html` (no hay corridas con qué medirlo).
+### Medición 2: esta máquina, checkout en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory` (2026-11-27)
+
+Python 3.14.2 (Windows), `oracledb` 4.0.2 instalado, `runs/` con cuatro corridas.
+
+| Momento | Comando | Resultado |
+|---|---|---|
+| Antes de P0 | `python -m unittest discover -s tests -p "test_*.py"` | 289 pruebas en 5,0 s: OK |
+| Antes de P0 | `python tests/baseline.py check` | Las 4 corridas en OK |
+| Antes de P0 | `python tests/docs_check.py check` | Documentación al día |
+| Después de P0 | `python -m unittest discover -s tests -p "test_*.py"` | 295 pruebas en 6,4 s: OK |
+| Después de P0 | La misma suite con un `oracledb.py` que lanza `ImportError` al inicio de `PYTHONPATH` | 295 pruebas: OK |
+| Después de P0 | `python tests/baseline.py check` | Las 4 corridas en OK |
+| Después de P0 | `python tests/docs_check.py check` | Documentación al día |
+
+La suite anterior ya pasaba aquí porque el entorno coincidía con el del autor. Lo que P0 agrega es que ahora pasa también sin `oracledb` y desde otras carpetas (pruebas del hook sobre copias). No se probó todavía en un clon limpio sin `runs/` ni en Linux; las pruebas con carpetas temporales cubren la parte de rutas, pero queda pendiente una ejecución en un clon real.
+
+Tiempo de generación de `TABLERO.html` con las cuatro corridas (`python orchestrator.py --fase tablero`, 3 ejecuciones el 2026-11-27, después de P1-B): 1,93 s, 1,74 s y 1,75 s; archivo de 2,4 MB. No se midió antes de P1-B porque la fase exigía parámetros de corrida, así que no hay comparación previa.

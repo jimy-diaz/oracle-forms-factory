@@ -94,6 +94,25 @@ def write_diff(params: RunParams) -> Path | None:
     return target
 
 
+def manual_edit_report(params: RunParams) -> dict:
+    """Resumen de las ediciones manuales de output/ para el reporte de verify.
+
+    Escribe `correcciones_manuales.diff` si el cuerpo se editó y hay partes con qué compararlo.
+
+    Returns:
+        `archivos` (editados), `diff` (ruta o None), `agregadas` y `quitadas` (líneas del cuerpo respecto de lo generado) y
+        `spec_sin_registro` (True si no hay `generado.json`, así que una edición del .pks no se puede detectar).
+    """
+    edited = manual_edits(params)
+    diff = write_diff(params) if edited else None
+    added = removed = 0
+    if diff:
+        for line in diff.read_text(encoding="utf-8").splitlines():
+            added += line.startswith("+") and not line.startswith("+++")
+            removed += line.startswith("-") and not line.startswith("---")
+    return {"archivos": edited, "diff": diff, "agregadas": added, "quitadas": removed, "spec_sin_registro": not _read_record(params)}
+
+
 def back_up(params: RunParams, files: list[str]) -> Path:
     """Copia los archivos editados a output/respaldo_manual_<fecha>/ antes de sobrescribirlos."""
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")

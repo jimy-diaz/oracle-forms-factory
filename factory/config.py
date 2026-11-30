@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 FACTORY_ROOT = Path(__file__).resolve().parent.parent
+RUNS_ROOT = FACTORY_ROOT / "runs"
 # Rutas de los insumos; se pueden cambiar con SAI_FORMS_ROOT y SAI_PACKAGES_ROOT para correr la fábrica en otra máquina.
 FORMS_ROOT = Path(os.environ.get("SAI_FORMS_ROOT") or r"C:\Proyectos\Bolivar-SAI\DocumentacionSAI\OracleForms")
 PACKAGES_ROOT = Path(

@@ -15,15 +15,19 @@ Regla: la fábrica solo CREA objetos nuevos; nunca modifica un objeto que ya exi
 Credenciales: variables SAI_ORACLE_HOST, SAI_ORACLE_PORT, SAI_ORACLE_SID, SAI_ORACLE_USER y SAI_ORACLE_PASSWORD (las
 mismas del MCP oracle-sai). Nunca se imprimen ni se guardan. Resultado en `compilacion.json`.
 """
+from __future__ import annotations
+
 import json
 import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-
-import oracledb
+from typing import TYPE_CHECKING
 
 from factory.config import RunParams
+
+if TYPE_CHECKING:  # el driver solo se necesita al conectar; importarlo aqui obligaria a instalarlo para cualquier fase
+    import oracledb
 
 RESULT_FILE = "compilacion.json"
 CREATED_FILE = "objetos_creados_bd.json"
@@ -55,8 +59,22 @@ def connection_settings() -> dict[str, str]:
     return settings
 
 
+def load_driver():
+    """Importa `oracledb` solo cuando hace falta conectar.
+
+    Raises:
+        CompileError: si el driver no esta instalado, indicando como instalarlo.
+    """
+    try:
+        import oracledb as driver
+    except ImportError as error:
+        raise CompileError("Falta el driver de Oracle: instala `pip install -r requirements-oracle.txt` (lo usan las fases compilar y tamanos).") from error
+    return driver
+
+
 def connect(settings: dict[str, str]) -> oracledb.Connection:
     """Abre la conexión (modo thick si hay Instant Client configurado en ORACLE_CLIENT_DIR)."""
+    oracledb = load_driver()
     client_dir = os.environ.get("ORACLE_CLIENT_DIR", "")
     if client_dir and Path(client_dir).is_dir():
         try:

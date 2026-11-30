@@ -12,14 +12,14 @@ Dos partes:
 
 Es un análisis léxico: solo empareja elementos que son una columna (o `NVL`, `TRIM`, `UPPER`, `LOWER`, `MAX`, `MIN` de una
 columna), y destinos declarados como `VARCHAR2(n)`/`CHAR(n)`/`NUMBER(p[,s])`. Los destinos `%TYPE` no se revisan porque
-ya toman el tamaño de la columna. No revisa `FETCH ... INTO` ni asignaciones `:=`.
+ya toman el tamaño de la columna. Revisa también `FETCH cursor INTO` cuando el cursor se declara en el mismo código con `CURSOR c [(...)] IS SELECT ...`; no revisa REF CURSOR, `BULK COLLECT` ni asignaciones `:=`.
 """
 import json
 import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-
+from typing import NamedTuple
 from factory.config import SCHEMA, RunParams
 from factory.plsql_facts import mask_code
 from factory.plsql_scan import find_definitions
@@ -31,7 +31,10 @@ RECORD_RE = re.compile(r"\bTYPE\s+(\w+)\s+IS\s+RECORD\s*\((.*?)\)\s*;", re.IGNOR
 FIELD_RE = re.compile(r"^\s*(\w+)\s+([A-Za-z0-9_$#.%]+(?:\s*\(\s*\d+(?:\s*,\s*-?\d+)?(?:\s+(?:BYTE|CHAR))?\s*\))?)", re.IGNORECASE)
 LOCAL_RE = re.compile(r"^\s{2,}(\w+)\s+(?:CONSTANT\s+)?((?:VARCHAR2|CHAR|NUMBER)\s*\(\s*\d+(?:\s*,\s*-?\d+)?(?:\s+(?:BYTE|CHAR))?\s*\))", re.IGNORECASE | re.MULTILINE)
 SIZED_TYPE_RE = re.compile(r"^(VARCHAR2|CHAR|NUMBER)\s*\(\s*(\d+)(?:\s*,\s*(-?\d+))?", re.IGNORECASE)
-SELECT_INTO_RE = re.compile(r"\bSELECT\b(?:\s+DISTINCT\b)?(.*?)\bINTO\b(.*?)\bFROM\b(.*?)(?=\bWHERE\b|\bGROUP\b|\bORDER\b|\bUNION\b|\bCONNECT\b|;)", re.IGNORECASE | re.DOTALL)
+SELECT_INTO_RE = re.compile(r"\bSELECT\b(?:\s+DISTINCT\b)?([^;]*?)\bINTO\b([^;]*?)\bFROM\b(.*?)(?=\bWHERE\b|\bGROUP\b|\bORDER\b|\bUNION\b|\bCONNECT\b|;)", re.IGNORECASE | re.DOTALL)
+CURSOR_RE = re.compile(r"\bCURSOR\s+(\w+)\s*(?:\((?:[^()]|\([^()]*\))*\))?\s*IS\s+SELECT\b(?:\s+DISTINCT\b)?([^;]*?)\bFROM\b(.*?)(?=\bWHERE\b|\bGROUP\b|\bORDER\b|\bUNION\b|\bCONNECT\b|;)", re.IGNORECASE | re.DOTALL)
+FETCH_INTO_RE = re.compile(r"\bFETCH\s+(\w+)\s+INTO\b([^;]*);", re.IGNORECASE | re.DOTALL)
+FETCH_BULK_RE = re.compile(r"\bFETCH\s+(\w+)\s+BULK\s+COLLECT\s+INTO\b", re.IGNORECASE)
 COLUMN_ITEM_RE = re.compile(r"^(?:(\w+)\.)?(\w+)$")
 WRAPPER_RE = re.compile(r"^(?:NVL|TRIM|UPPER|LOWER|MAX|MIN|LTRIM|RTRIM)\s*\(\s*(?:(\w+)\.)?(\w+)\s*(?:,.*)?\)$", re.IGNORECASE | re.DOTALL)
 TARGET_RE = re.compile(r"^(?:(\w+)\.)?(\w+)$")
@@ -187,6 +190,78 @@ def _target_record(target: re.Match[str], records: dict, variables: dict[str, st
     return owners[0] if len(owners) == 1 else None
 
 
+class IntoSite(NamedTuple):
+    """Sentencia que copia columnas a destinos PL/SQL: un `SELECT ... INTO` o un `FETCH cursor INTO`."""
+
+    start: int          # posición de la sentencia, para saber en qué procedimiento está
+    filter_start: int   # dónde empieza el SELECT cuyo WHERE acota los valores
+    items: str          # lista de columnas del SELECT
+    targets: str        # lista de destinos del INTO
+    from_text: str      # cláusula FROM del SELECT
+    note: str           # aclaración para el mensaje (por ejemplo, el cursor del FETCH)
+
+
+def _pick_cursor(candidates: list[re.Match[str]], position: int, definitions: list, length: int) -> re.Match[str] | None:
+    """Declaración del cursor que usa un FETCH: la del mismo procedimiento o la única del cuerpo; None si hay duda."""
+    owner = next((d for d in definitions if d.start <= position <= (d.end if d.end != -1 else length)), None)
+    if owner:
+        within = [c for c in candidates if owner.start <= c.start() <= (owner.end if owner.end != -1 else length)]
+        if len(within) == 1:
+            return within[0]
+        if within:
+            return None
+    return candidates[0] if len(candidates) == 1 else None
+
+
+def _cursor_declarations(masked: str) -> dict[str, list[re.Match[str]]]:
+    """Declaraciones `CURSOR nombre [(...)] IS SELECT ...` por nombre (puede haber varias con el mismo nombre)."""
+    cursors: dict[str, list[re.Match[str]]] = {}
+    for declaration in CURSOR_RE.finditer(masked):
+        cursors.setdefault(declaration.group(1).upper(), []).append(declaration)
+    return cursors
+
+
+def find_unverifiable_fetches(body: str) -> list[str]:
+    """`FETCH` que el control de tamaños no puede comparar, para informarlos como "no verificable" y no darlos por buenos.
+
+    Motivos: `BULK COLLECT`, cursor que no se declara en este código (REF CURSOR, otro paquete o nombre repetido) y
+    cantidad de destinos distinta de la de columnas (un solo record, o `SELECT *`).
+    """
+    _, masked = mask_code(body)
+    definitions = find_definitions(masked)
+    cursors = _cursor_declarations(masked)
+    notes: set[str] = set()
+
+    def where(position: int) -> str:
+        owner = next((d for d in definitions if d.start <= position <= (d.end if d.end != -1 else len(masked))), None)
+        return owner.name if owner else "(cuerpo)"
+
+    for bulk in FETCH_BULK_RE.finditer(masked):
+        notes.add(f"{where(bulk.start())}: FETCH {bulk.group(1)} BULK COLLECT INTO; no se comparan colecciones")
+    for fetch in FETCH_INTO_RE.finditer(masked):
+        cursor = _pick_cursor(cursors.get(fetch.group(1).upper(), []), fetch.start(), definitions, len(masked))
+        if not cursor:
+            notes.add(f"{where(fetch.start())}: FETCH {fetch.group(1)} INTO; el cursor no se declara con CURSOR ... IS SELECT en este código (REF CURSOR, otro paquete o nombre repetido)")
+        elif len(_split_top_level(cursor.group(2))) != len(_split_top_level(fetch.group(2))):
+            notes.add(f"{where(fetch.start())}: FETCH {fetch.group(1)} INTO; la cantidad de destinos difiere de la de columnas (un record o SELECT *)")
+    return sorted(notes)
+
+
+def _into_sites(masked: str, definitions: list) -> list[IntoSite]:
+    """`SELECT ... INTO` y `FETCH cursor INTO` analizables.
+
+    Un FETCH solo se analiza si el cursor se declara en el mismo código con `CURSOR nombre [(...)] IS SELECT ...`. No se
+    analizan REF CURSOR (`OPEN ... FOR`), `BULK COLLECT` ni cursores declarados en otro paquete.
+    """
+    sites = [IntoSite(m.start(), m.start(), m.group(1), m.group(2), m.group(3), "") for m in SELECT_INTO_RE.finditer(masked)]
+    cursors = _cursor_declarations(masked)
+    for fetch in FETCH_INTO_RE.finditer(masked):
+        cursor = _pick_cursor(cursors.get(fetch.group(1).upper(), []), fetch.start(), definitions, len(masked))
+        if cursor:
+            sites.append(IntoSite(fetch.start(), cursor.start(), cursor.group(2), fetch.group(2), cursor.group(3), f", vía FETCH {fetch.group(1)}"))
+    return sites
+
+
 def find_mismatches(spec: str, body: str, sizes: dict[str, dict]) -> list[dict]:
     """Destinos de `SELECT ... INTO` más chicos que su columna, con los datos necesarios para informarlos o corregirlos.
 
@@ -200,15 +275,15 @@ def find_mismatches(spec: str, body: str, sizes: dict[str, dict]) -> list[dict]:
     fields = _field_lookup(records)
     mismatches: list[dict] = []
     definitions = find_definitions(masked)
-    for match in SELECT_INTO_RE.finditer(masked):
-        owner = next((d for d in definitions if d.start <= match.start() <= (d.end if d.end != -1 else len(masked))), None)
+    for site in _into_sites(masked, definitions):
+        owner = next((d for d in definitions if d.start <= site.start <= (d.end if d.end != -1 else len(masked))), None)
         scope = masked[owner.start:owner.end] if owner else ""
         locals_ = {name.upper(): parse_declared(kind) for name, kind in LOCAL_RE.findall(scope)}
         variables = _variable_records(scope, records)
-        items, targets = _split_top_level(match.group(1)), _split_top_level(match.group(2))
+        items, targets = _split_top_level(site.items), _split_top_level(site.targets)
         if len(items) != len(targets):
             continue
-        tables = _from_tables(match.group(3))
+        tables = _from_tables(site.from_text)
         for item, target in zip(items, targets):
             column = _column_of(item)
             target_match = TARGET_RE.match(target.strip())
@@ -222,8 +297,8 @@ def find_mismatches(spec: str, body: str, sizes: dict[str, dict]) -> list[dict]:
             if not reason:
                 continue
             where = owner.name if owner else "(cuerpo)"
-            text = f"{where}: {target.strip()} {reason} ({resolved[0]}.{column[1]})"
-            fixed = _fixed_by_filter(masked, match.start(), column[1])
+            text = f"{where}: {target.strip()} {reason} ({resolved[0]}.{column[1]}){site.note}"
+            fixed = _fixed_by_filter(masked, site.filter_start, column[1])
             if fixed:
                 text += "; la consulta fija la columna con '=', así que el valor cabe si el filtro cabe"
             mismatches.append({

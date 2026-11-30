@@ -1,0 +1,3 @@
+﻿# Dependencias de las fases que se conectan a Oracle (compilar, tamanos). El resto de la fabrica no las necesita.
+# Version exacta verificada con Python 3.14.2; instalar desde el repositorio institucional (JFrog).
+oracledb==4.0.2

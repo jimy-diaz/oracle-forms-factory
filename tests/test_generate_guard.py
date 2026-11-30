@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from factory.config import RunParams  # noqa: E402
 from factory.generate_guard import (  # noqa: E402
-    DIFF_FILE, RECORD_FILE, assembled_body, guard_manual_edits, manual_edits, record_generated, section_numbers, write_diff,
+    DIFF_FILE, RECORD_FILE, assembled_body, guard_manual_edits, manual_edit_report, manual_edits, record_generated, section_numbers, write_diff,
 )
 from factory.generate_phase import _assemble_body  # noqa: E402
 
@@ -107,6 +107,25 @@ class GenerateGuardTests(unittest.TestCase):
         self.assertEqual(set(record), {"fecha_utc", "pks_sha256", "pkb_sha256"})
         self.assertEqual(record_generated(self.params).name, RECORD_FILE)
 
+
+    def test_report_without_edits_has_no_files_and_no_diff(self) -> None:
+        record_generated(self.params)
+        report = manual_edit_report(self.params)
+        self.assertEqual((report["archivos"], report["diff"], report["agregadas"], report["quitadas"]), ([], None, 0, 0))
+        self.assertFalse(report["spec_sin_registro"])
+
+    def test_report_with_edited_body_counts_changed_lines_and_writes_the_diff(self) -> None:
+        record_generated(self.params)
+        self.edit_body()
+        report = manual_edit_report(self.params)
+        self.assertEqual(report["archivos"], ["PKG_X.pkb"])
+        self.assertEqual(report["diff"], self.out / DIFF_FILE)
+        self.assertEqual((report["agregadas"], report["quitadas"]), (1, 1))
+        self.assertTrue(report["diff"].is_file())
+
+    def test_report_without_record_flags_that_the_spec_cannot_be_checked(self) -> None:
+        (self.out / RECORD_FILE).unlink(missing_ok=True)
+        self.assertTrue(manual_edit_report(self.params)["spec_sin_registro"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,5 @@
 """Fase 0 (Localizar): arma el paquete de contexto que recibirán los agentes."""
+import json
 import re
 from pathlib import Path
 
@@ -57,10 +58,43 @@ def expand_call_graph(seeds: list[Unit], units: list[Unit]) -> list[Unit]:
     return pack
 
 
+class SeedError(ValueError):
+    """Ninguna semilla de contexto coincide con la forma: el paquete de contexto saldría vacío."""
+
+
+def seed_coverage(units: list[Unit], seeds: SemillasContexto) -> dict:
+    """Qué semillas coinciden con la forma y cuáles no, junto con lo que la forma sí tiene (para orientar la corrección)."""
+    form_triggers = {unit.name for unit in units if unit.kind == KIND_FORM_TRIGGER}
+    blocks = {unit.block for unit in units if unit.kind != KIND_PROGRAM_UNIT and unit.block}
+    items = {(unit.block, unit.item) for unit in units if unit.kind == KIND_ITEM_TRIGGER}
+    wanted = {"triggers_forma": set(seeds.triggers_forma), "bloques": set(seeds.bloques), "items": {f"{b}.{i}" for b, i in seeds.items}}
+    present = {"triggers_forma": form_triggers, "bloques": blocks, "items": {f"{b}.{i}" for b, i in items}}
+    return {
+        **{kind: {"coinciden": sorted(wanted[kind] & present[kind]), "sin_coincidencia": sorted(wanted[kind] - present[kind])} for kind in wanted},
+        "disponibles": {"triggers_forma": sorted(form_triggers), "bloques": sorted(blocks)},
+    }
+
+
+def pack_from_units(params: RunParams, units: list[Unit]) -> list[Unit]:
+    """Paquete de contexto (semillas + cierre de llamadas).
+
+    Raises:
+        SeedError: si ninguna semilla coincide, con las semillas esperadas y lo que la forma tiene.
+    """
+    seeds = select_seeds(units, params.semillas)
+    if not seeds:
+        coverage = seed_coverage(units, params.semillas)
+        raise SeedError(
+            f"Ninguna semilla de contexto coincide con {params.fmt_path.name}. Esperadas: bloques={sorted(params.semillas.bloques)}, "
+            f"triggers de forma={sorted(params.semillas.triggers_forma)}. La forma tiene bloques={coverage['disponibles']['bloques']} y "
+            f"triggers de forma={coverage['disponibles']['triggers_forma']}. Define las semillas de la forma en SEMILLAS_POR_FORMA (factory/config.py)."
+        )
+    return expand_call_graph(seeds, units)
+
+
 def build_pack(params: RunParams) -> list[Unit]:
     """Devuelve el paquete de contexto (semillas + cierre de llamadas) de la forma."""
-    units = index_fmt(params.fmt_path)
-    return expand_call_graph(select_seeds(units, params.semillas), units)
+    return pack_from_units(params, index_fmt(params.fmt_path))
 
 
 def unit_filename(position: int, unit: Unit) -> str:
@@ -115,7 +149,9 @@ def run_locate(params: RunParams) -> Path:
         Ruta de la carpeta 'sources' de la corrida.
     """
     sources_dir = params.run_dir / "sources"
-    written = write_pack(build_pack(params), sources_dir / "pack", params.fmt_path.name)
+    units = index_fmt(params.fmt_path)
+    written = write_pack(pack_from_units(params, units), sources_dir / "pack", params.fmt_path.name)
+    write_seed_report(params, units, sources_dir)
     (sources_dir / "pack_index.md").write_text(render_index(params, written), encoding="utf-8")
     if params.perfil == PERFIL_FUNCIONALIDADES:
         write_functionality_excerpts(params, sources_dir)
@@ -123,6 +159,17 @@ def run_locate(params: RunParams) -> Path:
         (sources_dir / "doc_excerpt.md").write_text(extract_doc_sections(params.doc_path), encoding="utf-8")
     copy_requirement(params)
     return sources_dir
+
+
+def write_seed_report(params: RunParams, units: list[Unit], sources_dir: Path) -> Path:
+    """Escribe `semillas.json` con las semillas que coincidieron y las que no, y avisa de las que no."""
+    coverage = seed_coverage(units, params.semillas)
+    target = sources_dir / "semillas.json"
+    target.write_text(json.dumps({"forma": params.forma, **coverage}, indent=1, ensure_ascii=False), encoding="utf-8")
+    missing = {kind: coverage[kind]["sin_coincidencia"] for kind in ("triggers_forma", "bloques", "items") if coverage[kind]["sin_coincidencia"]}
+    if missing:
+        print(f"[locate] semillas sin coincidencia en {params.fmt_path.name}: {missing} (detalle en {target})")
+    return target
 
 
 def copy_requirement(params: RunParams) -> None:

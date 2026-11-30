@@ -21,9 +21,13 @@ import re
 import sys
 from pathlib import Path
 
-FACTORY = Path(r"C:\Proyectos\Bolivar-SAI-apis\PoC_Factory")
-APIS = Path(r"C:\Proyectos\Bolivar-SAI-apis")
-SAI = Path(r"C:\Proyectos\Bolivar-SAI")
+# Las raices se derivan de la ubicacion de este archivo (<APIS>/PoC_Factory/.kiro/hooks), no de una maquina concreta.
+# Los proyectos protegidos son hermanos de PoC_Factory dentro de APIS; el repositorio SAI se busca junto a APIS.
+# Para otra disposicion, define FACTORY_HOOK_APIS_ROOT y/o FACTORY_HOOK_SAI_ROOT (rutas absolutas). Las variables solo
+# cambian donde estan las raices: nunca quitan un proyecto de la lista protegida.
+FACTORY = Path(__file__).resolve().parents[2]
+APIS = Path(os.environ.get("FACTORY_HOOK_APIS_ROOT") or FACTORY.parent)
+SAI = Path(os.environ.get("FACTORY_HOOK_SAI_ROOT") or APIS.parent / "Bolivar-SAI")
 WORKSPACE_ROOTS = (APIS, FACTORY, SAI)
 HOOKS_DIR = FACTORY / ".kiro" / "hooks"
 EXCEPTIONS_FILE = HOOKS_DIR / "excepciones.txt"
@@ -160,7 +164,8 @@ def main() -> int:
     try:
         payload = json.load(sys.stdin)
     except json.JSONDecodeError:
-        print("proteger_codigo_ajeno: no pude leer el evento; se permite", file=sys.stderr)
+        reason = "no pude leer el evento del hook, así que no puedo verificar la ruta o el comando; la persona decide"
+        print(json.dumps({"hookSpecificOutput": {"permissionDecision": "ask", "permissionDecisionReason": reason}}))
         return 0
     verdict, reason = decide(payload if isinstance(payload, dict) else {})
     if verdict == "deny":

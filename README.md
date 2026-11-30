@@ -59,7 +59,7 @@ Tres principios:
 
 ## Requisitos
 
-- Python 3.12 o superior. El pipeline usa solo la biblioteca estándar. Solo la fase `hojas` necesita paquetes externos (`openpyxl` para el `.xlsx`; las librerías de Google solo con `--publicar-sheets`), con versión fija en `requirements-sheets.txt`.
+- Python 3.12 o superior. El pipeline usa solo la biblioteca estándar. Solo la fase `hojas` necesita paquetes externos (`openpyxl` para el `.xlsx`; las librerías de Google solo con `--publicar-sheets`), con versión fija en `requirements-sheets.txt`. Las fases que se conectan a Oracle (`compilar`, `tamanos`) necesitan `oracledb`: `pip install -r requirements-oracle.txt`; el resto, incluida la suite de pruebas, corre sin él.
 - `kiro-cli` con sesión iniciada (`kiro-cli login`). Los agentes locales están en `.kiro/agents/` y solo tienen `fs_read`, `fs_write`, `grep` y `glob`.
 - Acceso de lectura a:
   - el `.fmt` limpio y la documentación funcional de la forma (`FORMS_ROOT` en `factory/config.py`);
@@ -105,7 +105,7 @@ Todos los artefactos quedan en `runs/<FORMA>__<PAQUETE>/`, que está en `.gitign
 
 | Fase | Quién | Entrada | Artefactos | Exige |
 |---|---|---|---|---|
-| `locate` | Código | `.fmt`, documentación, requerimiento | `sources/pack_index.md`, `sources/pack/*.pl`, `sources/doc_excerpt.md`, `sources/requerimiento.md` | — |
+| `locate` | Código | `.fmt`, documentación, requerimiento | `sources/pack_index.md`, `sources/pack/*.pl`, `sources/semillas.json`, `sources/doc_excerpt.md`, `sources/requerimiento.md`. Se detiene si ninguna semilla de contexto coincide con la forma | — |
 | `extract` | Agentes `factory-extract`, `factory-extract-func`, `factory-extract-req` | `sources/` | `rules_raw_forma.json`, `rules_raw_req.json`, `rules_raw.json` | `locate` |
 | `classify` | Agente `factory-classify` (en lotes paralelos si el perfil es `funcionalidades` y hay más de 120 reglas) | `rules_raw.json`, `ajustes_aprobador.json` | `classification.json`, `rules.json`, `rules.md`; con lotes, `classification_lote_N.json` y, si aplica, `classification_avisos.md` | `extract` |
 | `recall` | Código | `rules.json` | `recall.md` | `classify` |
@@ -113,7 +113,7 @@ Todos los artefactos quedan en `runs/<FORMA>__<PAQUETE>/`, que está en `.gitign
 | `design` | Agentes `factory-design`, `factory-design-func` | `rules.json`, `decisiones_aprobador.md`, `db_dictionary.json`, `objetos_bd.json` | `design.json`, `design.md` | Gate 1 vigente, `db_dictionary.json` y `objetos_bd.json` (salvo `--sin-bd`) |
 | **Gate 2** | Persona | `design.json` | `gate2.approved.json` | `design`, y sin columnas inexistentes en el diseño (salvo `--aceptar-hallazgos`) |
 | `generate` | Agente `factory-generate` | `design.json`, `briefs/`, `db_tamanos.json` (si existe) | `output/*.pks`, `output/*.pkb`, `output/parts/`, `output/ajustes_tamano.json`. Al ensamblar, los campos de texto de records privados del cuerpo (`T_CONTEXTO`) más cortos que la columna que reciben se declaran con `TABLA.COLUMNA%TYPE`; los tipos públicos de la especificación no se tocan. Sin `db_tamanos.json` avisa y no ajusta. `SAI_MAX_PARALELO` baja las llamadas simultáneas | Gates 1 y 2 vigentes |
-| `verify` | Código | `output/`, `design.json`, `db_dictionary.json` | `report.md` | `generate` |
+| `verify` | Código | `output/`, `design.json`, `db_dictionary.json` | `report.md`. Además de los hallazgos, trae "Ediciones manuales (no bloquean)" si el `.pkb` o el `.pks` se editaron a mano, y "No verificable" con lo que no se pudo comprobar (rutinas sin firma en el diccionario o por DB link, constantes con expresiones, `FETCH` no comparables); eso no cuenta como aprobado | `generate` |
 | `objetos_bd` | Código | `.fmt`, repositorio de la base, `db_dictionary.json`, `design.json` (si existe), `objetos_bd_resultados.json` (si existe) | `objetos_bd.json`, `OBJETOS_BD.md`, `objetos_bd_pendientes.json`, `objetos_bd_consultas.json` | — |
 | `objetos_resumen` | Agente `factory-objects` | `objetos_bd.json` y el código de los objetos | `objetos_bd_resumen.json`, `objetos_bd_reglas_propuestas.json`, `OBJETOS_BD.md` con el resumen y el índice de reglas implícitas (título corto de cada una), `DETALLE_OBJETOS_BD.md` con una ficha por objeto y por regla, `objetos_bd_codigo/` | `objetos_bd` |
 | `titulos` | Agente `factory-titles` | `rules.json`, `objetos_bd_resumen.json` (si existe) | `reglas_titulos.json` (un título por regla, apunta a 90 caracteres y rechaza más de 100; regla implícita `OBJ-nnn` y objeto), `reglas_titulos.huellas.json`, y regenera `REGLAS_CONSOLIDADAS.md`, `DETALLE_REGLAS.md`, `OBJETOS_BD.md` y `DETALLE_OBJETOS_BD.md` | `classify`; `objetos_resumen` para objetos |
@@ -127,7 +127,7 @@ Todos los artefactos quedan en `runs/<FORMA>__<PAQUETE>/`, que está en `.gitign
 | `resumen` | Código | Artefactos de la corrida | `RESUMEN_CORRIDA.md`, `PREGUNTAS_NEGOCIO.md` | — |
 | `tablero` | Código | Todas las corridas de `runs/` | `runs/TABLERO.html`, y de cada corrida `preguntas_negocio.json`, `PREGUNTAS_NEGOCIO.md` y `RESUMEN_CORRIDA.md` | — |
 
-`preguntas` y `tablero` no usan agentes. El tablero es un HTML sin dependencias: se abre con doble clic. Tiene barra lateral de navegación (se pliega con el botón del encabezado), un bloque de bienvenida en el Resumen con las cifras globales e iconos SVG incrustados. Reúne las decisiones abiertas del diseño, los `-- PENDIENTE` del código y las reglas implícitas de triggers, con responsable (negocio, arquitectura, dba u otros) y prioridad sugeridos por palabras clave. Los cambios se guardan en el navegador; la pestaña Exportar descarga `preguntas_respuestas.json`, que se copia a la carpeta de la corrida y se reaplica en la siguiente ejecución. En el detalle de una corrida, cada tarjeta de indicadores abre en la vista previa el documento que lo respalda, ya en la sección correspondiente (o la pestaña Objetos de BD filtrada). Las medidas se calculan de los artefactos, y la estimación usa minutos por tipo de pregunta que son un supuesto editable.
+`preguntas` y `tablero` no usan agentes. `--fase tablero` se puede ejecutar sin `--forma`, `--alcance` ni `--paquete` (`python orchestrator.py --fase tablero`): usa todas las corridas de `runs/`, funciona aunque `runs/` no exista o esté vacía, y una corrida que no se pueda leer (JSON dañado) se lista en el Resumen como "Corridas que no se pudieron leer" sin impedir el resto. El tablero es un HTML sin dependencias: se abre con doble clic. Tiene barra lateral de navegación (se pliega con el botón del encabezado), un bloque de bienvenida en el Resumen con las cifras globales e iconos SVG incrustados. Reúne las decisiones abiertas del diseño, los `-- PENDIENTE` del código y las reglas implícitas de triggers, con responsable (negocio, arquitectura, dba u otros) y prioridad sugeridos por palabras clave. Los cambios se guardan en el navegador; la pestaña Exportar descarga `preguntas_respuestas.json`, que se copia a la carpeta de la corrida y se reaplica en la siguiente ejecución. En el detalle de una corrida, cada tarjeta de indicadores abre en la vista previa el documento que lo respalda, ya en la sección correspondiente (o la pestaña Objetos de BD filtrada). Las medidas se calculan de los artefactos, y la estimación usa minutos por tipo de pregunta que son un supuesto editable.
 
 ### Compartir las reglas en Google Sheets (`hojas`)
 
@@ -213,7 +213,8 @@ factory/
   briefs.py                  Resúmenes autocontenidos por fase y sección
   generate_phase.py          Fase generate (paralelo, hasta 6 llamadas)
   verify_phase.py            Controles sin LLM
-  db_check.py                Comparación de columnas y rutinas contra el diccionario
+  db_check.py                Comparación de columnas, rutinas y firmas (nombres y modos de parámetros) contra el diccionario
+  constant_lengths.py        Control "Longitud de constantes" de verify (literales, ||, q'[...]', CHAR/BYTE)
   db_probe.py                Sondeo de consultas (probes.json)
   db_dictionary.py           Diccionario de la base
   form_db_scan.py            Escaneo determinista de operaciones DML de la forma
@@ -246,7 +247,7 @@ factory/
   questions_doc.py          PREGUNTAS_NEGOCIO.md
   implicit_priority.py      Puntaje y prioridad de las reglas implícitas (PRIORIZACION_REGLAS_IMPLICITAS.md, fase preguntas)
   compile_phase.py          Fase compilar: verifica o crea el paquete en el esquema de desarrollo (solo objetos nuevos) y lee sus errores
-  field_sizes.py            Fase tamanos y control "Tamaño de campos" de verify (destinos de SELECT INTO contra el tamaño real de la columna)
+  field_sizes.py            Fase tamanos y control "Tamaño de campos" de verify (destinos de SELECT INTO y FETCH contra el tamaño real de la columna)
   body_assembly.py          Sube al inicio del cuerpo las constantes y variables que las secciones 2 a 7 declaran después de procedimientos
   test_scenario.py          Escenario de datos y fase ejecutar_pruebas (solo lectura, con ROLLBACK)
   test_cases.py             Fase pruebas: casos de prueba derivados de las reglas y esqueleto utPLSQL
@@ -277,7 +278,7 @@ Las rutas viven en `factory/config.py`. Los valores por defecto son absolutos de
 | `DB_REPO_ROOT` | `SAI_DB_REPO`, o el directorio padre de `PACKAGES_ROOT` | Código fuente de la base para `objetos_bd` |
 | `SCHEMA` | `ADMSISA` | Esquema de las consultas del diccionario |
 
-Las semillas de contexto (bloques y triggers que siempre entran al paquete de contexto) están en `SEMILLAS_POR_PERFIL` y `SEMILLAS_POR_FORMA`. Una forma nueva sin entrada propia usa las del perfil, que están escritas para otras formas: revisa que los bloques de negocio coincidan antes de extraer.
+Las semillas de contexto (bloques y triggers que siempre entran al paquete de contexto) están en `SEMILLAS_POR_PERFIL` y `SEMILLAS_POR_FORMA`. `locate` escribe `sources/semillas.json` con las que coincidieron y las que no, y avisa de las que no. Una forma nueva sin entrada propia usa las del perfil, que están escritas para otras formas: revisa que los bloques de negocio coincidan antes de extraer.
 
 Los nombres de paquete son parte de la carpeta de la corrida (`forma__paquete`). Cámbialos antes de aprobar el Gate 1.
 

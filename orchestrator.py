@@ -17,7 +17,7 @@ python orchestrator.py ... --fase preguntas                             # regist
     python orchestrator.py ... --fase ejecutar_pruebas                      # corre en dev los caminos felices de solo lectura (escenario_pruebas.json), siempre con ROLLBACK
     python orchestrator.py ... --fase compilar [--confirmar-compilar HOST] [--reemplazar]  # verifica (o compila) en el esquema de desarrollo
     python orchestrator.py ... --fase tamanos                               # tipo y longitud de las columnas del diccionario (solo SELECT), para verify
-    python orchestrator.py ... --fase tablero                               # runs/TABLERO.html con las medidas de todas las corridas
+    python orchestrator.py ... --fase tablero                               # runs/TABLERO.html con las medidas de todas las corridas (puede ir sin --forma, --alcance ni --paquete)
     python orchestrator.py ... --fase resumen                               # RESUMEN_CORRIDA.md: el detalle de la corrida en markdown
     python orchestrator.py ... --fase hojas                                 # runs/<corrida>/exportacion/REGLAS_<paquete>_<fecha>.xlsx: pestañas Resumen y Completo para Google Sheets (sin LLM); con --publicar-sheets además crea la hoja en Google Sheets (OAuth)
 """
@@ -30,7 +30,7 @@ from factory.compile_phase import CompileError, run_compile
 from factory.field_sizes import run_sizes
 from factory.config import NOVEDADES_VALIDAS, PERFIL_FUNCIONALIDADES, RunParams
 from factory.context_builder import run_locate
-from factory.dashboard_phase import run_dashboard, run_summary
+from factory.dashboard_phase import run_dashboard, run_dashboard_all, run_summary
 from factory.db_dictionary import run_dictionary
 from factory.db_probe import run_probe_export
 from factory.design_check import check_design
@@ -88,12 +88,12 @@ ACCIONES = {
 def parse_args(argv: list[str]) -> argparse.Namespace:
     """Define y lee los argumentos de línea de comandos."""
     parser = argparse.ArgumentParser(description="Fábrica de reglas: Oracle Forms -> paquete PL/SQL")
-    parser.add_argument("--forma", required=True, help="Nombre del módulo, p.ej. ARGSTROADCNAL_M")
+    parser.add_argument("--forma", help="Nombre del módulo, p.ej. ARGSTROADCNAL_M")
     parser.add_argument(
-        "--alcance", "--novedades", dest="alcance", required=True,
+        "--alcance", "--novedades", dest="alcance",
         help="Lista separada por comas: novedades (AC,TS) o funcionalidades del documento (F9,F10)",
     )
-    parser.add_argument("--paquete", required=True, help="Paquete objetivo, p.ej. PKG_NVDDES_SLCTDES")
+    parser.add_argument("--paquete", help="Paquete objetivo, p.ej. PKG_NVDDES_SLCTDES")
     parser.add_argument("--requerimiento", help="Archivo de texto con el requerimiento (HU), opcional")
     fases = (*FASES_SECUENCIA, *FASES_SUELTAS, *FASES_APROBACION, "todas")
     parser.add_argument("--fase", default="todas", choices=fases)
@@ -107,7 +107,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--reemplazar", action="store_true", help="Fase compilar: reemplaza un paquete que ya existe (se respalda antes)")
     parser.add_argument("--publicar-sheets", action="store_true", help="Fase hojas: además del .xlsx, crea una hoja nueva en Google Sheets con tu usuario (OAuth; ver README)")
     parser.add_argument("--aceptar-hallazgos", default="", metavar="MOTIVO", help="Aprueba el Gate 2 pese a columnas inexistentes en el diseño; el motivo queda en el registro")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    missing = [f"--{name}" for name in ("forma", "alcance", "paquete") if not getattr(args, name)]
+    if missing and not (args.fase == "tablero" and len(missing) == 3):  # el tablero es de todas las corridas: no necesita ninguna
+        parser.error(f"faltan argumentos: {', '.join(missing)}")
+    return args
 
 
 def build_params(args: argparse.Namespace) -> RunParams:
@@ -157,6 +161,9 @@ def _resolve_requirement(value: str | None) -> Path | None:
 def main(argv: list[str]) -> int:
     """Punto de entrada; devuelve el código de salida del proceso."""
     args = parse_args(argv)
+    if args.fase == "tablero" and not args.forma:
+        print(f"[tablero] -> {run_dashboard_all()}")
+        return 0
     params = build_params(args)
     if args.fase in FASES_APROBACION:
         return _approve(params, FASES_APROBACION[args.fase], args.aprobador, args.aceptar_hallazgos)

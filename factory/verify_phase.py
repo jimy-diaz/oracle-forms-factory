@@ -5,13 +5,15 @@ from pathlib import Path
 
 from factory.body_assembly import late_declarations
 from factory.briefs import sibling_packages
-from factory.field_sizes import SIZES_FILE, check_field_sizes, find_narrowing_copies, load_sizes
+from factory.constant_lengths import check_constant_lengths
+from factory.field_sizes import SIZES_FILE, check_field_sizes, find_narrowing_copies, find_unverifiable_fetches, load_sizes
 from factory.config import PERFIL_FUNCIONALIDADES, RunParams
-from factory.db_check import check_database, load_dictionary
+from factory.db_check import NOT_VERIFIABLE, check_database, load_dictionary
 from factory.db_probe import probe_findings
 from factory.design_schema import load_json_object
 from factory.doc_tables import editable_database_columns
 from factory.form_indexer import KIND_PROGRAM_UNIT, index_fmt
+from factory.generate_guard import manual_edit_report
 from factory.generate_phase import body_path, spec_path
 from factory.objects_checks import check_objects
 from factory.plsql_scan import Definition, block_text, count_sql_statements, find_definitions, rn_tags
@@ -46,6 +48,10 @@ def run_verify(params: RunParams) -> Path:
         size_findings = size_findings + [f"Copia a un campo más corto: {item}" for item in find_narrowing_copies(spec, body, sizes)]
     if sizes is None:
         size_warnings = [f"Tamaño de campos NO verificado: falta {SIZES_FILE} (ejecuta la fase tamanos)"]
+    constant_findings, unverifiable = check_constant_lengths(spec, body)
+    unverifiable = [f"Longitud de constantes: {item}" for item in unverifiable]
+    if sizes is not None:
+        unverifiable += [f"Tama{chr(241)}o de campos: {item}" for item in find_unverifiable_fetches(body)]
     findings = {
         "Estructura": _check_structure(design, spec, body),
         "Dependencias": _check_dependencies(params, body),
@@ -54,7 +60,7 @@ def run_verify(params: RunParams) -> Path:
         "Trazabilidad": _check_traceability(design, rules, body),
         "Granularidad": _check_granularity(design, body),
         "Orden de definición": _check_order(design, body),
-        "Longitud de constantes": _check_constant_lengths(spec, body),
+        "Longitud de constantes": constant_findings,
         "Orden de declaración": [f"{name} se declara después del primer procedimiento (Oracle exige declarar antes)" for name in late_declarations(body)],
         "Tamaño de campos": size_findings,
         "Transacción": _check_commits(design, body),
@@ -62,7 +68,8 @@ def run_verify(params: RunParams) -> Path:
     }
     if params.perfil == PERFIL_FUNCIONALIDADES:
         findings["Llamadas a paquetes hermanos"] = check_sibling_calls(params, body)
-    database_errors, database_warnings = _check_database(params, body)
+    database_errors, database_warnings, database_unverifiable = _check_database(params, body)
+    unverifiable += database_unverifiable
     if database_errors is not None:
         findings["Existencia en base de datos"] = database_errors
     object_errors, object_warnings = check_objects(params, design, rules, body, updated_columns)
@@ -73,9 +80,11 @@ def run_verify(params: RunParams) -> Path:
         findings["Sondeo de consultas en la base"] = probe_errors
     database_warnings += probe_warnings + object_warnings + [f"Tamaño de campos (aviso): {item}" for item in size_warnings if "NO verificado" not in item]
     database_warnings += [item for item in size_warnings if "NO verificado" in item]
+    manual_notes, manual_unverifiable = _manual_edit_notes(params)
+    unverifiable += manual_unverifiable
     report = params.run_dir / FILE_REPORT
     report.write_text(
-        _render_report(params, design, findings, _length_warnings(body) + database_warnings), encoding="utf-8"
+        _render_report(params, design, findings, _length_warnings(body) + database_warnings, unverifiable, manual_notes), encoding="utf-8"
     )
     blocking = sum(len(items) for items in findings.values())
     if blocking:
@@ -316,20 +325,6 @@ def _check_granularity(design: dict, body: str) -> list[str]:
     return findings
 
 
-CONSTANT_RE = re.compile(r"^\s*(\w+)\s+(?:CONSTANT\s+)?VARCHAR2\((\d+)(?:\s+(?:BYTE|CHAR))?\)\s*:=\s*'((?:[^']|'')*)'", re.MULTILINE | re.IGNORECASE)
-
-
-def _check_constant_lengths(spec: str, body: str) -> list[str]:
-    """Un literal más largo que su VARCHAR2(n) hace fallar el paquete al instanciarse (ORA-06502), aunque compile."""
-    findings = []
-    for text in (spec, body):
-        for name, size, literal in CONSTANT_RE.findall(text):
-            length = len(literal.replace("''", "'").encode("utf-8"))
-            if length > int(size):
-                findings.append(f"{name}: el literal mide {length} y se declara VARCHAR2({size})")
-    return findings
-
-
 def _check_order(design: dict, body: str) -> list[str]:
     """Un procedimiento privado debe definirse antes de quien lo llama (PL/SQL no admite uso adelantado)."""
     position = {d.name: d.start for d in find_definitions(body)}
@@ -383,14 +378,33 @@ def _code_only(text: str) -> str:
     return re.sub(r"'(?:[^']|'')*'", "''", text)
 
 
-def _check_database(params: RunParams, body: str) -> tuple[list[str] | None, list[str]]:
-    """Contraste con el diccionario de la base (db_dictionary.json). Devuelve (errores o None si no hay diccionario, avisos)."""
+def _check_database(params: RunParams, body: str) -> tuple[list[str] | None, list[str], list[str]]:
+    """Contraste con el diccionario de la base (db_dictionary.json).
+
+    Returns:
+        (errores o None si no hay diccionario, avisos, comprobaciones no verificables).
+    """
     path = params.run_dir / DICTIONARY_FILE
     if not path.exists():
-        return None, [f"Existencia en base de datos NO verificada: falta {DICTIONARY_FILE} (se obtiene con el MCP de Oracle)"]
-    findings = check_database(_code_only(body).upper(), load_dictionary(path))
-    return [f for f in findings if not f.startswith("AVISO")], [f for f in findings if f.startswith("AVISO")]
+        return None, [f"Existencia en base de datos NO verificada: falta {DICTIONARY_FILE} (se obtiene con el MCP de Oracle)"], []
+    skip = frozenset({params.paquete, *sibling_packages(params)})  # estos paquetes se contrastan por otro camino
+    findings = check_database(_code_only(body).upper(), load_dictionary(path), skip)
+    errors = [f for f in findings if not f.startswith(("AVISO", NOT_VERIFIABLE))]
+    return errors, [f for f in findings if f.startswith("AVISO")], [f.removeprefix(NOT_VERIFIABLE) for f in findings if f.startswith(NOT_VERIFIABLE)]
 
+
+def _manual_edit_notes(params: RunParams) -> tuple[list[str], list[str]]:
+    """Ediciones manuales de output/ para el reporte: (notas informativas, comprobaciones no verificables)."""
+    report = manual_edit_report(params)
+    notes = []
+    for name in report["archivos"]:
+        counts = f": {report['agregadas']} líneas agregadas y {report['quitadas']} quitadas respecto de lo generado" if name.endswith(".pkb") and report["diff"] else ""
+        notes.append(f"{name} tiene correcciones hechas a mano{counts}")
+    if notes:
+        where = f" El diff está en {report['diff']}." if report["diff"] else ""
+        notes.append(f"Esas correcciones no están en el diseño ni en las partes de output/parts: `generate` las perdería.{where} Llévalas al diseño o a decisiones_aprobador.md, o confirma con --sobrescribir-manual (se respalda antes)")
+    unverifiable = ["Ediciones manuales del .pks: falta output/generado.json, así que no se puede saber si se editó"] if report["spec_sin_registro"] else []
+    return notes, unverifiable
 
 def _length_warnings(body: str) -> list[str]:
     """Advertencias (no bloquean): procedimientos más largos que el máximo orientativo de las convenciones."""
@@ -413,8 +427,10 @@ def _compilation_status(params: RunParams) -> str:
     return f"{state} ({result.get('fecha', '')[:10]}, host {result.get('host')})"
 
 
-def _render_report(params: RunParams, design: dict, findings: dict[str, list[str]], warnings: list[str]) -> str:
+def _render_report(params: RunParams, design: dict, findings: dict[str, list[str]], warnings: list[str],
+                   unverifiable: list[str] | None = None, manual_notes: list[str] | None = None) -> str:
     """Genera el reporte en markdown."""
+    unverifiable = sorted(set(unverifiable or []))  # la fila y la sección cuentan lo mismo
     total = sum(len(items) for items in findings.values())
     lines = [
         f"# Reporte de verificación: {params.paquete}\n",
@@ -422,10 +438,16 @@ def _render_report(params: RunParams, design: dict, findings: dict[str, list[str
         "| Comprobación | Hallazgos | Estado |", "|---|---|---|",
     ]
     lines += [f"| {name} | {len(items)} | {'OK' if not items else 'FALLA'} |" for name, items in findings.items()]
+    if unverifiable:
+        lines += [f"| No verificable | {len(unverifiable)} | NO VERIFICADO (ver sección al final) |"]
     lines += [f"| Compilación en Oracle | - | {_compilation_status(params)} |", ""]
     if warnings:
         lines += ["## Advertencias (no bloquean)\n"] + [f"- {item}" for item in warnings] + [""]
     for name, items in findings.items():
         if items:
             lines += [f"## {name}\n"] + [f"- {item}" for item in items] + [""]
+    if manual_notes:
+        lines += ["## Ediciones manuales (no bloquean)\n"] + [f"- {item}" for item in manual_notes] + [""]
+    if unverifiable:
+        lines += ["## No verificable\n", "El análisis no pudo comprobar esto; no cuenta como aprobado.\n"] + [f"- {item}" for item in unverifiable] + [""]
     return "\n".join(lines) + "\n"
