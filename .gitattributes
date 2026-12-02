@@ -1,3 +1,5 @@
 # Las corridas se guardan y se restauran byte a byte: los gates (sha256 de rules.json y design.json), la caché de pasos
 # (.cache.json) y output/generado.json dependen del contenido exacto. Una conversión de fin de línea los invalidaría.
 runs/** -text
+# Los prompts de los agentes entran en el hash de la caché de pasos: con otro fin de línea todo se regeneraría con el agente.
+agents/** -text
