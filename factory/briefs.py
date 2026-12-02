@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from factory.brief_snippets import Citation, Snippet, brief_mode, build_snippet, read_fmt_lines, rule_citations
 from factory.config import FACTORY_ROOT, PERFIL_FUNCIONALIDADES, SCHEMA, RunParams
 from factory.objects_doc import render_effects_brief
 from factory.objects_phase import OBJECTS_FILE
@@ -28,6 +29,7 @@ class PackUnit:
     line_end: int
     label: str
     text: str
+    file_name: str = ""
 
 
 def load_pack(params: RunParams) -> list[PackUnit]:
@@ -37,7 +39,7 @@ def load_pack(params: RunParams) -> list[PackUnit]:
         text = path.read_text(encoding="utf-8")
         match = PACK_HEADER_RE.match(text.splitlines()[0])
         if match:
-            units.append(PackUnit(int(match.group(1)), int(match.group(2)), match.group(3), text))
+            units.append(PackUnit(int(match.group(1)), int(match.group(2)), match.group(3), text, path.name))
     return units
 
 
@@ -280,17 +282,40 @@ def _relevant_decisions(design: dict, rule_ids: list[str]) -> list[str]:
     ]
 
 
-def _source_snippets(params: RunParams, section_rules: list[dict]) -> list[str]:
-    """Unidades de código de la forma que se solapan con las fuentes citadas por las reglas."""
+def cited_units(params: RunParams, section_rules: list[dict]) -> list[tuple[PackUnit, list[Citation]]]:
+    """Unidades de código de la forma que se solapan con las fuentes citadas por las reglas, con las citas de cada regla."""
     pack = load_pack(params)
-    selected: dict[str, PackUnit] = {}
+    selected: dict[str, tuple[PackUnit, list[Citation]]] = {}
     for rule in section_rules:
-        for start, end in FUENTE_RANGE_RE.findall(rule["fuente"]):
+        ranges = [(int(start), int(end)) for start, end in FUENTE_RANGE_RE.findall(rule["fuente"])]
+        for citation in rule_citations(rule, ranges):
             for unit in pack:
-                overlaps = unit.line_start <= int(end) and unit.line_end >= int(start)
+                overlaps = unit.line_start <= citation.end and unit.line_end >= citation.start
                 if overlaps and unit.label not in FUENTES_EXCLUIDAS:
-                    selected[unit.label] = unit
-    return [f"```plsql\n{unit.text}\n```\n" for unit in selected.values()] or ["(ninguno)"]
+                    selected.setdefault(unit.label, (unit, []))[1].append(citation)
+    return list(selected.values())
+
+
+def source_snippets(params: RunParams, section_rules: list[dict], mode: str | None = None) -> list[Snippet]:
+    """Código citado por las reglas de la sección, completo o recortado según el modo (`SAI_BRIEF_CODIGO`)."""
+    mode = mode or brief_mode()
+    fmt_lines = read_fmt_lines(params.fmt_path) if mode == "compacto" else None
+    return [
+        build_snippet(unit.label, unit.text, unit.file_name, (unit.line_start, unit.line_end), cited, fmt_lines, mode)
+        for unit, cited in cited_units(params, section_rules)
+    ]
+
+
+def _source_snippets(params: RunParams, section_rules: list[dict]) -> list[str]:
+    """Bloques de código para el brief; con recorte, avisa dónde leer lo omitido."""
+    snippets = source_snippets(params, section_rules)
+    if not snippets:
+        return ["(ninguno)"]
+    note = []
+    if any(not s.complete for s in snippets):
+        note = ["De las unidades largas se incluyen la cabecera y las líneas citadas por las reglas con su contexto. "
+                "Lo omitido está marcado con `-- ...` y el archivo de `sources/pack/` donde leerlo si una regla lo necesita.\n"]
+    return note + [f"```plsql\n{s.text}\n```\n" for s in snippets]
 
 
 def _write(params: RunParams, name: str, lines: list[str]) -> Path:

@@ -183,11 +183,18 @@ def _is_qualified_call(code: str, start: int, end: int) -> bool:
 
 
 def _is_record_field(code: str, position: int) -> bool:
-    """True si el identificador es campo de un record (P_CTX.X, V_REG.X) y no columna con alias."""
+    """True si el identificador es campo de un record (P_CTX.X, V_REG.X, P_CTX.CONSULTA.X) y no columna con alias.
+
+    Se mira el primer nombre de la cadena con puntos: en `P_CTX.CONSULTA.X` el campo es de un record anidado aunque
+    `CONSULTA` no tenga prefijo de variable.
+    """
     if position == 0 or code[position - 1] != ".":
         return False
-    qualifier = re.search(r"([A-Z][A-Z0-9_$]*)\s*$", code[: position - 1])
-    return bool(qualifier) and (qualifier.group(1).startswith(("P_", "V_")) or qualifier.group(1).endswith("CTX"))
+    qualifier = re.search(r"([A-Z][A-Z0-9_$]*)((?:\.[A-Z][A-Z0-9_$]*)*)\s*$", code[: position - 1])
+    if not qualifier:
+        return False
+    first = qualifier.group(1)
+    return first.startswith(("P_", "V_")) or first.endswith("CTX")
 
 
 def _suggest(token: str, table: str, dictionary: Dictionary) -> str:

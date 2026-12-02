@@ -14,8 +14,9 @@ Uso:
     python orchestrator.py ... --fase titulos                              # agente: títulos cortos de reglas, reglas implícitas y objetos (incremental)
 python orchestrator.py ... --fase preguntas                             # registro unificado de preguntas abiertas (sin LLM)
     python orchestrator.py ... --fase pruebas                               # casos de prueba derivados de las reglas + esqueleto utPLSQL (sin LLM)
-    python orchestrator.py ... --fase ejecutar_pruebas                      # corre en dev los caminos felices de solo lectura (escenario_pruebas.json), siempre con ROLLBACK
+    python orchestrator.py ... --fase ejecutar_pruebas                      # corre en dev los casos por regla de escenario_pruebas.json, ROLLBACK por caso y vigilancia de escritura
     python orchestrator.py ... --fase compilar [--confirmar-compilar HOST] [--reemplazar]  # verifica (o compila) en el esquema de desarrollo
+    python orchestrator.py ... --fase trazabilidad                          # TRAZABILIDAD.md: objetos de la forma usados, descartados y sin cubrir en el paquete (sin LLM)
     python orchestrator.py ... --fase tamanos                               # tipo y longitud de las columnas del diccionario (solo SELECT), para verify
     python orchestrator.py ... --fase tablero                               # runs/TABLERO.html con las medidas de todas las corridas (puede ir sin --forma, --alcance ni --paquete)
     python orchestrator.py ... --fase resumen                               # RESUMEN_CORRIDA.md: el detalle de la corrida en markdown
@@ -28,6 +29,7 @@ from pathlib import Path
 from factory.agent_runner import AgentError
 from factory.compile_phase import CompileError, run_compile
 from factory.field_sizes import run_sizes
+from factory.traceability_phase import run_traceability
 from factory.config import NOVEDADES_VALIDAS, PERFIL_FUNCIONALIDADES, RunParams
 from factory.context_builder import run_locate
 from factory.dashboard_phase import run_dashboard, run_dashboard_all, run_summary
@@ -57,7 +59,7 @@ from factory.verify_phase import run_verify
 
 FASES_SECUENCIA = ("locate", "extract", "classify", "recall")
 FASES_APROBACION = {"aprobar": "gate1", "aprobar-diseno": "gate2"}
-FASES_SUELTAS = ("design", "generate", "verify", "sondeo", "documentar", "diccionario", "inventario", "reglas", "objetos_bd", "objetos_resumen", "titulos", "preguntas", "pruebas", "ejecutar_pruebas", "compilar", "tamanos", "tablero", "resumen", "hojas")
+FASES_SUELTAS = ("design", "generate", "verify", "sondeo", "documentar", "diccionario", "inventario", "reglas", "objetos_bd", "objetos_resumen", "titulos", "preguntas", "pruebas", "ejecutar_pruebas", "compilar", "tamanos", "trazabilidad", "tablero", "resumen", "hojas")
 ACCIONES = {
     "locate": run_locate,
     "extract": run_extract,
@@ -79,6 +81,7 @@ ACCIONES = {
     "ejecutar_pruebas": run_scenario_phase,
     "compilar": run_compile,
     "tamanos": run_sizes,
+    "trazabilidad": run_traceability,
     "tablero": run_dashboard,
     "resumen": run_summary,
     "hojas": run_sheets_export,

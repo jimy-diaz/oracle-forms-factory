@@ -51,8 +51,8 @@ class TestCases(unittest.TestCase):
         spec, body = render_utplsql("PKG_X", cases, PROCEDURES)
         self.assertIn("--%disabled", spec)
         self.assertIn("PROCEDURE t_0001;", spec)
-        self.assertIn("PKG_X.PRC_INGRESAR(P_ENTRADA => l_entrada, P_RESULTADO => l_resultado);", body)
-        self.assertNotIn("P_CONFIRMAR", body)
+        self.assertIn("PKG_X.PRC_INGRESAR(P_ENTRADA => l_entrada, P_CONFIRMAR => FALSE, P_RESULTADO => l_resultado);", body)
+        self.assertNotIn("P_CONFIRMAR => TRUE", body)
 
 
 class TestImplicitPriority(unittest.TestCase):

@@ -59,6 +59,14 @@ class TestAliasedColumns(unittest.TestCase):
         code = "BEGIN P_CTX.ASN_LO_QUE_SEA := 1; END;"
         self.assertEqual([i for i in check_database(code, DICTIONARY) if not i.startswith("AVISO")], [])
 
+    def test_given_nested_record_field_with_table_prefix_when_checking_then_ignored(self) -> None:
+        code = "BEGIN P_CTX.CONSULTA.PRC_INVENTADA := P_CTX.PRC_INVENTADA; END;"
+        self.assertEqual([i for i in check_database(code, DICTIONARY) if not i.startswith("AVISO")], [])
+
+    def test_given_aliased_column_with_table_prefix_when_checking_then_still_reported(self) -> None:
+        code = "SELECT R.PRC_INVENTADA INTO V_X FROM PRDCTO_RCDO R WHERE R.PRC_RAM_CDGO = '12';"
+        self.assertTrue(any("PRC_INVENTADA" in item for item in check_database(code, DICTIONARY)))
+
 SIGNATURES = parse_signatures({
     "PKG_OPERACION.PRC_CALCULAR": "(P_SOLICITUD IN NUMBER, P_VALOR OUT NUMBER, P_MENSAJE IN/OUT VARCHAR2)",
     "PKG_OPERACION.FUN_BUSCAR": "(P_ID IN NUMBER) RETURN VARCHAR2 | (P_ID IN NUMBER, P_OUT OUT NUMBER) RETURN VARCHAR2 | (P_ID IN VARCHAR2, P_OUT IN NUMBER) RETURN VARCHAR2",
