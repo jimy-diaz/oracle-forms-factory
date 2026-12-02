@@ -1,0 +1,28 @@
+[tool] Grep Search
+[tool] status: InProgress
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Acorté los cuatro títulos señalados en `lote_004.out.json` y dejé el resto igual. No volví a ejecutar la validación. Por mi conteo, cada uno queda por debajo de 100 caracteres.
+
+- **R-G1-122:** "Al abrir el bloque se limpia el teléfono y al cancelar se vuelve a la solicitud"
+- **RN-042-DRC:** "La ciudad del inmueble en el cambio debe estar autorizada para la sucursal y existir"
+- **RN-NEW-76:** "Con siniestro, la cesión traslada siniestros y deudas a la nueva póliza y levanta la suspensión"
+- **RN-NEW-81:** "La liquidación de la cesión usa IVA y tasa vigentes y rechaza asistencia no contratada en el destino"

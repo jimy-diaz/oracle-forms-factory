@@ -1,0 +1,581 @@
+{
+ "forma": "ARGSTROADCNAL_M",
+ "tablas": {
+  "A1000100": {
+   "operaciones": {},
+   "escriben": [],
+   "leen": [],
+   "bloques": [],
+   "record_groups": [
+    "R_LOCALIDAD"
+   ]
+  },
+  "AEW_DEUDORES": {
+   "operaciones": {
+    "UPDATE": 1
+   },
+   "escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "AEW_ESTUDIOS": {
+   "operaciones": {
+    "SELECT": 2,
+    "INSERT": 1,
+    "DELETE": 1,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "leen": [
+    "CAMBIO_INQUILINO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ANLSTAS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SES)",
+    "WHEN-NEW-FORM-INSTANCE"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ARRNDTRIOS": {
+   "operaciones": {
+    "DELETE": 1,
+    "SELECT": 5,
+    "UPDATE": 2
+   },
+   "escriben": [
+    "CAMBIO_INQUILINO",
+    "PRE-DELETE (SES)"
+   ],
+   "leen": [
+    "CAMBIO_INQUILINO",
+    "PRE-INSERT (ARR)",
+    "WHEN-VALIDATE-ITEM (ARR.ARR_NMRO_IDNTFCCION)",
+    "WHEN-VALIDATE-ITEM (ARR.ARR_NMRO_SLCTUD)",
+    "WHEN-VALIDATE-ITEM (ARR.ARR_SOLICITUD)"
+   ],
+   "bloques": [
+    "ARR"
+   ],
+   "record_groups": []
+  },
+  "AUDTRIAS_SLCTDES": {
+   "operaciones": {
+    "INSERT": 1
+   },
+   "escriben": [
+    "KEY-COMMIT"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CG_REF_CODES": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "CGDV$CHK_CHAR_REF_CODES",
+    "KEY-NEXT-ITEM (SES.SES_ESTRATEGIA)",
+    "POST-QUERY (SES)"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGDV$DESTINO_INMUEBLE",
+    "CGDV$TIPO_ARRENDATARIO",
+    "ESTRATEGIAS"
+   ]
+  },
+  "CNCPTOS_DTLLE_RCBOS": {
+   "operaciones": {
+    "SELECT": 1,
+    "INSERT": 6
+   },
+   "escriben": [
+    "ABR_INSERTA_RCBO",
+    "PRC_INSERTA_RCBO_DSCNTO"
+   ],
+   "leen": [
+    "KEY-COMMIT"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CNCPTOS_RCDOS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "RETDESCCONCPTO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CNSCTVOS_SLCTUD": {
+   "operaciones": {
+    "SELECT": 2,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "ACT_CONSEC"
+   ],
+   "leen": [
+    "ACT_CONSEC",
+    "F_CONSECUTIVO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CNVRSION_TRNDOR": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "PRE-FORM",
+    "PRE99FORM"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DIRECCIONES": {
+   "operaciones": {
+    "SELECT": 8,
+    "UPDATE": 3,
+    "INSERT": 2
+   },
+   "escriben": [
+    "CAMBIO_INQUILINO",
+    "PRC_EXISTE_DRCCION"
+   ],
+   "leen": [
+    "ABR_INSERTA_RCBO",
+    "CAMBIO_INQUILINO",
+    "DESPLEGAR_CIUDAD",
+    "ON-CHECK-DELETE-MASTER (SES)",
+    "PRC_EXISTE_DRCCION",
+    "WHEN-BUTTON-PRESSED (SES.DIR_ESTUDIO)"
+   ],
+   "bloques": [
+    "DIR",
+    "DRCCNES"
+   ],
+   "record_groups": []
+  },
+  "DIVISION_POLITICAS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "CAMBIAR_CIUDAD",
+    "WHEN-BUTTON-PRESSED (SES.DIR_ESTUDIO)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DTLLES_RCBOS_CJA": {
+   "operaciones": {
+    "SELECT": 2,
+    "INSERT": 2,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "ABR_INSERTA_RCBO",
+    "PRC_INSERTA_RCBO_DSCNTO",
+    "RECUPERARESTDIO"
+   ],
+   "leen": [
+    "KEY-COMMIT",
+    "RECUPERARESTDIO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ESTADO_CTA_RCBOS": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "RECUPERARESTDIO",
+    "VALIDAR_ESTADO",
+    "VERRECBAN"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "FCTRCION_SLCTDES": {
+   "operaciones": {
+    "SELECT": 2,
+    "INSERT": 2,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "ABR_INSERTA_RCBO",
+    "CAMBIO_INQUILINO",
+    "KEY-COMMIT"
+   ],
+   "leen": [
+    "CAMBIO_INQUILINO",
+    "KEY-COMMIT"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "HIST_LIMITES_COB_INDEM": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "ON-CHECK-DELETE-MASTER (SES)"
+   ],
+   "bloques": [
+    "HIST_LIM_COB_INDEM"
+   ],
+   "record_groups": []
+  },
+  "IMPSTOS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "IMPUESTOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "JURIDICOS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "CONSULTAR_TERCERO_ANT",
+    "IMPUESTOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "LOCALIDADES": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "PONER_LOCALIDAD"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "LQD_HNRRIOS": {
+   "operaciones": {
+    "UPDATE": 1
+   },
+   "escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "NOTAS_CREDITO_CREAR": {
+   "operaciones": {
+    "UPDATE": 1,
+    "INSERT": 1
+   },
+   "escriben": [
+    "ABR_INSERTA_RCBO",
+    "CAMBIO_INQUILINO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PLZAS": {
+   "operaciones": {
+    "SELECT": 5
+   },
+   "escriben": [],
+   "leen": [
+    "ABR_INSERTA_RCBO",
+    "KEY-COMMIT",
+    "POST-QUERY (SES)",
+    "WHEN-VALIDATE-ITEM (SES.SES_NMRO_PLZA)"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGFK$SES_SES_NMRO_PLZA"
+   ]
+  },
+  "PRMTROS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "PRE-FORM"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PRMTRS_FCTRCN": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "ABR_INSERTA_RCBO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PRSNAS": {
+   "operaciones": {
+    "INSERT": 1
+   },
+   "escriben": [
+    "CREAR_PERSONA"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PUNTOS_ATENCION_RADICACION": {
+   "operaciones": {},
+   "escriben": [],
+   "leen": [],
+   "bloques": [],
+   "record_groups": [
+    "LOV_PUNTOS_ATENCION"
+   ]
+  },
+  "RCBOS_CJA": {
+   "operaciones": {
+    "SELECT": 1,
+    "UPDATE": 3,
+    "INSERT": 2
+   },
+   "escriben": [
+    "ABR_INSERTA_RCBO",
+    "KEY-COMMIT",
+    "PRC_INSERTA_RCBO_DSCNTO",
+    "VALIDAR_ESTADO"
+   ],
+   "leen": [
+    "KEY-COMMIT"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RCBOS_CJA_NRCION": {
+   "operaciones": {
+    "DELETE": 1
+   },
+   "escriben": [
+    "POST-QUERY (SES)"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RELACION_FACTURAS_RCBOS": {
+   "operaciones": {
+    "SELECT": 1,
+    "INSERT": 2
+   },
+   "escriben": [
+    "ABR_INSERTA_RCBO",
+    "KEY-COMMIT"
+   ],
+   "leen": [
+    "KEY-COMMIT"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RLCION_RCBOS_CJA": {
+   "operaciones": {
+    "INSERT": 2
+   },
+   "escriben": [
+    "ABR_INSERTA_RCBO",
+    "PRC_INSERTA_RCBO_DSCNTO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ROLES_USRIOS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "PRE-BLOCK (SES)",
+    "PR_CONTROL_TRANSACCION"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SES)",
+    "VALIDAR_SOLICITUD",
+    "WHEN-CHECKBOX-CHANGED (ARR.ARR_ESTDO_CMBIO)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSLTDOS_ARRNDTRIOS": {
+   "operaciones": {
+    "INSERT": 1,
+    "SELECT": 2
+   },
+   "escriben": [
+    "DAR_RESULTADO_PROVISIONAL"
+   ],
+   "leen": [
+    "VERIFICAR_RESULTADO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSLTDO_ESTDIO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "VERIFICAR_RESULTADO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SLCTDES_ESTDIOS": {
+   "operaciones": {
+    "INSERT": 1,
+    "SELECT": 1,
+    "DELETE": 1
+   },
+   "escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "leen": [
+    "CAMBIO_INQUILINO"
+   ],
+   "bloques": [
+    "SES"
+   ],
+   "record_groups": []
+  },
+  "SLCTDES_PRMTOR": {
+   "operaciones": {
+    "UPDATE": 1
+   },
+   "escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "TIPOS_DOCUMENTO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "WHEN-VALIDATE-ITEM (ARR.ARR_TPO_IDNTFCCION)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VALIDA_CONTRON": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "SALIDA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VLRES_ESTDIO_INVSA": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CALCULAR_ESTUDIOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "V_DIVISION_POLITICAS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "WHEN-VALIDATE-ITEM (ARR.CIUDAD_ARR)"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGFK$CIU_CDGO",
+    "LOV_CIUDAD"
+   ]
+  },
+  "V_TIPOS_DOCUMENTO": {
+   "operaciones": {
+    "SELECT": 5
+   },
+   "escriben": [],
+   "leen": [
+    "CONSULTAR_TERCERO",
+    "CONSULTAR_TERCERO_ANT",
+    "INSERTAR_TERCERO",
+    "INSERTAR_TERCERO_ANT",
+    "POST-INSERT (ARR)"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGDV$TIPO_IDENTIFICACION"
+   ]
+  },
+  "V_TIPO_INMUEBLE": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SES)"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGDV$TIPO_INMUEBLE"
+   ]
+  }
+ }
+}

@@ -1,0 +1,70 @@
+[tool] Read File
+[tool] status: InProgress
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la sección 4 en `output\parts\sec_4.sql` con los 15 procedimientos del brief, cada uno cerrado con su `END`. No compilé el archivo.
+
+La sección 4 solo valida: no escribe ni hace `COMMIT`. `sec_1.sql` y el `.pks` quedaron sin cambios.
+
+Hay dos supuestos que conviene confirmar, porque dependen de procedimientos de otras secciones que no pude ver:
+- **Novedad de la validación manual:** asumí que `PRC_EJECUTAR_VALIDACION_MANUAL` toma la novedad de `P_CTX.NOVEDAD_ENVIADA` y el amparo de `P_CTX.AMPARO`. Cuando una regla valida otro amparo u otra novedad, cambia esos campos y los restaura. Si la sección 3 usa `P_CTX.NOVEDAD` en vez de `NOVEDAD_ENVIADA`, los procedimientos `ADICIONALES` y `CUOTA` validarían con la novedad equivocada.
+- **Prefijo del mensaje de rechazo:** `PRC_DECIDIR_RECHAZO` arma el prefijo con `NOVEDAD_ENVIADA`. Un rechazo de cuota o de adicionales sale primero con la regla `RN-NEW-54`, y esos dos procedimientos la cambian a `RN-NEW-60` y `RN-NEW-70`.
+
+Los nombres de columna de `RSGOS_RCBOS_NVDAD` (`REN_NMRO_ITEM`, `REN_RAM_CDGO`, `REN_NMRO_PLZA`, `REN_CLSE_PLZA`, `REN_CDGO_AMPRO`) los inferí del patrón de las otras tablas, porque el brief no trae el bloque "Base de datos real". Solo `REN_FCHA_NVDAD` y `REN_TPO_NVDAD` aparecen en el brief. Hay que verificarlos antes de compilar; los usan `PRC_VALIDAR_REINGRESO_RETIRADA` y `PRC_VALIDAR_ADICIONALES_CESION`.
+
+Decisiones que tomé donde el brief no lo dice:
+- **`PRC_VALIDAR_MANUAL_CAMBIO`:** valida cada concepto, como dice el diseño. La forma original solo validaba el primero (`ENTRO = 0`).
+- **`PRC_DECIDIR_RECHAZO`:**
+  - La doble confirmación y el error en otros rechazos del amparo 13 aplican solo al ingreso.
+  - En el retiro, solo el amparo de tipo `B` pregunta si rechaza.
+  - `P_RECHAZAR_NOVEDAD = 'S'` no exige `P_CONFIRMA_CONTINUAR`.
+- **`PRC_VALIDAR_ADICIONALES_CESION`:** solo exige la fecha de ingreso original a los adicionales que la solicitud tuvo (tienen valores históricos). El anexo de hogar se valida contra la póliza destino.
+- **`PRC_VALIDAR_MANUAL_CUOTA`:** agrega el aviso `C_NTF_SOLICITUD_SINIESTRADA` si hay novedad jurídica. Si la sección 3 ya lo agrega, saldrá duplicado.

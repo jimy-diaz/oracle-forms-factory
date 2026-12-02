@@ -1,0 +1,100 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] File Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Failed: Read File
+[tool] status: Completed
+[tool] File Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí `rules_raw_forma_g4.json` con 63 reglas (`R-G4-001` a `R-G4-063`), todas de F10. No pude ejecutar un validador JSON. Solo comprobé con una búsqueda que cada campo termina en coma o cierra bien. Conviene validarlo con `ConvertFrom-Json` o `jq`.
+
+**Cobertura del catálogo.** Las 25 filas `RN-110` a `RN-134` quedan en `doc_rn` de al menos una regla. Parto en dos las reglas que mezclaban condiciones:
+- `RN-113`: modo mixto, y todos los períodos desde recibos.
+- `RN-116`: los dos mensajes de error de la fecha de retiro.
+- `RN-117`: el recorrido de períodos, y el desfase.
+- `RN-128`: las ramas fraccionada y no fraccionada, y los ajustes de acumulados.
+- `RN-126`: período 1 y período 2.
+
+**Reglas fuera del catálogo** (`doc_rn: null`, `en_catalogo_doc: false`): inicialización de banderas, `IBUSCA_POLIZA`, ramas de recibos sin cubrir, `BUSCA_ESTUDIO` en su rama estudiada, la carga del amparo básico y de los conceptos, `RIESGO_PERIODO_ANTERIOR` y su variante `_R`, `PR_VALIDA_CONCEPTO`, `TRAER_PERIODOS` y `UP_VLDAR_RGSTRO_SNSTRO`. Esta última la dejé en F10 porque la documentación la incluye como parte de ese flujo.
+
+**Persistencia implícita.** No registré reglas de persistencia. La documentación de F10 dice que sus unidades no escriben en base de datos y que el guardado ocurre en F15.
+
+**Qué revisar:**
+- **Códigos de línea `fmt:`.** Los calculé desde el índice del paquete, con las líneas de cada unidad más el desplazamiento dentro del archivo del paquete. Los comprobé con algunas búsquedas puntuales. Pueden variar en una o dos líneas en `DIF_MRA`, en las fuentes de `PR_DESCRIBE_CONCEPTO` y `PR_BUSCA_CONCEPTO_SNSTRO` (rango completo de la unidad) y en las reglas `R-G4-024`, `R-G4-028`, `R-G4-029` y `R-G4-054`, que cubren un rango completo.
+- **Confianza media.** Quedaron así `R-G4-024`, `R-G4-028`, `R-G4-029`, `R-G4-046`, `R-G4-054` y `R-G4-058`. Su detalle sale de la tabla del documento, porque no abrí el código de esas subunidades.
+- **`vigente` en ramas inalcanzables.** Dejé `vigente: true` en `RN-124` (`R-G4-039`), en `R-G4-011` y en la rama de `TRAER_PERIODOS` con `PERIODOS := 1` (`R-G4-061`), y lo expliqué en la descripción. Si prefieres marcarlas como no vigentes, es un cambio de campo.
+- **Hallazgos citados en descripciones.** Mencioné `H-11` en `RN-132` y en `TRAER_PERIODOS`, donde `V_PRDO` nunca se asigna y por eso `RN-132` siempre cae en el error. También anoté que `RN-114` no carga el mes de la mora, y que `UP_VLDAR_RGSTRO_SNSTRO` queda fuera del `IF ADICIONALES = 'N'`.

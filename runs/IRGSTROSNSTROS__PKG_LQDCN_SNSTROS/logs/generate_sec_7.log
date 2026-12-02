@@ -1,0 +1,22 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la sección 7 en `output\parts\sec_7.sql`. Las seis operaciones públicas están definidas y cerradas con su `END`. No ejecuté ninguna compilación ni prueba.
+
+- **Estructura:** los cinco procedimientos con `P_CONFIRMAR` hacen lo mismo. Crean el contexto con `PRC_INICIAR_CONTEXTO` y llaman al orquestador de la sección 6 que les corresponde. Después llaman a `PRC_FINALIZAR_TRANSACCION`. `PRC_VALIDAR_EDICION_CONCEPTO` omite ese último paso porque es de solo lectura.
+- **Excepciones:** cada procedimiento captura las excepciones con `WHEN OTHERS`. Guarda `SQLCODE` y `SQLERRM` y los pasa a `PRC_MAPEAR_EXCEPCION`, así que ninguna se propaga. Usé `WHEN OTHERS` en lugar de excepciones con nombre, porque el mapeo se hace por `SQLCODE`. Dentro del orquestador se atrapan primero las excepciones con nombre. Esas excepciones pueden traer rangos de errores de trigger o la conexión `-3114`.
+- **Transacción:** `PRC_FINALIZAR_TRANSACCION` va en un bloque aparte, también con captura, por si el `COMMIT` falla.
+- **Defaults:** el cuerpo no repite `DEFAULT TRUE` en `P_CONFIRMAR`, porque ya está en la especificación.
+- **Reglas:** la etiqueta `Reglas:` de cada comentario dice "ninguna propia". El brief indica `Reglas: -` para estas operaciones, y las reglas `RN-xx` viven en los orquestadores y sus llamados.
+
+No toqué `sec_1.sql` ni el `.pks`.

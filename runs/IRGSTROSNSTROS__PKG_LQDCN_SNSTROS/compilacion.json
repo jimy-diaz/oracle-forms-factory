@@ -1,0 +1,37 @@
+{
+ "modo": "compilar",
+ "host": "10.1.2.76",
+ "base": "PSAI",
+ "usuario": "ADMSISA",
+ "esquema": "ADMSISA",
+ "paquete": "PKG_LQDCN_SNSTROS",
+ "estado_actual": {
+  "PACKAGE": {
+   "estado": "VALID",
+   "ddl": "2026-11-25 11:37:03"
+  },
+  "PACKAGE BODY": {
+   "estado": "VALID",
+   "ddl": "2026-11-25 11:41:50"
+  }
+ },
+ "respaldo": [
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261125T165457Z\\PKG_LQDCN_SNSTROS.pks",
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261125T165457Z\\PKG_LQDCN_SNSTROS.pkb"
+ ],
+ "ejecutado_especificacion": "PKG_LQDCN_SNSTROS.pks",
+ "ejecutado_cuerpo": "PKG_LQDCN_SNSTROS.pkb",
+ "errores": [],
+ "estado_final": {
+  "PACKAGE": {
+   "estado": "VALID",
+   "ddl": "2026-11-25 11:37:03"
+  },
+  "PACKAGE BODY": {
+   "estado": "VALID",
+   "ddl": "2026-11-25 11:54:58"
+  }
+ },
+ "compila": true,
+ "fecha": "2026-11-25T16:54:58+00:00"
+}

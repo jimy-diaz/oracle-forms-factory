@@ -1,0 +1,230 @@
+[
+  {
+    "objeto": "ROUTINE:FU_RESTA_MES30#1",
+    "descripcion": "Función que calcula el número de días entre dos fechas con base comercial de 30 días por mes (inclusive la fecha final). Aplica ajustes para los días 31 y para febrero (28/29 días) y usa F_ESBISIESTO para saber si el año es bisiesto. No lee ni escribe tablas.",
+    "efecto_en_forma": "Devuelve el número de días calculado; si la fecha final es menor que la inicial devuelve 0 y deja el texto 'La Fecha Mayor es Menor ' en el parámetro de salida MENSAJE.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si la fecha final es anterior a la fecha inicial no calcula días (devuelve 0) y informa el error por el parámetro MENSAJE.",
+        "condicion": "Fechaf < Fechai (ambas truncadas a día)",
+        "tablas": [],
+        "fuente": "L15-L19"
+      },
+      {
+        "descripcion": "Cuenta los meses completos entre la fecha inicial y la fecha final más un día, y cada mes completo vale 30 días; suma los días sobrantes del mes incompleto.",
+        "condicion": "Fechaf >= Fechai AND TRUNC(MONTHS_BETWEEN(Fechaf+1, Fechai)) > 0",
+        "tablas": [],
+        "fuente": "L21-L30"
+      },
+      {
+        "descripcion": "Los meses de 31 días se cuentan como 30: resta un día cuando la fecha final es día 31 o cuando es el último día de un mes de 31 días.",
+        "condicion": "TO_CHAR(Fechaf,'DD') = '31' OR (último día del mes de referencia = '31' AND Fechaf >= LAST_DAY del mes de referencia)",
+        "tablas": [],
+        "fuente": "L22-L28"
+      },
+      {
+        "descripcion": "Cuando hay entre 1 y 3 meses completos y el total es 31, 61 o 91 días, resta un día si la fecha inicial es día 31 y la final es el día 30 último del mes (caso Mantis 3553).",
+        "condicion": "((Meses = 1 AND Ndias = 31) OR (Meses = 2 AND Ndias = 61) OR (Meses = 3 AND Ndias = 91)) AND TO_CHAR(Fechai,'DD') = '31' AND TO_CHAR(Fechaf,'DD') = '30' AND Fechaf = LAST_DAY(Fechaf)",
+        "tablas": [],
+        "fuente": "L31-L36"
+      },
+      {
+        "descripcion": "Si no hay un mes completo, los días son la diferencia entre la fecha final más uno y la inicial, restando un día cuando la fecha final es 31 o último día de un mes de 31 días.",
+        "condicion": "TRUNC(MONTHS_BETWEEN(Fechaf+1, Fechai)) = 0",
+        "tablas": [],
+        "fuente": "L37-L45"
+      },
+      {
+        "descripcion": "Ajusta los días de febrero para que cuente como mes de 30 días: suma 2 días si la fecha final es 28 de febrero de año no bisiesto, o 1 día si es 29 de febrero, cuando ambas fechas están en febrero y la inicial no es día 1.",
+        "condicion": "TO_CHAR(Fechai,'MM') = '02' AND TO_CHAR(Fechaf,'MM') = '02' AND TO_CHAR(Fechai,'DD') <> '01' AND (Fechaf = 28/02 con F_ESBISIESTO(Fechaf) = 'N' OR Fechaf = 29/02)",
+        "tablas": [],
+        "fuente": "L48-L55"
+      },
+      {
+        "descripcion": "Ajusta los días cuando la fecha inicial es 30 de diciembre y la final cae en febrero: suma 2 días si la final es 27 de febrero de año no bisiesto, y resta 1 día si es 29 de febrero.",
+        "condicion": "TO_CHAR(Fechai,'DDMM') = '3012' AND TO_CHAR(Fechaf,'MM') = '02' AND TO_CHAR(Fechai,'DD') <> '01' AND (Fechaf = 27/02 con F_ESBISIESTO(Fechaf) = 'N' OR Fechaf = 29/02)",
+        "tablas": [],
+        "fuente": "L56-L63"
+      },
+      {
+        "descripcion": "Ajusta los días cuando la fecha inicial es 29 de diciembre y la final es 27 de febrero de año no bisiesto: suma 1 día.",
+        "condicion": "TO_CHAR(Fechai,'DDMM') = '2912' AND TO_CHAR(Fechaf,'MM') = '02' AND TO_CHAR(Fechai,'DD') <> '01' AND TO_CHAR(Fechaf,'DDMM') = '2702' AND F_ESBISIESTO(Fechaf) = 'N'",
+        "tablas": [],
+        "fuente": "L69-L73"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:INMUEBLE#1",
+    "descripcion": "Procedimiento que aplica una novedad de inmueble a una solicitud: actualiza la dirección de residencia (DIRECCIONES) con dirección, división política y, si vienen, teléfono, estrato y metraje, y registra la novedad en RSGOS_VGNTES_NVDDES. Cuando la novedad es '05' valida las políticas de hogar.",
+    "efecto_en_forma": "Informa los errores en el parámetro MENSAJE y detiene el proceso, salvo cuando la novedad '05' no cumple las políticas de hogar, caso en que rechaza la operación con el error -20501.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La solicitud debe tener un arrendatario asociado; si no existe o hay error al buscarlo, termina sin hacer cambios e informa el error en MENSAJE.",
+        "condicion": "No existe fila en ARRNDTRIOS con arr_nmro_slctud = SOLICITUD (NO_DATA_FOUND) o cualquier otro error en la consulta",
+        "tablas": ["ARRNDTRIOS"],
+        "fuente": "L36-L48"
+      },
+      {
+        "descripcion": "Actualiza la dirección de residencia de la solicitud con la nueva dirección y división política, y registra el usuario y la fecha de modificación.",
+        "condicion": "di_solicitud = SOLICITUD AND di_tpo_drccion = 'R'",
+        "tablas": ["DIRECCIONES"],
+        "fuente": "L49-L61"
+      },
+      {
+        "descripcion": "Actualiza el teléfono de la dirección de residencia solo si se envía un teléfono.",
+        "condicion": "TELEFONO IS NOT NULL",
+        "tablas": ["DIRECCIONES"],
+        "fuente": "L62-L75"
+      },
+      {
+        "descripcion": "Actualiza el estrato de la dirección de residencia solo si se envía un estrato.",
+        "condicion": "ESTRATO IS NOT NULL",
+        "tablas": ["DIRECCIONES"],
+        "fuente": "L77-L90"
+      },
+      {
+        "descripcion": "Actualiza el área (metraje) de la dirección de residencia solo si se envía el metraje.",
+        "condicion": "P_METRAJE IS NOT NULL",
+        "tablas": ["DIRECCIONES"],
+        "fuente": "L92-L105"
+      },
+      {
+        "descripcion": "Registra la novedad de riesgo vigente con la fecha de novedad, amparo, ramo, solicitud, póliza, clase de póliza, tipo de novedad y valor asegurado. Si la inserción falla, informa 'Solo se puede insertar una novedad por periodo.' en MENSAJE y el proceso continúa.",
+        "condicion": "Siempre; error en el INSERT o SQL%NOTFOUND",
+        "tablas": ["RSGOS_VGNTES_NVDDES"],
+        "fuente": "L107-L137"
+      },
+      {
+        "descripcion": "En una novedad de modificación de datos, si algún amparo de la solicitud tiene tarifación externa (hogar), exige que la póliza tenga anexo de hogar y que la nueva división política tenga servicio de asistencia; si no, rechaza con el error -20501.",
+        "condicion": "NOVEDAD = '05' AND existe amparo en RSGOS_VGNTES_AMPRO con RVA_NMRO_ITEM = SOLICITUD y APR_TRFCION_EXTRNA = 'S' AND (PKG_OPERACION.FUN_ANEXO_HOGAR(POLIZA) = 'N' OR PKG_OPERACION.FUN_SERVICIO_ASISTENCIA(div_politica) = 'N')",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L139-L163"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:INSERTAR_AUDITORIA#1",
+    "descripcion": "Procedimiento que inserta un registro en la tabla de auditoría ADTRIAS con la tabla afectada, hasta 10 llaves, campo, valor anterior, valor nuevo, módulo, usuario, fecha y razón.",
+    "efecto_en_forma": "Registra la fila de auditoría; si falla no rechaza la operación y devuelve el error en el parámetro de salida MENSAJE.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Cualquier error al insertar la auditoría se captura y se informa en MENSAJE como 'Error al actualizar la tabla de auditoria.' más el mensaje de Oracle, sin lanzar excepción.",
+        "condicion": "WHEN OTHERS en el INSERT en ADTRIAS",
+        "tablas": ["ADTRIAS"],
+        "fuente": "L15-L20"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:INSERTAR_CERTIFICADO#1",
+    "descripcion": "Procedimiento que genera un certificado para una póliza: lee los datos de la póliza en PLZAS, toma el siguiente número de certificado de la secuencia CER_SEQ y el consecutivo de extractos de CNSCTVOS_EXTRCTOS (que incrementa en 1), inserta el certificado en CRTFCDOS y deja ese certificado en PLZAS.",
+    "efecto_en_forma": "Rechaza la operación con errores -20501 a -20506 si falta la póliza o la numeración de extractos, o si no se puede insertar o asociar el certificado.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Fija la fecha inicial como el primer día del periodo recibido (DDMMYYYY) y la fecha final como el último día de ese mes.",
+        "condicion": "Siempre",
+        "tablas": [],
+        "fuente": "L53-L54"
+      },
+      {
+        "descripcion": "La póliza debe existir en PLZAS; si no, rechaza con el error -20501 'NO EXISTE LA POLIZA'.",
+        "condicion": "No existe fila en PLZAS con POL_NMRO_PLZA = POLIZA (NO_DATA_FOUND)",
+        "tablas": ["PLZAS"],
+        "fuente": "L56-L81"
+      },
+      {
+        "descripcion": "Debe existir la numeración de extractos en CNSCTVOS_EXTRCTOS: rechaza con -20501 si no hay fila y con -20502 si falla la lectura por otro motivo.",
+        "condicion": "SELECT de CSE_NMRO_EXTRCTO sin filas (NO_DATA_FOUND) u otro error",
+        "tablas": ["CNSCTVOS_EXTRCTOS"],
+        "fuente": "L85-L94"
+      },
+      {
+        "descripcion": "Incrementa en 1 el consecutivo de extractos tras leerlo; rechaza con -20503 si no hay numeración y con -20504 si falla la actualización.",
+        "condicion": "UPDATE de CSE_NMRO_EXTRCTO sin filas (NO_DATA_FOUND) u otro error",
+        "tablas": ["CNSCTVOS_EXTRCTOS"],
+        "fuente": "L95-L104"
+      },
+      {
+        "descripcion": "Inserta el certificado en CRTFCDOS copiando los datos de la póliza y fijando valores propios: código del certificado igual al número de extracto, 30 días de vigencia, estado de producción '00', tipo de modificación 'I', usuario conectado, fecha de modificación actual y valores de saldo, popularía, cuota de prima, total y cuota fax en 0.",
+        "condicion": "Siempre, después de leer la póliza y el consecutivo de extractos",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L105-L124"
+      },
+      {
+        "descripcion": "Si el INSERT del certificado devuelve NO_DATA_FOUND, rechaza con el error -20505 'NO PUDO INSERTAR EN CERTIFICADOS.'.",
+        "condicion": "WHEN NO_DATA_FOUND en el INSERT en CRTFCDOS",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L125-L126"
+      },
+      {
+        "descripcion": "Asigna el nuevo número de certificado a la póliza (POL_NMRO_CRTFCDO); si ninguna fila coincide con póliza, ramo y clase, rechaza con el error -20506.",
+        "condicion": "POL_NMRO_PLZA = POLIZA AND POL_RAM_CDGO = RAMO AND POL_CDGO_CLSE = CLASE; SQL%NOTFOUND",
+        "tablas": ["PLZAS"],
+        "fuente": "L129-L136"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:INSERTAR_REGISTRO#1",
+    "descripcion": "Procedimiento que inserta en CSNES_PLZAS un registro con la solicitud, la fecha de mora, la póliza nueva, la póliza anterior, el usuario conectado y la fecha actual.",
+    "efecto_en_forma": "Rechaza la operación con el error -20501 (con el mensaje de Oracle) si el INSERT falla.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Registra el usuario de base de datos y la fecha del sistema como auditoría del registro.",
+        "condicion": "Siempre",
+        "tablas": ["CSNES_PLZAS"],
+        "fuente": "L12-L13"
+      },
+      {
+        "descripcion": "Cualquier error en el INSERT se convierte en el error -20501 con el texto del error original.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["CSNES_PLZAS"],
+        "fuente": "L14-L16"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:INSERTA_CONCEPTO_LIQUIDACION#1",
+    "descripcion": "Procedimiento que registra un concepto de valor en la liquidación de una solicitud y periodo: asegura el encabezado en LQDCNES, crea o reutiliza el detalle en LQDCNES_DTLLE con su serie y inserta o actualiza el valor del concepto en VLRES_LQDCION.",
+    "efecto_en_forma": "Rechaza la operación con errores -20800 a -20806 si falla alguna inserción o actualización, y puede cambiar el tipo de liquidación recibido (TPO_LQDCION) a '03'.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si no existe el encabezado de liquidación para la solicitud, tipo y periodo, lo crea con la fecha de pago; si falla, rechaza con -20803 o -20804.",
+        "condicion": "No existe fila en LQDCNES con LQD_NMRO_SLCTUD, LQD_TPO_LQDCION y LQD_PRDO iguales a los recibidos",
+        "tablas": ["LQDCNES"],
+        "fuente": "L137-L160"
+      },
+      {
+        "descripcion": "Si el encabezado existe con otra fecha de pago, crea un encabezado de tipo '03' con la nueva fecha y cambia TPO_LQDCION a '03'; si ya existe ese encabezado, solo cambia el tipo a '03'; otros errores rechazan con -20806 y -20805 si no se inserta fila.",
+        "condicion": "Existe fila en LQDCNES AND LQD_FCHA_PGO != FCHA_PGO",
+        "tablas": ["LQDCNES"],
+        "fuente": "L161-L178"
+      },
+      {
+        "descripcion": "La serie del detalle es la máxima serie existente para la solicitud, tipo y periodo más 1, o 1 si no hay ninguna.",
+        "condicion": "MENSAJE IS NULL",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L191-L199"
+      },
+      {
+        "descripcion": "Crea un detalle de liquidación con estado '01' cuando no hay uno en estado '01' para las mismas fechas desde y hasta, o siempre cuando el origen es 'A' (cambio de valor asegurado) para no perder el valor anterior; si falla, rechaza con -20806.",
+        "condicion": "c_lqdcnes_dtlle%NOTFOUND OR ORGEN = 'A'",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L200-L228"
+      },
+      {
+        "descripcion": "Si el concepto de valor es de recuperación (VLRES_PRDCTO con VPR_ESTDO_CNTA = 'R'), siempre inserta una nueva fila en VLRES_LQDCION (Mantis 46015); si falla, rechaza con -20801.",
+        "condicion": "COUNT de VLRES_PRDCTO con VPR_CDGO = CNCPTO_VLOR AND VPR_ESTDO_CNTA = 'R' > 0",
+        "tablas": ["VLRES_PRDCTO", "VLRES_LQDCION"],
+        "fuente": "L63-L89"
+      },
+      {
+        "descripcion": "Si el concepto no es de recuperación, actualiza el valor (VLQ_VLOR) de la fila existente de VLRES_LQDCION y, si no existe, la inserta; errores rechazan con -20801 al insertar o -20800 al actualizar.",
+        "condicion": "El concepto no es de recuperación; UPDATE de VLRES_LQDCION sin filas (SQL%NOTFOUND) dispara el INSERT",
+        "tablas": ["VLRES_LQDCION"],
+        "fuente": "L90-L127"
+      }
+    ]
+  }
+]

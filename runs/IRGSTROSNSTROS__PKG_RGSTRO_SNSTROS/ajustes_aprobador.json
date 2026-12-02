@@ -1,0 +1,181 @@
+{
+  "R-G1-081": {
+    "descripcion": "Commit implícito del bloque DVA: INSERT de la deuda en DDAS_VGNTES_ARRNDMNTOS con la solicitud, la mora, el estado inicial '01', desfase en 0 y los defaults de PRE-INSERT (usuario del parámetro P_CODIGO_USUARIO, fecha de modificación SYSDATE, reportado a cobranza 'N', demás fechas nulas). El rango de cobro (DVA_FCHA_DSDE, DVA_FCHA_HSTA) y la póliza (DVA_NMRO_PLZA, DVA_CLSE_PLZA, DVA_RAM_CDGO) son ítems de pantalla y NO son columnas de esta tabla: la póliza se guarda en AVSOS_SNSTROS. Si SNSTRO_DOBLE = 'S' y el estado del formulario no es QUERY, PRE-INSERT bloquea (raise TRUE) con 'El siniestro esta siendo doblemente reportado'.",
+    "condicion": "INSERT INTO DDAS_VGNTES_ARRNDMNTOS (DVA_NMRO_SLCTUD, DVA_FCHA_MRA, DVA_ESTDO, DVA_DIAS_DSFSE, DVA_VLOR_DSFSE, DVA_FCHA_DSCPCION, DVA_RPRTDO_CBRNZA, DVA_USRIO, DVA_FCHA_MDFCCION, DVA_FCHA_ULTMO_PGO, DVA_FCHA_CRTA1, DVA_FCHA_CRTA2) con DVA_ESTDO = '01', DVA_DIAS_DSFSE = 0 y DVA_VLOR_DSFSE = 0 (valores iniciales de los ítems; las columnas son NOT NULL y no tienen default en la base)",
+    "motivo": "DA-02: corregida contra la base real. Se quitaron DVA_FCHA_DSDE, DVA_FCHA_HSTA, DVA_NMRO_PLZA, DVA_CLSE_PLZA y DVA_RAM_CDGO (no existen en la tabla) y se agregaron DVA_ESTDO, DVA_DIAS_DSFSE y DVA_VLOR_DSFSE (NOT NULL sin default). La base tiene el trigger AUT_ESTDOS_DVA sobre INSERT/UPDATE de esta tabla."
+  },
+  "R-G1-082": {
+    "descripcion": "Commit implícito del bloque DVA: UPDATE de la deuda cuando cambia la fecha de mora. DVA_NMRO_SLCTUD no es actualizable (Update No). El rango de cobro y la póliza no son columnas de DDAS_VGNTES_ARRNDMNTOS: no se actualizan aquí.",
+    "condicion": "UPDATE DDAS_VGNTES_ARRNDMNTOS SET DVA_FCHA_MRA WHERE DVA_NMRO_SLCTUD = <solicitud>",
+    "motivo": "DA-02: corregida contra la base real. Se quitaron DVA_FCHA_DSDE, DVA_FCHA_HSTA, DVA_NMRO_PLZA, DVA_CLSE_PLZA y DVA_RAM_CDGO (no existen en la tabla). Pendiente de diseño: la clave de la deuda es solicitud más fecha de mora, así que el UPDATE debe ubicar la fila por la mora anterior."
+  },
+  "R-G3-029": {
+    "descripcion": "Alta de amparo por el commit implícito del bloque AMS. Columnas INS según TABLE USAGES: las de clave y herencia las fija PRE-INSERT (R-G3-008 a R-G3-011); AMS_CDGO_AMPRO, AMS_VLOR_AVSDO, AMS_VLOR_CNSTTDO y AMS_ESTDO también se insertan. AMS_VLOR_PGDO se fija en 0 en PRE-INSERT y la columna es NOT NULL, así que se inserta. AMS_CLSE_PLZA y AMS_NMRO_PLZA son ítems del bloque y NO son columnas de AMPROS_SNSTROS: la póliza se guarda en AVSOS_SNSTROS.",
+    "condicion": "INSERT INTO AMPROS_SNSTROS (AMS_NMRO_SNSTRO, AMS_RAM_CDGO, AMS_NMRO_CRTFCDO, AMS_CDGO_CAUSA, AMS_NMRO_ITEM, AMS_USRIO, AMS_FCHA_MDFCCION, AMS_FCHA_MRA, AMS_CDGO_AMPRO, AMS_VLOR_AVSDO, AMS_VLOR_CNSTTDO, AMS_VLOR_PGDO, AMS_ESTDO)",
+    "motivo": "DA-02: corregida contra la base real. Se quitaron AMS_CLSE_PLZA y AMS_NMRO_PLZA (no existen en la tabla) y se agregó AMS_VLOR_PGDO (NOT NULL, valor 0)."
+  },
+  "R-G2-126": {
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "DA-03: la fecha de desocupación la escribe PKG_NVDDES_INDMNZCNES.PRC_DESOCUPA (UPDATE de DVA_FCHA_DSCPCION y del estado del aviso a '05'), que invoca la forma IDSCPCION. IRGSTROSNSTROS solo abre esa forma y vuelve a consultar. Este paquete no la escribe; al crear la deuda queda NULL (R-G2-084).",
+    "rn_propuesto": null,
+    "orden": 992126
+  },
+  "R-G5-045": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Tras insertar un concepto '01' o '02', el paquete de registro invoca la generación de liquidación del paquete de liquidación (dueña de la lógica: R-G1-041 y R-G1-042 a R-G1-048). Registro no reimplementa PR_ENVIA_LIQUIDACION y propaga el error del paquete de liquidación como rechazo con mensaje genérico.",
+    "motivo": "DA-01: liquidación es dueña de PR_ENVIA_LIQUIDACION y PR_CAMBIA_LIQUIDACION; registro solo las invoca."
+  },
+  "R-G5-048": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Si cambia el valor avisado de un concepto '01' o '02', registro invoca el cambio de liquidación del paquete de liquidación cuando el aviso es de aumento (SNA_DSCRPCION_ESTDO = 'A') y la generación de liquidación en otro caso (dueña de la lógica: R-G1-040). Registro no reimplementa PR_CAMBIA_LIQUIDACION ni PR_ENVIA_LIQUIDACION; cualquier error se devuelve como rechazo con mensaje genérico.",
+    "motivo": "DA-01: liquidación es dueña de PR_ENVIA_LIQUIDACION y PR_CAMBIA_LIQUIDACION; registro solo las invoca."
+  },
+  "R-G5-055": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Al borrar un concepto de valor, registro valida con FU_BORRA_CONCEPTO_DEUDA (función de base de datos existente) e invoca la limpieza de aumentos y de liquidaciones del paquete de liquidación (dueña de la lógica: R-G1-069, R-G1-072, R-G1-073 y R-G1-074). Registro conserva el reinicio de DVA_DIAS_DSFSE y DVA_VLOR_DSFSE a 0 si el concepto es 'RE01', el borrado de la fila de VLRES_SNSTROS y la resta del valor avisado y constituido del concepto en los totales persistidos del amparo (AMS_VLOR_AVSDO, AMS_VLOR_CNSTTDO) y del aviso (SNA_VLOR_AVSDO, SNA_VLOR_CNSTTDO). Los sumarios SUM_SNA_* son de pantalla y no aplican. Si la función devuelve FALSE se rechaza con 'No se Pudo Borrar la Deuda'.",
+    "motivo": "DA-01: liquidación es dueña de FU_BORRA_AMNTOS y FU_BORRA_LIQ; registro solo las invoca."
+  },
+  "R-G5-056": {
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "DA-01: duplicada de R-G1-072, R-G1-073 y R-G1-074 del paquete de liquidación, que es dueña del borrado en cascada de aumentos y liquidaciones. Registro la invoca desde R-G5-055.",
+    "rn_propuesto": null,
+    "orden": 995056
+  },
+  "R-G5-057": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Después de borrar un concepto de valor, registro invoca PR_BORRA_VALOR del paquete de liquidación (dueña de la lógica: R-G1-070 y R-G1-071: borra el concepto base de recuperación con VSN_LQDCION = '02' y las filas de VLRES_LQDCION del período). Registro no reimplementa esos DELETE.",
+    "motivo": "DA-01: liquidación es dueña de PR_BORRA_VALOR; registro solo la invoca."
+  },
+  "R-G6-029": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "descripcion": "Antes de generar la deuda se ejecuta VALIDAR_CUOTA (reglas en liquidación). VALIDA_CNCPTO_SIN no se implementa: en la forma es inoperante (H-06) y se decidió replicar lo que hace hoy, que es no insertar nada.",
+    "condicion": "VALIDAR_CUOTA;",
+    "regla_api": "Antes de generar la deuda (FU_ACTUALIZA_DEUDA, R-G6-012), registro invoca VALIDAR_CUOTA del paquete de liquidación (dueña de la lógica: R-G1-034 y R-G1-036). No se invoca VALIDA_CNCPTO_SIN: se replica lo que hace hoy la forma (H-06, DA-06).",
+    "motivo": "DA-01: liquidación es dueña de VALIDAR_CUOTA; registro solo la invoca antes de la deuda. DA-06: VALIDA_CNCPTO_SIN no se implementa.",
+    "rn_propuesto": "RN-NEW-102",
+    "orden": 86011
+  },
+  "R-G2-091": {
+    "descripcion": "Commit implícito del bloque SNA: UPDATE de un aviso ya registrado (el paquete permite modificarlo). Columnas actualizables según el .fmt (Update Allowed): SNA_FCHA_AVSO, SNA_CAUSA_SNSTRO, SNA_VLOR_AVSDO, SNA_VLOR_CNSTTDO, SNA_VLOR_SLVMNTO_RCBRO, SNA_POLIZA_SIMON y SNA_FCHA_MDFCCION. La póliza (SNA_NMRO_PLZA, SNA_CLSE_PLZA) y el ramo (SNA_RAM_CDGO) NO son actualizables (Update Allowed = No): una vez creado el aviso no se pueden cambiar. SNA_MARCA_POLIZA, SNA_MARCA_OPERA_SNSTRO, SNA_TPO_CBRNZA, SNA_TPOID_CBRDOR y SNA_NMROID_CBRDOR también son actualizables pero no las edita el usuario; si otra regla las asigna, esa regla las escribe. Los estados y el ítem son de otras reglas.",
+    "condicion": "UPDATE AVSOS_SNSTROS SET SNA_FCHA_AVSO, SNA_CAUSA_SNSTRO, SNA_VLOR_AVSDO, SNA_VLOR_CNSTTDO, SNA_VLOR_SLVMNTO_RCBRO, SNA_POLIZA_SIMON, SNA_FCHA_MDFCCION WHERE SNA_NMRO_SNSTRO = <siniestro> AND SNA_RAM_CDGO = <ramo>",
+    "confianza": "alta",
+    "motivo": "DA-04: el aprobador decide que el paquete permite modificar un aviso registrado. Columnas tomadas de las propiedades de los ítems del .fmt y clave de SNA_PK (SNA_NMRO_SNSTRO, SNA_RAM_CDGO) verificada en la base. Absorbe R-G1-084."
+  },
+  "R-G1-084": {
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "DA-04: duplicada de R-G2-091. Además incluía SNA_NMRO_PLZA, SNA_CLSE_PLZA y SNA_RAM_CDGO, que en el .fmt tienen Update Allowed = No y no se pueden actualizar.",
+    "rn_propuesto": null,
+    "orden": 991084
+  },
+  "R-G6-033": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "tipo": "precondicion",
+    "descripcion": "Un siniestro debe tener al menos un concepto de valor. En la forma, VALIDAR_DEUDA devuelve 'S' cuando no hay filas en VLRES_SNSTROS del siniestro y el mensaje 'No puede borrar todos los conceptos del siniestro. Verifique' (GGM 15/02/2011) nunca se mostraba porque está después del RETURN. Hoy el usuario recibe 'Error la deuda del siniestro no fue creada' y se borra la deuda.",
+    "condicion": "SELECT COUNT(8) FROM VLRES_SNSTROS WHERE VSN_NMRO_SNSTRO = <siniestro>; si NVL(conteo,0) = 0 => rechazo",
+    "mensaje": "No puede borrar todos los conceptos del siniestro. Verifique",
+    "regla_api": "Al guardar, si el siniestro no tiene ningún concepto en VLRES_SNSTROS se rechaza la operación con el mensaje 'No puede borrar todos los conceptos del siniestro. Verifique'. Es el resultado que la forma produce hoy (la deuda no se crea y se descarta), con el mensaje de la intención original.",
+    "motivo": "DA-07: decisión del aprobador (H-07): rechazar el siniestro sin conceptos con el mensaje original.",
+    "rn_propuesto": "RN-NEW-104",
+    "orden": 86014
+  },
+  "R-G6-038": {
+    "descripcion": "FU_ACTUALIZA_DEUDA, upsert (solo si VALOR > 0): UPDATE suma VALOR a VLD_VLOR_CNSTTDO (WHERE sin VLD_FCHA_MRA); si no existe fila, INSERT en VLRES_DDAS con pagado = VALOR_PGDO_AFNZDO, usuario de entrada (P_USUARIO; la forma guardaba USER de la base), SYSDATE, origen 'G' y VLD_NMRO_PGOS = 1 (otras unidades usan 0 y 2). INSERT posicional: en el diseño usar lista de columnas.",
+    "condicion": "IF VALOR > 0 THEN UPDATE VLRES_DDAS SET VLD_VLOR_CNSTTDO = VLD_VLOR_CNSTTDO + VALOR WHERE VLD_RAM_CDGO = VSN_RAM_CDGO AND VLD_CDGO_AMPRO = VSN_CDGO_AMPRO AND VLD_NMRO_SNSTRO = VSN_NMRO_SNSTRO AND VLD_NMRO_SLCTUD = NMRO_SLCTUD AND VLD_CNCPTO_VLOR = VSN_CNCPTO_VLOR; IF SQL%NOTFOUND THEN INSERT INTO VLRES_DDAS VALUES (NMRO_SLCTUD,FCHA_MRA,VSN_RAM_CDGO,VSN_CNCPTO_VLOR,VSN_NMRO_SNSTRO,VSN_CDGO_AMPRO,0,VALOR,VALOR_PGDO_AFNZDO,P_USUARIO,SYSDATE,'G',1)",
+    "motivo": "DA-08 (H-23): se guarda el usuario de entrada en VLD_USRIO y no el usuario de la base. Pendientes de diseño: UPDATE sin VLD_FCHA_MRA en el WHERE y VLD_NMRO_PGOS = 1 frente a 0 y 2 en otras unidades."
+  },
+  "R-G5-006": {
+    "descripcion": "Tras el upsert de RE01 se ajustan los acumulados AMS_VLOR_AVSDO, SNA_VLOR_AVSDO y SUM_SNA_VLOR_AVSDO: si ANT_DIAS_DSFSE = 0 se suma DVA_VLOR_DSFSE; si no, solo cuando el valor de desfase cambió (ANT_VLOR_DSFSE distinto de DVA_VLOR_DSFSE) se resta (ANT_DIAS_DSFSE/30)*ANT_VLOR_DSFSE y se suma DVA_VLOR_DSFSE. CORRECCIÓN (H-26): la forma comparaba ANT_DIAS_DSFSE (días) contra DVA_VLOR_DSFSE (valor), lo que casi siempre era verdadero. Se aplica tanto en la rama INSERT como en la rama UPDATE exitoso.",
+    "condicion": "IF :ANT_DIAS_DSFSE = 0 THEN acum := acum + :DVA_VLOR_DSFSE ELSIF :ANT_VLOR_DSFSE != :DVA_VLOR_DSFSE THEN acum := acum - ((:ANT_DIAS_DSFSE/30) * :ANT_VLOR_DSFSE) + :DVA_VLOR_DSFSE",
+    "motivo": "DA-09 (H-26): corregida la comparación a valor contra valor, decisión del aprobador. Cambia los totales que se guardan frente a la forma original; validar con negocio."
+  },
+  "R-G5-005": {
+    "descripcion": "Edicion manual de DVA_VLOR_DSFSE: se hace upsert solo del concepto RE01 (amparo '01') en VLRES_SNSTROS con valor avisado = DVA_VLOR_DSFSE y periodos = DVA_DIAS_DSFSE/30. Si el UPDATE no encuentra fila se inserta con VSN_LQDCION '02', VSN_ESTDO '02', constituido 0 y fecha de reporte SYSDATE. Esta lógica se implementa una sola vez, aquí: los triggers copiados en SNA_POLIZA_SIMON no se portan (H-05).",
+    "motivo": "DA-10 (H-05): el upsert de RE01 vive solo en DVA_VLOR_DSFSE; no se porta la copia de SNA_POLIZA_SIMON."
+  },
+  "R-G4-059": {
+    "descripcion": "Número de períodos (TRAER_PERIODOS): meses de 30 días entre la mora y el último día del período contable vigente (PKG_SINIESTROS.FUN_CONSULTA_PERIODO(póliza, clase, ramo), formato MMYYYY): DIAS = FU_RESTA_MES30(último día del período, mora, MENSAJE) y PERIODOS = ROUND(DIAS / 30), entero. Si no hay período devuelve 0. Si FU_RESTA_MES30 devuelve MENSAJE no nulo devuelve 0. CORRECCIÓN (H-11): además devuelve el período contable consultado (MMYYYY) como salida V_PRDO, que la forma nunca asignaba; lo usa R-G4-050.",
+    "condicion": "PERIODO_ACTUAL := PKG_SINIESTROS.FUN_CONSULTA_PERIODO(:SNA_NMRO_PLZA,:DVA_CLSE_PLZA,:DVA_RAM_CDGO); V_PRDO := PERIODO_ACTUAL; FECHA_FINAL := LAST_DAY(TO_DATE('01'||PERIODO_ACTUAL,'DDMMYYYY')); DIAS := FU_RESTA_MES30(FECHA_FINAL,MORA,MENSAJE); PERIODOS := ROUND(DIAS/30)",
+    "motivo": "DA-11 y DA-17 (H-11): el redondeo a entero queda explícito (la forma lo hacía al asignar a NUMBER(4)) y se asigna el período contable en la salida V_PRDO."
+  },
+  "R-G4-050": {
+    "descripcion": "En el siniestro fraccionado con PERIODOS > 2, si el período contable (V_PRDO, formato MMYYYY, devuelto por TRAER_PERIODOS) es posterior al mes actual se recortan a 2 períodos; en otro caso se rechaza pidiendo consultar al administrador. CORRECCIÓN (H-11): en la forma V_PRDO nunca se asignaba, la comparación era nula y siempre se rechazaba; ahora se asigna y el recorte funciona como la forma pretendía. El mensaje concatena PERIODOS y DRV_FCHA_DSDE1.",
+    "motivo": "DA-17 (H-11): decisión del aprobador: asignar el período contable para activar el recorte a 2 períodos. Cambia el comportamiento actual (hoy siempre rechaza con PERIODOS > 2 en fraccionados)."
+  },
+  "R-G4-015": {
+    "motivo": "DA-11 y DA-17 (H-11): los períodos usan el cálculo explícito de R-G4-059, que ahora devuelve también el período contable V_PRDO."
+  },
+  "R-G1-083": {
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "DA-15: duplicada de R-G2-090, que es el INSERT completo de AVSOS_SNSTROS. Este era un INSERT parcial (6 columnas) y faltaban 13 columnas NOT NULL.",
+    "rn_propuesto": null,
+    "orden": 991083
+  },
+  "R-G1-037": {
+    "modo_aplicacion": "adaptada",
+    "descripcion": "Si IBUSCA_POLIZA no resolvió, la póliza se obtiene de SLCTDES_ESTDIOS por la solicitud, con la clase de póliza y el ramo de la configuración (CNF_CLASE_POLIZA y CNF_RAMO; la forma los tenía embebidos como '00' y '12') y la persona de ARRNDTRIOS (nombre vía PK_TERCEROS.F_NOMBRES); asigna DVA_* y SNA_*. Sin fila: error bloqueante; otro error: error bloqueante con SQLERRM.",
+    "condicion": "SELECT ARR_NMRO_IDNTFCCION, ARR_TPO_IDNTFCCION, PK_TERCEROS.F_NOMBRES(...), SES_NMRO_PLZA, CNF_CLASE_POLIZA, CNF_RAMO INTO ... FROM ARRNDTRIOS, SLCTDES_ESTDIOS WHERE ARR_NMRO_SLCTUD = :DVA_NMRO_SLCTUD AND ARR_NMRO_SLCTUD = SES_NMRO",
+    "regla_api": "Misma regla, con la clase de póliza y el ramo leídos de la configuración del paquete (CNF_CLASE_POLIZA, hoy '00'; CNF_RAMO, hoy '12') y no escritos en el cuerpo.",
+    "motivo": "DA-14: constantes embebidas pasan a configuración. Valores actuales: clase '00' y ramo '12'."
+  },
+  "R-G1-042": {
+    "modo_aplicacion": "adaptada",
+    "descripcion": "Con arrendatario hallado se consulta PKG_POLIZA_DESEMPLEO.prc_dat_plza_dsmpleo con la compañía, la sección y el ramo de desempleo de la configuración (CNF_DESEMPLEO_COMPANIA, CNF_DESEMPLEO_SECCION y CNF_DESEMPLEO_RAMO; la forma los tenía embebidos como 3, 33 y 506) y POLDESEMPLEO := V_ESTDO_VGNTE (V_ESTDO_VGNTE se inicia en 'N'). Ante cualquier excepción, o sin arrendatario, POLDESEMPLEO := 'N'.",
+    "condicion": "IF V_TPO_IDNTFCCION IS NOT NULL THEN PKG_POLIZA_DESEMPLEO.prc_dat_plza_dsmpleo(CNF_DESEMPLEO_COMPANIA,CNF_DESEMPLEO_SECCION,CNF_DESEMPLEO_RAMO,V_TPO_IDNTFCCION,V_NMRO_IDNTFCCION,:DVA.DVA_nmro_SLCTUD,...,V_ESTDO_VGNTE,V_MNSJE); :DVA.POLDESEMPLEO := V_ESTDO_VGNTE; EXCEPTION WHEN OTHERS THEN :DVA.POLDESEMPLEO := 'N'; ELSE :DVA.POLDESEMPLEO := 'N'",
+    "regla_api": "Misma regla, con compañía, sección y ramo de desempleo leídos de la configuración del paquete (CNF_DESEMPLEO_COMPANIA, hoy 3; CNF_DESEMPLEO_SECCION, hoy 33; CNF_DESEMPLEO_RAMO, hoy 506).",
+    "motivo": "DA-14: constantes embebidas pasan a configuración. Valores actuales: 3, 33 y 506."
+  },
+  "R-G4-048": {
+    "descripcion": "Excepción hardcodeada: las solicitudes del rango configurado (CNF_SOLICITUD_EXCEPCION_DESDE a CNF_SOLICITUD_EXCEPCION_HASTA; en la forma 1900000 a 1930000) consultadas por un usuario con el rol configurado (CNF_ROL_EXCEPCION; en la forma GLOBAL.ROL = '9') no se recortan (rama null). La excepción aparece dos veces, en la rama de siniestro fraccionado y en la de no fraccionado.",
+    "condicion": "(:dva_nmro_slctud >= CNF_SOLICITUD_EXCEPCION_DESDE and :dva_nmro_slctud <= CNF_SOLICITUD_EXCEPCION_HASTA) and ROL_USUARIO = CNF_ROL_EXCEPCION THEN null",
+    "regla_api": "Las solicitudes dentro del rango configurado (CNF_SOLICITUD_EXCEPCION_DESDE y CNF_SOLICITUD_EXCEPCION_HASTA, hoy 1900000 y 1930000) consultadas por un usuario con el rol configurado (CNF_ROL_EXCEPCION, hoy '9') no se recortan a 2 períodos. El rol viene del usuario de entrada.",
+    "motivo": "DA-14: rol y rango de solicitudes pasan a configuración. Valores actuales: rol '9', rango 1900000 a 1930000."
+  },
+  "R-G6-009": {
+    "descripcion": "Si el canon ('01') indemnizado difiere del canon del seguro (ambos > 0), se inserta en AMNTOS_SNSTROS un ajuste del ramo de configuración (CNF_RAMO, hoy '12'), amparo '01' y concepto '01', valor VR_SEGURO - VR_SINIESTRO, fecha DD/MM/YYYY 09:08:06 de la mora, usuario de entrada y observación fija. Activa INSERTA_CANON. Un error inserta mensaje, CLEAR_FORM y PRESENTACION sin abortar el trigger. El '12' del INSERT posicional es el ramo (AMN_RAM_CDGO), no una novedad.",
+    "condicion": "VALIDA_SEGURO_INDEMNIZA(:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,'01',VR_SEGURO,VR_SINIESTRO); IF VR_SINIESTRO > 0 AND VR_SEGURO > 0 THEN IF VR_SINIESTRO != VR_SEGURO THEN VR_DIF_CANON := VR_SEGURO - VR_SINIESTRO; INSERT INTO AMNTOS_SNSTROS (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_CNCPTO, AMN_VLOR, AMN_VLOR_FRA, AMN_SLCTUD, AMN_FCHA_MRA, AMN_USRIO, AMN_FCHA_ACTLZCION, AMN_OBSRVCION) VALUES(:SNA_NMRO_SNSTRO,CNF_RAMO,'01',FECHA,'01',VR_DIF_CANON,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,P_USUARIO,FECHA,'Se inserta este registro para que el valor indemnizado por canon quede igual al asegurado.')",
+    "regla_api": "Si el canon '01' indemnizado difiere del del seguro (ambos > 0), insertar en AMNTOS_SNSTROS (con lista de columnas) un ajuste del ramo CNF_RAMO, amparo '01', concepto '01', valor VR_SEGURO - VR_SINIESTRO, fecha de la mora; ante error deshacer la transacción y devolver error.",
+    "motivo": "DA-14: el ramo '12' pasa a configuración. Corrección de lectura: el '12' es el ramo (AMN_RAM_CDGO), no una novedad."
+  },
+  "R-G6-010": {
+    "descripcion": "Ídem para la cuota/administración (concepto '02'): si VR_SINIADMON > 0 y difiere de VR_SEGURO_ADMON, se inserta en AMNTOS_SNSTROS el ajuste del ramo CNF_RAMO (hoy '12'), amparo '01' y concepto '02', valor VR_SEGURO_ADMON - VR_SINIADMON; activa INSERTA_CUOTA. El mismo mensaje se usa en el error del INSERT y en la excepción general del bloque de validación. El '12' del INSERT posicional es el ramo, no una novedad.",
+    "condicion": "IF VR_SINIADMON > 0 AND VR_SINIADMON != VR_SEGURO_ADMON THEN VR_DIF_CUOTA := VR_SEGURO_ADMON - VR_SINIADMON; INSERT INTO AMNTOS_SNSTROS (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_CNCPTO, AMN_VLOR, AMN_VLOR_FRA, AMN_SLCTUD, AMN_FCHA_MRA, AMN_USRIO, AMN_FCHA_ACTLZCION, AMN_OBSRVCION) VALUES(:SNA_NMRO_SNSTRO,CNF_RAMO,'01',FECHA,'02',VR_DIF_CUOTA,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,P_USUARIO,FECHA,'Se inserta este registro para que el valor indemnizado de la cuota quede igual a la asegurada.')",
+    "regla_api": "Ídem para cuota '02': si VR_SINIADMON > 0 y difiere de VR_SEGURO_ADMON, insertar (con lista de columnas) un ajuste del ramo CNF_RAMO, amparo '01', concepto '02', valor VR_SEGURO_ADMON - VR_SINIADMON.",
+    "motivo": "DA-14: el ramo '12' pasa a configuración. Corrección de lectura: el '12' es el ramo (AMN_RAM_CDGO), no una novedad."
+  },
+  "R-G6-024": {
+    "descripcion": "La objeción se hace con PKG_OBJETAR_SUBSANAR.PRC_OBJETAR (solicitud, siniestro, mora, amparo '01', ramo de configuración CNF_RAMO (hoy '12'), estado del siniestro, deducción 0, '03', 'S', OUT VMENSAJE). Un VMENSAJE no nulo cancela el guardado (CLEAR_FORM y PRESENTACION). El mensaje de error concatena sqlerrm en lugar de VMENSAJE. Significado de los parámetros '03' y 'S' no visible.",
+    "condicion": "PKG_OBJETAR_SUBSANAR.PRC_OBJETAR(:DVA_NMRO_SLCTUD,:SNA_NMRO_SNSTRO,:DVA_FCHA_MRA,'01',CNF_RAMO,:SNA.SNA_ESTDO_SNSTRO,0,'03','S',VMENSAJE); IF VMENSAJE IS NOT NULL",
+    "regla_api": "Invocar PKG_OBJETAR_SUBSANAR.PRC_OBJETAR(solicitud, siniestro, mora, amparo '01', ramo CNF_RAMO, estado, 0, '03', 'S', OUT VMENSAJE); si VMENSAJE no es nulo, deshacer la transacción y devolver error.",
+    "motivo": "DA-14: el ramo '12' pasa a configuración."
+  },
+  "R-G2-021": {
+    "motivo": "DA-12 (H-24): el aviso se anula (UPDATE estado '06' y pago '02'), no se borra; borrar un concepto de valor sí borra la fila. Son dos operaciones distintas del paquete."
+  },
+  "R-G5-070": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "tipo": "validacion_campo",
+    "descripcion": "Los períodos de un concepto de valor (VSN_PRDOS) deben ser mayores que cero. La forma divide por VSN_PRDOS en POST-INSERT, POST-UPDATE, PRE-UPDATE y PRE-INSERT sin proteger el cero y falla con ORA-01476 (ver R-G5-036 y R-G5-039). El valor inicial del ítem es 1.",
+    "condicion": "VSN_PRDOS > 0",
+    "mensaje": "El número de períodos debe ser mayor que cero",
+    "regla_api": "Antes de calcular o persistir un concepto de valor, se rechaza con el mensaje 'El número de períodos debe ser mayor que cero' si VSN_PRDOS es nulo o menor o igual a cero. Es una regla nueva que reemplaza el error ORA-01476 de la forma; el texto del mensaje es propuesto (no existe en la forma).",
+    "confianza": "media",
+    "motivo": "DA-05: reclasificada de nota de hallazgo a validación para evitar la división por cero.",
+    "rn_propuesto": "RN-NEW-103",
+    "orden": 45035
+  }
+}

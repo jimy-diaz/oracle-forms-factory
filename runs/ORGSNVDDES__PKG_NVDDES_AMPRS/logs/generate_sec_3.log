@@ -1,0 +1,80 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] File Search
+[tool] status: InProgress
+[tool] status: Completed
+Voy a leer lo que quedó truncado: el resto del brief, la sección 1 y la especificación.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí la sección 3 en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\output\parts\sec_3.sql`. No la compilé ni la probé. Tampoco comprobé con una búsqueda que cada procedimiento termine con su `END`, porque el resultado salió truncado.
+
+Contiene exactamente los procedimientos y funciones del brief, en el orden del brief. No hay helpers extra:
+- **Corrección de los dos errores:** eliminé `FUN_RESULTADO_LIQUIDACIONES` y `FUN_FECHA_HASTA`. El cálculo de `FECHA_HASTA` quedó dentro de `PRC_CALCULAR_RANGO_LIQUIDACION`. La detección de otra suspensión quedó dentro de `PRC_VALIDAR_ORDEN_SUSPENSION`.
+- **Sección 1 y spec:** no los modifiqué. Usé solo los campos que ya tiene `T_CONTEXTO`.
+
+El brief no traía el bloque "Base de datos real". Por eso hay nombres de columnas y firmas que no pude verificar, y los marqué con `-- PENDIENTE:`:
+- **Columnas:**
+  - `RCHZOS_NVDDES`: `RCN_CDGO`, `RCN_RAM_CDGO`.
+  - `PRMTROS`: `PAR_VLOR2`.
+  - `TRFA_AMPROS_PRDCTO`: columnas `TAP_*`.
+  - `RSGOS_RCBOS_AMPRO`: columnas `RRA_*`.
+  - `SSPNSNES_SNSTROS`: `SSN_NMRO_SNSTRO`, `SSN_FCHA_SSPNSION`.
+  - `LQDCNES_DTLLE`: `LQT_NMRO_SNSTRO`.
+  - `DDAS_VGNTES_ARRNDMNTOS`: `DVA_NMRO_ITEM`.
+  - `AVSOS_SNSTROS`: columnas `SNA_*`.
+  - `AMPROS_SNSTROS`: columnas `ASN_*`.
+- **Firmas por confirmar:**
+  - `ADMSISA.CLIENTE_RESTRINGIDO` (la tomé de la llamada de la forma).
+  - `ADMSISA.PK_TERCEROS.PRC_VALIDAR_DIRECCION`.
+  - `ADMSISA.FECHA_INGRESO_SEG` (supuse la misma firma que `FECHA_RETIRO_SEG`).
+  - `PKG_SINIESTROS.FUN_FECHA_PAGO` (supuse la sobrecarga que recibe el siniestro).
+- **RN-NEW-77:** el código de `PRC_VALIDA_ORDEN` no está en el brief. Por eso `PRC_VALIDAR_ORDEN_SUSPENSION` solo busca suspensiones distintas de '21' y sin levante. No compara con `VLQ_FCHA_MDFCCION` de las liquidaciones de origen 'O'.
+
+Dos decisiones mías que conviene revisar:
+- **Valor de la devolución:** como `PRC_VALIDAR_CP_VALOR` no recibe `T_ENTRADA`, lo toma de `ctx.VALOR_NUEVO`. Lo asigna `PRC_VALIDAR_DATOS_DEVOLUCION` y `PRC_VALIDAR_DATOS_DEVOLUCION_POLIZA`.
+- **Reingreso sin retiro registrado:** `PRC_VALIDAR_REINGRESO` responde `C_ERR_REINGRESO_NO_ASEGURADA`. La forma devolvía error por "más de un año" en ese caso.

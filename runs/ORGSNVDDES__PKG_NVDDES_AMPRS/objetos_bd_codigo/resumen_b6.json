@@ -1,0 +1,188 @@
+[
+  {
+    "objeto": "TRIGGER:TRG_AUD_LIMITES",
+    "descripcion": "Antes de actualizar o borrar una fila de LMTES_IND_RSGOS, registra una auditoría del cambio: una cabecera en ADTRIA_CNTRLES y un detalle en DTLLE_CNTRLES con el valor nuevo y el anterior de LIR_LMTE_INDMNZCION.",
+    "efecto_en_forma": "Rechaza la actualización o el borrado con el error -20500 o -20501 si no puede escribir la auditoría en ADTRIA_CNTRLES o DTLLE_CNTRLES.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Clasifica la operación auditada como 'A' si es actualización y como 'D' si es borrado.",
+        "condicion": "UPDATING",
+        "tablas": ["DTLLE_CNTRLES"],
+        "fuente": "L23-L27"
+      },
+      {
+        "descripcion": "Inserta la cabecera de auditoría con una secuencia de SEQ_CNTRLES, LIR_NMRO_ITEM y LIR_FCHA_MRA anteriores, el código de control 13, el usuario y la fecha; si falla, rechaza la operación con el error -20500.",
+        "condicion": "Toda actualización o borrado de LMTES_IND_RSGOS",
+        "tablas": ["ADTRIA_CNTRLES"],
+        "fuente": "L29-L40"
+      },
+      {
+        "descripcion": "Inserta el detalle de auditoría con el campo LIR_LMTE_INDMNZCION, el valor nuevo (0 si es nulo) y el valor anterior; si falla, rechaza la operación con el error -20501.",
+        "condicion": "Toda actualización o borrado de LMTES_IND_RSGOS",
+        "tablas": ["DTLLE_CNTRLES"],
+        "fuente": "L42-L49"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_HSTRCO_LIMITES",
+    "descripcion": "Antes de actualizar o borrar una fila de LMTES_IND_RSGOS, guarda en HSTRCO_LMTES_IND una copia de los valores anteriores de la fila, con el usuario, la fecha y el tipo de operación.",
+    "efecto_en_forma": "Rechaza la actualización o el borrado con el error -20500 si no puede escribir el histórico en HSTRCO_LMTES_IND.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Marca la operación del histórico como 'A' si es actualización y como 'D' si es borrado.",
+        "condicion": "UPDATING",
+        "tablas": ["HSTRCO_LMTES_IND"],
+        "fuente": "L22-L26"
+      },
+      {
+        "descripcion": "Inserta en HSTRCO_LMTES_IND los valores :OLD de la fila (ítem, fecha de mora, póliza, clase, ramo, límite de indemnización, usuario, fechas, cantidad de pagos, observaciones, cantidad de aumento) con una secuencia de HSTRCO_LMTES_IND_SEQ, la fecha actual y el usuario de base de datos.",
+        "condicion": "Toda actualización o borrado de LMTES_IND_RSGOS",
+        "tablas": ["HSTRCO_LMTES_IND"],
+        "fuente": "L28-L38"
+      },
+      {
+        "descripcion": "Si el insert del histórico falla, rechaza la operación con el error -20500.",
+        "condicion": "WHEN OTHERS en el insert de HSTRCO_LMTES_IND",
+        "tablas": ["HSTRCO_LMTES_IND"],
+        "fuente": "L40-L43"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_LMTES_IND_RSGOS_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de LMTES_IND_RSGOS, deja registrado el movimiento en MIG_MOVIMIENTOS_CRM y mantiene MIG_LMTES_IND_RSGOS para sincronizar los límites con el CRM (RightNow).",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si el límite no existe en MIG_LMTES_IND_RSGOS, lo crea con su secuencia para enviarlo al CRM.",
+        "condicion": "(INSERTING OR UPDATING) AND no existe fila en MIG_LMTES_IND_RSGOS con el mismo LIR_NMRO_ITEM, LIR_FCHA_MRA, LIR_NMRO_PLZA, LIR_CLSE_PLZA y LIR_RAM_CDGO",
+        "tablas": ["MIG_LMTES_IND_RSGOS"],
+        "fuente": "L21-L36"
+      },
+      {
+        "descripcion": "Si el límite ya existe en MIG_LMTES_IND_RSGOS, reutiliza su secuencia como identificador de migración; si no existe, usa la secuencia del movimiento.",
+        "condicion": "V_SEC_MIG IS NULL",
+        "tablas": ["MIG_LMTES_IND_RSGOS"],
+        "fuente": "L53-L55"
+      },
+      {
+        "descripcion": "Registra un movimiento pendiente 'I' en MIG_MOVIMIENTOS_CRM al insertar y 'U' al actualizar.",
+        "condicion": "INSERTING / UPDATING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L56-L61"
+      },
+      {
+        "descripcion": "Al borrar un límite que ya tiene código en el CRM (COD_RIGHTNOW) no registra ningún movimiento, porque el insert del movimiento de borrado está comentado.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NOT NULL",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L62-L66"
+      },
+      {
+        "descripcion": "Al borrar un límite sin código en el CRM, elimina su registro de MIG_LMTES_IND_RSGOS y los movimientos con ESTADO = 'I' de ese ID_MIG en MIG_MOVIMIENTOS_CRM.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_LMTES_IND_RSGOS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L67-L77"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TR_LIMITE_DEUDAS",
+    "descripcion": "Antes de actualizar una fila de LMTES_IND_RSGOS, copia LIR_CNTDAD_PGOS a DEUDAS_CLIENTES.NUMERO_PAGOS en las filas donde NUMERO_OBLIGACION = LIR_NMRO_ITEM y FECHA_INICIO_SINIESTRO = LIR_FCHA_MRA.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Sincroniza el número de pagos del límite con el de la deuda del cliente que tiene la misma obligación y fecha de inicio de siniestro.",
+        "condicion": "UPDATING de LMTES_IND_RSGOS (cualquier columna)",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L19-L22"
+      },
+      {
+        "descripcion": "Si la actualización de DEUDAS_CLIENTES falla, no rechaza la operación: registra el error como inconsistencia mediante prc_inserta_inconsistencias_d con el usuario y la fecha.",
+        "condicion": "WHEN OTHERS en el UPDATE de DEUDAS_CLIENTES",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L23-L26"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_LQDCNES_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de LQDCNES, deja registrado el movimiento en MIG_MOVIMIENTOS_CRM y mantiene MIG_LQDCNES para sincronizar las liquidaciones con el CRM (RightNow).",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si la liquidación (solicitud, tipo y periodo) no existe en MIG_LQDCNES, busca el siniestro en AVSOS_SNSTROS por SNA_NMRO_ITEM = LQD_NMRO_SLCTUD y la crea en MIG_LQDCNES con ese número de siniestro.",
+        "condicion": "(INSERTING OR UPDATING) AND no existe fila en MIG_LQDCNES con el mismo LQD_NMRO_SLCTUD, LQD_TPO_LQDCION y LQD_PRDO",
+        "tablas": ["MIG_LQDCNES", "AVSOS_SNSTROS"],
+        "fuente": "L22-L47"
+      },
+      {
+        "descripcion": "Si falla la búsqueda del siniestro o el insert en MIG_LQDCNES, el error se ignora y la operación sobre LQDCNES continúa.",
+        "condicion": "WHEN OTHERS al consultar AVSOS_SNSTROS o insertar en MIG_LQDCNES",
+        "tablas": ["MIG_LQDCNES", "AVSOS_SNSTROS"],
+        "fuente": "L33-L46"
+      },
+      {
+        "descripcion": "Si la liquidación ya existe en MIG_LQDCNES, reutiliza su secuencia como identificador de migración; si no existe, usa la secuencia del movimiento.",
+        "condicion": "V_SEC_MIG IS NULL",
+        "tablas": ["MIG_LQDCNES"],
+        "fuente": "L62-L64"
+      },
+      {
+        "descripcion": "Registra un movimiento pendiente 'I' en MIG_MOVIMIENTOS_CRM al insertar y 'U' al actualizar.",
+        "condicion": "INSERTING / UPDATING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L66-L73"
+      },
+      {
+        "descripcion": "Al borrar una liquidación que ya tiene código en el CRM (COD_RIGHTNOW) no registra ningún movimiento, porque el insert del movimiento de borrado está comentado.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NOT NULL",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L74-L78"
+      },
+      {
+        "descripcion": "Al borrar una liquidación sin código en el CRM, elimina su registro de MIG_LQDCNES y los movimientos con ESTADO = 'I' de ese ID_MIG en MIG_MOVIMIENTOS_CRM.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_LQDCNES", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L79-L87"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TR_LQD_FCHA",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de LQDCNES, comprueba que la fecha de pago LQD_FCHA_PGO esté vigente en FCHAS_PGO y guarda una auditoría en LQDCNES_BK.",
+    "efecto_en_forma": "Rechaza la operación con el error -20501 si la fecha de pago no está vigente, y con -20502, -20503 o -20504 si falla la consulta de la fecha o la auditoría.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La fecha de pago de la liquidación debe estar vigente en FCHAS_PGO; si FPG_ESTDO es distinto de 'V', se rechaza la operación.",
+        "condicion": "FCHAS_PGO.FPG_ESTDO != 'V' para FPG_FCHA_PGO = :NEW.LQD_FCHA_PGO",
+        "tablas": ["FCHAS_PGO"],
+        "fuente": "L19-L27"
+      },
+      {
+        "descripcion": "Si la fecha de pago no existe en FCHAS_PGO, no se valida nada y la operación continúa.",
+        "condicion": "NO_DATA_FOUND al consultar FCHAS_PGO",
+        "tablas": ["FCHAS_PGO"],
+        "fuente": "L28-L30"
+      },
+      {
+        "descripcion": "Cualquier otro error al consultar el estado de la fecha rechaza la operación con el error -20502.",
+        "condicion": "WHEN OTHERS al consultar FCHAS_PGO",
+        "tablas": ["FCHAS_PGO"],
+        "fuente": "L31-L33"
+      },
+      {
+        "descripcion": "Al insertar una liquidación, guarda en LQDCNES_BK los valores nuevos (solicitud, tipo de liquidación, periodo, fecha de pago) con el usuario y la fecha; si falla, rechaza con el error -20503.",
+        "condicion": "INSERTING",
+        "tablas": ["LQDCNES_BK"],
+        "fuente": "L36-L43"
+      },
+      {
+        "descripcion": "Al actualizar o borrar una liquidación, guarda en LQDCNES_BK los valores anteriores (solicitud, tipo de liquidación, periodo, fecha de pago) con el usuario y la fecha; si falla, rechaza con el error -20504.",
+        "condicion": "UPDATING OR DELETING",
+        "tablas": ["LQDCNES_BK"],
+        "fuente": "L44-L52"
+      }
+    ]
+  }
+]

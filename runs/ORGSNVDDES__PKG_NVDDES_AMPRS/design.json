@@ -1,0 +1,6261 @@
+{
+  "tipos": [
+    {
+      "nombre": "T_VALOR_CONCEPTO",
+      "tipo": "RECORD",
+      "campos": [
+        {
+          "nombre": "CONCEPTO",
+          "tipo": "VARCHAR2(2)"
+        },
+        {
+          "nombre": "DESCRIPCION",
+          "tipo": "VARCHAR2(100)"
+        },
+        {
+          "nombre": "VALOR_ACTUAL",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "NUEVO_VALOR",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "FECHA_NOVEDAD",
+          "tipo": "DATE"
+        },
+        {
+          "nombre": "EDITABLE",
+          "tipo": "VARCHAR2(1)"
+        }
+      ],
+      "descripcion": "Un concepto de valor de un amparo (canon, cuota, etc.). Entrada: CONCEPTO, VALOR_ACTUAL, NUEVO_VALOR y FECHA_NOVEDAD. Salida de consulta: todos los campos."
+    },
+    {
+      "nombre": "T_LISTA_VALORES",
+      "tipo": "TABLE",
+      "elemento": "T_VALOR_CONCEPTO",
+      "descripcion": "Conceptos de valor del amparo (bloque RAV de la pantalla). Se validan todos los conceptos enviados (DA-12)."
+    },
+    {
+      "nombre": "T_SOLICITUD_INFO",
+      "tipo": "RECORD",
+      "campos": [
+        {
+          "nombre": "SOLICITUD",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "POLIZA",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "NOMBRE_POLIZA",
+          "tipo": "VARCHAR2(200)"
+        },
+        {
+          "nombre": "ESTADO_POLIZA",
+          "tipo": "VARCHAR2(2)"
+        },
+        {
+          "nombre": "DESTINO_INMUEBLE",
+          "tipo": "VARCHAR2(1)"
+        },
+        {
+          "nombre": "DESCRIPCION_DESTINO",
+          "tipo": "VARCHAR2(100)"
+        },
+        {
+          "nombre": "TIPO_INMUEBLE",
+          "tipo": "VARCHAR2(2)"
+        },
+        {
+          "nombre": "DESCRIPCION_TIPO",
+          "tipo": "VARCHAR2(100)"
+        },
+        {
+          "nombre": "TIPO_IDENTIFICACION_ARRENDATARIO",
+          "tipo": "VARCHAR2(2)"
+        },
+        {
+          "nombre": "NUMERO_IDENTIFICACION_ARRENDATARIO",
+          "tipo": "VARCHAR2(20)"
+        },
+        {
+          "nombre": "NOMBRE_ARRENDATARIO",
+          "tipo": "VARCHAR2(200)"
+        },
+        {
+          "nombre": "CANON",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "CUOTA_ADMINISTRACION",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "DIRECCION",
+          "tipo": "VARCHAR2(200)"
+        },
+        {
+          "nombre": "CIUDAD",
+          "tipo": "VARCHAR2(8)"
+        },
+        {
+          "nombre": "NOMBRE_CIUDAD",
+          "tipo": "VARCHAR2(100)"
+        },
+        {
+          "nombre": "ESTRATO",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "AREA",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "LIMITE_COBERTURA",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "LIMITE_INDEMNIZACION",
+          "tipo": "NUMBER"
+        },
+        {
+          "nombre": "ESTRATEGIA",
+          "tipo": "VARCHAR2(2)"
+        },
+        {
+          "nombre": "TIENE_SEGURO",
+          "tipo": "VARCHAR2(1)"
+        },
+        {
+          "nombre": "TIENE_CUOTA",
+          "tipo": "VARCHAR2(1)"
+        },
+        {
+          "nombre": "INGRESO_POR_CONVENIO",
+          "tipo": "VARCHAR2(1)"
+        },
+        {
+          "nombre": "FECHA_INGRESO",
+          "tipo": "DATE"
+        },
+        {
+          "nombre": "FECHA_INGRESO_CUOTA",
+          "tipo": "DATE"
+        },
+        {
+          "nombre": "FECHA_AUMENTO",
+          "tipo": "DATE"
+        },
+        {
+          "nombre": "FECHA_RETIRO",
+          "tipo": "DATE"
+        },
+        {
+          "nombre": "FECHA_RETIRO_CUOTA",
+          "tipo": "DATE"
+        },
+        {
+          "nombre": "FECHA_PERIODO",
+          "tipo": "DATE"
+        },
+        {
+          "nombre": "AVISOS",
+          "tipo": "VARCHAR2(1000)"
+        }
+      ],
+      "descripcion": "Datos de la solicitud devueltos por PRC_CONSULTAR_SOLICITUD (equivale a DESPLEGAR_DATOS)."
+    }
+  ],
+  "entrada": [
+    {
+      "nombre": "P_USUARIO",
+      "tipo": "VARCHAR2(30)",
+      "obligatorio": true,
+      "default": null,
+      "descripcion": "Todas las operaciones. Usuario de auditoria (nunca USER de la base)."
+    },
+    {
+      "nombre": "P_SOLICITUD",
+      "tipo": "NUMBER",
+      "obligatorio": true,
+      "default": null,
+      "descripcion": "Todas las operaciones. Numero de la solicitud (RN-045)."
+    },
+    {
+      "nombre": "P_CODIGO_MODULO",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": true,
+      "default": null,
+      "descripcion": "Todas las operaciones. Modulo del consumidor: '2' Operacion, '3' Indemnizacion (RN-001, RN-NEW-28)."
+    },
+    {
+      "nombre": "P_NOVEDAD",
+      "tipo": "VARCHAR2(2)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Solo PRC_CONSULTAR_SOLICITUD y PRC_CONSULTAR_VALORES_AMPARO, donde es obligatorio (RN-044). En las demas operaciones la novedad la fija la operacion."
+    },
+    {
+      "nombre": "P_AMPARO",
+      "tipo": "VARCHAR2(2)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Obligatorio en consultar valores, ingresar, retirar, aumentar, reingresar, cambiar inmueble, devolver primas y reliquidar tasa. En ceder contrato y retirar cuota debe ser '01'."
+    },
+    {
+      "nombre": "P_VALORES",
+      "tipo": "T_LISTA_VALORES",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Obligatorio en ingresar, aumentar, cambiar inmueble y reingresar. Conceptos del amparo con valor actual, nuevo valor y fecha de novedad."
+    },
+    {
+      "nombre": "P_CANON",
+      "tipo": "NUMBER",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Solo consultar valores, amparo '01' sin datos previos (RN-NEW-12)."
+    },
+    {
+      "nombre": "P_CUOTA",
+      "tipo": "NUMBER",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Solo consultar valores, amparo '01' sin datos previos (RN-NEW-12)."
+    },
+    {
+      "nombre": "P_CHK_IVA",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": "'N'",
+      "descripcion": "Ingresar y consultar valores con amparo '13' (IVA de clausula penal, RN-009, RN-NEW-14)."
+    },
+    {
+      "nombre": "P_DESTINO_INMUEBLE",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Ingresar. Si difiere del actual se actualiza (RN-NEW-45)."
+    },
+    {
+      "nombre": "P_TIPO_INMUEBLE",
+      "tipo": "VARCHAR2(2)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Ingresar. Si difiere del actual se actualiza (RN-NEW-45)."
+    },
+    {
+      "nombre": "P_DIRECCION",
+      "tipo": "VARCHAR2(200)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Ingresar (opcional), modificar datos, cambiar inmueble e ingresar direccion de riesgo (obligatoria en las tres ultimas)."
+    },
+    {
+      "nombre": "P_CIUDAD",
+      "tipo": "VARCHAR2(8)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Codigo de ciudad (DIV_PLTCA). Obligatorio en ingresar direccion de riesgo; opcional en ingresar; obligatorio en modificar y cambiar inmueble."
+    },
+    {
+      "nombre": "P_ESTRATO",
+      "tipo": "NUMBER",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Estrato 1..7. Ingresar, modificar datos, cambiar inmueble, ingresar direccion de riesgo."
+    },
+    {
+      "nombre": "P_AREA",
+      "tipo": "NUMBER",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Area en m2, 1..400. Obligatoria con amparo '11' y destino 'C' (RN-NEW-20). Ingresar, modificar, cambiar inmueble, direccion de riesgo."
+    },
+    {
+      "nombre": "P_TELEFONO",
+      "tipo": "VARCHAR2(20)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Modificar datos, cambiar inmueble, ingresar direccion de riesgo."
+    },
+    {
+      "nombre": "P_EXTENSION",
+      "tipo": "VARCHAR2(10)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Solo ingresar direccion de riesgo (DI_EXTNSION)."
+    },
+    {
+      "nombre": "P_POLIZA_DESTINO",
+      "tipo": "NUMBER",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Solo ceder contrato, obligatorio (RN-NEW-72)."
+    },
+    {
+      "nombre": "P_POLIZA_DEVOLUCION",
+      "tipo": "NUMBER",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Solo devolver primas por poliza, obligatorio (RN-049)."
+    },
+    {
+      "nombre": "P_VALOR_DEVOLUCION",
+      "tipo": "NUMBER",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Devolver primas y devolver primas por poliza, obligatorio."
+    },
+    {
+      "nombre": "P_RAZON_DEVOLUCION",
+      "tipo": "VARCHAR2(200)",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Devolver primas y por poliza, obligatorio (RN-NEW-88, RN-NEW-89)."
+    },
+    {
+      "nombre": "P_TASA",
+      "tipo": "NUMBER",
+      "obligatorio": false,
+      "default": null,
+      "descripcion": "Solo reliquidar tasa, obligatorio."
+    },
+    {
+      "nombre": "P_CONFIRMA_REINGRESO_RETIRADA",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": "'N'",
+      "descripcion": "Ingresar. 'S' confirma ingresar una solicitud retirada en otro periodo (RN-NEW-25)."
+    },
+    {
+      "nombre": "P_CONTINUA_SINIESTRADA",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": "'N'",
+      "descripcion": "Retirar. 'S' continua si la solicitud esta siniestrada (RN-NEW-53)."
+    },
+    {
+      "nombre": "P_CONFIRMA_CONTINUAR",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": "'N'",
+      "descripcion": "Ingresar, aumentar, cambiar inmueble, retirar, retirar cuota. 'S' continua ante un rechazo no bloqueante (RN-NEW-39, 54, 60, 65, 69, 70)."
+    },
+    {
+      "nombre": "P_CONFIRMA_CONTINUAR_2",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": "'N'",
+      "descripcion": "Ingresar con amparo '13' y rechazo 108 o 109: segunda confirmacion (RN-NEW-39)."
+    },
+    {
+      "nombre": "P_RECHAZAR_NOVEDAD",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": "'N'",
+      "descripcion": "Ingresar, aumentar, cambiar inmueble, retirar. 'S' registra el rechazo y no ejecuta la novedad (RN-NEW-40, 65, 69)."
+    },
+    {
+      "nombre": "P_ACEPTA_REESTUDIO",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": "'N'",
+      "descripcion": "Cambiar inmueble. 'S' acepta aumentar el canon mas de C_CNF_PORC_AUMENTO_CANON (RN-011)."
+    },
+    {
+      "nombre": "P_CONFIRMA_DEVOLUCION_ALTA",
+      "tipo": "VARCHAR2(1)",
+      "obligatorio": false,
+      "default": "'N'",
+      "descripcion": "Devolver primas y por poliza. 'S' confirma una devolucion mayor a C_CNF_LIMITE_DEVOLUCION (RN-NEW-87)."
+    }
+  ],
+  "constantes": [
+    {
+      "nombre": "C_CNF_RAMO",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'12'",
+      "descripcion": "Ramo (P_CODIGO_RAMO de la forma)."
+    },
+    {
+      "nombre": "C_CNF_CLASE_POLIZA",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'00'",
+      "descripcion": "Clase de poliza (P_CODIGO_CLASE)."
+    },
+    {
+      "nombre": "C_CNF_NIT_BLOQUEADO",
+      "tipo": "NUMBER",
+      "valor": "860005412",
+      "descripcion": "NIT sin novedades (RN-004)."
+    },
+    {
+      "nombre": "C_CNF_PORC_AUMENTO_CANON",
+      "tipo": "NUMBER",
+      "valor": "40",
+      "descripcion": "Porcentaje maximo de aumento del canon sin reestudio (RN-011)."
+    },
+    {
+      "nombre": "C_CNF_LIMITE_DEVOLUCION",
+      "tipo": "NUMBER",
+      "valor": "200000",
+      "descripcion": "Devolucion que exige confirmacion (RN-NEW-87)."
+    },
+    {
+      "nombre": "C_CNF_MESES_VENTANA",
+      "tipo": "PLS_INTEGER",
+      "valor": "12",
+      "descripcion": "Meses hacia atras permitidos para la novedad (RN-038, RN-NEW-36)."
+    },
+    {
+      "nombre": "C_CNF_DIAS_REINGRESO",
+      "tipo": "PLS_INTEGER",
+      "valor": "365",
+      "descripcion": "Dias maximos entre retiro y reingreso (RN-NEW-29)."
+    },
+    {
+      "nombre": "C_CNF_MESES_DEV_CP",
+      "tipo": "PLS_INTEGER",
+      "valor": "12",
+      "descripcion": "Meses tras el ingreso del amparo 13 sin devolucion (RN-029)."
+    },
+    {
+      "nombre": "C_CNF_DEVOLUCION_MINIMA_CP",
+      "tipo": "NUMBER",
+      "valor": "1",
+      "descripcion": "Devolucion minima amparo 13 (RN-027)."
+    },
+    {
+      "nombre": "C_CNF_AREA_MINIMA",
+      "tipo": "NUMBER",
+      "valor": "1",
+      "descripcion": "Area minima en m2 (RN-041-*)."
+    },
+    {
+      "nombre": "C_CNF_AREA_MAXIMA",
+      "tipo": "NUMBER",
+      "valor": "400",
+      "descripcion": "Area maxima en m2 (RN-041-*)."
+    },
+    {
+      "nombre": "C_CNF_ESTRATO_MINIMO",
+      "tipo": "NUMBER",
+      "valor": "1",
+      "descripcion": "Estrato minimo (RN-040-*)."
+    },
+    {
+      "nombre": "C_CNF_ESTRATO_MAXIMO",
+      "tipo": "NUMBER",
+      "valor": "7",
+      "descripcion": "Estrato maximo (RN-040-*)."
+    },
+    {
+      "nombre": "C_CNF_TIPO_RIESGO_GARANTIA",
+      "tipo": "VARCHAR2(3)",
+      "valor": "'CUM'",
+      "descripcion": "Tipo de riesgo Garantia 820 (RN-003)."
+    },
+    {
+      "nombre": "C_CNF_MODULO_OPERACION",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'2'",
+      "descripcion": "Modulo Operacion."
+    },
+    {
+      "nombre": "C_CNF_MODULO_INDEMNIZACION",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'3'",
+      "descripcion": "Modulo Indemnizacion."
+    },
+    {
+      "nombre": "C_CNF_AMPARO_BASICO",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'01'",
+      "descripcion": "Amparo basico (canon)."
+    },
+    {
+      "nombre": "C_CNF_AMPARO_SIN_NOVEDAD_1",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'02'",
+      "descripcion": "Amparo sin novedades (RN-NEW-24)."
+    },
+    {
+      "nombre": "C_CNF_AMPARO_SIN_NOVEDAD_2",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'03'",
+      "descripcion": "Amparo sin novedades (RN-NEW-24)."
+    },
+    {
+      "nombre": "C_CNF_AMPARO_DANOS",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'05'",
+      "descripcion": "Danos y faltantes (RN-NEW-55)."
+    },
+    {
+      "nombre": "C_CNF_AMPARO_INTEGRAL",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'08'",
+      "descripcion": "Amparo integral (RN-NEW-21)."
+    },
+    {
+      "nombre": "C_CNF_AMPARO_METRAJE",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'11'",
+      "descripcion": "Amparo con metraje obligatorio (RN-NEW-20)."
+    },
+    {
+      "nombre": "C_CNF_AMPARO_CLAUSULA_PENAL",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'13'",
+      "descripcion": "Clausula penal."
+    },
+    {
+      "nombre": "C_CNF_CONCEPTO_CANON",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'01'",
+      "descripcion": "Concepto canon."
+    },
+    {
+      "nombre": "C_CNF_CONCEPTO_CUOTA",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'02'",
+      "descripcion": "Concepto cuota de administracion."
+    },
+    {
+      "nombre": "C_CNF_CONCEPTO_RYR",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'04'",
+      "descripcion": "Concepto que toma el valor RYR (RN-NEW-33)."
+    },
+    {
+      "nombre": "C_CNF_CONCEPTO_RYR_ORIGEN",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'03'",
+      "descripcion": "Concepto origen del valor RYR (RN-NEW-34)."
+    },
+    {
+      "nombre": "C_CNF_CONCEPTO_NOVEDAD_UNICA",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'01'",
+      "descripcion": "Concepto de la novedad unica (RN-NEW-52)."
+    },
+    {
+      "nombre": "C_CNF_CONCEPTO_ANEXO_HOGAR",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'26'",
+      "descripcion": "Concepto de validacion del anexo de hogar (RN-026-CI)."
+    },
+    {
+      "nombre": "C_CNF_ESTADO_VIGENTE",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'V'",
+      "descripcion": "Estado vigente de poliza o amparo."
+    },
+    {
+      "nombre": "C_CNF_TIPO_POLIZA_COLECTIVA",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'C'",
+      "descripcion": "Tipo de poliza colectiva (RN-NEW-08, RN-022)."
+    },
+    {
+      "nombre": "C_CNF_ESTADO_NOVEDAD",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'A'",
+      "descripcion": "Estado de la novedad en PD_NOVEDADES_SEGURO (RN-NEW-50)."
+    },
+    {
+      "nombre": "C_CNF_RECHAZO_FECHA_ANTERIOR",
+      "tipo": "PLS_INTEGER",
+      "valor": "5",
+      "descripcion": "Rechazo por fecha anterior al ingreso (RN-NEW-65)."
+    },
+    {
+      "nombre": "C_CNF_RECHAZO_YA_ASEGURADO",
+      "tipo": "PLS_INTEGER",
+      "valor": "21",
+      "descripcion": "Rechazo forzado en ingreso (RN-NEW-37)."
+    },
+    {
+      "nombre": "C_CNF_RECHAZO_HOGAR_IGNORADO",
+      "tipo": "PLS_INTEGER",
+      "valor": "73",
+      "descripcion": "Rechazo ignorado en cesion del hogar (RN-NEW-84)."
+    },
+    {
+      "nombre": "C_CNF_RECHAZO_CP_1",
+      "tipo": "PLS_INTEGER",
+      "valor": "108",
+      "descripcion": "Rechazo clausula penal con doble confirmacion (RN-NEW-39)."
+    },
+    {
+      "nombre": "C_CNF_RECHAZO_CP_2",
+      "tipo": "PLS_INTEGER",
+      "valor": "109",
+      "descripcion": "Rechazo clausula penal con doble confirmacion (RN-NEW-39)."
+    },
+    {
+      "nombre": "C_CNF_SUSPENSION_RETIRO",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'21'",
+      "descripcion": "Codigo de suspension por retiro (RN-NEW-77, RN-NEW-76)."
+    },
+    {
+      "nombre": "C_CNF_PARAM_IVA_CODIGO",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'4'",
+      "descripcion": "PRMTROS.PAR_CDGO del IVA (RN-NEW-81)."
+    },
+    {
+      "nombre": "C_CNF_PARAM_IVA_MODULO",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'6'",
+      "descripcion": "PRMTROS.PAR_MDLO del IVA (RN-NEW-81)."
+    },
+    {
+      "nombre": "C_CNF_PARAM_IVA_VALOR1",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'01'",
+      "descripcion": "PRMTROS.PAR_VLOR1 del IVA (RN-NEW-81)."
+    },
+    {
+      "nombre": "C_CNF_PARAM_CIUDAD_CODIGO",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'3'",
+      "descripcion": "PRMTROS.PAR_CDGO ciudad principal (RN-NEW-46)."
+    },
+    {
+      "nombre": "C_CNF_PARAM_CIUDAD_MODULO",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'6'",
+      "descripcion": "PRMTROS.PAR_MDLO ciudad principal (RN-NEW-46)."
+    },
+    {
+      "nombre": "C_CNF_PARAM_COMERCIAL_CODIGO",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'2'",
+      "descripcion": "PRMTROS.PAR_CDGO y PAR_MDLO de parametros comerciales (RN-008)."
+    },
+    {
+      "nombre": "C_CNF_TIPO_AUMENTO_DEFECTO",
+      "tipo": "NUMBER",
+      "valor": "7",
+      "descripcion": "Tipo de aumento por defecto (RN-008)."
+    },
+    {
+      "nombre": "C_CNF_PORCENTAJE_DEFECTO",
+      "tipo": "NUMBER",
+      "valor": "20",
+      "descripcion": "Porcentaje por defecto (RN-008)."
+    },
+    {
+      "nombre": "C_CNF_IVA_COMERCIAL_DEFECTO",
+      "tipo": "VARCHAR2(1)",
+      "valor": "'S'",
+      "descripcion": "IVA comercial por defecto (RN-008)."
+    },
+    {
+      "nombre": "C_CNF_CERT_DIAS",
+      "tipo": "PLS_INTEGER",
+      "valor": "30",
+      "descripcion": "Dias del certificado nuevo (RN-NEW-41)."
+    },
+    {
+      "nombre": "C_CNF_CERT_PORC",
+      "tipo": "NUMBER",
+      "valor": "100",
+      "descripcion": "Porcentajes del certificado nuevo (RN-NEW-41)."
+    },
+    {
+      "nombre": "C_CNF_HORA_INGRESO_CESION",
+      "tipo": "VARCHAR2(8)",
+      "valor": "'01:09:00'",
+      "descripcion": "Hora fija del ingreso en cesion (RN-NEW-80)."
+    },
+    {
+      "nombre": "C_CNF_HORA_NOVEDAD_CESION",
+      "tipo": "VARCHAR2(8)",
+      "valor": "'05:01:00'",
+      "descripcion": "Hora de la novedad de cesion (RN-NEW-82)."
+    },
+    {
+      "nombre": "C_CNF_HORA_RETROACTIVIDAD",
+      "tipo": "VARCHAR2(8)",
+      "valor": "'02:01:00'",
+      "descripcion": "Hora de la retroactividad (RN-NEW-82)."
+    },
+    {
+      "nombre": "C_CNF_TIPO_NVD_CUOTA",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'11'",
+      "descripcion": "Tipo de novedad de cuota (RN-028, RN-NEW-85)."
+    },
+    {
+      "nombre": "C_CNF_TIPO_NVD_RETRO",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'12'",
+      "descripcion": "Tipo de novedad de retroactividad (RN-NEW-82)."
+    },
+    {
+      "nombre": "C_NOV_INGRESO",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'01'",
+      "descripcion": "Novedad ingreso."
+    },
+    {
+      "nombre": "C_NOV_RETIRO",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'02'",
+      "descripcion": "Novedad retiro."
+    },
+    {
+      "nombre": "C_NOV_MODIFICACION",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'03'",
+      "descripcion": "Novedad modificacion de datos."
+    },
+    {
+      "nombre": "C_NOV_AUMENTO",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'04'",
+      "descripcion": "Novedad aumento."
+    },
+    {
+      "nombre": "C_NOV_REINGRESO",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'05'",
+      "descripcion": "Novedad reingreso."
+    },
+    {
+      "nombre": "C_NOV_CESION",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'06'",
+      "descripcion": "Novedad cesion."
+    },
+    {
+      "nombre": "C_NOV_CAMBIO_INMUEBLE",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'07'",
+      "descripcion": "Novedad cambio de inmueble."
+    },
+    {
+      "nombre": "C_NOV_DEVOLUCION",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'09'",
+      "descripcion": "Novedad devolucion de primas."
+    },
+    {
+      "nombre": "C_NOV_DEVOLUCION_POLIZA",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'10'",
+      "descripcion": "Novedad devolucion por poliza."
+    },
+    {
+      "nombre": "C_NOV_RETIRO_CUOTA",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'15'",
+      "descripcion": "Novedad retiro de cuota."
+    },
+    {
+      "nombre": "C_NOV_DIRECCION",
+      "tipo": "VARCHAR2(2)",
+      "valor": "'17'",
+      "descripcion": "Novedad ingreso de direccion de riesgo."
+    }
+  ],
+  "codigos": [
+    {
+      "codigo": 0,
+      "constante": "C_OK",
+      "categoria": "OK",
+      "http": 200,
+      "descripcion": "Operacion exitosa.",
+      "reglas": []
+    },
+    {
+      "codigo": 1001,
+      "constante": "C_ERR_SOLICITUD_NULA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Digite el numero de la solicitud.",
+      "reglas": [
+        "RN-045"
+      ]
+    },
+    {
+      "codigo": 1002,
+      "constante": "C_ERR_NOVEDAD_NULA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Ingrese la novedad que desea realizar.",
+      "reglas": [
+        "RN-044"
+      ]
+    },
+    {
+      "codigo": 1003,
+      "constante": "C_ERR_NOVEDAD_DESCONOCIDA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "No ha escogido el tipo de novedad que desea realizar.",
+      "reglas": [
+        "RN-NEW-28"
+      ]
+    },
+    {
+      "codigo": 1004,
+      "constante": "C_ERR_MODULO_NO_PERMITIDO",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "Operacion no permitida desde el modulo indicado.",
+      "reglas": [
+        "RN-001",
+        "RN-NEW-25",
+        "RN-NEW-26",
+        "RN-NEW-28",
+        "RN-NEW-31"
+      ]
+    },
+    {
+      "codigo": 1005,
+      "constante": "C_ERR_ENTRADA_INVALIDA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Campo de entrada obligatorio ausente o con tipo o rango invalido.",
+      "reglas": []
+    },
+    {
+      "codigo": 1010,
+      "constante": "C_ERR_FECHA_NOVEDAD_NULA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Ingrese la fecha de la novedad.",
+      "reglas": [
+        "RN-032"
+      ]
+    },
+    {
+      "codigo": 1011,
+      "constante": "C_ERR_FECHA_MENOR_INGRESO_CANON",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "La fecha de la novedad no puede ser menor a la del canon.",
+      "reglas": [
+        "RN-033"
+      ]
+    },
+    {
+      "codigo": 1012,
+      "constante": "C_ERR_FECHA_MENOR_ANCLA_CANON",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "La fecha de la novedad no debe ser menor a la del canon (ancla o periodo).",
+      "reglas": [
+        "RN-034",
+        "RN-NEW-35"
+      ]
+    },
+    {
+      "codigo": 1013,
+      "constante": "C_ERR_DIA_FECHA_NOVEDAD",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "El dia de la fecha de la novedad debe ser 01.",
+      "reglas": [
+        "RN-035"
+      ]
+    },
+    {
+      "codigo": 1014,
+      "constante": "C_ERR_ANIO_FECHA_MENOR",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "La fecha de la novedad es menor a la permitida para el periodo.",
+      "reglas": [
+        "RN-036"
+      ]
+    },
+    {
+      "codigo": 1015,
+      "constante": "C_ERR_PERIODO_FECHA_MAYOR",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "La fecha de la novedad es mayor a la permitida para el periodo.",
+      "reglas": [
+        "RN-037"
+      ]
+    },
+    {
+      "codigo": 1016,
+      "constante": "C_ERR_FECHA_MENOR_12_MESES",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "La fecha de la novedad no puede ser menor a doce meses (incluye amparo y concepto).",
+      "reglas": [
+        "RN-038"
+      ]
+    },
+    {
+      "codigo": 1017,
+      "constante": "C_ERR_FECHA_DIFERENTE_PERIODO",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "La fecha de novedad de la cuota no puede ser diferente al primer dia del periodo.",
+      "reglas": [
+        "RN-039"
+      ]
+    },
+    {
+      "codigo": 1018,
+      "constante": "C_ERR_FECHAS_DIFERENTES",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Las fechas de las novedades no pueden ser diferentes.",
+      "reglas": [
+        "RN-006"
+      ]
+    },
+    {
+      "codigo": 1019,
+      "constante": "C_ERR_ESTRATO_INVALIDO",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "El codigo del estrato no esta dentro de los valores definidos.",
+      "reglas": [
+        "RN-040-SES",
+        "RN-040-DRC",
+        "RN-040-DRC2",
+        "RN-040-DIR"
+      ]
+    },
+    {
+      "codigo": 1020,
+      "constante": "C_ERR_AREA_INVALIDA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "El area debe estar entre 1 y 400 m2.",
+      "reglas": [
+        "RN-041-SES",
+        "RN-041-DRC",
+        "RN-041-DRC2",
+        "RN-041-DIR"
+      ]
+    },
+    {
+      "codigo": 1021,
+      "constante": "C_ERR_DIRECCION_ESTANDAR",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "La direccion no pudo estandarizarse (mensaje de PRC_VALIDAR_DIRECCION en el complemento).",
+      "reglas": [
+        "RN-043-SES",
+        "RN-043-DRC",
+        "RN-043-DRC2",
+        "RN-043-DIR"
+      ]
+    },
+    {
+      "codigo": 1022,
+      "constante": "C_ERR_CIUDAD_SIN_COBERTURA",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "Inmueble ubicado fuera de las zonas de cobertura.",
+      "reglas": [
+        "RN-042-SES",
+        "RN-042-DRC",
+        "RN-042-DRC2",
+        "RN-042-DIR"
+      ]
+    },
+    {
+      "codigo": 1023,
+      "constante": "C_ERR_CIUDAD_NO_ENCONTRADA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "No se encontro la ciudad asociada a la direccion.",
+      "reglas": [
+        "RN-042-SES",
+        "RN-042-DRC",
+        "RN-042-DRC2",
+        "RN-042-DIR"
+      ]
+    },
+    {
+      "codigo": 1024,
+      "constante": "C_ERR_VALOR_CERO",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "El valor asegurado no puede ser cero.",
+      "reglas": [
+        "RN-024",
+        "RN-NEW-64",
+        "RN-NEW-27"
+      ]
+    },
+    {
+      "codigo": 1025,
+      "constante": "C_ERR_AUMENTO_A_CERO",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "No puede hacer aumento bajando el valor asegurado a 0.",
+      "reglas": [
+        "RN-NEW-27"
+      ]
+    },
+    {
+      "codigo": 1026,
+      "constante": "C_ERR_VALOR_NO_MODIFICABLE",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "El amparo no permite modificar el valor asegurado.",
+      "reglas": [
+        "RN-NEW-01"
+      ]
+    },
+    {
+      "codigo": 1027,
+      "constante": "C_ERR_METRAJE_REQUERIDO",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "El ingreso de este amparo debe contener un metraje.",
+      "reglas": [
+        "RN-NEW-20"
+      ]
+    },
+    {
+      "codigo": 1028,
+      "constante": "C_ERR_TIPO_INMUEBLE_DESTINO",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "El tipo de inmueble no pertenece al destino del inmueble.",
+      "reglas": [
+        "RN-NEW-19"
+      ]
+    },
+    {
+      "codigo": 1029,
+      "constante": "C_ERR_DIRECCION_NUEVA_NULA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Debe digitar la direccion del nuevo inmueble.",
+      "reglas": [
+        "RN-025",
+        "RN-NEW-62"
+      ]
+    },
+    {
+      "codigo": 1030,
+      "constante": "C_ERR_DIRECCION_RIESGO_NULA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Debe digitar la direccion y la ciudad del riesgo.",
+      "reglas": [
+        "RN-NEW-93"
+      ]
+    },
+    {
+      "codigo": 1031,
+      "constante": "C_ERR_DIRECCION_RIESGO_REQUERIDA",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "Debe hacer el ingreso de la direccion de riesgo.",
+      "reglas": [
+        "RN-005"
+      ]
+    },
+    {
+      "codigo": 1032,
+      "constante": "C_ERR_POLIZA_DESTINO_NULA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Debe digitar la poliza a la cual se desea pasar el inmueble.",
+      "reglas": [
+        "RN-NEW-72"
+      ]
+    },
+    {
+      "codigo": 1033,
+      "constante": "C_ERR_POLIZA_DESTINO_IGUAL",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "No puede realizar la cesion a la misma poliza.",
+      "reglas": [
+        "RN-017"
+      ]
+    },
+    {
+      "codigo": 1034,
+      "constante": "C_ERR_POLIZA_DEVOLUCION_NULA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Por favor ingrese la poliza.",
+      "reglas": [
+        "RN-049"
+      ]
+    },
+    {
+      "codigo": 1035,
+      "constante": "C_ERR_VALOR_DEVOLUCION_NULO",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "Debe digitar el valor de la devolucion.",
+      "reglas": [
+        "RN-048",
+        "RN-049"
+      ]
+    },
+    {
+      "codigo": 1036,
+      "constante": "C_ERR_RAZON_DEVOLUCION_NULA",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "No ha incluido la razon de la devolucion de la prima.",
+      "reglas": [
+        "RN-NEW-88",
+        "RN-NEW-89"
+      ]
+    },
+    {
+      "codigo": 1037,
+      "constante": "C_ERR_DEVOLUCION_MENOR_PESO",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "La devolucion es menor a 1 peso.",
+      "reglas": [
+        "RN-027"
+      ]
+    },
+    {
+      "codigo": 1038,
+      "constante": "C_ERR_DEVOLUCION_SUPERA_PRIMA",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "La devolucion supera el valor de la prima.",
+      "reglas": [
+        "RN-028"
+      ]
+    },
+    {
+      "codigo": 1039,
+      "constante": "C_ERR_DEVOLUCION_ALTA_NO_CONFIRMADA",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "La devolucion supera el valor permitido y no fue confirmada.",
+      "reglas": [
+        "RN-NEW-87"
+      ]
+    },
+    {
+      "codigo": 1040,
+      "constante": "C_ERR_AMPARO_TASA_NULO",
+      "categoria": "VALIDACION",
+      "http": 400,
+      "descripcion": "El codigo del amparo o la tasa es nulo.",
+      "reglas": [
+        "RN-NEW-17"
+      ]
+    },
+    {
+      "codigo": 1101,
+      "constante": "C_ERR_SOLICITUD_NO_EXISTE",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "La solicitud digitada no existe.",
+      "reglas": [
+        "RN-NEW-05"
+      ]
+    },
+    {
+      "codigo": 1102,
+      "constante": "C_ERR_POLIZA_NO_ENCONTRADA",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "La poliza de la solicitud no se encuentra o pertenece a otra sucursal.",
+      "reglas": [
+        "RN-NEW-08",
+        "RN-NEW-16"
+      ]
+    },
+    {
+      "codigo": 1103,
+      "constante": "C_ERR_POLIZA_DESTINO_NO_EXISTE",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "La poliza digitada no existe.",
+      "reglas": [
+        "RN-018"
+      ]
+    },
+    {
+      "codigo": 1104,
+      "constante": "C_ERR_CONCEPTO_NO_EXISTE",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "El concepto ingresado no se encuentra creado.",
+      "reglas": [
+        "RN-NEW-33"
+      ]
+    },
+    {
+      "codigo": 1105,
+      "constante": "C_ERR_POLIZA_DEVOLUCION_NO_EXISTE",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "La poliza de la devolucion no existe para la sucursal y compania.",
+      "reglas": [
+        "RN-046"
+      ]
+    },
+    {
+      "codigo": 1106,
+      "constante": "C_ERR_RETIRO_NO_REGISTRADO",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "El retiro de la solicitud en la poliza actual no esta registrado.",
+      "reglas": [
+        "RN-019"
+      ]
+    },
+    {
+      "codigo": 1107,
+      "constante": "C_ERR_SINIESTRO_NO_ENCONTRADO",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "No se encontro el siniestro asociado a la solicitud.",
+      "reglas": [
+        "RN-013"
+      ]
+    },
+    {
+      "codigo": 1108,
+      "constante": "C_ERR_RIESGO_NO_ASEGURADO_AMPARO",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "El riesgo no esta asegurado por este amparo.",
+      "reglas": [
+        "RN-047"
+      ]
+    },
+    {
+      "codigo": 1109,
+      "constante": "C_ERR_CODIGO_RECHAZO_NO_EXISTE",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "El codigo de rechazo arrojado no existe.",
+      "reglas": [
+        "RN-NEW-39",
+        "RN-NEW-54",
+        "RN-NEW-65"
+      ]
+    },
+    {
+      "codigo": 1110,
+      "constante": "C_ERR_FECHA_INGRESO_RIESGO_NO_ENCONTRADA",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "No se encuentra la fecha de ingreso de la solicitud al riesgo.",
+      "reglas": [
+        "RN-NEW-80"
+      ]
+    },
+    {
+      "codigo": 1111,
+      "constante": "C_ERR_FECHA_INGRESO_AMPARO_NO_ENCONTRADA",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "No se encontro fecha de ingreso del amparo.",
+      "reglas": [
+        "RN-NEW-84"
+      ]
+    },
+    {
+      "codigo": 1112,
+      "constante": "C_ERR_CERTIFICADO_NO_ENCONTRADO",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "No se pudo encontrar el certificado de la poliza.",
+      "reglas": [
+        "RN-NEW-54",
+        "RN-NEW-65",
+        "RN-NEW-16"
+      ]
+    },
+    {
+      "codigo": 1113,
+      "constante": "C_ERR_IVA_NO_ENCONTRADO",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "Error en la busqueda del IVA.",
+      "reglas": [
+        "RN-NEW-81"
+      ]
+    },
+    {
+      "codigo": 1114,
+      "constante": "C_ERR_TASA_AMPARO_NO_ENCONTRADA",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "Error en la tasa del amparo.",
+      "reglas": [
+        "RN-NEW-81"
+      ]
+    },
+    {
+      "codigo": 1115,
+      "constante": "C_ERR_LIMITE_PAGOS_NO_EXISTE",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "No existe limite de pagos para la solicitud y fecha de mora.",
+      "reglas": [
+        "RN-NEW-79"
+      ]
+    },
+    {
+      "codigo": 1116,
+      "constante": "C_ERR_NUMERACION_EXTRACTOS",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "No existe numeracion para los extractos.",
+      "reglas": [
+        "RN-NEW-41"
+      ]
+    },
+    {
+      "codigo": 1117,
+      "constante": "C_ERR_CIUDAD_PRINCIPAL_NO_ENCONTRADA",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "No se encontro el parametro de ciudad principal.",
+      "reglas": [
+        "RN-NEW-46",
+        "RN-NEW-48"
+      ]
+    },
+    {
+      "codigo": 1118,
+      "constante": "C_ERR_AMPARO_NO_EXISTE",
+      "categoria": "NO_ENCONTRADO",
+      "http": 404,
+      "descripcion": "El amparo indicado no existe.",
+      "reglas": [
+        "RN-NEW-17",
+        "RN-NEW-01"
+      ]
+    },
+    {
+      "codigo": 1201,
+      "constante": "C_ERR_CONVENIO_AUMENTO_INTEGRAL",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Solicitud ingreso por convenio, no puede aumentar el amparo integral.",
+      "reglas": [
+        "RN-NEW-21"
+      ]
+    },
+    {
+      "codigo": 1202,
+      "constante": "C_ERR_POLIZA_NIT_BLOQUEADO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La poliza no admite novedades.",
+      "reglas": [
+        "RN-004"
+      ]
+    },
+    {
+      "codigo": 1203,
+      "constante": "C_ERR_POLIZA_INDIVIDUAL",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La poliza es individual, no puede grabar la novedad.",
+      "reglas": [
+        "RN-002"
+      ]
+    },
+    {
+      "codigo": 1204,
+      "constante": "C_ERR_POLIZA_GARANTIA_820",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La poliza es de Garantia 820, no puede grabar la novedad.",
+      "reglas": [
+        "RN-003"
+      ]
+    },
+    {
+      "codigo": 1205,
+      "constante": "C_ERR_POLIZA_NO_VIGENTE",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La poliza no esta vigente, solo se permite la cesion.",
+      "reglas": [
+        "RN-NEW-23"
+      ]
+    },
+    {
+      "codigo": 1206,
+      "constante": "C_ERR_AMPARO_SIN_NOVEDADES",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Opcion no habilitada para el amparo. Contactar a Gerencia Tecnica.",
+      "reglas": [
+        "RN-NEW-24",
+        "RN-014"
+      ]
+    },
+    {
+      "codigo": 1207,
+      "constante": "C_ERR_NOVEDAD_NO_PERMITIDA_AMPARO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Este tipo de novedad no esta permitido para el amparo.",
+      "reglas": [
+        "RN-NEW-24"
+      ]
+    },
+    {
+      "codigo": 1208,
+      "constante": "C_ERR_REINGRESO_MISMO_PERIODO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Ingresa de nuevo una solicitud ya retirada en el mismo periodo.",
+      "reglas": [
+        "RN-NEW-25"
+      ]
+    },
+    {
+      "codigo": 1209,
+      "constante": "C_ERR_REINGRESO_NO_CONFIRMADO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Solicitud retirada en otro periodo sin confirmacion.",
+      "reglas": [
+        "RN-NEW-25"
+      ]
+    },
+    {
+      "codigo": 1210,
+      "constante": "C_ERR_AMPARO_YA_ASEGURADO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La solicitud ya esta asegurada por el amparo.",
+      "reglas": [
+        "RN-015"
+      ]
+    },
+    {
+      "codigo": 1211,
+      "constante": "C_ERR_CUOTA_YA_ASEGURADA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La cuota de administracion ya esta asegurada.",
+      "reglas": [
+        "RN-007"
+      ]
+    },
+    {
+      "codigo": 1212,
+      "constante": "C_ERR_INGRESO_FUERA_VENTANA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "No se puede ingresar este amparo.",
+      "reglas": [
+        "RN-NEW-36"
+      ]
+    },
+    {
+      "codigo": 1213,
+      "constante": "C_ERR_SINIESTRADA_NO_CONFIRMADA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La solicitud se encuentra siniestrada.",
+      "reglas": [
+        "RN-NEW-53"
+      ]
+    },
+    {
+      "codigo": 1214,
+      "constante": "C_ERR_AMPARO_DANOS_FALTANTES",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Debe retirar primero el amparo de danos y faltantes.",
+      "reglas": [
+        "RN-NEW-55"
+      ]
+    },
+    {
+      "codigo": 1215,
+      "constante": "C_ERR_SINIESTRO_OBJETADO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Siniestro objetado o suspendido, no se pueden hacer aumentos.",
+      "reglas": [
+        "RN-013"
+      ]
+    },
+    {
+      "codigo": 1216,
+      "constante": "C_ERR_CAMBIO_SOLO_BASICO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "El cambio de inmueble solo aplica al amparo basico.",
+      "reglas": [
+        "RN-023"
+      ]
+    },
+    {
+      "codigo": 1217,
+      "constante": "C_ERR_POLIZA_DESTINO_NO_VIGENTE",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La poliza destino de la cesion no esta vigente.",
+      "reglas": [
+        "RN-018"
+      ]
+    },
+    {
+      "codigo": 1218,
+      "constante": "C_ERR_CESION_ANTES_EXPEDICION",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "No se puede ceder con anterioridad al mes de expedicion de la poliza nueva o del periodo.",
+      "reglas": [
+        "RN-020"
+      ]
+    },
+    {
+      "codigo": 1219,
+      "constante": "C_ERR_CESION_SOLO_BASICO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La cesion solo aplica al amparo basico.",
+      "reglas": [
+        "RN-NEW-73"
+      ]
+    },
+    {
+      "codigo": 1220,
+      "constante": "C_ERR_SOLICITUD_VIGENTE_CESION",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La solicitud sigue vigente, no se puede ceder.",
+      "reglas": [
+        "RN-021"
+      ]
+    },
+    {
+      "codigo": 1221,
+      "constante": "C_ERR_CP_NO_RETIRADA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "El amparo de clausula penal no esta retirado.",
+      "reglas": [
+        "RN-031"
+      ]
+    },
+    {
+      "codigo": 1222,
+      "constante": "C_ERR_TASA_RIESGO_CERO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La tasa del riesgo es cero, no puede devolver.",
+      "reglas": [
+        "RN-047"
+      ]
+    },
+    {
+      "codigo": 1223,
+      "constante": "C_ERR_DIRECCION_RIESGO_EXISTE",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La direccion de riesgo ya existe; use modificacion de datos.",
+      "reglas": [
+        "RN-NEW-32"
+      ]
+    },
+    {
+      "codigo": 1224,
+      "constante": "C_ERR_HOGAR_SIN_ASISTENCIA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Riesgo con amparo de hogar y ciudad sin convenio de asistencia.",
+      "reglas": [
+        "RN-026-DIR"
+      ]
+    },
+    {
+      "codigo": 1225,
+      "constante": "C_ERR_SOLICITUD_NO_ASEGURADA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La solicitud no se encuentra asegurada.",
+      "reglas": [
+        "RN-NEW-31",
+        "RN-NEW-27"
+      ]
+    },
+    {
+      "codigo": 1226,
+      "constante": "C_ERR_CANON_SINIESTRADA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Solicitud siniestrada, el canon no puede ser mayor al actual.",
+      "reglas": [
+        "RN-010"
+      ]
+    },
+    {
+      "codigo": 1227,
+      "constante": "C_ERR_CANON_REESTUDIO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "El canon solo puede aumentar un 40% sin reestudio.",
+      "reglas": [
+        "RN-011"
+      ]
+    },
+    {
+      "codigo": 1228,
+      "constante": "C_ERR_CP_MAS_DE_UN_ANIO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Amparo 13 ingresado hace mas de un ano, sin devolucion.",
+      "reglas": [
+        "RN-029"
+      ]
+    },
+    {
+      "codigo": 1229,
+      "constante": "C_ERR_CP_CON_SINIESTRO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La solicitud presenta siniestro, sin devolucion.",
+      "reglas": [
+        "RN-030"
+      ]
+    },
+    {
+      "codigo": 1230,
+      "constante": "C_ERR_REINGRESO_NO_ASEGURADA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La solicitud no estuvo asegurada por este amparo.",
+      "reglas": [
+        "RN-NEW-29"
+      ]
+    },
+    {
+      "codigo": 1231,
+      "constante": "C_ERR_REINGRESO_MAS_DE_UN_ANIO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "El reingreso no puede ser despues de mas de un ano del retiro.",
+      "reglas": [
+        "RN-NEW-29"
+      ]
+    },
+    {
+      "codigo": 1232,
+      "constante": "C_ERR_REINGRESO_RETIRO_AUTOMATICO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Retirada automaticamente por limite de cobertura, sin reingreso.",
+      "reglas": [
+        "RN-NEW-29"
+      ]
+    },
+    {
+      "codigo": 1233,
+      "constante": "C_ERR_CLIENTE_RESTRINGIDO",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Cliente restringido (mensaje de CLIENTE_RESTRINGIDO en el complemento).",
+      "reglas": [
+        "RN-NEW-22"
+      ]
+    },
+    {
+      "codigo": 1234,
+      "constante": "C_ERR_CESION_SIN_ASISTENCIA",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Debe retirar el amparo de asistencia: la poliza destino no tiene convenio.",
+      "reglas": [
+        "RN-NEW-81"
+      ]
+    },
+    {
+      "codigo": 1235,
+      "constante": "C_ERR_CERTIFICADO_PERIODO_ANTERIOR",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "El certificado de la poliza es de un periodo atras.",
+      "reglas": [
+        "RN-NEW-16"
+      ]
+    },
+    {
+      "codigo": 1236,
+      "constante": "C_ERR_DOS_POLIZAS",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "La solicitud esta asegurada con dos polizas diferentes.",
+      "reglas": [
+        "RN-NEW-07"
+      ]
+    },
+    {
+      "codigo": 1237,
+      "constante": "C_ERR_REGISTROS_DUPLICADOS",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "Existe mas de un registro donde se esperaba uno.",
+      "reglas": [
+        "RN-NEW-05",
+        "RN-NEW-74"
+      ]
+    },
+    {
+      "codigo": 1238,
+      "constante": "C_ERR_AUMENTO_INDEMNIZACION",
+      "categoria": "CONFLICTO",
+      "http": 409,
+      "descripcion": "El usuario no tiene permiso para aumentos desde indemnizaciones.",
+      "reglas": [
+        "RN-NEW-67"
+      ]
+    },
+    {
+      "codigo": 1401,
+      "constante": "C_ERR_RECHAZO_VALIDACION",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "Rechazo de la validacion manual (descripcion del rechazo en el complemento).",
+      "reglas": [
+        "RN-NEW-39",
+        "RN-NEW-54",
+        "RN-NEW-60",
+        "RN-NEW-65",
+        "RN-NEW-69",
+        "RN-NEW-70",
+        "RN-NEW-84"
+      ]
+    },
+    {
+      "codigo": 1402,
+      "constante": "C_ERR_RECHAZO_NO_CONFIRMADO",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "Rechazo no bloqueante sin confirmacion para continuar.",
+      "reglas": [
+        "RN-NEW-39",
+        "RN-NEW-54",
+        "RN-NEW-60",
+        "RN-NEW-65",
+        "RN-NEW-69",
+        "RN-NEW-70"
+      ]
+    },
+    {
+      "codigo": 1403,
+      "constante": "C_ERR_TRANSACCION_ABORTADA",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "La rutina de base de datos rechazo la novedad y ya hizo ROLLBACK de la sesion (DA-20.3). No se debe seguir escribiendo.",
+      "reglas": [
+        "RN-NEW-42",
+        "RN-NEW-54",
+        "RN-NEW-60",
+        "RN-NEW-66",
+        "RN-NEW-80",
+        "RN-NEW-84",
+        "RN-NEW-88",
+        "RN-NEW-89",
+        "RN-026-CI",
+        "RN-NEW-69",
+        "RN-NEW-70"
+      ]
+    },
+    {
+      "codigo": 1404,
+      "constante": "C_ERR_RUTINA_RECHAZA",
+      "categoria": "VALIDACION",
+      "http": 422,
+      "descripcion": "Una rutina de base de datos devolvio un mensaje de rechazo (en el complemento).",
+      "reglas": [
+        "RN-NEW-17",
+        "RN-NEW-30",
+        "RN-NEW-63",
+        "RN-NEW-71",
+        "RN-NEW-57",
+        "RN-NEW-84"
+      ]
+    },
+    {
+      "codigo": 1301,
+      "constante": "C_NTF_CONVENIO",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "Solicitud ingreso por convenio.",
+      "reglas": [
+        "RN-NEW-03"
+      ]
+    },
+    {
+      "codigo": 1302,
+      "constante": "C_NTF_CESION_SIN_TASAS_CONVENIO",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "La cesion a una nueva poliza no tomara las tasas del convenio.",
+      "reglas": [
+        "RN-NEW-21"
+      ]
+    },
+    {
+      "codigo": 1303,
+      "constante": "C_NTF_AMPARO_NO_ASEGURADO",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "El amparo no se encuentra asegurado.",
+      "reglas": [
+        "RN-NEW-55"
+      ]
+    },
+    {
+      "codigo": 1304,
+      "constante": "C_NTF_SIN_FECHA_INGRESO",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "No se encontro fecha de ingreso del canon.",
+      "reglas": [
+        "RN-NEW-09"
+      ]
+    },
+    {
+      "codigo": 1305,
+      "constante": "C_NTF_NOMBRE_POLIZA_NO_ENCONTRADO",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "No se encontro el nombre de la poliza de la solicitud.",
+      "reglas": [
+        "RN-NEW-11"
+      ]
+    },
+    {
+      "codigo": 1306,
+      "constante": "C_NTF_ACTUALIZA_SINIESTROS",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "Solicitud siniestrada: se actualizaran los siniestros con la poliza destino.",
+      "reglas": [
+        "RN-NEW-76"
+      ]
+    },
+    {
+      "codigo": 1307,
+      "constante": "C_NTF_AUMENTO_SIN_CAMBIOS",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "No se realiza el aumento porque no hubo cambios en los valores.",
+      "reglas": [
+        "RN-012"
+      ]
+    },
+    {
+      "codigo": 1308,
+      "constante": "C_NTF_RECHAZO_REGISTRADO",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "La novedad fue rechazada y el rechazo quedo registrado.",
+      "reglas": [
+        "RN-NEW-40",
+        "RN-NEW-65",
+        "RN-NEW-69"
+      ]
+    },
+    {
+      "codigo": 1309,
+      "constante": "C_NTF_AUMENTO_HOGAR",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "Por aumento del canon se efectua aumento en el amparo de hogar.",
+      "reglas": [
+        "RN-012"
+      ]
+    },
+    {
+      "codigo": 1310,
+      "constante": "C_NTF_SUSPENDIDO_OTRA_CAUSAL",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "Siniestro suspendido por otra causal; no se activaran los pagos.",
+      "reglas": [
+        "RN-NEW-77"
+      ]
+    },
+    {
+      "codigo": 1311,
+      "constante": "C_NTF_SUSPENSION_ADVERTENCIA",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "SUSPENSION_PAGOS_RETIRO devolvio una advertencia (mensaje ' Ad'); el retiro se mantiene.",
+      "reglas": [
+        "RN-NEW-57"
+      ]
+    },
+    {
+      "codigo": 1312,
+      "constante": "C_NTF_SOLICITUD_SINIESTRADA",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "La solicitud se encuentra siniestrada.",
+      "reglas": [
+        "RN-NEW-60"
+      ]
+    },
+    {
+      "codigo": 1313,
+      "constante": "C_NTF_MENSAJE_RESTRINGIDO",
+      "categoria": "NOTIFICACION",
+      "http": 200,
+      "descripcion": "La rutina devolvio un mensaje 'restringido' informativo.",
+      "reglas": [
+        "RN-NEW-42",
+        "RN-NEW-54",
+        "RN-NEW-60",
+        "RN-NEW-66",
+        "RN-NEW-69",
+        "RN-NEW-70",
+        "RN-NEW-80",
+        "RN-026-CI"
+      ]
+    },
+    {
+      "codigo": 2001,
+      "constante": "C_ERR_RUTINA_NO_DISPONIBLE",
+      "categoria": "DEPENDENCIA",
+      "http": 503,
+      "descripcion": "Rutina o conexion de base de datos no disponible (-3114, -3113, -4068, -6508).",
+      "reglas": []
+    },
+    {
+      "codigo": 2002,
+      "constante": "C_ERR_VALOR_PRIMA_NO_DISPONIBLE",
+      "categoria": "DEPENDENCIA",
+      "http": 503,
+      "descripcion": "No se pudo calcular el valor con PKG_INTERFACE_TRONADOR.",
+      "reglas": [
+        "RN-NEW-13",
+        "RN-NEW-14"
+      ]
+    },
+    {
+      "codigo": 3001,
+      "constante": "C_ERR_CONSULTA",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "Error al consultar datos (detalle en el log).",
+      "reglas": [
+        "RN-NEW-04",
+        "RN-NEW-06",
+        "RN-NEW-07",
+        "RN-NEW-10",
+        "RN-NEW-11",
+        "RN-NEW-15",
+        "RN-NEW-16",
+        "RN-NEW-77",
+        "RN-NEW-78",
+        "RN-022"
+      ]
+    },
+    {
+      "codigo": 3002,
+      "constante": "C_ERR_PERSISTENCIA",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "Error al insertar, actualizar o borrar (detalle en el log).",
+      "reglas": [
+        "RN-NEW-44",
+        "RN-NEW-45",
+        "RN-NEW-46",
+        "RN-NEW-48",
+        "RN-NEW-58",
+        "RN-NEW-61",
+        "RN-NEW-67",
+        "RN-NEW-74",
+        "RN-NEW-75",
+        "RN-NEW-76",
+        "RN-NEW-79",
+        "RN-NEW-82",
+        "RN-NEW-85",
+        "RN-NEW-86",
+        "RN-NEW-91",
+        "RN-NEW-92"
+      ]
+    },
+    {
+      "codigo": 3003,
+      "constante": "C_ERR_REGISTRAR_RECHAZO",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "No se pudo registrar el rechazo de la novedad.",
+      "reglas": [
+        "RN-NEW-40"
+      ]
+    },
+    {
+      "codigo": 3004,
+      "constante": "C_ERR_CREAR_CERTIFICADO",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "Error al insertar el certificado de la poliza.",
+      "reglas": [
+        "RN-NEW-41"
+      ]
+    },
+    {
+      "codigo": 3005,
+      "constante": "C_ERR_BORRAR_VIGENTES",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "Error en el borrado de los amparos vigentes.",
+      "reglas": [
+        "RN-NEW-59"
+      ]
+    },
+    {
+      "codigo": 3006,
+      "constante": "C_ERR_GRABAR_NOVEDAD",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "Error grabando la novedad.",
+      "reglas": [
+        "RN-NEW-50",
+        "RN-NEW-51",
+        "RN-NEW-52"
+      ]
+    },
+    {
+      "codigo": 3007,
+      "constante": "C_ERR_CREAR_DATOS_CONTRATO",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "Error insertando los datos del contrato.",
+      "reglas": [
+        "RN-NEW-47"
+      ]
+    },
+    {
+      "codigo": 3008,
+      "constante": "C_ERR_AMPARO_HOGAR",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "Error en la consulta del amparo de hogar (varios amparos con tarificacion externa).",
+      "reglas": [
+        "RN-NEW-15"
+      ]
+    },
+    {
+      "codigo": 9999,
+      "constante": "C_ERR_INESPERADO",
+      "categoria": "INTERNO",
+      "http": 500,
+      "descripcion": "Error inesperado (detalle solo en el log).",
+      "reglas": []
+    }
+  ],
+  "procedimientos": [
+    {
+      "nombre": "PRC_LOG",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Escribe la traza con DBMS_APPLICATION_INFO.SET_CLIENT_INFO. Nunca DBMS_OUTPUT. El detalle tecnico solo va aqui.",
+      "parametros": [
+        "P_REGLA IN VARCHAR2",
+        "P_DETALLE IN VARCHAR2"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "FUN_CATEGORIA",
+      "tipo": "FUN",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Deriva la categoria (OK, VALIDACION, NO_ENCONTRADO, CONFLICTO, NOTIFICACION, DEPENDENCIA, INTERNO) del codigo de resultado.",
+      "parametros": [
+        "P_CODIGO IN PLS_INTEGER"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "FUN_MENSAJE",
+      "tipo": "FUN",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Devuelve el mensaje saneado al consumidor para un codigo (texto del catalogo de codigos).",
+      "parametros": [
+        "P_CODIGO IN PLS_INTEGER"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "FUN_PREFIJO_RECHAZO",
+      "tipo": "FUN",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Devuelve el prefijo del mensaje de rechazo segun la novedad ('No se puede realizar el ingreso al seguro.', 'el aumento', 'el cambio de inmueble', 'el retiro al seguro').",
+      "parametros": [
+        "P_NOVEDAD IN VARCHAR2"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "FUN_ES_MENSAJE_RESTRINGIDO",
+      "tipo": "FUN",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "TRUE si el mensaje de una rutina contiene 'restringido' (se trata como informativo).",
+      "parametros": [
+        "P_MENSAJE IN VARCHAR2"
+      ],
+      "reglas": [
+        "RN-NEW-42"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "FUN_PRIMER_DIA_MES",
+      "tipo": "FUN",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Primer dia del mes de una fecha (TRUNC(fecha,'MM')).",
+      "parametros": [
+        "P_FECHA IN DATE"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "FUN_FECHA_CON_HORA_ACTUAL",
+      "tipo": "FUN",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "TRUNC(fecha) mas la hora actual (SYSDATE - TRUNC(SYSDATE)).",
+      "parametros": [
+        "P_FECHA IN DATE"
+      ],
+      "reglas": [
+        "RN-NEW-36",
+        "RN-NEW-64"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "FUN_HAY_ERROR",
+      "tipo": "FUN",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "TRUE si el contexto ya tiene un resultado de error (codigo distinto de OK y de notificacion).",
+      "parametros": [
+        "P_CTX IN T_CONTEXTO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "PRC_INICIAR_CONTEXTO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Crea T_CONTEXTO (record privado con resultado, avisos, novedad de la operacion, copia de P_VALORES, datos cargados de solicitud, poliza, amparo, direccion, periodo, parametros de PRC_NOVEDADES y banderas). Copia usuario y valores de la entrada.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_NOVEDAD IN VARCHAR2",
+        "P_CTX OUT T_CONTEXTO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "PRC_SET_OK",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Deja el resultado en OK con el mensaje de exito. Si hay avisos acumulados, el codigo es el del ultimo aviso (NOTIFICACION) y el mensaje los incluye.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_MENSAJE IN VARCHAR2"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "FUN_CATEGORIA"
+      ]
+    },
+    {
+      "nombre": "PRC_SET_ERROR",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Deja el resultado en error con el codigo, el mensaje saneado (mas el complemento del contexto) y la regla. Conserva el primer error.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_CODIGO IN PLS_INTEGER",
+        "P_REGLA IN VARCHAR2"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "FUN_MENSAJE",
+        "FUN_CATEGORIA",
+        "PRC_LOG"
+      ]
+    },
+    {
+      "nombre": "PRC_AGREGAR_AVISO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Agrega una notificacion al contexto sin detener la operacion.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_CODIGO IN PLS_INTEGER",
+        "P_REGLA IN VARCHAR2"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "FUN_MENSAJE",
+        "PRC_LOG"
+      ]
+    },
+    {
+      "nombre": "PRC_TRATAR_EXCEPCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 1,
+      "descripcion": "Convierte una excepcion en resultado: -3114, -3113, -4068, -6508 a C_ERR_RUTINA_NO_DISPONIBLE; el resto a C_ERR_INESPERADO. Registra SQLERRM solo en el log.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_REGLA IN VARCHAR2",
+        "P_SQLCODE IN PLS_INTEGER"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_LOG"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_ENTRADA_BASICA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Valida usuario, solicitud y modulo obligatorios, la novedad de la operacion y que sea una de las conocidas (01,02,03,04,05,06,07,09,10,15,17).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-045",
+        "RN-044",
+        "RN-NEW-28"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_MODULO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Restringe la novedad por modulo: con modulo '3' se rechazan 01,02,05,06,07,09; ingreso, retiro, cambio, cesion, modificacion, retiro de cuota, direccion y reingreso exigen modulo '2'; 04 y 10 sin restriccion.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-001",
+        "RN-NEW-25",
+        "RN-NEW-26",
+        "RN-NEW-28",
+        "RN-NEW-31"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_SOLICITUD_ESTUDIO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Verifica la clase de poliza (CLSE_PLZAS) y carga poliza, destino, tipo de inmueble, arrendatario (identificacion y nombre con PK_TERCEROS.F_NOMBRES), canon, cuota, limites y estrategia desde SLCTDES_ESTDIOS, DIRECCIONES 'E' y ARRNDTRIOS. NO_DATA_FOUND lo resuelve PRC_BUSCAR_SOLICITUD_ASEGURADA.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-04"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_BUSCAR_SOLICITUD_ASEGURADA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Si la solicitud no esta en SLCTDES_ESTDIOS la busca en RSGOS_VGNTES y RSGOS_RCBOS; si no esta en ninguna rechaza (no existe). TOO_MANY_ROWS rechaza (mas de un registro).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-05"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_POLIZA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Carga de PLZAS (POL_TPOPLZA = 'C') estado, tipo, tipo de riesgo, asistencia, NIT, sucursal y compania de la poliza. Sin fila: rechazo (propuesta D-01). Sucursal y compania salen de aqui, no del llamador.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-08"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_NOMBRE_POLIZA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Nombre (PK_TERCEROS.F_NOMBRES) y estado de la poliza por clase y ramo. Si no la encuentra agrega aviso.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-11"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_AGREGAR_AVISO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_DIRECCION_RIESGO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Carga ciudad, direccion, estrato, nombre de ciudad y area de DIRECCIONES 'R' con V_DIVISION_POLITICAS; si no existe usa la 'E'; si SES_DRCCION sigue nulo la lee de 'R' por SES_NMRO. Marca ctx.TIENE_DIRECCION_R.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-06"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_DOMINIOS_INMUEBLE",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Resuelve los significados de los dominios TIPO_INMUEBLE y DESTINO_INMUEBLE en CG_REF_CODES.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-06"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_DIRECCION_EXISTE",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Sin direccion 'R', 'E' ni por ARRNDTRIOS: con novedad 17 y modulo '2' continua; en otro caso rechaza.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-005"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_ARRENDATARIO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Arrendatario vigente (RSGOS_VGNTES) o, si no hay y la novedad no es 01, el ultimo retirado (RSGOS_RCBOS con PRSNAS); con novedad 01 usa el de ARRNDTRIOS en lugar de GLOBAL.INQUILINO. TOO_MANY_ROWS: dos polizas.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-07"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_BANDERAS_SEGURO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "TIENE_SEGURO si hay fila en RSGOS_VGNTES; TIENE_CUOTA si hay RSGOS_VGNTES_AVLOR concepto '02' con valor distinto de 0.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-02"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_CONVENIO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Indica si la solicitud ingreso por convenio vigente (CNV_RADICACIONES + CNV_CONVENIO_PARTICULAR, estado 'V', vigencia no vencida) y agrega el aviso.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-03"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_AGREGAR_AVISO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_FECHA_INGRESO_CANON",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Fecha de ingreso del canon: MIN de RSGOS_VGNTES_NVDDES tipo ingreso; si nula MIN de RSGOS_RCBOS_NVDAD; si nula RVI_FCHA_DSDE_ACTUAL; si no hay agrega aviso. Aplica al amparo del contexto (adicionales analogo).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-09"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_AGREGAR_AVISO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_FECHA_INGRESO_CUOTA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Fecha de ingreso de la cuota: MAX con RSGOS_VGNTES_NVLOR concepto '02'; si nula MAX de RSGOS_RCBOS_NVDAD.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-09"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_FECHAS_AUMENTO_RETIRO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Fecha del ultimo aumento ('04'), del retiro del canon ('02', concepto '01', con poliza y periodo de retiro) y del retiro de la cuota (MIN, concepto '02').",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-10"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_AMPARO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Atributos del amparo en AMPROS_PRDCTO (modifica valores, limitacion, tipo, tarificacion externa, estado) y significado del dominio TIPO_AMPARO.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-01"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_AMPARO_HOGAR",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Amparo con APR_TRFCION_EXTRNA = 'S' (sin filtrar por ramo) y su valor asegurado vigente > 0 (0 si no existe).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-15"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_VALORES_VIGENTES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Valores del amparo: vigentes (RSGOS_VGNTES_AVLOR + VLRES_PRDCTO); si no hay, ultimos historicos (RSGOS_RCBOS_AVLOR); si no, conceptos del amparo con valor 0. Fecha de novedad igual a la del periodo.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-12"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_NOVEDAD_JURIDICA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Invoca ADMSISA.NOVEDAD_JURIDICO_AMPARO y deja ctx.JURIDICO (1 = siniestrada).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-53"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_PARAMETROS_COMERCIALES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Con destino 'C' lee de PRMTROS tipo de aumento (21), porcentaje (22) e IVA comercial (23) con defectos 7, 20 y 'S'; otros destinos NULL.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-008"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_CIUDAD_PRINCIPAL",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Verifica el parametro de ciudad principal en PRMTROS (sucursal y compania de la poliza). Si falta rechaza. El valor no se usa despues.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-46",
+        "RN-NEW-48"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CALCULAR_FECHA_PERIODO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "TRAER_FECHA reimplementado: certificado y estado de PLZAS; con certificado distinto de 0 compara CER_FCHA_DSDE_ACTUAL con el periodo (BUSCAR_PERIODO); revocada con novedad 06 sin accion; vigente marca ctx.CREAR_CERTIFICADO (la creacion es persistencia); otro estado rechaza. Con certificado 0 usa FCHAS_PGO: primer dia del mes actual si 'V', si no del siguiente. No escribe.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-16"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION",
+        "FUN_PRIMER_DIA_MES"
+      ]
+    },
+    {
+      "nombre": "PRC_ASIGNAR_PERIODO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 2,
+      "descripcion": "Calcula la fecha del periodo y la guarda como DATE (primer dia del mes) en ctx.PERIODO.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-11"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CALCULAR_FECHA_PERIODO"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_POLIZA_NOVEDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Rechaza si la poliza es del NIT C_CNF_NIT_BLOQUEADO, es individual, es de riesgo 'CUM', o no esta vigente y la novedad no es cesion.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-004",
+        "RN-002",
+        "RN-003",
+        "RN-NEW-23"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CONVENIO_NOVEDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Con convenio vigente: amparo '08' con novedad 04 rechaza; novedad 06 agrega aviso de que la cesion no toma tasas del convenio.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-21"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_AGREGAR_AVISO"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_AMPARO_NOVEDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparos '02' y '03' sin novedades; amparos con APR_LMTCION_TPO = 'S' rechazan 04,05,03,10,15,17. El reingreso solo rechaza 02 y 03 (no exige '01').",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-24",
+        "RN-014"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CLIENTE_RESTRINGIDO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Con poliza vigente y novedad distinta de retiro llama ADMSISA.CLIENTE_RESTRINGIDO; resultados '1' y '2' rechazan (DA-08). Excepcion de la rutina: dependencia.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-22"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_TIPO_INMUEBLE",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Cuenta V_TIPO_INMUEBLE con VALOR = destino; si es 0 rechaza. Solo usa el destino, igual que la forma.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-19"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_METRAJE_AMPARO_11",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo '11', destino 'C' y novedad distinta de retiro: exige area mayor que cero (P_AREA o area cargada).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-20"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_ESTRATO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Si no es nulo el estrato debe estar entre C_CNF_ESTRATO_MINIMO y C_CNF_ESTRATO_MAXIMO. P_REGLA indica la variante (SES, DRC, DRC2, DIR).",
+      "parametros": [
+        "P_ESTRATO IN NUMBER",
+        "P_REGLA IN VARCHAR2",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-040-SES",
+        "RN-040-DRC",
+        "RN-040-DRC2",
+        "RN-040-DIR"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_AREA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Si no es nula el area debe estar entre 1 y 400 m2.",
+      "parametros": [
+        "P_AREA IN NUMBER",
+        "P_REGLA IN VARCHAR2",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-041-SES",
+        "RN-041-DRC",
+        "RN-041-DRC2",
+        "RN-041-DIR"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CIUDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Si la ciudad no es nula: FUN_CIUDADES_AUTORIZADAS(ciudad, sucursal) = 'N' rechaza; luego verifica y carga el nombre en V_DIVISION_POLITICAS por CODAZZI_CIU.",
+      "parametros": [
+        "P_CIUDAD IN VARCHAR2",
+        "P_REGLA IN VARCHAR2",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-042-SES",
+        "RN-042-DRC",
+        "RN-042-DRC2",
+        "RN-042-DIR"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ESTANDARIZAR_DIRECCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Estandariza con ADMSISA.PK_TERCEROS.PRC_VALIDAR_DIRECCION; la direccion queda estandarizada; nula o con mensaje de salida rechaza (mensaje en el complemento).",
+      "parametros": [
+        "P_DIRECCION IN OUT VARCHAR2",
+        "P_REGLA IN VARCHAR2",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-043-SES",
+        "RN-043-DRC",
+        "RN-043-DRC2",
+        "RN-043-DIR"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_FECHA_NOVEDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Valida una fecha de concepto: obligatoria; no menor al ingreso del canon; sin ingreso y concepto distinto de '01' no menor al ancla del canon o al periodo; dia 01 (TO_CHAR(fecha,'DD')); anio no menor al actual menos 1. Mensaje del ancla siempre con fecha.",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-032",
+        "RN-033",
+        "RN-034",
+        "RN-035",
+        "RN-036"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_VENTANA_FECHA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Ano-mes no mayor al del mes siguiente; no menor a 12 meses atras; con seguro vigente, ingreso y concepto '02' la fecha debe ser el primer dia del periodo calculado (DA-10).",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-037",
+        "RN-038",
+        "RN-039"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "FUN_PRIMER_DIA_MES"
+      ]
+    },
+    {
+      "nombre": "PRC_CALCULAR_ANCLAS_CANON",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Del mismo envio guarda en el contexto la fecha del concepto '01' (ancla de las demas fechas) y el valor del concepto '03' (valor RYR).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-34",
+        "RN-NEW-35"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "PRC_VALIDAR_FECHAS_NOVEDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Recorre todos los conceptos enviados y aplica las validaciones de fecha de campo y de ventana.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CALCULAR_ANCLAS_CANON",
+        "PRC_VALIDAR_FECHA_NOVEDAD",
+        "PRC_VALIDAR_VENTANA_FECHA"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_FECHAS_IGUALES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "En ingreso las fechas de los conceptos con NUEVO_VALOR > 0 deben ser iguales entre si (propuesta D-08).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-006"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CONCEPTOS",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Cada concepto enviado debe existir en VLRES_PRDCTO (ramo y codigo); si no, rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-33"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ASIGNAR_VALOR_RYR",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "El concepto '04' toma como NUEVO_VALOR el valor RYR (concepto '03' del mismo envio).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-33",
+        "RN-NEW-34"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "PRC_CALCULAR_VALOR_PRIMA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Llama PKG_INTERFACE_TRONADOR.PRC_VALOR_PRIMA(ramo, amparo, identificacion, solicitud, concepto) y devuelve el valor asegurado. Si falla: dependencia.",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_VALOR OUT NUMBER"
+      ],
+      "reglas": [
+        "RN-NEW-13"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CALCULAR_VALOR_CLAUSULA_PENAL",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo '13': llama PKG_OPERACION.PRC_CALC_VLOR_ASGDO_CLSLA_PENL(amparo, destino, P_CHK_IVA, solicitud, ramo) y devuelve el valor asegurado.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_VALOR OUT NUMBER"
+      ],
+      "reglas": [
+        "RN-NEW-14"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ASIGNAR_CANON_CUOTA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo '01' sin valores previos: NUEVO_VALOR del primer concepto es P_CANON y el del segundo P_CUOTA.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-12"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "PRC_VALIDAR_VALOR_EDITABLE",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Si el amparo no tiene APR_MDFCA_VLRES = 'S' el valor enviado debe igualar el calculado con PRC_CALCULAR_VALOR_PRIMA; si no, rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-01",
+        "RN-NEW-13"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CALCULAR_VALOR_PRIMA",
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VERIFICAR_SIN_BASICO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Despues de retirar cuenta si la solicitud sigue en RSGOS_VGNTES sin amparo basico '01' en RSGOS_VGNTES_AMPRO; deja ctx.SIN_BASICO.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-26"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CONSULTAR_RECHAZO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Lee tipo y descripcion del rechazo en RCHZOS_NVDDES por codigo y ramo; si no existe rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-39"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_EVALUAR_MENSAJE_NOVEDADES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Evalua el mensaje de PRC_NOVEDADES, PRC_DEV_PRIMAS o PRC_DEV_PRIMAS_POLIZA: nulo no hace nada; con 'restringido' agrega aviso; otro mensaje rechaza como transaccion abortada (DA-20.3).",
+      "parametros": [
+        "P_MENSAJE IN VARCHAR2",
+        "P_REGLA IN VARCHAR2",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-42"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "FUN_ES_MENSAJE_RESTRINGIDO",
+        "PRC_AGREGAR_AVISO",
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_EJECUTAR_VALIDACION_MANUAL",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Llama PKG_OPERACION.PRC_VALIDA_MANUAL con la novedad y el concepto del contexto. Fuerza rechazo 21 (ingreso, amparo distinto de '01' ya asegurado) y 5 (aumento con fecha anterior al ingreso). Con rechazo carga su detalle.",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-38",
+        "RN-NEW-37",
+        "RN-NEW-65"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CONSULTAR_RECHAZO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_DETERMINAR_CUOTA_SOLA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "En ingreso cuenta los conceptos enviados; si solo viene la cuota ('02') la novedad enviada a PRC_NOVEDADES pasa a '04' (aumento).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-18"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "PRC_DETECTAR_CAMBIO_DIRECCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Compara ciudad, direccion, estrato y area enviados con la direccion 'R' cargada y deja ctx.DIRECCION_CAMBIO.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-49"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "PRC_VALIDAR_DIRECCION_NUEVA_REQUERIDA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Cambio de inmueble y modificacion exigen direccion; direccion de riesgo (17) exige direccion y ciudad.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-025",
+        "RN-NEW-62",
+        "RN-NEW-93"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_SOLICITUD_ASEGURADA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Modificacion exige solicitud asegurada (valor vigente distinto de 0).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-31"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_DIRECCION_RIESGO_EXISTENTE",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Novedad 17: si ya existe direccion 'R' rechaza e indica usar modificacion de datos.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-32"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_ANEXO_HOGAR_DIRECCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Si el riesgo tiene amparo con APR_TRFCION_EXTRNA = 'S' y PKG_OPERACION.FUN_SERVICIO_ASISTENCIA(ciudad) = 'N' rechaza.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-026-DIR"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_POLIZA_DESTINO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Poliza destino obligatoria, distinta de la actual, existente y vigente. Carga su expedicion y asistencia.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-72",
+        "RN-017",
+        "RN-018"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_RETIRO_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo basico; el ultimo retiro (MAX REN_FCHA_NVDAD tipo '02') debe existir en la poliza actual; la solicitud no debe seguir vigente en RSGOS_VGNTES.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-73",
+        "RN-019",
+        "RN-021"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_MES_EXPEDICION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Si el mes de expedicion de la poliza destino es el del periodo, el mes del retiro tambien debe serlo; si no, rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-020"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "FUN_PRIMER_DIA_MES"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_TASA_IVA_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Lee el IVA vigente (PRMTROS) y la tasa del amparo (TRFA_AMPROS_PRDCTO, tipo 'C'); si el tipo de porcentaje es 'V' la poliza destino debe tener asistencia. El cobro COBRO se omite (DA-09).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-81",
+        "RN-NEW-83"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_FECHA_INGRESO_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Obtiene con ADMSISA.FECHA_INGRESO_SEG la fecha de ingreso del riesgo; si falla rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-80"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_ORDEN_SUSPENSION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "PRC_VALIDA_ORDEN: recorre SSPNSNES_SNSTROS (codigo distinto de '21', sin levante) y compara con VLQ_FCHA_MDFCCION de liquidaciones origen 'O'; deja ctx.EXISTE_OTRA_SUSPENSION y la ultima fecha.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-77"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CALCULAR_RANGO_LIQUIDACION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Sin otra suspension y con retiro del basico fuera del periodo: para siniestros '01'/'02' con pago distinto de '03' calcula FECHA_DESDE (ultimo LQT_FCHA_HSTA en estado '03' mas un dia) y FECHA_HASTA con PKG_SINIESTROS.FUN_FECHA_PAGO; periodos comparados como fechas (DA-16).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-78"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION",
+        "FUN_PRIMER_DIA_MES"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_LIMITES_DEUDAS",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Por cada fecha de mora de las deudas a ceder, LIR_LMTE_INDMNZCION en LMTES_IND_RSGOS debe existir y ser distinto de 0.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-79"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "FUN_NUEVO_ESTADO_PAGO",
+      "tipo": "FUN",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Nuevo estado de pago: siniestro '02' con pago '04' pasa a '01'; '05' con '02' pasa a '04'; '01' con '02' pasa a '00'; otro conserva.",
+      "parametros": [
+        "P_ESTADO_SINIESTRO IN VARCHAR2",
+        "P_ESTADO_PAGO IN VARCHAR2"
+      ],
+      "reglas": [
+        "RN-NEW-76"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": []
+    },
+    {
+      "nombre": "PRC_VALIDAR_CP_RETIRADA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo 13: ADMSISA.FECHA_RETIRO_SEG debe devolver fecha.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-031"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CP_VALOR",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo 13: devolucion minima 1 peso; no supera la prima neta (RSGOS_VGNTES_AVLOR o RSGOS_RCBOS_NVDAD tipo '11'), salvo prima 0.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-027",
+        "RN-028"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CP_ANTIGUEDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo 13: con 12 meses o mas desde el ingreso (RSGOS_VGNTES_NVDDES o RSGOS_RCBOS_NVDAD) no hay devolucion.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-029"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CP_SINIESTROS",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo 13: con siniestros en AVSOS_SNSTROS + AMPROS_SNSTROS no hay devolucion.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-030"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_TASA_DEVOLUCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Tasa del riesgo en RSGOS_VGNTES_AMPRO o ultima de RSGOS_RCBOS_AMPRO; sin fila no esta asegurado; tasa 0 o nula rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-047"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_DATOS_DEVOLUCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Devolucion de primas: valor y razon obligatorios (antes de las demas validaciones) y confirmacion si supera C_CNF_LIMITE_DEVOLUCION.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-048",
+        "RN-NEW-88",
+        "RN-NEW-87"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_POLIZA_DEVOLUCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Devolucion por poliza: poliza obligatoria y existente con la compania y sucursal de la solicitud.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-046",
+        "RN-049"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_DATOS_DEVOLUCION_POLIZA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Devolucion por poliza: valor y razon obligatorios y confirmacion si supera el limite.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-049",
+        "RN-NEW-89",
+        "RN-NEW-87"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_REINGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparo 13 debe haber estado asegurado; el retiro debe ser de menos de 365 dias; la solicitud no debe estar en RETIROS_SEGURO_COBERTURA.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-29"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_DATOS_TASA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Reliquidacion: amparo existente y tasa obligatorios.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-17"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_SINIESTRADA_RETIRO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Retiro con solicitud siniestrada exige P_CONTINUA_SINIESTRADA = 'S'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-53"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_RETIRO_ADICIONAL",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Amparos '02','03','04' no se retiran con '05' vigente; amparo sin valor vigente (distinto de '01','11') agrega aviso.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-55"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_AGREGAR_AVISO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_VALORES_AUMENTO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Todos los conceptos: nuevo valor 0 solo en concepto '02'; solo se acepta aumento si valor vigente distinto de 0 (o '02' con 0); marca ctx.HAY_AUMENTO si algun valor cambia.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-27",
+        "RN-NEW-64"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_VALORES_CAMBIO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Cambio de inmueble: nuevo valor no cero; siniestrada con canon mayor rechaza; sin siniestro y canon mayor a C_CNF_PORC_AUMENTO_CANON exige P_ACEPTA_REESTUDIO (audita al persistir).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-024",
+        "RN-011",
+        "RN-010"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_AMPARO_BASICO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "El cambio de inmueble solo aplica al amparo '01'.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-023"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_RETIRO_CUOTA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 3,
+      "descripcion": "Retiro de cuota solo con amparo '01' y concepto '02'; con solicitud siniestrada agrega aviso y continua.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-60"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_AGREGAR_AVISO"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_VENTANA_INGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Ingreso: fecha desde SYSDATE menos 12 meses y amparo distinto de '02' y '03'; concepto '02' con nuevo valor 0 se omite (no genera novedad).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-36",
+        "RN-NEW-37"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_REINGRESO_RETIRADA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Ingreso con retiro previo: misma poliza y periodo (fechas) rechaza; otro periodo exige P_CONFIRMA_REINGRESO_RETIRADA = 'S'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-25"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_AMPARO_YA_ASEGURADO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Ingreso con concepto distinto de '02': si RSGOS_VGNTES_AMPRO ya tiene el amparo para la solicitud rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-015"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CUOTA_ASEGURADA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Con seguro, amparo '01', concepto '02' y cuota asegurada rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-007"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_SINIESTRO_INDEMNIZACION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Modulo '3': ultimo siniestro (MAX SNA_NMRO_SNSTRO) obligatorio; pago '02' o '03' con siniestro distinto de '03' rechaza aumentos. No ejecuta PR_CORREGIR_LIQUIDACION (se mueve a persistencia, D-30).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-013"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CAMPOS_DIRECCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Segun la novedad aplica estrato, area, ciudad y estandarizacion de direccion a los datos enviados (variante SES en ingreso con novedad 01, DRC en cambio de inmueble, DRC2 en modificacion, DIR en direccion de riesgo).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_VALIDAR_ESTRATO",
+        "PRC_VALIDAR_AREA",
+        "PRC_VALIDAR_CIUDAD",
+        "PRC_ESTANDARIZAR_DIRECCION"
+      ]
+    },
+    {
+      "nombre": "PRC_DECIDIR_RECHAZO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Decide con el rechazo cargado: tipo 'E' rechaza con la descripcion; otro tipo continua solo con P_CONFIRMA_CONTINUAR = 'S' (amparo 13 con 108 o 109 exige tambien P_CONFIRMA_CONTINUAR_2; retiro del basico solo pregunta con tipo de amparo 'B'); con P_RECHAZAR_NOVEDAD = 'S' marca registrar rechazo.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-39",
+        "RN-NEW-65",
+        "RN-NEW-54",
+        "RN-NEW-69",
+        "RN-NEW-70"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "FUN_PREFIJO_RECHAZO"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_MANUAL_INGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Ingreso: PRC_VALIDA_MANUAL una sola vez (primer concepto) y decision sobre el rechazo.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-38",
+        "RN-NEW-39"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_EJECUTAR_VALIDACION_MANUAL",
+        "PRC_DECIDIR_RECHAZO"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_MANUAL_AUMENTO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Aumento: por cada concepto PRC_VALIDA_MANUAL con novedad 04 (fecha menor al ingreso fuerza rechazo 5) y decision; tipo 'E' rechaza con 'No se puede realizar el Aumento de Valor Asegurado.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-65"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_EJECUTAR_VALIDACION_MANUAL",
+        "PRC_DECIDIR_RECHAZO"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_ANEXO_HOGAR_CAMBIO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Cambio de inmueble con anexo de hogar (RSGOS_VGNTES_AMPRO + AMPROS_PRDCTO tarificacion externa): PRC_VALIDA_MANUAL con concepto '26'; el rechazo devuelto se ignora.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-026-CI"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_EJECUTAR_VALIDACION_MANUAL",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_MANUAL_CAMBIO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Cambio de inmueble: por concepto PRC_VALIDA_MANUAL con novedad 07 y decision (mensaje 'No se puede realizar el cambio de inmueble.').",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-69"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_EJECUTAR_VALIDACION_MANUAL",
+        "PRC_DECIDIR_RECHAZO"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_MANUAL_ADICIONALES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Cambio de inmueble: amparos adicionales del ramo (APR_TPO_AMPRO = 'A', sin tarificacion externa) con PRC_VALIDA_MANUAL de retiro y decision.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-70"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_EJECUTAR_VALIDACION_MANUAL",
+        "PRC_DECIDIR_RECHAZO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_MANUAL_RETIRO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Retiro del basico: PRC_VALIDA_MANUAL una vez (primer amparo del ramo en orden descendente, primer concepto vigente) y decision.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-54"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_EJECUTAR_VALIDACION_MANUAL",
+        "PRC_DECIDIR_RECHAZO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_MANUAL_CUOTA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Retiro de cuota: PRC_VALIDA_MANUAL sobre el concepto '02' vigente y decision (mensaje 'No se puede realizar el retiro al seguro.').",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-60"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_EJECUTAR_VALIDACION_MANUAL",
+        "PRC_DECIDIR_RECHAZO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_ADICIONALES_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 4,
+      "descripcion": "Cesion: por cada adicional vigente (tipo 'A', estado 'V') exige fecha de ingreso original (REN_TPO_NVDAD '01'); en el hogar con solicitud siniestrada lo omite y si no valida con PRC_VALIDA_MANUAL (rechazo 73 se ignora).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-84"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_EJECUTAR_VALIDACION_MANUAL",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_OBTENER_NUMERACION_EXTRACTO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Obtiene CER_SEQ.NEXTVAL y la numeracion de CNSCTVOS_EXTRCTOS; sin numeracion rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-41"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_INSERTAR_CERTIFICADO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Inserta en CRTFCDOS una fila copiada de PLZAS (30 dias, '1', 'I', '00', 100 y 100, primer a ultimo dia del periodo) y actualiza PLZAS.POL_NMRO_CRTFCDO.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-41",
+        "RN-NEW-16"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CREAR_CERTIFICADO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Crea el certificado del periodo: numeracion mas insercion.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-41",
+        "RN-NEW-16"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_OBTENER_NUMERACION_EXTRACTO",
+        "PRC_INSERTAR_CERTIFICADO"
+      ]
+    },
+    {
+      "nombre": "PRC_BUSCAR_CERTIFICADO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Llama ADMSISA.BUSCAR_CERTIFICADO. Si es nulo o 0: con P_CREAR crea el certificado; sin P_CREAR rechaza.",
+      "parametros": [
+        "P_CREAR IN BOOLEAN",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-41",
+        "RN-NEW-54",
+        "RN-NEW-65"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CREAR_CERTIFICADO",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_REGISTRAR_RECHAZO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Registra el rechazo con ADMSISA.INSERTA_RECHAZO(certificado, poliza, clase, ramo, rechazo, 0, '0', solicitud, usuario), creando el certificado si no existe. Solo con fecha desde SYSDATE menos 12 meses. Resultado: notificacion de rechazo registrado.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-40"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_BUSCAR_CERTIFICADO",
+        "PRC_SET_ERROR",
+        "PRC_AGREGAR_AVISO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_AUDITAR_NOVEDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Llama ADMSISA.INSERTAR_AUDITORIA('RSGOS_VGNTES_NVDDES', ..., 'RIVN_VLOR_DFRNCIA', valor anterior, nuevo, modulo, usuario, SYSDATE, motivo, mensaje) con el tipo de novedad real de la operacion (propuesta D-11). Motivos 'Pasa el limite permitido' y 'Pasa el porcentaje permitido'.",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_MOTIVO IN VARCHAR2",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-43",
+        "RN-NEW-68",
+        "RN-011",
+        "RN-NEW-69"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_LLAMAR_PRC_NOVEDADES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Llama PKG_OPERACION.PRC_NOVEDADES con los parametros preparados en el contexto (novedad, fecha con hora, valor anterior y nuevo, tasa especial, ENTRO) y evalua el mensaje. Una respuesta de error es transaccion abortada: PRC_NOVEDADES ya hizo ROLLBACK de la sesion (DA-20).",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-42"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_EVALUAR_MENSAJE_NOVEDADES",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_GUARDAR_RASTRO_CUOTA_INGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Concepto '02': borra NVDDES_CTA tipo '01' de la misma fecha, inserta el rastro (tipo = novedad enviada, puede ser '04'); con DUP_VAL_ON_INDEX actualiza NVC_FCHA_ACTLZCION y NVC_USRIO.",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-44"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_BUSCAR_CERTIFICADO",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ACTUALIZAR_DESTINO_TIPO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Si el destino o el tipo enviados difieren de los actuales actualiza SLCTDES_ESTDIOS; si no actualiza fila, rechaza.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-45"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ACTUALIZAR_DIRECCION_RIESGO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "UPDATE de DIRECCIONES tipo 'R' (DI_DIVPOL_CODIGO, DI_DIRECCION, DI_TLFNO, DI_ESTRTO, DI_AREA, DI_EXTNSION) por solicitud.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-92",
+        "RN-NEW-46",
+        "RN-NEW-48",
+        "RN-NEW-49"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_INSERTAR_DIRECCION_RIESGO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "INSERT con lista de columnas en DIRECCIONES tipo 'R' con DI_USRIO = P_USUARIO y DI_FCHA_MDFCCION = SYSDATE. DUP_VAL_ON_INDEX lo trata el llamador.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-90",
+        "RN-NEW-91",
+        "RN-NEW-46",
+        "RN-NEW-48"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_UPSERT_DIRECCION_RIESGO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Ingreso con amparo '01' u '11': inserta la direccion 'R' si no existe; si existe y cambio la actualiza; ante DUP_VAL_ON_INDEX actualiza solo si cambio.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-46",
+        "RN-NEW-48",
+        "RN-NEW-49"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INSERTAR_DIRECCION_RIESGO",
+        "PRC_ACTUALIZAR_DIRECCION_RIESGO"
+      ]
+    },
+    {
+      "nombre": "PRC_CREAR_DATOS_CONTRATO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Amparo '01' sin fila en DATOS_CONTRATOS: por cada concepto de RSGOS_VGNTES_AVLOR llama PKG_DETALLE_OPERACION.CREAR_DATOS_CONTRATO con los parametros comerciales. No hace COMMIT (DA-20).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-47",
+        "RN-008"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_GUARDAR_IVA_CLAUSULA_PENAL",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Amparo 13 sin mensaje: PKG_OPERACION.PRC_GUARDA_IVA_CLSLA_PENL(solicitud, amparo, P_CHK_IVA).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-009"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_GRABAR_NOVEDAD_INGRESO_REINGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Novedades 01 y 05: una fila en PD_NOVEDADES_SEGURO por concepto con NUEVO_VALOR > 0 (SEQ_NVDDES_SEGURO.NEXTVAL, estado 'A').",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-50"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_GRABAR_NOVEDAD_CAMBIO_VALOR",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Novedades 02, 04, 06 y 07: fila por concepto con RVL_VLOR distinto de NUEVO_VALOR (poliza actual) y, en 06, 02 y 07, fila adicional con la poliza destino (06) o actual y el valor segun la regla.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-51"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_GRABAR_NOVEDAD_UNICA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Novedades 03, 09, 10, 15 y 17: una fila con concepto '01' y valor 0 (03, 15, 17) o el valor de la devolucion (09, 10). La 15 tambien graba (DA-14).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-52"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_GRABAR_NOVEDAD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "PRC_GRABA_NOVEDAD reimplementado: despacha segun la novedad del contexto a la grabacion por concepto o a la fila unica.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-50",
+        "RN-NEW-51",
+        "RN-NEW-52"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_GRABAR_NOVEDAD_INGRESO_REINGRESO",
+        "PRC_GRABAR_NOVEDAD_CAMBIO_VALOR",
+        "PRC_GRABAR_NOVEDAD_UNICA"
+      ]
+    },
+    {
+      "nombre": "PRC_ELIMINAR_VIGENTES_DETALLE",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Borra de la solicitud RSGOS_VGNTES_NITS, RSGOS_VGNTES_NVLOR y RSGOS_VGNTES_NVDDES.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-59"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ELIMINAR_VIGENTES_VALORES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Borra de la solicitud RSGOS_VGNTES_VLRES, RSGOS_VGNTES_AVLOR y RSGOS_VGNTES_AMPRO.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-59"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ELIMINAR_VIGENTES_SOLICITUD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Borra SLCTDES_VGNTES y RSGOS_VGNTES de la solicitud.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-59"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ELIMINAR_VIGENTES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "VALIDA_RETIRO: si tras el retiro la solicitud quedo sin amparo basico borra todos los vigentes, hijos primero. Sin COMMIT interno (D-15).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-26",
+        "RN-NEW-59"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_VERIFICAR_SIN_BASICO",
+        "PRC_ELIMINAR_VIGENTES_DETALLE",
+        "PRC_ELIMINAR_VIGENTES_VALORES",
+        "PRC_ELIMINAR_VIGENTES_SOLICITUD"
+      ]
+    },
+    {
+      "nombre": "PRC_TRASLADAR_DEVOLUCIONES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "DEVOLUCION: si hay devolucion '09' del periodo en RSGOS_RCBOS_NVDAD copia las filas de RSGOS_VGNTES_NVDDES tipo '09' a NVDDES con el certificado y borra las de RSGOS_RCBOS_NVDAD.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-58"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_PERSISTIR_RETIRO_BASICO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Retiro del basico: recorre amparos del ramo en orden descendente y sus conceptos vigentes; PRC_NOVEDADES de retiro con nuevo valor 0 (PRC_VALIDA_MANUAL ya se ejecuto) y traslada devoluciones tras cada amparo.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-54",
+        "RN-NEW-58"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_BUSCAR_CERTIFICADO",
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_TRASLADAR_DEVOLUCIONES",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_SUSPENDER_PAGOS",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Llama SUSPENSION_PAGOS_RETIRO(ramo, solicitud, amparo, mensaje, modulo, usuario). Mensaje que empieza por ' Ad' es advertencia (aviso, el retiro se mantiene); otro mensaje rechaza; sin COMMIT interno.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-57"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_AGREGAR_AVISO",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CERRAR_RETIRO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Cierre del retiro: si no queda fila en RSGOS_VGNTES suspende pagos; graba la novedad 02 en retiro del basico, en retiro parcial de adicional y tambien en retiro total del adicional (DA-25). Amparo '01' con riesgos vigentes restantes rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-56"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SUSPENDER_PAGOS",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_RETIRAR_CUOTA_ADMIN",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Amparo '01', concepto '02' vigente: PRC_NOVEDADES con novedad '04' y nuevo valor 0 (aumento a 0, igual que la forma, D-16).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-60"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_BUSCAR_CERTIFICADO",
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_GUARDAR_RASTRO_CUOTA_RETIRO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Borra NVDDES_CTA tipo '01' de la fecha e inserta el rastro con tipo '04'; con DUP_VAL_ON_INDEX actualiza buscando el tipo insertado '04' (DA-15).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-61"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_AUMENTAR_VALORES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Por concepto: PRC_NOVEDADES de aumento (fecha con hora); amparo '01' y concepto '01' llama PKG_NOVEDADES_WEB_JAVA.PRC_RLZAR_AMNTO_CP; auditoria si hubo rechazo no bloqueante.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-66",
+        "RN-NEW-68"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_AUDITAR_NOVEDAD",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_AJUSTAR_SINIESTRO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Modulo '3': ejecuta PR_CORREGIR_LIQUIDACION; UPDATE AJSTES_SNSTROS por fecha, ramo y siniestro; si no actualiza fila INSERT con ajustador = usuario y honorarios 0. Cualquier error: aumento no permitido desde indemnizaciones (detalle al log).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-67",
+        "RN-013"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_LOG"
+      ]
+    },
+    {
+      "nombre": "PRC_NOTIFICAR_AUMENTO_HOGAR",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Tras el aumento, si el valor asegurado vigente del hogar cambio frente al cargado agrega aviso.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-012"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_AGREGAR_AVISO",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CERRAR_AUMENTO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Cierre del aumento: graba la novedad 04 cuando hubo cambios.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-012"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_NOTIFICAR_AUMENTO_HOGAR",
+        "PRC_GRABAR_NOVEDAD"
+      ]
+    },
+    {
+      "nombre": "PRC_CORREGIR_LIQUIDACION_CANON",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Cambio de inmueble con siniestro y canon que disminuye: ADMSISA.PR_CORREGIR_LIQUIDACION.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-010"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_PERSISTIR_VALORES_CAMBIO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Por concepto con RVL_VLOR distinto de NUEVO_VALOR: PRC_NOVEDADES con novedad de aumento (no cambio, igual que la forma, D-12) y auditoria 'Pasa el porcentaje permitido' si hubo reestudio aceptado.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-69",
+        "RN-011"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_AUDITAR_NOVEDAD",
+        "PRC_CORREGIR_LIQUIDACION_CANON"
+      ]
+    },
+    {
+      "nombre": "PRC_RETIRAR_ANEXO_HOGAR",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Cambio de inmueble: siempre retira el anexo de hogar con PRC_NOVEDADES de retiro por cada concepto vigente.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-026-CI"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_RETIRAR_ADICIONALES_CAMBIO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Cambio de inmueble: retira los adicionales del ramo (tipo 'A', sin tarificacion externa) por concepto vigente con PRC_NOVEDADES de retiro.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-70"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_REGISTRAR_INMUEBLE",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Llama ADMSISA.INMUEBLE(solicitud, fecha con hora, ciudad, direccion, telefono, estrato, mensaje, usuario, amparo, ramo, poliza, clase, novedad 07 o 03, asegurado, area). Un mensaje es rechazo de la rutina.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-71",
+        "RN-NEW-63"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_DEVOLVER_PRIMAS_RUTINA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Llama PKG_OPERACION.PRC_DEV_PRIMAS(solicitud, poliza, sucursal, compania, fecha, clase, ramo, valor, mensaje, usuario, novedad 09, amparo, modulo, razon, tarificacion externa). Un mensaje es transaccion abortada (DA-20.3).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-88"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_EVALUAR_MENSAJE_NOVEDADES",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_DEVOLVER_PRIMAS_POLIZA_RUTINA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Llama PKG_OPERACION.PRC_DEV_PRIMAS_POLIZA(poliza, sucursal, compania, fecha, clase, ramo, valor, mensaje, usuario, novedad 09, '01', modulo, razon). Un mensaje es transaccion abortada.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-89"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_EVALUAR_MENSAJE_NOVEDADES",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_INVOCAR_REINGRESO_SEGURO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Ultima escritura del reingreso: PKG_DETALLE_OPERACION.PRC_REINGRESO_SEGURO(amparo, solicitud, poliza, clase, ramo, compania, sucursal, destino, ciudad, novedad 05, modulo, usuario, periodo). Hace COMMIT interno si no hay mensaje (DA-20). Sin depuracion 'ENTRA INVOKE'.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-30"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_INVOCAR_ACTUALIZAR_TASA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "ACTUALIZAR_TASA(amparo, ramo, sucursal, compania, tasa, solicitud, clase, poliza, usuario, mensaje). Hace COMMIT o ROLLBACK interno (DA-20). Con mensaje, rechazo de la rutina.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-17"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ACTUALIZAR_CONTRATOS_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Cuenta contratos y documentos de siniestro; con un contrato actualiza RVC_NMRO_PLZA y DDS_NMRO_PLZA; con mas de uno rechaza.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-74"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_COPIAR_LIMITES_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Lee los ultimos limites 'I' y 'C' de HIST_LIMITES_COB_INDEM (0 si no hay) y los inserta con la poliza destino.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-75"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ACTUALIZAR_DEUDAS_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Siniestrada: por cada deuda en estado '01' o '03' audita, calcula el estado de pago y actualiza SNA_NMRO_PLZA y DAR_NMRO_PLZA.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-76"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "FUN_NUEVO_ESTADO_PAGO",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_LEVANTAR_SUSPENSION_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Levanta la suspension '21' (SSN_FCHA_LVNTE_SSPNSION = SYSDATE).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-76"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_PAUSAR_PAGO_SUSPENDIDO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Con otra suspension deja SNA_ESTDO_PGO = '02' y agrega aviso de que no se activan pagos.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-77"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_AGREGAR_AVISO",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ORDEN_PAGO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Reimplementa PK_LIQUIDACION_ORDEN_PAGO.PRC_ORDEN_PAGO a partir del codigo de la forma ('Se genera liquidacion por cesion de contrato para reactivar el pago'). Sentencias por confirmar al leer la forma (D-18).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-78"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_GENERAR_LIQUIDACION_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Con rango calculado genera la liquidacion con PRC_ORDEN_PAGO y deja SNA_ESTDO_PGO = '01'.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-78"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_ORDEN_PAGO",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_REACTIVAR_LIQUIDACIONES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "UPDATE LQDCNES_DTLLE de '02' a '01' con LQT_FCHA_MDFCCION >= fecha de suspension.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-78"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ACTUALIZAR_LIMITE_POLIZA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Actualiza LIR_NMRO_PLZA a la poliza destino en LMTES_IND_RSGOS por fecha de mora.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-79"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ELIMINAR_FACTURA_NEGATIVA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Si VERIFICAR_FACTURA_N devuelve 'S' llama BORRAR_LIQUIDACION_NEG para no cobrar a la poliza nueva.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-79"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CALCULAR_RETROACTIVIDAD_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "CESION_CON: llama PKG_OPERACION.PRC_LIQUIDACION y PRC_CALCULAR_RETROACTIVIDAD con la fecha de retiro y deja RETRO_NETA y RETRO_NETA_ANT en el contexto.",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-81"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_REGISTRAR_NOVEDAD_CESION_VALOR",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "UPDATE de RSGOS_VGNTES_NVDDES sumando RETRO_NETA (tipo cesion, fecha 01/periodo 05:01:00); si no actualiza fila, INSERT.",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-82"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_REGISTRAR_RETROACTIVIDAD_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "INSERT de la retroactividad tipo '12' (01/periodo 02:01:00) por RETRO_NETA menos RETRO_NETA_ANT (omite RETRO_NETA = 0 con concepto '01') y UPDATE de CRTFCDOS (prima neta, total, IVA).",
+      "parametros": [
+        "P_CONCEPTO IN T_VALOR_CONCEPTO",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-82"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_INGRESAR_BASICO_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Ingreso del basico en la poliza destino: fecha de ingreso del riesgo con hora fija 01:09:00; certificados(...) del periodo; por concepto PRC_NOVEDADES de ingreso (tasa especial 'SI', valor anterior 0), calculo de retroactividad y registro de novedad de cesion.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-80"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_CALCULAR_RETROACTIVIDAD_CESION",
+        "PRC_REGISTRAR_NOVEDAD_CESION_VALOR",
+        "PRC_REGISTRAR_RETROACTIVIDAD_CESION",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_COPIAR_CUOTAS_AMPARO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "INGRESA_CUOTAS_AMPARO: copia a la nueva poliza las cuotas tipo '11' cuya fecha de cuota o de modificacion es mayor o igual al periodo, comparando fechas (DA-16); ignora duplicados.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-85"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_INGRESAR_ADICIONALES_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Ingresa en la poliza destino los adicionales vigentes (excepto '02' y '03') con los ultimos valores historicos y su fecha de ingreso original (hogar: primer dia del periodo, no si esta siniestrada); PRC_NOVEDADES por valor y copia de cuotas.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-84"
+      ],
+      "sentencias_sql": 3,
+      "llama_a": [
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_COPIAR_CUOTAS_AMPARO",
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ACTUALIZAR_ESTRATEGIA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "Con poliza actual tipo 'C' y estrategia '3' la pasa a '5' en SLCTDES_ESTDIOS (antes de cambiar la poliza).",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-022"
+      ],
+      "sentencias_sql": 1,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ACTUALIZAR_POLIZA_SOLICITUD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 5,
+      "descripcion": "UPDATE de SLCTDES_ESTDIOS.SES_NMRO_PLZA a la poliza destino; si no hay fila, por ARRNDTRIOS.ARR_SES_NMRO.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-86"
+      ],
+      "sentencias_sql": 2,
+      "llama_a": [
+        "PRC_SET_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CARGAR_CONTEXTO_SOLICITUD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida entrada y modulo y carga en orden: solicitud (estudio, asegurada), poliza, nombre, direccion de riesgo y dominios, direccion requerida, arrendatario, banderas, convenio, periodo, fechas de ingreso, aumento y retiro. Se detiene en el primer error.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-02",
+        "RN-NEW-03",
+        "RN-NEW-04",
+        "RN-NEW-05",
+        "RN-NEW-06",
+        "RN-NEW-07",
+        "RN-NEW-08",
+        "RN-NEW-09",
+        "RN-NEW-10",
+        "RN-NEW-11"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_VALIDAR_ENTRADA_BASICA",
+        "PRC_VALIDAR_MODULO",
+        "PRC_CARGAR_SOLICITUD_ESTUDIO",
+        "PRC_BUSCAR_SOLICITUD_ASEGURADA",
+        "PRC_CARGAR_POLIZA",
+        "PRC_CARGAR_NOMBRE_POLIZA",
+        "PRC_CARGAR_DIRECCION_RIESGO",
+        "PRC_CARGAR_DOMINIOS_INMUEBLE",
+        "PRC_VALIDAR_DIRECCION_EXISTE",
+        "PRC_CARGAR_ARRENDATARIO",
+        "PRC_CARGAR_BANDERAS_SEGURO",
+        "PRC_CARGAR_CONVENIO",
+        "PRC_ASIGNAR_PERIODO",
+        "PRC_CARGAR_FECHA_INGRESO_CANON",
+        "PRC_CARGAR_FECHA_INGRESO_CUOTA",
+        "PRC_CARGAR_FECHAS_AUMENTO_RETIRO",
+        "PRC_CARGAR_NOVEDAD_JURIDICA"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Carga el amparo y aplica poliza, convenio, amparo y cliente restringido.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_AMPARO",
+        "PRC_VALIDAR_POLIZA_NOVEDAD",
+        "PRC_VALIDAR_CONVENIO_NOVEDAD",
+        "PRC_VALIDAR_AMPARO_NOVEDAD",
+        "PRC_VALIDAR_CLIENTE_RESTRINGIDO"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_VALORES_COMUNES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida los conceptos enviados: existencia, valor RYR, fechas, tipo de inmueble y metraje.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_VALIDAR_CONCEPTOS",
+        "PRC_ASIGNAR_VALOR_RYR",
+        "PRC_VALIDAR_FECHAS_NOVEDAD",
+        "PRC_VALIDAR_TIPO_INMUEBLE",
+        "PRC_VALIDAR_METRAJE_AMPARO_11"
+      ]
+    },
+    {
+      "nombre": "PRC_FINALIZAR_TRANSACCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Con P_CONFIRMAR: COMMIT si el resultado no es error, ROLLBACK si lo es. Sin P_CONFIRMAR no hace COMMIT ni ROLLBACK. Un error de transaccion abortada ya implica ROLLBACK de la rutina.",
+      "parametros": [
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_CONFIRMAR IN BOOLEAN"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "FUN_HAY_ERROR",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_CONSULTA_SOLICITUD",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Carga el contexto, valida poliza y arma T_SOLICITUD_INFO. No escribe; el certificado del periodo no se crea.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_SOLICITUD OUT T_SOLICITUD_INFO"
+      ],
+      "reglas": [
+        "RN-NEW-03"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_POLIZA_NOVEDAD",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_CONSULTA_VALORES",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Carga contexto y amparo, valores vigentes, canon y cuota por defecto, valor calculado (PRC_VALOR_PRIMA o clausula penal) para amparos que no modifican valores y marca EDITABLE.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO",
+        "P_VALORES OUT T_LISTA_VALORES"
+      ],
+      "reglas": [
+        "RN-NEW-12",
+        "RN-NEW-13",
+        "RN-NEW-14",
+        "RN-NEW-01",
+        "RN-NEW-15"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_CARGAR_AMPARO",
+        "PRC_CARGAR_AMPARO_HOGAR",
+        "PRC_CARGAR_VALORES_VIGENTES",
+        "PRC_ASIGNAR_CANON_CUOTA",
+        "PRC_CALCULAR_VALOR_PRIMA",
+        "PRC_CALCULAR_VALOR_CLAUSULA_PENAL",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_INGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Validaciones del ingreso sin escribir: contexto, precondiciones, valores, ventana, retiro previo, amparo asegurado, cuota, fechas iguales, cuota sola, campos de direccion si vienen, parametros comerciales, ciudad principal, validacion manual.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-25",
+        "RN-NEW-36",
+        "RN-NEW-37"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_VALIDAR_VALORES_COMUNES",
+        "PRC_VALIDAR_VENTANA_INGRESO",
+        "PRC_VALIDAR_REINGRESO_RETIRADA",
+        "PRC_VALIDAR_AMPARO_YA_ASEGURADO",
+        "PRC_VALIDAR_CUOTA_ASEGURADA",
+        "PRC_VALIDAR_FECHAS_IGUALES",
+        "PRC_DETERMINAR_CUOTA_SOLA",
+        "PRC_DETECTAR_CAMBIO_DIRECCION",
+        "PRC_VALIDAR_CAMPOS_DIRECCION",
+        "PRC_CARGAR_PARAMETROS_COMERCIALES",
+        "PRC_CARGAR_CIUDAD_PRINCIPAL",
+        "PRC_VALIDAR_MANUAL_INGRESO"
+      ]
+    },
+    {
+      "nombre": "PRC_PERSISTIR_INGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Escribe: con rechazo a registrar solo registra el rechazo; si no certificado del periodo, PRC_NOVEDADES por concepto (omitiendo '02' en 0), auditoria con rechazo, rastro de cuota, IVA clausula penal, destino y tipo, direccion, datos de contrato y grabar novedad 01.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-47",
+        "RN-NEW-43"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_REGISTRAR_RECHAZO",
+        "PRC_BUSCAR_CERTIFICADO",
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_AUDITAR_NOVEDAD",
+        "PRC_GUARDAR_RASTRO_CUOTA_INGRESO",
+        "PRC_GUARDAR_IVA_CLAUSULA_PENAL",
+        "PRC_ACTUALIZAR_DESTINO_TIPO",
+        "PRC_UPSERT_DIRECCION_RIESGO",
+        "PRC_CREAR_DATOS_CONTRATO",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_INGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Validar todo; si no hay error persistir. Mensaje de exito 'Amparo ingresado al Seguro.' o 'La solicitud fue ingresada con exito' (amparo 13).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_VALIDAR_INGRESO",
+        "PRC_PERSISTIR_INGRESO",
+        "FUN_HAY_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_RETIRO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, siniestrada, retiro de adicional y validacion manual del basico; persiste el retiro (basico recorre el ramo, adicional un amparo), cierra el retiro con suspension y novedad 02 y borra vigentes si quedo sin basico. Exito: 'Retiro del Seguro Realizado.' o 'Retiro del Amparo Realizado.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-53",
+        "RN-NEW-55",
+        "RN-NEW-56",
+        "RN-NEW-26"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_CARGAR_NOVEDAD_JURIDICA",
+        "PRC_VALIDAR_SINIESTRADA_RETIRO",
+        "PRC_VALIDAR_RETIRO_ADICIONAL",
+        "PRC_VALIDAR_VALORES_COMUNES",
+        "PRC_VALIDAR_MANUAL_RETIRO",
+        "PRC_PERSISTIR_RETIRO_BASICO",
+        "PRC_LLAMAR_PRC_NOVEDADES",
+        "PRC_ELIMINAR_VIGENTES",
+        "PRC_CERRAR_RETIRO",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_MODIFICACION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, solicitud asegurada, direccion requerida y campos (DRC2); persiste INMUEBLE con novedad 03 y grabar novedad 03. Exito: 'La modificacion de datos ha sido realizada.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-63",
+        "RN-NEW-31"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_VALIDAR_SOLICITUD_ASEGURADA",
+        "PRC_VALIDAR_DIRECCION_NUEVA_REQUERIDA",
+        "PRC_VALIDAR_CAMPOS_DIRECCION",
+        "PRC_VALIDAR_TIPO_INMUEBLE",
+        "PRC_REGISTRAR_INMUEBLE",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_AUMENTO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, valores, valor editable, siniestro (modulo 3), validacion manual por concepto; sin cambios termina con aviso y sin escribir. Persiste: ajuste de siniestro (modulo 3), aumento por concepto, cierre con novedad 04. Exito: 'Aumento de Valor Asegurado Realizado.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-012",
+        "RN-NEW-67"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_CARGAR_AMPARO_HOGAR",
+        "PRC_CARGAR_VALORES_VIGENTES",
+        "PRC_VALIDAR_VALORES_COMUNES",
+        "PRC_VALIDAR_VALORES_AUMENTO",
+        "PRC_VALIDAR_VALOR_EDITABLE",
+        "PRC_VALIDAR_SINIESTRO_INDEMNIZACION",
+        "PRC_VALIDAR_MANUAL_AUMENTO",
+        "PRC_BUSCAR_CERTIFICADO",
+        "PRC_REGISTRAR_RECHAZO",
+        "PRC_AJUSTAR_SINIESTRO",
+        "PRC_AUMENTAR_VALORES",
+        "PRC_CERRAR_AUMENTO",
+        "PRC_AGREGAR_AVISO",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_REINGRESO",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, valores y reingreso (amparo 13, 365 dias, retiro automatico). Persiste: primero grabar novedad 05; la ultima escritura es PRC_REINGRESO_SEGURO que confirma (DA-20). Exito: 'Reingreso al seguro realizado.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-30",
+        "RN-NEW-29"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_VALIDAR_VALORES_COMUNES",
+        "PRC_VALIDAR_REINGRESO",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_INVOCAR_REINGRESO_SEGURO",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_VALIDAR_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Validaciones de la cesion sin escribir: contexto, precondiciones, poliza destino, retiro, mes de expedicion, tasa e IVA, fecha de ingreso, adicionales, orden de suspension, rango de liquidacion, limites, tipo de inmueble y metraje.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-83"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_CARGAR_NOVEDAD_JURIDICA",
+        "PRC_VALIDAR_POLIZA_DESTINO",
+        "PRC_VALIDAR_RETIRO_CESION",
+        "PRC_VALIDAR_MES_EXPEDICION",
+        "PRC_VALIDAR_TASA_IVA_CESION",
+        "PRC_VALIDAR_FECHA_INGRESO_CESION",
+        "PRC_VALIDAR_ADICIONALES_CESION",
+        "PRC_VALIDAR_ORDEN_SUSPENSION",
+        "PRC_CALCULAR_RANGO_LIQUIDACION",
+        "PRC_VALIDAR_LIMITES_DEUDAS",
+        "PRC_VALIDAR_TIPO_INMUEBLE",
+        "PRC_VALIDAR_METRAJE_AMPARO_11"
+      ]
+    },
+    {
+      "nombre": "PRC_PERSISTIR_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Escribe: contratos, limites, deudas y suspension (siniestrada), pausa de pago o liquidacion, reactivacion, limite de poliza, factura negativa, ingreso del basico, adicionales, estrategia, poliza de la solicitud y novedad 06. Sin cobro (DA-09).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-86"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_ACTUALIZAR_CONTRATOS_CESION",
+        "PRC_COPIAR_LIMITES_CESION",
+        "PRC_ACTUALIZAR_DEUDAS_CESION",
+        "PRC_LEVANTAR_SUSPENSION_CESION",
+        "PRC_PAUSAR_PAGO_SUSPENDIDO",
+        "PRC_GENERAR_LIQUIDACION_CESION",
+        "PRC_REACTIVAR_LIQUIDACIONES",
+        "PRC_ACTUALIZAR_LIMITE_POLIZA",
+        "PRC_ELIMINAR_FACTURA_NEGATIVA",
+        "PRC_INGRESAR_BASICO_CESION",
+        "PRC_INGRESAR_ADICIONALES_CESION",
+        "PRC_ACTUALIZAR_ESTRATEGIA",
+        "PRC_ACTUALIZAR_POLIZA_SOLICITUD",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_AGREGAR_AVISO",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_CESION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Validar todo; si no hay error persistir. Exito: 'Cesion de Contrato Realizada.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_VALIDAR_CESION",
+        "PRC_PERSISTIR_CESION",
+        "FUN_HAY_ERROR"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_CAMBIO_INMUEBLE",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, amparo basico, valores, direccion nueva y campos (DRC), anexo de hogar, validacion manual y adicionales. Persiste: valores con PRC_NOVEDADES de aumento, retiro del anexo y adicionales, INMUEBLE novedad 07, novedad 07. Exito: 'Cambio de Inmueble Realizado.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-71"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_VALIDAR_AMPARO_BASICO",
+        "PRC_VALIDAR_VALORES_COMUNES",
+        "PRC_VALIDAR_VALORES_CAMBIO",
+        "PRC_VALIDAR_DIRECCION_NUEVA_REQUERIDA",
+        "PRC_VALIDAR_CAMPOS_DIRECCION",
+        "PRC_VALIDAR_ANEXO_HOGAR_CAMBIO",
+        "PRC_VALIDAR_MANUAL_CAMBIO",
+        "PRC_VALIDAR_MANUAL_ADICIONALES",
+        "PRC_BUSCAR_CERTIFICADO",
+        "PRC_REGISTRAR_RECHAZO",
+        "PRC_PERSISTIR_VALORES_CAMBIO",
+        "PRC_RETIRAR_ANEXO_HOGAR",
+        "PRC_RETIRAR_ADICIONALES_CAMBIO",
+        "PRC_REGISTRAR_INMUEBLE",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_DEVOLUCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, datos de la devolucion, tasa y, con amparo 13, retirada, valor, antiguedad y siniestros. Persiste PRC_DEV_PRIMAS y grabar novedad 09. Exito: 'Devolucion de Primas Realizada.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-88"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_DATOS_DEVOLUCION",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_VALIDAR_TASA_DEVOLUCION",
+        "PRC_VALIDAR_CP_RETIRADA",
+        "PRC_VALIDAR_CP_VALOR",
+        "PRC_VALIDAR_CP_ANTIGUEDAD",
+        "PRC_VALIDAR_CP_SINIESTROS",
+        "PRC_DEVOLVER_PRIMAS_RUTINA",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_DEVOLUCION_POLIZA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, poliza y datos de la devolucion; persiste PRC_DEV_PRIMAS_POLIZA y grabar novedad 10. Exito: 'Devolucion de Primas Realizada.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-89"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_VALIDAR_POLIZA_DEVOLUCION",
+        "PRC_VALIDAR_DATOS_DEVOLUCION_POLIZA",
+        "PRC_DEVOLVER_PRIMAS_POLIZA_RUTINA",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_RETIRO_CUOTA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, amparo '01' con concepto '02' y validacion manual. Persiste retiro de cuota, rastro y novedad 15 (DA-14). Exito: 'Retiro del Seguro Realizado.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-60",
+        "RN-NEW-61"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_CARGAR_NOVEDAD_JURIDICA",
+        "PRC_VALIDAR_RETIRO_CUOTA",
+        "PRC_VALIDAR_MANUAL_CUOTA",
+        "PRC_RETIRAR_CUOTA_ADMIN",
+        "PRC_GUARDAR_RASTRO_CUOTA_RETIRO",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_DIRECCION",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, precondiciones, direccion requerida, inexistencia de 'R', campos (DIR) y hogar sin asistencia; persiste la direccion y la novedad 17. Exito: 'El ingreso de la direccion fue realizada.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-93",
+        "RN-NEW-91"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_VALIDAR_PRECONDICIONES_COMUNES",
+        "PRC_VALIDAR_DIRECCION_RIESGO_EXISTENTE",
+        "PRC_VALIDAR_DIRECCION_NUEVA_REQUERIDA",
+        "PRC_VALIDAR_CAMPOS_DIRECCION",
+        "PRC_VALIDAR_ANEXO_HOGAR_DIRECCION",
+        "PRC_INSERTAR_DIRECCION_RIESGO",
+        "PRC_GRABAR_NOVEDAD",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_ORQUESTAR_RELIQUIDAR_TASA",
+      "tipo": "PRC",
+      "visibilidad": "privado",
+      "seccion": 6,
+      "descripcion": "Valida contexto, amparo y datos; la llamada a ACTUALIZAR_TASA es la unica y ultima escritura. Exito: 'El riesgo ha sido reliquidado con la nueva tasa.'.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CTX IN OUT T_CONTEXTO"
+      ],
+      "reglas": [
+        "RN-NEW-17"
+      ],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_CARGAR_CONTEXTO_SOLICITUD",
+        "PRC_CARGAR_AMPARO",
+        "PRC_VALIDAR_DATOS_TASA",
+        "PRC_INVOCAR_ACTUALIZAR_TASA",
+        "PRC_SET_OK"
+      ]
+    },
+    {
+      "nombre": "PRC_CONSULTAR_SOLICITUD",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Consulta de la solicitud (DESPLEGAR_DATOS). No escribe ni hace COMMIT. Nunca propaga excepciones.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_SOLICITUD OUT T_SOLICITUD_INFO",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_CONSULTA_SOLICITUD",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CONSULTAR_VALORES_AMPARO",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Valores de un amparo (bloque RAV). No escribe.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_VALORES OUT T_LISTA_VALORES",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_CONSULTA_VALORES",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_INGRESAR_SEGURO",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Ingreso al seguro (novedad 01). COMMIT con P_CONFIRMAR, ROLLBACK ante error.",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_INGRESO",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_RETIRAR_SEGURO",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Retiro del seguro o de un amparo adicional (novedad 02).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_RETIRO",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_MODIFICAR_DATOS",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Modificacion de datos del inmueble (novedad 03).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_MODIFICACION",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_AUMENTAR_VALOR",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Aumento de valor asegurado (novedad 04).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_AUMENTO",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_REINGRESAR_SEGURO",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Reingreso al seguro (novedad 05). Operacion con COMMIT interno de PRC_REINGRESO_SEGURO: P_CONFIRMAR se ignora y el resultado indica que quedo confirmada (DA-20).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_REINGRESO",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CEDER_CONTRATO",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Cesion de contrato a otra poliza (novedad 06).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_CESION",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_CAMBIAR_INMUEBLE",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Cambio de inmueble (novedad 07).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_CAMBIO_INMUEBLE",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_DEVOLVER_PRIMAS",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Devolucion de primas de un amparo (novedad 09).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_DEVOLUCION",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_DEVOLVER_PRIMAS_POLIZA",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Devolucion de primas por poliza (novedad 10).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_DEVOLUCION_POLIZA",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_RETIRAR_CUOTA",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Retiro de la cuota de administracion (novedad 15).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_RETIRO_CUOTA",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_INGRESAR_DIRECCION_RIESGO",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Ingreso de la direccion de riesgo (novedad 17).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_DIRECCION",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    },
+    {
+      "nombre": "PRC_RELIQUIDAR_TASA",
+      "tipo": "PRC",
+      "visibilidad": "publico",
+      "seccion": 7,
+      "descripcion": "Reliquidacion con nueva tasa. Operacion con COMMIT o ROLLBACK interno de ACTUALIZAR_TASA: P_CONFIRMAR se ignora (DA-20).",
+      "parametros": [
+        "P_ENTRADA IN T_ENTRADA",
+        "P_CONFIRMAR IN BOOLEAN DEFAULT TRUE",
+        "P_RESULTADO OUT T_RESULTADO"
+      ],
+      "reglas": [],
+      "sentencias_sql": 0,
+      "llama_a": [
+        "PRC_INICIAR_CONTEXTO",
+        "PRC_ORQUESTAR_RELIQUIDAR_TASA",
+        "PRC_FINALIZAR_TRANSACCION",
+        "PRC_TRATAR_EXCEPCION"
+      ]
+    }
+  ],
+  "transaccion": "La validacion (secciones 2 a 4 y las funciones PRC_VALIDAR_* de las orquestaciones) corre completa sin escribir y termina en el primer error. La persistencia (seccion 5) empieza solo con resultado OK y ninguna rutina privada hace COMMIT. Las operaciones de escritura reciben P_CONFIRMAR (defecto TRUE): PRC_FINALIZAR_TRANSACCION hace COMMIT si el resultado no es error y ROLLBACK si lo es; con FALSE no hace ni COMMIT ni ROLLBACK y el llamador decide. Las consultas no escriben. Excepciones: PRC_REINGRESAR_SEGURO y PRC_RELIQUIDAR_TASA ignoran P_CONFIRMAR porque PRC_REINGRESO_SEGURO (COMMIT al final sin mensaje) y ACTUALIZAR_TASA (COMMIT o ROLLBACK) confirman por su cuenta; en el reingreso la novedad 05 se graba antes de esa llamada para quedar en la misma confirmacion, y el resultado indica que la operacion quedo confirmada. Una respuesta de error de PRC_NOVEDADES, PRC_DEV_PRIMAS o PRC_DEV_PRIMAS_POLIZA es C_ERR_TRANSACCION_ABORTADA: esas rutinas ya hicieron ROLLBACK de la sesion incluso con P_CONFIRMAR = FALSE y el llamador no debe seguir escribiendo. Los avisos (C_NTF_*) no detienen la operacion; si hay avisos el resultado exitoso lleva el codigo del ultimo aviso, categoria NOTIFICACION y estado OK.",
+  "decisiones_abiertas": [
+    {
+      "id": "D-01",
+      "pregunta": "RN-NEW-08 (poliza de otra sucursal): la forma solo informa. Sin la poliza no se pueden derivar sucursal y compania.",
+      "propuesta": "Rechazar con C_ERR_POLIZA_NO_ENCONTRADA. Igual para los mensajes de TRAER_FECHA 'No se encuentra la poliza' y 'Error al consultar la poliza' (RN-NEW-16), que en la forma no cortan el flujo.",
+      "reglas": [
+        "RN-NEW-08",
+        "RN-NEW-16"
+      ]
+    },
+    {
+      "id": "D-02",
+      "pregunta": "RN-NEW-16: TRAER_FECHA crea el certificado (INSERTAR_CERTIFICADO) durante la consulta de fecha, y las consultas no escriben.",
+      "propuesta": "El calculo de la fecha solo marca ctx.CREAR_CERTIFICADO; el certificado se crea en la fase de persistencia de las operaciones que escriben.",
+      "reglas": [
+        "RN-NEW-16"
+      ]
+    },
+    {
+      "id": "D-03",
+      "pregunta": "RN-001 deja 04, 10, 15 y 17 sin tocar, pero RN-NEW-28 exige modulo '2' para 15, 17, 03, 06, 07, 05, 02 y 01. Con modulo '3' quedarian solo 04 y 10.",
+      "propuesta": "Aplicar ambas: modulo '3' solo puede aumentar (04) y devolver por poliza (10).",
+      "reglas": [
+        "RN-001",
+        "RN-NEW-28"
+      ]
+    },
+    {
+      "id": "D-04",
+      "pregunta": "RN-002 es inalcanzable en la forma (la consulta filtra tipo 'C').",
+      "propuesta": "Replicarla igual (costo nulo).",
+      "reglas": [
+        "RN-002"
+      ]
+    },
+    {
+      "id": "D-05",
+      "pregunta": "RN-014: el catalogo dice exigir amparo '01' en reingreso pero el codigo solo rechaza 02 y 03.",
+      "propuesta": "Gana el codigo: solo se rechazan 02 y 03.",
+      "reglas": [
+        "RN-014"
+      ]
+    },
+    {
+      "id": "D-06",
+      "pregunta": "RN-NEW-55: 'el amparo no se encuentra asegurado' solo informa en la forma.",
+      "propuesta": "Mantenerlo como notificacion (C_NTF_AMPARO_NO_ASEGURADO) y dejar que PRC_NOVEDADES decida; evaluar si debe rechazar.",
+      "reglas": [
+        "RN-NEW-55"
+      ]
+    },
+    {
+      "id": "D-07",
+      "pregunta": "RN-NEW-08, RN-NEW-04, RN-NEW-07: GLOBAL.INQUILINO (arrendatario con novedad 01) no existe fuera de la pantalla.",
+      "propuesta": "Tomar la identificacion de ARRNDTRIOS (RN-NEW-04) en lugar de GLOBAL.INQUILINO.",
+      "reglas": [
+        "RN-NEW-04",
+        "RN-NEW-07"
+      ]
+    },
+    {
+      "id": "D-08",
+      "pregunta": "RN-006 compara cada fecha con la del registro anterior (no con la primera).",
+      "propuesta": "Exigir que todas las fechas de conceptos con NUEVO_VALOR > 0 sean iguales entre si.",
+      "reglas": [
+        "RN-006"
+      ]
+    },
+    {
+      "id": "D-09",
+      "pregunta": "RN-NEW-19 solo consulta por destino y no usa el tipo de inmueble.",
+      "propuesta": "Replicar la consulta por destino tal cual.",
+      "reglas": [
+        "RN-NEW-19"
+      ]
+    },
+    {
+      "id": "D-10",
+      "pregunta": "RN-NEW-39/40: la forma pregunta Si/No; el diseno usa P_CONFIRMA_CONTINUAR, P_CONFIRMA_CONTINUAR_2 y P_RECHAZAR_NOVEDAD.",
+      "propuesta": "Confirmar con el equipo de la API que estos tres campos reemplazan las alertas, y que P_RECHAZAR_NOVEDAD = 'S' registra el rechazo y devuelve la notificacion C_NTF_RECHAZO_REGISTRADO sin ejecutar la novedad.",
+      "reglas": [
+        "RN-NEW-39",
+        "RN-NEW-40",
+        "RN-NEW-65",
+        "RN-NEW-69",
+        "RN-NEW-70"
+      ]
+    },
+    {
+      "id": "D-11",
+      "pregunta": "RN-NEW-43 y RN-NEW-68 auditan con GLOBAL.NOVEDAD_INGRESO tambien en aumento, y RN-NEW-69 con NOVEDAD_AUMENTO en cambio de inmueble.",
+      "propuesta": "Auditar con la novedad real de la operacion (01, 04, 07). Es un cambio de una constante si el equipo prefiere conservar el comportamiento de la forma.",
+      "reglas": [
+        "RN-NEW-43",
+        "RN-NEW-68",
+        "RN-NEW-69"
+      ]
+    },
+    {
+      "id": "D-12",
+      "pregunta": "RN-NEW-69: en cambio de inmueble la forma ejecuta PRC_NOVEDADES con novedad de aumento (04), no con la de cambio (07).",
+      "propuesta": "Replicar (novedad 04 hacia PRC_NOVEDADES) porque el efecto depende de esa rutina; la novedad grabada en PD_NOVEDADES_SEGURO sigue siendo 07.",
+      "reglas": [
+        "RN-NEW-69"
+      ]
+    },
+    {
+      "id": "D-13",
+      "pregunta": "RN-NEW-57: con mensaje ' Ad' la forma hace COMMIT y luego levanta error.",
+      "propuesta": "Tratarlo como notificacion C_NTF_SUSPENSION_ADVERTENCIA con el retiro conservado y la confirmacion segun P_CONFIRMAR.",
+      "reglas": [
+        "RN-NEW-57"
+      ]
+    },
+    {
+      "id": "D-14",
+      "pregunta": "RN-NEW-59 (VALIDA_RETIRO) y otras rutinas de la forma hacen COMMIT intermedio.",
+      "propuesta": "Sin COMMIT en procedimientos privados; un solo COMMIT al final segun P_CONFIRMAR.",
+      "reglas": [
+        "RN-NEW-59",
+        "RN-NEW-56"
+      ]
+    },
+    {
+      "id": "D-15",
+      "pregunta": "RN-NEW-60: el retiro de cuota se ejecuta como aumento a 0 (GLOBAL.NOVEDAD_RETIRO := '04'); el aviso de siniestro usa AMPARO sin asignar.",
+      "propuesta": "Replicar novedad '04' hacia PRC_NOVEDADES y usar el amparo '01' en el aviso.",
+      "reglas": [
+        "RN-NEW-60"
+      ]
+    },
+    {
+      "id": "D-16",
+      "pregunta": "Objetos de base sin verificar su existencia (DA-19 no los cubre): PKG_INTERFACE_TRONADOR.PRC_VALOR_PRIMA, PKG_OPERACION.PRC_CALC_VLOR_ASGDO_CLSLA_PENL, PKG_OPERACION.PRC_LIQUIDACION, PKG_NOVEDADES_WEB_JAVA.PRC_RLZAR_AMNTO_CP, INSERTAR_REGISTRO, certificados, PKG_SINIESTROS.FUN_FECHA_PAGO.",
+      "propuesta": "Verificar en el esquema ADMSISA antes de generar el codigo; si alguno no existe, reimplementarlo desde la forma.",
+      "reglas": [
+        "RN-NEW-13",
+        "RN-NEW-14",
+        "RN-NEW-66",
+        "RN-NEW-76",
+        "RN-NEW-78",
+        "RN-NEW-80",
+        "RN-NEW-81"
+      ]
+    },
+    {
+      "id": "D-17",
+      "pregunta": "Unidades de la forma reimplementadas como privadas: TRAER_FECHA, BUSCAR_PERIODO, PRC_GRABA_NOVEDAD, PRC_VALIDA_ORDEN, CESION_CON, INGRESA_CUOTAS_AMPARO, DEVOLUCION, VALIDA_RETIRO, SUSPENSION y PK_LIQUIDACION_ORDEN_PAGO.",
+      "propuesta": "El generador lee su codigo en la forma. PRC_ORDEN_PAGO declara 3 sentencias por estimacion; si tiene mas, dividirlo antes de generar.",
+      "reglas": [
+        "RN-NEW-78",
+        "RN-NEW-16",
+        "RN-NEW-58"
+      ]
+    },
+    {
+      "id": "D-18",
+      "pregunta": "Las constantes C_CNF_* (ramo, clase, NIT bloqueado, porcentaje 40, limite 200000, parametros de PRMTROS, horas fijas, valores del certificado) estan escritas en la especificacion.",
+      "propuesta": "Leerlas de una tabla de parametros en una iteracion posterior; hoy el unico lugar es la especificacion.",
+      "reglas": [
+        "RN-004",
+        "RN-011",
+        "RN-NEW-87",
+        "RN-NEW-41",
+        "RN-NEW-80"
+      ]
+    },
+    {
+      "id": "D-19",
+      "pregunta": "DA-14 y DA-25: PD_NOVEDADES_SEGURO recibira filas de la novedad 15 y del retiro total de un adicional.",
+      "propuesta": "Confirmar con los consumidores de esa tabla (sincronizacion con sistemas externos).",
+      "reglas": [
+        "RN-NEW-52",
+        "RN-NEW-56"
+      ]
+    },
+    {
+      "id": "D-20",
+      "pregunta": "Triggers (DA-21): TRG_ACTUALIZA_ESTADO, TRG_CLASIFICACION_SINIESTRO, TRG_PLZAS_FAC y TR_AUD_ACTLZCION guardan USER como usuario de auditoria.",
+      "propuesta": "Riesgo aceptado en DA-21: el usuario sera el tecnico del servicio. El diseno no duplica la logica de los triggers.",
+      "reglas": []
+    },
+    {
+      "id": "D-21",
+      "pregunta": "RN-NEW-67 oculta cualquier error como falta de permiso para aumentos desde indemnizaciones.",
+      "propuesta": "Mantener el mensaje (C_ERR_AUMENTO_INDEMNIZACION) y registrar el error real solo en el log.",
+      "reglas": [
+        "RN-NEW-67"
+      ]
+    },
+    {
+      "id": "D-22",
+      "pregunta": "RN-013 ejecuta PR_CORREGIR_LIQUIDACION antes de buscar el siniestro; es una escritura dentro de la validacion.",
+      "propuesta": "Buscar y validar el siniestro sin escribir y ejecutar PR_CORREGIR_LIQUIDACION en la persistencia (PRC_AJUSTAR_SINIESTRO). Confirmar que la correccion no cambia el resultado de la busqueda.",
+      "reglas": [
+        "RN-013"
+      ]
+    },
+    {
+      "id": "D-23",
+      "pregunta": "RN-NEW-46 y RN-NEW-48 consultan la ciudad principal (PRMTROS, SCRSL) y no usan el resultado.",
+      "propuesta": "Conservar solo la verificacion de PRMTROS que puede rechazar; omitir la consulta de SCRSL.",
+      "reglas": [
+        "RN-NEW-46",
+        "RN-NEW-48"
+      ]
+    },
+    {
+      "id": "D-24",
+      "pregunta": "RN-022 tambien actualiza destino, tipo y direccion en la cesion cuando GLOBAL.DIRECCION != SES_DRCCION, pero la cesion no recibe esos datos.",
+      "propuesta": "Omitir esas tres actualizaciones; solo se aplica el cambio de estrategia '3' a '5'.",
+      "reglas": [
+        "RN-022"
+      ]
+    },
+    {
+      "id": "D-25",
+      "pregunta": "RN-NEW-83 (COBRO) y la instruccion break de RN-NEW-78 no se trasladan (DA-09).",
+      "propuesta": "Omitir ambas; RN-NEW-83 queda documentada en PRC_VALIDAR_TASA_IVA_CESION.",
+      "reglas": [
+        "RN-NEW-83",
+        "RN-NEW-78"
+      ]
+    },
+    {
+      "id": "D-26",
+      "pregunta": "RN-NEW-42/54/60: el mensaje de la rutina que contiene 'restringido' es informativo.",
+      "propuesta": "Se devuelve como aviso C_NTF_MENSAJE_RESTRINGIDO y la operacion continua.",
+      "reglas": [
+        "RN-NEW-42"
+      ]
+    },
+    {
+      "id": "D-27",
+      "pregunta": "RN-NEW-92 tiene confianza baja: la forma no tiene trigger de UPDATE de direcciones.",
+      "propuesta": "Usar el UPDATE solo desde PRC_UPSERT_DIRECCION_RIESGO cuando la direccion 'R' existe y cambio (ingreso).",
+      "reglas": [
+        "RN-NEW-92"
+      ]
+    }
+  ]
+}

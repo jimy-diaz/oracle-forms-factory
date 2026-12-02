@@ -1,0 +1,39 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Quité los tres procedimientos anidados que sobraban (`INS_AJUSTE`, `AJUSTAR` e `INS_AUMENTO`) de `sec_5.sql`. No compilé nada, y el resto del archivo quedó igual.
+
+- **`INS_AJUSTE`**: `PRC_INSERTAR_AJUSTE_CANON_CUOTA` ahora hace dos `INSERT` directos en `AMNTOS_SNSTROS`, uno para el canon (con `V_OBS_CANON`) y otro para la cuota (con `V_OBS_CUOTA`). Cada uno va dentro de su `IF` sobre `HAY_AJUSTE_CANON` o `HAY_AJUSTE_CUOTA`.
+- **`AJUSTAR`**: `PRC_AJUSTAR_DEUDA_CANON_CUOTA` ahora hace dos `UPDATE` directos sobre `VLRES_DDAS`, uno por concepto. La diferencia y los periodos se calculan igual que antes.
+- **`INS_AUMENTO`**: `PRC_INSERTAR_AUMENTOS_CONCEPTO` ahora hace tres `INSERT` directos en `AMNTOS_SNSTROS`. Uno es el aumento del mes 1 con `VLOR2`. El segundo es el del mes 2 con `VLOR1 - VLOR2`, solo cuando los periodos son `C_MAX_PERIODOS_INDEMNIZABLES`. El tercero es la fila única con constituido sobre periodos, en el `ELSE`.
+
+Los tres sitios conservan las listas de columnas y las variables enlazadas. No cambié las firmas, los comentarios de bloque ni el orden de los demás procedimientos.
+
+Revisé el final del archivo y `PRC_INVOCAR_BORRADO_LIQUIDACION` sigue cerrado con su `END`. Releí las partes editadas con las lecturas parciales que me devolvió la herramienta, no el archivo completo ni su arranque tras los cambios.
+
+El brief se truncó después de `PRC_REGISTRAR_SINIESTRO_NUEVO`. Por eso no comprobé uno por uno contra el brief los procedimientos finales del archivo, desde `PRC_COPIAR_RESPONSABLE_COBRO` en adelante.

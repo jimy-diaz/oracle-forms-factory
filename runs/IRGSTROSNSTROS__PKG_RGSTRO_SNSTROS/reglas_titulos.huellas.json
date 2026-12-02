@@ -1,0 +1,1670 @@
+{
+ "R-G1-008": {
+  "huella": "bdcf01e9f462de8e",
+  "titulo": "La consulta del último aumento del canon está desactivada por lentitud"
+ },
+ "R-G1-023": {
+  "huella": "6e4ab11fce110cf6",
+  "titulo": "Se puede restringir la consulta de avisos por la descripción de la causa del siniestro"
+ },
+ "R-G1-025": {
+  "huella": "dd00c7ed68f5b22a",
+  "titulo": "Al validar la solicitud se reinician las marcas de póliza de desempleo, carencia y póliza"
+ },
+ "R-G1-032": {
+  "huella": "5e1048ca0d0f86d1",
+  "titulo": "El estado de una póliza individual no bloquea porque su mensaje está desactivado"
+ },
+ "R-G1-035": {
+  "huella": "87699779bb132444",
+  "titulo": "La verificación del saldo de certificados de la póliza individual fue reemplazada por la de pago"
+ },
+ "R-G1-044": {
+  "huella": "d1a2cc84d086585a",
+  "titulo": "La alerta de límite especial de la solicitud está comentada y no se aplica"
+ },
+ "R-G1-052": {
+  "huella": "c11e72b22b0dc82a",
+  "titulo": "Al cambiar la fecha de aviso del siniestro se recalcula la fecha de pago"
+ },
+ "R-G1-066": {
+  "huella": "4954077feae4c608",
+  "titulo": "La regla de 180 días de la fecha de mora se repite al salir del campo"
+ },
+ "R-G1-069": {
+  "huella": "dac2d8e35bc3e453",
+  "titulo": "La validación de mora más reciente se repite al verificar siniestro anterior"
+ },
+ "R-G1-079": {
+  "huella": "352a1b564f19e310",
+  "titulo": "Variante comentada que validaba liquidaciones en estado 01 y no se ejecuta"
+ },
+ "R-G1-080": {
+  "huella": "f9fba467a1635277",
+  "titulo": "Los períodos de mora se calculan en meses de 30 días hasta el fin del período vigente"
+ },
+ "R-G1-083": {
+  "huella": "40910b3fc40a46ee",
+  "titulo": "Al guardar el aviso se inserta con solicitud, fecha de mora, fecha de aviso y póliza"
+ },
+ "R-G1-084": {
+  "huella": "ec142619ec925a3f",
+  "titulo": "Al cambiar la fecha de aviso o la póliza se actualiza el aviso del siniestro"
+ },
+ "R-G2-002": {
+  "huella": "253dd1ff360cec79",
+  "titulo": "No se inserta una deuda fuera de consulta si el siniestro está doblemente reportado"
+ },
+ "R-G2-005": {
+  "huella": "0f672f5198f8863b",
+  "titulo": "El consecutivo solo se actualiza si el aviso no tiene número de siniestro"
+ },
+ "R-G2-023": {
+  "huella": "b060a86147ff0ada",
+  "titulo": "La verificación previa al borrado de un aviso de siniestro no comprueba nada"
+ },
+ "R-G2-025": {
+  "huella": "adc02d6f7839c1ec",
+  "titulo": "La verificación previa al borrado de una deuda vigente no comprueba nada"
+ },
+ "R-G2-028": {
+  "huella": "91182a188d9d5ae4",
+  "titulo": "Un error por varias filas al consultar abonos también bloquea la anulación, pero no se alcanza"
+ },
+ "R-G2-031": {
+  "huella": "e36e69c6b88cc406",
+  "titulo": "Registro duplicado del control de pagos a la inmobiliaria previo a la anulación"
+ },
+ "R-G2-035": {
+  "huella": "c574eb34422d9b67",
+  "titulo": "Registro duplicado del control de siniestro en estado 02 previo a la anulación"
+ },
+ "R-G2-044": {
+  "huella": "0f360a0c5de1f531",
+  "titulo": "Al duplicar un aviso, los totales se ajustan restando el valor previo guardado"
+ },
+ "R-G2-045": {
+  "huella": "109cb46031e4a458",
+  "titulo": "Al limpiar un aviso, los totales se corrigen según si la fila era nueva o ya existía"
+ },
+ "R-G2-046": {
+  "huella": "89b4c45699676281",
+  "titulo": "Al borrar un aviso, los totales se reducen por el valor previo guardado"
+ },
+ "R-G2-047": {
+  "huella": "3e1bef3e10edb500",
+  "titulo": "Al limpiar los avisos se aborta si hay cambios y se recalculan los totales de la solicitud"
+ },
+ "R-G2-048": {
+  "huella": "1ac2805cf8018abb",
+  "titulo": "Al consultar avisos se calculan los totales y se advierte si pueden no ser exactos"
+ },
+ "R-G2-049": {
+  "huella": "37da8eb552f88f33",
+  "titulo": "Un aviso nuevo hereda clase, número de póliza y ramo de la deuda ya cargada"
+ },
+ "R-G2-051": {
+  "huella": "0d2e6c27323ca669",
+  "titulo": "Un aviso con una combinación inexistente de causa y ramo se rechaza"
+ },
+ "R-G2-059": {
+  "huella": "ceb341d283ff7ff5",
+  "titulo": "Para buscar avisos de siniestro debe existir primero un registro de deuda"
+ },
+ "R-G2-060": {
+  "huella": "f055c11a8ecb8a87",
+  "titulo": "Para insertar avisos de siniestro debe existir primero un registro de deuda"
+ },
+ "R-G2-061": {
+  "huella": "28c4c9e6ed1feb27",
+  "titulo": "Una deuda duplicada muestra el mensaje de error y cancela la operación"
+ },
+ "R-G2-067": {
+  "huella": "ae7a8a588bb864b6",
+  "titulo": "Los demás errores del servidor se dejan al manejo propio de cada bloque"
+ },
+ "R-G2-068": {
+  "huella": "8b78ebf61306e379",
+  "titulo": "Antes de clasificar un error se descartan los errores recursivos de la pila"
+ },
+ "R-G2-069": {
+  "huella": "7c26483626035886",
+  "titulo": "Una referencia inexistente distinta de causa o ramo muestra el error del servidor y cancela"
+ },
+ "R-G2-070": {
+  "huella": "418b61fddb5e6709",
+  "titulo": "Un borrado con registros dependientes no previstos muestra el error del servidor y cancela"
+ },
+ "R-G2-071": {
+  "huella": "77c02260b2fe3aca",
+  "titulo": "Un error de Forms no clasificado se muestra con tipo, código y texto, y cancela"
+ },
+ "R-G2-072": {
+  "huella": "cfc578d9c65301ff",
+  "titulo": "El error de Forms 40100 muestra una alerta de precaución y cancela"
+ },
+ "R-G2-073": {
+  "huella": "d2f2618c73e6fc2a",
+  "titulo": "Tratamiento del mensaje de error de Forms 40102"
+ },
+ "R-G2-074": {
+  "huella": "393bcafac098eeed",
+  "titulo": "Tratamiento del mensaje de error de Forms 40103"
+ },
+ "R-G2-075": {
+  "huella": "8d61e0c82fe2b1ef",
+  "titulo": "Tratamiento del mensaje de error de Forms 40202"
+ },
+ "R-G2-076": {
+  "huella": "7497400fdbf3418b",
+  "titulo": "Tratamiento del mensaje de error de Forms 41000"
+ },
+ "R-G2-077": {
+  "huella": "ffbdf705d7ce4596",
+  "titulo": "Tratamiento del mensaje de error de Forms 41004"
+ },
+ "R-G2-078": {
+  "huella": "38ee68acc85d29da",
+  "titulo": "Tratamiento del mensaje de error de Forms 41045"
+ },
+ "R-G2-079": {
+  "huella": "43c7dc085239f88a",
+  "titulo": "Tratamiento del mensaje de error de Forms 41830"
+ },
+ "R-G2-082": {
+  "huella": "07d691e97d95d056",
+  "titulo": "No se puede borrar una deuda si hay avisos para esa solicitud y fecha de mora"
+ },
+ "R-G2-083": {
+  "huella": "2f718127e88893c3",
+  "titulo": "No se puede borrar un aviso si existen ajustes para su ramo y siniestro"
+ },
+ "R-G2-086": {
+  "huella": "ce3f900eeff7bd1b",
+  "titulo": "Exigir conceptos de valor antes de guardar la deuda está desactivado"
+ },
+ "R-G2-088": {
+  "huella": "755c97e19cb4a698",
+  "titulo": "El registro del límite al insertar un aviso se movió a un trigger de la base"
+ },
+ "R-G2-089": {
+  "huella": "6cbc4ff3b1b33b16",
+  "titulo": "Al confirmar se guarda primero el aviso y sus arrendatarios, y luego se validan las deudas"
+ },
+ "R-G2-092": {
+  "huella": "40f46ebe5501db26",
+  "titulo": "Al grabar una deuda nueva se insertan sus valores por defecto de preinserción"
+ },
+ "R-G2-097": {
+  "huella": "305a52ff400e6197",
+  "titulo": "El bloque de arrendatarios también es de solo consulta y no se navega a él"
+ },
+ "R-G2-098": {
+  "huella": "c08d9ca7b4148aef",
+  "titulo": "El nombre del arrendatario retirado se consulta en terceros, no se guarda"
+ },
+ "R-G2-099": {
+  "huella": "3bcb3faeda290ab4",
+  "titulo": "El nombre del arrendatario vigente se consulta en terceros al mostrarlo"
+ },
+ "R-G2-100": {
+  "huella": "79269e0cdf2f7afc",
+  "titulo": "Al salir de la dirección sin inmueble se informa y se regresa a la solicitud"
+ },
+ "R-G2-119": {
+  "huella": "988e41c7a5208923",
+  "titulo": "Arrendatarios, direcciones y envíos a áreas se insertan solo al guardar arrendatarios"
+ },
+ "R-G2-123": {
+  "huella": "702299ec73571842",
+  "titulo": "Una deuda nueva se crea sin fecha de desocupación"
+ },
+ "R-G2-124": {
+  "huella": "f84ad067f3ca5f9a",
+  "titulo": "Al volver de la desocupación se recarga la deuda y se descarta la fecha asignada"
+ },
+ "R-G2-125": {
+  "huella": "092eb8c5e1e7fd2a",
+  "titulo": "Antes de abrir la desocupación se guardan los cambios y se envía la solicitud"
+ },
+ "R-G2-126": {
+  "huella": "6ad8a613aa0ab286",
+  "titulo": "La fecha de desocupación de la deuda se actualiza al guardar la forma"
+ },
+ "R-G3-005": {
+  "huella": "14ddb2b15f63af13",
+  "titulo": "Un amparo adicional 02 a 05 exige que el inmueble esté desocupado"
+ },
+ "R-G3-006": {
+  "huella": "a555496dc24a982c",
+  "titulo": "El tipo de tarifa del amparo se toma de la tarifa por ramo, sucursal y compañía"
+ },
+ "R-G3-007": {
+  "huella": "c17831d7cc1dd165",
+  "titulo": "Sin tarifa para el amparo se informa y se asume el tipo de tarifa U"
+ },
+ "R-G3-012": {
+  "huella": "43d31a36aa8307ab",
+  "titulo": "No se crea un amparo si el siniestro está reportado en doble"
+ },
+ "R-G3-013": {
+  "huella": "53b092ec51316f7d",
+  "titulo": "No se borra un amparo mientras tenga conceptos de valor en el detalle"
+ },
+ "R-G3-016": {
+  "huella": "55cd8b3d83e5c3e7",
+  "titulo": "Al consultar cada amparo se revalida que su código exista en el producto"
+ },
+ "R-G3-017": {
+  "huella": "11c584a60f6d4ad4",
+  "titulo": "Al consultar un amparo se obtiene el significado de su estado de siniestro"
+ },
+ "R-G3-018": {
+  "huella": "e529b407c378ef59",
+  "titulo": "Al consultar un amparo se carga el tipo de tarifa del amparo"
+ },
+ "R-G3-023": {
+  "huella": "0c1ab8056b82a15d",
+  "titulo": "Un amparo con código inexistente en el producto se rechaza con mensaje propio"
+ },
+ "R-G3-024": {
+  "huella": "5af033ead6a98143",
+  "titulo": "Para buscar amparos debe existir primero un aviso de siniestro"
+ },
+ "R-G3-025": {
+  "huella": "64edb5d9d45e77b1",
+  "titulo": "Para crear amparos debe existir primero un registro en avisos de siniestros"
+ },
+ "R-G3-026": {
+  "huella": "2ea77b5d442401d1",
+  "titulo": "Los errores no reconocidos en amparos se muestran con tipo, código y texto"
+ },
+ "R-G3-027": {
+  "huella": "10d28146eca972d8",
+  "titulo": "En amparos se bloquea limpiar el bloque y duplicar registros o ítems"
+ },
+ "R-G3-028": {
+  "huella": "90bcd1684af0d45e",
+  "titulo": "La validación duplicada del amparo no tiene invocadores y es código muerto probable"
+ },
+ "R-G4-003": {
+  "huella": "b2e86c8bc55a9b44",
+  "titulo": "La póliza de la solicitud se resuelve y su resultado decide si se valida el registro"
+ },
+ "R-G4-011": {
+  "huella": "ede3d3dbaf79e4a0",
+  "titulo": "La rama que asigna la póliza vigente tras comparar la mora con la vigencia nunca se ejecuta"
+ },
+ "R-G4-017": {
+  "huella": "6c7932106cf687de",
+  "titulo": "Sin riesgo vigente ni recibo en la mora, se verifica si la solicitud fue estudiada alguna vez"
+ },
+ "R-G4-022": {
+  "huella": "8187d69ba88af117",
+  "titulo": "Al terminar la búsqueda se reactivan las validaciones y el foco vuelve a la fecha de mora"
+ },
+ "R-G4-039": {
+  "huella": "5d7819c4359c5d30",
+  "titulo": "El aviso de mora posterior al riesgo vigente está en una rama que nunca se alcanza"
+ },
+ "R-G4-058": {
+  "huella": "3ae0fec4b892499b",
+  "titulo": "Al terminar el cambio de mora se valida el registro del siniestro y se restablecen los controles"
+ },
+ "R-G4-061": {
+  "huella": "f9788939573e81d3",
+  "titulo": "Con cero períodos y mora anterior al aviso, la asignación de un período nunca se cumple"
+ },
+ "R-G5-003": {
+  "huella": "73c65372ac701802",
+  "titulo": "Antes de editar días o valor de desfase se guarda el valor previo para detectar cambios"
+ },
+ "R-G5-014": {
+  "huella": "e7901556b0277c28",
+  "titulo": "La recuperación redondea los periodos al actualizar pero no al insertar"
+ },
+ "R-G5-015": {
+  "huella": "1498bb4b7d2ac8ee",
+  "titulo": "La recuperación se registra en las deudas del recibo solo desde el cálculo de desfase"
+ },
+ "R-G5-017": {
+  "huella": "a96c941c94ea1a4a",
+  "titulo": "Tras insertar el amparo se registra la recuperación si el retiro la activó"
+ },
+ "R-G5-026": {
+  "huella": "558ba2061725be28",
+  "titulo": "Antes de editar los periodos se guardan los valores actuales del concepto"
+ },
+ "R-G5-028": {
+  "huella": "374eddb7851f0bfa",
+  "titulo": "Pedir cambio de fecha de mora al modificar periodos del canon está deshabilitado"
+ },
+ "R-G5-030": {
+  "huella": "e0d4987fa8e48a2b",
+  "titulo": "Un siniestro recortado a un periodo por vigencia SIMON se valida al entrar al registro"
+ },
+ "R-G5-038": {
+  "huella": "ae3df73aac9a1c5a",
+  "titulo": "En aviso con aumento los totales se recalculan con el valor avisado mensual"
+ },
+ "R-G5-056": {
+  "huella": "2f054ad203738fc4",
+  "titulo": "El borrado de un concepto elimina en cascada sus aumentos y su liquidación del periodo"
+ },
+ "R-G5-058": {
+  "huella": "7c70553e29fd4fdc",
+  "titulo": "El borrado de aumentos, liquidación y valor base solo se dispara desde el borrado del concepto"
+ },
+ "R-G5-059": {
+  "huella": "ac9fabd0545fd2d8",
+  "titulo": "Un concepto que no existe para el amparo del producto se rechaza con mensaje propio"
+ },
+ "R-G5-060": {
+  "huella": "775f342282ae5735",
+  "titulo": "Para buscar o insertar valores del siniestro debe existir un registro de amparo"
+ },
+ "R-G5-061": {
+  "huella": "cf6d6a6f26478b78",
+  "titulo": "No se inserta un concepto si el siniestro está reportado doblemente, salvo en consulta"
+ },
+ "R-G5-062": {
+  "huella": "b408ee088ef7b142",
+  "titulo": "Solo la violación de la llave del concepto activa el aviso de información actualizada"
+ },
+ "R-G5-067": {
+  "huella": "62ac0577a381587e",
+  "titulo": "Al consultar un concepto se calculan los valores mensuales y se busca el asegurado"
+ },
+ "R-G5-068": {
+  "huella": "104a0b1c3b1fb8ca",
+  "titulo": "Al limpiar un concepto se revierten sus valores en los acumulados del siniestro"
+ },
+ "R-G5-069": {
+  "huella": "4360894a2b009b9c",
+  "titulo": "Limpiar bloque y duplicar registro o campo no están permitidos en los conceptos"
+ },
+ "R-G6-003": {
+  "huella": "7346fcfbd5d4db8f",
+  "titulo": "Una póliza individual no registra siniestros si su vigencia vence antes de la mora"
+ },
+ "R-G6-004": {
+  "huella": "d2c033b7095e0dbb",
+  "titulo": "No puede existir otro siniestro cercano o doble al registrado"
+ },
+ "R-G6-005": {
+  "huella": "6444169639174b39",
+  "titulo": "El rango de la fecha de mora no puede estar pagado en otro siniestro"
+ },
+ "R-G6-006": {
+  "huella": "4682f15b77a68fa4",
+  "titulo": "No se guarda si la fecha de mora cambió sin confirmarse con Enter"
+ },
+ "R-G6-014": {
+  "huella": "6d8372622ddd31ad",
+  "titulo": "El siniestro se registra como nuevo para telegramas y cartas, ignorando duplicados"
+ },
+ "R-G6-018": {
+  "huella": "32a6ebf0d5436ab8",
+  "titulo": "Los valores del siniestro sin deuda se trasladan a la deuda como constituido o avisado"
+ },
+ "R-G6-019": {
+  "huella": "88432c5ca8542082",
+  "titulo": "Un siniestro sin concepto 01 queda clasificado como de recuperación"
+ },
+ "R-G6-030": {
+  "huella": "f91f87c58a8087cb",
+  "titulo": "Al guardar se insertan deuda, aviso, amparos y valores del siniestro antes de validar la deuda"
+ },
+ "R-G6-031": {
+  "huella": "c319af7746dff822",
+  "titulo": "La deuda es válida si existen la cabecera de arrendamiento y el aviso del siniestro"
+ },
+ "R-G6-032": {
+  "huella": "9cdd90634ac4e555",
+  "titulo": "Se borra la cabecera de deuda vigente huérfana de la solicitud y fecha de mora"
+ },
+ "R-G6-034": {
+  "huella": "2e59eba03bddc4cf",
+  "titulo": "Se confirma si la solicitud con fecha de mora tiene valores de deuda registrados"
+ },
+ "R-G6-041": {
+  "huella": "8b6c61841d573b60",
+  "titulo": "Al salir con cambios se pregunta si guardar y se recalcula la deuda tras confirmar"
+ },
+ "R-G6-042": {
+  "huella": "724ab897cca9ba0f",
+  "titulo": "La autorización por falta de delegación en el ingreso de siniestros está deshabilitada"
+ },
+ "R-G6-043": {
+  "huella": "7063766cad8c24a0",
+  "titulo": "Si no hay deuda tras reconstruirla se informa el error y se limpia la forma"
+ },
+ "RN-011": {
+  "huella": "7b9772608244d9de",
+  "titulo": "Al salir del campo solicitud, esta debe ser válida o se informa y se aborta"
+ },
+ "RN-012": {
+  "huella": "c4a66f470582ea02",
+  "titulo": "Una solicitud con aviso de siniestro para la misma fecha de mora es inválida"
+ },
+ "RN-013": {
+  "huella": "15509e157e62e515",
+  "titulo": "Una deuda vigente sin aviso asociado se borra al validar la solicitud"
+ },
+ "RN-014": {
+  "huella": "5c2b4929570cc674",
+  "titulo": "La solicitud debe haber sido estudiada: sin arrendatario es inválida y se informa"
+ },
+ "RN-015": {
+  "huella": "6db55b5ed73dac05",
+  "titulo": "La póliza debe pertenecer a la sucursal y compañía de la forma y se cargan sus vigencias"
+ },
+ "RN-016": {
+  "huella": "59b9fd0379d7de28",
+  "titulo": "Una póliza individual con vigencia vencida a la fecha de mora no admite siniestros"
+ },
+ "RN-017": {
+  "huella": "dec9d22d4374c494",
+  "titulo": "Una póliza individual con primas sin pagar según el paquete de operación se bloquea"
+ },
+ "RN-018": {
+  "huella": "efaa126db94b84b8",
+  "titulo": "Con póliza de desempleo vigente se marca la solicitud como de desempleo y se informa"
+ },
+ "RN-019": {
+  "huella": "58d2a00ecfa811ca",
+  "titulo": "Con período de carencia en la solicitud se marca la carencia y se informa"
+ },
+ "RN-020-A": {
+  "huella": "99ee98f881067c6d",
+  "titulo": "El arrendatario de referencia es el principal o, si falta, el de tipo I"
+ },
+ "RN-020-B": {
+  "huella": "f8d1318ffa70dd7e",
+  "titulo": "Con arrendatario hallado se consulta la póliza de desempleo; si falla, queda en N"
+ },
+ "RN-021": {
+  "huella": "ba1e476aaa630612",
+  "titulo": "La fecha de aviso no puede ser futura, pero solo se informa y no bloquea"
+ },
+ "RN-022": {
+  "huella": "9275f5e269b75bcd",
+  "titulo": "La fecha de mora no puede ser anterior a 180 días atrás"
+ },
+ "RN-023": {
+  "huella": "4174a43f5695c852",
+  "titulo": "La fecha de mora no puede ser posterior a la fecha de aviso"
+ },
+ "RN-024": {
+  "huella": "4d68404f64b0ae7e",
+  "titulo": "La fecha de mora no puede ser anterior a la fecha de ingreso al seguro"
+ },
+ "RN-025": {
+  "huella": "f2062376d8208505",
+  "titulo": "No puede existir otro aviso con la misma solicitud y fecha de mora"
+ },
+ "RN-026": {
+  "huella": "ee2a4fd05b25ddb1",
+  "titulo": "La fecha de mora debe ser posterior a la del último siniestro con amparo básico"
+ },
+ "RN-027-A": {
+  "huella": "02ffe38486d6e529",
+  "titulo": "El rango de mora no puede estar ya pagado por un siniestro anterior"
+ },
+ "RN-027-B": {
+  "huella": "1c2ce89fff588abc",
+  "titulo": "Solo cuenta el último pago liquidado anterior a la mora que cubra la fecha del siniestro"
+ },
+ "RN-028-A": {
+  "huella": "2916c332a38109b3",
+  "titulo": "Una póliza provisoria no admite siniestro"
+ },
+ "RN-028-B": {
+  "huella": "7e5e0ab157d52dc3",
+  "titulo": "Una póliza anulada no admite siniestro"
+ },
+ "RN-029-A": {
+  "huella": "4ecd8f6325d8dd01",
+  "titulo": "En póliza individual, el mes de cobro no puede ser el de fin de vigencia"
+ },
+ "RN-029-B": {
+  "huella": "81083690b49df71b",
+  "titulo": "En póliza individual, el cobro no puede terminar antes del fin de vigencia"
+ },
+ "RN-030": {
+  "huella": "1d6e0f666f3f0602",
+  "titulo": "Sin fecha de pago calculada se limpian las fechas del aviso y se aborta"
+ },
+ "RN-031": {
+  "huella": "ab8ff38412c57294",
+  "titulo": "No se inserta un aviso fuera de consulta si el siniestro está doblemente reportado"
+ },
+ "RN-032": {
+  "huella": "1198e0d50f9c5800",
+  "titulo": "No se crea un aviso si el valor avisado y el constituido son ambos cero"
+ },
+ "RN-033": {
+  "huella": "388846631758b988",
+  "titulo": "El número de siniestro se asigna por ramo con la numeración de siniestros"
+ },
+ "RN-034": {
+  "huella": "84fa6b3435ce149a",
+  "titulo": "La causa del siniestro toma el valor 01 cuando viene vacía"
+ },
+ "RN-035-A": {
+  "huella": "5e966ac484399d3e",
+  "titulo": "El aviso nuevo inicia con estado 01, estado de pago 00 y cobranza tipo C"
+ },
+ "RN-035-B": {
+  "huella": "04ee8fd81e5daa6b",
+  "titulo": "El aviso nuevo inicia con pagado, gastos y salvamento o recobro en cero"
+ },
+ "RN-036": {
+  "huella": "a3a90ac59a0d4c0f",
+  "titulo": "Se marca aumento de valor asegurado cuando los dos valores existen, difieren y no son cero"
+ },
+ "RN-037-A": {
+  "huella": "43bf28b12488619f",
+  "titulo": "En póliza de desempleo se copia la marca y se consulta el último siniestro de desempleo"
+ },
+ "RN-037-B": {
+  "huella": "30b4b98cf14a35d9",
+  "titulo": "El aviso opera en desempleo solo con carencia cumplida y más de 6 meses del previo"
+ },
+ "RN-038": {
+  "huella": "900d3a2776801d44",
+  "titulo": "Un aviso de siniestro no se borra si tiene amparos asociados"
+ },
+ "RN-039": {
+  "huella": "c7ec2bab4bec3de8",
+  "titulo": "Un amparo no se borra si tiene conceptos de valor asociados"
+ },
+ "RN-040": {
+  "huella": "0eb62b99652117ae",
+  "titulo": "La deuda vigente no se borra si tiene un aviso de siniestro asociado"
+ },
+ "RN-041": {
+  "huella": "2608ec5bb678e0a4",
+  "titulo": "Borrar un aviso lo pasa a estado de siniestro 06 y estado de pago 02, sin eliminarlo"
+ },
+ "RN-042-A": {
+  "huella": "f0618e08c3724de1",
+  "titulo": "Al borrar un aviso de siniestro se verifica su integridad referencial antes de eliminarlo"
+ },
+ "RN-042-B": {
+  "huella": "f37aba60242b87b8",
+  "titulo": "Al borrar una deuda vigente se verifica su integridad referencial antes de eliminarla"
+ },
+ "RN-042-C": {
+  "huella": "7a2f437b596e49e7",
+  "titulo": "No se permite borrar deudas vigentes desde la pantalla"
+ },
+ "RN-043": {
+  "huella": "e22b99da95f178bb",
+  "titulo": "No se anula si hay abonos sin anular en recibos de conceptos de cuenta S o R"
+ },
+ "RN-044": {
+  "huella": "fe93eb90094b08c9",
+  "titulo": "No se anula si ya se pagó a la inmobiliaria por la solicitud y fecha de mora"
+ },
+ "RN-045": {
+  "huella": "1ccd1f2d35f488c3",
+  "titulo": "Un siniestro con estado 02 no se puede anular"
+ },
+ "RN-046": {
+  "huella": "576911aee3fc5796",
+  "titulo": "El botón de anular exige solicitud y fecha de mora cargadas"
+ },
+ "RN-047": {
+  "huella": "129b0fa52c170227",
+  "titulo": "La anulación se propaga en orden y se corta si la deuda o la cobranza no cambian"
+ },
+ "RN-048": {
+  "huella": "bb01728dcb5b2fa0",
+  "titulo": "El botón de anular no consulta el permiso del usuario y depende solo de los permisos cargados"
+ },
+ "RN-051-A": {
+  "huella": "a8e6e7c0b0627935",
+  "titulo": "Con riesgo vigente para la solicitud se abren los arrendatarios vigentes"
+ },
+ "RN-051-B": {
+  "huella": "bef7bb06c36466ec",
+  "titulo": "Sin riesgo vigente se abren los arrendatarios del último retiro"
+ },
+ "RN-052": {
+  "huella": "47f75e180081d1d4",
+  "titulo": "Los arrendatarios retirados mostrados son los de la modificación más reciente"
+ },
+ "RN-053": {
+  "huella": "e71112543da9c709",
+  "titulo": "Los arrendatarios vigentes y retirados son de solo consulta"
+ },
+ "RN-067": {
+  "huella": "74ee2d1f14f8c0ba",
+  "titulo": "No se puede desocupar un inmueble que ya está desocupado"
+ },
+ "RN-068": {
+  "huella": "783be422913f601d",
+  "titulo": "Desocupar un inmueble exige que el usuario tenga permiso sobre la desocupación"
+ },
+ "RN-069": {
+  "huella": "da489c478b0b356c",
+  "titulo": "Los amparos 02, 03, 04 y 05 exigen que el inmueble esté desocupado"
+ },
+ "RN-071": {
+  "huella": "4b3251799ec27935",
+  "titulo": "Solo se consultan las deudas vigentes en estado 01; las anuladas no aparecen"
+ },
+ "RN-072": {
+  "huella": "194b51eb8ab8b2ad",
+  "titulo": "Los avisos de siniestro listados se limitan a estado de pago 00 o 03"
+ },
+ "RN-073": {
+  "huella": "c63f26d9ba92df0f",
+  "titulo": "Sin arrendatario para la solicitud se informa que no fue estudiada y se aborta la carga"
+ },
+ "RN-074": {
+  "huella": "64ea526f361111ad",
+  "titulo": "Si la solicitud tiene cambios de arrendatarios en operación se informa sin bloquear"
+ },
+ "RN-075-A": {
+  "huella": "eadc87c9aebc7e9c",
+  "titulo": "El significado del estado del siniestro se toma del dominio de estados de siniestro"
+ },
+ "RN-075-B": {
+  "huella": "ca281292957d23f5",
+  "titulo": "El significado del estado de pago del siniestro se toma de su dominio de referencia"
+ },
+ "RN-075-C": {
+  "huella": "4fbd1c9eaffa9081",
+  "titulo": "El significado del estado del amparo se toma del dominio de estados de siniestro"
+ },
+ "RN-076": {
+  "huella": "69597630295583c2",
+  "titulo": "El valor de desfase es los días de desfase entre 30 por la suma de canon y cuota asegurados"
+ },
+ "RN-077": {
+  "huella": "53b756f0a3a1fcf5",
+  "titulo": "Los conceptos de recuperación se recalculan solo si cambiaron los días de desfase"
+ },
+ "RN-078-A": {
+  "huella": "c8442ddb36160a32",
+  "titulo": "Registrar manualmente la recuperación exige valor avisado del amparo básico del siniestro"
+ },
+ "RN-078-B": {
+  "huella": "003c274b68237779",
+  "titulo": "El valor de recuperación digitado se registra como concepto RE01 del amparo básico"
+ },
+ "RN-079-A": {
+  "huella": "4a3271be42e9913d",
+  "titulo": "El desfase genera recuperación RE01 para el canon y RE02 para la cuota con estado inicial"
+ },
+ "RN-079-B": {
+  "huella": "2fa6addb674b3cb4",
+  "titulo": "Cada concepto de recuperación se actualiza en los valores del siniestro o se inserta si no existe"
+ },
+ "RN-080": {
+  "huella": "9b6322ac31213c57",
+  "titulo": "Los conceptos de recuperación también se reflejan en los valores de demanda para el recibo de caja"
+ },
+ "RN-081": {
+  "huella": "15b69c06238a8556",
+  "titulo": "Si el amparo no llegó por lista de valores, se valida que exista y se avisa si no"
+ },
+ "RN-082": {
+  "huella": "ce7e9cf761420ec5",
+  "titulo": "Los amparos adicionales 02 a 05 marcan la sesión con adicionales y cambian el cálculo de fechas"
+ },
+ "RN-083": {
+  "huella": "b3ab50b822a89b23",
+  "titulo": "En pólizas sin SIMON se rechaza un concepto de recuperación al validar el concepto"
+ },
+ "RN-084": {
+  "huella": "ffda44e6a1cff056",
+  "titulo": "La póliza de desempleo no admite conceptos de recuperación, salvo si tiene SIMON"
+ },
+ "RN-085": {
+  "huella": "2b681beb3e0dbe45",
+  "titulo": "Con concepto distinto de 01 los valores totales se calculan por el número de periodos"
+ },
+ "RN-086": {
+  "huella": "e6b63feb378ba34a",
+  "titulo": "Cambiar los periodos del canon a un valor distinto de 2 solo informa al usuario"
+ },
+ "RN-087": {
+  "huella": "c56c0514164f4e94",
+  "titulo": "Con un solo periodo y mora tardía, el primer mes se liquida a 30 días y el segundo en cero"
+ },
+ "RN-088": {
+  "huella": "9cf516b4a50422ea",
+  "titulo": "En conceptos con estado de cuenta S la fecha desde debe igualar la fecha de mora"
+ },
+ "RN-089": {
+  "huella": "4dba5629816520ab",
+  "titulo": "En los demás conceptos la fecha desde no puede ser futura"
+ },
+ "RN-090": {
+  "huella": "cb3dfa6ad556150c",
+  "titulo": "En conceptos con estado de cuenta S la fecha hasta no supera la mora más los periodos"
+ },
+ "RN-091-A": {
+  "huella": "a7a5ef0aa1511d65",
+  "titulo": "En los demás conceptos la fecha hasta no puede ser futura"
+ },
+ "RN-091-B": {
+  "huella": "1266e8fa64cc158f",
+  "titulo": "La fecha hasta de un concepto no puede ser anterior a su fecha desde"
+ },
+ "RN-092-A": {
+  "huella": "d9db41e560113eeb",
+  "titulo": "El valor constituido de una recuperación base se vuelve mensual al insertar"
+ },
+ "RN-092-B": {
+  "huella": "1603c463da1163a4",
+  "titulo": "En un aviso de aumento se borra el aumento y queda solo el valor inicial al actualizar"
+ },
+ "RN-100": {
+  "huella": "fd97a514100f5826",
+  "titulo": "Al crear el amparo se heredan ramo, ítem, fecha de mora, siniestro y certificado del aviso"
+ },
+ "RN-101": {
+  "huella": "b2881629298e932a",
+  "titulo": "Sin causa digitada, el amparo toma la causa del aviso de siniestro"
+ },
+ "RN-102-A": {
+  "huella": "3d9074d7002b88e2",
+  "titulo": "Un amparo nuevo nace con valor pagado en cero y estado 02"
+ },
+ "RN-102-B": {
+  "huella": "f03bf210f3571e9d",
+  "titulo": "Al crear el amparo se registra el usuario y la fecha de modificación si falta"
+ },
+ "RN-105-A": {
+  "huella": "9be25b3cebfee7aa",
+  "titulo": "Tras crear el amparo se registra la recuperación con los días y el valor de desfase"
+ },
+ "RN-105-B": {
+  "huella": "de2b29737417c784",
+  "titulo": "Cualquier error tras crear el amparo se muestra como error con prefijo 2"
+ },
+ "RN-107-A": {
+  "huella": "ab5715bd35b79abd",
+  "titulo": "No se borra un amparo que tenga valores de siniestro asociados"
+ },
+ "RN-107-B": {
+  "huella": "3428cd8512073e15",
+  "titulo": "No se borra un amparo que tenga pagos efectuados asociados"
+ },
+ "RN-107-C": {
+  "huella": "e4d080f070a48f38",
+  "titulo": "No se borra un amparo que tenga deudas asociadas"
+ },
+ "RN-107-D": {
+  "huella": "e91c7ec1b19c169c",
+  "titulo": "No se borra un amparo que tenga valores ajustados asociados"
+ },
+ "RN-110": {
+  "huella": "ce05b81686cf4dd7",
+  "titulo": "La carga automática de riesgos y amparo básico no corre si hay amparos adicionales"
+ },
+ "RN-111": {
+  "huella": "bcdae3c82ccedb2c",
+  "titulo": "Con riesgo vigente y mora dentro de la vigencia, se cargan amparo básico y conceptos"
+ },
+ "RN-112": {
+  "huella": "f00328faafcb71b9",
+  "titulo": "Sin amparo básico a la fecha de mora, el aviso es aumento y el siniestro se parte en períodos"
+ },
+ "RN-113-A": {
+  "huella": "fde48116d72739e5",
+  "titulo": "Mora anterior a la vigencia con recibo y mes siguiente vigente: períodos mixtos de vigente y recibos"
+ },
+ "RN-113-B": {
+  "huella": "ee4fe7fb32ccd592",
+  "titulo": "Mora con recibo y mes siguiente fuera del vigente: todos los períodos salen de recibos"
+ },
+ "RN-114": {
+  "huella": "49bb40dc051df66b",
+  "titulo": "Mora anterior sin recibo y mes siguiente vigente se trata como retiro sin cargar el mes de mora"
+ },
+ "RN-115": {
+  "huella": "88b7f477c8f83656",
+  "titulo": "Una solicitud sin riesgo vigente se informa como retirada y se busca su riesgo de recibos"
+ },
+ "RN-116-A": {
+  "huella": "00be4ea8348fd067",
+  "titulo": "La fecha de retiro sale de la novedad 02 del amparo 01 y, si falta, se aborta con error"
+ },
+ "RN-116-B": {
+  "huella": "c19455be627adeed",
+  "titulo": "Un error inesperado al consultar la fecha de retiro se informa de forma genérica y aborta"
+ },
+ "RN-117-A": {
+  "huella": "70f1d51de237b5ef",
+  "titulo": "En el retiro de un solo período, los conceptos se cargan desde recibos a la fecha de mora"
+ },
+ "RN-117-B": {
+  "huella": "04dbb9bd1dc28b78",
+  "titulo": "Un retiro de varios períodos pasa los conceptos a recuperación y calcula el valor de desfase"
+ },
+ "RN-118": {
+  "huella": "bbf23960333fe898",
+  "titulo": "Una solicitud fuera del seguro debe existir en los estudios de solicitudes o se aborta"
+ },
+ "RN-119": {
+  "huella": "732a75585e33e3bf",
+  "titulo": "Una mora anterior al primer período calculado se ajusta al inicio del período si no es mixto"
+ },
+ "RN-120-A": {
+  "huella": "00f223e24808c2f0",
+  "titulo": "El primer período de cada concepto del vigente se calcula con sus fechas, días y valor"
+ },
+ "RN-120-B": {
+  "huella": "18f831adcee32eea",
+  "titulo": "El segundo período de un concepto desde recibos promedia el valor mensual ponderado por períodos"
+ },
+ "RN-121": {
+  "huella": "0ca4158c847743a1",
+  "titulo": "El concepto digitado debe existir para el ramo, o se informa error y se aborta"
+ },
+ "RN-122": {
+  "huella": "41545373f6cac989",
+  "titulo": "Los conceptos de siniestro no permiten editar el valor avisado ni el constituido"
+ },
+ "RN-123": {
+  "huella": "79d93b60b3ff0ed6",
+  "titulo": "Un concepto no puede repetirse en otro aviso de la misma solicitud y fecha de mora"
+ },
+ "RN-125": {
+  "huella": "21e64d445934b2e8",
+  "titulo": "Sin vigente ni recibos en la mora ni en el mes siguiente, se avisa que el seguro no estaba vigente"
+ },
+ "RN-126-A": {
+  "huella": "b06515b14b08ff91",
+  "titulo": "El primer período de un concepto del vigente cuenta 30 días por período si la tarifa es mensual"
+ },
+ "RN-126-B": {
+  "huella": "b374b3745fe73ae9",
+  "titulo": "El segundo período desde recibos en modo mixto cuenta 30 días por período con tarifa mensual"
+ },
+ "RN-127": {
+  "huella": "114384532bb8fc88",
+  "titulo": "En el cambio de mora los períodos se recalculan según la mora si no hay adicionales"
+ },
+ "RN-128-A": {
+  "huella": "364e1dac7c4b1ef1",
+  "titulo": "El máximo indemnizable es de 2 períodos y se recortan salvo solicitudes exceptuadas"
+ },
+ "RN-128-B": {
+  "huella": "2b7fbc2014107cb7",
+  "titulo": "Siniestro fraccionado con vencimiento desde el día 15 del mes siguiente deja 1 o 2 períodos"
+ },
+ "RN-128-C": {
+  "huella": "05ccb5357ac93c16",
+  "titulo": "El recorte del siniestro fraccionado ajusta los valores constituidos y avisados acumulados"
+ },
+ "RN-128-D": {
+  "huella": "ebfca2652f0d0cdf",
+  "titulo": "Siniestro fraccionado con vencimiento antes del día 15 se recorta a 2 períodos según haya aumento"
+ },
+ "RN-128-E": {
+  "huella": "9a3405d254386ced",
+  "titulo": "Siniestro no fraccionado con más de 2 períodos se recorta a 2 y se recalculan fechas y acumulados"
+ },
+ "RN-128-F": {
+  "huella": "57182e66673326c2",
+  "titulo": "El desfase del siniestro no fraccionado con más de 2 períodos no resta períodos ni días adicionales"
+ },
+ "RN-129": {
+  "huella": "cd6166af148d1e53",
+  "titulo": "Las solicitudes de un rango configurado consultadas por un rol específico no se recortan"
+ },
+ "RN-130": {
+  "huella": "397dfc882005e121",
+  "titulo": "El desfase del concepto 01 en siniestro fraccionado se calcula con la mora de hace dos meses"
+ },
+ "RN-131": {
+  "huella": "84994a6d8fe20458",
+  "titulo": "Con mora de hace dos meses o más el período 1 se reubica a esa fecha y se recalculan los períodos"
+ },
+ "RN-132": {
+  "huella": "c843868fd516e44d",
+  "titulo": "Siniestro fraccionado con más de 2 períodos se recorta solo si el período contable es posterior"
+ },
+ "RN-133": {
+  "huella": "0b64f6641bfbab03",
+  "titulo": "Si el período 2 termina en febrero de año bisiesto se suma un día"
+ },
+ "RN-134": {
+  "huella": "4001385b54885ed7",
+  "titulo": "La fecha de aumento del valor asegurado se toma del amparo 01 y cualquier error aborta"
+ },
+ "RN-140": {
+  "huella": "b004f120916ab8fb",
+  "titulo": "En pólizas SIMON el día de la mora debe coincidir con el día de inicio de vigencia"
+ },
+ "RN-141": {
+  "huella": "765a8a64714eab69",
+  "titulo": "Un error al consultar la póliza detiene el guardado"
+ },
+ "RN-146": {
+  "huella": "48f51a899a728e5a",
+  "titulo": "La fecha de aviso del siniestro debe coincidir con la fecha de aviso digitada"
+ },
+ "RN-147": {
+  "huella": "512eceaadf4f9846",
+  "titulo": "En póliza individual la liquidación debe iniciar en la fecha de mora si hay conceptos de cuenta"
+ },
+ "RN-148": {
+  "huella": "1a766d6ff32104b1",
+  "titulo": "Si el canon indemnizado difiere del canon del seguro se registra un ajuste por la diferencia"
+ },
+ "RN-149": {
+  "huella": "a81f91bc2fc342a3",
+  "titulo": "Si la cuota de administración indemnizada difiere de la del seguro se registra un ajuste"
+ },
+ "RN-150": {
+  "huella": "2b08b96242dcacfc",
+  "titulo": "Tras guardar, el aviso debe existir en cabecera y avisos de siniestro para continuar"
+ },
+ "RN-151": {
+  "huella": "c62b5513c3166a66",
+  "titulo": "La deuda debe generarse bien tras validar cuota y concepto; si falla se limpia la forma"
+ },
+ "RN-152": {
+  "huella": "ff0daaead2830136",
+  "titulo": "La solicitud con fecha de mora debe tener al menos un valor de deuda registrado"
+ },
+ "RN-154": {
+  "huella": "8276520a5cf6c8e1",
+  "titulo": "El ajuste de canon o cuota aumenta la deuda de su concepto por el número de períodos"
+ },
+ "RN-155-A": {
+  "huella": "f634157869013e33",
+  "titulo": "El responsable de cobro y el alistamiento se obtienen del aviso de siniestro"
+ },
+ "RN-155-B": {
+  "huella": "3de3f6ea0a3e6045",
+  "titulo": "El responsable de cobro se copia a la ubicación de la carpeta del alistamiento"
+ },
+ "RN-158": {
+  "huella": "d979a984bbcfcf37",
+  "titulo": "El guardado se confirma con un único commit al final y se vuelve al bloque de deuda"
+ },
+ "RN-160": {
+  "huella": "24a53328e49dd439",
+  "titulo": "El vencimiento del límite de cobertura se calcula con el último límite registrado"
+ },
+ "RN-161": {
+  "huella": "81153b6a5a9e665a",
+  "titulo": "Un error o la falta de límite de cobertura deja el vencimiento vacío y no se objeta"
+ },
+ "RN-162": {
+  "huella": "80d9bda7e07a35c6",
+  "titulo": "Se objeta por límite de cobertura si este vence en o antes de la fecha de mora"
+ },
+ "RN-163": {
+  "huella": "8392e261dfc93756",
+  "titulo": "La objeción del siniestro se registra por el paquete de objetar y subsanar"
+ },
+ "RN-164": {
+  "huella": "d484023f74c6da82",
+  "titulo": "Solo las pólizas de tipo C generan reserva"
+ },
+ "RN-165": {
+  "huella": "6664bdc296ee1aa5",
+  "titulo": "La reserva suma el valor asegurado de los conceptos 01 y 02 del siniestro"
+ },
+ "RN-166": {
+  "huella": "f17357b2b8d594be",
+  "titulo": "La reserva solo se registra si el total acumulado es distinto de cero"
+ },
+ "RN-167": {
+  "huella": "27996b80ca111fe0",
+  "titulo": "Si el ingreso de la reserva devuelve mensaje, el siniestro no se crea y se deshace todo"
+ },
+ "RN-171": {
+  "huella": "1045510e13324603",
+  "titulo": "En recuperaciones el valor constituido es el avisado dividido por los periodos"
+ },
+ "RN-172": {
+  "huella": "53baed674552c2eb",
+  "titulo": "Un concepto de siniestro con aumento exige un concepto de recuperación mensual base"
+ },
+ "RN-173-A": {
+  "huella": "03f412e559c33104",
+  "titulo": "Al actualizar, el aumento del siniestro se traslada al concepto de recuperación base"
+ },
+ "RN-173-B": {
+  "huella": "8e35a3cc364fae79",
+  "titulo": "Al insertar, la recuperación mensual base se crea siempre y se guarda su valor mensual"
+ },
+ "RN-174-A": {
+  "huella": "ad09447c32f7eedd",
+  "titulo": "El canon y la cuota se registran como aumentos del siniestro al insertar"
+ },
+ "RN-174-B": {
+  "huella": "68f52c01a75512eb",
+  "titulo": "Tras insertar canon o cuota se envía la liquidación"
+ },
+ "RN-175": {
+  "huella": "462ecb895fb83c24",
+  "titulo": "Dos valores distintos y no nulos marcan el siniestro como aumento y registran sus meses"
+ },
+ "RN-176-A": {
+  "huella": "abe57a91a0b314cd",
+  "titulo": "Si el usuario no paga el aumento, se ajusta el aumento inicial y se elimina el del mes siguiente"
+ },
+ "RN-176-B": {
+  "huella": "f040b624687ab83f",
+  "titulo": "Sin aumento, el aviso de valor solo ajusta el aumento inicial con el menor valor mensual"
+ },
+ "RN-177": {
+  "huella": "5cd6b03d46abd9bf",
+  "titulo": "En recuperación mensual del canon o la cuota se actualiza el valor del aumento si el aviso es normal"
+ },
+ "RN-178": {
+  "huella": "9284df197048d38f",
+  "titulo": "Todo concepto del siniestro debe tener su fila de deuda; si falta, se crea al insertar"
+ },
+ "RN-179": {
+  "huella": "cbf8125921fe9645",
+  "titulo": "Al insertar un siniestro nuevo se registra en siniestros nuevos para generar el pago"
+ },
+ "RN-180": {
+  "huella": "0d7d3bbebd271683",
+  "titulo": "Sin conceptos de canon en el siniestro, el siniestro nuevo se marca como recuperación"
+ },
+ "RN-181": {
+  "huella": "db1e7d3b60f157c3",
+  "titulo": "No se borra un concepto de un siniestro objetado"
+ },
+ "RN-182": {
+  "huella": "b7699e44e695e952",
+  "titulo": "No se borra un concepto que ya está en un recibo de caja en estado I, M o T"
+ },
+ "RN-183-A": {
+  "huella": "7ee539d358f75d43",
+  "titulo": "Al borrar un concepto se eliminan sus aumentos y liquidación y se restan los acumulados"
+ },
+ "RN-200": {
+  "huella": "19df5ee6dc3a52be",
+  "titulo": "El valor de recuperación de cada concepto es los días de desfase entre 30 por su valor asegurado"
+ },
+ "RN-201": {
+  "huella": "4557db959506a120",
+  "titulo": "El concepto asegurado 01 se recupera como RE01 y cualquier otro como RE02"
+ },
+ "RN-202": {
+  "huella": "d142303dbb07328e",
+  "titulo": "La recuperación RE01 del amparo 01 se actualiza si existe y se inserta si no"
+ },
+ "RN-204": {
+  "huella": "c6913912b41d4791",
+  "titulo": "Un aviso sin número de siniestro recibe su consecutivo al registrar la recuperación"
+ },
+ "RN-229": {
+  "huella": "99a77ee3fe508f96",
+  "titulo": "Tras borrar un concepto se elimina el valor base y su liquidación pendiente del periodo"
+ },
+ "RN-232": {
+  "huella": "3019b747290447fe",
+  "titulo": "El siniestro debe existir como aviso por solicitud, siniestro, póliza y ramo"
+ },
+ "RN-234-A": {
+  "huella": "604619e97a31d439",
+  "titulo": "Al anular, el aviso pasa a siniestro en estado 06 y pago en estado 02"
+ },
+ "RN-234-B": {
+  "huella": "8750a1c46a2eec99",
+  "titulo": "Al anular, la deuda vigente queda en estado 04 con usuario y fecha de modificación"
+ },
+ "RN-234-C": {
+  "huella": "060f5e8965c5a649",
+  "titulo": "Al anular, el caso de cobranza pasa a estado 03 con usuario y fecha de modificación"
+ },
+ "RN-234-D": {
+  "huella": "211c3c93e1aa20fb",
+  "titulo": "Al anular, las liquidaciones del siniestro pasan a estado 02 con usuario y fecha"
+ },
+ "RN-235-A": {
+  "huella": "cea4de850c2ffedb",
+  "titulo": "Se verifica si el arrendatario del riesgo de recibos es cliente restringido"
+ },
+ "RN-235-B": {
+  "huella": "f9168ea1f645ffc8",
+  "titulo": "Se verifica si el arrendatario del riesgo vigente es cliente restringido"
+ },
+ "RN-235-C": {
+  "huella": "5509cb7c52e9ba0e",
+  "titulo": "Se verifica si el arrendatario aprobado es cliente restringido antes de la solicitud"
+ },
+ "RN-236": {
+  "huella": "66b191f415b349a5",
+  "titulo": "Con solicitud sin seguro y estudiada la dirección del inmueble es obligatoria"
+ },
+ "RN-237-A": {
+  "huella": "17205ed2e86985a1",
+  "titulo": "Para el arrendatario principal se toma la ciudad principal como código Codazzi"
+ },
+ "RN-237-B": {
+  "huella": "0b72cdfebd89fb68",
+  "titulo": "Para el inquilino se toma la ciudad principal completa como código Codazzi"
+ },
+ "RN-238-A": {
+  "huella": "67a0d68f2dc1950e",
+  "titulo": "El primer arrendatario principal genera la dirección de riesgo de la solicitud"
+ },
+ "RN-238-B": {
+  "huella": "26d29560ded67050",
+  "titulo": "Sin principal, el primer inquilino genera la dirección de riesgo de la solicitud"
+ },
+ "RN-239-A": {
+  "huella": "a3121d78efc94de0",
+  "titulo": "Sin arrendatarios en otras fuentes se toman los registrados en la solicitud"
+ },
+ "RN-239-B": {
+  "huella": "9edd9ccacd954f17",
+  "titulo": "El siniestro no se graba si la deuda queda sin arrendatarios asociados"
+ },
+ "RN-240-A": {
+  "huella": "966aa19f1e5ab1b5",
+  "titulo": "Se pide la solicitud a archivo con riesgo de recibos si hay número de solicitud"
+ },
+ "RN-240-B": {
+  "huella": "cabb31220c95bd03",
+  "titulo": "Se pide la solicitud a archivo con riesgo vigente si hay número de solicitud"
+ },
+ "RN-240-C": {
+  "huella": "e58bdb31fc361a93",
+  "titulo": "Se pide la solicitud a archivo con arrendatarios aprobados sin validar el número"
+ },
+ "RN-250": {
+  "huella": "2579e69106c84ace",
+  "titulo": "Un aviso con un ramo inexistente se rechaza"
+ },
+ "RN-252-A": {
+  "huella": "4b537d8b5eb92372",
+  "titulo": "No se borra el aviso si tiene siniestros Altra asociados"
+ },
+ "RN-252-B": {
+  "huella": "53600bed51d9f3a5",
+  "titulo": "No se borra el aviso si tiene pagos efectuados"
+ },
+ "RN-252-C": {
+  "huella": "2722dbe0038bdfc7",
+  "titulo": "No se borra el aviso si tiene objeciones"
+ },
+ "RN-252-D": {
+  "huella": "61ece35f617476f2",
+  "titulo": "No se borra el aviso si tiene liquidaciones"
+ },
+ "RN-252-E": {
+  "huella": "69819917de962535",
+  "titulo": "No se borra el aviso si tiene contratos por devolver"
+ },
+ "RN-252-F": {
+  "huella": "cf5e9260e14b5e83",
+  "titulo": "No se puede borrar un aviso de siniestro que tiene amparos asociados"
+ },
+ "RN-252-G": {
+  "huella": "929228653f9951cf",
+  "titulo": "No se puede borrar un aviso de siniestro que tiene ajustes asociados"
+ },
+ "RN-254-A": {
+  "huella": "876c4e7e5f23d12a",
+  "titulo": "No se admite un aviso duplicado para el mismo siniestro y ramo"
+ },
+ "RN-254-B": {
+  "huella": "1e10cef67e359885",
+  "titulo": "No se admite un amparo duplicado dentro del aviso"
+ },
+ "RN-254-C": {
+  "huella": "8aef835be449ab8f",
+  "titulo": "Un concepto de valor duplicado en el siniestro marca error en la operación"
+ },
+ "RN-256-A": {
+  "huella": "0b2f7cc17bbdf98b",
+  "titulo": "Una llave duplicada no prevista o una validación de datos muestra el texto del servidor"
+ },
+ "RN-256-B": {
+  "huella": "92f0d22f3a5d5d9b",
+  "titulo": "Los errores definidos por el usuario se muestran con el texto del servidor"
+ },
+ "RN-262-A": {
+  "huella": "76c480e0b2633d0f",
+  "titulo": "Si la causa no existe para el ramo, solo se informa y no se bloquea el aviso"
+ },
+ "RN-262-B": {
+  "huella": "24967e5529753dfe",
+  "titulo": "La causa del siniestro se busca por código y ramo, y se bloquea si no existe"
+ },
+ "RN-263-A": {
+  "huella": "ab03923f93f1e1a3",
+  "titulo": "Los amparos 02 y 03 se rechazan por no estar vigentes para generar siniestro"
+ },
+ "RN-263-B": {
+  "huella": "52966e34d565df6b",
+  "titulo": "Un amparo distinto de 02 y 03 debe existir vigente en el producto o se limpia y se rechaza"
+ },
+ "RN-268": {
+  "huella": "dc3a0e50aed7947b",
+  "titulo": "Al cambiar la fecha de mora se avisa que se va a actualizar, sin bloquear"
+ },
+ "RN-269-A": {
+  "huella": "b8e9fc2dc2acc16f",
+  "titulo": "Al crear una deuda las fechas de desocupación, pago y cartas quedan vacías y sin reportar"
+ },
+ "RN-269-B": {
+  "huella": "c87e99005ba1238c",
+  "titulo": "El alta de una deuda registra el usuario y la fecha del sistema"
+ },
+ "RN-270": {
+  "huella": "5df7c2f009b8bd52",
+  "titulo": "Al volver de otra forma, la solicitud recibida se carga y se limpia antes de consultar"
+ },
+ "RN-NEW-01": {
+  "huella": "dbaa13f314d96fd6",
+  "titulo": "Con arrendatario encontrado se cargan su identificación y nombre como arrendatario principal"
+ },
+ "RN-NEW-02": {
+  "huella": "82b8069a41dee53b",
+  "titulo": "Tras hallar el arrendatario, la persona titular de la póliza se toma de la póliza resuelta"
+ },
+ "RN-NEW-03": {
+  "huella": "2cd7ab3d74d2f118",
+  "titulo": "La causa del siniestro se consulta por causa y ramo; si no existe solo se avisa"
+ },
+ "RN-NEW-04": {
+  "huella": "5eaaba4b0fb8e030",
+  "titulo": "Las fechas de aviso se sincronizan y los avisos siguientes heredan la del primero"
+ },
+ "RN-NEW-05": {
+  "huella": "c9a67dadc521bb21",
+  "titulo": "Los datos de póliza y ramo del aviso de siniestro se copian a la deuda"
+ },
+ "RN-NEW-06": {
+  "huella": "46756f77fa9608d7",
+  "titulo": "La fecha y el periodo de pago del siniestro se recalculan y se aborta si falla o queda vacía"
+ },
+ "RN-NEW-07": {
+  "huella": "d54208a8f87ea084",
+  "titulo": "El amparo de un siniestro debe existir en los amparos del producto o se aborta la carga"
+ },
+ "RN-NEW-08": {
+  "huella": "435c3c1b55efb520",
+  "titulo": "El tipo de tarifa del amparo se consulta y, si no existe, se asume único con aviso"
+ },
+ "RN-NEW-09": {
+  "huella": "ae34ca2c30f7d04c",
+  "titulo": "El valor mensual avisado y constituido es el total dividido entre los periodos"
+ },
+ "RN-NEW-10": {
+  "huella": "350e0cdab22daa8b",
+  "titulo": "En conceptos de recuperación el valor constituido se muestra sin dividir por periodos"
+ },
+ "RN-NEW-100": {
+  "huella": "02caa95907a7adce",
+  "titulo": "Si tras reconstruir la deuda no quedan valores registrados, la actualización falla"
+ },
+ "RN-NEW-101": {
+  "huella": "3ddea851ddd8ecc0",
+  "titulo": "El valor del siniestro y el del seguro se obtienen por solicitud, mora y concepto"
+ },
+ "RN-NEW-102": {
+  "huella": "0ae5d3e92885236e",
+  "titulo": "Antes de generar la deuda se validan las reglas de cuota en liquidación"
+ },
+ "RN-NEW-103": {
+  "huella": "7eb2aab0cf4720e9",
+  "titulo": "Los periodos de un concepto de valor deben ser mayores que cero"
+ },
+ "RN-NEW-104": {
+  "huella": "5d850b10c38aec1d",
+  "titulo": "Un siniestro debe conservar al menos un concepto de valor o se rechaza y se borra la deuda"
+ },
+ "RN-NEW-11": {
+  "huella": "e0f9cc9c810d0921",
+  "titulo": "Al consultar el valor del siniestro se completa el nombre del asegurado"
+ },
+ "RN-NEW-12": {
+  "huella": "5798079a2b3a9515",
+  "titulo": "El nombre del arrendatario se obtiene del módulo de terceros por número y tipo de documento"
+ },
+ "RN-NEW-13": {
+  "huella": "446db982111f912a",
+  "titulo": "Los totales de avisos se recalculan por solicitud y fecha de mora, con aviso si no son exactos"
+ },
+ "RN-NEW-14": {
+  "huella": "943a53f972324d6e",
+  "titulo": "Con solicitud válida y arrendatario hallado se resuelve la póliza, clase, ramo y póliza SIMON"
+ },
+ "RN-NEW-15": {
+  "huella": "4d8426bfb1083cae",
+  "titulo": "Cualquier falla al consultar el pago de la póliza individual bloquea la operación"
+ },
+ "RN-NEW-16": {
+  "huella": "d75282482960f9dd",
+  "titulo": "Si se halla la póliza, se toman de ella la persona, la clase y el ramo del siniestro"
+ },
+ "RN-NEW-17": {
+  "huella": "e07d84e8c7a07b11",
+  "titulo": "Sin póliza hallada, se obtiene de la solicitud con clase y ramo de configuración"
+ },
+ "RN-NEW-18": {
+  "huella": "8529e82ef8ffbda1",
+  "titulo": "Si la solicitud ya tiene documentos de siniestro, se informa que el contrato fue aprobado"
+ },
+ "RN-NEW-19": {
+  "huella": "14b92f86ac7b40c6",
+  "titulo": "Un error inesperado al validar la solicitud se informa con su detalle y aborta"
+ },
+ "RN-NEW-20": {
+  "huella": "48b3d54fd543893c",
+  "titulo": "Al validar la fecha de aviso en alta se verifica que no haya siniestro anterior"
+ },
+ "RN-NEW-21": {
+  "huella": "267c6df594eb5656",
+  "titulo": "Si hay un siniestro objetado con pago objetado, se informa la fecha de aviso máxima"
+ },
+ "RN-NEW-22": {
+  "huella": "995a05d136cab6f1",
+  "titulo": "La fecha de pago y el período se calculan según la póliza; si falla, se aborta"
+ },
+ "RN-NEW-23": {
+  "huella": "4030e3b304e0b36a",
+  "titulo": "Sin amparos adicionales, el rango de cobro va del mes anterior al fin del mes de aviso"
+ },
+ "RN-NEW-24": {
+  "huella": "d28a1772f6a55862",
+  "titulo": "Con amparos adicionales, la fecha de mora es la de aviso y se pasa al amparo"
+ },
+ "RN-NEW-25": {
+  "huella": "b8cd92cc75ae7916",
+  "titulo": "Sin póliza en el siniestro, se toma de la solicitud y se avisa si no existe"
+ },
+ "RN-NEW-26": {
+  "huella": "bd05e59e2a268bff",
+  "titulo": "En un aviso nuevo, al salir de la fecha de aviso se buscan los riesgos vigentes"
+ },
+ "RN-NEW-27": {
+  "huella": "d6fee9630f8ae7a6",
+  "titulo": "Si tras una cesión la póliza de riesgos vigentes difiere, se reemplaza la póliza"
+ },
+ "RN-NEW-28": {
+  "huella": "b3c61063f5770db9",
+  "titulo": "La póliza SIMON del siniestro se obtiene de la póliza resuelta"
+ },
+ "RN-NEW-29": {
+  "huella": "891bb71ad57b190a",
+  "titulo": "Un error al consultar si la póliza es provisoria bloquea el aviso"
+ },
+ "RN-NEW-30": {
+  "huella": "1b1439720fc8c7da",
+  "titulo": "Se guarda la fecha de mora previa para detectar si luego cambia"
+ },
+ "RN-NEW-31": {
+  "huella": "2500d682c920e457",
+  "titulo": "Al salir de la fecha de mora en un aviso nuevo se buscan los riesgos vigentes"
+ },
+ "RN-NEW-32": {
+  "huella": "3585f3c2444ba401",
+  "titulo": "Si cambia la fecha de mora de un registro existente se recalculan los riesgos vigentes"
+ },
+ "RN-NEW-33": {
+  "huella": "ea5dbe937db5a487",
+  "titulo": "Se informa si ya existe un siniestro con la misma fecha de mora y no es recuperación"
+ },
+ "RN-NEW-34": {
+  "huella": "40a0a107358b0ebc",
+  "titulo": "Un concepto de recuperación no puede ingresarse con valor avisado en cero"
+ },
+ "RN-NEW-35": {
+  "huella": "9574461bc859e7a0",
+  "titulo": "Se marca doble reporte si el mes anterior tiene aviso vigente con más de un período"
+ },
+ "RN-NEW-36": {
+  "huella": "94e6c8920df6f6f7",
+  "titulo": "Se marca doble reporte si una liquidación pagada de otra mora cubre la fecha de mora"
+ },
+ "RN-NEW-37": {
+  "huella": "c86a7cc3ab5e8090",
+  "titulo": "Al guardar la deuda se inserta con estado inicial 01 y se bloquea el doble reporte"
+ },
+ "RN-NEW-38": {
+  "huella": "a4340e0f3985ae85",
+  "titulo": "Al cambiar la fecha de mora se actualiza solo esa fecha en la deuda vigente"
+ },
+ "RN-NEW-41": {
+  "huella": "7da392b7a170ca44",
+  "titulo": "El aviso hereda la solicitud, la fecha de mora y la fecha de aviso de la deuda"
+ },
+ "RN-NEW-42": {
+  "huella": "acdfe938a52f78d1",
+  "titulo": "El aviso hereda número, clase y ramo de la póliza de la deuda cuando esta la tiene"
+ },
+ "RN-NEW-43": {
+  "huella": "2308fd2056f05026",
+  "titulo": "El certificado del aviso se obtiene buscando por póliza, clase y ramo"
+ },
+ "RN-NEW-44": {
+  "huella": "a862fc6f818ddd34",
+  "titulo": "El alta del aviso registra usuario y fecha del sistema, sin fecha de último pago"
+ },
+ "RN-NEW-45": {
+  "huella": "c03b4cf6f6e32030",
+  "titulo": "Al crear el aviso el tipo e identificación del cobrador quedan vacíos"
+ },
+ "RN-NEW-46": {
+  "huella": "3ee59d9b739bcdf2",
+  "titulo": "Un error al crear el aviso se informa con prefijo y cancela el guardado"
+ },
+ "RN-NEW-47": {
+  "huella": "5c46b32fc0dfa440",
+  "titulo": "Cualquier error al consultar los pagos del inquilino detiene la anulación"
+ },
+ "RN-NEW-48": {
+  "huella": "d549a399860f0777",
+  "titulo": "Un error al consultar pagos a la inmobiliaria detiene la anulación"
+ },
+ "RN-NEW-49": {
+  "huella": "28e0ac60eb7fd1ea",
+  "titulo": "Al anular el siniestro se confirma de inmediato el cambio y solo se informa el éxito"
+ },
+ "RN-NEW-50": {
+  "huella": "c9687a56f51ba58d",
+  "titulo": "Al insertar un aviso se guardan los arrendatarios y un fallo detiene el guardado"
+ },
+ "RN-NEW-51": {
+  "huella": "3b4c5e8a9df1a9ed",
+  "titulo": "Al guardar un aviso nuevo se inserta el siniestro con sus valores y fechas de captura"
+ },
+ "RN-NEW-52": {
+  "huella": "42b3775cb3ada81e",
+  "titulo": "Un aviso registrado solo permite modificar causa, valores y fechas, no póliza ni ramo"
+ },
+ "RN-NEW-53": {
+  "huella": "0d133f23ef7256ac",
+  "titulo": "Al entrar a la dirección se carga la dirección de estudio de la solicitud"
+ },
+ "RN-NEW-54": {
+  "huella": "b39d9037e612fb8d",
+  "titulo": "Los errores al hallar la solicitud del arrendatario se informan según la fuente"
+ },
+ "RN-NEW-55": {
+  "huella": "44ac9f236988a917",
+  "titulo": "Cada arrendatario obtenido se asocia a la deuda con sus datos de póliza"
+ },
+ "RN-NEW-56": {
+  "huella": "d5752e51555cfe46",
+  "titulo": "Los arrendatarios se buscan por prioridad: riesgo vigente, recibos, aprobados y registrados"
+ },
+ "RN-NEW-57": {
+  "huella": "e2b2df6a0fffbbba",
+  "titulo": "La solicitud del arrendatario se busca según sea o no la principal del siniestro"
+ },
+ "RN-NEW-59": {
+  "huella": "57f3793b7bbd7de8",
+  "titulo": "Al guardar un amparo nuevo se insertan clave, causa, valores, estado y auditoría"
+ },
+ "RN-NEW-60": {
+  "huella": "942fdefd1bd4b593",
+  "titulo": "Al actualizar un amparo solo cambian el valor avisado, el constituido y el estado"
+ },
+ "RN-NEW-61": {
+  "huella": "b543d29f28b9ff76",
+  "titulo": "El borrado de un amparo queda restringido por sus conceptos y registros hijos"
+ },
+ "RN-NEW-62": {
+  "huella": "c55172d4c7b9a254",
+  "titulo": "Al iniciar la carga automática se reinician las banderas y los acumulados del aviso"
+ },
+ "RN-NEW-63": {
+  "huella": "de51081c681dae42",
+  "titulo": "Sin recibo en la mora ni vigente el mes siguiente, se cargan recibos de ese mes"
+ },
+ "RN-NEW-64": {
+  "huella": "2aed699a1725088b",
+  "titulo": "Si ni la mora ni el mes siguiente tienen riesgo o recibo, se valida el estudio"
+ },
+ "RN-NEW-65": {
+  "huella": "2e664bf3ee9affc7",
+  "titulo": "Solicitud estudiada fuera del seguro: exige la dirección del inmueble y toma póliza del estudio"
+ },
+ "RN-NEW-66": {
+  "huella": "0c036c8e2481a500",
+  "titulo": "Terminada la carga, se valida el registro del siniestro, incluso con amparos adicionales"
+ },
+ "RN-NEW-67": {
+  "huella": "9f2b67873c0f40e3",
+  "titulo": "El amparo básico del riesgo vigente se carga con sus valores asegurados multiplicados por períodos"
+ },
+ "RN-NEW-68": {
+  "huella": "0e11b4572c0e90b8",
+  "titulo": "El aviso cargado del vigente toma causa 01, la fecha de aviso y el amparo en estado 02"
+ },
+ "RN-NEW-69": {
+  "huella": "18dc2ea6526ba9d2",
+  "titulo": "Cada concepto del amparo básico vigente se carga con su valor avisado y constituido por período"
+ },
+ "RN-NEW-70": {
+  "huella": "0461c72bbdc8c0d4",
+  "titulo": "Los valores del amparo básico de recibos se suman a lo cargado del vigente en modo mixto"
+ },
+ "RN-NEW-71": {
+  "huella": "2296b71935da6e2b",
+  "titulo": "En recuperación se usa el concepto de recuperación y el valor constituido queda en cero"
+ },
+ "RN-NEW-72": {
+  "huella": "25ee5802614784f3",
+  "titulo": "Al recalcular un concepto con mora dentro de la vigencia, los períodos dependen de la tarifa mensual"
+ },
+ "RN-NEW-73": {
+  "huella": "67b40a11ec252700",
+  "titulo": "Al recalcular un concepto con mora anterior y recibo, se combinan vigente y recibos según tarifa"
+ },
+ "RN-NEW-74": {
+  "huella": "bd04b95799b0499b",
+  "titulo": "Mora anterior sin recibo: con tarifa distinta de mensual el concepto puede no recalcularse"
+ },
+ "RN-NEW-75": {
+  "huella": "df5393b0c5ff0f7a",
+  "titulo": "Sin riesgo vigente, el concepto se carga de los recibos si hay recibo a la fecha de mora"
+ },
+ "RN-NEW-76": {
+  "huella": "87073e14c3d38378",
+  "titulo": "Cambio de mora sin amparo básico vigente carga períodos desde el mes siguiente a la mora"
+ },
+ "RN-NEW-77": {
+  "huella": "5363e955445df09c",
+  "titulo": "Mora anterior a la vigencia actual carga el vigente y mueve la mora al inicio de vigencia"
+ },
+ "RN-NEW-78": {
+  "huella": "838f3d4a961fcc8d",
+  "titulo": "Sin riesgo vigente, con recibo a la fecha de mora se marca retiro, y sin recibo se busca el estudio"
+ },
+ "RN-NEW-79": {
+  "huella": "00b8950112bf38ab",
+  "titulo": "Los subprocedimientos del cambio de mora difieren en retiro, orden de conceptos y acumulados"
+ },
+ "RN-NEW-80": {
+  "huella": "f4e26bcef8621025",
+  "titulo": "El número de períodos son los meses de 30 días entre la mora y el cierre del período contable"
+ },
+ "RN-NEW-81": {
+  "huella": "1af8c46bc83897b7",
+  "titulo": "Un error al consultar el período contable se informa y aborta el cálculo de períodos"
+ },
+ "RN-NEW-82": {
+  "huella": "509d976f86523a38",
+  "titulo": "En pólizas individuales la vigencia se consulta en SIMON a la fecha de mora"
+ },
+ "RN-NEW-83": {
+  "huella": "60fd09e02cee4a68",
+  "titulo": "En póliza individual con mora tras el inicio de vigencia el siniestro se recorta a un período"
+ },
+ "RN-NEW-84": {
+  "huella": "790b7544983c2790",
+  "titulo": "Tras registrar la recuperación RE01 se ajustan los acumulados avisados según el cambio de valor"
+ },
+ "RN-NEW-85": {
+  "huella": "fc7b6c5ea0ba005e",
+  "titulo": "El cálculo del desfase suma los valores a los acumulados avisados sin restar el previo"
+ },
+ "RN-NEW-86": {
+  "huella": "36ac0208b5df7b6f",
+  "titulo": "Con valor de desfase distinto de cero en la deuda se calcula el desfase"
+ },
+ "RN-NEW-87": {
+  "huella": "8599c90b1bc28e06",
+  "titulo": "Los días y el valor de desfase modificados se guardan en la deuda vigente"
+ },
+ "RN-NEW-88": {
+  "huella": "2ecd4a559c56ef0d",
+  "titulo": "Al validar el concepto se describe y, en captura manual, se buscan y validan sus datos"
+ },
+ "RN-NEW-89": {
+  "huella": "f1e109043f18c2c4",
+  "titulo": "En captura manual el concepto actualiza los valores acumulados del amparo y siniestro"
+ },
+ "RN-NEW-90": {
+  "huella": "423f7fb5b0e28690",
+  "titulo": "Los conceptos elegibles dependen del ramo, el amparo y el estado de cuenta"
+ },
+ "RN-NEW-91": {
+  "huella": "4955517e94e86e8d",
+  "titulo": "Un cambio de valor avisado envía a liquidación según sea aviso de aumento o no"
+ },
+ "RN-NEW-92": {
+  "huella": "3ab735271bf30ef4",
+  "titulo": "Al insertar un concepto se asignan por defecto las claves del amparo, la liquidación y el estado"
+ },
+ "RN-NEW-93": {
+  "huella": "76246e6576d6392a",
+  "titulo": "Al guardar, el concepto de valor del siniestro se inserta, actualiza o borra en su tabla"
+ },
+ "RN-NEW-94": {
+  "huella": "a3bd45792f8d4bdc",
+  "titulo": "Al guardar, se actualizan los totales y periodos del concepto editado"
+ },
+ "RN-NEW-95": {
+  "huella": "a84e96c143674c6f",
+  "titulo": "Al guardar, se borra la fila del concepto eliminado del siniestro"
+ },
+ "RN-NEW-96": {
+  "huella": "e94a63e2c442028f",
+  "titulo": "Al actualizar la deuda se borran los conceptos sin recibo y se suma lo ya pagado"
+ },
+ "RN-NEW-97": {
+  "huella": "63be61ff73e9a400",
+  "titulo": "El valor de deuda por concepto toma el menor entre avisado y constituido según el amparo"
+ },
+ "RN-NEW-98": {
+  "huella": "7d873ca5ae6137c1",
+  "titulo": "Lo ya pagado o afianzado se reparte entre los conceptos hasta el valor de cada uno"
+ },
+ "RN-NEW-99": {
+  "huella": "9ea7114524eb5d00",
+  "titulo": "La deuda de cada concepto con valor positivo se suma si existe o se inserta si no"
+ }
+}

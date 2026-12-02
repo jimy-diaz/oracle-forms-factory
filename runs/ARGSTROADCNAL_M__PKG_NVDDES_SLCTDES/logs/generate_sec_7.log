@@ -1,0 +1,34 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Generé la sección 7 en `output\parts\sec_7.sql`, con los cuatro procedimientos públicos: `PRC_AMPLIACION_CANON`, `PRC_TRASLADO`, `PRC_EJECUTAR_NOVEDAD` y `PRC_CONSULTAR_INMOBILIARIA`. No lo compilé ni lo ejecuté, y verifiqué por lectura que cada procedimiento cierra con su `END`.
+
+- **Fachadas AC y TS:** `PRC_AMPLIACION_CANON` y `PRC_TRASLADO` llaman a `PRC_EJECUTAR_BLINDADO` con `'AC'` o `'TS'`. Si hay una excepción, hacen `ROLLBACK` y devuelven 9999 (RN-NEW-59).
+- **`PRC_EJECUTAR_NOVEDAD`:**
+  - Enruta por `TIPO_NOVEDAD`. Un valor distinto de AC o TS, o nulo, devuelve 1012 con RN-NEW-08.
+  - Una excepción hace `ROLLBACK` y devuelve 9999.
+  - Al final pasa los campos de `T_RESULTADO` a los 11 parámetros OUT.
+- **`PRC_CONSULTAR_INMOBILIARIA`:**
+  - Es de solo lectura, sin `COMMIT` ni `ROLLBACK`.
+  - Llama a `PRC_VALIDAR_POLIZA_INMOBILIARIA` y luego a `PRC_OBTENER_NOMBRE_INMOBILIARIA`.
+  - En éxito devuelve 0 con "Consulta ejecutada correctamente.".
+  - Cualquier excepción devuelve 9999 con "Error interno consultando la inmobiliaria.".
+
+Dos supuestos sobre otras secciones:
+- `T_TOMADOR` no está en `sec_1.sql` ni en la `.pks`, así que la declaro como variable y asumo que la sección 2 define ese tipo.
+- Asumo que `PRC_VALIDAR_POLIZA_INMOBILIARIA` deja `P_RES.CODIGO` en 0 si todo va bien. Por eso inicializo `V_RES.CODIGO := C_OK` antes de llamarlo.
+
+Las rutinas de las demás secciones las usé solo con las firmas del brief.

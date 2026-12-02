@@ -1,0 +1,72 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí 74 reglas para F13 y F14 en `rules_raw_forma_g1.json`, con ids de `R-G1-001` a `R-G1-074`. No pude ejecutar un validador de JSON. Solo comprobé con una búsqueda que no hay comillas dobles ni barras invertidas sueltas dentro de los textos.
+
+**Cobertura del catálogo**
+- Todas las filas de `catalogo_grupo_1.md` están en algún `doc_rn`: RN-093 a RN-099 y RN-205 a RN-229.
+- RN-229 va solo con F14, porque la parte F11 es de otra llamada.
+- Las reglas que el código tiene y el catálogo no (por ejemplo la llamada a `PRC_VALIDA_MANUAL`, el borrado de `AMNTOS_SNSTROS` y el desde/hasta de F13) llevan `doc_rn: null` y `en_catalogo_doc: false`.
+
+**Persistencia implícita**
+- Hay una sola regla (`R-G1-039`), para el UPDATE de `VLRES_SNSTROS` sobre `VSN_VLOR_AVSDO` y `VSN_VLOR_CNSTTDO`. Va con `confianza: "media"`.
+- Las demás tablas que tocan F13 y F14 se escriben por código explícito, no por el commit del bloque. Esas son `AMNTOS_SNSTROS`, `VLRES_DDAS`, `VLRES_LQDCION`, `LQDCNES_DTLLE` y `LQDCNES`. Cada una quedó como regla de persistencia propia.
+
+**Dónde gana el código sobre el catálogo o el documento**
+- RN-227 dice que `PR_CAMBIA_LIQUIDACION` borra solo liquidaciones pendientes. El código no filtra por estado ni por tipo en el `DELETE` de `LQDCNES_DTLLE` (`R-G1-064`).
+- RN-222 solo existe en `PR_ENVIA_LIQUIDACION`. En `PR_CAMBIA_LIQUIDACION` un valor neto ≤ 0 no genera liquidación ni mensaje (`R-G1-054`).
+- RN-223 y RN-224 tampoco existen en `PR_CAMBIA_LIQUIDACION`.
+
+**Reglas con `vigente: false`**
+- `R-G1-007`: ramas inalcanzables de `DRV_VLOR_AVSDO`.
+- `R-G1-038`: `TRAER_ULTIMO_AUMENTO`, sin invocadores activos (H-04).
+- `R-G1-062`: validación de fecha desde menor a la mora, comentada en `PR_ENVIA_LIQUIDACION`.
+
+**Vigentes pero defectuosas, tal como están en el código**
+- `R-G1-013`: mensaje de depuración activo con raise TRUE (H-02).
+- `R-G1-035`: `VALIDA_CNCPTO_SIN` nunca inserta (H-06).
+
+**Citas de línea**
+- Las citas `fuente` usan el rango de línea de la unidad completa en el `.fmt`.
+- Las excepciones, con línea calculada desde el pack, son las llamadas desde `VSN` `POST-UPDATE` y `POST-INSERT` y desde `KEY-COMMIT`. También lo es la de `KEY-DELREC` (`R-G1-069`).
+- La cita de `TRAER_ULTIMO_AUMENTO` es solo `fmt:L13917`, porque su archivo no está en el pack y no conocí su línea final.

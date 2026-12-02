@@ -1,0 +1,54 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Verifico que no queden los cinco procedimientos sobrantes y que los bloques cierren bien.
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Corregí `sec_5.sql`. Los cinco procedimientos sobrantes ya no existen: la búsqueda no encuentra sus nombres en el archivo. No compilé el SQL ni cargué el archivo en la base. Tampoco releí el archivo completo para comprobar cada `END`. Solo verifiqué que los nombres sobrantes ya no aparezcan y que cada reemplazo conserva su `BEGIN ... EXCEPTION ... END`.
+
+Cada lógica quedó dentro del procedimiento del diseño que la usaba:
+
+- **`PRC_INSERTAR_FILA`:** ahora es un bucle de dos pasadas en `PRC_GRABAR_NOVEDAD_CAMBIO_VALOR`. La primera pasada graba la fila de la póliza actual si el valor cambió. La segunda graba la fila de la póliza destino (cesión) o de la actual (retiro y cambio de inmueble). Hay un solo `INSERT`, con lista de columnas.
+- **`PRC_PROCESAR_CONCEPTO`:** su cuerpo pasó al bucle de `PRC_PERSISTIR_VALORES_CAMBIO`, dentro del `IF` de "valor actual distinto del nuevo".
+- **`FUN_ULTIMO_LIMITE` y `PRC_INSERTAR_LIMITE`:** en `PRC_COPIAR_LIMITES_CESION`, un bucle con los tipos `'I'` y `'C'` en ese orden. Para cada tipo lee el último límite, o 0 si no hay, y lo inserta con la póliza destino.
+- **`PRC_INGRESAR_AMPARO`:** en `PRC_INGRESAR_ADICIONALES_CESION`, dentro del bucle de amparos adicionales. La búsqueda de la fecha de ingreso original ahora tiene su propio bloque `NO_DATA_FOUND`. Si falla, el procedimiento asigna `C_ERR_FECHA_INGRESO_AMPARO_NO_ENCONTRADA`, sale del bucle de valores y restaura al final la póliza, el amparo y la fecha originales.
+
+`PRC_INGRESAR_ADICIONALES_CESION` quedó más largo que las ~60 líneas de las convenciones. No lo partí porque no se pueden crear procedimientos fuera del diseño.

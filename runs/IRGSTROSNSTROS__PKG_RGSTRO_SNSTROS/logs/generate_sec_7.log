@@ -1,0 +1,27 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+El brief se truncó antes de las firmas de las secciones 4 a 6. Leo el resto.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la sección 7 en `output\parts\sec_7.sql`. Los cuatro procedimientos públicos están definidos y cerrados con su `END`. No la compilé.
+
+- **`PRC_CONSULTAR_SOLICITUD`:** corre las cinco llamadas en orden y se detiene en el primer resultado distinto de OK. Devuelve `V_CTX.CONSULTA` con las advertencias del contexto. No escribe ni hace `COMMIT`.
+- **`PRC_REGISTRAR_SINIESTRO` (RN-158):** llama a `PRC_ORQ_REGISTRAR`. Si el resultado es OK, hace `COMMIT` solo con `P_CONFIRMAR` en TRUE. Si falla o lanza una excepción, hace `ROLLBACK` solo con `P_CONFIRMAR` en TRUE. `P_SALIDA` se llena únicamente cuando el resultado es OK.
+- **`PRC_ANULAR_SINIESTRO` (RN-NEW-49):** igual que el registro. Al terminar bien devuelve 'El siniestro ha sido anulado'.
+- **`PRC_BORRAR_CONCEPTO`:** igual que la anulación. El mensaje de éxito 'Concepto borrado' lo puse yo, porque el brief no define uno.
+
+Las excepciones se capturan con `WHEN OTHERS` y se pasan a `PRC_MAPEAR_EXCEPCION`, como pide la convención para la capa pública. En el cuerpo omití los `DEFAULT TRUE` de `P_CONFIRMAR`, porque ya están en la especificación.
+
+El brief se truncó antes de la lista completa de reglas y del código fuente de la forma. Asumí que las secciones 3 a 6 llenan `CTX.CONSULTA` y `CTX.SALIDA` y que no dejan códigos 5xxx en `P_RES`, porque cualquier código distinto de OK aquí provoca `ROLLBACK`.

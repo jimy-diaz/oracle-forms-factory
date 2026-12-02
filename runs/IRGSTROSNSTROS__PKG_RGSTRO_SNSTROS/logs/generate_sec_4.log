@@ -1,0 +1,69 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Escribí la sección 4 en `output\parts\sec_4.sql` con los 20 procedimientos del brief. No pude compilarla: no revisé nombres de objetos ni sintaxis contra la base. Solo comprobé que el marcador temporal de escritura ya no está. No releí el archivo completo para verificar los `END`, solo las primeras líneas.
+
+Están en orden de dependencia, y cada uno lleva su bloque de comentario con las etiquetas `RN-xx`, `Origen:` y `@param`. Usé solo los nombres de tablas y columnas del bloque "Base de datos real". No modifiqué `sec_1.sql` ni la especificación, y no agregué campos a `T_CONTEXTO`.
+
+Supuestos que conviene confirmar:
+- **Parámetros de los cargadores:** `PRC_CARGAR_PERIODO_*` reciben los periodos en `P_CTX.PERIODOS` y la fecha en `P_CTX.FCHA_DSDE_PERIODO1`. Quien los invoca guarda y restaura `PERIODOS`. El amparo básico encontrado se marca con `AMS_TPO_AMPRO = 'B'`. Las variantes del cambio de mora se activan con `CAMBIO_MORA = 'S'`.
+- **Cálculo de periodos:** asumí que `PRC_CARGAR_PERIODO_CONTABLE` (sección 2) calcula `PERIODOS` y `PRDO` desde `P_CTX.FCHA_MRA`. Cambio temporalmente `FCHA_MRA` para calcular sobre otras fechas. Quedó marcado `-- PENDIENTE:` en el código.
+- **Selector de origen:** `PRC_CALCULAR_PERIODOS_CONCEPTO_UNICO` toma el origen del campo `ORIGEN` del concepto: `'V'` para vigente y `'R'` para recibos.
+- **Sin aumento:** en la regla RN-128-C (`PRC_AJUSTAR_ACUMULADOS_RECORTE`) traté `SNA_DSCRPCION_ESTDO` nulo como "sin aumento".
+- **SIMON:** `SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR` está sin verificar (D-10), con `-- PENDIENTE:`. Para la vigencia final uso `SIMON_FCHA_HSTA`, que corrige el hallazgo de la forma.
+- **Cliente restringido:** el código de módulo de `PK_TERCEROS.CLIENTE_RESTRINGIDO` no existe en `T_ENTRADA` ni en las constantes. Va nulo con `-- PENDIENTE:`.
+- **Retiro:** `PRC_RESOLVER_CARGA_RETIRO` compara con el concepto `'01'` como la forma, aunque tras la carga de recuperación el concepto ya no es ese. Lo dejé anotado como hallazgo en el código.
+- **Desfase del cierre:** el diseño asigna el desfase RN-130 y la reubicación RN-131 solo a `PRC_RECORTAR_FRACCIONADO_ANTERIOR`. La forma también los repetía en el cierre. Seguí el diseño.
+- **Fecha de comparación:** en RN-130/131 acoto el día a fin de mes para evitar un error de fecha inválida.

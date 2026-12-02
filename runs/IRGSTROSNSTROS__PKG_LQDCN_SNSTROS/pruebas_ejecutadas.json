@@ -1,0 +1,9 @@
+[
+ {
+  "caso": "TC-OP-PRC_VALIDAR_EDICION_CONCEPTO",
+  "esperado": 0,
+  "obtenido": 0,
+  "mensaje": null,
+  "resultado": "OK"
+ }
+]

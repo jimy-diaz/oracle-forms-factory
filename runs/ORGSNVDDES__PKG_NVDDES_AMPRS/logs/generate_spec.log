@@ -1,0 +1,25 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí la especificación en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\output\PKG_NVDDES_AMPRS.pks`.
+
+No la compilé. La verificación fue una búsqueda de texto. Esa búsqueda solo listó las firmas hasta `PRC_MODIFICAR_DATOS` y no mostró la línea de cierre `END`, así que no pude confirmar que estén las 14 firmas. Releí el archivo solo parcialmente.
+
+Contiene:
+- **Constantes:** las `C_CNF_*`, las `C_NOV_*` y los códigos de resultado `C_OK`, `C_ERR_*` y `C_NTF_*`, con el HTTP sugerido en cada comentario.
+- **Tipos públicos:** `T_RESULTADO`, `T_VALOR_CONCEPTO`, `T_LISTA_VALORES`, `T_SOLICITUD_INFO` y `T_ENTRADA`, declarados en ese orden.
+- **Firmas:** las 14 operaciones públicas. `PRC_REINGRESAR_SEGURO` y `PRC_RELIQUIDAR_TASA` documentan que ignoran `P_CONFIRMAR`.
+
+El brief no define tamaños para `ESTADO` ni `REGLA` de `T_RESULTADO`. Usé `VARCHAR2(10)` y `VARCHAR2(50)`.
+
+`FUN_CATEGORIA` no está en la especificación, porque el brief solo declara públicas las 14 operaciones. Hay que declararla en el cuerpo.

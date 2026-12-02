@@ -1,0 +1,53 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed: Invalid input for file_search — explanation: expected string, received undefined
+[tool] Write File
+[tool] status: Pending
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Escribí la sección 3 en `output\parts\sec_3.sql` con los 19 procedimientos privados del brief, en el orden del brief y cada uno cerrado con su `END`. Solo pude comprobar eso a ojo: la búsqueda por grep no devolvió resultados dentro de `runs\`, así que no pude releer el archivo con ella. No compilé nada.
+
+Hay cuatro puntos que conviene que revise una persona:
+
+- **Parámetros de `PRC_VALIDA_MANUAL`:** el brief pide llamarla por nombre pero no trae los nombres de los parámetros ni el bloque "Base de datos real". Para no inventarlos, la llamo por posición en el orden de la forma, con un comentario por argumento. Son 26 argumentos y el brief habla de 28. Si los dos últimos no tienen valor por defecto, la llamada no compilará y habrá que ajustarla con la firma real.
+- **Código de rechazo:** `V_RECHAZO` es `VARCHAR2(3)`, como en la forma, y se convierte con `TO_NUMBER` a `RCH_CDGO`. Un valor no numérico devuelve `C_ERR_RECHAZO_NO_CATALOGADO`.
+- **Valores base de los acumulados:** el contexto no dice de dónde sale cada base, así que usé estas:
+  - **Amparo:** `SVE_AMP_*`.
+  - **Siniestro:** `AVS_*`.
+  - **Deuda:** parte de cero.
+  - **Avisado previo:** `P_VLOR_AVSDO_PREVIO` (DA-19).
+  - **Constituido mensual en RN-098:** `SVE_VLOR_CNSTTDO / SVE_PRDOS`.
+- **Regla en `PRC_VALIDAR_FECHA_DESDE_MORA`:** el procedimiento no sabe qué regla lo invoca, así que siempre devuelve `RN-213`, también para RN-228-A y RN-228-B.
+
+Hay dos cosas más que quedan para las secciones siguientes:
+
+- `F_ESBISIESTO` se llama sin esquema.
+- Ningún procedimiento de esta sección hace `COMMIT` ni escribe en tablas.

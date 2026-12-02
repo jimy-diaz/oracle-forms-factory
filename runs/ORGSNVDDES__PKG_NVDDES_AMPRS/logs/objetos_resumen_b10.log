@@ -1,0 +1,39 @@
+[ERROR] [KRS] HTTP 403 requestId=(none) body=<!--# QrPK8rCFn7HFF40RjbQHCQbnPrspWc8r69M64b6d-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3c.org/TR/1999/REC-html401-19991224/loose.dtd">
+<html>
+<head>
+<meta name="description" content="Zscaler makes the internet safe for businesses by protecting their employees from malware, viruses, and other security threats.">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inte
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí el resumen de los seis objetos del lote 10 en `objetos_bd_codigo\resumen_b10.json`, en el mismo orden del brief. No validé el JSON con ningún parser.
+
+El brief tiene objetos con rango de líneas que no coincide del todo con el archivo de código. Usé los números de línea del archivo original en todos los campos `fuente`.
+
+Dos objetos tienen particularidades:
+- **TRG_AUMNTO_HOGAR:** solo copia los valores anteriores y nuevos de la fila a variables de `PKG_OPERACION`, así que dejé `reglas_implicitas` vacío.
+- **TRG_AUMENTO_HOGAR:** el código no escribe tablas directamente, pero llama a `PKG_OPERACION.PRC_AUMENTO_HOGAR`. No describí qué hace ese procedimiento porque su código no está en el lote.

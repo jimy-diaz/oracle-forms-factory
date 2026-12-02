@@ -1,0 +1,102 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí 70 reglas para F11 y F12 en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\rules_raw_forma_g5.json` (`R-G5-001` a `R-G5-070`).
+
+No pude ejecutar un parser JSON en este entorno. Lo validé con búsquedas por patrón: ninguna cadena tiene comillas dobles internas, y las llaves, corchetes y comas coinciden por estructura. Si tu pipeline tiene un parser, conviene pasarlo una vez.
+
+- **Cobertura del catálogo:** cada `RN` de `catalogo_grupo_5.md` aparece en `doc_rn` de al menos una regla: RN-076 a RN-080, RN-083 a RN-092, RN-170 a RN-186, RN-200 a RN-204, RN-229 y RN-255.
+- **Persistencia implícita:** hay reglas `persistencia` para el commit del bloque VSN sobre `VLRES_SNSTROS` (INSERT, UPDATE y DELETE) y para los ítems `DVA_DIAS_DSFSE` y `DVA_VLOR_DSFSE` sobre `DDAS_VGNTES_ARRNDMNTOS`.
+- **Reglas fuera del catálogo:** van con `doc_rn: null` y `en_catalogo_doc: false`, por ejemplo:
+  - el upsert de `RE01` al editar `DVA_VLOR_DSFSE` y el ajuste de acumulados que sigue;
+  - los acumulados de `VSN_CNCPTO_VLOR`;
+  - `POST-QUERY` y `KEY-CLRREC` de VSN;
+  - las llamadas a `INSERTAR_RECUPERACION` y a `CALCULAR_DESFASE`.
+- **Código contra catálogo:** en RN-203 y RN-200 el catálogo las atribuye a `INSERTAR_RECUPERACION`, pero el código no hace eso. `INSERTAR_RECUPERACION` no toca `VLRES_DDAS` y no calcula el valor. Eso lo hace `CALCULAR_DESFASE`. Dejé el código como fuente y lo expliqué en `descripcion`.
+- **Divergencia del doc:** la documentación ubica el cursor `C_DEUDA` (RN-178) y el insert en `SNSTROS_NUEVOS` (RN-179) en `POST-UPDATE` además de `POST-INSERT`. El código real de `POST-UPDATE` no los contiene, así que quedan solo en `POST-INSERT`.
+- **Errores del fuente conservados:** la comparación `ANT_DIAS_DSFSE != DVA_VLOR_DSFSE` (días contra valor) se registró tal cual (H-26). También quedan el `ROUND` solo en el UPDATE de `INSERTAR_RECUPERACION`, la ausencia de protección contra `VSN_PRDOS = 0` y el error de tipeo "Regostro".
+- **Reglas con `vigente: false`:** solo la rama comentada de RN-086, que pedía cambiar los períodos del canon vía la fecha de mora.
+- **Cita de línea aproximada:** R-G5-064 a R-G5-066 citan `doc:L4938`, el inicio de F11, y no una línea exacta.
+- **Confianza media o baja:**
+  - R-G5-064 a R-G5-066 son persistencia implícita de VSN. Las columnas del INSERT, UPDATE y DELETE se infirieron del código de los triggers; la documentación no las lista por separado.
+  - R-G5-019 es la persistencia de `DVA_DIAS_DSFSE` y `DVA_VLOR_DSFSE` en `DDAS_VGNTES_ARRNDMNTOS`, con la clave inferida.
+  - R-G5-070 registra una observación sobre `VSN_PRDOS = 0`, no una regla de negocio.

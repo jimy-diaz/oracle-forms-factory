@@ -1,0 +1,298 @@
+{
+ "R-G1-007": {
+  "huella": "2391dd3331134ef7",
+  "titulo": "Ramas del valor avisado que nunca se ejecutan por la respuesta fija a la alerta"
+ },
+ "R-G1-035": {
+  "huella": "4beeb57a215271e6",
+  "titulo": "Un aumento del concepto 02 debería exigir el 01 del mismo día, pero la validación no actúa"
+ },
+ "R-G1-038": {
+  "huella": "1cc1a12065f8e6f9",
+  "titulo": "La fecha del último aumento sale de los aumentos del siniestro o de la novedad tipo 04"
+ },
+ "R-G1-053": {
+  "huella": "b6c8b25c4ca7eeed",
+  "titulo": "El valor liquidado es el valor a liquidar menos el deducible calculado para el amparo"
+ },
+ "R-G1-062": {
+  "huella": "1ec61f151169da81",
+  "titulo": "La validación de fecha desde menor a la mora al enviar liquidación está comentada"
+ },
+ "R-G1-067": {
+  "huella": "8b508559a95f0be7",
+  "titulo": "El deducible asociado a un concepto se registra como deuda del siniestro"
+ },
+ "R-G1-068": {
+  "huella": "218c08191347bdb1",
+  "titulo": "Si no existe la deuda del deducible, se crea con el valor del deducible calculado"
+ },
+ "RN-093": {
+  "huella": "4a177fc6274040f7",
+  "titulo": "El tipo del concepto avisado se consulta por ramo y, si no existe, solo se informa el error"
+ },
+ "RN-094": {
+  "huella": "524a5432bdf816df",
+  "titulo": "Un concepto de siniestro en registro consultado no se modifica: se restaura el valor anterior"
+ },
+ "RN-095": {
+  "huella": "39e247e536119b94",
+  "titulo": "Con avisado menor al asegurado vigente y sin adicionales se alerta y se cambia el seguro"
+ },
+ "RN-096": {
+  "huella": "0d4be813f786b873",
+  "titulo": "Si el cambio de seguro no da mensaje, constituido y asegurado se igualan al avisado"
+ },
+ "RN-097": {
+  "huella": "385f19dfa5bfa8db",
+  "titulo": "Con avisado mayor o igual al asegurado solo se informa, sin abortar"
+ },
+ "RN-098": {
+  "huella": "83ff957f5c1426ad",
+  "titulo": "Un avisado de siniestro sobre el constituido sin recuperación mensual base se rechaza"
+ },
+ "RN-099": {
+  "huella": "5113fb29550396e9",
+  "titulo": "Una recuperación no puede ingresarse con valor avisado en cero"
+ },
+ "RN-205": {
+  "huella": "7153052351527a8c",
+  "titulo": "El valor avisado no puede ser cero para solicitar el aumento del seguro"
+ },
+ "RN-206": {
+  "huella": "b05e9f24a1fb39ec",
+  "titulo": "La fecha de la novedad de aumento es la fecha de mora a las 12:01:06"
+ },
+ "RN-207": {
+  "huella": "55145c477d53e224",
+  "titulo": "Un rechazo devuelto por la validación de Operación debe existir para el ramo del aviso"
+ },
+ "RN-208-A": {
+  "huella": "cfc2bce5ad38f1ab",
+  "titulo": "Un rechazo de tipo error impide el aumento y marca el cambio de seguro con error"
+ },
+ "RN-208-B": {
+  "huella": "90ca3e2fee638e38",
+  "titulo": "Si la novedad no entra por rechazo no bloqueante se audita que pasa el límite permitido"
+ },
+ "RN-209": {
+  "huella": "f0d53ea9eacbea69",
+  "titulo": "Sin rechazo bloqueante se registra la novedad con el valor asegurado o el constituido"
+ },
+ "RN-210-A": {
+  "huella": "fc687d987c73258c",
+  "titulo": "Sin rechazo, un error al registrar la novedad se muestra y aborta si hay mensaje"
+ },
+ "RN-210-B": {
+  "huella": "68108ec0dbdd14ab",
+  "titulo": "Sin rechazo ni error, un aviso con aumento corrige las liquidaciones con el nuevo valor"
+ },
+ "RN-211": {
+  "huella": "43127ac426fa0355",
+  "titulo": "Todo aumento de cuota del concepto 01 exige el aumento 02 del mismo día, o se crea en cero"
+ },
+ "RN-213": {
+  "huella": "481d9a3a780acc37",
+  "titulo": "Al corregir una liquidación, la fecha desde no puede ser menor que la fecha de mora"
+ },
+ "RN-214-A": {
+  "huella": "3691666609b7d9e7",
+  "titulo": "El nuevo valor diario es el valor entre 30 y se liquida solo si difiere del anterior"
+ },
+ "RN-214-B": {
+  "huella": "d848299fc5633af9",
+  "titulo": "La diferencia diaria se registra como liquidación adicional y los errores detienen el proceso"
+ },
+ "RN-214-C": {
+  "huella": "9fd70358e274daca",
+  "titulo": "La diferencia liquidada se suma al valor original de la liquidación anterior"
+ },
+ "RN-215": {
+  "huella": "e54ce12c1e2a8187",
+  "titulo": "Toda liquidación de este proceso se registra con tipo fijo 04"
+ },
+ "RN-216-A": {
+  "huella": "a0354b1e9e337915",
+  "titulo": "Si ambos períodos tienen el mismo valor se unifican en un solo período con días sumados"
+ },
+ "RN-216-B": {
+  "huella": "a1266390aa161bcf",
+  "titulo": "Tras unificar períodos y sin validación previa, se reubican las fechas según el día de mora"
+ },
+ "RN-217": {
+  "huella": "cb8d7588a838973b",
+  "titulo": "En siniestros fraccionados con rango mayor a 30 días y mora día 01 se resta un día al fin"
+ },
+ "RN-218-A": {
+  "huella": "91da6e505348be5e",
+  "titulo": "Con período único, el valor a liquidar es el menor entre el valor del período y el avisado"
+ },
+ "RN-218-B": {
+  "huella": "c35dd9f60c8a1e0f",
+  "titulo": "Con períodos de distinto valor, cada período se liquida según su valor frente al avisado"
+ },
+ "RN-219-A": {
+  "huella": "75d9fd1b6a84fc67",
+  "titulo": "Con tarifa mensual el valor diario es la treintava parte y el fin no supera la desocupación"
+ },
+ "RN-219-B": {
+  "huella": "605dd05c6149aa7b",
+  "titulo": "Con tarifa única el período es de un solo día y el valor es el menor frente al avisado"
+ },
+ "RN-220-A": {
+  "huella": "a092174bcb09e0ee",
+  "titulo": "Con dos períodos los días se cuentan en base 30 y un error de cálculo reinicia la pantalla"
+ },
+ "RN-220-B": {
+  "huella": "d50d02cbbb6b4a2c",
+  "titulo": "Sin cambio de fecha de mora y con solicitud retirada, los días se cuentan desde el inicio"
+ },
+ "RN-220-C": {
+  "huella": "5642c0e1b05873fd",
+  "titulo": "Sin cambio de mora ni retiro, el inicio se adelanta un mes si el fin cae antes y no hay aumento"
+ },
+ "RN-222": {
+  "huella": "5fbc828282a60070",
+  "titulo": "No se liquida si el valor a liquidar es cero o menor, y al enviar se rechaza con mensaje"
+ },
+ "RN-223": {
+  "huella": "18f4ac3487408392",
+  "titulo": "Una liquidación no puede cubrir más de 60 días"
+ },
+ "RN-224": {
+  "huella": "87ebc8a5b03041e4",
+  "titulo": "En febrero bisiesto se ajustan la fecha fin o los días según el día de mora 29 o 30"
+ },
+ "RN-225": {
+  "huella": "cc1c6070a3c1b279",
+  "titulo": "Con valor neto positivo se registra el concepto de liquidación del siniestro con origen G"
+ },
+ "RN-227-A": {
+  "huella": "00200d9ea730da78",
+  "titulo": "Al cambiar la liquidación se borran los valores pendientes del concepto y período"
+ },
+ "RN-227-B": {
+  "huella": "62abee586fade1d5",
+  "titulo": "Al cambiar la liquidación se borran los detalles del período sin filtrar por estado"
+ },
+ "RN-227-C": {
+  "huella": "5235235218776737",
+  "titulo": "Al cambiar la liquidación se borra la cabecera tipo 04 del período sin filtrar estado"
+ },
+ "RN-227-D": {
+  "huella": "abb89f42f041a19b",
+  "titulo": "Tras borrar, el período 1 queda con el total avisado y el período 2 en cero"
+ },
+ "RN-228-A": {
+  "huella": "a2a6e6bd068bbd48",
+  "titulo": "Al cambiar la liquidación, la fecha de inicio del período 1 no puede ser anterior a la mora"
+ },
+ "RN-228-B": {
+  "huella": "db7d504533e14cfb",
+  "titulo": "La fecha desde del período 2 no puede ser menor a la fecha de mora"
+ },
+ "RN-229-A": {
+  "huella": "04f3af1c8b0cfa58",
+  "titulo": "Un concepto se borra con sus aumentos y liquidaciones solo si se puede borrar su deuda"
+ },
+ "RN-229-B": {
+  "huella": "9342238ccdb40450",
+  "titulo": "Al borrar un valor se elimina el concepto base de recuperación del siniestro"
+ },
+ "RN-229-C": {
+  "huella": "738c347c87015468",
+  "titulo": "Al borrar un valor se eliminan sus liquidaciones con detalle pendiente de todo tipo"
+ },
+ "RN-229-D": {
+  "huella": "18f5600561c9728a",
+  "titulo": "Al borrar un concepto se eliminan sus aumentos del siniestro y la solicitud"
+ },
+ "RN-229-E": {
+  "huella": "f62491255d88355a",
+  "titulo": "Al borrar un concepto se eliminan sus valores de liquidación con detalle pendiente"
+ },
+ "RN-229-F": {
+  "huella": "44975eaed895cab3",
+  "titulo": "Al borrar un concepto se eliminan detalles y cabecera tipo 04 del período sin filtrar estado"
+ },
+ "RN-NEW-01": {
+  "huella": "180fc0aa860f7952",
+  "titulo": "Antes de editar el valor avisado se guardan el avisado y los acumulados previos del concepto"
+ },
+ "RN-NEW-02": {
+  "huella": "6e9663c07d64e858",
+  "titulo": "El cambio de seguro y de acumulados solo corre sin carga automática y con avisado distinto"
+ },
+ "RN-NEW-03": {
+  "huella": "f378f16a567f1a49",
+  "titulo": "El avisado total y los acumulados del amparo, siniestro y deuda se recalculan con el valor nuevo"
+ },
+ "RN-NEW-04": {
+  "huella": "befe8a573f683660",
+  "titulo": "Con aviso de aumento entre meses también se recalculan los acumulados de constituido"
+ },
+ "RN-NEW-05": {
+  "huella": "0ce768404d596b15",
+  "titulo": "Al cambiar el avisado, la fecha desde se toma del inicio vigente del riesgo y no antes de la mora"
+ },
+ "RN-NEW-06": {
+  "huella": "777e7c6190a2d26c",
+  "titulo": "No se permite modificar el valor avisado de un concepto ya registrado"
+ },
+ "RN-NEW-07": {
+  "huella": "b30f7707be0cbade",
+  "titulo": "El período se consulta antes de proponer el aumento y cualquier error aborta la operación"
+ },
+ "RN-NEW-08": {
+  "huella": "ef89e1f52c6f27cc",
+  "titulo": "El aumento se valida en Operación con la novedad 04 y los datos de la solicitud"
+ },
+ "RN-NEW-09": {
+  "huella": "3abee54ad0e7515c",
+  "titulo": "La novedad de aumento de valor asegurado tiene siempre el código 04"
+ },
+ "RN-NEW-10": {
+  "huella": "2f8b7d29e18b6451",
+  "titulo": "Con rechazo no bloqueante no se evalúa el error que devuelva el registro de la novedad"
+ },
+ "RN-NEW-11": {
+  "huella": "8b6a4eecb167fb8e",
+  "titulo": "El cambio de seguro devuelve su resultado al llamador y no iguala valores si fue rechazado"
+ },
+ "RN-NEW-12": {
+  "huella": "c0586ecb423ee623",
+  "titulo": "La corrección de liquidaciones aborta si no se obtiene la fecha de pago de la póliza"
+ },
+ "RN-NEW-13": {
+  "huella": "97288cef6484b58d",
+  "titulo": "Solo se corrige el canon de liquidaciones no adicionales desde la fecha recibida"
+ },
+ "RN-NEW-14": {
+  "huella": "0ed22ff709addcf2",
+  "titulo": "Al guardar se valida la cuota solo si la validación del documento devuelve N"
+ },
+ "RN-NEW-15": {
+  "huella": "5a83a6d42efbaa37",
+  "titulo": "El valor asegurado vigente de un concepto digitado se toma de los riesgos vigentes o vale 0"
+ },
+ "RN-NEW-17": {
+  "huella": "ca37b068c846315f",
+  "titulo": "Al guardar un concepto se actualizan sus valores avisado y constituido según el aviso"
+ },
+ "RN-NEW-18": {
+  "huella": "47df27bde3d1fccc",
+  "titulo": "Si cambia el valor avisado de los conceptos 01 o 02 se cambia o se envía la liquidación"
+ },
+ "RN-NEW-19": {
+  "huella": "73fad225b785a6ba",
+  "titulo": "Al crear un concepto 01 o 02 se genera la liquidación sin revisar el estado del aviso"
+ },
+ "RN-NEW-20": {
+  "huella": "3174766a0803e2ef",
+  "titulo": "En solicitudes retiradas y fraccionadas sin segundo período, este va de la mora al retiro"
+ },
+ "RN-NEW-21": {
+  "huella": "bb1ced4571337da1",
+  "titulo": "Cada período se liquida solo si tiene fecha de inicio y valor mayor que cero"
+ }
+}

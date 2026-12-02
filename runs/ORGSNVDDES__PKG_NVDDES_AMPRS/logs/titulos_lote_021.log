@@ -1,0 +1,8 @@
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `lote_021.out.json` con los 40 títulos, uno por cada clave del archivo de entrada. No lo validé con ningún script ni releí el archivo. Revisé a mano que ningún título repita otro y que ninguno pase de 90 caracteres.

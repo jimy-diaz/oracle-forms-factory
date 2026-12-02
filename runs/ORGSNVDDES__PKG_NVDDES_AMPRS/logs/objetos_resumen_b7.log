@@ -1,0 +1,30 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `resumen_b7.json` con los seis objetos del lote, en el orden del brief. No lo validé con ninguna herramienta.
+
+El error de `TRG_LQDCNES_DTLLE_SNSTROS_RN` estaba en la regla 1. Citaba L13-L15, que es la cabecera del trigger, fuera del rango del objeto (L16-L50). Ahora esa regla cita L23-L34, que es la consulta a `VLRES_LQDCION` y `VLRES_PRDCTO`. La condición `WHEN NEW.LQT_ESTDO_LQDCION = '03'` queda dicha en la `descripcion`, porque su línea está fuera del rango.
+
+Revisé a mano que el resto de las `fuente` caigan dentro del rango de su objeto.

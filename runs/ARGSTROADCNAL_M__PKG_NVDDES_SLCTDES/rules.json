@@ -1,0 +1,3612 @@
+[
+  {
+    "id": "R-001",
+    "doc_rn": "RN-001",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Debe existir conexión con Tronador. SALIDA hace SELECT 'X' FROM VALIDA_CONTRON; si falla ejecuta LOGOUT. Si KEY-COMMIT recibe la excepción NO_CONEXION (ORA-03114) muestra el mensaje y sale de la forma con rollback total.",
+    "condicion": "SALIDA: SELECT 'X' INTO Valor FROM VALIDA_CONTRON (WHEN OTHERS -> LOGOUT); KEY-COMMIT: WHEN NO_CONEXION (-3114) -> EXIT_FORM(NO_VALIDATE, FULL_ROLLBACK)",
+    "mensaje": "En el momento no hay conexión con Tronador. Por favor intente más tarde.",
+    "origen": "KEY-COMMIT / SALIDA",
+    "fuente": "fmt:L361-L829",
+    "tablas": [
+      "VALIDA_CONTRON"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "reemplazada por Q-050 (la conexión con Tronador se valida solo cuando hay cobro, código 2001)",
+    "rn_propuesto": "RN-001",
+    "orden": 113
+  },
+  {
+    "id": "R-002",
+    "doc_rn": "RN-002",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "El punto de atención es obligatorio. KEY-COMMIT lo valida dos veces (antes de validar el estado de la póliza y antes de generar la liquidación) y también el WHEN-VALIDATE-ITEM de DATOS.REA_PUNTO_ATENCION. El punto de atención se usa luego como rea_punto_atencion al insertar el resultado provisional.",
+    "condicion": ":REA_PUNTO_ATENCION IS NULL",
+    "mensaje": "debe digitar el punto de atención.",
+    "origen": "KEY-COMMIT | WHEN-VALIDATE-ITEM (DATOS.REA_PUNTO_ATENCION)",
+    "fuente": "fmt:L1358-L1361",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "reemplazada por Q-002 (punto de atención con default '01'; 1002 solo como salvaguarda)",
+    "rn_propuesto": "RN-002",
+    "orden": 114
+  },
+  {
+    "id": "R-003",
+    "doc_rn": "RN-003",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "La póliza de la solicitud debe estar vigente (V, R o T) para poder modificar la solicitud. Si no, se muestra error y no se procesa la novedad. :ESTADO se carga en POST-QUERY desde PLZAS.POL_ESTADO_PLZA.",
+    "condicion": ":ESTADO IN ('V','R','T')",
+    "mensaje": "No puede efectuar ninguna modificación a la solicitud. La póliza no se encuentra vigente",
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "póliza actual vigente (V/R/T); al fallar devuelve código 1003 CONFLICTO (ver Q-013, duplicada de esta)",
+    "rn_propuesto": "RN-003",
+    "orden": 16
+  },
+  {
+    "id": "R-004",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "AC y TS entran en la rama completa de KEY-COMMIT (conexión Tronador, punto de atención, póliza vigente, liquidación). Solo CTI y CDT toman la rama alterna que inserta en AUDTRIAS_SLCTDES. Además, las novedades GP, MV, IC y GL quedan fuera del bloque interno (estado/resultado provisional); AC y TS cumplen esa condición.",
+    "condicion": ":TMP_TPO_SLCTUD NOT IN ('CTI','CDT') AND NVL(:TMP_TPO_SLCTUD,'999') NOT IN ('GP','MV','IC','GL')",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "enrutamiento de ramas de KEY-COMMIT; la API ya enruta solo AC/TS (Q-009)",
+    "rn_propuesto": "RN-NEW-78",
+    "orden": 115
+  },
+  {
+    "id": "R-005",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "En KEY-COMMIT AC y TS no entran en las ramas RI (CAMBIO_INQUILINO), AV (CAMBIO_ESTADO), AD/RC ni RE que asignan SES_TPO_SLCTUD; ese tipo lo asigna PRE-UPDATE (ver R-038). La documentación F3 dice 'No actualiza SES_TPO_SLCTUD', pero el código de PRE-UPDATE sí lo actualiza para AC y TS; gana el código.",
+    "condicion": ":TMP_TPO_SLCTUD NOT IN ('RI','AV','AD','RC','RE') -> sin acciones en esas ramas",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "describe ramas de otras novedades (RI, AV, AD, RC, RE) en las que AC/TS no entran; sin efecto de negocio",
+    "rn_propuesto": "RN-NEW-79",
+    "orden": 116
+  },
+  {
+    "id": "R-006",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Bandera GLOBAL.TERMINA_BIEN := 'S' para AC y TS: se fija al cambiar el tipo de novedad (WHEN-LIST-CHANGED), al entrar al bloque SES (WHEN-NEW-BLOCK-INSTANCE), al activar controles tras la consulta (POST-QUERY -> ACTIVAR_CONTROLES('S')) y al final de la rama de estado de KEY-COMMIT. Es la condición para generar el resultado provisional.",
+    "condicion": ":TMP_TPO_SLCTUD IN ('AC','TS') -> :GLOBAL.TERMINA_BIEN := 'S'",
+    "mensaje": null,
+    "origen": "WHEN-LIST-CHANGED (SES.TMP_TPO_SLCTUD) | ACTIVAR_CONTROLES | WHEN-NEW-BLOCK-INSTANCE (SES) | KEY-COMMIT",
+    "fuente": "fmt:L1991-L2001",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "bandera GLOBAL.TERMINA_BIEN de pantalla; en la API el flujo de éxito/error lo da el código de resultado",
+    "rn_propuesto": "RN-NEW-80",
+    "orden": 117
+  },
+  {
+    "id": "R-007",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Antes de calcular se inicializan las variables de trabajo de la novedad al consultar la solicitud (POST-QUERY): TIPO := 'DES' (concepto de liquidación por defecto), TMP_VLR_ESTDIOS := 0, TMP_VLOR_DESCTO := 0, TMP_VLR_CNON := ROUND(canon actual), TMP_VLR_CUOTA := ROUND(cuota actual), AUTORIZADO := 'FALSE', TMP_TPO_SLCTUD := GLOBAL.TIPO_SOLICITUD. TMP_VLR_CNON y TMP_VLR_CUOTA son los valores de referencia para restaurar y para comparar.",
+    "condicion": ":TIPO := 'DES'; :TMP_VLR_ESTDIOS := 0; :TMP_VLOR_DESCTO := 0; :TMP_VLR_CNON := ROUND(NVL(:SES_CNON_ARRNDMNTO,0),0); :TMP_VLR_CUOTA := ROUND(NVL(:SES_CTA_ADMNSTRCION,0),0)",
+    "mensaje": null,
+    "origen": "POST-QUERY (SES)",
+    "fuente": "fmt:L1704-L1833",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Antes de calcular, inicializar los valores de trabajo: concepto por defecto 'DES', estudio de la novedad = 0, descuento = 0, y tomar como valores de referencia el canon y la cuota vigentes de la solicitud (redondeados). Sin AUTORIZADO ni variables de pantalla.",
+    "motivo": "nace de POST-QUERY de la pantalla; en la API son los valores iniciales del cálculo",
+    "rn_propuesto": "RN-NEW-12",
+    "orden": 29
+  },
+  {
+    "id": "R-008",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "POST-QUERY obtiene el número de recibo/liquidación (Numero_recibo) con NUMERACIONR.TRAE_SECUENCIA('Recibo Caja') si aún no existe, previo borrado de RCBOS_CJA_NRCION del usuario y sucursal. Ese número se usa luego en ABR_INSERTA_RCBO. Si falla: mensaje informativo.",
+    "condicion": "NVL(:Numero_recibo,0) <= 0 -> DELETE RCBOS_CJA_NRCION WHERE RCN_SUC_CDGO = P_CODIGO_SUCURSAL AND RCN_USRIO = user; NUMERACIONR.TRAE_SECUENCIA(P_CODIGO_COMPAÑIA, P_CODIGO_SUCURSAL, 'Recibo Caja', GLOBAL.SEQ_INVESA, Numero); :Numero_recibo := Numero",
+    "mensaje": "ERROR TOMANDO NUMERACION ASEGURADORA. <SQLERRM>",
+    "origen": "POST-QUERY (SES)",
+    "fuente": "fmt:L1704-L1833",
+    "tablas": [
+      "RCBOS_CJA_NRCION"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "numeración del recibo con NUMERACIONR.TRAE_SECUENCIA; solo cuando hay cobro (liquidación >= 1); falla => 3001 (Q-051)",
+    "rn_propuesto": "RN-NEW-40",
+    "orden": 73
+  },
+  {
+    "id": "R-009",
+    "doc_rn": "RN-006",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Canon de arrendamiento: si el valor digitado está entre 1 y 20000 se asume que se digitó en miles y se multiplica por 1000 (autocorrección).",
+    "condicion": ":SES.SES_CNON_ARRNDMNTO BETWEEN 1 AND 20000 -> :SES_CNON_ARRNDMNTO := NVL(:SES_CNON_ARRNDMNTO,0) * 1000",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_CNON_ARRNDMNTO)",
+    "fuente": "fmt:L2471-L2502",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "El canon se recibe como valor completo (no en miles); la API NO multiplica por 1000. En AC el canon es obligatorio y > 0; en caso contrario rechaza con 1005 (VALIDACION). En TS un canon nulo o 0 conserva el canon vigente. Mensaje sugerido: 'El canon es obligatorio y debe ser mayor a cero.'",
+    "motivo": "autocorrección por digitación (x1000) de la pantalla; equivalente de negocio: canon obligatorio y mayor que 0",
+    "rn_propuesto": "RN-006",
+    "orden": 23
+  },
+  {
+    "id": "R-010",
+    "doc_rn": "RN-007",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Canon de arrendamiento: si el valor es menor a 1 (incluye 0 y fracciones) se restaura el valor original de la consulta (TMP_VLR_CNON). Un canon entre 0 y 1 también cae aquí.",
+    "condicion": ":SES.SES_CNON_ARRNDMNTO < 1 -> :SES.SES_CNON_ARRNDMNTO := NVL(:TMP_VLR_CNON,0)",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_CNON_ARRNDMNTO)",
+    "fuente": "fmt:L2471-L2502",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "reemplazada por Q-017 (en AC el canon <= 0 se rechaza con 1005; ya no se restaura el valor anterior)",
+    "rn_propuesto": "RN-007",
+    "orden": 118
+  },
+  {
+    "id": "R-011",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Al validar el canon se reasigna el analista de la solicitud con la función ASIGNAR_ANALISTA_UNIDAD (parámetros: SES_NMRO, GLOBAL.CODIGO_UNIDAD, canon, sucursal, compañía). Si el código devuelto difiere del actual, se actualiza SES_CDGO_ANLSTA (se persiste al guardar el bloque SES). El código de la función no está en el paquete.",
+    "condicion": "codigo_analista := ASIGNAR_ANALISTA_UNIDAD(:SES.SES_NMRO, :global.codigo_unidad, :ses_cnon_arrndmnto, :PARAMETER.P_CODIGO_SUCURSAL, :PARAMETER.P_CODIGO_COMPAÑIA); IF :ses.ses_cdgo_anlsta <> codigo_analista THEN :ses.ses_cdgo_anlsta := codigo_analista",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_CNON_ARRNDMNTO)",
+    "fuente": "fmt:L2471-L2502",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "reasignación del analista con ASIGNAR_ANALISTA_UNIDAD según unidad y canon nuevo; si falla no bloquea (Q-070)",
+    "rn_propuesto": "RN-NEW-16",
+    "orden": 38
+  },
+  {
+    "id": "R-012",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Tras validar el canon se recalcula el valor del estudio (CALCULAR_ESTUDIOS con liquida='S', siempre recalcula) y luego el total de la liquidación (SUMATOTAL).",
+    "condicion": "CALCULAR_ESTUDIOS('S'); SUMATOTAL",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_CNON_ARRNDMNTO)",
+    "fuente": "fmt:L2471-L2502",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "cadena de cálculo: recalcular el estudio y luego el total de la liquidación",
+    "rn_propuesto": "RN-NEW-15",
+    "orden": 37
+  },
+  {
+    "id": "R-013",
+    "doc_rn": "RN-008",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Cuota de administración: si el valor digitado está entre 1 y 5000 se multiplica por 1000 (autocorrección).",
+    "condicion": ":SES.SES_CTA_ADMNSTRCION BETWEEN 1 AND 5000 -> :SES_CTA_ADMNSTRCION := NVL(:SES_CTA_ADMNSTRCION,0) * 1000",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_CTA_ADMNSTRCION)",
+    "fuente": "fmt:L2538-L2546",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "La cuota de administración se recibe completa (no en miles); la API NO multiplica por 1000. Si CUOTA_ADMON llega nula se toma 0; si llega negativa se conserva la cuota anterior de la solicitud; 0 es válido.",
+    "motivo": "autocorrección x1000 de la pantalla; equivalente según Q-006",
+    "rn_propuesto": "RN-008",
+    "orden": 24
+  },
+  {
+    "id": "R-014",
+    "doc_rn": "RN-009",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Cuota de administración: si el valor es menor a 0 se restaura el valor original (TMP_VLR_CUOTA). El valor 0 se acepta (no es < 0) y los valores entre 0 y 1 quedan sin corregir.",
+    "condicion": ":SES.SES_CTA_ADMNSTRCION < 0 -> :SES.SES_CTA_ADMNSTRCION := NVL(:TMP_VLR_CUOTA,0)",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_CTA_ADMNSTRCION)",
+    "fuente": "fmt:L2538-L2546",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Si CUOTA_ADMON es negativa se conserva la cuota vigente de la solicitud (sin error); el valor 0 se acepta como válido.",
+    "motivo": "restaurar valor anterior de la pantalla; mismo efecto de negocio que Q-006",
+    "rn_propuesto": "RN-009",
+    "orden": 25
+  },
+  {
+    "id": "R-015",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Tras validar la cuota de administración se recalcula el estudio (CALCULAR_ESTUDIOS('S')) y el total (SUMATOTAL). A diferencia del canon, no reasigna analista.",
+    "condicion": "CALCULAR_ESTUDIOS('S'); SUMATOTAL",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_CTA_ADMNSTRCION)",
+    "fuente": "fmt:L2538-L2546",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-012 (el recálculo del estudio y total se ejecuta una sola vez en la API)",
+    "rn_propuesto": "RN-NEW-81",
+    "orden": 119
+  },
+  {
+    "id": "R-016",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "CALCULAR_ESTUDIOS solo calcula si el tipo de solicitud actual no es IN, IP, PR ni AJ y la novedad no es GP, IC, MV, GL. Si la novedad no es GP/IC/MV/GL pero la solicitud es IN/IP/PR/AJ, el valor del estudio de la novedad queda en 0 y GLOBAL.VALOR_ESTUDIO := 0.",
+    "condicion": ":SES.SES_TPO_SLCTUD NOT IN ('IN','IP','PR','AJ') AND :TMP_TPO_SLCTUD NOT IN ('GP','IC','MV','GL'); ELSE :SES.TMP_VLR_ESTDIOS := 0; :GLOBAL.VALOR_ESTUDIO := 0",
+    "mensaje": null,
+    "origen": "CALCULAR_ESTUDIOS",
+    "fuente": "fmt:L9393-L9528",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "no se calcula estudio si la solicitud es IN/IP/PR/AJ (estudio de la novedad = 0); ver Q-023 duplicada",
+    "rn_propuesto": "RN-NEW-13",
+    "orden": 30
+  },
+  {
+    "id": "R-017",
+    "doc_rn": "RN-038",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Base del estudio: si la cuota de administración es al menos 50% del canon, base = cuota + canon; si no, base = canon. Ojo: con canon 0 la división produce ZERO_DIVIDE (el código no lo protege; el canon < 1 se restaura antes en R-010, pero un canon original 0 lo provocaría).",
+    "condicion": "IF NVL(:SES.SES_CTA_ADMNSTRCION,0) / NVL(:SES.SES_CNON_ARRNDMNTO,0) >= (50/100) THEN Base := NVL(cuota,0) + NVL(canon,0) ELSE Base := :SES.SES_CNON_ARRNDMNTO",
+    "mensaje": null,
+    "origen": "CALCULAR_ESTUDIOS",
+    "fuente": "fmt:L9393-L9528",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "base del estudio; proteger la división cuando el canon es 0 (TS con canon 0 conserva el vigente)",
+    "rn_propuesto": "RN-038",
+    "orden": 31
+  },
+  {
+    "id": "R-018",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Tarifa del estudio: se consulta VLRES_ESTDIO_INVSA por sucursal y compañía donde la base esté en el rango [VEI_RNGO_DSDE, VEI_RNGO_HSTA], obteniendo indicador y valor/porcentaje. Si no hay rango se muestra error pero el cálculo continúa (INDICADOR y VALOR quedan nulos y el estudio resultante será nulo/0).",
+    "condicion": "SELECT VEI_INDCDOR_VLOR_PRCNTJE, VEI_VLOR_PRCNTJE_ESTDIO INTO INDICADOR, VALOR FROM VLRES_ESTDIO_INVSA WHERE VEI_SUC_CDGO = :PARAMETER.P_CODIGO_SUCURSAL AND VEI_SUC_CIA_CDGO = :PARAMETER.P_CODIGO_COMPAÑIA AND Base BETWEEN VEI_RNGO_DSDE AND VEI_RNGO_HSTA",
+    "mensaje": "No existe un valor estipulado para el estudio de las solicitudes. El valor asignado en la solicitud como valor de estudio será 0.",
+    "origen": "CALCULAR_ESTUDIOS",
+    "fuente": "fmt:L9393-L9528",
+    "tablas": [
+      "VLRES_ESTDIO_INVSA"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Consultar VLRES_ESTDIO_INVSA por sucursal, compañía y rango de la base. Si no existe rango, rechazar con 1011 (CONFLICTO, RN-39) en lugar de continuar con estudio 0 como hacía la forma. Mensaje sugerido: 'No existe un valor estipulado para el estudio de las solicitudes.'",
+    "motivo": "la forma continuaba con valor 0; el requerimiento (Q-019) rechaza con 1011; conflicto resuelto a favor del requerimiento",
+    "rn_propuesto": "RN-NEW-14",
+    "orden": 33
+  },
+  {
+    "id": "R-019",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "La tasa de IVA se toma de la cadena :PARAMETER.P_IMPUESTOS (posición de 'IVA' + 48, 7 caracteres), cargada en PRE-FORM con IMPUESTOS.GenControl. Si no hay IVA, mensaje informativo con TRUE (detiene el flujo).",
+    "condicion": "Posc := NVL(INSTR(:PARAMETER.P_IMPUESTOS,'IVA',1),0); IVA := TO_NUMBER(RTRIM(SUBSTR(:PARAMETER.P_IMPUESTOS, Posc + 48, 7))); IF IVA IS NULL",
+    "mensaje": "No existe impuesto IVA para el concepto de Estudio de Solicitudes <<PSE>>",
+    "origen": "CALCULAR_ESTUDIOS",
+    "fuente": "fmt:L9393-L9528",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de Q-020 (el IVA del estudio se lee de IMPSTOS, no de la cadena P_IMPUESTOS; sin IVA => 9999 RN-39)",
+    "rn_propuesto": "RN-NEW-82",
+    "orden": 120
+  },
+  {
+    "id": "R-020",
+    "doc_rn": "RN-039",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Valor del estudio: si el indicador es 'S' el valor es porcentaje sobre la base más IVA; si no, es un valor fijo.",
+    "condicion": "IF INDICADOR = 'S' THEN Estudio := ROUND(Base * (VALOR/100), 0) + ROUND((Base * (VALOR/100)) * IVA, 0) ELSE Estudio := VALOR",
+    "mensaje": null,
+    "origen": "CALCULAR_ESTUDIOS",
+    "fuente": "fmt:L9393-L9528",
+    "tablas": [
+      "VLRES_ESTDIO_INVSA"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "fórmula del estudio total por indicador S/N (Q-021 duplicada)",
+    "rn_propuesto": "RN-039",
+    "orden": 35
+  },
+  {
+    "id": "R-021",
+    "doc_rn": "RN-040",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Rama 1 del cálculo de la diferencia: EstudioOld = SES_VLR_ESTDIO (estudio acumulado). Cuando (Estudio - EstudioOld) supera al TMP_VLR_ESTDIOS vigente y SES_VLR_ESTDIO < Estudio: si la diferencia está entre 1 y 10 se ignora (TMP_VLR_ESTDIOS := 0). En otro caso depende de TIPO: VPM y DES restan el descuento; 'MVP' (en el código está escrito 'MVP', no 'MPV') no resta. Con TIPO = 'MPV' ninguna sub-rama aplica y TMP_VLR_ESTDIOS queda sin cambio. TIPO es 'DES' por defecto.",
+    "condicion": "(Estudio - EstudioOld) > NVL(:SES.TMP_VLR_ESTDIOS,0) AND NVL(:SES.SES_VLR_ESTDIO,0) < Estudio -> IF (Estudio-EstudioOld) BETWEEN 1 AND 10 THEN TMP_VLR_ESTDIOS := 0 ELSIF TIPO='VPM' THEN TMP_VLR_ESTDIOS := Estudio - EstudioOld - :TMP_VLOR_DESCTO ELSIF TIPO='MVP' THEN TMP_VLR_ESTDIOS := Estudio - EstudioOld ELSIF TIPO='DES' THEN TMP_VLR_ESTDIOS := Estudio - EstudioOld - :TMP_VLOR_DESCTO",
+    "mensaje": null,
+    "origen": "CALCULAR_ESTUDIOS",
+    "fuente": "fmt:L9393-L9528",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de Q-024 (el requerimiento define el estudio de la novedad como diferencia contra lo acumulado y el descuento se maneja aparte)",
+    "rn_propuesto": "RN-040",
+    "orden": 121
+  },
+  {
+    "id": "R-022",
+    "doc_rn": "RN-040",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Rama 2 del cálculo (cuando no aplica la rama 1): si TMP_VLR_ESTDIOS < (Estudio-EstudioOld) o liquida='S' (siempre cierto desde canon/cuota): (a) si SES_VLR_ESTDIO < Estudio: diferencia 1..10 -> 0, si no TMP_VLR_ESTDIOS := Estudio - EstudioOld (sin restar descuento); (b) si SES_VLR_ESTDIO >= Estudio y liquida='S' -> 0; (c) si TMP_VLR_ESTDIOS < 0 -> 0. Siempre termina con GLOBAL.VALOR_ESTUDIO := TMP_VLR_ESTDIOS. Cuando el canon sube pero el estudio no cambia de tarifa, no se cobra nuevo estudio.",
+    "condicion": "ELSIF (NVL(:SES.TMP_VLR_ESTDIOS,0) < (Estudio-EstudioOld) OR Liquida='S') -> IF NVL(SES_VLR_ESTDIO,0) < NVL(Estudio,0) AND :TMP_TPO_SLCTUD NOT IN ('GP','IC','MV','GL') THEN (IF (Estudio-EstudioOld) BETWEEN 1 AND 10 THEN TMP_VLR_ESTDIOS := 0 ELSE TMP_VLR_ESTDIOS := Estudio-EstudioOld) ELSIF NVL(SES_VLR_ESTDIO,0) >= Estudio AND Liquida='S' THEN TMP_VLR_ESTDIOS := 0 ELSIF TMP_VLR_ESTDIOS < 0 THEN TMP_VLR_ESTDIOS := 0; :GLOBAL.VALOR_ESTUDIO := :SES.TMP_VLR_ESTDIOS",
+    "mensaje": null,
+    "origen": "CALCULAR_ESTUDIOS",
+    "fuente": "fmt:L9393-L9528",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de Q-024 (misma diferencia estudio total - acumulado, con 1..10 => 0 y nunca negativo)",
+    "rn_propuesto": "RN-040",
+    "orden": 122
+  },
+  {
+    "id": "R-023",
+    "doc_rn": "RN-041",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "SUMATOTAL, concepto VPM (menor valor pagado): liquidación = estudio de la novedad menos descuento.",
+    "condicion": ":TIPO = 'VPM' -> :VALOR_LIQUIDACION := :TMP_VLR_ESTDIOS - NVL(:TMP_VLOR_DESCTO,0)",
+    "mensaje": null,
+    "origen": "SUMATOTAL",
+    "fuente": "fmt:L9797-L9834",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "liquidación con concepto VPM: estudio - valor (sección 10.4)",
+    "rn_propuesto": "RN-041-VPM",
+    "orden": 41
+  },
+  {
+    "id": "R-024",
+    "doc_rn": "RN-041",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "SUMATOTAL, concepto MPV (mayor valor pagado): liquidación = estudio de la novedad más descuento.",
+    "condicion": ":TIPO = 'MPV' -> :VALOR_LIQUIDACION := :TMP_VLR_ESTDIOS + NVL(:TMP_VLOR_DESCTO,0)",
+    "mensaje": null,
+    "origen": "SUMATOTAL",
+    "fuente": "fmt:L9797-L9834",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "liquidación con concepto MPV: estudio + valor (sección 10.4)",
+    "rn_propuesto": "RN-041-MPV",
+    "orden": 42
+  },
+  {
+    "id": "R-025",
+    "doc_rn": "RN-041",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "SUMATOTAL, concepto DES (descuento, valor por defecto de TIPO): liquidación = estudio de la novedad menos descuento.",
+    "condicion": ":TIPO = 'DES' -> :VALOR_LIQUIDACION := :TMP_VLR_ESTDIOS - NVL(:TMP_VLOR_DESCTO,0)",
+    "mensaje": null,
+    "origen": "SUMATOTAL",
+    "fuente": "fmt:L9797-L9834",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "reemplazada por Q-025 (liquidación negativa se rechaza con 1009)",
+    "rn_propuesto": "RN-041-DES",
+    "orden": 123
+  },
+  {
+    "id": "R-026",
+    "doc_rn": "RN-041",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "SUMATOTAL, otro concepto: liquidación = estudio de la novedad. Después de cualquier cálculo ejecuta Impuestos.CalcPgoSol(NVL(VALOR_LIQUIDACION,0), 1) y deja :LISTINSR := '' (se recalcula en KEY-COMMIT).",
+    "condicion": "ELSE :VALOR_LIQUIDACION := :TMP_VLR_ESTDIOS; Impuestos.CalcPgoSol(NVL(:VALOR_LIQUIDACION,0),1); :LISTINSR := ''",
+    "mensaje": null,
+    "origen": "SUMATOTAL",
+    "fuente": "fmt:L9797-L9834",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "concepto nulo: liquidación = estudio; LISTINSR solo se usa para el recibo",
+    "rn_propuesto": "RN-041-OTRO",
+    "orden": 43
+  },
+  {
+    "id": "R-027",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Impuestos.CalcPgoSol: separa el IVA del valor total. Para el impuesto IVA con indicador 'S': tasa = tasa + 1; base = ROUND(valor / tasa, 0); IVA = ROUND(valor - base, 0). Para otros impuestos (RET, RIVA, ICA): si la base supera el mínimo, impuesto = base * tasa; si no y la base es > 0, se cobra el valor mínimo de cobro; si no, 0. Arma LISTINSR con ',TOT <total>,PSE <base>,<IVAS...>,'.",
+    "condicion": "IVA: vValorImp := vValorBases / (Tasa+1); vValorTmp := ROUND(vValorImp,0); vValorImp := ROUND(vValorBases - vValorTmp,0); vValorBases := vValorTmp. Otros: IF vValorBases > vValorMin THEN vValorBases*Tasa ELSIF vValorBases > 0 THEN vValorCob ELSE 0. LISTINSR := ',TOT '||(VpagoTot + vValorBases)||',PSE '||vValorBases||impuestos",
+    "mensaje": null,
+    "origen": "IMPUESTOS.CalcPgoSol",
+    "fuente": "fmt:L8996-L9236",
+    "tablas": [
+      "IMPSTOS",
+      "CNCPTOS_IMPSTOS",
+      "CNCPTOS_RCDOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "separación de IVA y armado de LISTINSR; solo se ejecuta cuando hay cobro",
+    "rn_propuesto": "RN-NEW-19",
+    "orden": 45
+  },
+  {
+    "id": "R-028",
+    "doc_rn": "RN-011",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Descuento (TIPO='DES'): si el descuento es > 1 y no supera el estudio de la novedad (o la novedad es GL), se considera autorizado automáticamente (la llamada a AUTORIZACION está comentada y autor := true). Se registra el usuario del descuento SES_USRIO_DESC := NVL(GLOBAL.LOGON_USER, SES_USRIO), AUTORIZADO := 'TRUE' y VALOR_LIQUIDACION := -1 * descuento + TMP_VLR_ESTDIOS. La rama de 'No se encuentra autorizado' es inalcanzable. Un descuento mayor que el estudio de la novedad con TIPO DES y no GL no dispara error en este trigger (el mensaje del descuento mayor al estudio solo existe para GL).",
+    "condicion": "((:TIPO = 'DES' AND :SES.TMP_VLOR_DESCTO <= NVL(:SES.TMP_VLR_ESTDIOS,0)) OR (:TIPO = 'DES' AND :TMP_TPO_SLCTUD = 'GL')) AND :SES.TMP_VLOR_DESCTO > 1 -> autor := true; :SES_USRIO_DESC := NVL(:global.logon_user,:SES_USRIO); :AUTORIZADO := 'TRUE'; :VALOR_LIQUIDACION := (DECODE(:TIPO,'DES',-1,1) * NVL(:SES.TMP_VLOR_DESCTO,0)) + NVL(:SES.TMP_VLR_ESTDIOS,0)",
+    "mensaje": "No se encuentra autorizado para realizar un descuento.",
+    "origen": "WHEN-VALIDATE-ITEM (SES.TMP_VLOR_DESCTO)",
+    "fuente": "fmt:L2695-L2766",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "reemplazada por Q-026 (con el interruptor en 'S' concepto DES y descuento = estudio de la novedad)",
+    "rn_propuesto": "RN-011",
+    "orden": 124
+  },
+  {
+    "id": "R-029",
+    "doc_rn": "RN-013",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Descuento no-GL: si el descuento es nulo o <= 0 se establece a 0 (autocorrección). Un descuento entre 0 y 1 (cuando el primer IF no aplica por ser <= 1) queda tal cual. Al final siempre se ejecuta SUMATOTAL.",
+    "condicion": ":TMP_TPO_SLCTUD <> 'GL' AND NVL(:SES.TMP_VLOR_DESCTO,0) <= 0 -> :SES.TMP_VLOR_DESCTO := 0; luego SUMATOTAL",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.TMP_VLOR_DESCTO)",
+    "fuente": "fmt:L2695-L2766",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de Q-007 (descuento nulo o <= 0 se normaliza a 0)",
+    "rn_propuesto": "RN-013",
+    "orden": 125
+  },
+  {
+    "id": "R-030",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Cambiar el concepto TIPO (WHEN-VALIDATE-ITEM de SES.TIPO) solo recalcula el total con SUMATOTAL; las validaciones previas de descuento 1..100 están comentadas (proyecto de facturación electrónica, SPPC 22/11/2020).",
+    "condicion": "SUMATOTAL",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.TIPO)",
+    "fuente": "fmt:L2651-L2660",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "evento de pantalla al cambiar el concepto; en la API el concepto lo fija Q-026 o lo envía el consumidor",
+    "rn_propuesto": "RN-NEW-83",
+    "orden": 126
+  },
+  {
+    "id": "R-031",
+    "doc_rn": "RN-016",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Traslado: la póliza destino digitada debe existir en PLZAS (por número, clase y ramo del parámetro). Al validar carga el nombre del tomador (DSP_PLZA vía PK_TERCEROS.F_NOMBRES), el estado (:ESTADO) y si es de factura mensual (POLIZA_MENSUAL_TS). POST-QUERY aplica la misma verificación de existencia para la póliza actual.",
+    "condicion": "SELECT PK_TERCEROS.F_NOMBRES(POL_PRS_NMRO_IDNTFCCION,POL_PRS_TPO_IDNTFCCION), POL_ESTADO_PLZA, NVL(POL_FCTRA_MNSUAL,'N') INTO :DSP_PLZA, :ESTADO, :POLIZA_MENSUAL_TS FROM PLZAS WHERE POL_NMRO_PLZA = :SES.SES_NMRO_PLZA AND POL_CDGO_CLSE = :PARAMETER.P_CODIGO_CLASE AND POL_RAM_CDGO = :PARAMETER.P_CODIGO_RAMO; NO_DATA_FOUND",
+    "mensaje": "La póliza digitada no existe.",
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_NMRO_PLZA)",
+    "fuente": "fmt:L2102-L2125",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "póliza destino debe indicarse y existir; falla => 1007 (Q-035 duplicada)",
+    "rn_propuesto": "RN-016",
+    "orden": 26
+  },
+  {
+    "id": "R-032",
+    "doc_rn": "RN-017",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Traslado: la póliza destino debe estar vigente (estado V o T; a diferencia de R-003, aquí R no es aceptada).",
+    "condicion": ":ESTADO <> 'V' AND :ESTADO <> 'T'",
+    "mensaje": "La póliza digitada no se encuentra vigente. No puede realizar la operación.",
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_NMRO_PLZA)",
+    "fuente": "fmt:L2102-L2125",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "póliza destino vigente (V/T); falla => 1008 CONFLICTO (Q-036 duplicada)",
+    "rn_propuesto": "RN-017",
+    "orden": 27
+  },
+  {
+    "id": "R-033",
+    "doc_rn": null,
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Efecto del traslado sobre :ESTADO: al validar la póliza destino, :ESTADO se sobrescribe con el estado de la nueva póliza. KEY-COMMIT evalúa R-003 con ese :ESTADO, es decir con el de la póliza destino y no el de la original.",
+    "condicion": ":ESTADO := POL_ESTADO_PLZA de la póliza destino; KEY-COMMIT: :ESTADO IN ('V','R','T')",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (SES.SES_NMRO_PLZA) | KEY-COMMIT",
+    "fuente": "fmt:L2102-L2125",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "efecto colateral de la variable :ESTADO de pantalla; conflicto: la forma evalúa R-003 con la póliza destino, el requerimiento evalúa 1003 sobre la póliza origen (Q-013) y 1008 sobre la destino",
+    "rn_propuesto": "RN-NEW-84",
+    "orden": 127
+  },
+  {
+    "id": "R-034",
+    "doc_rn": null,
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "ui",
+    "descripcion": "El botón L_POLIZA solo abre la LOV CGFK$SES_SES_NMRO_PLZA (pólizas de la sucursal) si la novedad es TS; si no, informa que el campo no se puede actualizar. SES_NMRO_PLZA solo es editable en TS.",
+    "condicion": ":TMP_TPO_SLCTUD = 'TS' -> Show_LOV('CGFK$SES_SES_NMRO_PLZA') ELSE mensaje",
+    "mensaje": "El campo no se puede actualizar",
+    "origen": "WHEN-BUTTON-PRESSED (SES.L_POLIZA)",
+    "fuente": "fmt:L2137-L2147",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "botón y LOV de pantalla",
+    "rn_propuesto": "RN-NEW-85",
+    "orden": 128
+  },
+  {
+    "id": "R-035",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "seguridad",
+    "descripcion": "Campos editables por novedad (ACTIVAR_CONTROLES): AC habilita canon, cuota de administración y descuento; TS habilita además el número de póliza. TMP_VLR_ESTDIOS queda deshabilitado en ambas, el resto de campos de SES (tipo/destino inmueble, clase póliza) queda solo lectura, y el bloque ARR no permite insertar ni cambiar identificación.",
+    "condicion": "AC: ses_cnon_arrndmnto, ses_cta_admnstrcion, tmp_vlor_descto updateable; TS: además ses_nmro_plza updateable; TMP_VLR_ESTDIOS ENABLED false; ARR: insert_allowed false y ARR_TPO_IDNTFCCION/ARR_NMRO_IDNTFCCION no updateables (TMP_TPO_SLCTUD NOT IN ('AD','RC','RI'))",
+    "mensaje": null,
+    "origen": "ACTIVAR_CONTROLES",
+    "fuente": "fmt:L9577-L9739",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "habilitar o deshabilitar campos de pantalla; en la API los campos aplicables están en la tabla de parámetros",
+    "rn_propuesto": "RN-NEW-86",
+    "orden": 129
+  },
+  {
+    "id": "R-036",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "KEY-COMMIT, bloque de estudio y descuento: Estudio := NVL(:TMP_VLR_ESTDIOS,0) y Descuento := NVL(DECODE(:TIPO,'DES',:SES.TMP_VLOR_DESCTO,0),0) (solo cuenta el descuento si TIPO es DES). Primero se ejecuta VERRECBAN (validación del recibo que aplica a GL).",
+    "condicion": "Descuento := NVL(DECODE(:TIPO,'DES',:SES.TMP_VLOR_DESCTO,0),0); Estudio := NVL(:TMP_VLR_ESTDIOS,0)",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "El descuento efectivo es VALOR_DESCUENTO solo si el concepto efectivo es 'DES'; en otro caso es 0. Con el interruptor C_DESCONTAR_LIQUIDACION='S' el descuento es igual al estudio de la novedad. El estudio de la novedad es el calculado por el paquete.",
+    "motivo": "cálculo previo a la liquidación en KEY-COMMIT, ahora con los valores efectivos de la API",
+    "rn_propuesto": "RN-NEW-18",
+    "orden": 40
+  },
+  {
+    "id": "R-037",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Si GLOBAL.SES_NMRO_PLZA es 0, se asigna con la póliza actual de la solicitud (para TS, la póliza destino ya digitada).",
+    "condicion": ":GLOBAL.SES_NMRO_PLZA = 0 -> :GLOBAL.SES_NMRO_PLZA := :SES.SES_NMRO_PLZA",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "variable GLOBAL de pantalla",
+    "rn_propuesto": "RN-NEW-87",
+    "orden": 130
+  },
+  {
+    "id": "R-038",
+    "doc_rn": "RN-005",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Al actualizar la solicitud, el tipo de solicitud SES_TPO_SLCTUD toma el valor de la novedad, salvo que la solicitud actual sea PR, IN, IP o AJ, o la novedad sea IC, MV, GL, GP, CTI o CDT. Con AC y TS la solicitud pasa a tipo AC o TS.",
+    "condicion": ":SES.SES_TPO_SLCTUD NOT IN ('PR','IN','IP','AJ') AND :TMP_TPO_SLCTUD NOT IN ('IC','MV','GL','GP','CTI','CDT') -> :SES.SES_TPO_SLCTUD := :TMP_TPO_SLCTUD",
+    "mensaje": null,
+    "origen": "PRE-UPDATE (SES)",
+    "fuente": "fmt:L1493-L1540",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "SES_TPO_SLCTUD toma el tipo de la novedad salvo PR, IN, IP, AJ (sección 10.5)",
+    "rn_propuesto": "RN-005",
+    "orden": 55
+  },
+  {
+    "id": "R-039",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Al actualizar la solicitud, si el estudio neto de la novedad es positivo (TMP_VLR_ESTDIOS - descuento > 0) se pone SES_VLOR_FCTRA := 0 (la solicitud queda sin valor facturado). La segunda parte de la condición (IC/MV/GL) no aplica a AC/TS.",
+    "condicion": "((NVL(:TMP_VLR_ESTDIOS,0) - NVL(:SES.TMP_VLOR_DESCTO,0)) > 0) OR (NVL(:SES.SES_VLOR_DESCTO,0) > 0 AND :TMP_TPO_SLCTUD IN ('IC','MV','GL')) -> :SES.SES_VLOR_FCTRA := 0",
+    "mensaje": null,
+    "origen": "PRE-UPDATE (SES)",
+    "fuente": "fmt:L1493-L1540",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "SES_VLOR_FCTRA := 0 solo si estudio - descuento > 0 (sección 10.5)",
+    "rn_propuesto": "RN-NEW-26",
+    "orden": 58
+  },
+  {
+    "id": "R-040",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Historial de novedades en SES_DEUDA: si SES_DEUDA es 'N' o 'S' se reemplaza por el tipo de novedad rellenado a 4 caracteres; si no, se antepone el tipo de novedad (RPAD a 4) al valor existente.",
+    "condicion": "IF :SES_DEUDA IN ('N','S') THEN :SES_DEUDA := RPAD(:TMP_TPO_SLCTUD,4,' ') ELSE :SES_DEUDA := RPAD(:TMP_TPO_SLCTUD,4,' ') || :SES_DEUDA",
+    "mensaje": null,
+    "origen": "PRE-UPDATE (SES)",
+    "fuente": "fmt:L1493-L1540",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "historial de novedades en SES_DEUDA (prefijo con el tipo de novedad); luego ACTUALIZA_PGO recalcula (Q-029)",
+    "rn_propuesto": "RN-NEW-27",
+    "orden": 59
+  },
+  {
+    "id": "R-041",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "auditoria",
+    "descripcion": "Auditoría de la actualización de la solicitud: SES_USRIO := usuario del parámetro (P_CODIGO_USUARIO) y SES_FCHA_ACTLZCION := SYSDATE.",
+    "condicion": ":SES.SES_USRIO := :PARAMETER.P_CODIGO_USUARIO; :SES.SES_FCHA_ACTLZCION := SYSDATE",
+    "mensaje": null,
+    "origen": "PRE-UPDATE (SES)",
+    "fuente": "fmt:L1493-L1540",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "auditoría: SES_USRIO con el usuario de la novedad y SES_FCHA_ACTLZCION := SYSDATE",
+    "rn_propuesto": "RN-NEW-23",
+    "orden": 54
+  },
+  {
+    "id": "R-042",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "El valor acumulado del estudio de la solicitud aumenta con el estudio de la novedad: SES_VLR_ESTDIO := SES_VLR_ESTDIO + TMP_VLR_ESTDIOS.",
+    "condicion": ":SES_VLR_ESTDIO := :SES_VLR_ESTDIO + :SES.TMP_VLR_ESTDIOS",
+    "mensaje": null,
+    "origen": "PRE-UPDATE (SES)",
+    "fuente": "fmt:L1493-L1540",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "SES_VLR_ESTDIO := SES_VLR_ESTDIO + estudio de la novedad",
+    "rn_propuesto": "RN-NEW-24",
+    "orden": 56
+  },
+  {
+    "id": "R-043",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Si el concepto es DES, el descuento acumulado de la solicitud aumenta con el descuento de la novedad: SES_VLOR_DESCTO := NVL(SES_VLOR_DESCTO,0) + NVL(TMP_VLOR_DESCTO,0).",
+    "condicion": ":TIPO = 'DES' -> :SES.SES_VLOR_DESCTO := NVL(:SES.SES_VLOR_DESCTO,0) + NVL(:TMP_VLOR_DESCTO,0)",
+    "mensaje": null,
+    "origen": "PRE-UPDATE (SES)",
+    "fuente": "fmt:L1493-L1540",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "SES_VLOR_DESCTO acumula el descuento solo si el concepto es DES",
+    "rn_propuesto": "RN-NEW-25",
+    "orden": 57
+  },
+  {
+    "id": "R-044",
+    "doc_rn": "RN-045",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Marca de deuda: si estudio acumulado - descuento acumulado - pago pagado = 0, SES_DEUDA := 'N' (sin deuda). Esta asignación sobrescribe el historial de R-040.",
+    "condicion": ":SES_VLR_ESTDIO - :SES.SES_VLOR_DESCTO - :SES.SES_PGO_PGDO = 0 -> :SES_DEUDA := 'N'",
+    "mensaje": null,
+    "origen": "PRE-UPDATE (SES)",
+    "fuente": "fmt:L1493-L1540",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "marca de deuda 'N' si estudio - descuento - pagado = 0 (también la recalcula el trigger ACTUALIZA_PGO)",
+    "rn_propuesto": "RN-045",
+    "orden": 60
+  },
+  {
+    "id": "R-045",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Req. 17094: si SES_UAR es nulo se guarda 'N' en la actualización.",
+    "condicion": ":ses.ses_uar IS NULL -> :ses.ses_uar := 'N'",
+    "mensaje": null,
+    "origen": "PRE-UPDATE (SES)",
+    "fuente": "fmt:L1493-L1540",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "SES_UAR := 'N' si es nulo",
+    "rn_propuesto": "RN-NEW-28",
+    "orden": 61
+  },
+  {
+    "id": "R-046",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Commit implícito del bloque SES (tabla base SLCTDES_ESTDIOS, permisos QRY/UPD): al guardar se actualizan solos los campos editables del bloque. AC: SES_CNON_ARRNDMNTO (canon, tras R-009/R-010) y SES_CTA_ADMNSTRCION (cuota, tras R-013/R-014). TS: los mismos dos más SES_NMRO_PLZA (póliza destino del traslado). Además se persisten las columnas que asigna el código: SES_CDGO_ANLSTA (R-011), SES_TPO_SLCTUD (R-038), SES_VLOR_FCTRA (R-039), SES_DEUDA (R-040/R-044), SES_USRIO y SES_FCHA_ACTLZCION (R-041), SES_VLR_ESTDIO (R-042), SES_VLOR_DESCTO (R-043), SES_UAR (R-045) y SES_USRIO_DESC (R-028). Los campos temporales TMP_ y LIQ_ no se persisten. El descuento (TMP_VLOR_DESCTO) no es columna: solo alimenta SES_VLOR_DESCTO.",
+    "condicion": "UPDATE SLCTDES_ESTDIOS SET SES_CNON_ARRNDMNTO = :SES.SES_CNON_ARRNDMNTO [AC, TS], SES_CTA_ADMNSTRCION = :SES.SES_CTA_ADMNSTRCION [AC, TS], SES_NMRO_PLZA = :SES.SES_NMRO_PLZA [solo TS] WHERE SES_NMRO = :SES.SES_NMRO",
+    "mensaje": null,
+    "origen": "Commit implicito del bloque SES",
+    "fuente": "doc:L796-L798",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "UPDATE de SLCTDES_ESTDIOS con canon, cuota y, en TS, la póliza destino, más las columnas calculadas",
+    "rn_propuesto": "RN-NEW-30",
+    "orden": 63
+  },
+  {
+    "id": "R-047",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Resultado provisional: si la novedad no es GP/MV/IC/GL, GLOBAL.SIN_RESULTADO = 'N' y GLOBAL.TERMINA_BIEN = 'S', se hace COMMIT y se ejecuta DAR_RESULTADO_PROVISIONAL(:FECHA). La documentación F3 dice que siempre se genera; el código lo condiciona a GLOBAL.SIN_RESULTADO = 'N'. Esa variable no se asigna en el paquete ni en las unidades extraídas (se asume que viene de la forma que llama).",
+    "condicion": "NVL(:TMP_TPO_SLCTUD,'999') NOT IN ('GP','MV','IC','GL') AND :GLOBAL.SIN_RESULTADO = 'N' AND :GLOBAL.TERMINA_BIEN = 'S' -> COMMIT; DAR_RESULTADO_PROVISIONAL(:FECHA)",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "reemplazada por Q-048 (resultado definitivo y transacción única en lugar del resultado provisional con COMMIT intermedio)",
+    "rn_propuesto": "RN-NEW-88",
+    "orden": 131
+  },
+  {
+    "id": "R-048",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "DAR_RESULTADO_PROVISIONAL recorre todos los registros del bloque ARR e inserta un resultado provisional ('P') por arrendatario en RSLTDOS_ARRNDTRIOS: rea_nmro_slctud = ARR_NMRO_SLCTUD, rea_fcha_rsltdo = :FECHA (SYSDATE del POST-QUERY), rea_tpo_estdio = TMP_TPO_SLCTUD (AC o TS), rea_tpo_rsltdo = 'P', rea_fcha_entrga = SYSDATE, rea_cdgo_anlsta = SES_CDGO_ANLSTA, rea_usrio = usuario, rea_fcha_actlzcion = SYSDATE, rea_punto_atencion = REA_PUNTO_ATENCION.",
+    "condicion": "INSERT INTO Rsltdos_Arrndtrios (rea_nmro_slctud, rea_fcha_rsltdo, rea_tpo_estdio, rea_tpo_rsltdo, rea_fcha_entrga, rea_cdgo_anlsta, rea_usrio, rea_fcha_actlzcion, rea_punto_atencion) VALUES (:ARR_NMRO_SLCTUD, Fecha, :TMP_TPO_SLCTUD, 'P', sysdate, :ses_cdgo_anlsta, :parameter.p_codigo_usuario, sysdate, :rea_punto_atencion) por cada registro de ARR",
+    "mensaje": null,
+    "origen": "DAR_RESULTADO_PROVISIONAL",
+    "fuente": "fmt:L7412-L7448",
+    "tablas": [
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Por cada arrendatario vigente de la solicitud se registra primero el resultado provisional 'P' (reestudio) como paso del patrón de resultado definitivo (Q-045); luego se marca 'D' con analista '999', se elimina el resultado anterior y se inserta el nuevo. Se usa el punto de atención de la entrada (default '01').",
+    "motivo": "la forma dejaba el provisional; el requerimiento lo convierte en definitivo",
+    "rn_propuesto": "RN-NEW-33",
+    "orden": 66
+  },
+  {
+    "id": "R-049",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Si algún arrendatario del bloque ARR no tiene tipo de arrendatario (ARR_TPO_ARRNDTRIO nulo), se aborta la generación del resultado provisional y GLOBAL.TERMINA_BIEN := 'N'.",
+    "condicion": ":ARR_TPO_ARRNDTRIO IS NULL -> :GLOBAL.TERMINA_BIEN := 'N'; EXIT",
+    "mensaje": null,
+    "origen": "DAR_RESULTADO_PROVISIONAL",
+    "fuente": "fmt:L7412-L7448",
+    "tablas": [
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Si la solicitud no tiene arrendatarios vigentes, o alguno no tiene tipo de arrendatario, no se genera el resultado: rechazar con 1010 (CONFLICTO) y ROLLBACK. Mensaje sugerido: 'La solicitud no tiene arrendatarios vigentes para generar el resultado.'",
+    "motivo": "la forma abortaba con una bandera de pantalla; equivalente: código 1010",
+    "rn_propuesto": "RN-NEW-34",
+    "orden": 67
+  },
+  {
+    "id": "R-050",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Errores en el insert del resultado provisional: una excepción muestra el SQLERRM seguido de 'ERROR INSERTANDO'; si el insert no afecta registros (SQL%NOTFOUND) se muestra el mensaje y se sale de la forma sin commit. Al terminar con TERMINA_BIEN = 'S' se informa que la solicitud fue enviada a reestudio.",
+    "condicion": "SQL%NOTFOUND -> EXIT_FORM(NO_COMMIT); EXCEPTION WHEN OTHERS -> MOSTRAR_MENSAJE(SQLERRM || 'ERROR INSERTANDO'); :GLOBAL.TERMINA_BIEN = 'S' -> mensaje informativo",
+    "mensaje": "La Solicitud no se Asigno para Reestudio, Intente de Nuevo",
+    "origen": "DAR_RESULTADO_PROVISIONAL",
+    "fuente": "fmt:L7412-L7448",
+    "tablas": [
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Si falla el insert del resultado o no afecta registros, ROLLBACK y devolver 9999 (INTERNO) con mensaje saneado, sin exponer SQLERRM. El mensaje de envío a reestudio es de pantalla y no aplica.",
+    "motivo": "manejo de errores de la forma convertido al esquema de códigos de la API",
+    "rn_propuesto": "RN-NEW-35",
+    "orden": 68
+  },
+  {
+    "id": "R-051",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Liquidación en KEY-COMMIT: se hace COMMIT; si VALOR_LIQUIDACION > 0 se calculan impuestos con Impuestos.CalcPgoSol(Estudio - Descuento, 1) y, si el tipo de solicitud no es IN (Inducción, Mantis 65705), se genera el recibo con ABR_INSERTA_RCBO(ciudad, oficina, Mensaje). Si ABR_INSERTA_RCBO devuelve mensaje, se muestra como error y se detiene. Nota: ABR_INSERTA_RCBO usa :VALOR_LIQUIDACION y no el valor de CalcPgoSol; esa llamada solo reconstruye LISTINSR.",
+    "condicion": ":VALOR_LIQUIDACION > 0 -> Impuestos.CalcPgoSol((Estudio - Descuento),1); IF :SES.SES_TPO_SLCTUD != 'IN' THEN ABR_INSERTA_RCBO(:PARAMETER.P_Ciudad, :PARAMETER.P_Oficina, Mensaje); IF Mensaje IS NOT NULL -> MOSTRAR_MENSAJE(Mensaje,'E',TRUE)",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [
+      "RCBOS_CJA"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "si la liquidación es >= 1 y la solicitud no es IN, se genera el recibo; con interruptor 'S' la liquidación es 0 (Q-051)",
+    "rn_propuesto": "RN-NEW-39",
+    "orden": 72
+  },
+  {
+    "id": "R-052",
+    "doc_rn": "RN-042",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "No se genera recibo/liquidación cuando el tipo de solicitud actual es IN (Inducción).",
+    "condicion": ":SES.SES_TPO_SLCTUD != 'IN' (condición para llamar ABR_INSERTA_RCBO)",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "reemplazada por Q-051 (condiciones para generar recibo, incluida la exclusión de tipo IN)",
+    "rn_propuesto": "RN-042",
+    "orden": 132
+  },
+  {
+    "id": "R-053",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "ABR_INSERTA_RCBO: para AC y TS el recibo es de estudio de solicitud: texto 'Pago estudio de solicitud No. <SES_NMRO>' y código de cobro '70' (MV=73, IC=74, GP=72 no aplican). Referencia = SES_NMRO (rpad 10) || SES_FCHA_INGRSO (DD/MM/YYYY) || SES_NMRO_PLZA. IVA actual con PKG_OPERACION.FUN_VALOR_IVA.",
+    "condicion": "ELSE vTexto := 'Pago estudio de solicitud No. ' || to_char(:SES_NMRO); vcobro := '70'; Referencia := rpad(to_char(:SES_NMRO),10,' ') || to_char(:SES_FCHA_INGRSO,'DD/MM/YYYY') || to_char(:SES_NMRO_PLZA); V_IVA := PKG_OPERACION.FUN_VALOR_IVA",
+    "mensaje": null,
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "texto, código de cobro 70 y referencia del recibo de estudio (solo con cobro)",
+    "rn_propuesto": "RN-NEW-42",
+    "orden": 76
+  },
+  {
+    "id": "R-054",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "ABR_INSERTA_RCBO no crea recibo si el valor de la liquidación es menor a 1: retorna silenciosamente sin mensaje.",
+    "condicion": "Valor := :valor_liquidacion; IF NVL(Valor,0) < 1 THEN RETURN",
+    "mensaje": null,
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "no se crea recibo si la liquidación es menor a 1",
+    "rn_propuesto": "RN-NEW-43",
+    "orden": 77
+  },
+  {
+    "id": "R-055",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Inserta el encabezado del recibo en RCBOS_CJA con número = Numero_recibo, compañía '42', tipo 'R', oficina, identificación del parámetro (NMR_IDENTIFICACION/TPO_IDENTIFICACION), estado 'T' (tramitado), fecha SYSDATE, valor = VALOR_LIQUIDACION, usuario, texto, sucursal, compañía de tesorería '42' y división política. División: DIR.DI_DIVPOL_CODIGO; si es nula, la dirección de la solicitud tipo 'R'; si no, tipo 'E'. Guarda GLOBAL.RECIBO := Numero. Error: 'Error al insertar recibo <<rcbos_cja>>. <SQLERRM>'.",
+    "condicion": "INSERT INTO RCBOS_CJA (RCC_NMRO_RCBO, RCC_CIA_CDGO, RCC_TPO_RCBO, RCC_OFI_CDGO, RCC_NMRO_IDNTFCCION, RCC_TPO_IDNTFCCION, RCC_ESTDO_RCBO, RCC_FCHA_RCBO, RCC_VLOR_RCBO, RCC_USRIO, RCC_FCHA_MDFCCION, RCC_TXTO, RCC_SUC_CDGO, RCC_CIA_CDGO_TES, RCC_DIV_CDGO) VALUES (Numero,'42','R',Oficina,:PARAMETER.NMR_IDENTIFICACION,:PARAMETER.TPO_IDENTIFICACION,'T',Fecha,Valor,:PARAMETER.P_CODIGO_USUARIO,sysdate,vTexto,:PARAMETER.P_CODIGO_SUCURSAL,'42',V_DIVISION_POL)",
+    "mensaje": "Error al insertar recibo <<rcbos_cja>>. <SQLERRM>",
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [
+      "RCBOS_CJA",
+      "DIRECCIONES"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "insert del encabezado del recibo en RCBOS_CJA (solo con cobro)",
+    "rn_propuesto": "RN-NEW-44",
+    "orden": 78
+  },
+  {
+    "id": "R-056",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Crea el documento de liquidación en Tronador con pk_inter_teso_sai_int.nuevo_docu(Numero, P_CIA_TRO42, 'E', NMR_IDENTIFICACION, TPO_IDENTIFICACION, actividad (NVL(PARAMETER.ACTIVIDAD,1)), VALOR_LIQUIDACION, P_CON_TESO, P_AGCIA_TRON42, descripción, texto, SES_NMRO_PLZA, lower(user)). La descripción es 'Solicitud : <n>' + dirección del inmueble + 'ADMINISTRADO POR : ' + DSP_PLZA, truncada a 200 caracteres. Si falla, Mensaje := SQLERRM y se aborta.",
+    "condicion": "pk_inter_teso_sai_int.nuevo_docu(TO_CHAR(Numero), :PARAMETER.P_CIA_TRO42, 'E', :PARAMETER.NMR_IDENTIFICACION, :PARAMETER.TPO_IDENTIFICACION, vTpoActvidad, :VALOR_LIQUIDACION, ConcepT, vAgencia, vDescripcion, vTexto, TO_CHAR(:SES_NMRO_PLZA), Lower(user)); vDescripcion := SUBSTR(vDescripcion,1,200)",
+    "mensaje": null,
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "creación del documento de liquidación en Tronador (nuevo_docu)",
+    "rn_propuesto": "RN-NEW-45",
+    "orden": 79
+  },
+  {
+    "id": "R-057",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Inserta el detalle del recibo en DTLLES_RCBOS_CJA (referencia, número, compañía '42', tipo 'R', origen 'R', tipo referencia '01', código de cobro vCobro ('70'), valor pagado = VALOR_LIQUIDACION, usuario, SYSDATE). Error: 'Error al insertar <<DTLLE_RCBOS_CJA>> .<SQLERRM>'.",
+    "condicion": "INSERT INTO DTLLES_RCBOS_CJA VALUES (Referencia, Numero, '42', 'R', 'R', '01', vCobro, Valor, :PARAMETER.P_CODIGO_USUARIO, sysdate)",
+    "mensaje": "Error al insertar <<DTLLE_RCBOS_CJA>> .<SQLERRM>",
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [
+      "DTLLES_RCBOS_CJA"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "insert del detalle del recibo en DTLLES_RCBOS_CJA",
+    "rn_propuesto": "RN-NEW-46",
+    "orden": 80
+  },
+  {
+    "id": "R-058",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Concepto base del recibo (PSE): el concepto sale de LISTINSR (segundo ítem tras TOT) y su descripción de RETDESCCONCPTO. El valor base es v_valor_e = ROUND(VALOR_LIQUIDACION / (1 + V_IVA/100), 0). Se inserta en CNCPTOS_DTLLE_RCBOS (tipo 'P') y se reporta a tesorería con pk_inter_teso_sai_int.total_concepto(Numero, ConceptoETS, DescConce, v_valor_e). Error: 'Error al insertar <<CNCPTO_DTLLE_RCBOS>> .<SQLERRM>'.",
+    "condicion": "v_valor_e := round(:valor_liquidacion / (1 + (V_IVA/100)),0); INSERT INTO CNCPTOS_DTLLE_RCBOS ... VALUES (Referencia,Numero,'42','R','R',vCobro,ConceptoETS,'P',NVL(V_Valor_e,0),:PARAMETER.P_CODIGO_USUARIO,sysdate,NULL,NULL); pk_inter_teso_sai_int.total_concepto(Numero, ConceptoETS, DescConce, NVL(V_Valor_e,0))",
+    "mensaje": "Error al insertar <<CNCPTO_DTLLE_RCBOS>> .<SQLERRM>",
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [
+      "CNCPTOS_DTLLE_RCBOS",
+      "CNCPTOS_RCDOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "concepto base del recibo (PSE) con IVA de PKG_OPERACION.FUN_VALOR_IVA (Q-054)",
+    "rn_propuesto": "RN-NEW-47",
+    "orden": 81
+  },
+  {
+    "id": "R-059",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Concepto de IVA del recibo: valor = VALOR_LIQUIDACION - v_valor_e. Si es distinto de 0 se inserta en CNCPTOS_DTLLE_RCBOS con el concepto de LISTINSR (normalmente IVAS) y se informa a tesorería con det_concepto. Si el IVA calculado es 0 se muestra error y se detiene (MOSTRAR_MENSAJE con TRUE).",
+    "condicion": "v_valor := :VALOR_LIQUIDACION - NVL(V_Valor_e,0); IF NVL(v_Valor,0) <> 0 THEN INSERT INTO CNCPTOS_DTLLE_RCBOS ... Concepto, NVL(V_Valor,0); IF Concepto = 'IVAS' THEN v_VALOR_IVA := v_Valor; pk_inter_teso_sai_int.det_concepto(Numero, ConceptoEts, Concepto, DescConce, v_valor_iva) ELSE error",
+    "mensaje": "No hay concepto de IVA de estudios, no se puede generar la liquidación.",
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [
+      "CNCPTOS_DTLLE_RCBOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "concepto IVA del recibo (IVAS); si falta, error y ROLLBACK (3001)",
+    "rn_propuesto": "RN-NEW-48",
+    "orden": 82
+  },
+  {
+    "id": "R-060",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Relaciona el recibo en RLCION_RCBOS_CJA (compañía '40', número, 0, fecha, 0, VALOR_LIQUIDACION, 0, factura 0, usuario, SYSDATE, 'P', identificación y tipo de identificación del parámetro) y cierra la liquidación en Tronador con pk_inter_teso_sai_int.cerrar_liquidacion(Numero, P_CIA_TRO42, 'E', fecha 'YYYYMMDD HH24:MI:SS'). Errores: 'Error al insertar <<RLCION_RCBOS_CJA>> .<SQLERRM>' y 'Error al llamar procedimiento cerrar_liquidacion.<SQLERRM>'.",
+    "condicion": "INSERT INTO RLCION_RCBOS_CJA VALUES ('40',Numero,0,Fecha,0,:VALOR_LIQUIDACION,0,Factura,:PARAMETER.P_CODIGO_USUARIO,sysdate,'P',:PARAMETER.NMR_IDENTIFICACION,:PARAMETER.TPO_IDENTIFICACION); pk_inter_teso_sai_int.cerrar_liquidacion(Numero, :PARAMETER.P_CIA_TRO42, 'E', TO_CHAR(Fecha,'YYYYMMDD HH24:MI:SS'))",
+    "mensaje": "Error al insertar <<RLCION_RCBOS_CJA>> .<SQLERRM>",
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [
+      "RLCION_RCBOS_CJA"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "relación del recibo en RLCION_RCBOS_CJA y cierre de la liquidación en Tronador",
+    "rn_propuesto": "RN-NEW-49",
+    "orden": 83
+  },
+  {
+    "id": "R-061",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "auditoria",
+    "descripcion": "Al terminar el recibo se informa 'Se Creo la Liquidacion No. <Numero>' (mensaje informativo y Message). Luego se vuelve a consultar PLZAS para saber si la póliza (en TS la nueva, Mantis 76080) es de factura mensual y se refresca :POLIZA_MENSUAL (si no existe, conserva el valor previo).",
+    "condicion": "SELECT NVL(POL_FCTRA_MNSUAL,'N') INTO V_MENSUAL FROM PLZAS WHERE POL_NMRO_PLZA = :SES.SES_NMRO_PLZA AND POL_CDGO_CLSE = :PARAMETER.P_CODIGO_CLASE AND POL_RAM_CDGO = :PARAMETER.P_CODIGO_RAMO (NO_DATA_FOUND -> V_MENSUAL := :POLIZA_MENSUAL); :POLIZA_MENSUAL := V_MENSUAL",
+    "mensaje": "Se Creo la Liquidacion No. <Numero>",
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Al terminar el recibo se devuelve el número en NUMERO_LIQUIDACION y NUMERO_RECIBO (mismo valor); el mensaje informativo de pantalla no aplica. Se vuelve a consultar PLZAS para saber si la póliza efectiva (destino en TS) es de factura mensual.",
+    "motivo": "el mensaje 'Se creó la liquidación' pasa a ser un campo de salida",
+    "rn_propuesto": "RN-NEW-50",
+    "orden": 84
+  },
+  {
+    "id": "R-062",
+    "doc_rn": "RN-044",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Nota crédito por mayor valor pagado: si el concepto es MPV y el descuento > 0 y el descuento >= parámetro de facturación (PRMTRS_FCTRCN con COD_CIA=7 y CODIGO=1, DAT_NUM; 0 si falla la consulta), se inserta en NOTAS_CREDITO_CREAR (SECUENCIA SEQ_NC_IND.NEXTVAL, solicitud, liquidación, valor estudio SES_VLR_ESTDIO, mayor valor pagado TMP_VLOR_DESCTO, fecha radicación SES_FCHA_INGRSO, usuario, SYSDATE, estado 'P', sucursal). Error: 'Error al insertar en NOTAS_CREDITO_CREAR <SQLERRM>'. TIPO es 'DES' por defecto, así que solo aplica si el usuario cambia el concepto a MPV.",
+    "condicion": ":TIPO = 'MPV' AND :TMP_VLOR_DESCTO > 0 AND :TMP_VLOR_DESCTO >= V_VALOR_PAR (SELECT DAT_NUM FROM PRMTRS_FCTRCN WHERE COD_CIA = 7 AND CODIGO = 1) -> INSERT INTO NOTAS_CREDITO_CREAR (SECUENCIA,SOLICITUD,LIQUIDACION,VALOR_ESTUDIO,MAYOR_VALOR_PAGADO,FECHA_RADICACION,USUARIO_CREACION,FECHA_CREACION,ESTADO,FACTURA_DIAN,FACTURA_SAI,SUCURSAL,NOTA_CREDITO_CREADA,FECHA_CREACION_NOTA)",
+    "mensaje": "Error al insertar en NOTAS_CREDITO_CREAR <SQLERRM>",
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [
+      "NOTAS_CREDITO_CREAR",
+      "PRMTRS_FCTRCN"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "nota crédito por concepto MPV con descuento >= parámetro; solo con cobro",
+    "rn_propuesto": "RN-044",
+    "orden": 85
+  },
+  {
+    "id": "R-063",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Factura mensual con recibo: si la póliza es de factura mensual (POLIZA_MENSUAL = 'S') se inserta en FCTRCION_SLCTDES (solicitud, póliza, número recibo, 0, NULL, valor = base + IVA, NULL, 'N', 0, NULL, 0, base, IVA, usuario, SYSDATE) y en RELACION_FACTURAS_RCBOS (secuencia SEQ_REL_FCTRAS_RCBOS, factura 0, compañía '42', sucursal, recibo, póliza, SYSDATE, valor base+IVA, usuario, SYSDATE). Errores: 'Error al insertar en FCTRAS_SLCTDES <SQLERRM>' y 'Error al insertar en RELACION_FACTURAS_RCBOS <SQLERRM>'.",
+    "condicion": ":POLIZA_MENSUAL = 'S' -> INSERT INTO FCTRCION_SLCTDES VALUES (:SES_NMRO,:SES_NMRO_PLZA,Numero,0,NULL,NVL(V_VALOR_E,0)+NVL(v_VALOR_IVA,0),null,'N',0,NULL,0,NVL(V_VALOR_E,0),NVL(v_VALOR_IVA,0),:PARAMETER.P_CODIGO_USUARIO,sysdate); INSERT INTO RELACION_FACTURAS_RCBOS (RFR_SECUENCIA, RFR_NRO_FACTURA, RFR_CODIGO_CIA, RFR_SUCURSAL, RFR_NRO_RECIBO, RFR_NRO_POLIZA, RFR_FECHA_COBRO, RFR_VALOR_FACTURA, RFR_USUARIO, RFR_FCHA_MODIFICACION)",
+    "mensaje": "Error al insertar en FCTRAS_SLCTDES <SQLERRM>",
+    "origen": "ABR_INSERTA_RCBO",
+    "fuente": "fmt:L8441-L8962",
+    "tablas": [
+      "FCTRCION_SLCTDES",
+      "RELACION_FACTURAS_RCBOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "factura mensual con recibo (Q-053 duplicada)",
+    "rn_propuesto": "RN-NEW-51",
+    "orden": 86
+  },
+  {
+    "id": "R-064",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Verificación de la factura mensual tras generar el recibo (Mantis 58553 traslado de pólizas / 76080): se consulta de nuevo la póliza y si POLIZA_MENSUAL = 'S' y POLIZA_MENSUAL_TS = 'S' y hay Numero_recibo, se cuenta el recibo en FCTRCION_SLCTDES y RELACION_FACTURAS_RCBOS; si existen en ambas se hace COMMIT_FORM, si no se muestra error. POLIZA_MENSUAL_TS solo se carga al validar SES_NMRO_PLZA (TS); en AC es nulo y esta verificación no se ejecuta.",
+    "condicion": ":POLIZA_MENSUAL = 'S' AND :POLIZA_MENSUAL_TS = 'S' AND :Numero_recibo IS NOT NULL -> SELECT COUNT(8) FROM FCTRCION_SLCTDES WHERE FCS_LQDCION = :Numero_recibo; SELECT COUNT(8) FROM RELACION_FACTURAS_RCBOS WHERE RFR_NRO_RECIBO = :Numero_recibo; IF NVL(existe_recibo,0) > 0 AND NVL(EXISTE_FCTRA,0) > 0 THEN COMMIT_FORM ELSE error",
+    "mensaje": "Error en la Radiciación. No insertó la solicitud en Factura mensual",
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [
+      "FCTRCION_SLCTDES",
+      "RELACION_FACTURAS_RCBOS",
+      "PLZAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Cuando la póliza efectiva es de factura mensual y hay recibo, verificar que existan los registros en FCTRCION_SLCTDES y RELACION_FACTURAS_RCBOS; si falta alguno, ROLLBACK y devolver 9999 (INTERNO). Aplica en AC y en TS sin depender de variables de pantalla.",
+    "motivo": "la forma solo lo verificaba en TS con variables de pantalla; el requerimiento lo aplica a la póliza efectiva",
+    "rn_propuesto": "RN-NEW-53",
+    "orden": 88
+  },
+  {
+    "id": "R-065",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Liquidación en cero: cuando VALOR_LIQUIDACION no es > 0, no hay recibo, pero si la póliza es de factura mensual (se vuelve a consultar PLZAS para refrescar POLIZA_MENSUAL) se insertan registros en cero para el cierre mensual (SPPC 28/11/2020): FCTRCION_SLCTDES (solicitud, póliza, 0, 0, NULL, 0, null, 'S', 0, null, 0, 0, 0, usuario, SYSDATE) y RELACION_FACTURAS_RCBOS (factura 0, compañía '42', sucursal, recibo 0, póliza, SYSDATE, valor 0) seguido de COMMIT_FORM. Errores: 'Error al insertar en FCTRAS_SLCTDES <SQLERRM>' / 'Error al insertar en RELACION_FACTURAS_RCBOS <SQLERRM>' (se asigna a la variable Mensaje y se retorna).",
+    "condicion": "NOT (:VALOR_LIQUIDACION > 0) AND :POLIZA_MENSUAL = 'S' -> INSERT INTO FCTRCION_SLCTDES VALUES (:SES_NMRO,:SES_NMRO_PLZA,0,0,NULL,0,null,'S',0,null,0,0,0,:PARAMETER.P_CODIGO_USUARIO,sysdate); INSERT INTO RELACION_FACTURAS_RCBOS (...) VALUES (SEQ_REL_FCTRAS_RCBOS.NEXTVAL,0,'42',:PARAMETER.P_CODIGO_SUCURSAL,0,:SES_NMRO_PLZA,SYSDATE,0,:PARAMETER.P_CODIGO_USUARIO,SYSDATE); COMMIT_FORM",
+    "mensaje": "Error al insertar en FCTRAS_SLCTDES <SQLERRM>",
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [
+      "FCTRCION_SLCTDES",
+      "RELACION_FACTURAS_RCBOS",
+      "PLZAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "factura mensual con liquidación en cero: registros en 0 para el cierre mensual (caso habitual con interruptor 'S')",
+    "rn_propuesto": "RN-NEW-52",
+    "orden": 87
+  },
+  {
+    "id": "R-066",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Cierre del guardado: si el estado de la forma no es 'QUERY' muestra error con SQLERRM; si no, cuando no hay Mensaje y la novedad no es GL se ejecuta COMMIT_FORM (que dispara PRE-UPDATE y el commit implícito del bloque SES, R-046). Luego ACTIVAR_CONTROLES('N') bloquea la edición de campos y se vuelve a SES.SES_NMRO.",
+    "condicion": ":System.Form_Status <> 'QUERY' -> MOSTRAR_MENSAJE('Error - ' || SQLERRM,'E',TRUE) ELSIF Mensaje IS NULL AND :TMP_TPO_SLCTUD <> 'GL' THEN COMMIT_FORM; ACTIVAR_CONTROLES('N')",
+    "mensaje": "Error - <SQLERRM>",
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "El cierre es un único COMMIT al final de la ejecución exitosa y ROLLBACK ante cualquier error; no hay COMMIT_FORM ni ACTIVAR_CONTROLES. Ver Q-048.",
+    "motivo": "cierre de guardado de la pantalla convertido a transacción única",
+    "rn_propuesto": "RN-NEW-57",
+    "orden": 92
+  },
+  {
+    "id": "R-067",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "auditoria",
+    "descripcion": "Verificación posterior del recibo generado (DAP 10/09/2013, Mantis interno 18025): si GLOBAL.RECIBO <> '0' se verifica que el recibo exista en RCBOS_CJA; si no existe se muestra el error y se sale de la forma con rollback total. Se busca el detalle en DTLLES_RCBOS_CJA y los conceptos en CNCPTOS_DTLLE_RCBOS con MAX(); si hay excepción se anula el recibo (RCC_ESTDO_RCBO := 'V') y COMMIT. Nota: MAX() sobre cero filas no genera excepción (devuelve NULL), por lo que en la práctica la anulación del detalle y de los conceptos no se dispara. Al final GLOBAL.RECIBO := '0'.",
+    "condicion": ":global.recibo <> '0' -> SELECT RCC_NMRO_RCBO FROM RCBOS_CJA WHERE RCC_NMRO_RCBO = TO_NUMBER(:global.recibo) (WHEN OTHERS -> EXIT_FORM(NO_COMMIT, FULL_ROLLBACK)); SELECT max(DRC_NMRO_RCBO) FROM DTLLES_RCBOS_CJA ...; SELECT max(CDR_NMRO_RCBO) FROM CNCPTOS_DTLLE_RCBOS ...; (WHEN OTHERS -> UPDATE RCBOS_CJA SET RCC_ESTDO_RCBO = 'V'; COMMIT); :global.recibo := '0'",
+    "mensaje": "Error: no quedo grabada la liquidación.<SQLERRM>",
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [
+      "RCBOS_CJA",
+      "DTLLES_RCBOS_CJA",
+      "CNCPTOS_DTLLE_RCBOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Tras generar el recibo, verificar que exista en RCBOS_CJA y que tenga detalle en DTLLES_RCBOS_CJA y conceptos en CNCPTOS_DTLLE_RCBOS; si falta alguno, ROLLBACK y devolver 3001 (INTERNO). La verificación debe comprobar filas reales, no solo MAX().",
+    "motivo": "la forma anulaba el recibo con un MAX() que nunca falla; en la API se rechaza con 3001",
+    "rn_propuesto": "RN-NEW-54",
+    "orden": 89
+  },
+  {
+    "id": "R-068",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Excepciones generales del bloque de guardado: un error en la rama de estado de la póliza se muestra como 'Error - <SQLERRM>'; errores en la liquidación y en el cierre se muestran como SQLERRM con severidad de error; el error general NO_CONEXION sale con rollback (R-001).",
+    "condicion": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE('Error - ' || SQLERRM,'E',TRUE) / MOSTRAR_MENSAJE(SQLERRM,'E',TRUE) / MOSTRAR_MENSAJE(SQLERRM,'E',FALSE)",
+    "mensaje": "Error - <SQLERRM>",
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Cualquier excepción no controlada hace ROLLBACK y devuelve 9999 (INTERNO) con mensaje saneado; nunca se propaga ni se expone SQLERRM.",
+    "motivo": "mensajes de error de pantalla convertidos al blindaje de la API",
+    "rn_propuesto": "RN-NEW-58",
+    "orden": 93
+  },
+  {
+    "id": "R-069",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Validaciones de descuento sobre el valor del estudio y del valor de la liquidación en TMP_VLR_ESTDIOS (RN-010) y VALIDAR_ESTADO no aplican a AC/TS porque TMP_VLR_ESTDIOS está deshabilitado (ACTIVAR_CONTROLES): solo es editable para MV, IC y GP; en AC/TS lo calcula el sistema.",
+    "condicion": "TMP_VLR_ESTDIOS ENABLED = false para AC y TS",
+    "mensaje": null,
+    "origen": "ACTIVAR_CONTROLES | WHEN-VALIDATE-ITEM (SES.TMP_VLR_ESTDIOS)",
+    "fuente": "fmt:L9577-L9739",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "campo deshabilitado de pantalla; el estudio de la novedad lo calcula el paquete",
+    "rn_propuesto": "RN-NEW-89",
+    "orden": 133
+  },
+  {
+    "id": "R-070",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "ui",
+    "descripcion": "Bloque comentado: en KEY-COMMIT existe una rama antigua (comentada con /* */) que validaba Estudio - Descuento (descuento que generaba liquidación entre 1 y 100 con CLEAR_FORM, liquidación en 0 con descuento, etc.) y que ya no aplica; se reemplazó por el proyecto de facturación electrónica (SPPC 28/11/2020). Y el bloque comentado de actualización de correo electrónico del arrendatario en KEY-COMMIT (movido a POST-INSERT del bloque ARR, SPPC 08/02/2021) tampoco se ejecuta.",
+    "condicion": "ELSIF ((Estudio - Descuento) = 0) AND (Descuento <> 0) ... ELSIF ((Estudio - Descuento) <> 0) OR (Descuento <> 0) ... (comentado)",
+    "mensaje": "ERROR El descuento intenta generar un liquidación por <valor>",
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L361-L829",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": false,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "no vigente: código comentado y reemplazado por el proyecto de facturación electrónica",
+    "rn_propuesto": "RN-NEW-90",
+    "orden": 134
+  },
+  {
+    "id": "Q-001",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "La solicitud debe existir en SLCTDES_ESTDIOS; si no, la novedad se rechaza. Es el paso 1 del orquestador PRC_PROCESAR_NOVEDAD.",
+    "condicion": "solicitud (SES_NMRO) no existe => codigo 1001",
+    "mensaje": null,
+    "origen": "REQ 4.1 / 5.1",
+    "fuente": "req:requerimiento.md:L594",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "la solicitud debe existir; 1001 NO_ENCONTRADO",
+    "rn_propuesto": "RN-NEW-09",
+    "orden": 11
+  },
+  {
+    "id": "Q-002",
+    "doc_rn": "RN-02",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "REEMPLAZA R-002. El punto de atención ya no es obligatorio para el consumidor: si llega NULL el paso 0 aplica el default '01' y nunca se rechaza. El código 1002 queda como salvaguarda defensiva y no se emite en uso normal (tampoco si el backend envía el campo explícitamente en NULL).",
+    "condicion": "PUNTO_ATENCION IS NULL => PUNTO_ATENCION := '01' (continúa); salvaguarda: punto de atención nulo tras paso 0 => codigo 1002",
+    "mensaje": null,
+    "origen": "REQ 3.1.1 / 5.1",
+    "fuente": "req:requerimiento.md:L595",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "reemplaza R-002: default '01' del punto de atención; 1002 solo como salvaguarda",
+    "rn_propuesto": "RN-02",
+    "orden": 3
+  },
+  {
+    "id": "Q-003",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Paso 0 (PRC_RESOLVER_PARAMETROS_AMBIENTE): valores por defecto fijos de los campos opcionales cuando llegan NULL; el backend puede sobrescribirlos enviando el campo.",
+    "condicion": "SUCURSAL NULL => '2501' (C_SUCURSAL_DEFAULT); PUNTO_ATENCION => '01'; CIA => '40'; CIA_INVSA => '42'; RAMO => '12'; CLASE => '00'",
+    "mensaje": null,
+    "origen": "REQ 3.1.1 A",
+    "fuente": "req:requerimiento.md:L164",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "paso 0: valores por defecto fijos del ambiente",
+    "rn_propuesto": "RN-NEW-02",
+    "orden": 2
+  },
+  {
+    "id": "Q-004",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "CIA_TRO y AGENCIA_TRO se derivan de CNVRSION_TRNDOR (cia INVESA + sucursal + 'RAR') si no llegan; si no existe la conversión Tronador para la sucursal, la novedad se bloquea.",
+    "condicion": "CIA_TRO/AGENCIA_TRO NULL y sin fila en CNVRSION_TRNDOR(cia_invsa, sucursal, 'RAR') => codigo 1012",
+    "mensaje": null,
+    "origen": "REQ 3.1.1 B / 5.1",
+    "fuente": "req:requerimiento.md:L180",
+    "tablas": [
+      "CNVRSION_TRNDOR"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "paso 0: CIA_TRO y AGENCIA_TRO desde CNVRSION_TRNDOR; sin conversión => 1012",
+    "rn_propuesto": "RN-NEW-03",
+    "orden": 4
+  },
+  {
+    "id": "Q-005",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "OFICINA y CIUDAD se derivan de PRMTROS módulo 6 (código 2 y 3, por sucursal y cia) y CON_TESO de CG_REF_CODES dominio CONCEP_TESORERIA (cia INVESA); si no se encuentran quedan NULL y no bloquean. Si el backend los envía, no se consulta.",
+    "condicion": "OFICINA := PRMTROS(modulo 6, codigo 2); CIUDAD := PRMTROS(modulo 6, codigo 3); CON_TESO := CG_REF_CODES(CONCEP_TESORERIA); no encontrado => NULL",
+    "mensaje": null,
+    "origen": "REQ 3.1.1 B",
+    "fuente": "req:requerimiento.md:L181",
+    "tablas": [
+      "PRMTROS",
+      "CG_REF_CODES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "paso 0: OFICINA, CIUDAD y CON_TESO derivados; si no existen quedan NULL sin bloquear",
+    "rn_propuesto": "RN-NEW-04",
+    "orden": 5
+  },
+  {
+    "id": "Q-006",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Defaults de operación: CUOTA_ADMON NULL se toma como 0 y negativa conserva la cuota anterior; DIRECCION de TS ausente no valida ni modifica la dirección existente; en TS CANON 0/NULL conserva el canon vigente. El canon se recibe como valor completo (no en miles).",
+    "condicion": "CUOTA_ADMON IS NULL => 0; CUOTA_ADMON < 0 => conserva cuota anterior; TS y CANON 0/NULL => conserva canon vigente",
+    "mensaje": null,
+    "origen": "REQ 3.1.1 C",
+    "fuente": "req:requerimiento.md:L188",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "defaults de operación de cuota, canon en TS y dirección",
+    "rn_propuesto": "RN-NEW-05",
+    "orden": 6
+  },
+  {
+    "id": "Q-007",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Defaults de VALOR_DESCUENTO y TIPO_CONCEPTO según el interruptor C_DESCONTAR_LIQUIDACION. Con 'S' el valor enviado se ignora (descuento = estudio de la novedad, concepto 'DES'); con 'N' un descuento nulo es 0, <=0 se normaliza a 0 y el concepto NULL deja liquidación = estudio.",
+    "condicion": "C_DESCONTAR_LIQUIDACION='S' => VALOR_DESCUENTO := estudio de la novedad AND TIPO_CONCEPTO := 'DES'; ='N' => VALOR_DESCUENTO NULL o <=0 := 0; TIPO_CONCEPTO NULL => liquidación = estudio",
+    "mensaje": null,
+    "origen": "REQ 3.1 / 3.1.1 C",
+    "fuente": "req:requerimiento.md:L190",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "defaults de descuento y concepto según el interruptor de cobro",
+    "rn_propuesto": "RN-NEW-06",
+    "orden": 7
+  },
+  {
+    "id": "Q-008",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Parámetros obligatorios sin default: SOLICITUD, USUARIO, CANON (AC), POLIZA_DESTINO (TS) y TIPO_NOVEDAD cuando se usa PRC_EJECUTAR_NOVEDAD. DIVPOL_CODIGO es obligatorio solo si llega DIRECCION. SOLICITUD nula se reporta 1001.",
+    "condicion": "SOLICITUD nula => codigo 1001; CANON 0/nulo (AC) => codigo 1005; POLIZA_DESTINO nula (TS) => codigo 1007; DIRECCION informada sin DIVPOL_CODIGO => rechazo",
+    "mensaje": null,
+    "origen": "REQ 3.1.1 / 3.3",
+    "fuente": "req:requerimiento.md:L198",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "parámetros obligatorios sin default; confianza media: DIVPOL_CODIGO sin DIRECCION y rechazo por DIVPOL ausente no tienen código definido (proponer 1015)",
+    "rn_propuesto": "RN-NEW-07",
+    "orden": 8
+  },
+  {
+    "id": "Q-009",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Tipo de novedad no soportado: PRC_EJECUTAR_NOVEDAD solo enruta AC o TS según P_ENTRADA.TIPO_NOVEDAD; cualquier otro valor (p.ej. 'XX') o nulo se rechaza. Las fachadas PRC_AMPLIACION_CANON y PRC_TRASLADO fuerzan 'AC' y 'TS'.",
+    "condicion": "TIPO_NOVEDAD NOT IN ('AC','TS') => codigo 1012",
+    "mensaje": null,
+    "origen": "REQ 5.3.1 escenario 2",
+    "fuente": "req:requerimiento.md:L604",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "tipo de novedad distinto de AC/TS => 1012",
+    "rn_propuesto": "RN-NEW-08",
+    "orden": 9
+  },
+  {
+    "id": "Q-010",
+    "doc_rn": "RN-GRP",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Indicador MISMO_GRUPO_EMPRESARIAL (solo TS): NULL se toma como 'N'; solo 'S' o 'N' son válidos; cualquier otro valor ('X','s','SI') se rechaza en el paso 0 sin escribir en BD y sin incluir el valor recibido en el mensaje. En AC el indicador se ignora (se fuerza a 'N'). Lo decide el microservicio (JSON booleano mismoGrupoEmpresarial: true->'S', false/ausente->'N').",
+    "condicion": "TS y MISMO_GRUPO_EMPRESARIAL NOT IN ('S','N') (tras NULL->'N') => codigo 1012, categoria VALIDACION, regla RN-GRP",
+    "mensaje": "El indicador de mismo grupo empresarial debe ser S o N.",
+    "origen": "REQ 3.1.2",
+    "fuente": "req:requerimiento.md:L206",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "indicador MISMO_GRUPO_EMPRESARIAL solo S/N; otro valor => 1012 RN-GRP",
+    "rn_propuesto": "RN-GRP",
+    "orden": 10
+  },
+  {
+    "id": "Q-011",
+    "doc_rn": "RN-ASG",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Asegurabilidad: si la solicitud ya está asegurada como riesgo vigente (RSGOS_VGNTES) la novedad se bloquea; los cambios deben reportarse a las áreas de seguro de arrendamiento e indemnizaciones. La forma solo advertía; aquí bloquea.",
+    "condicion": "existe solicitud en RSGOS_VGNTES => codigo 1027",
+    "mensaje": "La solicitud ya se encuentra asegurada como riesgo; no es posible procesar la novedad. Cualquier cambio debe reportarse a las areas de seguro de arrendamiento e indemnizaciones.",
+    "origen": "REQ 4.2 / 4.3 / 6",
+    "fuente": "req:requerimiento.md:L618",
+    "tablas": [
+      "RSGOS_VGNTES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "solicitud asegurada como riesgo => 1027 (bloquea; la forma solo advertía)",
+    "rn_propuesto": "RN-ASG",
+    "orden": 12
+  },
+  {
+    "id": "Q-012",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "La solicitud debe tener un resultado de estudio previo (RSLTDO_ESTDIO); si no, se rechaza.",
+    "condicion": "solicitud sin resultado de estudio => codigo 1013",
+    "mensaje": null,
+    "origen": "REQ 4.2 / 4.3",
+    "fuente": "req:requerimiento.md:L605",
+    "tablas": [
+      "RSLTDO_ESTDIO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "solicitud sin resultado de estudio previo => 1013",
+    "rn_propuesto": "RN-NEW-10",
+    "orden": 15
+  },
+  {
+    "id": "Q-013",
+    "doc_rn": "RN-03",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "La póliza actual (origen) debe estar vigente (V/R/T) y existir; código de resultado para la precondición común de póliza.",
+    "condicion": "póliza origen no vigente o no encontrada => codigo 1003",
+    "mensaje": null,
+    "origen": "REQ 5.1",
+    "fuente": "req:requerimiento.md:L596",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-003 (el código de resultado 1003 se aplica al implementar R-003)",
+    "rn_propuesto": "RN-03",
+    "orden": 135
+  },
+  {
+    "id": "Q-014",
+    "doc_rn": "RN-AC-APR",
+    "novedades": [
+      "AC"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "La Ampliación de Canon exige estudio APROBADO: el último resultado debe ser tipo '01' estricto. Es más estricta que la regla de TS. La forma no valida el tipo de resultado en AC.",
+    "condicion": "último resultado de estudio no es tipo '01' => codigo 1026",
+    "mensaje": null,
+    "origen": "REQ 4.2 (6)",
+    "fuente": "req:requerimiento.md:L413",
+    "tablas": [
+      "RSLTDO_ESTDIO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "AC exige estudio aprobado (último resultado tipo '01') => 1026",
+    "rn_propuesto": "RN-AC-APR",
+    "orden": 17
+  },
+  {
+    "id": "Q-015",
+    "doc_rn": "RN-RAD",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "La radicación de la solicitud no debe superar 3 meses (SES_FCHA_INGRSO). En AC se evalúa tras la regla de estudio aprobado; en TS tras la regla de aprobación (1017). El mensaje nombra «la ampliacion de canon» o «el traslado» según la novedad. Regla nueva, no existe en la forma.",
+    "condicion": "radicación (SES_FCHA_INGRSO) mayor a 3 meses => codigo 1018",
+    "mensaje": null,
+    "origen": "REQ 4.2 (6-bis) / 4.3 (7)",
+    "fuente": "req:requerimiento.md:L414",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "radicación mayor a 3 meses => 1018",
+    "rn_propuesto": "RN-RAD",
+    "orden": 19
+  },
+  {
+    "id": "Q-016",
+    "doc_rn": "AC",
+    "novedades": [
+      "AC"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "AC no permite cambiar de póliza: si se envía POLIZA_DESTINO distinta de la póliza actual se rechaza.",
+    "condicion": "POLIZA_DESTINO <> SES_NMRO_PLZA actual => codigo 1004",
+    "mensaje": null,
+    "origen": "REQ 4.2 (7)",
+    "fuente": "req:requerimiento.md:L415",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "AC no permite cambiar de póliza => 1004",
+    "rn_propuesto": "RN-NEW-11",
+    "orden": 21
+  },
+  {
+    "id": "Q-017",
+    "doc_rn": "RN-06",
+    "novedades": [
+      "AC"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "REEMPLAZA R-010 (para AC). En AC el canon es obligatorio y debe ser > 0; no se restaura el valor anterior sino que se rechaza. El canon se recibe completo (sin autocorrección en miles). En TS un canon 0/nulo conserva el vigente.",
+    "condicion": "AC y (CANON IS NULL OR CANON <= 0) => codigo 1005",
+    "mensaje": null,
+    "origen": "REQ 4.2 (8) / 5.1",
+    "fuente": "req:requerimiento.md:L416",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "reemplaza R-010: en AC el canon es obligatorio y > 0 => 1005",
+    "rn_propuesto": "RN-06",
+    "orden": 22
+  },
+  {
+    "id": "Q-018",
+    "doc_rn": "RN-20",
+    "novedades": [
+      "AC"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Incremento (canon + cuota) mayor al 20% en AC: la novedad no se ejecuta; se aplaza con resultado definitivo 02-190, se hace COMMIT interno del aplazamiento y se cierra la solicitud (marca 'D'). La forma rechazaba el incremento. El mensaje incluye el porcentaje calculado.",
+    "condicion": "incremento (canon+cuota) > 20% => codigo 1020 (estado APLAZADO, categoria CONFLICTO, regla RN-20, resultado 02-190)",
+    "mensaje": "El incremento de canon + administracion supera el 20% (30,43%). La solicitud queda aplazada para reestudio por el area de analisis.",
+    "origen": "REQ 4.2 (9) / 5.1",
+    "fuente": "req:requerimiento.md:L417",
+    "tablas": [
+      "RSLTDO_ESTDIO",
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "AC con incremento > 20% se aplaza con 02-190 => 1020",
+    "rn_propuesto": "RN-20-AC",
+    "orden": 28
+  },
+  {
+    "id": "Q-019",
+    "doc_rn": "RN-39",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Debe existir tarifa de estudio en VLRES_ESTDIO_INVSA para la base calculada (por sucursal, compañía y rango). Con las tarifas de DEV no hay tarifa entre 27 y 200.000, por lo que una base en ese rango se rechaza.",
+    "condicion": "no existe rango en VLRES_ESTDIO_INVSA que contenga la base => codigo 1011",
+    "mensaje": null,
+    "origen": "REQ 4.2 (10) / 10.2",
+    "fuente": "req:requerimiento.md:L418",
+    "tablas": [
+      "VLRES_ESTDIO_INVSA"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-018 (R-018 adaptada ya rechaza con 1011 cuando no hay tarifa)",
+    "rn_propuesto": "RN-39",
+    "orden": 136
+  },
+  {
+    "id": "Q-020",
+    "doc_rn": "RN-39",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "IVA del estudio: tasa IMP_TASA / IMP_CADA del impuesto 'IVA' asociado al concepto de estudio 'PSE' (C_CONCEPTO_ESTUDIO), compañía CIA_INVSA, región '0000' o la sucursal (la regional prevalece). Tablas IMPSTOS, CNCPTOS_IMPSTOS, CNCPTOS_RCDOS. Equivale a GenControl('PSE','42') de la forma. Cambiar el IVA = actualizar IMPSTOS, sin cambiar el paquete. Sin IVA configurado se devuelve error interno.",
+    "condicion": "no existe IVA configurado en IMPSTOS para concepto 'PSE' => codigo 9999, regla RN-39",
+    "mensaje": null,
+    "origen": "REQ 4.2 (10b) / 10.2",
+    "fuente": "req:requerimiento.md:L419",
+    "tablas": [
+      "IMPSTOS",
+      "CNCPTOS_IMPSTOS",
+      "CNCPTOS_RCDOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "IVA del estudio desde IMPSTOS para el concepto PSE; sin IVA => 9999 RN-39",
+    "rn_propuesto": "RN-39-IVA",
+    "orden": 34
+  },
+  {
+    "id": "Q-021",
+    "doc_rn": "RN-39",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Fórmula del estudio total: indicador 'S' = porcentaje sobre la base más IVA; indicador 'N' = valor fijo de la tarifa. La tasa de IVA se maneja como fracción (0,19) en una variable NUMBER(5,2), igual que la forma. La columna VEI_PRCNTJE_IVA no se usa.",
+    "condicion": "indicador 'S': estudio = ROUND(base*tarifa/100) + ROUND(base*tarifa/100*IVA); indicador 'N': estudio = valor fijo de la tarifa",
+    "mensaje": null,
+    "origen": "REQ 10.2",
+    "fuente": "req:requerimiento.md:L1046",
+    "tablas": [
+      "VLRES_ESTDIO_INVSA"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-020 (misma fórmula; tasa de IVA como fracción 0,19 en NUMBER(5,2))",
+    "rn_propuesto": "RN-39",
+    "orden": 137
+  },
+  {
+    "id": "Q-022",
+    "doc_rn": "RN-39",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Tarifas de estudio vigentes en DEV (sucursal 2501, compañía 40) por rango de la base: 1–26 valor fijo 15.000; 200.001–500.000 fijo 31.000; 500.001–700.000 fijo 41.000; 700.001–999.999 fijo 51.200; 1.000.000–12.000.000 porcentaje 5% + IVA; desde 12.000.001 fijo 714.000. Sin tarifa entre 27 y 200.000.",
+    "condicion": "base 1-26 => N 15000; 200001-500000 => N 31000; 500001-700000 => N 41000; 700001-999999 => N 51200; 1000000-12000000 => S 5%+IVA; >=12000001 => N 714000; 27-200000 => codigo 1011",
+    "mensaje": null,
+    "origen": "REQ 10.2",
+    "fuente": "req:requerimiento.md:L1056",
+    "tablas": [
+      "VLRES_ESTDIO_INVSA"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "tarifas de estudio vigentes en DEV; son datos de VLRES_ESTDIO_INVSA, no se codifican en el paquete",
+    "rn_propuesto": "RN-39-TAR",
+    "orden": 32
+  },
+  {
+    "id": "Q-023",
+    "doc_rn": "RN-38",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Las solicitudes de tipo IN, IP, PR y AJ no generan estudio: el estudio de la novedad es 0.",
+    "condicion": "SES_TPO_SLCTUD IN ('IN','IP','PR','AJ') => estudio de la novedad = 0",
+    "mensaje": null,
+    "origen": "REQ 10.1",
+    "fuente": "req:requerimiento.md:L1031",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-016",
+    "rn_propuesto": "RN-38",
+    "orden": 138
+  },
+  {
+    "id": "Q-024",
+    "doc_rn": "RN-40",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Estudio de la novedad (VALOR_ESTUDIO) = estudio total con el canon nuevo menos SES_VLR_ESTDIO ya acumulado. Diferencias entre 1 y 10 se tratan como 0; mayor a 10 es el estudio de la novedad; menor o igual a 0 es 0. Si el canon baja o se mantiene en el mismo rango de valor fijo, el estudio de la novedad es 0.",
+    "condicion": "diferencia = estudio_total - SES_VLR_ESTDIO; diferencia BETWEEN 1 AND 10 => 0; diferencia > 10 => diferencia; diferencia <= 0 => 0",
+    "mensaje": null,
+    "origen": "REQ 10.3",
+    "fuente": "req:requerimiento.md:L1072",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "estudio de la novedad = diferencia contra el acumulado; 1..10 => 0; <= 0 => 0 (reemplaza R-021 y R-022)",
+    "rn_propuesto": "RN-40",
+    "orden": 36
+  },
+  {
+    "id": "Q-025",
+    "doc_rn": "RN-41",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "REEMPLAZA R-025. La liquidación negativa se rechaza (solo alcanzable con el interruptor en 'N', p.ej. descuento DES mayor al estudio). La forma acepta el valor, no genera recibo, acumula el descuento completo y deja saldo negativo a favor con SES_DEUDA='N'; la sección 13.2 deja pendiente definir cuál comportamiento aplica.",
+    "condicion": "liquidación (estudio - descuento) < 0 => codigo 1009, categoria VALIDACION (HTTP 422)",
+    "mensaje": null,
+    "origen": "REQ 4.2 (11) / 13.2",
+    "fuente": "req:requerimiento.md:L601",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "reemplaza R-025: liquidación negativa => 1009; pendiente de definir si se acepta como saldo a favor (Q-055)",
+    "rn_propuesto": "RN-41",
+    "orden": 44
+  },
+  {
+    "id": "Q-026",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "REEMPLAZA R-028. Con el interruptor C_DESCONTAR_LIQUIDACION='S' el paquete fija concepto 'DES' y descuento = estudio de la novedad, replicando lo que el usuario digita en la forma para no cobrar. Resultado: liquidación 0, sin recibo ni Tronador, sin deuda. El concepto y descuento enviados por el consumidor no se usan. VALOR_DESCUENTO y TIPO_CONCEPTO de salida son siempre los efectivos persistidos.",
+    "condicion": "C_DESCONTAR_LIQUIDACION = 'S' => TIPO_CONCEPTO := 'DES'; VALOR_DESCUENTO := estudio de la novedad; liquidación := 0",
+    "mensaje": null,
+    "origen": "REQ 10.4 / 9.2",
+    "fuente": "req:requerimiento.md:L1086",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "reemplaza R-028: con interruptor 'S' concepto DES y descuento = estudio de la novedad",
+    "rn_propuesto": "RN-NEW-17",
+    "orden": 39
+  },
+  {
+    "id": "Q-027",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Interruptor de cobro C_DESCONTAR_LIQUIDACION: constante del .pks, hoy 'S' (sin cobro). Cambiarlo a 'N' exige recompilar el paquete y definir/probar la ruta de cobro (sección 13); con 'N' se usan el concepto y el descuento enviados por el consumidor y se activa la dependencia de Tronador. Decisión de producción pendiente.",
+    "condicion": "C_DESCONTAR_LIQUIDACION = 'S' => sin cobro, descuento automático; ='N' => cobro con concepto/descuento del consumidor y Tronador",
+    "mensaje": null,
+    "origen": "REQ 9.2 / 13.1",
+    "fuente": "req:requerimiento.md:L950",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "interruptor de cobro C_DESCONTAR_LIQUIDACION: constante del paquete hoy 'S'; valor de producción pendiente de decisión",
+    "rn_propuesto": "RN-NEW-61",
+    "orden": 96
+  },
+  {
+    "id": "Q-028",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "SES_USRIO_DESC: cuando el concepto es DES y el descuento > 1 se registra el usuario que ejecuta la novedad (la forma registra NVL(:global.logon_user, :SES_USRIO), que en la práctica guarda el último usuario que modificó la solicitud). Además SES_VLOR_FCTRA se pone en 0 solo si estudio - descuento > 0.",
+    "condicion": "TIPO_CONCEPTO = 'DES' AND VALOR_DESCUENTO > 1 => SES_USRIO_DESC := usuario de la novedad",
+    "mensaje": null,
+    "origen": "REQ 10.5",
+    "fuente": "req:requerimiento.md:L1104",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "SES_USRIO_DESC con el usuario de la novedad si concepto DES y descuento > 1",
+    "rn_propuesto": "RN-NEW-29",
+    "orden": 62
+  },
+  {
+    "id": "Q-029",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "auditoria",
+    "descripcion": "Auditoría y triggers de BD: el paquete no los duplica. ACTUALIZA_PGO recalcula SES_DEUDA con el saldo (SES_VLR_ESTDIO - SES_VLOR_DESCTO - SES_PGO_PGDO: 0 o negativo 'N', positivo 'S') y registra deltas de canon, estudio, descuento y SES_USRIO_DESC en AUDTRIAS_SLCTDES; TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI sincroniza a Análisis Web; un trigger de DIRECCIONES graba el historial. Con el saldo en 0 la fila de auditoría sale con novedad 'N' (igual que la forma).",
+    "condicion": "UPDATE SLCTDES_ESTDIOS dispara ACTUALIZA_PGO y TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI; saldo <= 0 => SES_DEUDA 'N'",
+    "mensaje": null,
+    "origen": "REQ 1 / 8.4 / 10.5",
+    "fuente": "req:requerimiento.md:L928",
+    "tablas": [
+      "AUDTRIAS_SLCTDES",
+      "SLCTDES_ESTDIOS",
+      "DIRECCIONES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "El paquete NO inserta en AUDTRIAS_SLCTDES, no recalcula SES_DEUDA por su cuenta ni sincroniza a Análisis Web: esos efectos los producen los triggers de BD (ACTUALIZA_PGO, TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI y el de DIRECCIONES) al ejecutar el UPDATE. Debe verificarse que existan y estén habilitados.",
+    "motivo": "efecto de negocio que delega en triggers existentes; la API solo debe no duplicarlo",
+    "rn_propuesto": "RN-NEW-62",
+    "orden": 97
+  },
+  {
+    "id": "Q-030",
+    "doc_rn": null,
+    "novedades": [
+      "AC"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "AC exitosa: actualiza canon/cuota en SLCTDES_ESTDIOS, suma estudio y descuento acumulados, y registra resultado DEFINITIVO '01' por arrendatario conservando todos los subcódigos '01' previos (copia las filas del último resultado; no inventa uno nuevo). Marca 'D' y cierra la solicitud; no cambia la póliza. La forma dejaba el resultado provisional. Estado de salida OK.",
+    "condicion": "AC pasa todas las validaciones => resultado definitivo '01' + subcódigos previos; marca 'D' (analista '999') => codigo 0, estado OK, categoria OK",
+    "mensaje": "Operacion ejecutada correctamente.",
+    "origen": "REQ 3.3.1 / 4.2 / 9.7",
+    "fuente": "req:requerimiento.md:L421",
+    "tablas": [
+      "SLCTDES_ESTDIOS",
+      "RSLTDO_ESTDIO",
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "AC exitosa: resultado definitivo 01 conservando subcódigos; cierra la solicitud; código 0",
+    "rn_propuesto": "RN-NEW-36",
+    "orden": 69
+  },
+  {
+    "id": "Q-031",
+    "doc_rn": "RN-INM",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Póliza origen inmobiliaria 483: se devuelve notificación (estado ERROR, categoría NOTIFICACION) para que el microservicio notifique a la inmobiliaria; no se escribe nada en SAI. Se evalúa en el paso 1-pol tras la asegurabilidad y antes del resultado previo.",
+    "condicion": "póliza origen = 483 => codigo 1022, categoria NOTIFICACION, regla RN-INM",
+    "mensaje": null,
+    "origen": "REQ 4.3 (3) / 12",
+    "fuente": "req:requerimiento.md:L613",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "TS con póliza origen 483 => 1022 NOTIFICACION",
+    "rn_propuesto": "RN-INM",
+    "orden": 13
+  },
+  {
+    "id": "Q-032",
+    "doc_rn": "RN-BRK",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Póliza origen de brokers (1993, 1994, 1995): se devuelve notificación (estado ERROR, categoría NOTIFICACION) para que el microservicio notifique al broker; no se escribe nada en SAI.",
+    "condicion": "póliza origen IN (1993,1994,1995) => codigo 1023, categoria NOTIFICACION, regla RN-BRK",
+    "mensaje": null,
+    "origen": "REQ 4.3 (3) / 12",
+    "fuente": "req:requerimiento.md:L614",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "TS con póliza origen de brokers => 1023 NOTIFICACION",
+    "rn_propuesto": "RN-BRK",
+    "orden": 14
+  },
+  {
+    "id": "Q-033",
+    "doc_rn": "RN-APR",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Regla de aprobación para TS (PRC_VALIDAR_APROBADA): toma la última fecha de resultado (MAX(RET_FCHA_RSLTDO)) en RSLTDO_ESTDIO, lee todos los subcódigos de esa fecha, los cruza con CDGOS_RSLTDS de la sucursal 2501 y permite el traslado si hay al menos un subcódigo tipo '01' o al menos uno tipo '02' dentro de la lista C_SUBCDGS_APLAZ_TS = 18, 59, 121, 122. Es de todo o nada sobre la existencia; un 190 no invalida. El 61 ya no está en la lista. Si no hay resultado no duplica error (lo cubre 1013); si el catálogo no clasifica el subcódigo, rechaza.",
+    "condicion": "NOT (count(subcódigos tipo '01') > 0 OR count(subcódigos tipo '02' IN (18,59,121,122)) > 0) => codigo 1017, regla RN-APR, categoria CONFLICTO",
+    "mensaje": null,
+    "origen": "REQ 4.3 (6) / 4.4",
+    "fuente": "req:requerimiento.md:L451",
+    "tablas": [
+      "RSLTDO_ESTDIO",
+      "CDGOS_RSLTDS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "regla de aprobación para TS (01 o 02 con 18/59/121/122) => 1017",
+    "rn_propuesto": "RN-APR",
+    "orden": 18
+  },
+  {
+    "id": "Q-034",
+    "doc_rn": "RN-TRA",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Un traslado no puede superar 2 traslados completados de la solicitud (conteo vía AUDTRIAS_SLCTDES); los que vienen de póliza 999 (C_POLIZA_DEFAULT) no cuentan.",
+    "condicion": "traslados completados (excluye origen 999) >= 2 => codigo 1019",
+    "mensaje": null,
+    "origen": "REQ 4.3 (8)",
+    "fuente": "req:requerimiento.md:L610",
+    "tablas": [
+      "AUDTRIAS_SLCTDES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "máximo 2 traslados (excluye origen 999) => 1019; el conteo por AUDTRIAS_SLCTDES tiene confianza media",
+    "rn_propuesto": "RN-TRA",
+    "orden": 20
+  },
+  {
+    "id": "Q-035",
+    "doc_rn": "RN-16",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "La póliza destino debe indicarse y existir en PLZAS.",
+    "condicion": "POLIZA_DESTINO nula o inexistente => codigo 1007",
+    "mensaje": null,
+    "origen": "REQ 4.3 (9)",
+    "fuente": "req:requerimiento.md:L599",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-031 (el código 1007 se aplica al implementar R-031)",
+    "rn_propuesto": "RN-16",
+    "orden": 139
+  },
+  {
+    "id": "Q-036",
+    "doc_rn": "RN-17",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "La póliza destino debe estar vigente (estado V o T; R no es aceptada).",
+    "condicion": "estado póliza destino NOT IN ('V','T') => codigo 1008, categoria CONFLICTO",
+    "mensaje": null,
+    "origen": "REQ 4.3 (10)",
+    "fuente": "req:requerimiento.md:L600",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-032 (el código 1008 se aplica al implementar R-032)",
+    "rn_propuesto": "RN-17",
+    "orden": 140
+  },
+  {
+    "id": "Q-037",
+    "doc_rn": null,
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Dirección del inmueble (solo TS, si llega DIRECCION): se valida/estandariza con PK_TERCEROS.PRC_VALIDAR_DIRECCION (estándar NULL => formato inválido) y se valida que la ciudad exista por CODIGO_CODAZZI en DIVISION_POLITICAS (DIVPOL_CODIGO). En AC la dirección, DIVPOL_CODIGO y TELEFONO no se procesan.",
+    "condicion": "estándar de dirección NULL => codigo 1014; DIVPOL_CODIGO sin ciudad en DIVISION_POLITICAS => codigo 1015",
+    "mensaje": "Dirección Urbana No Cumple Estandarización",
+    "origen": "REQ 4.3 (13) / 8.2",
+    "fuente": "req:requerimiento.md:L441",
+    "tablas": [
+      "DIVISION_POLITICAS",
+      "DIRECCIONES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "dirección del inmueble en TS: formato inválido => 1014, ciudad inexistente => 1015",
+    "rn_propuesto": "RN-NEW-21",
+    "orden": 47
+  },
+  {
+    "id": "Q-038",
+    "doc_rn": "RN-20",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "En TS un incremento (canon+cuota) mayor al 20% no rechaza de inmediato: se marca y se evalúa al final (paso 4-ter) junto con el límite de indemnización. Si solo supera el 20%, no se ejecuta el traslado y se aplaza con 02-190 más los subcódigos 02 permitidos conservados, aunque el indicador sea 'S' u origen 999.",
+    "condicion": "TS y solo incremento > 20% => codigo 1020 (APLAZADO, CONFLICTO, RN-20) con resultado 02 + 190 + permitidos",
+    "mensaje": null,
+    "origen": "REQ 4.3 (11, 14) / 4.5.4",
+    "fuente": "req:requerimiento.md:L438",
+    "tablas": [
+      "RSLTDO_ESTDIO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "TS con incremento > 20% se aplaza con 02-190 más permitidos => 1020",
+    "rn_propuesto": "RN-20-TS",
+    "orden": 48
+  },
+  {
+    "id": "Q-039",
+    "doc_rn": "RN-LMI",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Límite de indemnización (LMI) > 0 en TS: no se ejecuta el traslado; se aplaza con resultado 02-191 más los permitidos conservados, aunque el indicador sea 'S' u origen 999. No dice de qué columna ni tabla sale el valor de LMI.",
+    "condicion": "TS y LMI > 0 (sin superar 20%) => codigo 1021 (APLAZADO, CONFLICTO, RN-LMI) con resultado 02 + 191 + permitidos",
+    "mensaje": null,
+    "origen": "REQ 4.3 (14b)",
+    "fuente": "req:requerimiento.md:L443",
+    "tablas": [
+      "RSLTDO_ESTDIO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "baja",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "TS con límite de indemnización > 0 => 1021; el requerimiento no indica de dónde sale el valor del LMI: definir en Gate 1",
+    "rn_propuesto": "RN-LMI",
+    "orden": 49
+  },
+  {
+    "id": "Q-040",
+    "doc_rn": "RN-20-LMI",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Aplazamiento combinado en TS: incremento > 20% y límite de indemnización > 0 a la vez; no se ejecuta el traslado y se graba 02-190 + 02-191 más los permitidos conservados.",
+    "condicion": "TS y incremento > 20% AND LMI > 0 => codigo 1025 (APLAZADO, CONFLICTO, RN-20-LMI) con resultado 02 + 190 + 191 + permitidos",
+    "mensaje": null,
+    "origen": "REQ 4.3 (14c)",
+    "fuente": "req:requerimiento.md:L444",
+    "tablas": [
+      "RSLTDO_ESTDIO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "TS con 20% y LMI a la vez => 1025",
+    "rn_propuesto": "RN-20-LMI",
+    "orden": 50
+  },
+  {
+    "id": "Q-041",
+    "doc_rn": "RN-TS-OK",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Traslado exitoso (indicador 'N' y póliza origen distinta de 999): el traslado SE EJECUTA (póliza, estudio, descuento, recibo si aplica, dirección) y se graba resultado DEFINITIVO 02-189 más los subcódigos 02 permitidos conservados; marca 'D' y cierra la solicitud. Estado APLAZADO pero categoría OK (HTTP 200): es un éxito. Efecto en BD: cambia SES_NMRO_PLZA a la destino y reasigna analista.",
+    "condicion": "TS pasa todas las validaciones AND MISMO_GRUPO_EMPRESARIAL='N' AND póliza origen <> 999 => codigo 1024, estado APLAZADO, categoria OK, regla RN-TS-OK; resultado 02 + 189 + permitidos",
+    "mensaje": "Traslado ejecutado correctamente; queda con resultado aplazado (02-189), viable pero pendiente de validar la informacion del solicitante.",
+    "origen": "REQ 3.3.2 / 4.3 / 4.5.4",
+    "fuente": "req:requerimiento.md:L445",
+    "tablas": [
+      "SLCTDES_ESTDIOS",
+      "RSLTDO_ESTDIO",
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "TS exitoso con indicador 'N' y origen distinto de 999 => 1024 con 02-189",
+    "rn_propuesto": "RN-TS-OK",
+    "orden": 53
+  },
+  {
+    "id": "Q-042",
+    "doc_rn": "RN-TS-GRP",
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Conservación del resultado vigente: si el traslado pasa TODAS las validaciones (aprobación, radicación, traslados, póliza destino, tarifa, dirección, 20% y LMI) y MISMO_GRUPO_EMPRESARIAL='S' o la póliza origen es 999 (C_POLIZA_DEFAULT, aunque el indicador sea 'N'), el traslado se ejecuta y el nuevo resultado definitivo es una copia exacta de todos los códigos y subcódigos (con observaciones) del último resultado de cada arrendatario. El tipo 01/02 se determina con el arrendatario principal. Estado APROBADO si el vigente es 01, APLAZADO si es 02 (APROBADO solo se emite en este código). Sin subcódigo 189.",
+    "condicion": "TS pasa todo AND (MISMO_GRUPO_EMPRESARIAL='S' OR póliza origen = 999) => codigo 1031, categoria OK, regla RN-TS-GRP, estado APROBADO si resultado vigente 01 / APLAZADO si 02",
+    "mensaje": "Traslado exitoso, se conserva el resultado vigente",
+    "origen": "REQ 4.5.2 / 5.2",
+    "fuente": "req:requerimiento.md:L523",
+    "tablas": [
+      "RSLTDO_ESTDIO",
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "TS exitoso con indicador 'S' u origen 999 conserva el resultado vigente => 1031",
+    "rn_propuesto": "RN-TS-GRP",
+    "orden": 52
+  },
+  {
+    "id": "Q-043",
+    "doc_rn": null,
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Prevalencia de validaciones en TS (orden de decisión fijo): 1) cualquier rechazo (1007, 1008, 1011, 1014, 1017, 1018, 1019...) termina sin ejecutar nada aunque el indicador sea 'S'; 2) si no hay rechazo pero se supera 20% y/o hay LMI, no se ejecuta y se aplaza con 1020/1021/1025 (conservan los permitidos pero no el resultado 01 ni se convierten en 1031); 3) solo si pasó todo, se decide entre 1031 e 1024.",
+    "condicion": "rechazo => termina; ELSIF 20% o LMI => 1020/1021/1025; ELSE indicador 'S' u origen 999 => 1031 ELSE 1024",
+    "mensaje": null,
+    "origen": "REQ 4.5.3",
+    "fuente": "req:requerimiento.md:L544",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "prevalencia de validaciones en TS: rechazo, luego aplazamientos, luego 1031/1024",
+    "rn_propuesto": "RN-NEW-22",
+    "orden": 51
+  },
+  {
+    "id": "Q-044",
+    "doc_rn": null,
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Persistencia de subcódigos 02 permitidos: si el último resultado del arrendatario es 02 y contiene subcódigos de la lista 18, 59, 121, 122, se conservan con su observación original en el resultado nuevo de 1020, 1021, 1025 y 1024, agregándose a 190/191/190+191/189 sin duplicar. No se arrastran subcódigos 01 a un resultado 02 ni subcódigos 02 fuera de la lista (p.ej. 190, 61, 64). Se leen del último resultado ANTES de eliminar el anterior. Solo TS; la AC no los arrastra.",
+    "condicion": "último resultado = 02 AND subcódigo IN (18,59,121,122) => se agrega al resultado nuevo (sin duplicar); subcódigos 01 y 02 no permitidos => no se arrastran",
+    "mensaje": null,
+    "origen": "REQ 4.5.1",
+    "fuente": "req:requerimiento.md:L507",
+    "tablas": [
+      "RSLTDO_ESTDIO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "persistencia de subcódigos 02 permitidos en TS; se leen antes de eliminar el resultado anterior",
+    "rn_propuesto": "RN-NEW-37",
+    "orden": 70
+  },
+  {
+    "id": "Q-045",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Patrón de resultado definitivo por arrendatario vigente (replica ANALISIS_WEB), común a aplazamientos y éxitos: (1) reestudio: auditoría + SES_TPO_SLCTUD='RE' + resultado provisional 'P'; (2) marcar el provisional como 'D' con analista '999'; (3) DELETE del resultado anterior en RSLTDO_ESTDIO; (4) INSERT de la cabecera (02 o 01) con sus subcódigos; (5) COMMIT. Marcar 'D' cierra la solicitud. El reestudio agrega una fila de auditoría con el tipo de la novedad.",
+    "condicion": "por cada arrendatario vigente: reestudio ('RE' + 'P') -> marcar 'D' analista '999' -> DELETE RSLTDO_ESTDIO anterior -> INSERT nuevo + subcódigos -> COMMIT",
+    "mensaje": null,
+    "origen": "REQ 5.2 / 7.3",
+    "fuente": "req:requerimiento.md:L655",
+    "tablas": [
+      "RSLTDO_ESTDIO",
+      "RSLTDOS_ARRNDTRIOS",
+      "ARRNDTRIOS",
+      "AUDTRIAS_SLCTDES",
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "patrón de resultado definitivo por arrendatario vigente (reestudio, marcar D, delete, insert)",
+    "rn_propuesto": "RN-NEW-32",
+    "orden": 65
+  },
+  {
+    "id": "Q-046",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Si la solicitud no tiene arrendatarios vigentes para generar el resultado por arrendatario, la novedad se rechaza.",
+    "condicion": "solicitud sin arrendatarios vigentes => codigo 1010, categoria CONFLICTO",
+    "mensaje": null,
+    "origen": "REQ 5.3.1 escenario 9",
+    "fuente": "req:requerimiento.md:L602",
+    "tablas": [
+      "ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "solicitud sin arrendatarios vigentes => 1010",
+    "rn_propuesto": "RN-NEW-20",
+    "orden": 46
+  },
+  {
+    "id": "Q-047",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Cierre de solicitud: AC exitosa, TS exitoso (1024/1031) y los aplazamientos (1020/1021/1025) cierran la solicitud marcando el resultado del arrendatario como 'D'. En la forma la AC dejaba el resultado provisional.",
+    "condicion": "AC exitosa OR TS exitoso OR aplazamiento => resultado del arrendatario marcado 'D' (definitivo, analista '999')",
+    "mensaje": null,
+    "origen": "REQ 9.3 / 5.2",
+    "fuente": "req:requerimiento.md:L956",
+    "tablas": [
+      "RSLTDOS_ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "cierre de la solicitud marcando el resultado como 'D' en éxitos y aplazamientos",
+    "rn_propuesto": "RN-NEW-38",
+    "orden": 71
+  },
+  {
+    "id": "Q-048",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "REEMPLAZA R-047. Transaccionalidad: la ejecución exitosa (AC, 1024, 1031) consolida novedad, resultado definitivo, recibo, facturación y dirección con un único COMMIT final; ROLLBACK ante error. Los aplazamientos (1020/1021/1025) hacen COMMIT interno del resultado definitivo aplazado y un ROLLBACK posterior del consumidor no lo revierte. PK_INTER_TESO_SAI_INT no hace COMMIT propio.",
+    "condicion": "validaciones OK => ejecutar y COMMIT único; error => ROLLBACK; aplazamiento => COMMIT interno del resultado",
+    "mensaje": null,
+    "origen": "REQ 1 / 9.1",
+    "fuente": "req:requerimiento.md:L941",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "reemplaza R-047: transacción única con COMMIT final; los aplazamientos hacen COMMIT interno",
+    "rn_propuesto": "RN-NEW-56",
+    "orden": 91
+  },
+  {
+    "id": "Q-049",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Error interno no controlado: la capa pública nunca propaga excepciones; ante cualquier excepción no controlada hace ROLLBACK y devuelve el resultado con código 9999 (estado ERROR, categoría INTERNO, HTTP 500).",
+    "condicion": "cualquier excepción no controlada => ROLLBACK y codigo 9999",
+    "mensaje": null,
+    "origen": "REQ 1 / 5.3.1 escenario 12",
+    "fuente": "req:requerimiento.md:L625",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "excepción no controlada => ROLLBACK y 9999",
+    "rn_propuesto": "RN-NEW-59",
+    "orden": 94
+  },
+  {
+    "id": "Q-050",
+    "doc_rn": "RN-01",
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "REEMPLAZA R-001. La conexión con Tronador (PRC_VALIDAR_CONEXION_TRONADOR / VALIDA_CONTRON vía DB Link) se valida solo cuando hay cobro (liquidación > 0), dentro de PRC_GENERAR_RECIBO, no al inicio. ORA-03114 se mapea a 2001; la transacción hace ROLLBACK. Con el interruptor en 'S' no se invoca Tronador.",
+    "condicion": "liquidación >= 1 AND conexión Tronador caída (ORA-03114 / VALIDA_CONTRON falla) => codigo 2001, categoria DEPENDENCIA (HTTP 503), ROLLBACK",
+    "mensaje": null,
+    "origen": "REQ 8.1 / 5.1",
+    "fuente": "req:requerimiento.md:L623",
+    "tablas": [
+      "VALIDA_CONTRON"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "reemplaza R-001: Tronador se valida solo con cobro (liquidación > 0) => 2001",
+    "rn_propuesto": "RN-01",
+    "orden": 75
+  },
+  {
+    "id": "Q-051",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "REEMPLAZA R-052. Condiciones para generar recibo y poblar NUMERO_LIQUIDACION/NUMERO_RECIBO (mismas del KEY-COMMIT): la novedad se ejecuta (0 en AC; 1024 o 1031 en TS), la liquidación es >= 1 (con interruptor 'S' siempre 0, no se llenan), la solicitud no es de tipo IN, y el recibo se genera bien: conexión Tronador (2001), secuencia de numeración en CG_REF_CODES dominio SECUENCIA por sucursal y cia INVESA (3001) y verificación de integridad del recibo (3001). Cualquier falla hace ROLLBACK de toda la novedad. Ambos campos traen el mismo número (NUMERACIONR.TRAE_SECUENCIA). Ruta de cobro no probada en DEV.",
+    "condicion": "novedad ejecutada AND liquidación >= 1 AND SES_TPO_SLCTUD <> 'IN' => generar recibo; falla secuencia/numeración/verificación => codigo 3001 y ROLLBACK",
+    "mensaje": null,
+    "origen": "REQ 10.6 / 13.3",
+    "fuente": "req:requerimiento.md:L1126",
+    "tablas": [
+      "RCBOS_CJA",
+      "DTLLES_RCBOS_CJA",
+      "CNCPTOS_DTLLE_RCBOS",
+      "RLCION_RCBOS_CJA",
+      "CG_REF_CODES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "reemplaza R-052: condiciones para generar recibo y poblar NUMERO_LIQUIDACION/NUMERO_RECIBO; ruta de cobro no probada",
+    "rn_propuesto": "RN-NEW-55",
+    "orden": 90
+  },
+  {
+    "id": "Q-052",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Recibo de caja inconsistente (sin detalle/conceptos) o fallo de numeración o secuencia: error interno, solo cuando hay cobro. Participan PK_INTER_TESO_SAI_INT (NUEVO_DOCU, TOTAL_CONCEPTO, DET_CONCEPTO, CERRAR_LIQUIDACION).",
+    "condicion": "recibo generado sin detalle/conceptos, o sin secuencia en CG_REF_CODES, o TRAE_SECUENCIA falla => codigo 3001, categoria INTERNO, ROLLBACK",
+    "mensaje": null,
+    "origen": "REQ 5.1 / 13.3",
+    "fuente": "req:requerimiento.md:L624",
+    "tablas": [
+      "CG_REF_CODES",
+      "RCBOS_CJA"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "recibo inconsistente o fallo de numeración => 3001 con ROLLBACK, solo con cobro",
+    "rn_propuesto": "RN-NEW-41",
+    "orden": 74
+  },
+  {
+    "id": "Q-053",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Facturación mensual: si la póliza efectiva (destino en TS, actual en AC) tiene POL_FCTRA_MNSUAL='S' se inserta en FCTRCION_SLCTDES y RELACION_FACTURAS_RCBOS (secuencia SEQ_REL_FCTRAS_RCBOS): con el recibo y su valor si hubo cobro, o con valores en 0 si no lo hubo (registro para el cierre mensual). Un fallo termina en error interno.",
+    "condicion": "POL_FCTRA_MNSUAL = 'S' en póliza efectiva => INSERT FCTRCION_SLCTDES y RELACION_FACTURAS_RCBOS (con recibo o con valores 0); fallo => codigo 9999",
+    "mensaje": null,
+    "origen": "REQ 10.6 / 13.3",
+    "fuente": "req:requerimiento.md:L1138",
+    "tablas": [
+      "FCTRCION_SLCTDES",
+      "RELACION_FACTURAS_RCBOS",
+      "PLZAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-063 (y R-065 para el caso con liquidación en cero)",
+    "rn_propuesto": "RN-NEW-91",
+    "orden": 141
+  },
+  {
+    "id": "Q-054",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Dos fuentes de IVA que deben mantenerse iguales: el estudio toma el IVA de IMPSTOS (concepto PSE, hoy 19/100) y el recibo separa base e IVA con PKG_OPERACION.FUN_VALOR_IVA (PRMTROS módulo 6, código 4, hoy 19). Si cambia el IVA deben actualizarse ambas. Con cobro, NUMERACIONR.TRAE_SECUENCIA consume la secuencia aunque haya ROLLBACK (huecos).",
+    "condicion": "IVA estudio (IMPSTOS 'PSE') = IVA recibo (PRMTROS modulo 6 codigo 4) = 19",
+    "mensaje": null,
+    "origen": "REQ 13.4 / 13.5",
+    "fuente": "req:requerimiento.md:L1385",
+    "tablas": [
+      "IMPSTOS",
+      "PRMTROS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "dos fuentes de IVA (IMPSTOS y PRMTROS) deben coincidir; control de configuración",
+    "rn_propuesto": "RN-NEW-60",
+    "orden": 95
+  },
+  {
+    "id": "Q-055",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Pendientes de definición con el interruptor en 'N': quién calcula el descuento (el consumidor no conoce el estudio de la novedad antes de llamar), si un descuento DES mayor al estudio rechaza (1009) o deja saldo a favor como la forma, y si el paquete debe validar rangos de monto para VPM/MPV (en la forma esas validaciones están deshabilitadas). El documento no resuelve estas decisiones.",
+    "condicion": "C_DESCONTAR_LIQUIDACION = 'N' AND (descuento > estudio OR concepto IN ('VPM','MPV')) => comportamiento sin definir",
+    "mensaje": null,
+    "origen": "REQ 13.2",
+    "fuente": "req:requerimiento.md:L1355",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "baja",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "regla_api": "Solo aplica con el interruptor en 'N' (hoy no aplica). Propuesta por defecto a confirmar en Gate 1: un descuento DES mayor al estudio se rechaza con 1009; los conceptos VPM y MPV no validan rangos de monto; el consumidor decide el descuento.",
+    "motivo": "el requerimiento deja el comportamiento sin definir; se propone un valor por defecto para que la persona decida",
+    "rn_propuesto": "RN-NEW-63",
+    "orden": 98
+  },
+  {
+    "id": "Q-056",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "La parametrización de CDGOS_RSLTDS y la tarifa de estudio está poblada para la sucursal 2501; en otra sucursal debe existir su parametrización o las reglas de tarifa y aprobación no encontrarán datos. Los subcódigos 189, 190 y 191 deben existir como tipo '02' en CDGOS_RSLTDS suc 2501.",
+    "condicion": "sucursal <> 2501 sin parametrización en CDGOS_RSLTDS / VLRES_ESTDIO_INVSA => reglas de tarifa/aprobación sin datos",
+    "mensaje": null,
+    "origen": "REQ 9.6 / 9.7",
+    "fuente": "req:requerimiento.md:L976",
+    "tablas": [
+      "CDGOS_RSLTDS",
+      "VLRES_ESTDIO_INVSA"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "parametrización de CDGOS_RSLTDS y tarifa en sucursal 2501; subcódigos 189/190/191 deben existir",
+    "rn_propuesto": "RN-NEW-64",
+    "orden": 99
+  },
+  {
+    "id": "Q-057",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "estado",
+    "descripcion": "Orden de evaluación del orquestador PRC_PROCESAR_NOVEDAD: 0 resolver ambiente (y validar indicador en TS); 1 cargar solicitud (1001); 1-asg asegurabilidad (1027); 1-pol póliza especial de origen solo TS (1022/1023); 2 resultado previo (1013); 3 precondiciones comunes (1003); 4 validación específica AC o TS; 4-apl aplazamiento 20% en AC (1020); 4-bis dirección TS (1014/1015); 4-ter consolidación de aplazamiento TS (1020/1021/1025); 4-quater conservación del resultado TS (1031); 5-10 ejecución (actualizar solicitud, resultado, recibo, verificación, facturación, dirección) y COMMIT. En TS la primera regla que falla es la que se devuelve.",
+    "condicion": "orden: ambiente -> 1001 -> 1027 -> 1022/1023 -> 1013 -> 1003 -> específica -> aplazamientos -> 1031/1024/0 -> COMMIT",
+    "mensaje": null,
+    "origen": "REQ 4.1 / 5.3.3",
+    "fuente": "req:requerimiento.md:L383",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "orden de evaluación del orquestador PRC_PROCESAR_NOVEDAD; primera regla que falla es la devuelta",
+    "rn_propuesto": "RN-NEW-01",
+    "orden": 1
+  },
+  {
+    "id": "Q-058",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "API pública PRC_AMPLIACION_CANON(P_ENTRADA IN T_ENTRADA, P_RESULTADO OUT T_RESULTADO): fachada AC; fuerza TIPO_NOVEDAD='AC'. Comparte el blindaje transaccional (ROLLBACK + 9999).",
+    "condicion": "PRC_AMPLIACION_CANON => P_ENTRADA.TIPO_NOVEDAD := 'AC'; retorna T_RESULTADO",
+    "mensaje": null,
+    "origen": "REQ 2",
+    "fuente": "req:requerimiento.md:L64",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "API pública PRC_AMPLIACION_CANON",
+    "rn_propuesto": "RN-NEW-65",
+    "orden": 100
+  },
+  {
+    "id": "Q-059",
+    "doc_rn": null,
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "API pública PRC_TRASLADO(P_ENTRADA IN T_ENTRADA, P_RESULTADO OUT T_RESULTADO): fachada TS; fuerza TIPO_NOVEDAD='TS'. Comparte el blindaje transaccional (ROLLBACK + 9999).",
+    "condicion": "PRC_TRASLADO => P_ENTRADA.TIPO_NOVEDAD := 'TS'; retorna T_RESULTADO",
+    "mensaje": null,
+    "origen": "REQ 2",
+    "fuente": "req:requerimiento.md:L65",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "API pública PRC_TRASLADO",
+    "rn_propuesto": "RN-NEW-66",
+    "orden": 101
+  },
+  {
+    "id": "Q-060",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "API pública PRC_EJECUTAR_NOVEDAD: variante para API REST que enruta a AC o TS según P_ENTRADA.TIPO_NOVEDAD y entrega el resultado en parámetros escalares OUT en este orden: P_CODIGO PLS_INTEGER, P_ESTADO, P_CATEGORIA, P_MENSAJE, P_REGLA, P_NUMERO_LIQUIDACION, P_NUMERO_RECIBO, P_VALOR_LIQUIDACION, P_VALOR_ESTUDIO, P_VALOR_DESCUENTO, P_TIPO_CONCEPTO. Recomendada para el consumo REST. Recibe el record T_ENTRADA, por lo que un consumidor solo con tipos SQL escalares necesita una fachada que arme el record.",
+    "condicion": "PRC_EJECUTAR_NOVEDAD(P_ENTRADA IN T_ENTRADA, P_CODIGO OUT PLS_INTEGER, P_ESTADO, P_CATEGORIA, P_MENSAJE, P_REGLA OUT VARCHAR2, P_NUMERO_LIQUIDACION, P_NUMERO_RECIBO, P_VALOR_LIQUIDACION, P_VALOR_ESTUDIO, P_VALOR_DESCUENTO OUT NUMBER, P_TIPO_CONCEPTO OUT VARCHAR2)",
+    "mensaje": null,
+    "origen": "REQ 2",
+    "fuente": "req:requerimiento.md:L66",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "API pública PRC_EJECUTAR_NOVEDAD con parámetros escalares",
+    "rn_propuesto": "RN-NEW-67",
+    "orden": 102
+  },
+  {
+    "id": "Q-061",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Estructura de salida T_RESULTADO: CODIGO PLS_INTEGER (0 OK, >0 catálogo); ESTADO VARCHAR2(10) OK|ERROR|APLAZADO|APROBADO (APROBADO solo en TS con 1031); CATEGORIA VARCHAR2(20) OK|VALIDACION|NO_ENCONTRADO|CONFLICTO|NOTIFICACION|DEPENDENCIA|INTERNO; MENSAJE VARCHAR2(500) saneado; REGLA VARCHAR2(12); NUMERO_LIQUIDACION y NUMERO_RECIBO NUMBER (mismo valor, solo si hay recibo); VALOR_LIQUIDACION, VALOR_ESTUDIO, VALOR_DESCUENTO NUMBER; TIPO_CONCEPTO VARCHAR2(3) DES|VPM|MPV|NULL. Los campos de liquidación solo se llenan cuando la novedad se ejecuta (0 en AC; 1024 o 1031 en TS); en rechazos, aplazamientos y notificaciones vienen NULL.",
+    "condicion": "novedad ejecutada (AC 0; TS 1024/1031) => campos de liquidación poblados; rechazo/aplazamiento/notificación => NULL",
+    "mensaje": null,
+    "origen": "REQ 2",
+    "fuente": "req:requerimiento.md:L96",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "estructura de salida T_RESULTADO",
+    "rn_propuesto": "RN-NEW-68",
+    "orden": 103
+  },
+  {
+    "id": "Q-062",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Mapeo categoría -> HTTP sugerido y enrutamiento: OK 200, VALIDACION 400 (1009 -> 422), NO_ENCONTRADO 404, CONFLICTO 409, NOTIFICACION 409, DEPENDENCIA 503, INTERNO 500. El consumidor debe enrutar por CATEGORIA y no solo por ESTADO: las notificaciones 1022/1023 salen con ESTADO='ERROR' pero son 'notificar'; 1024 y 1031 son éxitos (OK, 200) aunque el estado sea APLAZADO/APROBADO; 1020/1021/1025 son CONFLICTO con estado APLAZADO (la novedad no se ejecutó).",
+    "condicion": "categoria OK => 200; VALIDACION => 400 (1009 => 422); NO_ENCONTRADO => 404; CONFLICTO/NOTIFICACION => 409; DEPENDENCIA => 503; INTERNO => 500",
+    "mensaje": null,
+    "origen": "REQ 9.4 / 12",
+    "fuente": "req:requerimiento.md:L962",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "mapeo categoría a HTTP y enrutamiento por categoría",
+    "rn_propuesto": "RN-NEW-69",
+    "orden": 104
+  },
+  {
+    "id": "Q-063",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Contrato JSON de salida de las novedades: parámetros del paquete mapeados a codigo, estado, categoria, mensaje, regla y el objeto liquidacion (valorEstudio, valorDescuento, tipoConcepto, valorLiquidacion, numeroLiquidacion, numeroRecibo), más correlacionId. El microservicio arma el JSON y traduce mismoGrupoEmpresarial (booleano) a 'S'/'N' porque BOOLEAN de PL/SQL no se enlaza por JDBC antes de Oracle 23c.",
+    "condicion": "P_CODIGO->codigo; P_ESTADO->estado; P_CATEGORIA->categoria; P_MENSAJE->mensaje; P_REGLA->regla; P_VALOR_ESTUDIO->liquidacion.valorEstudio; P_VALOR_DESCUENTO->liquidacion.valorDescuento; P_TIPO_CONCEPTO->liquidacion.tipoConcepto; P_VALOR_LIQUIDACION->liquidacion.valorLiquidacion; P_NUMERO_LIQUIDACION->liquidacion.numeroLiquidacion; P_NUMERO_RECIBO->liquidacion.numeroRecibo",
+    "mensaje": null,
+    "origen": "REQ 12",
+    "fuente": "req:requerimiento.md:L1245",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "contrato JSON de salida; la traducción del booleano a S/N la hace el microservicio",
+    "rn_propuesto": "RN-NEW-70",
+    "orden": 105
+  },
+  {
+    "id": "Q-064",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "API pública PRC_CONSULTAR_INMOBILIARIA(P_POLIZA IN NUMBER, P_CODIGO OUT NUMBER, P_ESTADO, P_CATEGORIA, P_MENSAJE, P_INMOBILIARIA OUT VARCHAR2): consulta independiente de solo lectura para obtener el nombre de la inmobiliaria de una póliza colectiva. No usa el orquestador, no escribe en BD ni hace COMMIT/ROLLBACK y nunca propaga excepciones. Usa solo tipos SQL y se puede invocar directamente.",
+    "condicion": "PRC_CONSULTAR_INMOBILIARIA(P_POLIZA) => P_CODIGO, P_ESTADO, P_CATEGORIA, P_MENSAJE, P_INMOBILIARIA; sin escritura en BD",
+    "mensaje": null,
+    "origen": "REQ 2 / 11",
+    "fuente": "req:requerimiento.md:L67",
+    "tablas": [
+      "PLZAS",
+      "V_JURIDICOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "API pública PRC_CONSULTAR_INMOBILIARIA, solo lectura",
+    "rn_propuesto": "RN-NEW-71",
+    "orden": 106
+  },
+  {
+    "id": "Q-065",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Consulta de inmobiliaria, entrada: el número de póliza debe ser no nulo y mayor a cero.",
+    "condicion": "P_POLIZA IS NULL OR P_POLIZA <= 0 => codigo 1012, estado ERROR, categoria VALIDACION (HTTP 400)",
+    "mensaje": "El numero de poliza es obligatorio y debe ser mayor a cero.",
+    "origen": "REQ 11",
+    "fuente": "req:requerimiento.md:L1175",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "consulta de inmobiliaria: póliza nula o <= 0 => 1012",
+    "rn_propuesto": "RN-NEW-72",
+    "orden": 107
+  },
+  {
+    "id": "Q-066",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Consulta de inmobiliaria: la póliza se busca en PLZAS; si no existe se devuelve no encontrado.",
+    "condicion": "póliza no existe en PLZAS => codigo 1028, estado ERROR, categoria NO_ENCONTRADO (HTTP 404)",
+    "mensaje": "La poliza no existe.",
+    "origen": "REQ 11",
+    "fuente": "req:requerimiento.md:L1176",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "consulta de inmobiliaria: póliza inexistente => 1028",
+    "rn_propuesto": "RN-NEW-73",
+    "orden": 108
+  },
+  {
+    "id": "Q-067",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Consulta de inmobiliaria: solo se consulta la inmobiliaria de pólizas colectivas; si POL_TPOPLZA no es 'C' (p.ej. 'I' individual; dominio TIPOS_POLIZA en CG_REF_CODES: C=COLECTIVA, I=INDIVIDUAL) se rechaza.",
+    "condicion": "POL_TPOPLZA <> 'C' => codigo 1030, estado ERROR, categoria VALIDACION (HTTP 400)",
+    "mensaje": "La poliza no es colectiva; solo se consulta la inmobiliaria de polizas colectivas.",
+    "origen": "REQ 11",
+    "fuente": "req:requerimiento.md:L1178",
+    "tablas": [
+      "PLZAS",
+      "CG_REF_CODES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "consulta de inmobiliaria: póliza no colectiva => 1030",
+    "rn_propuesto": "RN-NEW-74",
+    "orden": 109
+  },
+  {
+    "id": "Q-068",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Consulta de inmobiliaria: la inmobiliaria es el tomador de la póliza colectiva (POL_PRS_TPO_IDNTFCCION / POL_PRS_NMRO_IDNTFCCION). El nombre sale de V_JURIDICOS.RAZON_SOCIAL; si el tomador no está ahí (persona natural) sale de PK_TERCEROS.F_NOMBRES (apellidos y nombres). Misma lógica de las vistas V_DATOS_POLIZA y VIEW_NVDDES_WEB_PLIZAS_NVDDES. Solo devuelve el nombre, no el documento del tomador. Sin nombre => no encontrado; con nombre => éxito con P_INMOBILIARIA.",
+    "condicion": "nombre := V_JURIDICOS.RAZON_SOCIAL del tomador; si no está => PK_TERCEROS.F_NOMBRES; nombre nulo => codigo 1029 (NO_ENCONTRADO, 404); nombre presente => codigo 0 (OK, 200)",
+    "mensaje": "La poliza no tiene una inmobiliaria con nombre registrado.",
+    "origen": "REQ 11",
+    "fuente": "req:requerimiento.md:L1170",
+    "tablas": [
+      "PLZAS",
+      "V_JURIDICOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "consulta de inmobiliaria: nombre del tomador; sin nombre => 1029",
+    "rn_propuesto": "RN-NEW-75",
+    "orden": 110
+  },
+  {
+    "id": "Q-069",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Consulta de inmobiliaria, éxito y error interno: éxito devuelve código 0 con mensaje 'Consulta ejecutada correctamente.'; cualquier excepción devuelve 9999 con 'Error interno consultando la inmobiliaria.'. PK_TERCEROS.F_NOMBRES usa PKG_API.PRC_RETORNA_NOMBRES que escribe en BD: en una sesión de solo lectura falla (ORA-01456) y los tomadores que no están en V_JURIDICOS devuelven 9999.",
+    "condicion": "éxito => codigo 0 (OK, 200); excepción (incl. ORA-01456 en sesión de solo lectura) => codigo 9999 (INTERNO, 500)",
+    "mensaje": "Error interno consultando la inmobiliaria.",
+    "origen": "REQ 8.2 / 11",
+    "fuente": "req:requerimiento.md:L1174",
+    "tablas": [
+      "V_JURIDICOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "consulta de inmobiliaria: éxito 0 y excepción 9999",
+    "rn_propuesto": "RN-NEW-76",
+    "orden": 111
+  },
+  {
+    "id": "Q-070",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Dependencias de datos y objetos externos del paquete: Tronador vía DB Link (PK_INTER_TESO_SAI_INT, VALIDA_CONTRON) solo con cobro; PK_TERCEROS.F_NOMBRES (nombre del tomador para 'ADMINISTRADO POR' del recibo; falla controlada => NULL, no bloquea) y PRC_VALIDAR_DIRECCION; NUMERACIONR.TRAE_SECUENCIA; ASIGNAR_ANALISTA_UNIDAD con ANLSTAS/UNDDES (reasigna analista según unidad y canon nuevo; no bloquea si falla); PRMTRS_FCTRCN/NOTAS_CREDITO_CREAR/SEQ_NC_IND (nota crédito MPV, solo con cobro). El paquete referencia 35 objetos del esquema ADMSISA más el sinónimo público DIVISION_POLITICAS.",
+    "condicion": "ASIGNAR_ANALISTA_UNIDAD falla => no bloquea; PK_TERCEROS.F_NOMBRES falla => NULL sin bloquear",
+    "mensaje": null,
+    "origen": "REQ 8.2 / 8.3",
+    "fuente": "req:requerimiento.md:L903",
+    "tablas": [
+      "ANLSTAS",
+      "UNDDES",
+      "PRMTRS_FCTRCN",
+      "NOTAS_CREDITO_CREAR",
+      "SEQ_NC_IND",
+      "DIVISION_POLITICAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "dependencias externas y fallos que no bloquean (analista, nombre del tomador)",
+    "rn_propuesto": "RN-NEW-77",
+    "orden": 112
+  },
+  {
+    "id": "Q-071",
+    "doc_rn": null,
+    "novedades": [
+      "AC",
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Efecto en BD de la novedad exitosa sobre SLCTDES_ESTDIOS (misma secuencia del PRE-UPDATE de la forma): SES_TPO_SLCTUD = tipo de la novedad salvo PR, IN, IP, AJ; SES_VLR_ESTDIO + estudio de la novedad; SES_VLOR_DESCTO + descuento solo si el concepto es DES; SES_UAR 'N' si nulo; SES_USRIO y SES_FCHA_ACTLZCION con usuario y fecha de la novedad. Con el interruptor 'S' estudio y descuento suben lo mismo, el saldo no cambia y no hay deuda. Ejemplo: estudio acumulado 151.725, canon 2.600.000, cuota 0 => base 2.600.000, estudio total 154.700, novedad 2.975, descuento 2.975, liquidación 0, sin recibo, SES_DEUDA 'N'.",
+    "condicion": "SES_VLR_ESTDIO := SES_VLR_ESTDIO + estudio_novedad; TIPO_CONCEPTO='DES' => SES_VLOR_DESCTO := SES_VLOR_DESCTO + descuento; SES_TPO_SLCTUD NOT IN ('PR','IN','IP','AJ') => := tipo novedad",
+    "mensaje": null,
+    "origen": "REQ 10.5 / 10.7",
+    "fuente": "req:requerimiento.md:L1096",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "duplicada de R-046 (y de R-038, R-041, R-042, R-043, R-045 que detallan las columnas persistidas)",
+    "rn_propuesto": "RN-NEW-92",
+    "orden": 142
+  },
+  {
+    "id": "Q-072",
+    "doc_rn": null,
+    "novedades": [
+      "TS"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Dirección del inmueble en TS: si se envió dirección válida (y DIVPOL_CODIGO), se estandariza y se persiste en DIRECCIONES (con TELEFONO opcional) dentro de la transacción única; el trigger de DIRECCIONES graba el historial.",
+    "condicion": "TS ejecutado AND DIRECCION válida => INSERT/UPDATE DIRECCIONES (dirección estandarizada, DIVPOL_CODIGO, TELEFONO)",
+    "mensaje": null,
+    "origen": "REQ 3.1 / 3.3.2",
+    "fuente": "req:requerimiento.md:L145",
+    "tablas": [
+      "DIRECCIONES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media",
+    "modo_aplicacion": "directa",
+    "aplica_a_paquete": true,
+    "regla_api": null,
+    "motivo": "TS: persistir la dirección estandarizada y el teléfono en DIRECCIONES dentro de la transacción única",
+    "rn_propuesto": "RN-NEW-31",
+    "orden": 64
+  }
+]

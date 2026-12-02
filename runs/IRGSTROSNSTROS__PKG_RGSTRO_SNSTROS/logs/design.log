@@ -1,0 +1,88 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Empiezo a escribir `design.json` por partes. La primera parte lleva entrada, tipos, constantes, códigos y dependencias.
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Ahora los códigos de resultado y las dependencias externas.
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+Ahora los procedimientos de las secciones 1 y 2.
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+Sección 3: validaciones y cálculos.
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+Sección 4: reglas por discriminador.
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+Sección 5: persistencia e integración.
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+Sección 6 (orquestación) y sección 7 (API pública).
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+Cierro el archivo con la transacción y las decisiones abiertas.
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `design.json` en `runs\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\`, pero no lo validé. No tengo herramienta para ejecutar un validador JSON, y no medí la cobertura de las 307 reglas con una herramienta. Revisé a mano la unión entre los bloques que fui anexando, y todos cierran bien.
+
+Cobertura: asigné a mano cada `RN-xx` del catálogo a al menos un procedimiento. Falta confirmar la sintaxis JSON y esa cobertura con la validación de la fábrica.
+
+**Qué contiene el diseño**
+- **Entrada y tipos:** `T_ENTRADA` con 17 campos. Declaré 17 tipos públicos para los resultados y las salidas de consulta y registro.
+- **Constantes y códigos:** 8 constantes `C_CNF_*` y unas 60 constantes de negocio. Definí unos 90 códigos entre errores y notificaciones.
+- **Dependencias:** declaré las 6 operaciones de `PKG_LQDCN_SNSTROS`, incluida `PRC_VALIDAR_EDICION_CONCEPTO` (DA-19).
+- **Procedimientos:** unos 150 en 7 secciones. Las secciones 1 a 5 respetan el máximo de 5 reglas y 3 sentencias SQL por procedimiento. La sección 7 tiene las cuatro operaciones públicas de DA-18.
+- **Transacción:** primero se valida todo sin escribir. El único COMMIT está en la operación pública (RN-158).
+- **Decisiones abiertas:** 18, de D-01 a D-18.
+
+**Puntos que conviene revisar antes de generar** (detalle en `decisiones_abiertas`)
+- **Reserva (D-07):** `PKG_CNTROL_RESERVA.PRC_INGRESO_RESERVA` hace ROLLBACK propio. Por eso la dejé como último paso.
+- **Tablas remotas (D-06):** `CARPETA_UBICACION` se escribe por enlace de base de datos, y `POLIZAS_SIMON` se lee por otro.
+- **Rutinas sin verificar (D-10):** `F_POLIZA_PROVISORIA`, `SIM_PCK_NOVEDADES_LIBERTADOR` y `SIM_PCK_CONSULTA_SINIESTRO` no están en la lista de objetos verificados de la base.
+- **Mora en amparos adicionales (D-04):** RN-NEW-23 y RN-NEW-24 chocan con DA-19. Conservé la mora del aviso existente, pendiente de verificar con datos.
+- **`PRC_CAMBIAR_SEGURO` (D-13):** la invoco tras `PRC_CAMBIAR_LIQUIDACION` en aviso con aumento. Es una interpretación mía y hay que confirmarla con el equipo de liquidación.
+- **Tipos no confirmados (D-18):** sucursal, compañía, dirección del inmueble y `VSN_CNCPTO_VLOR` no están en el diccionario, así que usé `NUMBER`, `NUMBER`, `VARCHAR2(200)` y `VARCHAR2(4)`.
+
+**Ajuste de forma**
+- `PRC_REGISTRAR_SINIESTRO` tiene 4 parámetros (D-16) para devolver el número de siniestro y las advertencias.

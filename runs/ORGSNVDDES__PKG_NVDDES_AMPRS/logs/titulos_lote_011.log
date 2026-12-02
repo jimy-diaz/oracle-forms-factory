@@ -1,0 +1,8 @@
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `lote_011.out.json` con los 40 títulos, uno por cada clave de OBJ-201 a OBJ-240. No lo releí ni lo validé. Los chequeos de largo, repetidos y claves quedan para el código que invoca.

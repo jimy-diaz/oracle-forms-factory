@@ -1,0 +1,40 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+Escribí la sección 1 en `runs\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\output\parts\sec_1.sql`. No la compilé ni la probé.
+
+**Qué trae**
+- **Tipos privados:** `T_CONCEPTO_CTX`, `T_LISTA_CONCEPTOS_CTX` y `T_CONTEXTO`. Los declaré primero, como pide el prompt, y cubren los campos de las secciones 2 a 7. `T_CONTEXTO` guarda la entrada, las banderas, los datos de la póliza, las fechas, el aviso, el amparo, la deuda, los acumulados, los conceptos y las salidas de consulta y registro. Agregué los dos tipos de concepto porque las secciones 3 a 6 necesitan valores calculados por concepto.
+- **Los 13 procedimientos y funciones del brief:** `PRC_SET_OK`, `FUN_CATEGORIA`, `PRC_LOG`, `PRC_SET_ERROR`, `PRC_AGREGAR_ADVERTENCIA`, `FUN_ES_AMPARO_ADICIONAL`, `PRC_INICIALIZAR_CONTEXTO`, los cinco `PRC_MAPEAR_*` y `PRC_MAPEAR_EXCEPCION`. Quedan en orden de dependencia y cada uno lleva su comentario de bloque con las etiquetas `RN-xx`.
+
+**Decisiones que tomé**
+- `PRC_SET_ERROR` reemplaza por un mensaje genérico cualquier texto que contenga `ORA-`.
+- `PRC_MAPEAR_EXCEPCION` pone `CODIGO` en `C_OK` antes de despachar. Si ningún mapeo específico reconoce el error, lo devuelve como `C_ERR_INTERNO`.
+- Los mapeos de claves foráneas y primarias identifican la restricción por el texto `.NOMBRE)` dentro del mensaje de Oracle.
+
+**Correcciones al releer**
+- `FUN_ES_AMPARO_ADICIONAL` usaba `NVL` sobre un booleano, que no es válido en PL/SQL. Lo cambié por un `IF`.
+- Quité una etiqueta `RN-NEW-00` que yo había inventado en `PRC_SET_OK`.
+
+**Supuestos que dependen de otras secciones**
+- Asumí que las constantes `C_*` y los tipos públicos están declarados en la especificación, como dice el brief.
+- El brief se truncó en el código fuente de la forma, justo donde cortó la lectura. No lo necesité para esta sección.

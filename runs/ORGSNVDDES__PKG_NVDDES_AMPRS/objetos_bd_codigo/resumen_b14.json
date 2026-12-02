@@ -1,0 +1,230 @@
+[
+  {
+    "objeto": "TRIGGER:TRI_DDCNES_ATMTCAS",
+    "descripcion": "Después de actualizar cada fila de VLRES_LQDCION, si VLQ_DSCRPCION corresponde a una suspensión de la liquidación por anulación de la deducción, consulta el detalle en LQDCNES_DTLLE y registra la anulación en la auditoría ADTRIAS.",
+    "efecto_en_forma": "Rechaza la actualización con el error -20020 si falla la consulta en LQDCNES_DTLLE, o con -20021 si falla el registro en ADTRIAS.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo actúa cuando la descripción del valor de liquidación indica suspensión por anulación de la deducción.",
+        "condicion": ":NEW.VLQ_DSCRPCION LIKE 'Se suspende la liquidación por anulación de la Deduc%'",
+        "tablas": [],
+        "fuente": "L22-L22"
+      },
+      {
+        "descripcion": "Obtiene del detalle de la liquidación el siniestro, la fecha de mora, las fechas desde y hasta, y calcula el valor de la deducción como VLQ_VLOR anterior por LQT_NMRO_DIAS redondeado a cero decimales.",
+        "condicion": "LQT_NMRO_SLCTUD, LQT_TPO_LQDCION, LQT_PRDO y LQT_SERIE de LQDCNES_DTLLE iguales a los valores :OLD de la fila actualizada",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L24-L30"
+      },
+      {
+        "descripcion": "Rechaza la operación con el error -20020 si la consulta del detalle falla por cualquier causa.",
+        "condicion": "Cualquier excepción en la consulta a LQDCNES_DTLLE",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L31-L34"
+      },
+      {
+        "descripcion": "Registra en ADTRIAS la anulación de la deducción automática con solicitud, fecha de mora, fechas desde y hasta, valor de la deducción, concepto, siniestro, usuario y fecha del sistema.",
+        "condicion": "Descripción de suspensión por anulación de la deducción y consulta del detalle exitosa",
+        "tablas": ["ADTRIAS"],
+        "fuente": "L36-L41"
+      },
+      {
+        "descripcion": "Rechaza la operación con el error -20021 si falla el registro en la auditoría.",
+        "condicion": "Cualquier excepción en el INSERT en ADTRIAS",
+        "tablas": ["ADTRIAS"],
+        "fuente": "L42-L45"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TR_ACTUALIZACION",
+    "descripcion": "Antes de insertar cada fila en VLRES_LQDCION_IMG, rechaza la inserción cuando OPERACION es 'A' y VLQ_ORGEN es 'E'. El trigger está declarado como DISABLE en el código.",
+    "efecto_en_forma": "Rechaza la inserción con el error -20500 cuando OPERACION = 'A' y VLQ_ORGEN = 'E'.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "No permite insertar en la imagen de valores de liquidación una operación 'A' con origen 'E'.",
+        "condicion": ":NEW.OPERACION = 'A' AND :NEW.VLQ_ORGEN = 'E'",
+        "tablas": [],
+        "fuente": "L16-L18"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:ACTUALIZAR_TASA#1",
+    "descripcion": "Cambia la tasa de un amparo en RSGOS_VGNTES_AMPRO para una solicitud, o para todas las solicitudes de SLCTDES_ESTDIOS de la póliza, ramo y clase dados. Recalcula la prima neta, total, anual y el IVA (leído de PRMTROS), y propaga la diferencia a RSGOS_VGNTES, CRTFCDOS, PLZAS, ACMLDOS_AMPRO, RSMEN_NVDDES_CRTFCDO y RSGOS_VGNTES_NVDDES. Deja constancia en ADTRIAS. Por cada solicitud hace COMMIT si todo salió bien y ROLLBACK si hubo error.",
+    "efecto_en_forma": "Devuelve en MENSAJE el motivo del fallo o de las solicitudes fallidas, y deja sin cambios (ROLLBACK) cada solicitud que no se pudo actualizar.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Obtiene el certificado de la póliza desde PLZAS; si no existe devuelve el mensaje 'Error consultando el certificado de la poliza' y termina.",
+        "condicion": "POL_NMRO_PLZA = POLIZA AND POL_CDGO_CLSE = CLASE AND POL_RAM_CDGO = CODIGO_RAMO",
+        "tablas": ["PLZAS"],
+        "fuente": "L463-L473"
+      },
+      {
+        "descripcion": "Si la póliza tiene certificado 0, busca el periodo actual con BUSCAR_PERIODO y toma el certificado de CRTFCDOS cuya fecha desde actual corresponde a ese periodo (MMYYYY); si no lo encuentra, devuelve mensaje de error y termina.",
+        "condicion": "CERTIFICADO = 0",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L475-L499"
+      },
+      {
+        "descripcion": "Obtiene el porcentaje de IVA (PAR_VLOR2) del parámetro más reciente en PRMTROS (PAR_CDGO '4', PAR_MDLO '6', PAR_VLOR1 '01'); si no lo encuentra o falla, devuelve 'ERROR EN LA BUSQUEDA DEL IVA' y termina.",
+        "condicion": "PAR_CDGO = '4' AND PAR_MDLO = '6' AND PAR_VLOR1 = '01' con el máximo PAR_FCHA_CREACION",
+        "tablas": ["PRMTROS"],
+        "fuente": "L502-L519"
+      },
+      {
+        "descripcion": "Si se informa una solicitud actualiza solo esa; si no, recorre todas las solicitudes de SLCTDES_ESTDIOS de la póliza, clase y ramo y acumula en el mensaje las solicitudes que fallaron.",
+        "condicion": "SLCTUD IS NOT NULL (una solicitud) / SLCTUD IS NULL (todas las solicitudes de SLCTDES_ESTDIOS)",
+        "tablas": ["SLCTDES_ESTDIOS"],
+        "fuente": "L521-L542"
+      },
+      {
+        "descripcion": "Lee el amparo vigente de RSGOS_VGNTES_AMPRO (valor asegurado, prima neta, prima anual, tipo y tasa de amparo, porcentaje de descuento); si no existe, devuelve que el amparo no está asegurado.",
+        "condicion": "RVA_CDGO_AMPRO, RVA_RAM_CDGO, RVA_NMRO_ITEM, RVA_NMRO_PLZA y RVA_CLSE_PLZA iguales a los parámetros",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L66-L82"
+      },
+      {
+        "descripcion": "Para amparos adicionales consulta en RSGOS_VGNTES_NVDDES la diferencia de valor de la novedad tipo '11' del periodo (valor de la cuota retroactiva).",
+        "condicion": "CDGO_AMPRO != '01' AND RIVN_TPO_NVDAD = '11' AND TO_CHAR(RIVN_FCHA_NVDAD,'MMYYYY') = PERIODO",
+        "tablas": ["RSGOS_VGNTES_NVDDES"],
+        "fuente": "L86-L103"
+      },
+      {
+        "descripcion": "Si la tasa nueva es igual a la actual no reliquida el riesgo y devuelve el mensaje 'La tasa es igual, por lo tanto no se reliquidara el riesgo.'.",
+        "condicion": "TSA_AMPRO = TASA",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L107-L138"
+      },
+      {
+        "descripcion": "Calcula prima, descuento, prima neta, IVA y prima anual según el tipo de tasa: 'M' mensual (anual = prima x 12), 'U' única (anual = 0), 'A' anual (valores x 12); otro tipo devuelve el mensaje 'El Tipo de Tasa no se esta Manejando'.",
+        "condicion": "TSA_AMPRO <> TASA AND TPO_TSA IN ('M','U','A')",
+        "tablas": [],
+        "fuente": "L107-L135"
+      },
+      {
+        "descripcion": "Actualiza la tasa, la prima neta y la prima anual del amparo en RSGOS_VGNTES_AMPRO.",
+        "condicion": "MENSAJE IS NULL tras el cálculo",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L139-L153"
+      },
+      {
+        "descripcion": "Registra en ADTRIAS el cambio de tasa (valor anterior y nuevo, usuario, fecha) con la descripción 'Cambio de Tasa'.",
+        "condicion": "La actualización del amparo afectó filas",
+        "tablas": ["ADTRIAS"],
+        "fuente": "L154-L159"
+      },
+      {
+        "descripcion": "Ajusta en RSGOS_VGNTES las primas neta y anual del riesgo restando el valor anterior y sumando el nuevo; si no actualiza filas devuelve error.",
+        "condicion": "ADTRIAS registrado correctamente",
+        "tablas": ["RSGOS_VGNTES"],
+        "fuente": "L160-L173"
+      },
+      {
+        "descripcion": "Para amparos adicionales con cuota retroactiva distinta de cero, divide las primas nuevas entre el número de cuotas y ajusta CRTFCDOS, ACMLDOS_AMPRO y RSMEN_NVDDES_CRTFCDO, y actualiza la diferencia de la novedad '11' en RSGOS_VGNTES_NVDDES.",
+        "condicion": "CDGO_AMPRO != '01' AND VALOR_CUOTA != 0",
+        "tablas": ["CRTFCDOS", "ACMLDOS_AMPRO", "RSMEN_NVDDES_CRTFCDO", "RSGOS_VGNTES_NVDDES"],
+        "fuente": "L175-L242"
+      },
+      {
+        "descripcion": "Para amparos adicionales sin cuota retroactiva, ajusta CRTFCDOS, ACMLDOS_AMPRO y RSMEN_NVDDES_CRTFCDO con la diferencia de prima neta e inserta en RSGOS_VGNTES_NVDDES una novedad tipo '11' con la diferencia de valor, fecha del primer día del periodo, fecha del sistema y usuario.",
+        "condicion": "CDGO_AMPRO != '01' AND VALOR_CUOTA = 0",
+        "tablas": ["CRTFCDOS", "ACMLDOS_AMPRO", "RSMEN_NVDDES_CRTFCDO", "RSGOS_VGNTES_NVDDES"],
+        "fuente": "L243-L307"
+      },
+      {
+        "descripcion": "Para el amparo '01' ajusta CRTFCDOS y las primas neta, total, anual e IVA de PLZAS, y ACMLDOS_AMPRO.",
+        "condicion": "CDGO_AMPRO = '01'",
+        "tablas": ["CRTFCDOS", "PLZAS", "ACMLDOS_AMPRO"],
+        "fuente": "L312-L363"
+      },
+      {
+        "descripcion": "Para el amparo '01', si existe una novedad de retroactividad tipo '12' del periodo con valor distinto de cero, calcula los meses como valor retroactivo entre la prima neta anterior, actualiza su diferencia en RSGOS_VGNTES_NVDDES y ajusta CRTFCDOS multiplicando las diferencias por los meses.",
+        "condicion": "CDGO_AMPRO = '01' AND RIVN_TPO_NVDAD = '12' AND VALOR_RETRO != 0",
+        "tablas": ["RSGOS_VGNTES_NVDDES", "CRTFCDOS"],
+        "fuente": "L364-L416"
+      },
+      {
+        "descripcion": "Si todo salió bien actualiza otra vez la tasa y la fecha de modificación del amparo y confirma con COMMIT; si hubo mensaje de error acumula la solicitud como fallida y hace ROLLBACK.",
+        "condicion": "MENSAJE IS NULL (COMMIT) / MENSAJE IS NOT NULL (ROLLBACK)",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L428-L452"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:BORRAR_LIQUIDACION_NEG#1",
+    "descripcion": "Borra las liquidaciones negativas de una solicitud y una fecha de mora. Recorre las liquidaciones de LQDCNES_DTLLE en estado '01' unidas a VLRES_LQDCION con origen 'N', y por cada una borra VLRES_LQDCION, LQDCNES_DTLLE y LQDCNES.",
+    "efecto_en_forma": "Rechaza la operación con los errores -20501 a -20505 si no logra borrar o si no borró ninguna liquidación.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo considera liquidaciones de la solicitud y fecha de mora indicadas, en estado '01' y con valores de origen 'N'.",
+        "condicion": "LQT_NMRO_SLCTUD = P_SOLICITUD AND LQT_FCHA_MRA = P_FECHA_MORA AND LQT_ESTDO_LQDCION = '01' AND VLQ_ORGEN = 'N'",
+        "tablas": ["LQDCNES_DTLLE", "VLRES_LQDCION"],
+        "fuente": "L13-L23"
+      },
+      {
+        "descripcion": "Borra los valores de liquidación de origen 'N'; si no borra ninguna fila lanza el error -20501 y si falla lanza -20502.",
+        "condicion": "DELETE de VLRES_LQDCION sin filas afectadas (-20501) o con excepción (-20502)",
+        "tablas": ["VLRES_LQDCION"],
+        "fuente": "L39-L54"
+      },
+      {
+        "descripcion": "Borra el detalle de la liquidación en estado '01' de la fecha de mora; si falla lanza el error -20503.",
+        "condicion": "Excepción en el DELETE de LQDCNES_DTLLE",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L56-L67"
+      },
+      {
+        "descripcion": "Borra la liquidación de la solicitud, tipo y periodo; si falla lanza el error -20504.",
+        "condicion": "Excepción en el DELETE de LQDCNES",
+        "tablas": ["LQDCNES"],
+        "fuente": "L69-L77"
+      },
+      {
+        "descripcion": "Si no se borró ninguna liquidación lanza el error -20505.",
+        "condicion": "V_BORRO = 'N' al terminar el recorrido",
+        "tablas": [],
+        "fuente": "L82-L84"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:BUSCAR_CERTIFICADO#1",
+    "descripcion": "Obtiene el número de certificado (POL_NMRO_CRTFCDO) de la póliza, ramo y clase indicados, desde PLZAS, y lo devuelve en el parámetro CERTIFICADO. Antes llama a BUSCAR_PERIODO para el periodo actual.",
+    "efecto_en_forma": "Devuelve el certificado de la póliza en CERTIFICADO; si no lo encuentra o no hay periodo, termina sin asignarlo.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Consulta el periodo actual con BUSCAR_PERIODO y termina sin buscar el certificado si esa función devuelve un mensaje.",
+        "condicion": "MENSAJE IS NOT NULL tras llamar a BUSCAR_PERIODO",
+        "tablas": [],
+        "fuente": "L15-L19"
+      },
+      {
+        "descripcion": "Toma el certificado de la póliza desde PLZAS según número de póliza, ramo y clase; si no hay fila, termina sin asignar el certificado.",
+        "condicion": "POL_NMRO_PLZA = POLIZA AND POL_RAM_CDGO = RAMO AND POL_CDGO_CLSE = CLASE_POLIZA",
+        "tablas": ["PLZAS"],
+        "fuente": "L21-L33"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:BUSCAR_PERIODO#1",
+    "descripcion": "Función que devuelve el periodo actual de trabajo (PAR_RFRNCIA) leyendo PRMTROS con PAR_CDGO '1', PAR_MDLO '6' y PAR_VLOR1 1.",
+    "efecto_en_forma": "Devuelve el periodo, o NULL con un mensaje de error si no está definido en la tabla de parámetros.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "El periodo actual es la referencia del parámetro código '1', módulo '6', valor1 1 en PRMTROS.",
+        "condicion": "PAR_CDGO = '1' AND PAR_MDLO = '6' AND PAR_VLOR1 = 1",
+        "tablas": ["PRMTROS"],
+        "fuente": "L13-L18"
+      },
+      {
+        "descripcion": "Si no encuentra el parámetro devuelve NULL y el mensaje 'Error: No se encuentra definido el periodo actual en la Tabla de parametros.'.",
+        "condicion": "NO_DATA_FOUND en la consulta a PRMTROS",
+        "tablas": ["PRMTROS"],
+        "fuente": "L19-L24"
+      }
+    ]
+  }
+]

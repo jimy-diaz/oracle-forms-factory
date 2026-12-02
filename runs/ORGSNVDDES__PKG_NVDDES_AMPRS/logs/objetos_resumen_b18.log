@@ -1,0 +1,41 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `resumen_b18.json` con los seis objetos del lote, en el orden del brief. Lo leí completo junto con los archivos de código. No validé el JSON ni lo cotejé con un script.
+
+El error estaba en `PRC_DEV_PRIMAS#1`, regla 1. Esa regla listaba `AMPROS_PRDCTO`, que no está en los hechos del objeto. Ahora lista solo `RSGOS_VGNTES_AMPRO`. En la condición mantengo la columna `APR_TRFCION_EXTRNA = 'S'`, porque el código la usa.
+
+Revisé las reglas de los demás objetos contra sus listas de tablas y no encontré otra tabla ajena. Las tablas escritas por los procedimientos que `PRC_NOVEDADES` invoca no aparecen en sus hechos, así que no las puse en ninguna regla.
+
+En `PRC_VALIDA_MANUAL#1` hay dos `INSERT INTO RSGOS_CON_SNSTROS` que quedan después de un `RETURN`: uno en el caso jurídico de ingreso y otro en el de reingreso. El segundo viene con la consulta a `AVSOS_SNSTROS`. Ese código no se ejecuta, y lo dejé indicado en las reglas correspondientes.

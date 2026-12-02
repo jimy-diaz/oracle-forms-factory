@@ -101,7 +101,7 @@ Si la historia de usuario agrega o cambia reglas respecto a la forma, agrega `--
 
 ## Fases y artefactos
 
-Todos los artefactos quedan en `runs/<FORMA>__<PAQUETE>/`, que está en `.gitignore`.
+Todos los artefactos quedan en `runs/<FORMA>__<PAQUETE>/`. Desde el 2026-12-01 se versionan, porque el repositorio es privado. Contienen datos reales de desarrollo, así que no los copies a un repositorio público. Quedan fuera de git los respaldos del paquete compilado (`respaldos_bd/`), los de `generate --sobrescribir-manual` (`output/respaldo_manual_*/`) y los `*.bak`. Se versiona `.cache.json`, porque es lo que permite que `generate` reutilice las secciones aprobadas sin llamar al agente.
 
 | Fase | Quién | Entrada | Artefactos | Exige |
 |---|---|---|---|---|

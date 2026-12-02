@@ -1,0 +1,16 @@
+[
+ {
+  "caso": "TC-OP-PRC_CONSULTAR_SOLICITUD",
+  "esperado": 0,
+  "obtenido": 0,
+  "mensaje": "Consulta de la solicitud realizada.",
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-OP-PRC_CONSULTAR_VALORES_AMPARO",
+  "esperado": 0,
+  "obtenido": 0,
+  "mensaje": "Consulta de valores realizada.",
+  "resultado": "OK"
+ }
+]

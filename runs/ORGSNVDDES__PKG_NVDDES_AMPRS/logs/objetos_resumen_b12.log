@@ -1,0 +1,32 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí el resumen de los 6 triggers del lote 12 en `resumen_b12.json`, en el mismo orden del brief. No validé el JSON con ningún parser.
+
+En los archivos de código, los números de línea de `TRI_FCHA_NVDAD`, `TR_CNV_INTEGRAL`, `ACTUALIZA_PGO` y `TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI` no coinciden con los rangos del brief. Por ejemplo, en `TRI_FCHA_NVDAD` el brief dice L11-L35 y el archivo numera el trigger de L9 a L34. En el campo `fuente` usé los números que trae cada archivo.
+
+Dos comportamientos del código que quedaron en el JSON y conviene tener presentes:
+- **`TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI`:** su `WHEN OTHERS THEN NULL` descarta cualquier error. Por eso una novedad puede no registrarse sin que falle la operación sobre `SLCTDES_ESTDIOS`.
+- **`TR_CNV_INTEGRAL`:** el código también lee `CNV_CONVENIO_PARTICULAR` y `CNV_TIPO_CONVENIO`. Las nombré en la descripción, pero en el campo `tablas` dejé solo `CNV_RADICACIONES` y `RSGOS_VGNTES_NVDDES`, porque son las que aparecen en los hechos del brief.

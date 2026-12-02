@@ -1,0 +1,2 @@
+-- fuente: IRGSTROSNSTROS_CLEAN.fmt L6941-L6942 | KEY-DUP-ITEM (VSN)
+null;

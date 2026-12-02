@@ -11,6 +11,7 @@ y este proyecto adhiere a [Versionamiento Semántico](https://semver.org/lang/es
 ## [No publicado]
 
 ### Agregado
+- Se versionan las corridas de `runs/` en el repositorio privado: diseño, decisiones, gates, caché, partes, escenario de pruebas y paquetes generados. Quedan fuera los respaldos (`respaldos_bd/`, `output/respaldo_manual_*/`, `*.bak`).
 - Se agregó `tools/cache_generate_estado.py`: dice qué pasos de `design` y `generate` reutilizarían la caché y cuáles llamarían al agente. Con `--registrar` anota el hash actual de los pasos indicados, para cuando una decisión del aprobador ya se llevó a mano al diseño y a `output/parts`.
 
 ### Cambiado

@@ -1,0 +1,8 @@
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí los 39 títulos en `lote_020.out.json`. No validé el JSON, las claves ni los largos de los títulos. Eso lo hace el código que te invoca.

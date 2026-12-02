@@ -1,0 +1,428 @@
+[
+  {
+    "objeto": "ROUTINE:PKG_OPERACION.PRC_CALC_VLOR_ASGDO_CLSLA_PENL#1",
+    "descripcion": "Calcula el valor asegurado de la cláusula penal a partir del canon de arrendamiento (concepto '01' del amparo '01') de RSGOS_VGNTES_AVLOR para la solicitud y el ramo, multiplicado por el factor 2. Según el destino del inmueble (vivienda o comercial) y el parámetro de IVA, usa el canon con o sin IVA.",
+    "efecto_en_forma": "Devuelve en L_VLOR_ASEGURADO el valor asegurado calculado y en L_MENSAJE un mensaje si el amparo no se tarifica por SAI; no escribe datos.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Verifica que el amparo se tarifique por SAI (no con tarificación externa); si la consulta falla deja un mensaje de error y continúa.",
+        "condicion": "APR_TRFCION_EXTRNA = 'N' AND APR_CDGO_AMPRO = L_AMPARO (cualquier excepción asigna L_MENSAJE)",
+        "tablas": ["AMPROS_PRDCTO"],
+        "fuente": "L16864-L16873"
+      },
+      {
+        "descripcion": "Toma como canon de referencia la suma de los valores del concepto '01' del amparo '01' de la solicitud; si falla la consulta usa 0.",
+        "condicion": "RVL_NMRO_ITEM = L_SOLICITUD AND RVL_CDGO_AMPRO = '01' AND RVL_RAM_CDGO = L_RAMO AND RVL_CNCPTO_VLOR = '01'",
+        "tablas": ["RSGOS_VGNTES_AVLOR"],
+        "fuente": "L16875-L16887"
+      },
+      {
+        "descripcion": "Para destino vivienda, el valor asegurado es el canon multiplicado por 2.",
+        "condicion": "L_DSTNO_INMBLE = 'V'",
+        "tablas": [],
+        "fuente": "L16898-L16900"
+      },
+      {
+        "descripcion": "Para destino comercial con IVA incluido en el canon, el valor asegurado es el canon sin IVA (calculado con PRC_CALC_VLR_NETO_SIN_IVA) por 2, redondeado a 0 decimales.",
+        "condicion": "L_DSTNO_INMBLE = 'C' AND L_PARAMETRO_IVA = 'S'",
+        "tablas": [],
+        "fuente": "L16902-L16911"
+      },
+      {
+        "descripcion": "Para destino comercial sin IVA incluido, el valor asegurado es el canon multiplicado por 2.",
+        "condicion": "L_DSTNO_INMBLE = 'C' AND L_PARAMETRO_IVA <> 'S'",
+        "tablas": [],
+        "fuente": "L16912-L16915"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_OPERACION.PRC_DEV_PRIMAS#1",
+    "descripcion": "Registra la devolución de primas de un amparo de una solicitud: calcula prima neta, IVA y prima total de la devolución, los resta del certificado vigente en CRTFCDOS, inserta la novedad de devolución y deja auditoría del cambio.",
+    "efecto_en_forma": "Disminuye los valores de prima del certificado y registra la novedad de devolución, o termina con un mensaje de error (y ROLLBACK si falla la búsqueda del IVA) sin completar la devolución.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si el amparo tiene tarificación externa (hogar) y la solicitud todavía lo tiene vigente, no permite devolver primas y devuelve un mensaje. Cualquier otro error lanza -20501.",
+        "condicion": "TARIFACION = 'S' AND existe RSGOS_VGNTES_AMPRO de la solicitud con APR_TRFCION_EXTRNA = 'S'",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L1769-L1787"
+      },
+      {
+        "descripcion": "Consulta si la tarifa del amparo incluye IVA para decidir cómo liquidar la devolución; si no existe la tarifa devuelve un mensaje y termina.",
+        "condicion": "TAP_CDGO_AMPRO = AMPARO AND TAP_RAM_CDGO = RAMO AND TAP_SUC_CDGO = SUCURSAL AND TAP_CIA_CDGO = COMPANIA AND TAP_TPO_PLZA = 'C'",
+        "tablas": ["TRFA_AMPROS_PRDCTO"],
+        "fuente": "L1791-L1804"
+      },
+      {
+        "descripcion": "Obtiene el porcentaje de IVA vigente (parámetro más reciente por PAR_FCHA_CREACION); si no lo encuentra o falla, devuelve mensaje, hace ROLLBACK y termina.",
+        "condicion": "PAR_CDGO = '4' AND PAR_MDLO = '6' AND PAR_VLOR1 = '01' con el máximo PAR_FCHA_CREACION",
+        "tablas": ["PRMTROS"],
+        "fuente": "L1806-L1828"
+      },
+      {
+        "descripcion": "Calcula prima neta, IVA y prima total de la devolución: si la tarifa no incluye IVA suma el IVA a la devolución; si lo incluye, descompone la devolución en neta e IVA.",
+        "condicion": "INCLUYE = 'N' (suma IVA) / en otro caso (descompone IVA)",
+        "tablas": [],
+        "fuente": "L1830-L1838"
+      },
+      {
+        "descripcion": "Para amparos con tarificación externa sin amparo vigente, rechaza la devolución si la prima neta supera lo facturado del amparo sin IVA.",
+        "condicion": "TARIFACION = 'S' AND V_ASEGURADO = 'N' AND PRIMA_NETA > V_FACTURADO",
+        "tablas": [],
+        "fuente": "L1841-L1852"
+      },
+      {
+        "descripcion": "Resta la prima neta, la prima total y el IVA de la devolución del certificado de la póliza; si no actualiza ninguna fila devuelve mensaje de error.",
+        "condicion": "cer_nmro_crtfcdo = CERTIFICADO AND cer_nmro_plza = POLIZA AND cer_clse_plza = CLASE_POLIZA AND cer_ram_cdgo = RAMO",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L1854-L1867"
+      },
+      {
+        "descripcion": "Inserta la novedad de devolución de primas en RSGOS_VGNTES_NVDDES con la prima neta como diferencia; si esa inserción falla, la inserta en NVDDES incluyendo el número de certificado.",
+        "condicion": "Inserción en RSGOS_VGNTES_NVDDES; WHEN OTHERS => inserción en NVDDES",
+        "tablas": ["RSGOS_VGNTES_NVDDES", "NVDDES"],
+        "fuente": "L1869-L1927"
+      },
+      {
+        "descripcion": "Registra auditoría del cambio de VLOR_PRMA_NTA del certificado con el valor devuelto y la razón; si falla devuelve mensaje de error.",
+        "condicion": "INSERTAR_AUDITORIA('CRTFCDOS', ..., 'VLOR_PRMA_NTA', '0', DEVOLUCION)",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L1928-L1957"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_OPERACION.PRC_DEV_PRIMAS_POLIZA#1",
+    "descripcion": "Registra la devolución de primas a nivel de póliza para un amparo: calcula prima neta, IVA y total, los resta del certificado en CRTFCDOS, inserta la novedad en NVDDES (con solicitud 1) y registra auditoría.",
+    "efecto_en_forma": "Disminuye las primas del certificado y registra la novedad de devolución, o termina con un mensaje de error sin completar la operación.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Consulta si la tarifa del amparo incluye IVA; si no existe deja un mensaje pero continúa el proceso.",
+        "condicion": "TAP_CDGO_AMPRO = AMPARO AND TAP_RAM_CDGO = RAMO AND TAP_SUC_CDGO = SUCURSAL AND TAP_CIA_CDGO = COMPANIA AND TAP_TPO_PLZA = 'C'",
+        "tablas": ["TRFA_AMPROS_PRDCTO"],
+        "fuente": "L1986-L1998"
+      },
+      {
+        "descripcion": "Obtiene el porcentaje de IVA vigente; si no lo encuentra o falla, devuelve mensaje, hace ROLLBACK y termina.",
+        "condicion": "PAR_CDGO = '4' AND PAR_MDLO = '6' AND PAR_VLOR1 = '01' con el máximo PAR_FCHA_CREACION",
+        "tablas": ["PRMTROS"],
+        "fuente": "L2000-L2022"
+      },
+      {
+        "descripcion": "Calcula prima neta, IVA y total: suma el IVA a la devolución si la tarifa no lo incluye; si lo incluye, lo descompone.",
+        "condicion": "INCLUYE = 'N' / en otro caso",
+        "tablas": [],
+        "fuente": "L2024-L2032"
+      },
+      {
+        "descripcion": "Resta prima neta, total e IVA de la devolución del certificado de la póliza; si no actualiza filas devuelve mensaje de error.",
+        "condicion": "cer_nmro_crtfcdo = CERTIFICADO AND cer_nmro_plza = POLIZA AND cer_clse_plza = CLASE_POLIZA AND cer_ram_cdgo = RAMO",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L2034-L2047"
+      },
+      {
+        "descripcion": "Inserta la novedad de devolución en NVDDES con número de solicitud fijo 1 y la prima neta como diferencia; cualquier error devuelve mensaje.",
+        "condicion": "Inserción en NVDDES con rivn_nmro_item = 1",
+        "tablas": ["NVDDES"],
+        "fuente": "L2049-L2083"
+      },
+      {
+        "descripcion": "Registra auditoría del cambio de VLOR_PRMA_NTA del certificado con el valor devuelto; si falla devuelve mensaje de error.",
+        "condicion": "INSERTAR_AUDITORIA('CRTFCDOS', ..., 'VLOR_PRMA_NTA', '0', DEVOLUCION)",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L2084-L2112"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_OPERACION.PRC_GUARDA_IVA_CLSLA_PENL#1",
+    "descripcion": "Guarda en PARMTROS_AMPRO_SLCTUD el parámetro de IVA de la cláusula penal para una solicitud y un amparo, con el usuario conectado y la fecha del sistema.",
+    "efecto_en_forma": "Rechaza la operación con el error -20502 si no puede insertar el parámetro.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Registra el parámetro de IVA de la cláusula penal junto con el usuario y la fecha de creación.",
+        "condicion": "INSERT INTO PARMTROS_AMPRO_SLCTUD (PAS_NMRO_ITEM, PAS_CDGO_AMPRO, PAS_PRMTRO_IVA_CP, PAS_USRIO, PAS_FCHA_CREACION)",
+        "tablas": ["PARMTROS_AMPRO_SLCTUD"],
+        "fuente": "L16940-L16941"
+      },
+      {
+        "descripcion": "Cualquier error en la inserción se convierte en el error -20502 con mensaje genérico.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["PARMTROS_AMPRO_SLCTUD"],
+        "fuente": "L16942-L16944"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_OPERACION.PRC_NOVEDADES#1",
+    "descripcion": "Orquesta el registro de una novedad (ingreso, retiro, aumento, reingreso, etc.) de un amparo de una solicitud. Valida arrendatario, tasa, valor, amparo e IVA, liquida primas, y llama a los procedimientos que actualizan amparos, valores, arrendatarios y novedades, y deja auditoría.",
+    "efecto_en_forma": "Devuelve en MENSAJE el motivo y hace ROLLBACK si cualquier validación o subproceso falla; si todo sale bien deja registrada la novedad con sus primas.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Busca el arrendatario principal de la solicitud y su tipo y número de identificación; si no lo encuentra deja mensaje de error y termina.",
+        "condicion": "ARR_NMRO_SLCTUD = SOLICITUD / ARR_SES_NMRO = ARR_NMRO_SLCTUD",
+        "tablas": ["ARRNDTRIOS"],
+        "fuente": "L11743-L11763"
+      },
+      {
+        "descripcion": "Obtiene la tasa, tipo de tasa, descuento y número de cuotas del amparo; si no existe tarifa, deja mensaje, hace ROLLBACK y termina.",
+        "condicion": "TAP_CDGO_AMPRO = AMPARO AND TAP_RAM_CDGO = RAMO AND TAP_SUC_CDGO = SUCURSAL AND TAP_CIA_CDGO = COMPANIA AND TAP_TPO_PLZA = 'C'",
+        "tablas": ["TRFA_AMPROS_PRDCTO"],
+        "fuente": "L11768-L11776"
+      },
+      {
+        "descripcion": "Consulta el concepto de valor para saber si suma al riesgo y a la póliza y su valor base; si no existe, deja mensaje, hace ROLLBACK y termina.",
+        "condicion": "VPR_RAM_CDGO = RAMO AND VPR_CDGO = CONCEPTO",
+        "tablas": ["VLRES_PRDCTO"],
+        "fuente": "L11779-L11787"
+      },
+      {
+        "descripcion": "Trae los datos de deducible y si suma al valor asegurado del amparo, y su tarificación externa; si el amparo no existe, deja mensaje, hace ROLLBACK y termina.",
+        "condicion": "APR_CDGO_AMPRO = AMPARO",
+        "tablas": ["AMPROS_PRDCTO"],
+        "fuente": "L11792-L11812"
+      },
+      {
+        "descripcion": "Consulta el tipo de tasa del amparo en el riesgo vigente de la solicitud (TIPO_RIESGO); si no hay fila no hace nada.",
+        "condicion": "RVA_CDGO_AMPRO = AMPARO AND RVA_RAM_CDGO = RAMO AND RVA_NMRO_ITEM = SOLICITUD AND RVA_NMRO_PLZA = POLIZA AND RVA_CLSE_PLZA = CLASE_POLIZA",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L11814-L11820"
+      },
+      {
+        "descripcion": "Obtiene el porcentaje de IVA vigente (parámetro más reciente); si no lo encuentra o falla, deja mensaje, hace ROLLBACK y termina.",
+        "condicion": "PAR_CDGO = '4' AND PAR_MDLO = '6' AND PAR_VLOR1 = '01' con el máximo PAR_FCHA_CREACION",
+        "tablas": ["PRMTROS"],
+        "fuente": "L11823-L11845"
+      },
+      {
+        "descripcion": "En novedades web de la primera ejecución no permite registrar un aumento o retiro en el mismo periodo en que ya hay un ingreso; la excepción es el aumento de cláusula penal (amparo '13', concepto '32').",
+        "condicion": "ENTRO = 0 AND P_NOVEDAD_WEB = 'S' AND existe RIVN_TPO_NVDAD = '01' en el periodo AND NOVEDAD IN ('04','02') AND NOT (NOVEDAD = '04' AND AMPARO = '13' AND CONCEPTO = '32')",
+        "tablas": ["RSGOS_VGNTES_NVDDES"],
+        "fuente": "L11848-L11893"
+      },
+      {
+        "descripcion": "Liquida las primas con PRC_LIQUIDACION_T para retiros de riesgos que no son de tipo 'M' ni 'U'; en los demás casos usa PRC_LIQUIDACION y, si esta devuelve mensaje, hace ROLLBACK y termina.",
+        "condicion": "NOVEDAD = '02' AND TIPO_RIESGO NOT IN ('M','U')",
+        "tablas": [],
+        "fuente": "L11903-L11972"
+      },
+      {
+        "descripcion": "Si el cálculo de retroactividad, el ingreso, la actualización de valores, de amparos, o la inserción de la novedad devuelve mensaje de error, copia el mensaje, hace ROLLBACK y termina. En arrendatarios, amparos, actualización de amparos, inserción de novedad y valores de primas se ignoran los mensajes que contienen 'restringido'.",
+        "condicion": "MENSAJE2 IS NOT NULL (y, en algunos pasos, MENSAJE2 NOT LIKE '%restringido%')",
+        "tablas": [],
+        "fuente": "L11987-L12252"
+      },
+      {
+        "descripcion": "No actualiza valores asegurados y de primas cuando es un aumento del amparo '13' (cláusula penal).",
+        "condicion": "NOVEDAD = '04' AND AMPARO = '13'",
+        "tablas": [],
+        "fuente": "L12205-L12253"
+      },
+      {
+        "descripcion": "Registra auditoría del cambio de RIVN_VLOR_DFRNCIA de la novedad con el valor anterior y el nuevo, solo en la primera ejecución.",
+        "condicion": "ENTRO = 0",
+        "tablas": ["RSGOS_VGNTES_NVDDES"],
+        "fuente": "L12264-L12286"
+      },
+      {
+        "descripcion": "Verifica que los conceptos tengan valor base en ingresos y reingresos; si hay mensaje, hace ROLLBACK y termina.",
+        "condicion": "NOVEDAD IN ('01','05') AND MENSAJEVB IS NOT NULL",
+        "tablas": [],
+        "fuente": "L12288-L12305"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_OPERACION.PRC_VALIDA_MANUAL#1",
+    "descripcion": "Valida una novedad manual o web (ingreso '01', retiro '02', aumento '04', reingreso '05', cesión '06', cambio de inmueble '07') sobre un amparo de una solicitud. Devuelve en RESULTADO un código de rechazo (o un mensaje) cuando alguna regla no se cumple. Si la póliza no tiene certificado del periodo, lo crea en CRTFCDOS a partir de PLZAS.",
+    "efecto_en_forma": "Rechaza la novedad devolviendo un código en RESULTADO o un mensaje, o lanza los errores -20501, -20505, -20506, -20507, -20508 o -20515; además puede insertar un certificado nuevo en CRTFCDOS.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Rechaza con resultado 60 una novedad cuya fecha es anterior a la vigencia de la póliza (a la fecha inicial si es póliza SIMON). No aplica a retiros de pólizas de tipo 'I'. Si la póliza no existe devuelve mensaje.",
+        "condicion": "(TIPO_NOVEDAD != '02' OR POL_TPOPLZA != 'I') AND FECHA_NOVEDAD < POL_FCHA_DSDE_ACTUAL (o POL_FCHA_DSDE_INCIAL si NVL(POL_POLIZA_SIMON,0) <> 0)",
+        "tablas": ["PLZAS"],
+        "fuente": "L2929-L2958"
+      },
+      {
+        "descripcion": "Si la póliza no tiene certificado abierto, toma la numeración de extractos y crea un certificado nuevo en CRTFCDOS copiando datos de PLZAS. Lo crea para el mes actual si el cierre del mes está en estado 'V', y si no para el mes siguiente. No lo crea si ya hay un certificado de ese periodo.",
+        "condicion": "CERTIFICADO IS NULL OR CERTIFICADO = 0, y no existe CRTFCDOS con CER_FCHA_DSDE_ACTUAL = primer día del periodo",
+        "tablas": ["CNSCTVOS_EXTRCTOS", "FCHAS_PGO", "CRTFCDOS", "PLZAS"],
+        "fuente": "L2970-L3057"
+      },
+      {
+        "descripcion": "Obtiene el periodo del certificado; si no lo encuentra usa el periodo vigente.",
+        "condicion": "CER_NMRO_CRTFCDO = CERTIFICADO",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L3059-L3068"
+      },
+      {
+        "descripcion": "Exige los parámetros de días máximos de ingreso y de meses de vigencia del resultado; si faltan, rechaza con resultado 87 (79 en novedades web).",
+        "condicion": "par_cdgo = '2' AND par_mdlo = '2' AND par_vlor1 IN (2, 12) y no_data_found",
+        "tablas": ["PRMTROS"],
+        "fuente": "L3070-L3112"
+      },
+      {
+        "descripcion": "En ingresos web rechaza con resultado 41 si la solicitud y el amparo ya tienen un retiro. Si la verificación falla, también rechaza.",
+        "condicion": "TIPO_NOVEDAD = '01' AND P_NOVEDAD_WEB = 'S' AND FUN_TIENE_RETIRO(NMRO_SLCTUD, '02', AMPARO) = 'S'",
+        "tablas": [],
+        "fuente": "L3117-L3131"
+      },
+      {
+        "descripcion": "Rechaza el ingreso con resultado 29 si el valor del concepto '01' no es válido para el amparo, ramo, sucursal y compañía.",
+        "condicion": "TIPO_NOVEDAD = '01' AND CONCEPTO = '01' AND FUN_VALIDA_VALOR(...) = 'N'",
+        "tablas": [],
+        "fuente": "L3149-L3154"
+      },
+      {
+        "descripcion": "Rechaza el ingreso de solicitudes con novedad jurídica: resultado 108 si es concepto 32 y 6 en los demás casos (solo en novedades no web).",
+        "condicion": "NOVEDAD_JURIDICO(NMRO_SLCTUD, RAMO) = 1 AND P_NOVEDAD_WEB = 'N'",
+        "tablas": [],
+        "fuente": "L3156-L3173"
+      },
+      {
+        "descripcion": "Para ingresos de amparos adicionales con tarificación externa (hogar), exige anexo de hogar (70), servicio de asistencia (71), destino vivienda o comercial con inmueble tipo 'L'/'O' (69), que la novedad sea del periodo del certificado (73), que exista la solicitud (75), y que haya pasado el plazo en meses desde el ingreso del básico (72, 76, 77 o 88).",
+        "condicion": "TIPO_NOVEDAD = '01' AND TIPO_AMPARO = 'A' AND FUN_TRFCION_EXTERNA(AMPARO, RAMO) = 'S'",
+        "tablas": ["ARRNDTRIOS", "SLCTDES_ESTDIOS"],
+        "fuente": "L3175-L3283"
+      },
+      {
+        "descripcion": "Exige que la solicitud tenga un resultado de estudio aprobado (resultados '01','70','71' del último resultado del arrendatario); si no existe resultado rechaza con resultado 8. Si no está aprobado intenta la validación de anulados.",
+        "condicion": "max(rea_fcha_rsltdo) con rea_tpo_rsltdo = 'D' AND ret_cdgo_rsltdo IN ('01','70','71')",
+        "tablas": ["RSLTDOS_ARRNDTRIOS", "RSLTDO_ESTDIO"],
+        "fuente": "L3285-L3337"
+      },
+      {
+        "descripcion": "Para el amparo básico, rechaza el ingreso del concepto '01' si pasaron más días que el parámetro de ingreso desde la fecha de resultado (resultado 68, salvo que la excepción 68 esté permitida).",
+        "condicion": "TIPO_AMPARO = 'B' AND CONCEPTO = '01' AND TRUNC(FECHA_RES + INGRESO) < TRUNC(SYSDATE) AND no excepción '68'",
+        "tablas": ["RSLTDO_ESTDIO", "PRMTROS"],
+        "fuente": "L3339-L3371"
+      },
+      {
+        "descripcion": "Rechaza con resultado 92 una novedad con fecha anterior a la fecha del resultado (en web se compara el mes), y con 93 si el resultado tiene más antigüedad en meses que el parámetro.",
+        "condicion": "FECHA_NOVEDAD < FECHA_RES (o mes anterior en web) / ADD_MONTHS(SYSDATE, MAX_RESULTADO * -1) > FECHA_RES",
+        "tablas": ["PRMTROS", "RSLTDO_ESTDIO"],
+        "fuente": "L3375-L3393"
+      },
+      {
+        "descripcion": "Para el concepto '02' exige que ya exista el canon (concepto '01') del amparo en la solicitud (resultado 27). Para los demás conceptos, salvo '31', rechaza con 21 si el amparo ya fue ingresado.",
+        "condicion": "CONCEPTO = '02' / CONCEPTO != '31' con existencia en RSGOS_VGNTES_NVDDES o RSGOS_VGNTES_AMPRO",
+        "tablas": ["RSGOS_VGNTES_AVLOR", "RSGOS_VGNTES_NVDDES", "RSGOS_VGNTES_AMPRO"],
+        "fuente": "L3395-L3450"
+      },
+      {
+        "descripcion": "Valida el valor del canon y de la cuota contra los porcentajes y valores máximos parametrizados y contra el total asegurado; rechaza con 19 (canon o total asegurado) o 94 (cuota). Considera el IVA comercial cuando aplica y respeta las excepciones '19'.",
+        "condicion": "CONCEPTO = '01' o '02' AND VALOR != 0 AND flag_omitir_excepcion = 0, comparando con varia_canon, varia_cuota, iva_comercial, valor_max_cambios y TTAL_ASGRADO",
+        "tablas": ["SLCTDES_ESTDIOS", "ARRNDTRIOS", "PRMTROS"],
+        "fuente": "L3451-L3772"
+      },
+      {
+        "descripcion": "Rechaza con resultado 7 si pasó más tiempo que los días máximos de ingreso desde el último resultado de la solicitud; si no hay resultado lanza el error -20506.",
+        "condicion": "(primer_dia - fechnvdad) > dias_maximo (no web) / ((ULTIMO_DIA - 1) - FECHA_NOVEDAD) > DIAS_MAXIMO (web)",
+        "tablas": ["SLCTDES_ESTDIOS", "PRMTROS"],
+        "fuente": "L3595-L3639"
+      },
+      {
+        "descripcion": "Rechaza con resultado 11 si el valor es menor al valor mínimo del concepto.",
+        "condicion": "VALOR < FUN_VALOR_CONCEPTO(RAMO, CONCEPTO)",
+        "tablas": [],
+        "fuente": "L3662-L3665"
+      },
+      {
+        "descripcion": "Para solicitudes con novedad jurídica en ingresos no web, si el usuario tiene el rol '111' rechaza con 74 y si no lo tiene con 6. El INSERT en RSGOS_CON_SNSTROS que sigue al RETURN nunca se ejecuta.",
+        "condicion": "NOVEDAD_JURIDICO(NMRO_SLCTUD, RAMO) = 1 AND P_NOVEDAD_WEB = 'N' AND RUS_CDGO_ROL = '111'",
+        "tablas": ["ROLES_USRIOS", "RSGOS_CON_SNSTROS"],
+        "fuente": "L3776-L3811"
+      },
+      {
+        "descripcion": "Para ingresos de amparos adicionales, exige que el amparo básico y el amparo requerido estén ya vigentes (17, 26), que exista el canon (17) y que la fecha de ingreso no sea posterior a la novedad (65) o no exista (76, 107). Rechaza con 21 si el amparo ya está ingresado y se pidió validarlo.",
+        "condicion": "TIPO_NOVEDAD = '01' AND TIPO_AMPARO = 'A' AND (FUN_REQUIERE_BASICO / FUN_REQUIERE_AMPARO / FUN_VALIDA_SEGURO)",
+        "tablas": ["RSGOS_VGNTES_AVLOR"],
+        "fuente": "L3813-L3884"
+      },
+      {
+        "descripcion": "Rechaza con resultado 10 si el valor es menor al mínimo asegurable del amparo para el rango del canon.",
+        "condicion": "VALOR < vaa_vlor_mnmo con vaa_cncpto = '01'",
+        "tablas": ["ASGRDOS_AMPROS"],
+        "fuente": "L3886-L3902"
+      },
+      {
+        "descripcion": "Valida el valor de los conceptos '03', '05', '14' y '16' con FUN_VALIDA_VALOR: rechaza con 9, 10, 28 y 28, según el concepto.",
+        "condicion": "CONCEPTO IN ('03','05','14','16') AND VALOR != 0 AND FUN_VALIDA_VALOR(...) = 'N'",
+        "tablas": [],
+        "fuente": "L3904-L3944"
+      },
+      {
+        "descripcion": "En novedades web, valida el valor del canon o cuota contra el valor máximo web del amparo en TRFA_AMPROS_PRDCTO (rechaza con 19 o 94) y que canon más cuota sea igual al total asegurado (19). Si no existe tarifa rechaza con 28.",
+        "condicion": "P_NOVEDAD_WEB = 'S' AND flag_omitir_excepcion = 0 AND VALOR > TAP_ASEGURADO_HASTAWEB",
+        "tablas": ["TRFA_AMPROS_PRDCTO"],
+        "fuente": "L3947-L4001"
+      },
+      {
+        "descripcion": "Rechaza con 11 si el valor es menor al valor mínimo del concepto. Para amparos con tarificación externa (hogar) repite las validaciones de anexo de hogar (70), asistencia (71), destino (69), periodo (73), tipo de solicitud (75) y plazo en meses (72, 76, 91, 77).",
+        "condicion": "FUN_TRFCION_EXTERNA(AMPARO, RAMO) = 'S' en ingreso de amparo adicional",
+        "tablas": ["ARRNDTRIOS", "SLCTDES_ESTDIOS"],
+        "fuente": "L4004-L4142"
+      },
+      {
+        "descripcion": "En ingresos web de amparos adicionales sin tarificación externa, exige que la fecha de novedad coincida con la del ingreso del amparo básico (o con el periodo actual si pasó un mes); si no, rechaza con 65 o 64.",
+        "condicion": "P_NOVEDAD_WEB = 'S' AND fecha_nov IS NOT NULL AND fecha_novedad != fecha_basico / fecha_actual",
+        "tablas": ["RSGOS_VGNTES_NVDDES", "RSGOS_RCBOS_NVDAD", "PLZAS"],
+        "fuente": "L4144-L4221"
+      },
+      {
+        "descripcion": "Para la cláusula penal (concepto 32) sin tarificación externa, que requiere amparo básico, exige el canon asociado (103), que el amparo básico tenga fecha de ingreso (76) y que no pasen más meses que los permitidos para cláusula penal en novedades web (104). Si el concepto no requiere amparo básico, fija resultado 106.",
+        "condicion": "CONCEPTO = 32 AND FUN_TRFCION_EXTERNA(AMPARO, RAMO) = 'N'",
+        "tablas": ["RSGOS_VGNTES_AVLOR"],
+        "fuente": "L4252-L4304"
+      },
+      {
+        "descripcion": "En retiro del amparo básico rechaza con 74 o 6 si hay novedad jurídica, con 12 si ya existe el retiro o el riesgo ya no está vigente, y con 5 en modo automático si el valor no coincide con el vigente.",
+        "condicion": "TIPO_NOVEDAD = '02' AND TIPO_AMPARO = 'B'",
+        "tablas": ["RSGOS_RCBOS_NVDAD", "RSGOS_VGNTES_AVLOR", "RSGOS_VGNTES"],
+        "fuente": "L4315-L4389"
+      },
+      {
+        "descripcion": "En retiro de amparos adicionales, en novedades web de la cláusula penal ('13') rechaza con 105 si la fecha es anterior al fin del mes del pago total (novedad '11'); y rechaza con 12 si ya existe el retiro registrado.",
+        "condicion": "TIPO_NOVEDAD = '02' AND TIPO_AMPARO != 'B' (AMPARO = '13' AND P_NOVEDAD_WEB = 'S' para el pago total)",
+        "tablas": ["RSGOS_VGNTES_NVDDES", "RSGOS_RCBOS_NVDAD"],
+        "fuente": "L4391-L4444"
+      },
+      {
+        "descripcion": "En aumentos valida el valor: rechaza con 100 si en web se lleva la cuota a 0 teniendo valor, con 29 si el valor del concepto '01' no es válido, con 6 si hay novedad jurídica del amparo, con 5 en modo automático si el valor no coincide, con 14 si supera el aumento permitido (no web) o el máximo asegurado (web), y con 81 si falta el parámetro.",
+        "condicion": "TIPO_NOVEDAD = '04'",
+        "tablas": ["RSGOS_VGNTES_AVLOR", "PRMTROS", "RASEGURADOS"],
+        "fuente": "L4447-L4748"
+      },
+      {
+        "descripcion": "En aumentos no web rechaza con 20 si la fecha de novedad está a más meses de hoy que el parámetro, y con 82 si falta el parámetro.",
+        "condicion": "P_NOVEDAD_WEB = 'N' AND meses > par_vlor2 con par_vlor1 = 5",
+        "tablas": ["PRMTROS"],
+        "fuente": "L4750-L4773"
+      },
+      {
+        "descripcion": "En cambio de inmueble ('07') rechaza con 15 si pasaron más días (base 30) desde el ingreso que el parámetro, con 83 si falta el parámetro, y lanza -20505 si no encuentra el ingreso de la solicitud.",
+        "condicion": "TIPO_NOVEDAD = '07' AND dias > par_vlor2 con par_vlor1 = 6",
+        "tablas": ["RSGOS_VGNTES_NVDDES", "RSGOS_RCBOS_NVDAD", "RSGOS_VGNTES", "PRMTROS"],
+        "fuente": "L4846-L4908"
+      },
+      {
+        "descripcion": "En cesión ('06') rechaza con 74 si hay novedad jurídica, con 13 si el riesgo no está retirado, con 84 si pasaron más meses que el parámetro y con 85 si falta el parámetro.",
+        "condicion": "TIPO_NOVEDAD = '06'",
+        "tablas": ["RSGOS_RCBOS", "PRMTROS"],
+        "fuente": "L4910-L4952"
+      },
+      {
+        "descripcion": "En reingreso ('05') rechaza con 13 si el amparo ya está vigente, o si no tiene retiro previo, con 86 si falta el parámetro, y con 18 si pasaron más días desde el retiro que el parámetro. Con novedad jurídica, el usuario con rol '111' recibe 74. El bloque de siniestros en AVSOS_SNSTROS y el INSERT en RSGOS_CON_SNSTROS están después de un RETURN y no se ejecutan.",
+        "condicion": "TIPO_NOVEDAD = '05'",
+        "tablas": ["ROLES_USRIOS", "AVSOS_SNSTROS", "RSGOS_CON_SNSTROS", "RSGOS_VGNTES_AVLOR", "PRMTROS", "RSGOS_RCBOS_NVDAD"],
+        "fuente": "L4954-L5055"
+      },
+      {
+        "descripcion": "En reingreso de amparos adicionales con tarificación externa exige anexo de hogar (70) y destino vivienda, o comercial con inmueble tipo 'L'/'O' (69).",
+        "condicion": "TIPO_NOVEDAD = '05' AND TIPO_AMPARO = 'A' AND FUN_TRFCION_EXTERNA(AMPARO, RAMO) = 'S'",
+        "tablas": ["ARRNDTRIOS", "SLCTDES_ESTDIOS"],
+        "fuente": "L5065-L5103"
+      }
+    ]
+  }
+]

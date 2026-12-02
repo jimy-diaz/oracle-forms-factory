@@ -1,0 +1,39 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Corregí en `resumen_b19.json` las cinco reglas de `ROUTINE:PK_TERCEROS.CLIENTE_RESTRINGIDO#1` cuyo campo `fuente` traía dos rangos separados por coma. Ahora cada una tiene un solo rango `L<inicio>-L<fin>` dentro de L818-L919. No volví a ejecutar el validador.
+
+| Regla | `fuente` anterior | `fuente` nueva |
+|---|---|---|
+| 2 | `L843-L849, L913-L918` | `L843-L918` |
+| 5 | `L863-L875, L889-L901` | `L863-L901` |
+| 6 | `L865-L874, L891-L900` | `L865-L900` |
+| 7 | `L876-L878, L902-L904` | `L876-L904` |
+| 8 | `L879-L882, L905-L908` | `L879-L908` |
+
+Los rangos nuevos abarcan las dos zonas que antes se citaban por separado, así que incluyen también las líneas intermedias.

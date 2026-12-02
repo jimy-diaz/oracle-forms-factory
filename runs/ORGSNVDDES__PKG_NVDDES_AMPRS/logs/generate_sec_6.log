@@ -1,0 +1,52 @@
+[tool] Read File
+[tool] status: InProgress
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+He escrito la sección 6 en `...\output\parts\sec_6.sql`. No la compilé ni la ejecuté.
+
+Verifiqué el cierre de los procedimientos con una búsqueda por patrón que cubrió solo los primeros. No revisé que los 22 estén definidos y cerrados con su `END`. Haga esa verificación antes de ensamblar el paquete.
+
+Contiene los 22 procedimientos del brief, en orden de dependencia. Declaré al inicio cuatro constantes privadas de apoyo: `C_MARCA_S`, `C_MARCA_N`, `C_TIPO_RECHAZO_ERROR` y `C_MOTIVO_LIMITE`. No toqué `sec_1.sql` ni `T_CONTEXTO`.
+
+Estas son las decisiones que tomé donde el brief no lo dejaba claro, para que las revise:
+
+- **Llamadas:** cada procedimiento llama solo a los de su `llama_a`. Por eso `PRC_ORQUESTAR_RETIRO` no llama a `PRC_VERIFICAR_SIN_BASICO` y decide el borrado de vigentes con `P_CTX.SIN_BASICO`. Eso supone que `PRC_PERSISTIR_RETIRO_BASICO` o `PRC_CERRAR_RETIRO` (sección 5) deja ese campo cargado. Si no lo hacen, nunca se borrarán los vigentes.
+- **Retiro de un amparo adicional:** la entrada no trae `P_VALORES` y `PRC_CARGAR_VALORES_VIGENTES` no está en su `llama_a`. Si llega sin conceptos, respondo `C_ERR_ENTRADA_INVALIDA`. Lo dejé marcado con `-- PENDIENTE:`.
+- **Cesión:** el brief no dice cuándo se pausa el pago y cuándo se genera la liquidación. Usé `EXISTE_OTRA_SUSPENSION` para elegir entre las dos y lo marqué con `-- PENDIENTE:`. También avisé el convenio con `C_NTF_CESION_SIN_TASAS_CONVENIO`, que puede duplicar un aviso que ya agregue la sección 3.
+- **Amparo por defecto:** en modificación de datos, dirección de riesgo y devolución por póliza, la entrada no trae `P_AMPARO`. Uso `'01'` (`C_CNF_AMPARO_BASICO`) en una copia local de la entrada y en `P_CTX.AMPARO`.
+- **Consulta de valores:** el valor se calcula con `PRC_CALCULAR_VALOR_PRIMA` solo si el amparo no es `'01'` ni modifica valores. `'13'` usa el cálculo de cláusula penal. `EDITABLE` sale de `AMPARO_MODIFICA_VALORES`.
+- **Ingreso:** repliqué el manejo de `ENTRO` y `RECHAZO` de la forma. Los pongo en `1` y `NULL` tras cada concepto, así la auditoría se hace solo en el primer concepto con rechazo no bloqueante.
+- **Reingreso y reliquidación de tasa:** marcan `OPERACION_CONFIRMADA := TRUE` al terminar bien, porque la rutina invocada ya hizo el `COMMIT`.

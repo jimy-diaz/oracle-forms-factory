@@ -1,0 +1,91 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed: The model hit its output token limit before this tool call finished streaming, so the call was truncated and the tool was NOT executed. Tool call arguments are generated as model output and count a...
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Code Intelligence
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí la sección 2 en `output\parts\sec_2.sql` con los 21 procedimientos privados `PRC_CARGAR_*` del brief. No pude compilarla ni ejecutarla. Releí cada procedimiento al escribirlo, pero la búsqueda con `grep_search` y `get_document_symbols` no devolvió nada sobre el archivo, así que no verifiqué la estructura final.
+
+No toqué `sec_1.sql` ni agregué campos a `T_CONTEXTO`. Los procedimientos usan solo los nombres del bloque "Base de datos real" del brief y las firmas de la sección 1.
+
+Estas son las decisiones que conviene revisar:
+- **Fecha actual de `PLZAS`:** `T_CONTEXTO` no tiene campo para `POL_FCHA_HSTA_ACTUAL`. Dejé un `-- PENDIENTE:` en `PRC_CARGAR_DATOS_POLIZA` y no la leí.
+- **Vigencia SIMON:** `SIMON_FCHA_DSDE` y `SIMON_FCHA_HSTA` los asigno desde la póliza de desempleo (`PRC_DAT_PLZA_DSMPLEO`), no desde `PLZAS`. Es una interpretación mía del nombre de esos campos.
+- **`PRC_CARGAR_ESTUDIO_SOLICITUD`:** si la solicitud no tiene estudio y no hay póliza resuelta, rechaza (RN-118). Si la póliza ya estaba resuelta, solo advierte (RN-NEW-25). El brief no dice cómo decidir entre los dos casos; elegí esa regla.
+- **Consultas que desvié de la forma original:**
+  - El riesgo vigente y el de recibos se leen con orden fijo y una sola lectura. La forma no ordenaba.
+  - `PLZAS` se filtra también por clase y ramo en la reconciliación de cesión. Así evito `TOO_MANY_ROWS`.
+  - En `PRC_RECONCILIAR_POLIZA_CESION`, varias filas en `RSGOS_VGNTES` rechazan con `C_ERR_CONSULTA_POLIZA`.
+- **Fecha de pago:** `PRC_CARGAR_AVISOS_CONSULTA` copia la póliza de cada aviso al contexto y llama a `PRC_CARGAR_FECHA_PAGO` por aviso. Si una fecha falla, la operación se detiene.
+- **Constante local:** `PRC_CARGAR_FECHA_RETIRO` declara `C_TPO_NVDAD_RETIRO := '02'` en el procedimiento, porque la especificación no tiene esa constante.
+- **Manejo de excepciones:**
+  - Las llamadas a rutinas externas (`FUN_FCHA_PAGO`, `FUN_CONSULTA_PERIODO`, `PRC_DAT_PLZA_DSMPLEO` y las funciones de desempleo) usan `WHEN OTHERS` con log. Vuelven a lanzar solo el error `-3114`.
+  - Las `SELECT INTO` capturan solo `NO_DATA_FOUND` y `TOO_MANY_ROWS`.
+- **Longitud:** `PRC_CARGAR_MARCAS_DESEMPLEO` y `PRC_CARGAR_AVISOS_CONSULTA` superan las ~60 líneas. No pude partirlos porque el brief prohíbe agregar procedimientos.

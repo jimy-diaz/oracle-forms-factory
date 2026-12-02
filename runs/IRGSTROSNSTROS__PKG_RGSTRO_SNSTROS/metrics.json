@@ -1,0 +1,1027 @@
+[
+  {
+    "fase": "locate",
+    "estado": "ok",
+    "segundos": 1.3,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-17T22:08:36+00:00"
+  },
+  {
+    "fase": "locate",
+    "estado": "ok",
+    "segundos": 2.4,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-17T22:15:05+00:00"
+  },
+  {
+    "fase": "extract",
+    "estado": "error",
+    "segundos": 66.8,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-17T22:23:03+00:00"
+  },
+  {
+    "fase": "extract",
+    "estado": "ok",
+    "segundos": 462.6,
+    "llamadas_herramientas": 132,
+    "fecha_utc": "2026-11-17T22:33:51+00:00"
+  },
+  {
+    "fase": "classify",
+    "estado": "ok",
+    "segundos": 1680.7,
+    "llamadas_herramientas": 35,
+    "fecha_utc": "2026-11-17T23:15:15+00:00"
+  },
+  {
+    "fase": "recall",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-17T23:20:29+00:00"
+  },
+  {
+    "fase": "classify",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-17T23:41:51+00:00"
+  },
+  {
+    "fase": "recall",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-17T23:41:52+00:00"
+  },
+  {
+    "fase": "classify",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-17T23:51:52+00:00"
+  },
+  {
+    "fase": "recall",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-17T23:51:53+00:00"
+  },
+  {
+    "fase": "classify",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-18T00:03:45+00:00"
+  },
+  {
+    "fase": "recall",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-18T00:03:46+00:00"
+  },
+  {
+    "fase": "classify",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-18T00:16:15+00:00"
+  },
+  {
+    "fase": "recall",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-18T00:16:17+00:00"
+  },
+  {
+    "fase": "design",
+    "estado": "ok",
+    "segundos": 1077.1,
+    "llamadas_herramientas": 30,
+    "fecha_utc": "2026-11-18T14:11:39+00:00"
+  },
+  {
+    "fase": "design",
+    "estado": "ok",
+    "segundos": 1136.9,
+    "llamadas_herramientas": 26,
+    "fecha_utc": "2026-11-18T14:34:31+00:00"
+  },
+  {
+    "fase": "design",
+    "estado": "ok",
+    "segundos": 1625.9,
+    "llamadas_herramientas": 23,
+    "fecha_utc": "2026-11-18T15:35:22+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-18T15:51:20+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-18T15:59:22+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-18T15:59:50+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-18T16:02:08+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 12.3,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-19T16:46:57+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 14.6,
+    "llamadas_herramientas": 0,
+    "fecha_utc": "2026-11-19T19:13:06+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-20T23:15:34+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-20T23:17:13+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-20T23:20:39+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 70.5,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-20T23:24:37+00:00"
+  },
+  {
+    "fase": "inventario",
+    "estado": "ok",
+    "segundos": 1.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-20T23:25:21+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-20T23:25:24+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-20T23:25:58+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 80.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-20T23:29:40+00:00"
+  },
+  {
+    "fase": "diccionario",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-21T00:17:25+00:00"
+  },
+  {
+    "fase": "inventario",
+    "estado": "ok",
+    "segundos": 1.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-21T00:45:45+00:00"
+  },
+  {
+    "fase": "tablero",
+    "estado": "ok",
+    "segundos": 3.6,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-21T00:45:50+00:00"
+  },
+  {
+    "fase": "reglas",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:31:26+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:31:27+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:31:35+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 30.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:47:36+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.5,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:47:37+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 27.6,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:47:56+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.4,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:47:56+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 28.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:48:13+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:48:13+00:00"
+  },
+  {
+    "fase": "inventario",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:49:22+00:00"
+  },
+  {
+    "fase": "reglas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:58:40+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.4,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T15:58:41+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 34.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T16:00:52+00:00"
+  },
+  {
+    "fase": "inventario",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T16:02:56+00:00"
+  },
+  {
+    "fase": "preguntas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T16:02:56+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T16:02:57+00:00"
+  },
+  {
+    "fase": "titulos",
+    "estado": "ok",
+    "segundos": 74.4,
+    "llamadas_herramientas": 28,
+    "llamadas_agente": 13,
+    "reintentos": 1,
+    "fecha_utc": "2026-11-24T17:04:43+00:00"
+  },
+  {
+    "fase": "reglas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T17:37:02+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 16.9,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T17:37:19+00:00"
+  },
+  {
+    "fase": "inventario",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T17:37:20+00:00"
+  },
+  {
+    "fase": "preguntas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T17:37:20+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-24T17:37:21+00:00"
+  },
+  {
+    "fase": "tamanos",
+    "estado": "ok",
+    "segundos": 0.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T16:51:10+00:00"
+  },
+  {
+    "fase": "design",
+    "estado": "ok",
+    "segundos": 940.4,
+    "llamadas_herramientas": 19,
+    "llamadas_agente": 2,
+    "reintentos": 1,
+    "fecha_utc": "2026-11-25T17:17:58+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 19.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T19:05:55+00:00"
+  },
+  {
+    "fase": "reglas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T19:05:55+00:00"
+  },
+  {
+    "fase": "preguntas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T19:05:56+00:00"
+  },
+  {
+    "fase": "pruebas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T19:05:57+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.4,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T19:05:58+00:00"
+  },
+  {
+    "fase": "tablero",
+    "estado": "ok",
+    "segundos": 1.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T19:05:59+00:00"
+  },
+  {
+    "fase": "inventario",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T19:10:50+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.4,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-25T19:10:51+00:00"
+  },
+  {
+    "fase": "generate",
+    "estado": "error",
+    "segundos": 1999.0,
+    "llamadas_herramientas": 81,
+    "llamadas_agente": 24,
+    "reintentos": 16,
+    "fecha_utc": "2026-11-25T19:51:08+00:00"
+  },
+  {
+    "fase": "generate",
+    "estado": "error",
+    "segundos": 1156.6,
+    "llamadas_herramientas": 29,
+    "llamadas_agente": 12,
+    "reintentos": 7,
+    "fecha_utc": "2026-11-25T20:21:42+00:00"
+  },
+  {
+    "fase": "generate",
+    "estado": "error",
+    "segundos": 952.8,
+    "llamadas_herramientas": 43,
+    "llamadas_agente": 16,
+    "reintentos": 11,
+    "fecha_utc": "2026-11-25T20:43:54+00:00"
+  },
+  {
+    "fase": "generate",
+    "estado": "error",
+    "segundos": 2948.2,
+    "llamadas_herramientas": 22,
+    "llamadas_agente": 11,
+    "reintentos": 7,
+    "fecha_utc": "2026-11-25T21:34:52+00:00"
+  },
+  {
+    "fase": "generate",
+    "estado": "ok",
+    "segundos": 1889.5,
+    "llamadas_herramientas": 34,
+    "llamadas_agente": 4,
+    "reintentos": 1,
+    "fecha_utc": "2026-11-26T15:21:45+00:00"
+  },
+  {
+    "fase": "tamanos",
+    "estado": "ok",
+    "segundos": 0.8,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:24:42+00:00"
+  },
+  {
+    "fase": "objetos_bd",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:24:43+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 2.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:24:45+00:00"
+  },
+  {
+    "fase": "compilar",
+    "estado": "ok",
+    "segundos": 0.4,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:25:32+00:00"
+  },
+  {
+    "fase": "compilar",
+    "estado": "ok",
+    "segundos": 3.9,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:25:37+00:00"
+  },
+  {
+    "fase": "compilar",
+    "estado": "ok",
+    "segundos": 2.2,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:31:57+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 3.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:32:02+00:00"
+  },
+  {
+    "fase": "pruebas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:32:02+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 0.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:32:04+00:00"
+  },
+  {
+    "fase": "documentar",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:32:36+00:00"
+  },
+  {
+    "fase": "reglas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:32:36+00:00"
+  },
+  {
+    "fase": "preguntas",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:32:37+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:32:39+00:00"
+  },
+  {
+    "fase": "tablero",
+    "estado": "ok",
+    "segundos": 2.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T15:32:42+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 2.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T19:10:10+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.4,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T19:14:08+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 3.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T19:24:08+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 1.5,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T19:34:13+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 2.2,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T20:01:30+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.6,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T20:05:19+00:00"
+  },
+  {
+    "fase": "hojas",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-26T20:19:11+00:00"
+  },
+  {
+    "fase": "trazabilidad",
+    "estado": "ok",
+    "segundos": 3.9,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-30T14:37:35+00:00"
+  },
+  {
+    "fase": "trazabilidad",
+    "estado": "ok",
+    "segundos": 0.9,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-30T14:39:56+00:00"
+  },
+  {
+    "fase": "trazabilidad",
+    "estado": "ok",
+    "segundos": 1.6,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-30T14:40:45+00:00"
+  },
+  {
+    "fase": "trazabilidad",
+    "estado": "ok",
+    "segundos": 1.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-11-30T14:42:17+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 7.5,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:08:28+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 4.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:11:43+00:00"
+  },
+  {
+    "fase": "compilar",
+    "estado": "ok",
+    "segundos": 0.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:24:43+00:00"
+  },
+  {
+    "fase": "compilar",
+    "estado": "ok",
+    "segundos": 4.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:24:55+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 4.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:29:15+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 3.6,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:30:00+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 3.9,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:30:07+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 3.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:30:15+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 3.5,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:32:52+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 4.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T21:32:57+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 13.8,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T22:51:45+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.5,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:01:59+00:00"
+  },
+  {
+    "fase": "reglas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:05:07+00:00"
+  },
+  {
+    "fase": "design",
+    "estado": "ok",
+    "segundos": 0.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:11:50+00:00"
+  },
+  {
+    "fase": "generate",
+    "estado": "ok",
+    "segundos": 4.2,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:11:55+00:00"
+  },
+  {
+    "fase": "compilar",
+    "estado": "ok",
+    "segundos": 4.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:14:18+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 2.9,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:14:30+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 5.5,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:14:44+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 8.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:14:58+00:00"
+  },
+  {
+    "fase": "reglas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:59:57+00:00"
+  },
+  {
+    "fase": "preguntas",
+    "estado": "ok",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-01T23:59:58+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 0.6,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-02T00:00:00+00:00"
+  },
+  {
+    "fase": "tablero",
+    "estado": "ok",
+    "segundos": 4.2,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-02T00:00:05+00:00"
+  }
+]

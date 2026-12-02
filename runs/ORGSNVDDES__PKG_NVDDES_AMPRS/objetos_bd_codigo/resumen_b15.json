@@ -1,0 +1,182 @@
+[
+  {
+    "objeto": "ROUTINE:CERTIFICADOS#1",
+    "descripcion": "Procedimiento que, para una póliza que aún no tiene certificado (CERTIFICADO = 0 en PLZAS), crea un nuevo certificado en CRTFCDOS copiando los datos de la póliza. Define el período del certificado (mes en curso o mes siguiente), toma el número de certificado de la secuencia CER_SEQ y el número de extracto de CNSCTVOS_EXTRCTOS, que incrementa en 1, y deja el nuevo número de certificado en PLZAS.POL_NMRO_CRTFCDO.",
+    "efecto_en_forma": "Crea un certificado nuevo en estado de producción '00' y actualiza el consecutivo de extractos y el certificado de la póliza; ante fallos devuelve un texto en MENSAJE y termina sin lanzar error.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si no se encuentra la póliza (número, ramo y clase) al consultar su certificado actual, informa 'Error: La poliza dada no existe.' en MENSAJE.",
+        "condicion": "NO_DATA_FOUND al consultar PLZAS por POL_NMRO_PLZA = POLIZA AND POL_RAM_CDGO = RAMO AND POL_CDGO_CLSE = CLASE_POLIZA",
+        "tablas": ["PLZAS"],
+        "fuente": "L55-L63"
+      },
+      {
+        "descripcion": "Solo genera un certificado nuevo cuando la póliza no tiene certificado asignado; si ya tiene uno, no hace nada más.",
+        "condicion": "CERTIFICADO = 0",
+        "tablas": ["PLZAS"],
+        "fuente": "L64-L172"
+      },
+      {
+        "descripcion": "Si el período del PRIMER_DIA ya está cerrado para alguna póliza vigente de tipo 'C', el certificado se crea para el mes siguiente (inicio = PRIMER_DIA + 1 mes, fin = último día de ese mes); en caso contrario usa PRIMER_DIA y ULTIMO_DIA recibidos. Si la consulta falla, informa 'Error: consultando si se ha cerrado el periodo vigente' en MENSAJE.",
+        "condicion": "COUNT de CRTFCDOS con CER_FCHA_DSDE_ACTUAL = PRIMER_DIA AND CER_ESTDO_PRDCCION = '20' AND POL_TPOPLZA = 'C' AND POL_ESTADO_PLZA = 'V' es mayor que 0",
+        "tablas": ["CRTFCDOS", "PLZAS"],
+        "fuente": "L65-L88"
+      },
+      {
+        "descripcion": "Si no existe la póliza al leer sus datos (período, fechas, valores, prima, IVA, comisión, moneda, identificación, coaseguro), informa 'NO EXISTE POLIZA' en MENSAJE y termina sin crear el certificado.",
+        "condicion": "NO_DATA_FOUND al consultar PLZAS por POL_NMRO_PLZA = POLIZA",
+        "tablas": ["PLZAS"],
+        "fuente": "L89-L115"
+      },
+      {
+        "descripcion": "Si no hay numeración de extractos o falla su lectura, informa el error en MENSAJE y termina sin crear el certificado.",
+        "condicion": "NO_DATA_FOUND u OTHERS al consultar CSE_NMRO_EXTRCTO en CNSCTVOS_EXTRCTOS",
+        "tablas": ["CNSCTVOS_EXTRCTOS"],
+        "fuente": "L120-L130"
+      },
+      {
+        "descripcion": "Incrementa en 1 el consecutivo de extractos CSE_NMRO_EXTRCTO; si falla, informa el error en MENSAJE y termina.",
+        "condicion": "Después de leer el consecutivo de extractos",
+        "tablas": ["CNSCTVOS_EXTRCTOS"],
+        "fuente": "L131-L142"
+      },
+      {
+        "descripcion": "Inserta el certificado en CRTFCDOS con estado de producción '00', tipo de modificación 'I', el número de extracto como CER_CDGO_CRTFCDO, DIAS_MES como días de vigencia, el período calculado como vigencia actual, fecha de modificación SYSDATE, el usuario recibido y saldo, valor de cuota y totales en 0.",
+        "condicion": "Existe la póliza y hay numeración de extractos",
+        "tablas": ["CRTFCDOS"],
+        "fuente": "L143-L166"
+      },
+      {
+        "descripcion": "Registra el nuevo número de certificado como certificado actual de la póliza.",
+        "condicion": "Después de insertar el certificado",
+        "tablas": ["PLZAS"],
+        "fuente": "L167-L171"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:CLIENTE_RESTRINGIDO#1",
+    "descripcion": "Procedimiento que indica si un tercero (tipo de identificación y número) es cliente restringido. Valida el tipo de documento contra TIPOS_DOCUMENTO y consulta la restricción con PKG_API.PRC_CLIENTE_RESTRINGIDO.",
+    "efecto_en_forma": "Devuelve en ESTA '1' si el cliente está restringido y '0' si no; rechaza la operación con el error -20501 si el tipo de documento no existe o la consulta falla.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "El tipo de identificación recibido debe existir en TIPOS_DOCUMENTO; si no existe o falla la consulta, se rechaza con error -20501.",
+        "condicion": "NO_DATA_FOUND u OTHERS al consultar TIPOS_DOCUMENTO.CODIGO = TIPO_IDEN",
+        "tablas": [],
+        "fuente": "L24-L34"
+      },
+      {
+        "descripcion": "Un cliente se considera restringido cuando PKG_API lo marca como restringido ('S') y no tiene fecha de baja; en otro caso no lo es.",
+        "condicion": "R_CLIENTE_RES.P_SI_NO = 'S' AND R_CLIENTE_RES.P_FECHA_BAJA IS NULL",
+        "tablas": [],
+        "fuente": "L40-L48"
+      },
+      {
+        "descripcion": "Cualquier falla al consultar el cliente restringido se reporta con el mensaje genérico 'ERROR CONSULTANDO CLIENTE RESTRINGIDO' y el error -20501.",
+        "condicion": "WHEN OTHERS al ejecutar PKG_API.PRC_CLIENTE_RESTRINGIDO",
+        "tablas": [],
+        "fuente": "L50-L52"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:ENVIAR_CORREO#1",
+    "descripcion": "Procedimiento que envía un correo HTML por SMTP desde el remitente PP_FUENTE hacia uno o varios destinatarios separados por ';' en PP_DESTINO, con asunto PP_TOPIC y cuerpo PP_TEXTO. No lee ni escribe tablas de negocio.",
+    "efecto_en_forma": "Envía un correo al servidor SMTP configurado en el código; no devuelve valor ni cambia datos.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Cada dirección separada por ';' en PP_DESTINO se registra como destinatario del mensaje.",
+        "condicion": "Cada elemento de PP_DESTINO separado por ';'",
+        "tablas": [],
+        "fuente": "L59-L64"
+      },
+      {
+        "descripcion": "El asunto se codifica en Base64 con UTF-8 para admitir caracteres especiales.",
+        "condicion": "Siempre al armar el encabezado Subject",
+        "tablas": [],
+        "fuente": "L68-L70"
+      },
+      {
+        "descripcion": "El cuerpo se envía como HTML en UTF-8 (MIME 1.0, Content-Type text/html).",
+        "condicion": "Siempre al escribir el contenido del mensaje",
+        "tablas": [],
+        "fuente": "L71-L74"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:FECHA_INGRESO_SEG#1",
+    "descripcion": "Función que devuelve la fecha de ingreso de un riesgo (solicitud, póliza, clase, ramo y amparo). Primero busca la menor fecha de novedad de ingreso ('01') en RSGOS_VGNTES_NVDDES; si no hay, la busca en RSGOS_RCBOS_NVDAD.",
+    "efecto_en_forma": "Devuelve la fecha de ingreso (o NULL si no se encuentra) y rechaza con el error -20501 si falla la consulta.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La fecha de ingreso es la menor fecha de las novedades de tipo ingreso del riesgo en las novedades vigentes.",
+        "condicion": "RIVN_TPO_NVDAD = '01' para la solicitud, póliza, clase, ramo y amparo recibidos",
+        "tablas": ["RSGOS_VGNTES_NVDDES"],
+        "fuente": "L23-L32"
+      },
+      {
+        "descripcion": "Si no hay fecha en las novedades vigentes, usa la menor fecha de novedad de ingreso registrada en las novedades de recibos del riesgo, limitada al certificado con la menor vigencia.",
+        "condicion": "FECHA_INGRESO IS NULL y REN_TPO_NVDAD = '01'",
+        "tablas": ["RSGOS_RCBOS_NVDAD"],
+        "fuente": "L34-L59"
+      },
+      {
+        "descripcion": "Si la segunda búsqueda no encuentra datos devuelve NULL; cualquier otro error se rechaza con -20501. El manejador externo vuelve a capturar ese error y lo reemplaza por 'Error consultando la fecha de ingreso del riesgo'.",
+        "condicion": "NO_DATA_FOUND devuelve NULL; WHEN OTHERS lanza -20501",
+        "tablas": ["RSGOS_RCBOS_NVDAD", "RSGOS_VGNTES_NVDDES"],
+        "fuente": "L60-L69"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:FECHA_RETIRO_SEG#1",
+    "descripcion": "Función que devuelve la fecha de retiro de un riesgo (solicitud, póliza, clase, ramo y amparo). Solo la calcula si el riesgo no está en RSGOS_VGNTES_AMPRO; la toma de las novedades de retiro ('02') de RSGOS_RCBOS_NVDAD.",
+    "efecto_en_forma": "Devuelve la fecha de retiro (NULL si el riesgo sigue vigente o no hay novedad) y rechaza con el error -20501 si falla la consulta.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si el riesgo y el amparo siguen en los riesgos vigentes por amparo, se considera no retirado y la fecha es NULL.",
+        "condicion": "COUNT en RSGOS_VGNTES_AMPRO con RVA_NMRO_ITEM = P_SOLICITUD AND RVA_CDGO_AMPRO = P_AMPARO es distinto de 0",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L24-L30"
+      },
+      {
+        "descripcion": "Si el riesgo ya no está vigente, la fecha de retiro es la mayor fecha de novedad de retiro, limitada al certificado con novedad de retiro más reciente.",
+        "condicion": "NVL(EXISTE,0) = 0 AND REN_TPO_NVDAD = '02'",
+        "tablas": ["RSGOS_RCBOS_NVDAD", "RSGOS_VGNTES_AMPRO"],
+        "fuente": "L30-L55"
+      },
+      {
+        "descripcion": "Si no hay novedad de retiro devuelve NULL; cualquier otro error se rechaza con -20501 y el mensaje 'Error consultando la fecha de ingreso del riesgo retirado'.",
+        "condicion": "NO_DATA_FOUND devuelve NULL; WHEN OTHERS lanza -20501",
+        "tablas": ["RSGOS_RCBOS_NVDAD"],
+        "fuente": "L56-L61"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:FUN_CIUDADES_AUTORIZADAS#1",
+    "descripcion": "Función que indica si una ciudad (código de división) está autorizada para una sucursal. Consulta CDDES_ATRZDAS y, si no hay registro, busca en SCRSL.",
+    "efecto_en_forma": "Devuelve 'S' si la ciudad está autorizada y 'N' si no; no cambia datos.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La ciudad está autorizada si existe registro para esa ciudad y sucursal en las ciudades autorizadas.",
+        "condicion": "CAU_DIV_CDGO = P_CODIGO AND CAU_SUC_CDGO = P_SUCURSAL",
+        "tablas": ["CDDES_ATRZDAS"],
+        "fuente": "L16-L22"
+      },
+      {
+        "descripcion": "Si no hay registro de autorización, la ciudad también se considera autorizada cuando hay una sucursal de la compañía '40' en esa ciudad.",
+        "condicion": "NO_DATA_FOUND en CDDES_ATRZDAS y SUC_DIV_CDGO = P_CODIGO AND SUC_CIA_CDGO = '40'",
+        "tablas": ["SCRSL"],
+        "fuente": "L24-L31"
+      },
+      {
+        "descripcion": "Si no se cumple ninguna de las dos condiciones, la ciudad no está autorizada.",
+        "condicion": "NO_DATA_FOUND en CDDES_ATRZDAS y en SCRSL",
+        "tablas": ["CDDES_ATRZDAS", "SCRSL"],
+        "fuente": "L32-L36"
+      }
+    ]
+  }
+]

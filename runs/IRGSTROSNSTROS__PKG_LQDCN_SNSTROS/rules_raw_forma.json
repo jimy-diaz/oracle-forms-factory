@@ -1,0 +1,1321 @@
+[
+  {
+    "id": "R-G1-001",
+    "doc_rn": "RN-093",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Al validar el valor avisado se consulta el tipo del concepto (S/R/D) en VLRES_PRDCTO para el ramo del aviso; si no existe solo se muestra el error con FALSE y el trigger continúa.",
+    "condicion": "SELECT VPR_TPO_VLOR INTO :VPR_TPO_VLOR FROM VLRES_PRDCTO WHERE VPR_RAM_CDGO = :SNA_RAM_CDGO AND VPR_CDGO = :VSN_CNCPTO_VLOR; EXCEPTION WHEN NO_DATA_FOUND",
+    "mensaje": "Error consultando el tipo del concepto.",
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [
+      "VLRES_PRDCTO"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-002",
+    "doc_rn": "RN-094",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Un concepto de siniestro (S) en un registro consultado no se puede modificar: se restaura el valor anterior y se aborta (raise TRUE). El cambio debe hacerse por aumento de valor asegurado.",
+    "condicion": ":VPR_TPO_VLOR = 'S' AND :SYSTEM.RECORD_STATUS IN ('QUERY') AND :ANT_VLOR_AVSDO != :DRV_VLOR_AVSDO AND :ANT_VLOR_AVSDO IS NOT NULL -> :DRV_VLOR_AVSDO := :ANT_VLOR_AVSDO",
+    "mensaje": "El valor no se puede cambiar porque pertenece a un concepto de siniestro. Los cambios deben hacerse por aumento de valor asegurado",
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-003",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "estado",
+    "descripcion": "Guarda el valor avisado previo y los acumulados previos del concepto antes de editar DRV_VLOR_AVSDO; esos valores se usan luego para restaurar (ANT_VLOR_AVSDO) y para recalcular acumulados (SVE_*).",
+    "condicion": ":AMS.SVE_VSN_VLOR_AVSDO := :VSN.VSN_VLOR_AVSDO; :AMS.SVE_VSN_VLOR_CNSTTDO := :VSN.VSN_VLOR_CNSTTDO; :ANT_VLOR_AVSDO := :DRV_VLOR_AVSDO",
+    "mensaje": null,
+    "origen": "PRE-TEXT-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7371-L7375",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-004",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "La lógica de cambio de seguro y de acumulados solo se ejecuta si no es carga automática (GENERA = 'N') y el valor avisado total (mensual x períodos) difiere del avisado previo del amparo (SVE_VSN_VLOR_AVSDO). Con GENERA = 'S' se omiten estas validaciones.",
+    "condicion": ":GLOBAL.GENERA = 'N' AND :VSN.DRV_VLOR_AVSDO * :VSN_PRDOS <> :AMS.SVE_VSN_VLOR_AVSDO",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-005",
+    "doc_rn": "RN-095",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Si el valor avisado es menor que el valor asegurado vigente y GLOBAL.ADICIONALES = 'N', se muestra la alerta MSG_PRECAUCION y se invoca PR_CAMBIO_SEGURO (cambio de valor asegurado en Operación). Por decisión de la compañía se actualiza siempre: la respuesta del usuario a la alerta se sobrescribe con ALERT_BUTTON1 y la pregunta original está comentada. Con ADICIONALES <> 'N' no se hace nada (sin ELSE).",
+    "condicion": ":DRV_VLOR_AVSDO < :DRV_ASGRDO AND :GLOBAL.ADICIONALES = 'N' -> PR_CAMBIO_SEGURO(MENSAJE)",
+    "mensaje": "Actualizará el valor asegurado a un menor valor del que estaba.",
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-006",
+    "doc_rn": "RN-096",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si PR_CAMBIO_SEGURO no devuelve mensaje, se iguala el valor constituido y el asegurado al valor avisado y se recalcula VSN_VLOR_CNSTTDO (x períodos) y los acumulados de constituido de AMS, SNA y DVA. Si devuelve mensaje, no se iguala nada.",
+    "condicion": "IF MENSAJE IS NULL THEN :DRV_VLOR_CNSTTDO := :DRV_VLOR_AVSDO; :VSN_VLOR_CNSTTDO := :DRV_VLOR_AVSDO; :DRV_ASGRDO := :DRV_VLOR_AVSDO; :VSN.VSN_VLOR_CNSTTDO := :VSN.DRV_VLOR_CNSTTDO * :VSN_PRDOS; AMS/SNA/SUM_SNA_VLOR_CNSTTDO := NVL(acum,0) - NVL(SVE_VSN_VLOR_CNSTTDO,0) + NVL(VSN_VLOR_CNSTTDO,0)",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-007",
+    "doc_rn": "RN-095",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "ui",
+    "descripcion": "Ramas de DRV_VLOR_AVSDO que nunca se ejecutan: (a) la rama ALERT_BUTTON2 -> NULL y el ELSE marcado 'SE ADICIONO ESTA PARTE DEL ELSE' (porque N_ALERTA := ALERT_BUTTON1 se asigna fijo antes de evaluar); (b) el ELSE interno que invoca PR_CAMBIO_SEGURO con lógica invertida (IF MENSAJE IS NOT NULL), inalcanzable porque DRV_VLOR_AVSDO < DRV_ASGRDO ya se cumplió en el IF externo.",
+    "condicion": "N_ALERTA := ALERT_BUTTON1; IF N_ALERTA = ALERT_BUTTON2 THEN NULL; ELSE (inalcanzable) PR_CAMBIO_SEGURO(MENSAJE); IF MENSAJE IS NOT NULL THEN :DRV_VLOR_CNSTTDO := :DRV_VLOR_AVSDO; :DRV_ASGRDO := :DRV_VLOR_AVSDO",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": false,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-008",
+    "doc_rn": "RN-097",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Si el valor avisado es mayor o igual al asegurado solo se informa (tipo I, sin abortar).",
+    "condicion": "ELSE de IF :DRV_VLOR_AVSDO < :DRV_ASGRDO",
+    "mensaje": "El valor que esta ingresando es mayor al valor asegurado.",
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-009",
+    "doc_rn": "RN-098",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "En la rama de avisado >= asegurado, si el avisado supera el constituido y el concepto es de siniestro (S) sin concepto de recuperación mensual base (VPR_VLOR_BSE), se rechaza (raise TRUE). Incluye la descripción del concepto (:DSP_DSCRPCION).",
+    "condicion": ":DRV_VLOR_AVSDO > :DRV_VLOR_CNSTTDO AND :VPR_VLOR_BSE IS NULL AND :VPR_TPO_VLOR = 'S'",
+    "mensaje": "No Existe el Concepto de Recuperacion Mensual para <:DSP_DSCRPCION>",
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-010",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Recalcula el valor avisado total del concepto y los acumulados de avisado del amparo, el siniestro y la deuda restando el valor previo (SVE) y sumando el nuevo.",
+    "condicion": ":VSN.VSN_VLOR_AVSDO := :VSN.DRV_VLOR_AVSDO * :VSN_PRDOS; AMS_VLOR_AVSDO, SNA_VLOR_AVSDO, DVA.SUM_SNA_VLOR_AVSDO := NVL(acum,0) - NVL(:AMS.SVE_VSN_VLOR_AVSDO,0) + NVL(:VSN.VSN_VLOR_AVSDO,0)",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-011",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si el aviso es con aumento entre meses (SNA_DSCRPCION_ESTDO = 'A') también se recalculan los acumulados de constituido (AMS, SNA, DVA). El documento solo muestra el comentario del cálculo; el detalle exacto no está transcrito.",
+    "condicion": "IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN recalcula AMS_VLOR_CNSTTDO, SNA_VLOR_CNSTTDO, SUM_SNA_VLOR_CNSTTDO",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-012",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si el registro está CHANGED y cambió el valor avisado, la fecha desde del primer mes se toma de la fecha de inicio vigente del riesgo (RSGOS_VGNTES.RVI_FCHA_DSDE_ACTUAL); si no existe vigente se informa error con FALSE. Si queda anterior a la mora, se usa la mora. La fecha hasta es DSDE1 + VSN_PRDOS meses - 1 día.",
+    "condicion": ":SYSTEM.RECORD_STATUS = 'CHANGED' AND :ANT_VLOR_AVSDO != :DRV_VLOR_AVSDO -> SELECT RVI_FCHA_DSDE_ACTUAL INTO :DRV_FCHA_DSDE1 FROM RSGOS_VGNTES WHERE RVI_NMRO_ITEM = :SNA_NMRO_ITEM AND RVI_NMRO_PLZA = :SNA_NMRO_PLZA AND RVI_CLSE_PLZA = :SNA_CLSE_PLZA AND RVI_RAM_CDGO = :SNA_RAM_CDGO; IF :DRV_FCHA_DSDE1 < :DVA_FCHA_MRA THEN :DRV_FCHA_DSDE1 := :DVA_FCHA_MRA; :DRV_FCHA_HSTA1 := ADD_MONTHS(:DRV_FCHA_DSDE1,:VSN_PRDOS)-1",
+    "mensaje": "NO ESTA VIGENTE DEBE BUSCAR EN HSTRCO",
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [
+      "RSGOS_VGNTES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-013",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "ui",
+    "descripcion": "Mensaje de depuración activo (H-02): tras recalcular las fechas, siempre se muestra 'cambio la fecha hasta' con tipo E y raise TRUE, lo que levanta FORM_TRIGGER_FAILURE y deja sin ejecutar la asignación posterior :DRV_VLOR1 := :VSN.DRV_VLOR_CNSTTDO. Se registra tal como está en el código.",
+    "condicion": "MOSTRAR_MENSAJE('cambio la fecha hasta','E',true); :DRV_VLOR1 := :VSN.DRV_VLOR_CNSTTDO (no alcanzada)",
+    "mensaje": "cambio la fecha hasta",
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-014",
+    "doc_rn": "RN-099",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Una recuperación (R) no puede ingresarse con valor avisado en cero. La misma validación existe en VERIFICAR_SIN_ANTERIOR (fuera del alcance de esta llamada).",
+    "condicion": ":VSN_CNCPTO_VLOR IS NOT NULL AND :VPR_TPO_VLOR = 'R' AND NVL(:DRV_VLOR_AVSDO,0) = 0",
+    "mensaje": "No puede ingresar la recuperación en cero",
+    "origen": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L7379-L7533",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-015",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Antes de proponer el aumento se consulta el período con PKG_SINIESTROS.FUN_CONSULTA_PERIODO; cualquier excepción aborta con el mensaje de error (raise TRUE).",
+    "condicion": "V_PERIODO := PKG_SINIESTROS.FUN_CONSULTA_PERIODO(:DVA_NMRO_PLZA,:DVA_CLSE_PLZA,:DVA_RAM_CDGO); EXCEPTION WHEN OTHERS",
+    "mensaje": "Error en la consulta del periodo..||SQLERRM",
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-016",
+    "doc_rn": "RN-206",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "calculo",
+    "descripcion": "La fecha de la novedad de aumento es la fecha de mora a las 12:01:06. Así se permite un aumento en el mismo mes que uno hecho en Operación; Indemnizaciones lo corregirá.",
+    "condicion": "FECHA := TO_CHAR(:DVA_FCHA_MRA,'DD/MM/YYYY')||' 12:01:06'; FECHA_AUMENTO := TO_DATE(FECHA,'DD/MM/YYYY H24:MI:SS')",
+    "mensaje": null,
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-017",
+    "doc_rn": "RN-205",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "El valor avisado no puede ser cero para solicitar el aumento al seguro (raise TRUE).",
+    "condicion": "IF :VSN.DRV_VLOR_AVSDO = 0",
+    "mensaje": "El Valor Avisado no puede ser cero.",
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-018",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Valida el aumento en Operación con PKG_OPERACION.PRC_VALIDA_MANUAL (28 parámetros posicionales: 'N', novedad, solicitud, póliza, clase, ramo, amparo, fecha de aumento, certificado OUT, concepto, valor avisado, compañía, sucursal, tipo de amparo, rechazo OUT, mensaje OUT, módulo, usuario, mensaje2 OUT, 0, 'N', destino de la solicitud (FUN_DESTINO_SOLICITUD), división de dirección (FUN_DIVISION_DIRECCION), 'S', NULL, NULL). El significado de los literales no es visible en el .fmt. La novedad es GLOBAL.NOVEDAD_AUMENTO = '04'.",
+    "condicion": "PKG_OPERACION.PRC_VALIDA_MANUAL('N', :GLOBAL.NOVEDAD_AUMENTO, :DVA_NMRO_SLCTUD, :DVA_NMRO_PLZA, :DVA_CLSE_PLZA, :DVA_RAM_CDGO, :AMS.AMS_CDGO_AMPRO, FECHA_AUMENTO, CERTIFICADO, :VSN_CNCPTO_VLOR, :DRV_VLOR_AVSDO, :PARAMETER.P_CODIGO_COMPAÑIA, :PARAMETER.P_CODIGO_SUCURSAL, :AMS.TPO_AMPRO, RECHAZO, MENSAJE, :PARAMETER.P_CODIGO_MODULO, :PARAMETER.P_CODIGO_USUARIO, V_MENSAJE, 0, 'N', ..., 'S', NULL, NULL)",
+    "mensaje": null,
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-019",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "estado",
+    "descripcion": "El código de novedad de aumento de valor asegurado es fijo '04' (GLOBAL.NOVEDAD_AUMENTO, asignado en WHEN-NEW-FORM-INSTANCE). Coincide con REN_TPO_NVDAD = '04' en TRAER_ULTIMO_AUMENTO.",
+    "condicion": ":GLOBAL.NOVEDAD_AUMENTO := '04'",
+    "mensaje": null,
+    "origen": "WHEN-NEW-FORM-INSTANCE",
+    "fuente": "fmt:L913",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-020",
+    "doc_rn": "RN-207",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Si PRC_VALIDA_MANUAL devuelve un código de rechazo, este debe existir en RCHZOS_NVDDES para el ramo del aviso; si no existe se aborta (raise TRUE).",
+    "condicion": "IF RECHAZO IS NOT NULL THEN SELECT RCN_TPO_CDGO, RCN_DSCRPCION INTO TIPO, DESCRIPCION FROM RCHZOS_NVDDES WHERE RCN_CDGO = RECHAZO AND RCN_RAM_CDGO = :SNA_RAM_CDGO; EXCEPTION WHEN NO_DATA_FOUND",
+    "mensaje": "El código arrojado como error no existe. Consulte al administrador del sistema.",
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [
+      "RCHZOS_NVDDES"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-021",
+    "doc_rn": "RN-208",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Un rechazo de tipo 'E' impide el aumento: se muestra el error con FALSE (no aborta el trigger) y se marca MENSAJE := 'ERROR'; PR_CAMBIO_SEGURO termina sin llamar a PRC_NOVEDADES. Como MENSAJE queda no nulo, DRV_VLOR_AVSDO no iguala constituido y asegurado.",
+    "condicion": "IF TIPO = 'E' THEN MOSTRAR_MENSAJE(...,'E',FALSE); MENSAJE := 'ERROR'",
+    "mensaje": "No se puede realizar el aumento al seguro. ||DESCRIPCION",
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-022",
+    "doc_rn": "RN-209",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Con rechazo no bloqueante (tipo distinto de 'E') o sin rechazo, se registra la novedad con PKG_OPERACION.PRC_NOVEDADES: para aviso con aumento (SNA_DSCRPCION_ESTDO = 'A') se envía el valor asegurado (DRV_ASGRDO); en otro caso el valor constituido (DRV_VLOR_CNSTTDO). En ambos casos el valor avisado es DRV_VLOR_AVSDO; los literales 'NO','SI','N' y V_PERIODO se pasan posicionales (significado no visible).",
+    "condicion": "IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN PRC_NOVEDADES(... :DRV_ASGRDO, CERTIFICADO, :DRV_VLOR_AVSDO, :GLOBAL.NOVEDAD_AUMENTO, ENTRO, ..., MENSAJE, ..., 'NO','SI',V_PERIODO,NULL,NULL,'N') ELSE PRC_NOVEDADES(... :DRV_VLOR_CNSTTDO ...)",
+    "mensaje": null,
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-023",
+    "doc_rn": "RN-208",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "auditoria",
+    "descripcion": "En la rama de rechazo no bloqueante, si PRC_NOVEDADES deja ENTRO = 0 se registra auditoría 'Pasa el límite permitido' en RSGOS_VGNTES_NVDDES con el valor constituido y el avisado (campo RIVN_VLOR_DFRNCIA). Después se asignan ENTRO := 1 y RECHAZO := NULL (asignaciones sin efecto posterior).",
+    "condicion": "IF ENTRO = 0 THEN insertar_auditoria('RSGOS_VGNTES_NVDDES', TO_CHAR(SYSDATE), :AMS.AMS_CDGO_AMPRO, :DVA_RAM_CDGO, TO_CHAR(:DVA_NMRO_SLCTUD), TO_CHAR(:DVA_NMRO_PLZA), :GLOBAL.NOVEDAD_AUMENTO, NULL,NULL,NULL,NULL, 'RIVN_VLOR_DFRNCIA', TO_CHAR(:DRV_VLOR_CNSTTDO), TO_CHAR(:DRV_VLOR_AVSDO), :PARAMETER.P_CODIGO_MODULO, :PARAMETER.P_CODIGO_USUARIO, SYSDATE, 'Pasa el límite permitido', MENSAJE)",
+    "mensaje": null,
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [
+      "RSGOS_VGNTES_NVDDES"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-024",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "En la rama de rechazo no bloqueante, MENSAJE se asigna a NULL antes de PRC_NOVEDADES y su resultado no se evalúa después: un error devuelto por PRC_NOVEDADES no se muestra ni detiene el proceso en esa rama (a diferencia de la rama sin rechazo, RN-210).",
+    "condicion": "ELSE (TIPO <> 'E'): MENSAJE := NULL; PRC_NOVEDADES(... MENSAJE ...); sin IF MENSAJE IS NOT NULL posterior",
+    "mensaje": null,
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-025",
+    "doc_rn": "RN-210",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Sin rechazo, PRC_NOVEDADES se ejecuta en un bloque cuyo WHEN OTHERS solo muestra el error con FALSE (no detiene el flujo). Luego, si MENSAJE no es nulo se muestra el error y se aborta (raise TRUE).",
+    "condicion": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE(MENSAJE||SQLERRM,'E',FALSE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE(MENSAJE,'E',TRUE)",
+    "mensaje": "MENSAJE devuelto por PRC_NOVEDADES (o MENSAJE||SQLERRM)",
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-026",
+    "doc_rn": "RN-210",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Sin rechazo y sin error de PRC_NOVEDADES, si el aviso es con aumento (SNA_DSCRPCION_ESTDO = 'A') se corrigen las liquidaciones con PR_CORREGIR_LIQ_AUMENTOS (solicitud, ramo, póliza, clase, amparo, concepto, nuevo valor avisado, fecha de mora, usuario); un MENSAJE no nulo aborta (raise TRUE).",
+    "condicion": "IF MENSAJE IS NULL AND :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN PR_CORREGIR_LIQ_AUMENTOS(:DVA_NMRO_SLCTUD,:DVA_RAM_CDGO,:DVA_NMRO_PLZA,:DVA_CLSE_PLZA,:AMS.AMS_CDGO_AMPRO,:VSN_CNCPTO_VLOR,:DRV_VLOR_AVSDO,:DVA_FCHA_MRA,:PARAMETER.P_CODIGO_USUARIO,MENSAJE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE(MENSAJE,'E',TRUE)",
+    "mensaje": "MENSAJE devuelto por PR_CORREGIR_LIQ_AUMENTOS",
+    "origen": "PR_CAMBIO_SEGURO",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-027",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "ui",
+    "descripcion": "El parámetro OUT MENSAJE1 de PR_CAMBIO_SEGURO nunca se asigna: el llamador (DRV_VLOR_AVSDO) recibe siempre NULL y por eso iguala constituido y asegurado incluso cuando hubo rechazo tipo 'E' (donde solo se mostró el error con FALSE). Los errores se comunican únicamente por MOSTRAR_MENSAJE. Variable N sin uso.",
+    "condicion": "PROCEDURE PR_CAMBIO_SEGURO(MENSAJE1 OUT VARCHAR2): MENSAJE1 sin asignación; el llamador usa PR_CAMBIO_SEGURO(MENSAJE) con su propia variable local",
+    "mensaje": null,
+    "origen": "PR_CAMBIO_SEGURO | WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "fuente": "fmt:L11818-L11948",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-028",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Corrección de liquidaciones: la fecha de pago se obtiene con PKG_SINIESTROS.FUN_FCHA_PAGO (póliza, clase y ramo del aviso, PRDO OUT); una excepción o una fecha nula abortan (raise TRUE).",
+    "condicion": "FCHA_PGO := PKG_SINIESTROS.FUN_FCHA_PAGO(:SNA_NMRO_PLZA,:SNA_CLSE_PLZA,:SNA_RAM_CDGO,PRDO); EXCEPTION WHEN OTHERS; IF FCHA_PGO IS NULL",
+    "mensaje": "Error en la  consulta de la fecha de pago.||sqlerrm / No encontro fecha de pago.||sqlerrm",
+    "origen": "PR_CORREGIR_LIQ_AUMENTOS",
+    "fuente": "fmt:L13793-L13914",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-029",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "estado",
+    "descripcion": "La corrección solo aplica a canon: el cursor toma el detalle de liquidaciones de la solicitud con fecha hasta >= fecha desde recibida, amparo '01', concepto '01' y origen distinto de 'A' (las liquidaciones adicionales ya generadas no se corrigen de nuevo). Comentario del código: 'mientras lo trabajamos genérico'.",
+    "condicion": "FROM LQDCNES_DTLLE, VLRES_LQDCION WHERE LQT_NMRO_SLCTUD = SOLICITUD AND LQT_FCHA_HSTA >= P_FCHA_DSDE AND VLQ_* = LQT_* AND VLQ_CDGO_AMPRO = '01' AND VLQ_CNCPTO_VLOR = '01' AND VLQ_ORGEN <> 'A'",
+    "mensaje": null,
+    "origen": "PR_CORREGIR_LIQ_AUMENTOS",
+    "fuente": "fmt:L13793-L13914",
+    "tablas": [
+      "LQDCNES_DTLLE",
+      "VLRES_LQDCION"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-030",
+    "doc_rn": "RN-214",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Por cada liquidación afectada, el nuevo valor diario es NUEVO_VALOR/30 y la diferencia con el valor original anterior (VLQ_VLOR_ORGNAL) se liquida solo si es distinta de cero. Los días se calculan con FU_RESTA_MES30 (base mes de 30) entre fecha hasta y fecha desde de la liquidación.",
+    "condicion": "VALOR_NUEVO := NUEVO_VALOR/30; VALOR_ANTER := P_LQDCNES_DTLLE.VLQ_VLOR_ORGNAL; VLOR := VALOR_NUEVO - VALOR_ANTER; IF VLOR <> 0 THEN DIAS := FU_RESTA_MES30(FCHA_HSTA, P_LQDCNES_DTLLE.LQT_FCHA_DSDE, MENSAJE)",
+    "mensaje": null,
+    "origen": "PR_CORREGIR_LIQ_AUMENTOS",
+    "fuente": "fmt:L13793-L13914",
+    "tablas": [
+      "VLRES_LQDCION"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-031",
+    "doc_rn": "RN-213",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Al corregir liquidaciones, la fecha desde de la liquidación no puede ser menor que la fecha de mora (raise TRUE).",
+    "condicion": "IF P_LQDCNES_DTLLE.LQT_FCHA_DSDE < P_LQDCNES_DTLLE.LQT_FCHA_MRA",
+    "mensaje": "La fecha desde de la liquidación es menor a la fecha mora. Verifique si cambio la fecha mora dé enter en la fecha Mora..",
+    "origen": "PR_CORREGIR_LIQ_AUMENTOS",
+    "fuente": "fmt:L13793-L13914",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-032",
+    "doc_rn": "RN-214",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Inserta una liquidación adicional (origen 'A') por la diferencia diaria con INSERTA_CONCEPTO_LIQUIDACION (solicitud, período, siniestro, desde, hasta, tipo de liquidación de la liquidación original, usuario, días, mora, ramo, amparo, concepto, VLOR, 0, 'A', fecha de pago). Si devuelve MENSAJE no nulo sale de la unidad (RETURN); cualquier excepción asigna 'Error cambiando la liquidacion actual.' y sale. Si SQL%NOTFOUND asigna el mensaje de no inserción (SQL%NOTFOUND refleja la última sentencia SQL dentro del procedimiento externo, no un resultado confiable).",
+    "condicion": "INSERTA_CONCEPTO_LIQUIDACION(SOLICITUD,PRDO,LQT_NMRO_SNSTRO,LQT_FCHA_DSDE,LQT_FCHA_HSTA,LQT_TPO_LQDCION,USUARIO,DIAS,LQT_FCHA_MRA,RAM_CDGO,VLQ_CDGO_AMPRO,VLQ_CNCPTO_VLOR,VLOR,0,'A',FCHA_PGO,MENSAJE); IF SQL%NOTFOUND THEN MENSAJE := 'No se pudo Insertar el Valor Adicional en la Liquidacion '",
+    "mensaje": "No se pudo Insertar el Valor Adicional en la Liquidacion  / Error cambiando la liquidacion actual.",
+    "origen": "PR_CORREGIR_LIQ_AUMENTOS",
+    "fuente": "fmt:L13793-L13914",
+    "tablas": [
+      "VLRES_LQDCION",
+      "LQDCNES_DTLLE",
+      "LQDCNES"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-033",
+    "doc_rn": "RN-214",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Tras insertar la liquidación adicional, suma la diferencia al valor original de la liquidación anterior (mismo período, serie, ramo, amparo y concepto). Si no actualiza ninguna fila asigna el mensaje de error; el bucle termina cuando MENSAJE no es nulo.",
+    "condicion": "UPDATE VLRES_LQDCION SET VLQ_VLOR_ORGNAL = VLQ_VLOR_ORGNAL + VLOR WHERE VLQ_NMRO_SLCTUD = P.VLQ_NMRO_SLCTUD AND VLQ_TPO_LQDCION = P.VLQ_TPO_LQDCION AND VLQ_PRDO = P.VLQ_PRDO AND VLQ_SERIE = P.VLQ_SERIE AND VLQ_RAM_CDGO = P.VLQ_RAM_CDGO AND VLQ_CDGO_AMPRO = P.VLQ_CDGO_AMPRO AND VLQ_CNCPTO_VLOR = P.VLQ_CNCPTO_VLOR; IF SQL%NOTFOUND THEN MENSAJE := 'No se pudo Actualizar el Valor Original en la Liquidacion Anterior'",
+    "mensaje": "No se pudo Actualizar el Valor Original en la Liquidacion Anterior",
+    "origen": "PR_CORREGIR_LIQ_AUMENTOS",
+    "fuente": "fmt:L13793-L13914",
+    "tablas": [
+      "VLRES_LQDCION"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-034",
+    "doc_rn": "RN-211",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Antes de guardar, por cada aumento de cuota del concepto '01' de la solicitud, siniestro y mora, debe existir el aumento '02' del mismo día en AMNTOS_SNSTROS; si no existe (NO_DATA_FOUND) se inserta con valores 0. Si hay dos aumentos '02' el mismo día ocurre TOO_MANY_ROWS, que lo toma el WHEN OTHERS externo y aborta el bucle. El INSERT es posicional: (siniestro, ramo, amparo, fecha de aumento, '02', 0, 0, solicitud, mora, usuario, fecha de aumento, NULL).",
+    "condicion": "SELECT AMN_VLOR INTO VALOR FROM AMNTOS_SNSTROS WHERE AMN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND AMN_SLCTUD = :DVA_NMRO_SLCTUD AND AMN_FCHA_MRA = :DVA_FCHA_MRA AND AMN_CNCPTO = '02' AND TRUNC(AMN_FCHA_AMNTO) = FECHA; EXCEPTION WHEN NO_DATA_FOUND THEN INSERT INTO AMNTOS_SNSTROS VALUES(:SNA_NMRO_SNSTRO,:SNA_RAM_CDGO,:AMS_CDGO_AMPRO,FECHA,'02',0,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,:PARAMETER.P_CODIGO_USUARIO,FECHA,NULL)",
+    "mensaje": "Error creando registro de cuota ||SQLERRM",
+    "origen": "VALIDAR_CUOTA",
+    "fuente": "fmt:L13973-L14014",
+    "tablas": [
+      "AMNTOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-035",
+    "doc_rn": "RN-212",
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Antes de guardar, por cada aumento del concepto '02' debe existir el '01' del mismo día; si no existe se inserta con 0 (DUP_VAL_ON_INDEX ignorado). La validación es inoperante (H-06): usa SELECT SUM(AMN_VLOR), que nunca lanza NO_DATA_FOUND, por lo que el INSERT nunca se ejecuta. Se registra el comportamiento real.",
+    "condicion": "SELECT SUM(AMN_VLOR) INTO VALOR FROM AMNTOS_SNSTROS WHERE AMN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND AMN_SLCTUD = :DVA_NMRO_SLCTUD AND AMN_FCHA_MRA = :DVA_FCHA_MRA AND AMN_CNCPTO = '01' AND TRUNC(AMN_FCHA_AMNTO) = FECHA; EXCEPTION WHEN NO_DATA_FOUND THEN INSERT INTO AMNTOS_SNSTROS VALUES(:SNA_NMRO_SNSTRO,:SNA_RAM_CDGO,:AMS_CDGO_AMPRO,FECHA,'01',0,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,:PARAMETER.P_CODIGO_USUARIO,FECHA,NULL)",
+    "mensaje": "Error creando registro de siniestro ||SQLERRM",
+    "origen": "VALIDA_CNCPTO_SIN",
+    "fuente": "fmt:L14668-L14717",
+    "tablas": [
+      "AMNTOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-036",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "estado",
+    "descripcion": "KEY-COMMIT invoca VALIDAR_CUOTA y VALIDA_CNCPTO_SIN solo si VALIDAR_DVA devuelve 'N', antes de FU_ACTUALIZA_DEUDA.",
+    "condicion": "IF VALIDAR_DVA = 'N' THEN VALIDAR_CUOTA; VALIDA_CNCPTO_SIN; IF FU_ACTUALIZA_DEUDA(...)",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L359-L362",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-037",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "calculo",
+    "descripcion": "El valor asegurado vigente (DRV_ASGRDO) de un concepto digitado se toma de RSGOS_VGNTES_AVLOR por amparo, ítem, póliza, clase, ramo y concepto; si no hay fila vale 0. La unidad se invoca desde triggers de VSN fuera de F13.",
+    "condicion": "SELECT RVL_VLOR INTO :VSN.DRV_ASGRDO FROM RSGOS_VGNTES_AVLOR WHERE RVL_CDGO_AMPRO = :AMS.AMS_CDGO_AMPRO AND RVL_NMRO_ITEM = :SNA.SNA_NMRO_ITEM AND RVL_NMRO_PLZA = :DVA_NMRO_PLZA AND RVL_CLSE_PLZA = :SNA.SNA_CLSE_PLZA AND RVL_RAM_CDGO = :SNA.SNA_RAM_CDGO AND RVL_CNCPTO_VLOR = :VSN.VSN_CNCPTO_VLOR; EXCEPTION WHEN NO_DATA_FOUND THEN :VSN.DRV_ASGRDO := 0",
+    "mensaje": null,
+    "origen": "BUSCAR_ASEGURADO",
+    "fuente": "fmt:L13770-L13788",
+    "tablas": [
+      "RSGOS_VGNTES_AVLOR"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-038",
+    "doc_rn": null,
+    "novedades": [
+      "F13"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Fecha del último aumento: es el MAX(AMN_FCHA_AMNTO) de AMNTOS_SNSTROS para la solicitud y la mora; si no hay, la máxima fecha de novedad tipo '04' del amparo '01' en RSGOS_RCBOS_NVDAD (certificado con CER_FCHA_DSDE_ACTUAL máxima). Unidad sin invocadores activos (llamadas comentadas por lentitud, GGM 09/10/2014, H-04). Si falla la segunda consulta con error distinto de NO_DATA_FOUND se informa (I, FALSE); el WHEN OTHERS externo muestra el mensaje de depuración 'EN OTHERS THEN'.",
+    "condicion": "SELECT MAX(AMN_FCHA_AMNTO) INTO FECHA FROM AMNTOS_SNSTROS WHERE AMN_SLCTUD = :DVA.DVA_NMRO_SLCTUD AND AMN_FCHA_MRA = :DVA.DVA_FCHA_MRA; IF FECHA IS NOT NULL THEN :FCHA_ULTMO_AMNTO := FECHA ELSE SELECT MAX(REN_FCHA_NVDAD) ... FROM RSGOS_RCBOS_NVDAD REN, CRTFCDOS WHERE REN_CDGO_AMPRO = '01' AND REN_NMRO_ITEM = :DVA.DVA_NMRO_SLCTUD ... AND REN_TPO_NVDAD = '04'",
+    "mensaje": "Error consultando la última fecha de aumento. ||sqlerrm / EN OTHERS THEN",
+    "origen": "TRAER_ULTIMO_AUMENTO",
+    "fuente": "fmt:L13917",
+    "tablas": [
+      "AMNTOS_SNSTROS",
+      "RSGOS_RCBOS_NVDAD",
+      "CRTFCDOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": false,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-039",
+    "doc_rn": null,
+    "novedades": [
+      "F13",
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Commit implícito del bloque VSN (tabla base VLRES_SNSTROS, permisos SEL INS UPD DEL): al guardar un concepto modificado, el bloque actualiza sus columnas de valor. En F13 se afectan VSN_VLOR_AVSDO y VSN_VLOR_CNSTTDO (recalculados por DRV_VLOR_AVSDO). En PRE-UPDATE, con aviso con aumento ('A'), ambos se fuerzan a DRV_VLOR_AVSDO x VSN_PRDOS; si el concepto es recuperación (R), VSN_VLOR_CNSTTDO := VSN_VLOR_AVSDO / VSN_PRDOS.",
+    "condicion": "UPDATE VLRES_SNSTROS SET VSN_VLOR_AVSDO, VSN_VLOR_CNSTTDO WHERE <clave: VSN_NMRO_SNSTRO, VSN_RAM_CDGO, VSN_CDGO_AMPRO, VSN_CNCPTO_VLOR>; PRE-UPDATE: IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN :VSN.VSN_VLOR_CNSTTDO := :VSN.DRV_VLOR_AVSDO * :VSN.VSN_PRDOS; :VSN.VSN_VLOR_AVSDO := :VSN.DRV_VLOR_AVSDO * :VSN.VSN_PRDOS; IF :VPR_TPO_VLOR = 'R' THEN :VSN_VLOR_CNSTTDO := :VSN_VLOR_AVSDO / :VSN_PRDOS",
+    "mensaje": null,
+    "origen": "Commit implicito del bloque VSN",
+    "fuente": "fmt:L6376-L6385",
+    "tablas": [
+      "VLRES_SNSTROS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-040",
+    "doc_rn": null,
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Al actualizar un concepto cuyo valor avisado cambió respecto al previo del amparo, y el concepto es '01' o '02', se genera la liquidación: PR_CAMBIA_LIQUIDACION si el aviso es con aumento (SNA_DSCRPCION_ESTDO = 'A') y PR_ENVIA_LIQUIDACION en otro caso. Cualquier excepción se informa con tipo E y raise TRUE.",
+    "condicion": ":AMS.SVE_VSN_VLOR_AVSDO != :VSN.VSN_VLOR_AVSDO AND :VSN.VSN_CNCPTO_VLOR IN ('01','02') -> IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN PR_CAMBIA_LIQUIDACION ELSE PR_ENVIA_LIQUIDACION; EXCEPTION WHEN OTHERS",
+    "mensaje": "ERROR EN PR_ENVIA_LIQUIDACION",
+    "origen": "POST-UPDATE (VSN)",
+    "fuente": "fmt:L6394-L6409",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-041",
+    "doc_rn": null,
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Al insertar un concepto '01' o '02' se genera la liquidación con PR_ENVIA_LIQUIDACION (en el alta no se evalúa SNA_DSCRPCION_ESTDO).",
+    "condicion": "IF :VSN.VSN_CNCPTO_VLOR IN ('01','02') THEN PR_ENVIA_LIQUIDACION",
+    "mensaje": null,
+    "origen": "POST-INSERT (VSN)",
+    "fuente": "fmt:L6603-L6605",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-042",
+    "doc_rn": "RN-215",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "El tipo de liquidación es fijo '04' en PR_ENVIA_LIQUIDACION y PR_CAMBIA_LIQUIDACION.",
+    "condicion": "TPO_LQDCION := '04'",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-043",
+    "doc_rn": "RN-216",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si ambos períodos tienen el mismo valor se unifican en un solo período: DRV_VLOR1 := VLOR1 + VLOR2, DRV_VLOR2 := 0, DRV_DIAS1 := DIAS1 + DIAS2. En PR_CAMBIA_LIQUIDACION la unificación es más simple (DSDE2/HSTA2 pasan a NULL y HSTA1 := HSTA2) y, como antes se fuerza DRV_VLOR1 := AVSDO x PRDOS y DRV_VLOR2 := 0, solo se cumple si el avisado es 0.",
+    "condicion": "IF :VSN.DRV_VLOR1 = :VSN.DRV_VLOR2 THEN :VSN.DRV_VLOR1 := :VSN.DRV_VLOR1 + :VSN.DRV_VLOR2; :VSN.DRV_VLOR2 := 0; :VSN.DRV_DIAS1 := :VSN.DRV_DIAS1 + :VSN.DRV_DIAS2",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-044",
+    "doc_rn": "RN-216",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Tras unificar períodos (PR_ENVIA_LIQUIDACION), y solo si GLOBAL.VLDO = 'N', se reubican las fechas: si la mora es día '01' DSDE1 := DSDE2; en otro caso, si DSDE1 difiere de DSDE2: si HSTA2 < DSDE1 entonces DSDE1 := DSDE2, si no HSTA1 := HSTA2. Luego DSDE2 y HSTA2 quedan NULL.",
+    "condicion": "IF :GLOBAL.VLDO = 'N' THEN IF TO_CHAR(:DVA_FCHA_MRA,'DD') = '01' THEN :VSN.DRV_FCHA_DSDE1 := :VSN.DRV_FCHA_DSDE2 ELSIF :VSN.DRV_FCHA_DSDE1 != :VSN.DRV_FCHA_DSDE2 THEN IF :VSN.DRV_FCHA_HSTA2 < :VSN.DRV_FCHA_DSDE1 THEN :VSN.DRV_FCHA_DSDE1 := :VSN.DRV_FCHA_DSDE2 ELSE :VSN.DRV_FCHA_HSTA1 := :VSN.DRV_FCHA_HSTA2; :VSN.DRV_FCHA_HSTA2 := NULL; :VSN.DRV_FCHA_DSDE2 := NULL",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-045",
+    "doc_rn": "RN-217",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Siniestros fraccionados (pruebas de pagos anticipados, GGM 04/02/2013): si DRV_DIAS1 = 30 y DRV_DIAS2 = 0 pero el rango real supera 30 días y la mora es día '01', se resta un día a DRV_FCHA_HSTA1.",
+    "condicion": "IF :VSN.DRV_DIAS1 = 30 AND :VSN.DRV_DIAS2 = 0 AND :VSN.DRV_FCHA_HSTA1 - :VSN.DRV_FCHA_DSDE1 > 30 THEN IF TO_CHAR(:DVA_FCHA_MRA,'DD') = '01' THEN :VSN.DRV_FCHA_HSTA1 := :VSN.DRV_FCHA_HSTA1 - 1",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-046",
+    "doc_rn": "RN-218",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Rama VLOR1 = VLOR2 (período único, VLOR1 > 0 y DSDE1 no nula): el valor base a liquidar es el menor entre DRV_VLOR1 y DRV_VLOR_AVSDO. En PR_CAMBIA_LIQUIDACION (donde DRV_VLOR1 := AVSDO x PRDOS), la misma regla se aplica con VLOR1 y VLOR_AVSDO.",
+    "condicion": "IF :VSN.DRV_FCHA_DSDE1 IS NOT NULL AND :VSN.DRV_VLOR1 > 0 THEN IF :VSN.DRV_VLOR1 >= :VSN.DRV_VLOR_AVSDO THEN MENOR_VLOR := :VSN.DRV_VLOR_AVSDO ELSE MENOR_VLOR := :VSN.DRV_VLOR1",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-047",
+    "doc_rn": "RN-218",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Rama VLOR1 <> VLOR2 (fraccionados, Mantis 1982, GGM 11/11/2011): para el período 1, si VLOR1 >= AVSDO y ambos períodos son distintos de cero se toma VLOR1, y si alguno es cero se toma el avisado; si VLOR1 < AVSDO se toma VLOR1. Para el período 2, si VLOR2 >= AVSDO con ambos períodos no nulos se toma el mayor de los dos; con alguno en cero el avisado; si VLOR2 < AVSDO se toma VLOR2. Misma regla en PR_CAMBIA_LIQUIDACION, aunque ahí el período 2 con ambos distintos de cero toma VLOR1 (no el mayor).",
+    "condicion": "IF :VSN.DRV_VLOR1 >= :VSN.DRV_VLOR_AVSDO THEN IF :VSN.DRV_VLOR1 != 0 AND :VSN.DRV_VLOR2 != 0 THEN MENOR_VLOR := :VSN.DRV_VLOR1 ELSE MENOR_VLOR := :VSN.DRV_VLOR_AVSDO; período 2: IF :VSN.DRV_VLOR1 < :VSN.DRV_VLOR2 THEN MENOR_VLOR := :VSN.DRV_VLOR2 ELSE MENOR_VLOR := :VSN.DRV_VLOR1",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-048",
+    "doc_rn": "RN-219",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Tarifa mensual (TAP_TPO_TSA = 'M'): el valor diario es MENOR_VLOR / 30 y la fecha hasta no puede exceder la fecha de desocupación (DVA_FCHA_DSCPCION). En PR_CAMBIA_LIQUIDACION, al recortar HSTA se recalculan los días con FU_RESTA_MES30; en los demás casos los días quedan en VSN_PRDOS x 30.",
+    "condicion": "IF :TAP_TPO_TSA = 'M' THEN MENOR_VLOR := MENOR_VLOR/30; IF :DRV_FCHA_HSTA1 > :DVA_FCHA_DSCPCION THEN :DRV_FCHA_HSTA1 := :DVA_FCHA_DSCPCION",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-049",
+    "doc_rn": "RN-219",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Tarifa única (TAP_TPO_TSA = 'U'): DRV_FCHA_HSTA1 := DRV_FCHA_DSDE1 y el valor es el menor entre VLOR1 y avisado, sin dividir entre 30. En PR_ENVIA_LIQUIDACION esta rama no asigna DESDE (queda NULL al llamar a INSERTA_CONCEPTO_LIQUIDACION). En el período 2, la rama 'U' usa DRV_VLOR1 y DRV_FCHA_DSDE1/HSTA1 del período 1 en lugar de los del período 2. Si TAP_TPO_TSA no es 'M' ni 'U' no se calcula días ni desde.",
+    "condicion": "ELSIF :TAP_TPO_TSA = 'U' THEN IF :VSN.DRV_VLOR1 >= :VSN.DRV_VLOR_AVSDO THEN MENOR_VLOR := :VSN.DRV_VLOR_AVSDO ELSE MENOR_VLOR := :VSN.DRV_VLOR1; :DRV_FCHA_HSTA1 := :DRV_FCHA_DSDE1",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-050",
+    "doc_rn": "RN-220",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Días de liquidación con base de mes de 30 (FU_RESTA_MES30 hasta/desde). Si VSN_PRDOS = 2 se usa DSDE1 como desde. Un MENSAJE devuelto por FU_RESTA_MES30 se muestra con E y FALSE, y se ejecuta CLEAR_FORM(NO_COMMIT, FULL_ROLLBACK) y PRESENTACION sin abortar el trigger.",
+    "condicion": "IF :VSN_PRDOS = 2 THEN :DRV_DIAS1 := FU_RESTA_MES30(:DRV_FCHA_HSTA1,:DRV_FCHA_DSDE1,MENSAJE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE(MENSAJE,'E',FALSE); CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK); PRESENTACION; DESDE := :DRV_FCHA_DSDE1",
+    "mensaje": "MENSAJE devuelto por FU_RESTA_MES30",
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-051",
+    "doc_rn": "RN-220",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si no hubo cambio de fecha de mora (CAMBIO_FECHA = 'N') y la solicitud es retirada (RETIRO = 'S') los días se calculan desde DSDE1 con el mismo manejo de error de FU_RESTA_MES30 (clear form y rollback).",
+    "condicion": "ELSIF :GLOBAL.CAMBIO_FECHA = 'N' THEN IF :GLOBAL.RETIRO = 'S' THEN :DRV_DIAS1 := FU_RESTA_MES30(:DRV_FCHA_HSTA1,:DRV_FCHA_DSDE1,MENSAJE); DESDE := :DRV_FCHA_DSDE1",
+    "mensaje": "MENSAJE devuelto por FU_RESTA_MES30",
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-052",
+    "doc_rn": "RN-220",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si no hubo cambio de fecha de mora y no es retiro, el desde se adelanta un mes cuando HSTA1 es anterior a DSDE1 + 1 mes y el aviso no es con aumento ('A'); en otro caso desde = DSDE1. En esta ruta el MENSAJE de FU_RESTA_MES30 no se evalúa. Con CAMBIO_FECHA distinto de 'N', los días se calculan desde DSDE1 sin evaluar MENSAJE.",
+    "condicion": "IF :DRV_FCHA_HSTA1 < ADD_MONTHS(:DRV_FCHA_DSDE1,1) AND :SNA_DSCRPCION_ESTDO != 'A' THEN DESDE := ADD_MONTHS(:DRV_FCHA_DSDE1,1) ELSE DESDE := :DRV_FCHA_DSDE1; :DRV_DIAS1 := FU_RESTA_MES30(:DRV_FCHA_HSTA1,DESDE,MENSAJE)",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-053",
+    "doc_rn": "RN-221",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "integracion",
+    "descripcion": "El deducible se calcula con la función DEDUCIBLES (solicitud, póliza, amparo, clase, valor a liquidar, sucursal, compañía, ramo, fecha de aviso, NULL, OUT mensaje); un MENSAJE no nulo aborta (raise TRUE). El valor liquidado es MENOR_VLOR menos el deducible.",
+    "condicion": "DEDUCIBLE := DEDUCIBLES(:SNA.SNA_NMRO_ITEM,:SNA.SNA_NMRO_PLZA,:AMS.AMS_CDGO_AMPRO,:SNA.SNA_CLSE_PLZA,MENOR_VLOR,:PARAMETER.P_CODIGO_SUCURSAL,:PARAMETER.P_CODIGO_COMPAÑIA,:SNA.SNA_RAM_CDGO,:SNA_FCHA_AVSO,NULL,MENSAJE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE(MENSAJE,'E',TRUE); MENOR_VLOR := MENOR_VLOR - DEDUCIBLE",
+    "mensaje": "MENSAJE devuelto por DEDUCIBLES",
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-054",
+    "doc_rn": "RN-222",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "En PR_ENVIA_LIQUIDACION no se liquida si el valor neto (MENOR_VLOR - DEDUCIBLE) es menor o igual a cero y se aborta con el mensaje (raise TRUE). En PR_CAMBIA_LIQUIDACION no existe ese ELSE: si el neto es <= 0 simplemente no se genera liquidación ni mensaje.",
+    "condicion": "IF MENOR_VLOR > 0 THEN ... ELSE MOSTRAR_MENSAJE('El valor de la reclamación es menor que el valor del deducible mínimo, por tanto no se generará liquidación para este siniestro','E',TRUE)",
+    "mensaje": "El valor de la reclamación es menor que el valor del deducible mínimo, por tanto no se generará liquidación para este siniestro",
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-055",
+    "doc_rn": "RN-223",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "No se pueden liquidar más de 60 días en una sola liquidación (raise TRUE). La comparación usa DRV_DIAS1 también en los bloques del período 2 (no DRV_DIAS2). PR_CAMBIA_LIQUIDACION no tiene esta validación.",
+    "condicion": "IF :DRV_DIAS1 > 60 THEN",
+    "mensaje": "Error va una liquidación pagando más de 60 días",
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-056",
+    "doc_rn": "RN-224",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Año bisiesto (Mantis 42975, GGM 26/02/2015 y 26/02/2016), solo en PR_ENVIA_LIQUIDACION. Período 1: si HSTA1 cae en febrero bisiesto y la mora es día 29 se suma un día a DRV_FCHA_HSTA1; si es día 30 se suma un día a DRV_DIAS1. Período 2: si HSTA2 cae en febrero bisiesto y la mora es día 29 se resta un día a DRV_DIAS2.",
+    "condicion": "IF TO_CHAR(:DRV_FCHA_HSTA1,'MM') = '02' AND F_ESBISIESTO(:DRV_FCHA_HSTA1) = 'S' THEN IF TO_CHAR(:DVA_FCHA_MRA,'DD') IN ('29') THEN :DRV_FCHA_HSTA1 := :DRV_FCHA_HSTA1 + 1 ELSIF TO_CHAR(:DVA_FCHA_MRA,'DD') = '30' THEN :DRV_DIAS1 := :DRV_DIAS1 + 1; período 2: ... = '29' THEN :DRV_DIAS2 := :DRV_DIAS2 - 1",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-057",
+    "doc_rn": "RN-225",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Con valor neto positivo, la liquidación se registra con INSERTA_CONCEPTO_LIQUIDACION (solicitud, período, siniestro, desde, hasta, tipo '04', usuario, días, mora, ramo, amparo, concepto, MENOR_VLOR, MENOR_VLOR, origen 'G', fecha de pago del aviso). Un MENSAJE no nulo aborta (raise TRUE). En el período 2 de PR_ENVIA_LIQUIDACION el insert va en un bloque cuyo WHEN OTHERS muestra SQLERRM con E y raise TRUE.",
+    "condicion": "INSERTA_CONCEPTO_LIQUIDACION(:SNA_NMRO_ITEM,:SNA_PRDO,:SNA_NMRO_SNSTRO,DESDE,:DRV_FCHA_HSTA1,TPO_LQDCION,:PARAMETER.P_CODIGO_USUARIO,:DRV_DIAS1,:DVA_FCHA_MRA,:SNA_RAM_CDGO,:AMS_CDGO_AMPRO,:VSN_CNCPTO_VLOR,MENOR_VLOR,MENOR_VLOR,'G',:SNA_FCHA_PGO,MENSAJE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE('No se Realizo la Liquidacion ','E',TRUE)",
+    "mensaje": "No se Realizo la Liquidacion ",
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [
+      "LQDCNES",
+      "LQDCNES_DTLLE",
+      "VLRES_LQDCION"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-058",
+    "doc_rn": null,
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Solo para solicitudes retiradas y fraccionadas (marca 'RE OJO DAP'): si no hay período 2 (DSDE2 nula), la mora no es día '01' y RETIRO = 'S', el período 2 empieza en la mora y termina un día antes de la fecha de retiro del seguro (FECHA_RETIRO_SEG con ramo, solicitud, póliza, clase y '01'); un error aborta con el mensaje (raise TRUE).",
+    "condicion": "IF :VSN.DRV_FCHA_DSDE2 IS NULL AND TO_CHAR(:DVA_FCHA_MRA,'DD') <> '01' AND :GLOBAL.RETIRO = 'S' THEN :VSN.DRV_FCHA_DSDE2 := :DVA_FCHA_MRA; :VSN.DRV_FCHA_HSTA2 := FECHA_RETIRO_SEG(:DVA_NMRO_SLCTUD,:DVA_NMRO_PLZA,:DVA_CLSE_PLZA,:DVA_RAM_CDGO,'01') - 1",
+    "mensaje": "Error al consultar la fecha de retiro del riesgo ||SQLERRM",
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-059",
+    "doc_rn": null,
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "estado",
+    "descripcion": "Cada período se liquida solo si tiene fecha desde y valor mayor que cero: período 1 con DRV_FCHA_DSDE1 no nula y DRV_VLOR1 > 0; período 2 con DRV_FCHA_DSDE2 no nula y DRV_VLOR2 > 0.",
+    "condicion": "IF :VSN.DRV_FCHA_DSDE1 IS NOT NULL AND :VSN.DRV_VLOR1 > 0 ... IF :VSN.DRV_FCHA_DSDE2 IS NOT NULL AND :VSN.DRV_VLOR2 > 0",
+    "mensaje": null,
+    "origen": "PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-060",
+    "doc_rn": "RN-228",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "En PR_CAMBIA_LIQUIDACION, con valor neto positivo y antes de insertar la liquidación del período 1, la fecha desde no puede ser menor a la fecha de mora (G.G.M. 17/08/2011, solicitud 4878494: se cambió la mora sin dar Enter y la liquidación quedó pagando julio y agosto). La misma validación en PR_ENVIA_LIQUIDACION está comentada.",
+    "condicion": "IF :DRV_FCHA_DSDE1 < :DVA_FCHA_MRA THEN",
+    "mensaje": "La fecha desde de la liquidación es menor a la fecha mora. Verifique si cambio la fecha mora dé enter en la fecha Mora..",
+    "origen": "PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L14214-L14495",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-061",
+    "doc_rn": "RN-228",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Igual que la regla del período 1, para el período 2 en PR_CAMBIA_LIQUIDACION: la fecha desde del período 2 no puede ser menor a la fecha de mora (raise TRUE).",
+    "condicion": "IF :DRV_FCHA_DSDE2 < :DVA_FCHA_MRA THEN",
+    "mensaje": "La fecha desde de la liquidación es menor a la fecha mora. Verifique si cambio la fecha mora dé enter en la fecha Mora..",
+    "origen": "PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L14214-L14495",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-062",
+    "doc_rn": "RN-228",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "La validación equivalente de fecha desde menor a la mora existe en PR_ENVIA_LIQUIDACION solo como código comentado ('Se espera respuesta para saber si se quita esta condición').",
+    "condicion": "-- IF DESDE < :DVA_FCHA_MRA THEN MOSTRAR_MENSAJE(...) (comentado)",
+    "mensaje": "La fecha desde de la liquidación es menor a la fecha mora. Verifique si cambio la fecha mora dé enter en la fecha Mora..",
+    "origen": "PR_ENVIA_LIQUIDACION",
+    "fuente": "fmt:L10901-L11516",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": false,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-063",
+    "doc_rn": "RN-227",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "PR_CAMBIA_LIQUIDACION borra primero los valores de liquidación pendientes del concepto y período: filas de VLRES_LQDCION de la solicitud, período, ramo, amparo y concepto que tengan detalle en LQDCNES_DTLLE del siniestro con estado '01' (el filtro por tipo '04' está comentado). Un error aborta con raise TRUE (Mantis 5973 y 6400, 12/04/2012).",
+    "condicion": "DELETE VLRES_LQDCION WHERE VLQ_NMRO_SLCTUD = :SNA.SNA_NMRO_ITEM AND VLQ_PRDO = :SNA_PRDO AND VLQ_RAM_CDGO = :SNA.SNA_RAM_CDGO AND VLQ_CDGO_AMPRO = :AMS.AMS_CDGO_AMPRO AND VLQ_CNCPTO_VLOR = :VSN.VSN_CNCPTO_VLOR AND EXISTS (SELECT * FROM LQDCNES_DTLLE WHERE LQT_NMRO_SLCTUD = VLQ_NMRO_SLCTUD AND LQT_TPO_LQDCION = VLQ_TPO_LQDCION AND LQT_PRDO = VLQ_PRDO AND LQT_SERIE = VLQ_SERIE AND LQT_NMRO_SNSTRO = :SNA.SNA_NMRO_SNSTRO AND LQT_ESTDO_LQDCION = '01')",
+    "mensaje": "Error borrando los valores de las liquidaciones.",
+    "origen": "PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L14214-L14495",
+    "tablas": [
+      "VLRES_LQDCION",
+      "LQDCNES_DTLLE"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-064",
+    "doc_rn": "RN-227",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "PR_CAMBIA_LIQUIDACION borra los detalles de liquidación del siniestro y período. Contrario a lo que dice el catálogo ('pendientes'), el código no filtra por estado '01' ni por tipo (ambos comentados): puede borrar detalles ya pagados. Los errores se ignoran (WHEN OTHERS THEN NULL, mensaje comentado). Gana el código.",
+    "condicion": "DELETE LQDCNES_DTLLE WHERE LQT_NMRO_SLCTUD = :SNA.SNA_NMRO_ITEM AND LQT_PRDO = :SNA_PRDO AND LQT_NMRO_SNSTRO = :SNA.SNA_NMRO_SNSTRO; EXCEPTION WHEN OTHERS THEN NULL",
+    "mensaje": null,
+    "origen": "PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L14214-L14495",
+    "tablas": [
+      "LQDCNES_DTLLE"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-065",
+    "doc_rn": "RN-227",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "PR_CAMBIA_LIQUIDACION borra la cabecera de liquidación tipo '04' de la solicitud y período, sin filtrar por estado. Los errores se ignoran.",
+    "condicion": "DELETE LQDCNES WHERE LQD_NMRO_SLCTUD = :SNA.SNA_NMRO_ITEM AND LQD_TPO_LQDCION = '04' AND LQD_PRDO = :SNA_PRDO; EXCEPTION WHEN OTHERS THEN NULL",
+    "mensaje": null,
+    "origen": "PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L14214-L14495",
+    "tablas": [
+      "LQDCNES"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-066",
+    "doc_rn": "RN-227",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Después de borrar, PR_CAMBIA_LIQUIDACION fuerza el período 1 al total del avisado: DRV_VLOR1 := DRV_VLOR_AVSDO x VSN_PRDOS, DRV_VLOR2 := 0 y DRV_DIAS1 := VSN_PRDOS x 30; descarta lo calculado por el usuario o por la carga automática.",
+    "condicion": ":VSN.DRV_VLOR1 := :VSN.DRV_VLOR_AVSDO*:VSN_PRDOS; :VSN.DRV_VLOR2 := 0; :VSN.DRV_DIAS1 := :VSN_PRDOS*30",
+    "mensaje": null,
+    "origen": "PR_CAMBIA_LIQUIDACION",
+    "fuente": "fmt:L14214-L14495",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-067",
+    "doc_rn": "RN-226",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Registro del deducible como deuda: por cada concepto de deducible asociado al concepto base (VLRES_PRDCTO con VPR_TPO_VLOR = 'D' y VPR_VLOR_BASE = concepto, ramo del siniestro), actualiza VLD_VLOR_CNSTTDO en VLRES_DDAS. Un error muestra el mensaje con FALSE. Se invoca tras cada INSERTA_CONCEPTO_LIQUIDACION exitosa, con el DEDUCIBLE calculado. La columna aparece como VPR_VLOR_BASE aquí y como VPR_VLOR_BSE en el resto del código (H-13).",
+    "condicion": "CURSOR SELECT VPR_CDGO, VPR_DSCRPCION FROM VLRES_PRDCTO WHERE VPR_RAM_CDGO = RAM_CDGO AND VPR_TPO_VLOR = 'D' AND VPR_VLOR_BASE = CONCEPTO; UPDATE VLRES_DDAS SET VLD_VLOR_CNSTTDO = DEDUCIBLE WHERE VLD_CNCPTO_VLOR = CODIGO AND VLD_NMRO_SNSTRO = SNSTRO AND VLD_RAM_CDGO = RAM_CDGO AND VLD_FCHA_MRA = FCHA_MRA AND VLD_CDGO_AMPRO = CDGO_AMPRO",
+    "mensaje": "Error Actualizando en valores deudas. ||sqlerrm",
+    "origen": "INSERTA_CONCEPTO_DEDUCIBLE",
+    "fuente": "fmt:L13033-L13092",
+    "tablas": [
+      "VLRES_PRDCTO",
+      "VLRES_DDAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-068",
+    "doc_rn": "RN-226",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Si el UPDATE de la deuda del deducible no encuentra fila, inserta en VLRES_DDAS con INSERT posicional: (solicitud, mora, ramo, código del concepto de deducible, siniestro, amparo, 0, DEDUCIBLE, 0, usuario, SYSDATE, 'G', 0). Si no inserta, muestra 'No inserto en valores deudas' (e, FALSE); un error muestra el mensaje con FALSE.",
+    "condicion": "IF SQL%NOTFOUND THEN INSERT INTO VLRES_DDAS VALUES(NMRO_SLCTUD, FCHA_MRA, RAM_CDGO, CODIGO, SNSTRO, CDGO_AMPRO, 0, DEDUCIBLE, 0, USUARIO, SYSDATE, 'G', 0)",
+    "mensaje": "Error insertando valores deudas. ||sqlerrm / No inserto en valores deudas",
+    "origen": "INSERTA_CONCEPTO_DEDUCIBLE",
+    "fuente": "fmt:L13033-L13092",
+    "tablas": [
+      "VLRES_DDAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-069",
+    "doc_rn": "RN-229",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "estado",
+    "descripcion": "Al borrar un concepto (KEY-DELREC de VSN), solo si FU_BORRA_CONCEPTO_DEUDA devuelve verdadero se ejecutan FU_BORRA_AMNTOS y FU_BORRA_LIQ para ramo, amparo, siniestro, solicitud y concepto. Tras el borrado de la fila (POST-DELETE) se ejecuta PR_BORRA_VALOR.",
+    "condicion": "IF FU_BORRA_CONCEPTO_DEUDA(:AMS_RAM_CDGO,:AMS_CDGO_AMPRO,:AMS_NMRO_SNSTRO,:DVA_NMRO_SLCTUD,:VSN_CNCPTO_VLOR) THEN FU_BORRA_AMNTOS(...); FU_BORRA_LIQ(...); POST-DELETE (VSN): PR_BORRA_VALOR",
+    "mensaje": null,
+    "origen": "KEY-DELREC (VSN) | POST-DELETE (VSN)",
+    "fuente": "fmt:L6984-L6985",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-070",
+    "doc_rn": "RN-229",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "PR_BORRA_VALOR elimina el concepto base de recuperación del siniestro (VSN_LQDCION = '02', G.G.M. 23/02/2011). No tiene manejo de excepciones: cualquier error propaga ORA-xxxx al trigger POST-DELETE de VSN.",
+    "condicion": "DELETE VLRES_SNSTROS WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND VSN_CNCPTO_VLOR = :VPR_VLOR_BSE AND VSN_CDGO_AMPRO = :VSN_CDGO_AMPRO AND VSN_RAM_CDGO = :VSN_RAM_CDGO AND VSN_LQDCION = '02'",
+    "mensaje": null,
+    "origen": "PR_BORRA_VALOR",
+    "fuente": "fmt:L10834-L10859",
+    "tablas": [
+      "VLRES_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-071",
+    "doc_rn": "RN-229",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "PR_BORRA_VALOR borra las filas de VLRES_LQDCION del concepto con detalle de liquidación del siniestro en estado '01' (pendiente). El filtro por tipo '04' se quitó para borrar todos los tipos (G.G.M. 23/02/2011).",
+    "condicion": "DELETE FROM VLRES_LQDCION WHERE VLQ_NMRO_SLCTUD = :SNA_NMRO_ITEM AND VLQ_PRDO = :SNA_PRDO AND VLQ_RAM_CDGO = :VSN_RAM_CDGO AND VLQ_CDGO_AMPRO = :VSN_CDGO_AMPRO AND VLQ_CNCPTO_VLOR = :VSN_CNCPTO_VLOR AND EXISTS (SELECT * FROM LQDCNES_DTLLE WHERE LQT_NMRO_SLCTUD = VLQ_NMRO_SLCTUD AND LQT_TPO_LQDCION = VLQ_TPO_LQDCION AND LQT_PRDO = VLQ_PRDO AND LQT_SERIE = VLQ_SERIE AND LQT_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND LQT_ESTDO_LQDCION = '01')",
+    "mensaje": null,
+    "origen": "PR_BORRA_VALOR",
+    "fuente": "fmt:L10834-L10859",
+    "tablas": [
+      "VLRES_LQDCION",
+      "LQDCNES_DTLLE"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-072",
+    "doc_rn": "RN-229",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "FU_BORRA_AMNTOS borra los aumentos del concepto para ramo, siniestro y solicitud. Un error aborta con raise TRUE.",
+    "condicion": "DELETE AMNTOS_SNSTROS WHERE AMN_NMRO_SNSTRO = SINIESTRO AND AMN_RAM_CDGO = RAMO AND AMN_SLCTUD = SOLICITUD AND AMN_CNCPTO = CONCEPTO",
+    "mensaje": "Error al borrar la tabla de aumentos ||sqlerrm",
+    "origen": "FU_BORRA_AMNTOS",
+    "fuente": "fmt:L14500-L14514",
+    "tablas": [
+      "AMNTOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-073",
+    "doc_rn": "RN-229",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "FU_BORRA_LIQ borra los valores de liquidación del concepto (VLRES_LQDCION) que tengan detalle pendiente ('01') del siniestro; un error aborta con raise TRUE. El filtro por tipo '04' está comentado.",
+    "condicion": "DELETE VLRES_LQDCION WHERE VLQ_NMRO_SLCTUD = SOLICITUD AND VLQ_PRDO = :SNA_PRDO AND VLQ_RAM_CDGO = RAMO AND VLQ_CDGO_AMPRO = AMPARO AND VLQ_CNCPTO_VLOR = CONCEPTO AND EXISTS (SELECT * FROM LQDCNES_DTLLE WHERE ... AND LQT_NMRO_SNSTRO = SINIESTRO AND LQT_ESTDO_LQDCION = '01')",
+    "mensaje": "Error borrando los valores de la liquidación ||sqlerrm",
+    "origen": "FU_BORRA_LIQ",
+    "fuente": "fmt:L14519-L14562",
+    "tablas": [
+      "VLRES_LQDCION",
+      "LQDCNES_DTLLE"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-074",
+    "doc_rn": "RN-229",
+    "novedades": [
+      "F14"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "FU_BORRA_LIQ borra los detalles (LQDCNES_DTLLE tipo '04', período, siniestro, ramo) sin filtrar por estado, a diferencia de VLRES_LQDCION: puede borrar detalles ya pagados del período. Luego borra la cabecera LQDCNES tipo '04' del período. Los errores de ambos DELETE se ignoran. Los nombres FU_* son procedimientos y no retornan valor.",
+    "condicion": "DELETE LQDCNES_DTLLE WHERE LQT_NMRO_SLCTUD = SOLICITUD AND LQT_TPO_LQDCION = '04' AND LQT_PRDO = :SNA_PRDO AND LQT_NMRO_SNSTRO = SINIESTRO AND LQT_RAM_CDGO = RAMO; DELETE LQDCNES WHERE LQD_NMRO_SLCTUD = SOLICITUD AND LQD_TPO_LQDCION = '04' AND LQD_PRDO = :SNA_PRDO; EXCEPTION WHEN OTHERS THEN NULL",
+    "mensaje": null,
+    "origen": "FU_BORRA_LIQ",
+    "fuente": "fmt:L14519-L14562",
+    "tablas": [
+      "LQDCNES_DTLLE",
+      "LQDCNES"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  }
+]

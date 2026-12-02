@@ -1,0 +1,158 @@
+[
+  {
+    "objeto": "TRIGGER:TRG_VALDA_VLD",
+    "descripcion": "Antes de actualizar una fila de AVSOS_SNSTROS, cuando el estado del siniestro (SNA_ESTDO_SNSTRO) pasa a '04' y todavía no hay conceptos en VLRES_DDAS para ese ítem y fecha, copia a VLRES_DDAS los conceptos del siniestro tomados de VLRES_SNSTROS.",
+    "efecto_en_forma": "Rechaza la actualización con el error -20501 si no se pudo insertar ningún concepto en VLRES_DDAS.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo se generan los conceptos cuando el siniestro queda en estado '04' y no existen ya registros en VLRES_DDAS para el mismo ítem (SNA_NMRO_ITEM) y fecha (SNA_FCHA_SNSTRO).",
+        "condicion": "UPDATING AND :NEW.SNA_ESTDO_SNSTRO = '04' AND COUNT(VLRES_DDAS con VLD_NMRO_SLCTUD = :NEW.SNA_NMRO_ITEM y VLD_FCHA_MRA = :NEW.SNA_FCHA_SNSTRO) = 0",
+        "tablas": ["VLRES_DDAS"],
+        "fuente": "L17-L24"
+      },
+      {
+        "descripcion": "Inserta en VLRES_DDAS un registro por cada concepto de VLRES_SNSTROS del siniestro (VSN_NMRO_SNSTRO = SNA_NMRO_SNSTRO), fijando ceros en tres valores, la marca 'G', el usuario conectado y la fecha del sistema.",
+        "condicion": "EXISTE = 0 AND VLRES_SNSTROS.VSN_NMRO_SNSTRO = :NEW.SNA_NMRO_SNSTRO",
+        "tablas": ["VLRES_DDAS", "VLRES_SNSTROS"],
+        "fuente": "L25-L30"
+      },
+      {
+        "descripcion": "Rechaza la operación con el error -20501 cuando la inserción de conceptos no afecta ninguna fila.",
+        "condicion": "SQL%NOTFOUND después del INSERT en VLRES_DDAS",
+        "tablas": ["VLRES_DDAS"],
+        "fuente": "L31-L33"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TR_ESTDO_CMPRMSO",
+    "descripcion": "Antes de insertar o actualizar una fila de CMPRMSOS_RNTGROS, fija el estado CMR_ESTDO en 'T' cuando el compromiso tiene las marcas de reintegro y recibido en 'S'. Además, al actualizar y cambiar CMR_CDGO_FCHA o CMR_CDGO_CNCPTO, guarda en ADTRIA_CNTRLES y DTLLE_CNTRLES los valores anteriores de la fila.",
+    "efecto_en_forma": "Cambia CMR_ESTDO a 'T' cuando se cumplen las marcas y rechaza la operación con los errores -20504, -20505 o -20500 si falla el registro de auditoría o cualquier otro paso.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Fuerza el estado del compromiso de reintegro a 'T' cuando está marcado como reintegro y como recibido.",
+        "condicion": ":NEW.CMR_MRCA_RNTGRO = 'S' AND :NEW.CMR_MRCA_RCDO = 'S'",
+        "tablas": ["CMPRMSOS_RNTGROS"],
+        "fuente": "L20-L22"
+      },
+      {
+        "descripcion": "Al cambiar el código de fecha o el código de concepto, registra una cabecera de auditoría en ADTRIA_CNTRLES con una secuencia de SEQ_CNTRLES, la solicitud, la fecha de mora, el código de control 7, el usuario y la fecha del sistema.",
+        "condicion": "UPDATING AND (:NEW.CMR_CDGO_FCHA != :OLD.CMR_CDGO_FCHA OR :NEW.CMR_CDGO_CNCPTO != :OLD.CMR_CDGO_CNCPTO)",
+        "tablas": ["ADTRIA_CNTRLES"],
+        "fuente": "L23-L33"
+      },
+      {
+        "descripcion": "En la misma condición de cambio, registra en DTLLE_CNTRLES un detalle por cada columna de CMPRMSOS_RNTGROS con su valor anterior (:OLD), el usuario y la fecha del sistema.",
+        "condicion": "UPDATING AND (:NEW.CMR_CDGO_FCHA != :OLD.CMR_CDGO_FCHA OR :NEW.CMR_CDGO_CNCPTO != :OLD.CMR_CDGO_CNCPTO)",
+        "tablas": ["DTLLE_CNTRLES"],
+        "fuente": "L35-L102"
+      },
+      {
+        "descripcion": "Si falla la inserción en ADTRIA_CNTRLES rechaza la operación con el error -20504, y si falla la inserción en DTLLE_CNTRLES la rechaza con el error -20505.",
+        "condicion": "WHEN OTHERS en el bloque de inserción correspondiente",
+        "tablas": ["ADTRIA_CNTRLES", "DTLLE_CNTRLES"],
+        "fuente": "L30-L33"
+      },
+      {
+        "descripcion": "Cualquier otro error no controlado del trigger se convierte en el error -20500 con el mensaje original.",
+        "condicion": "WHEN OTHERS en el bloque principal",
+        "tablas": [],
+        "fuente": "L105-L107"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DOBLE_CRTFCDO",
+    "descripcion": "Antes de insertar una fila en CRTFCDOS, llama al procedimiento PKG_CONSULTA_OPERACION.PRC_EXISTE_CRTFCDO con la fecha de producción del certificado (CER_FCHA_PRDCCION). El trigger no contiene la validación; esta queda en el procedimiento, cuyo código no está en el contexto.",
+    "efecto_en_forma": "No se puede determinar: el resultado depende de PKG_CONSULTA_OPERACION.PRC_EXISTE_CRTFCDO, que no se incluye.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Delega en PKG_CONSULTA_OPERACION.PRC_EXISTE_CRTFCDO la verificación del certificado a partir de su fecha de producción antes de insertarlo.",
+        "condicion": "BEFORE INSERT por fila en CRTFCDOS (sin condición adicional)",
+        "tablas": [],
+        "fuente": "L11-L15"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DOBLE_CRTFCDO_AFT",
+    "descripcion": "Después de insertar una fila en CRTFCDOS, ejecuta en una transacción autónoma la función PKG_CONSULTA_OPERACION.FUN_EXISTE_CRTFCDO con la póliza del certificado (CER_NMRO_PLZA). Si la función responde 'S', lanza un error que menciona la fecha de producción (CER_FCHA_PRDCCION).",
+    "efecto_en_forma": "Rechaza la inserción del certificado con el error -20019 cuando la función indica que existe un certificado con la misma fecha de producción.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Impide registrar un certificado cuando FUN_EXISTE_CRTFCDO indica que ya existe uno con la misma fecha de producción para la póliza.",
+        "condicion": "PKG_CONSULTA_OPERACION.FUN_EXISTE_CRTFCDO(:NEW.CER_NMRO_PLZA, V_EXISTE) = 'S'",
+        "tablas": [],
+        "fuente": "L18-L20"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TR_ACT_CER",
+    "descripcion": "Antes de actualizar una fila de CRTFCDOS, consulta el tipo de póliza (POL_TPOPLZA) en PLZAS para la póliza del certificado (clase '00' y ramo '12'). Si la póliza es de tipo 'C' y el certificado ya salió del estado de producción '00', no permite cambiar la prima neta ni el IVA.",
+    "efecto_en_forma": "Rechaza la actualización con el error -20019 si no se obtiene el tipo de póliza, o con el error -20020 si se intenta modificar la prima neta o el IVA de un certificado cerrado.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "El certificado debe tener una póliza en PLZAS con clase '00' y ramo '12'. Si la consulta falla por cualquier causa, se rechaza la actualización.",
+        "condicion": "SELECT POL_TPOPLZA FROM PLZAS WHERE POL_NMRO_PLZA = :NEW.CER_NMRO_PLZA AND POL_CDGO_CLSE = '00' AND POL_RAM_CDGO = '12' (cualquier excepción)",
+        "tablas": ["PLZAS"],
+        "fuente": "L18-L26"
+      },
+      {
+        "descripcion": "Un certificado de póliza tipo 'C' cuyo estado de producción es distinto de '00' (cerrado) no admite cambios en el valor de la prima neta ni en el IVA.",
+        "condicion": "tipo_pol = 'C' AND :OLD.CER_ESTDO_PRDCCION != '00' AND (:OLD.CER_VLOR_PRMA_NTA != :NEW.CER_VLOR_PRMA_NTA OR :OLD.CER_VLOR_IVA != :NEW.CER_VLOR_IVA)",
+        "tablas": [],
+        "fuente": "L27-L34"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_CSNES_PLZAS_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de CSNES_PLZAS, mantiene las tablas de migración al CRM. Busca la fila en MIG_CSNES_PLZAS por solicitud, fecha de mora, póliza nueva y fecha de modificación. Si no existe en una inserción o actualización, la crea. Luego registra el movimiento en MIG_MOVIMIENTOS_CRM, o limpia los registros pendientes cuando se borra una fila que nunca se envió al CRM.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Al insertar o actualizar, si la fila no está en MIG_CSNES_PLZAS la registra con la secuencia SEQ_MIG_MCRM y la fecha del sistema para que se envíe al CRM.",
+        "condicion": "(INSERTING OR UPDATING) AND no existe fila en MIG_CSNES_PLZAS con la misma CSP_SLCTUD, CSP_FCHA_MRA, CSP_PLZA_NUEVA y CSP_FCHA_MDFCCION (NO_DATA_FOUND)",
+        "tablas": ["MIG_CSNES_PLZAS"],
+        "fuente": "L21-L35"
+      },
+      {
+        "descripcion": "Al borrar, consulta si la fila ya tiene código del CRM (COD_RIGHTNOW) en MIG_CSNES_PLZAS; si no existe, el código queda nulo.",
+        "condicion": "DELETING",
+        "tablas": ["MIG_CSNES_PLZAS"],
+        "fuente": "L36-L49"
+      },
+      {
+        "descripcion": "Si la fila no tenía identificador de migración, se usa como identificador la secuencia del movimiento.",
+        "condicion": "V_SEC_MIG IS NULL",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L51-L53"
+      },
+      {
+        "descripcion": "Registra en MIG_MOVIMIENTOS_CRM un movimiento de inserción (operación 'I', estado 'P') para CSNES_PLZAS.",
+        "condicion": "INSERTING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L54-L56"
+      },
+      {
+        "descripcion": "Registra en MIG_MOVIMIENTOS_CRM un movimiento de actualización (operación 'U', estado 'P') para CSNES_PLZAS.",
+        "condicion": "UPDATING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L57-L59"
+      },
+      {
+        "descripcion": "Al borrar una fila que ya tiene código del CRM no se registra ningún movimiento, porque el INSERT de borrado está comentado.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NOT NULL",
+        "tablas": [],
+        "fuente": "L61-L64"
+      },
+      {
+        "descripcion": "Al borrar una fila sin código del CRM, elimina su registro de MIG_CSNES_PLZAS y los movimientos de MIG_MOVIMIENTOS_CRM con el mismo ID_MIG en estado 'I'.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_CSNES_PLZAS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L65-L73"
+      }
+    ]
+  }
+]

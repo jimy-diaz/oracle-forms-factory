@@ -1,0 +1,2 @@
+-- fuente: IRGSTROSNSTROS_CLEAN.fmt L6931-L6932 | KEY-CLRBLK (VSN)
+null;

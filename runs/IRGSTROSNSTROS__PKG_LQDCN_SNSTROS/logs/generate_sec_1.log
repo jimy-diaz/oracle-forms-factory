@@ -1,0 +1,39 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=12
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Grep no devolvió nada, así que releo el archivo directamente.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Escribí la sección 1 en `runs\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\output\parts\sec_1.sql`. No la compilé, porque no hay Oracle en esta sesión. La revisé releyendo el archivo: los 10 procedimientos del brief están definidos y cada uno cierra con su `END`.
+
+**Contenido**
+- **Declaraciones privadas:** abren el archivo, antes de los procedimientos:
+  - `C_MODO_GENERAR` y `C_MODO_CAMBIAR`.
+  - Las constantes de categoría `C_CAT_*`.
+  - Los límites de los rangos de códigos y de los errores de triggers.
+  - Los mensajes genéricos.
+  - `T_NOTIFICACION`, `T_LISTA_NOTIFICACIONES` y `T_CONTEXTO`.
+- **Procedimientos:** `FUN_CATEGORIA`, `FUN_ES_ERROR`, `PRC_SET_OK`, `PRC_LOG`, `PRC_SET_ERROR`, `PRC_INICIAR_CONTEXTO`, `PRC_AGREGAR_NOTIFICACION`, `PRC_CERRAR_RESULTADO`, `PRC_MAPEAR_EXCEPCION` y `PRC_FINALIZAR_TRANSACCION`. Van en orden de dependencia, y solo `PRC_FINALIZAR_TRANSACCION` hace `COMMIT` o `ROLLBACK`.
+
+**Supuestos**
+- **Entrada copiada:** `T_CONTEXTO` guarda una copia de `T_ENTRADA` en el campo `ENTRADA`. Las demás secciones la leen y modifican como `P_CTX.ENTRADA.P_VLOR1`, por ejemplo.
+- **Otros campos:** los de aviso, concepto, valores previos, poliza, tarifa, totales, aumento y cálculo de periodos llevan prefijos como `AVS_`, `CNC_`, `SVE_`, `ACUM_` y `RCH_`. Los nombres son una propuesta mía, porque el brief no los fija.
+- **Secciones en paralelo:** las secciones 2 a 7 se generan a la vez, así que pueden usar nombres distintos. Conviene revisar eso al armar el paquete completo.
+- **Rangos por código:** `FUN_CATEGORIA` y `FUN_ES_ERROR` clasifican por rango. Las notificaciones son los códigos 1100 a 1199, las dependencias 2000 a 2999 y los errores internos desde 3000. Los códigos 1xxx que no son de no encontrado ni de conflicto quedan como `VALIDACION`.
+- **Sin sentencias SQL:** `PRC_LOG` usa `DBMS_APPLICATION_INFO.SET_CLIENT_INFO` y el archivo no tiene sentencias SQL.
+
+No ejecuté `python tests/docs_check.py check`, porque esta tarea no cambia código de `factory/` ni de `orchestrator.py`. El archivo es una salida de la corrida.

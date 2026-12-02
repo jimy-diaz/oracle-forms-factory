@@ -1,0 +1,60 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí `classification.json` con las 142 reglas de entrada (R-001 a R-070 y Q-001 a Q-072), cada una una sola vez y con su mismo `id`. No pude validar el JSON con un parser, porque no tengo terminal. Revisé a mano que cada regla esté presente, pero conviene correr un `json.load` antes de pasarlo al Gate 1.
+
+El resultado es 96 `directa`, 16 `adaptada` y 30 `descartada`. Con `aplica_a_paquete: true` quedan 112 reglas, ordenadas del 1 al 112. Las 30 descartadas van al final, con orden 113 a 142.
+
+- **Reemplazos del requerimiento:** R-001, R-002, R-010, R-025, R-028, R-047 y R-052 quedan descartadas con "reemplazada por Q-xxx". Las Q correspondientes son `directa`.
+- **Reglas de pantalla:** las banderas GLOBAL, habilitar o deshabilitar campos, el botón y la LOV de póliza, y las ramas de otras novedades quedan descartadas. R-070 también, porque no es vigente.
+- **Duplicadas:** R-015, R-019, R-021, R-022, R-029, Q-013, Q-019, Q-021, Q-023, Q-035, Q-036, Q-053 y Q-071 quedan descartadas como duplicadas. Cada una nombra en su `motivo` la regla que se conserva. En R-021 y R-022 el requerimiento simplifica el cálculo en Q-024, así que se descartan a favor de esa.
+- **Adaptadas:** R-009, R-013 y R-014 cubren la autocorrección ×1000 de canon y cuota. R-048, R-049, R-050, R-064, R-066, R-067 y R-068 convierten el resultado provisional, la verificación del recibo y los errores al esquema de códigos de la API. Cada una trae `regla_api`.
+- **`rn_propuesto`:** reutiliza el `doc_rn` cuando existe y es único entre las reglas que aplican. Los casos con varias reglas sobre el mismo número llevan sufijo: `RN-041-VPM`, `RN-041-MPV`, `RN-041-OTRO`, `RN-20-AC`, `RN-20-TS`, `RN-39-IVA` y `RN-39-TAR`. Las demás usan `RN-NEW-01` a `RN-NEW-92`.
+
+Quedan tres puntos que la persona debería resolver en el Gate 1:
+- **R-018 y Q-019:** la forma seguía con estudio 0 cuando no había tarifa, y el requerimiento rechaza con 1011. Dejé R-018 como `adaptada` con rechazo 1011, a favor del requerimiento.
+- **R-033:** la forma evalúa la póliza vigente sobre la póliza destino en un traslado, y el requerimiento la evalúa sobre la origen. Quedó descartada, con el conflicto anotado en el `motivo`.
+- **Q-055 y Q-039:** Q-055 (descuento mayor al estudio con el interruptor en 'N') no está definida en el requerimiento, así que la dejé `adaptada` con una propuesta por defecto. Q-039 (límite de indemnización) no dice de qué columna sale el valor y la dejé `directa`.

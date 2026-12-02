@@ -1,0 +1,290 @@
+[
+  {
+    "objeto": "ROUTINE:PKG_SINIESTROS.FUN_FCHA_PAGO#1",
+    "descripcion": "Función que, dados una póliza, clase y ramo, devuelve la próxima fecha de pago vigente según la forma de giro de la póliza y entrega el periodo (MMYYYY) de esa fecha. Consulta FORMAS_GIRO y FCHAS_PGO, y si la póliza tiene cierre en esa fecha en POLIZAS_CIERRES, toma la siguiente fecha vigente.",
+    "efecto_en_forma": "Devuelve la fecha de pago y el periodo, o rechaza la operación con los errores -20910, -20811, -20808 o -20807.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La forma de giro se toma de la póliza; si no se puede consultar, se rechaza con el error -20910.",
+        "condicion": "FUN_FORMA_GIRO_PLZA(P_POLIZA, P_CLASE, P_RAMO) falla con cualquier excepción",
+        "tablas": [],
+        "fuente": "L762-L770"
+      },
+      {
+        "descripcion": "Si la forma de giro es de tipo 'A' (ambos) se usa ese tipo para buscar la fecha; en cualquier otro caso se usa el tipo de siniestro 'N'.",
+        "condicion": "FUN_TPO_SNSTRO(V_FORMA_GIRO) = 'A'",
+        "tablas": ["FORMAS_GIRO"],
+        "fuente": "L772-L779"
+      },
+      {
+        "descripcion": "Si la forma de giro no está parametrizada en ninguna fecha de pago, se rechaza con el error -20811.",
+        "condicion": "PKG_SINIESTROS.FUN_VALIDA_ORDEN(V_FORMA_GIRO) = 'N'",
+        "tablas": [],
+        "fuente": "L781-L784"
+      },
+      {
+        "descripcion": "La fecha de pago es la menor fecha vigente (FPG_ESTDO = 'V') de FCHAS_PGO asociada a la forma de giro y al tipo de siniestro.",
+        "condicion": "FGR_FRMA_GIRO = V_FORMA_GIRO AND FGR_ORDEN_FCHA = FPG_ORDEN_FCHA AND FGR_TPO_SNSTRO = V_TIPO_SIN AND FPG_ESTDO = 'V'",
+        "tablas": ["FORMAS_GIRO"],
+        "fuente": "L786-L793"
+      },
+      {
+        "descripcion": "Si la póliza ya tiene cierre en la fecha de pago encontrada, se toma la siguiente fecha vigente posterior a esa fecha.",
+        "condicion": "COUNT en POLIZAS_CIERRES con TRUNC(FECHA_CIERRE) = V_FECHA_PAGO AND NUMERO_POLIZA = P_POLIZA AND ESTADO_CIERRE_POLIZA = 'C' es mayor que 0",
+        "tablas": ["POLIZAS_CIERRES", "FORMAS_GIRO"],
+        "fuente": "L795-L821"
+      },
+      {
+        "descripcion": "El periodo de salida se calcula como mes y año (MMYYYY) de la fecha de pago devuelta.",
+        "condicion": "Siempre que se devuelve una fecha de pago",
+        "tablas": [],
+        "fuente": "L814-L824"
+      },
+      {
+        "descripcion": "Si falla la consulta de la fecha de pago se rechaza con error: -20808 si falla la búsqueda de la fecha posterior al cierre y -20807 si falla la consulta principal.",
+        "condicion": "Excepción en la consulta de fechas de pago o en la validación de cierres",
+        "tablas": ["FORMAS_GIRO", "POLIZAS_CIERRES"],
+        "fuente": "L816-L830"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_SINIESTROS.FUN_FECHA_PAGO#1",
+    "descripcion": "Función que, dada una solicitud de siniestro con su fecha de mora y los datos de la póliza, devuelve la próxima fecha de pago vigente según la forma de giro de la póliza y el tipo de siniestro, y entrega el periodo (MMYYYY). Si la póliza tiene cierre en la fecha encontrada en POLIZAS_CIERRES, toma la siguiente fecha vigente.",
+    "efecto_en_forma": "Devuelve la fecha de pago y el periodo, o rechaza la operación con los errores -20809, -20808, -20811 o -20807.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La forma de giro se toma de la póliza; si no se puede consultar, se rechaza con el error -20809.",
+        "condicion": "FUN_FORMA_GIRO_PLZA(P_POLIZA, P_CLASE, P_RAMO) falla con cualquier excepción",
+        "tablas": [],
+        "fuente": "L854-L862"
+      },
+      {
+        "descripcion": "Si la forma de giro es de tipo 'A' (ambos) se usa ese tipo; en otro caso el tipo de siniestro se obtiene de la solicitud y su fecha de mora, y si no se puede consultar se rechaza con el error -20808.",
+        "condicion": "FUN_TPO_SNSTRO(V_FORMA_GIRO) <> 'A'",
+        "tablas": ["FORMAS_GIRO"],
+        "fuente": "L864-L878"
+      },
+      {
+        "descripcion": "Si la forma de giro no tiene fecha parametrizada para el tipo de siniestro, se rechaza con el error -20811.",
+        "condicion": "FUN_TPO_SNSTRO(V_FORMA_GIRO) <> 'A' AND PKG_SINIESTROS.FUN_VALIDA_ORDEN_TIPO(V_FORMA_GIRO) = 'N'",
+        "tablas": [],
+        "fuente": "L879-L882"
+      },
+      {
+        "descripcion": "Si la forma de giro no está parametrizada en ninguna fecha de pago, se rechaza con el error -20811.",
+        "condicion": "PKG_SINIESTROS.FUN_VALIDA_ORDEN(V_FORMA_GIRO) = 'N'",
+        "tablas": [],
+        "fuente": "L885-L888"
+      },
+      {
+        "descripcion": "La fecha de pago es la menor fecha vigente (FPG_ESTDO = 'V') de FCHAS_PGO asociada a la forma de giro y al tipo de siniestro.",
+        "condicion": "FGR_FRMA_GIRO = V_FORMA_GIRO AND FGR_ORDEN_FCHA = FPG_ORDEN_FCHA AND FGR_TPO_SNSTRO = V_TIPO_SIN AND FPG_ESTDO = 'V'",
+        "tablas": ["FORMAS_GIRO"],
+        "fuente": "L890-L898"
+      },
+      {
+        "descripcion": "Si la póliza ya tiene cierre en la fecha de pago encontrada, se toma la siguiente fecha vigente posterior a esa fecha.",
+        "condicion": "COUNT en POLIZAS_CIERRES con TRUNC(FECHA_CIERRE) = V_FECHA_PAGO AND NUMERO_POLIZA = P_POLIZA AND ESTADO_CIERRE_POLIZA = 'C' es mayor que 0",
+        "tablas": ["POLIZAS_CIERRES", "FORMAS_GIRO"],
+        "fuente": "L900-L926"
+      },
+      {
+        "descripcion": "El periodo de salida se calcula como mes y año (MMYYYY) de la fecha de pago devuelta.",
+        "condicion": "Siempre que se devuelve una fecha de pago",
+        "tablas": [],
+        "fuente": "L919-L929"
+      },
+      {
+        "descripcion": "Cualquier falla en la consulta de fechas de pago se rechaza con el error -20807. Esto incluye el -20808 lanzado dentro del mismo bloque, que queda reemplazado por -20807.",
+        "condicion": "Excepción dentro del bloque de consulta de fechas de pago y cierres",
+        "tablas": ["FORMAS_GIRO", "POLIZAS_CIERRES"],
+        "fuente": "L921-L935"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_SINIESTROS.FUN_FECHA_PAGO#2",
+    "descripcion": "Función que, dado un siniestro y los datos de la póliza, devuelve la próxima fecha de pago vigente según la forma de giro de la póliza y el tipo de siniestro, y entrega el periodo (MMYYYY). Si la póliza tiene cierre en la fecha encontrada en POLIZAS_CIERRES, toma la siguiente fecha vigente.",
+    "efecto_en_forma": "Devuelve la fecha de pago y el periodo, o rechaza la operación con los errores -20809, -20808, -20811 o -20807.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La forma de giro se toma de la póliza; si no se puede consultar, se rechaza con el error -20809.",
+        "condicion": "FUN_FORMA_GIRO_PLZA(P_POLIZA, P_CLASE, P_RAMO) falla con cualquier excepción",
+        "tablas": [],
+        "fuente": "L958-L966"
+      },
+      {
+        "descripcion": "Si la forma de giro es de tipo 'A' (ambos) se usa ese tipo; en otro caso el tipo de siniestro se obtiene del número de siniestro, y si no se puede consultar se rechaza con el error -20808.",
+        "condicion": "FUN_TPO_SNSTRO(V_FORMA_GIRO) <> 'A'",
+        "tablas": ["FORMAS_GIRO"],
+        "fuente": "L968-L982"
+      },
+      {
+        "descripcion": "Si la forma de giro no tiene fecha parametrizada para nuevos y vigentes según el tipo de siniestro, se rechaza con el error -20811.",
+        "condicion": "FUN_TPO_SNSTRO(V_FORMA_GIRO) <> 'A' AND PKG_SINIESTROS.FUN_VALIDA_ORDEN_TIPO(V_FORMA_GIRO) = 'N'",
+        "tablas": [],
+        "fuente": "L983-L987"
+      },
+      {
+        "descripcion": "Si la forma de giro no está parametrizada en ninguna fecha de pago, se rechaza con el error -20811.",
+        "condicion": "PKG_SINIESTROS.FUN_VALIDA_ORDEN(V_FORMA_GIRO) = 'N'",
+        "tablas": [],
+        "fuente": "L991-L994"
+      },
+      {
+        "descripcion": "La fecha de pago es la menor fecha vigente (FPG_ESTDO = 'V') de FCHAS_PGO asociada a la forma de giro y al tipo de siniestro.",
+        "condicion": "FGR_FRMA_GIRO = V_FORMA_GIRO AND FGR_ORDEN_FCHA = FPG_ORDEN_FCHA AND FGR_TPO_SNSTRO = V_TIPO_SIN AND FPG_ESTDO = 'V'",
+        "tablas": ["FORMAS_GIRO"],
+        "fuente": "L996-L1004"
+      },
+      {
+        "descripcion": "Si la póliza ya tiene cierre en la fecha de pago encontrada, se toma la siguiente fecha vigente posterior a esa fecha.",
+        "condicion": "COUNT en POLIZAS_CIERRES con TRUNC(FECHA_CIERRE) = V_FECHA_PAGO AND NUMERO_POLIZA = P_POLIZA AND ESTADO_CIERRE_POLIZA = 'C' es mayor que 0",
+        "tablas": ["POLIZAS_CIERRES", "FORMAS_GIRO"],
+        "fuente": "L1006-L1032"
+      },
+      {
+        "descripcion": "El periodo de salida se calcula como mes y año (MMYYYY) de la fecha de pago devuelta.",
+        "condicion": "Siempre que se devuelve una fecha de pago",
+        "tablas": [],
+        "fuente": "L1025-L1035"
+      },
+      {
+        "descripcion": "Cualquier falla en la consulta de fechas de pago se rechaza con el error -20809. Esto incluye el -20807 lanzado dentro del mismo bloque, que queda reemplazado por -20809.",
+        "condicion": "Excepción dentro del bloque de consulta de fechas de pago y cierres",
+        "tablas": ["FORMAS_GIRO", "POLIZAS_CIERRES"],
+        "fuente": "L1027-L1042"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PK_TERCEROS.CLIENTE_RESTRINGIDO#1",
+    "descripcion": "Procedimiento que consulta mediante PKG_WS_TERCEROS.PRC_CONSULTABLES_WRAPPER si un tercero (tipo y número de documento) es cliente restringido. Devuelve un estado en P_ESTA, un mensaje de motivo y, cuando hay bloqueo y P_INSERTAR = 'S', registra la consulta en AUDITORIA_RESTRING.",
+    "efecto_en_forma": "Devuelve el estado de restricción ('1', '2' o '5') con su mensaje, o rechaza la operación con los errores -20501, -20502, -20503 o -20507.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La consulta se hace con valores fijos: sistema origen 9050, tipo de movimiento 5, no bancaseguros ('N'), info3 'S' y el usuario de la sesión. El estado de salida arranca en '0'.",
+        "condicion": "Siempre al iniciar el procedimiento",
+        "tablas": [],
+        "fuente": "L832-L841"
+      },
+      {
+        "descripcion": "Si el servicio de consulta responde con error, se rechaza con el error -20502; cualquier otro fallo se rechaza con -20501.",
+        "condicion": "NVL(op_inf_respuesta_w.p_sqlerr, 0) <> 0, o cualquier otra excepción en la consulta",
+        "tablas": [],
+        "fuente": "L843-L918"
+      },
+      {
+        "descripcion": "Fuera del módulo 'RSTDOS', un resultado de bloqueo deja el estado en '2' (no bloquea la operación) y arma el mensaje con la descripción, el documento y el mensaje al usuario.",
+        "condicion": "NVL(P_MODULO,'NULL') <> 'RSTDOS' AND op_inf_respuesta_w.codigo IN (1,2)",
+        "tablas": [],
+        "fuente": "L851-L862"
+      },
+      {
+        "descripcion": "En el módulo 'RSTDOS' (forma de resultados), un resultado de bloqueo deja el estado en '1' y arma el mensaje con la descripción, el documento y el mensaje al usuario.",
+        "condicion": "NVL(P_MODULO,'NULL') = 'RSTDOS' AND op_inf_respuesta_w.codigo IN (1,2)",
+        "tablas": [],
+        "fuente": "L883-L887"
+      },
+      {
+        "descripcion": "Cuando hay bloqueo y se pidió insertar, registra en AUDITORIA_RESTRING el documento, tipo de documento, código de decisión, la operación (por defecto 'P'), el usuario y la fecha.",
+        "condicion": "op_inf_respuesta_w.codigo IN (1,2) AND P_INSERTAR = 'S'",
+        "tablas": ["AUDITORIA_RESTRING"],
+        "fuente": "L863-L901"
+      },
+      {
+        "descripcion": "Si la inserción en la auditoría falla o no inserta filas, se rechaza con el error -20507 (el -20503 queda reemplazado por -20507 en el mismo bloque).",
+        "condicion": "SQL%NOTFOUND tras el INSERT en AUDITORIA_RESTRING, o cualquier excepción en el INSERT",
+        "tablas": ["AUDITORIA_RESTRING"],
+        "fuente": "L865-L900"
+      },
+      {
+        "descripcion": "Un resultado de no bloqueo con advertencia deja el estado en '2' con el mensaje informativo, sin registrar auditoría.",
+        "condicion": "op_inf_respuesta_w.codigo IN (3)",
+        "tablas": [],
+        "fuente": "L876-L904"
+      },
+      {
+        "descripcion": "Cualquier otro resultado (sin restricción) deja el estado en '5' y el mensaje vacío.",
+        "condicion": "op_inf_respuesta_w.codigo NOT IN (1,2,3)",
+        "tablas": [],
+        "fuente": "L879-L908"
+      },
+      {
+        "descripcion": "El tipo de restricción de salida se fija siempre en 0 cuando la consulta termina sin error.",
+        "condicion": "Consulta finalizada sin excepción",
+        "tablas": [],
+        "fuente": "L912-L912"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PK_TERCEROS.F_NOMBRES#1",
+    "descripcion": "Función que devuelve el nombre de un tercero a partir de su número y tipo de documento, usando Pkg_Api.Prc_Retorna_Nombres. Para terceros jurídicos devuelve el nombre (razón social); para los demás devuelve primer apellido, segundo apellido, primer nombre y segundo nombre separados por espacio. También deja el detalle de nombres en la variable de paquete Gt_Nombres.",
+    "efecto_en_forma": "Devuelve el nombre del tercero, o rechaza la operación con el error -20700 si falla la consulta.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si el tipo de documento es 'ww', el número recibido se usa como secuencia del tercero; en otro caso se busca por número y tipo de documento.",
+        "condicion": "p_Tipo_Documento = 'ww'",
+        "tablas": [],
+        "fuente": "L395-L400"
+      },
+      {
+        "descripcion": "Los terceros de tipo 'JURIDICOS' devuelven el nombre tal como viene; los demás devuelven apellidos y nombres sin espacios sobrantes, en el orden primer apellido, segundo apellido, primer nombre, segundo nombre.",
+        "condicion": "V_Nombre.p_tipo_tercero = 'JURIDICOS'",
+        "tablas": [],
+        "fuente": "L402-L408"
+      },
+      {
+        "descripcion": "Guarda el resultado de la consulta de nombres en la variable de paquete Gt_Nombres.",
+        "condicion": "Siempre que la consulta termina sin error",
+        "tablas": [],
+        "fuente": "L409-L409"
+      },
+      {
+        "descripcion": "Cualquier falla se rechaza con el error -20700 'error consultando los nombres del tercero'.",
+        "condicion": "Cualquier excepción",
+        "tablas": [],
+        "fuente": "L412-L414"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PK_TERCEROS.PRC_VALIDAR_DIRECCION#1",
+    "descripcion": "Procedimiento que normaliza una dirección escrita por el usuario (mayúsculas, abreviaturas y caracteres especiales), la valida con PKG_VALIDACIONES_TER.PRC_VALIDAR_DIRECCION y la estandariza con PK_TERCEROS.F_ESTANDARIZACION_DIRECCIONES. Devuelve la dirección estándar, un mensaje y un código de salida.",
+    "efecto_en_forma": "Devuelve por parámetros de salida la dirección estándar, o un mensaje y código -20500/-20501 si la dirección urbana no cumple la estandarización; no lanza error.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La dirección se pasa a mayúsculas y se reemplazan expresiones por abreviaturas (por ejemplo APARTAMENTO por AP, CARRERA por CR, OFICINA por OF, LOCAL por LC); las expresiones de número ('NO', 'NUM', 'NUMERO', 'NRO') se reemplazan por un espacio.",
+        "condicion": "Siempre, antes de validar la dirección",
+        "tablas": [],
+        "fuente": "L1213-L1291"
+      },
+      {
+        "descripcion": "Los caracteres que no son letras mayúsculas ni dígitos se reemplazan por espacios.",
+        "condicion": "ASCII del carácter < 48, entre 58 y 64, o > 90",
+        "tablas": [],
+        "fuente": "L1293-L1306"
+      },
+      {
+        "descripcion": "La dirección transformada se valida con PKG_VALIDACIONES_TER.PRC_VALIDAR_DIRECCION, que entrega la dirección estándar, el código y el mensaje de salida.",
+        "condicion": "Siempre, después de la normalización",
+        "tablas": [],
+        "fuente": "L1313-L1313"
+      },
+      {
+        "descripcion": "Si la dirección estandarizada empieza por CR, CL, TV o DG y no es urbana, se anula la dirección estándar y se devuelve el mensaje 'Dirección Urbana No Cumple Estandarización' con el código -20500; si es urbana, se devuelve como dirección estándar y se limpia el mensaje.",
+        "condicion": "Direccion_Estandarizada LIKE 'CR %' OR 'CL %' OR 'TV %' OR 'DG %'; Es_Urbana = 0 para el rechazo",
+        "tablas": [],
+        "fuente": "L1315-L1329"
+      },
+      {
+        "descripcion": "Si la dirección estandarizada empieza por 'C ' (vía sin tipo completo), se anula la dirección estándar y se devuelve el mensaje 'Dirección Urbana No Cumple Estandarización' con el código -20501.",
+        "condicion": "Direccion_Estandarizada LIKE 'C %'",
+        "tablas": [],
+        "fuente": "L1330-L1334"
+      }
+    ]
+  }
+]

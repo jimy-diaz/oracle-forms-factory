@@ -1,0 +1,54 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la sección 3 en `output\parts\sec_3.sql`. No la compilé ni la probé: no hay conexión a la base. La releí y los 15 procedimientos del brief están definidos y cerrados con su `END`.
+
+Dejé tres puntos abiertos para que alguien los confirme:
+- **`T_TOMADOR` no está declarado en ningún archivo.** Ni `sec_1.sql`, ni el `.pks`, ni los briefs lo definen, y yo no podía tocar `sec_1`. `PRC_OBTENER_NOMBRE_INMOBILIARIA` usa los campos `TIPO_IDENTIFICACION` y `NUMERO_IDENTIFICACION`, que supuse. La sección 2 o el ensamblador deben declarar ese tipo con esos campos, o hay que ajustar el procedimiento. Hay un `-- PENDIENTE:` en el código.
+- **No se filtra por arrendatarios "vigentes".** `PRC_VALIDAR_ARRENDATARIOS` cuenta por `ARR_SES_NMRO = solicitud`, pero el brief no dice qué valor de `ARR_ESTDO` marca a uno vigente. Lo dejé como `-- PENDIENTE:`.
+- **Con el interruptor en `'N'`, el descuento queda sin recortar.** En el contexto, `DESCUENTO` guarda el descuento sin filtrar por concepto, porque VPM y MPV lo usan para la liquidación. En `PRC_CALCULAR_CAMPOS_SOLICITUD` solo cuenta el descuento si el concepto es DES. Con `'S'`, que es el valor actual, no cambia nada.
+
+Otras decisiones que tomé:
+- `PRC_CALCULAR_CAMPOS_SOLICITUD` deja `VLOR_FCTRA_NUEVO` en NULL cuando no hay que ponerlo en 0. NULL significa conservar el valor actual, y la sección 5 debe usar `NVL` en el `UPDATE`.
+- `PRC_REASIGNAR_ANALISTA` usa `WHEN OTHERS` con log, no `NULL`, porque RN-NEW-77 exige que un fallo no bloquee la novedad. `PRC_OBTENER_NOMBRE_INMOBILIARIA` también usa `WHEN OTHERS`, porque RN-NEW-76 pide 9999 ante cualquier excepción, incluida ORA-01456.
+- En `PRC_OBTENER_NOMBRE_INMOBILIARIA`, los mensajes de 1029, éxito y 9999 reemplazan los del catálogo de la sección 1, porque las reglas RN-NEW-75 y RN-NEW-76 los fijan.

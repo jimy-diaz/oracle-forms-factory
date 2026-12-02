@@ -1,0 +1,6 @@
+-- fuente: ORGSNVDDES_CLEAN.fmt L938-L943 | WHEN-VALIDATE-ITEM (DRC.ESTRATO_INMBLE)
+IF :DRC.ESTRATO_INMBLE IS NOT NULL THEN
+  IF :DRC.ESTRATO_INMBLE NOT IN (1,2,3,4,5,6,7) THEN
+	  MOSTRAR_MENSAJE('El código del estrato no está dentro de los valores definidos','E',TRUE);
+  END IF;
+END IF;

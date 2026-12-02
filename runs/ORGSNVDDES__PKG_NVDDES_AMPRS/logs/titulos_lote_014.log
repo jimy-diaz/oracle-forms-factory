@@ -1,0 +1,8 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `lote_014.out.json` con los 40 títulos, uno por cada clave de OBJ-321 a OBJ-360. No validé el largo ni los repetidos con código. Revisé a ojo que cada título fuera distinto y que ninguno pasara de 90 caracteres.

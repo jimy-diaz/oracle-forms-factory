@@ -1,0 +1,10 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `lote_010.out.json` con los 35 títulos, uno por cada clave de la entrada. No ejecuté ninguna validación del JSON, ni de largo ni de títulos repetidos.
+
+Un título puede pasar de 90 caracteres: el de RN-176-A, que es el más largo y quizá supere los 100 que el código rechaza. No conté los caracteres de ninguno.

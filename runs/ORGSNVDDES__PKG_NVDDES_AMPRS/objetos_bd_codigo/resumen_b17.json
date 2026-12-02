@@ -1,0 +1,266 @@
+[
+  {
+    "objeto": "ROUTINE:INSERTA_RECHAZO#1",
+    "descripcion": "Inserta en NVDDES_RCHZDAS un registro de novedad rechazada con certificado, póliza, clase de póliza, código de rechazo, número y contenido del registro, solicitud, usuario y la fecha actual. Siempre graba el ramo '12', sin usar el parámetro RAMO.",
+    "efecto_en_forma": "Deja el rechazo registrado; si el insert falla por un motivo distinto a duplicado, devuelve el texto del error en MENSAJE sin abortar.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "El rechazo se guarda siempre con el ramo fijo '12' en nrz_ram_cdgo, ignorando el ramo recibido.",
+        "condicion": "Siempre",
+        "tablas": ["NVDDES_RCHZDAS"],
+        "fuente": "L21-L26"
+      },
+      {
+        "descripcion": "Si el rechazo ya existe (clave duplicada) se ignora sin error ni mensaje.",
+        "condicion": "DUP_VAL_ON_INDEX",
+        "tablas": ["NVDDES_RCHZDAS"],
+        "fuente": "L27-L29"
+      },
+      {
+        "descripcion": "Ante cualquier otro error al insertar, no lanza excepción: devuelve en MENSAJE 'Error insercion tabla de novedades' seguido del error.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["NVDDES_RCHZDAS"],
+        "fuente": "L30-L31"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:NOVEDAD_JURIDICO_AMPARO#1",
+    "descripcion": "Función que devuelve 1 o 0 para una solicitud y un amparo. Busca en DDAS_VGNTES_ARRNDMNTOS una demanda en estado '01' cuya fecha de mora coincide con la de AMPROS_SNSTROS para el amparo. Si no hay ninguna, consulta AVSOS_SNSTROS para obtener sucursal y siniestro, y decide con PKG_GENERAL_PROCESOS.FUN_PROCESOS_SN.",
+    "efecto_en_forma": "Sin efecto visible para el usuario; solo devuelve un indicador (1 o 0) que usa quien la invoca.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si existe una demanda vigente en estado '01' con fecha de mora igual a la del amparo de siniestro, devuelve 1.",
+        "condicion": "DVA_NMRO_SLCTUD = NMRO_SOLICITUD AND DVA_FCHA_MRA = AMS_FCHA_MRA AND AMS_CDGO_AMPRO = AMPARO AND DVA_ESTDO = '01'",
+        "tablas": ["DDAS_VGNTES_ARRNDMNTOS"],
+        "fuente": "L20-L27"
+      },
+      {
+        "descripcion": "Si no hay demanda que cumpla, intenta obtener sucursal y siniestro del aviso de siniestro de la solicitud; si la consulta falla, deja la sucursal en nulo.",
+        "condicion": "C_SNSTROS%NOTFOUND AND C_SNSTROS%ROWCOUNT = 0",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L39-L51"
+      },
+      {
+        "descripcion": "Cuando no hay demanda, devuelve 0 si PKG_GENERAL_PROCESOS.FUN_PROCESOS_SN responde 'N' y 1 en cualquier otro caso.",
+        "condicion": "PKG_GENERAL_PROCESOS.FUN_PROCESOS_SN(V_SUCURSAL, NMRO_SOLICITUD, V_FECHA_MORA, V_SINIESTRO) = 'N'",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L53-L61"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_DETALLE_OPERACION.CREAR_DATOS_CONTRATO#1",
+    "descripcion": "Crea o actualiza en DATOS_CONTRATOS los datos del contrato de una solicitud. Si el concepto es '01' (canon) inserta el contrato con fecha de ingreso, canon inicial, periodos de 12 y datos reales 'S'. Para otros conceptos actualiza CUOTA_INICIAL. Luego llama a METODO_AUMENTOS_CONTRATO. El tratamiento de aumentos e IVA depende de si el destino es 'C'.",
+    "efecto_en_forma": "Rechaza la operación con el error -20501 'Error en el ingreso de datos del contrato' si cualquier paso falla.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Para destino 'C' el porcentaje de aumento es 100 cuando llega nulo o en cero; en caso contrario se usa el recibido.",
+        "condicion": "P_DESTINO = 'C' AND NVL(P_PORCENTAJE, 0) = 0",
+        "tablas": ["DATOS_CONTRATOS"],
+        "fuente": "L5694-L5700"
+      },
+      {
+        "descripcion": "Para destino 'C' y concepto '01' inserta el contrato con el tipo de aumento, el porcentaje y el indicador de IVA comercial recibidos; el canon inicial es el valor de ingreso (0 si no existe), la cuota inicial es 0, periodo inicial y de prórroga son 12 y DATOS_REALES es 'S'. Luego llama a METODO_AUMENTOS_CONTRATO.",
+        "condicion": "P_DESTINO = 'C' AND P_CONCEPTO = '01'",
+        "tablas": ["DATOS_CONTRATOS"],
+        "fuente": "L5702-L5757"
+      },
+      {
+        "descripcion": "Para destino 'C' y concepto distinto de '01' actualiza CUOTA_INICIAL con el valor de ingreso de la cuota (0 si no existe) y llama a METODO_AUMENTOS_CONTRATO.",
+        "condicion": "P_DESTINO = 'C' AND P_CONCEPTO <> '01'",
+        "tablas": ["DATOS_CONTRATOS"],
+        "fuente": "L5758-L5766"
+      },
+      {
+        "descripcion": "Para destino distinto de 'C' y concepto '01' inserta el contrato con tipo de aumento 1, porcentaje 100, INCLUYE_IVA_COMERCIAL 'N', cuota inicial 0 y DATOS_REALES 'S'. Luego llama a METODO_AUMENTOS_CONTRATO.",
+        "condicion": "P_DESTINO <> 'C' AND P_CONCEPTO = '01'",
+        "tablas": ["DATOS_CONTRATOS"],
+        "fuente": "L5770-L5827"
+      },
+      {
+        "descripcion": "Para destino distinto de 'C' y concepto distinto de '01' actualiza CUOTA_INICIAL con el valor de ingreso de la cuota y llama a METODO_AUMENTOS_CONTRATO.",
+        "condicion": "P_DESTINO <> 'C' AND P_CONCEPTO <> '01'",
+        "tablas": ["DATOS_CONTRATOS"],
+        "fuente": "L5829-L5836"
+      },
+      {
+        "descripcion": "Cualquier error se convierte en el error -20501 'Error en el ingreso de datos del contrato' con el detalle original.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["DATOS_CONTRATOS"],
+        "fuente": "L5841-L5846"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_DETALLE_OPERACION.PRC_REINGRESO_SEGURO#1",
+    "descripcion": "Reingresa al seguro una solicitud retirada. Para el amparo indicado, o para todos los del ramo si el amparo es '01', toma los últimos valores recibidos de RSGOS_RCBOS_AVLOR, valida la operación, registra la novedad de reingreso con PKG_OPERACION.PRC_NOVEDADES y copia las novedades. Después reactiva la cobertura de pago de siniestros, levanta la suspensión y confirma la transacción.",
+    "efecto_en_forma": "Rechaza el reingreso con errores -20501, -20503, -20504 o -20233 si falla una validación, y hace COMMIT cuando termina sin mensaje de error.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La fecha de la novedad de reingreso se obtiene con FUN_TRAER_FECHA; si devuelve mensaje se rechaza con -20501.",
+        "condicion": "MENSAJE IS NOT NULL tras FUN_TRAER_FECHA",
+        "tablas": [],
+        "fuente": "L1490-L1497"
+      },
+      {
+        "descripcion": "Si el amparo recibido es '01' se reingresan todos los amparos del ramo; si no, solo el indicado.",
+        "condicion": "P_AMPARO = '01'",
+        "tablas": ["AMPROS_PRDCTO"],
+        "fuente": "L1499-L1510"
+      },
+      {
+        "descripcion": "Los valores a reingresar son los más recientes (por fecha de modificación) de RSGOS_RCBOS_AVLOR para cada concepto del amparo; se excluyen los amparos '02' y '03'.",
+        "condicion": "RAV_CDGO_AMPRO NOT IN ('02', '03') AND trunc(RAV_FCHA_MDFCCION) = máxima fecha de modificación",
+        "tablas": ["RSGOS_RCBOS_AVLOR"],
+        "fuente": "L1447-L1466"
+      },
+      {
+        "descripcion": "Antes de cada reingreso se busca la tasa del riesgo retirado; si devuelve mensaje se rechaza con -20501.",
+        "condicion": "PRC_BUSCAR_TASA_REINGRESO devuelve MENSAJE IS NOT NULL",
+        "tablas": [],
+        "fuente": "L1521-L1538"
+      },
+      {
+        "descripcion": "Con el primer concepto de cada amparo se valida el seguro con PRC_VALIDAR_SEGURO y la regla manual con PKG_OPERACION.PRC_VALIDA_MANUAL.",
+        "condicion": "ENTRO = 0",
+        "tablas": [],
+        "fuente": "L1541-L1572"
+      },
+      {
+        "descripcion": "Si la validación devuelve un código de rechazo, se busca en RCHZOS_NVDDES; si no existe se lanza -20503, y si el tipo es 'E' (error) se lanza -20504 'No se puede realizar el reingreso al seguro' con su descripción.",
+        "condicion": "RECHAZO IS NOT NULL AND TIPO = 'E'",
+        "tablas": ["RCHZOS_NVDDES"],
+        "fuente": "L1574-L1594"
+      },
+      {
+        "descripcion": "Registra la novedad de reingreso de cada concepto con PKG_OPERACION.PRC_NOVEDADES (valor anterior 0 y valor tomado del último recibo) y copia las novedades con PRC_COPIAR_NOVEDADES; si alguna devuelve mensaje se rechaza con -20501.",
+        "condicion": "MENSAJE IS NOT NULL tras PRC_NOVEDADES o PRC_COPIAR_NOVEDADES",
+        "tablas": ["RSGOS_RCBOS_AVLOR"],
+        "fuente": "L1596-L1636"
+      },
+      {
+        "descripcion": "Registra una auditoría 'Reingreso al seguro' del campo RIVN_VLOR_DFRNCIA solo para el primer concepto de cada amparo.",
+        "condicion": "ENTRO = 0",
+        "tablas": [],
+        "fuente": "L1638-L1658"
+      },
+      {
+        "descripcion": "Si se reingresa el amparo '01' se reingresa también el contrato con PRC_REINGRESA_CONTRATO.",
+        "condicion": "R_AMP.APR_CDGO_AMPRO = '01'",
+        "tablas": ["AMPROS_PRDCTO"],
+        "fuente": "L1665-L1667"
+      },
+      {
+        "descripcion": "Reactiva el pago de siniestros de las coberturas con PKG_LIQUIDACION_ORDEN_PAGO.PRC_ACTIVA_COBERTURA; conserva el error -20233 y convierte cualquier otro error en -20501 'Error en ativar la cobertura'.",
+        "condicion": "WHEN OTHERS AND SQLCODE = -20233",
+        "tablas": [],
+        "fuente": "L1697-L1713"
+      },
+      {
+        "descripcion": "Levanta la suspensión de la solicitud con FUN_LEVANTA_SUSPENSION y confirma la transacción con COMMIT si no hay mensaje de error.",
+        "condicion": "MENSAJE IS NULL",
+        "tablas": [],
+        "fuente": "L1717-L1721"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_INTERFACE_TRONADOR.PRC_VALOR_PRIMA#1",
+    "descripcion": "Calcula el valor de la prima y el valor asegurado de un amparo y concepto que se tarifican en Tronador. Valida el amparo (AMPROS_PRDCTO) y el concepto (VLRES_PRDCTO) y toma como referencia el canon de RSGOS_VGNTES_AVLOR. Para el concepto '26' (hogar) y el '31' (asistencia) obtiene la prima con las funciones o procedimientos de Tronador.",
+    "efecto_en_forma": "Devuelve P_VALOR_PRIMA y P_VALOR_ASEGURADO, o rechaza con los errores -20501 o -20502 si el amparo, el concepto, la dirección o la prima no se pueden obtener.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "El amparo debe existir para el ramo en AMPROS_PRDCTO; de ahí se toman la marca de tarifación externa, el ramo y la sección Tronador y el subproducto. Si no existe se rechaza con -20501.",
+        "condicion": "APR_CDGO_AMPRO = P_AMPARO AND APR_RAM_CDGO = P_RAMO",
+        "tablas": ["AMPROS_PRDCTO"],
+        "fuente": "L72-L82"
+      },
+      {
+        "descripcion": "El concepto debe existir para el ramo en VLRES_PRDCTO, de donde se toma el código de cobertura. Si no existe se rechaza con -20501.",
+        "condicion": "VPR_RAM_CDGO = P_RAMO AND VPR_CDGO = P_CONCEPTO",
+        "tablas": ["VLRES_PRDCTO"],
+        "fuente": "L84-L94"
+      },
+      {
+        "descripcion": "Solo se calcula la prima si el amparo tiene tarificación externa; en caso contrario no se asigna ningún valor a las salidas.",
+        "condicion": "V_TARIFACION = 'S'",
+        "tablas": ["AMPROS_PRDCTO"],
+        "fuente": "L99-L184"
+      },
+      {
+        "descripcion": "El valor de referencia es la suma del canon (amparo '01', concepto '01') de la solicitud en RSGOS_VGNTES_AVLOR; si no hay datos es 0.",
+        "condicion": "RVL_CDGO_AMPRO = '01' AND RVL_CNCPTO_VLOR = '01'",
+        "tablas": ["RSGOS_VGNTES_AVLOR"],
+        "fuente": "L101-L112"
+      },
+      {
+        "descripcion": "Para el concepto '26' (hogar), si el canon es mayor que 0, consulta con F223HGLIB_EXISTENIT si el cliente es especial. Si no lo es usa la identificación 99999999 y obtiene prima y valor asegurado con P223HGLIB_PCC127. Si el canon no es mayor que 0, ambos valores son 0. Un error en cualquiera de las dos llamadas se rechaza con -20501 'Error obteniendo la prima de hogar'.",
+        "condicion": "P_CONCEPTO = '26' AND V_VALOR_CONCEPTO > 0",
+        "tablas": ["RSGOS_VGNTES_AVLOR"],
+        "fuente": "L115-L142"
+      },
+      {
+        "descripcion": "Para el concepto '31' (asistencia) obtiene el código Tronador de la dirección de riesgo ('R') de la solicitud en DIRECCIONES; si no existe usa la dirección 'E'. Si tampoco existe se rechaza con -20501 y ante otro error con -20502.",
+        "condicion": "P_CONCEPTO = '31' AND DI_TPO_DRCCION = 'R' (alterno 'E')",
+        "tablas": ["DIRECCIONES"],
+        "fuente": "L144-L170"
+      },
+      {
+        "descripcion": "Para el concepto '31' el valor asegurado es 0 y la prima sale de F223_PCC127; si no hay dato la prima es 0 y ante otro error se rechaza con -20502 'Error en obtener prima de asistencia'.",
+        "condicion": "P_CONCEPTO = '31'",
+        "tablas": [],
+        "fuente": "L172-L182"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:PKG_NOVEDADES_WEB_JAVA.PRC_RLZAR_AMNTO_CP#1",
+    "descripcion": "Cuando se hace una novedad de aumento sobre el canon de arrendamiento (amparo '01', concepto '01'), aumenta automáticamente el valor asegurado del amparo de cláusula penal (amparo '13', concepto '32') al doble del nuevo canon. Si la cláusula penal tiene IVA, el doble se calcula sobre el canon sin IVA. Registra el cambio con PKG_OPERACION.PRC_NOVEDADES.",
+    "efecto_en_forma": "Actualiza el valor asegurado de la cláusula penal y marca P_RLZO_AMNTO_CP en 'S'. Si no puede consultar el valor asegurado actual, devuelve un mensaje de error en P_MENSAJE y termina.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo actúa cuando la novedad es de aumentos.",
+        "condicion": "P_NOVEDAD = '04'",
+        "tablas": [],
+        "fuente": "L2858-L2858"
+      },
+      {
+        "descripcion": "Solo continúa si la solicitud tiene el concepto de cláusula penal ('32' del amparo '13') en RSGOS_VGNTES_AVLOR.",
+        "condicion": "RVL_CDGO_AMPRO = '13' AND RVL_CNCPTO_VLOR = '32'",
+        "tablas": ["RSGOS_VGNTES_AVLOR"],
+        "fuente": "L2887-L2899"
+      },
+      {
+        "descripcion": "Lee el valor asegurado actual de la cláusula penal y, si la consulta falla, devuelve en P_MENSAJE ' ERROR AL CONSULTAR VALOR ASEGURADO DEL AMPARO CLAUSULA PENAL. ' y termina.",
+        "condicion": "WHEN OTHERS en la consulta de RVL_VLOR",
+        "tablas": ["RSGOS_VGNTES_AVLOR", "VLRES_PRDCTO"],
+        "fuente": "L2901-L2917"
+      },
+      {
+        "descripcion": "Solo continúa si la solicitud tiene el concepto de canon ('01' del amparo '01').",
+        "condicion": "RVL_CDGO_AMPRO = '01' AND RVL_CNCPTO_VLOR = '01'",
+        "tablas": ["RSGOS_VGNTES_AVLOR"],
+        "fuente": "L2919-L2931"
+      },
+      {
+        "descripcion": "El aumento solo se aplica si el cambio recibido es sobre el canon y el nuevo valor es distinto del anterior.",
+        "condicion": "P_AMPARO = '01' AND P_CONCEPTO = '01' AND P_VALOR <> P_VALOR_ANT",
+        "tablas": [],
+        "fuente": "L2932-L2933"
+      },
+      {
+        "descripcion": "El nuevo valor de la cláusula penal es 2 veces el canon; si la cláusula penal tiene IVA (PKG_OPERACION.VALIDA_IVA_CLAUSULA_PENAL = 'S') se multiplica por 2 el canon sin IVA.",
+        "condicion": "V_TIENE_IVA = 'S'",
+        "tablas": [],
+        "fuente": "L2934-L2947"
+      },
+      {
+        "descripcion": "Registra la novedad de aumento sobre el amparo '13', concepto '32', con el valor anterior de la cláusula penal y el nuevo valor redondeado. Si PRC_NOVEDADES devuelve mensaje, lo copia a P_MENSAJE, y marca P_RLZO_AMNTO_CP en 'S'.",
+        "condicion": "V_VLOR != V_VLOR_ANT",
+        "tablas": [],
+        "fuente": "L2949-L2978"
+      }
+    ]
+  }
+]

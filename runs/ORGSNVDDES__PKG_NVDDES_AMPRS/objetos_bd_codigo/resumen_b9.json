@@ -1,0 +1,181 @@
+[
+  {
+    "objeto": "TRIGGER:TRG_NOV_CREAREGINOVEDAD",
+    "descripcion": "Después de insertar o borrar una fila en RSGOS_RCBOS_NVDAD, si la novedad es de retiro (REN_TPO_NVDAD = '02') invoca PKG_INTERFAZ_JURIDICO.PRC_RETIRO_SEGURO con el ítem, la fecha de la novedad y el usuario. Al insertar envía el indicador 'I' y al borrar envía 'D'.",
+    "efecto_en_forma": "Notifica al módulo jurídico el registro o la eliminación de una novedad de retiro; los errores del procedimiento invocado se propagan a quien ejecuta la operación.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Al registrar una novedad de retiro, informa el retiro del seguro a la interfaz jurídica con indicador 'I'.",
+        "condicion": "INSERTING AND :NEW.REN_TPO_NVDAD = '02'",
+        "tablas": ["RSGOS_RCBOS_NVDAD"],
+        "fuente": "L14-L22"
+      },
+      {
+        "descripcion": "Al eliminar una novedad de retiro, informa a la interfaz jurídica la reversión con indicador 'D'.",
+        "condicion": "DELETING AND :OLD.REN_TPO_NVDAD = '02'",
+        "tablas": ["RSGOS_RCBOS_NVDAD"],
+        "fuente": "L24-L32"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_RGOS_RBO_NVDAD_AUX_POL_IND",
+    "descripcion": "Después de insertar o actualizar una fila de RSGOS_RCBOS_NVDAD, y solo si la póliza (PLZAS.POL_TPOPLZA) es de tipo 'I', consulta en POLIZAS_SIMON el tipo de movimiento de la solicitud (REN_NMRO_ITEM) y lo traduce a tipo de ejecución. Con ello replica la novedad en RSGOS_RCBOS_NVDAD_AUX_POL_IND: en inserción copia la fila y en actualización registra la diferencia de valor.",
+    "efecto_en_forma": "Rechaza la operación con el error -20001 si no encuentra la póliza, no puede determinar el tipo de movimiento o falla al insertar en RSGOS_RCBOS_NVDAD_AUX_POL_IND.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La póliza debe existir en PLZAS (por número, clase y ramo); si no, se rechaza la operación.",
+        "condicion": "NO_DATA_FOUND en SELECT POL_TPOPLZA FROM PLZAS por REN_NMRO_PLZA, REN_CLSE_PLZA y REN_RAM_CDGO",
+        "tablas": ["PLZAS"],
+        "fuente": "L25-L37"
+      },
+      {
+        "descripcion": "Solo se genera información auxiliar para pólizas de tipo 'I'; para otros tipos no hace nada.",
+        "condicion": "V_TPO_PLZA = 'I'",
+        "tablas": ["PLZAS"],
+        "fuente": "L39-L255"
+      },
+      {
+        "descripcion": "Obtiene el tipo de movimiento desde POLIZAS_SIMON para la solicitud (compañía 3, sección 37, ramo 486, cargue SIMON 'C', cargue SAI nulo, fecha de cargue de hoy o nula). Si hay varias filas toma la de menor SECUENCIA. Cualquier otro error, incluida la ausencia de filas, rechaza la operación.",
+        "condicion": "P.SOLICITUD = :NEW.REN_NMRO_ITEM AND ESTADO_CARGUE_SIMON = 'C' AND ESTADO_CARGUE_SAI IS NULL",
+        "tablas": [],
+        "fuente": "L41-L83"
+      },
+      {
+        "descripcion": "Traduce el tipo de movimiento a tipo de ejecución: 4 = 'CAN', 2 = 'MDE', 5 = 'REH', 3 = 'REN'.",
+        "condicion": "V_TIP_MOV IN (4, 2, 5, 3)",
+        "tablas": [],
+        "fuente": "L85-L93"
+      },
+      {
+        "descripcion": "No registra nada auxiliar cuando el movimiento es 5 (rehabilitación).",
+        "condicion": "V_TIP_MOV != 5",
+        "tablas": [],
+        "fuente": "L95-L253"
+      },
+      {
+        "descripcion": "Al insertar una novedad, copia sus datos (fecha, amparo, ítem, certificado, póliza, clase, ramo, tipo de novedad, valor diferencia, fecha de modificación, usuario) a RSGOS_RCBOS_NVDAD_AUX_POL_IND con el tipo de movimiento y de ejecución calculados.",
+        "condicion": "INSERTING AND V_TIP_MOV != 5",
+        "tablas": ["RSGOS_RCBOS_NVDAD_AUX_POL_IND"],
+        "fuente": "L97-L133"
+      },
+      {
+        "descripcion": "Al actualizar, busca en RSGOS_RCBOS_AUX_POL_IND la fecha de modificación más reciente de una modificación ('MDE', movimiento 2) del mismo ítem y póliza; si no la obtiene la deja nula.",
+        "condicion": "UPDATING AND V_TIP_MOV != 5",
+        "tablas": ["RSGOS_RCBOS_AUX_POL_IND"],
+        "fuente": "L159-L175"
+      },
+      {
+        "descripcion": "En una cancelación sin modificación previa, actualiza REN_VLOR_DFRNCIA del registro auxiliar existente (mismo ítem, póliza, día de modificación, tipo de novedad, ejecución y amparo) con el nuevo valor.",
+        "condicion": "UPDATING AND V_TIP_EJE = 'CAN' AND V_FCHA_MOD IS NULL",
+        "tablas": ["RSGOS_RCBOS_NVDAD_AUX_POL_IND"],
+        "fuente": "L177-L185"
+      },
+      {
+        "descripcion": "En una modificación, o en una cancelación con modificación previa, inserta en RSGOS_RCBOS_NVDAD_AUX_POL_IND un registro con los datos anteriores (:OLD) y como valor la diferencia entre REN_VLOR_DFRNCIA nuevo y anterior; la fecha de modificación y el usuario son los nuevos.",
+        "condicion": "UPDATING AND (V_TIP_EJE = 'MDE' OR (V_TIP_EJE = 'CAN' AND V_FCHA_MOD IS NOT NULL))",
+        "tablas": ["RSGOS_RCBOS_NVDAD_AUX_POL_IND"],
+        "fuente": "L187-L225"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_RGOS_RBO_NVLOR_AUX_POL_IND",
+    "descripcion": "Después de insertar una fila en RSGOS_RCBOS_NVLOR, y solo si la póliza (PLZAS.POL_TPOPLZA) es de tipo 'I', consulta en POLIZAS_SIMON el tipo de movimiento de la solicitud (RNV_NMRO_ITEM) y lo traduce a tipo de ejecución. Después copia la novedad de valor a RSGOS_RCBOS_NVLOR_AUX_POL_IND.",
+    "efecto_en_forma": "Rechaza la inserción con el error -20001 si no encuentra la póliza, no puede determinar el tipo de movimiento o falla al insertar en RSGOS_RCBOS_NVLOR_AUX_POL_IND.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La póliza debe existir en PLZAS (por número, clase y ramo); si no, se rechaza la operación.",
+        "condicion": "NO_DATA_FOUND en SELECT POL_TPOPLZA FROM PLZAS por RNV_NMRO_PLZA, RNV_CLSE_PLZA y RNV_RAM_CDGO",
+        "tablas": ["PLZAS"],
+        "fuente": "L22-L34"
+      },
+      {
+        "descripcion": "Solo se genera información auxiliar para pólizas de tipo 'I'; para otros tipos no hace nada.",
+        "condicion": "V_TPO_PLZA = 'I'",
+        "tablas": ["PLZAS"],
+        "fuente": "L36-L137"
+      },
+      {
+        "descripcion": "Obtiene el tipo de movimiento desde POLIZAS_SIMON para la solicitud (compañía 3, sección 37, ramo 486, cargue SIMON 'C', cargue SAI nulo, fecha de cargue de hoy o nula). Si hay varias filas toma la de menor SECUENCIA. Cualquier otro error, incluida la ausencia de filas, rechaza la operación.",
+        "condicion": "P.SOLICITUD = :NEW.RNV_NMRO_ITEM AND ESTADO_CARGUE_SIMON = 'C' AND ESTADO_CARGUE_SAI IS NULL",
+        "tablas": [],
+        "fuente": "L40-L81"
+      },
+      {
+        "descripcion": "Traduce el tipo de movimiento a tipo de ejecución: 4 = 'CAN', 2 = 'MDE', 5 = 'REH', 3 = 'REN'.",
+        "condicion": "V_TIP_MOV IN (4, 2, 5, 3)",
+        "tablas": [],
+        "fuente": "L83-L91"
+      },
+      {
+        "descripcion": "Copia la novedad de valor (fecha, amparo, ítem, certificado, póliza, clase, ramo, concepto, valor, usuario, fecha de modificación) a RSGOS_RCBOS_NVLOR_AUX_POL_IND con el tipo de movimiento y de ejecución, salvo cuando el movimiento es 5 (rehabilitación).",
+        "condicion": "V_TIP_MOV != 5",
+        "tablas": ["RSGOS_RCBOS_NVLOR_AUX_POL_IND"],
+        "fuente": "L93-L133"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_RGOS_RBO_VLOR_AUX_POL_IND",
+    "descripcion": "Después de insertar o actualizar una fila en RSGOS_RCBO_VLOR, consulta el tipo de póliza en PLZAS. Solo cuando la póliza es de tipo 'I' y la operación es una inserción, consulta en POLIZAS_SIMON el tipo de movimiento de la solicitud (RHV_NMRO_ITEM) y copia el valor a RSGOS_RCBO_VLOR_AUX_POL_IND.",
+    "efecto_en_forma": "Rechaza la operación con el error -20001 si no encuentra la póliza, no puede determinar el tipo de movimiento o falla al insertar en RSGOS_RCBO_VLOR_AUX_POL_IND.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La póliza debe existir en PLZAS (por número, clase y ramo); si no, se rechaza la operación, también en actualizaciones.",
+        "condicion": "NO_DATA_FOUND en SELECT POL_TPOPLZA FROM PLZAS por RHV_NMRO_PLZA, RHV_CLSE_PLZA y RHV_RAM_CDGO",
+        "tablas": ["PLZAS"],
+        "fuente": "L22-L34"
+      },
+      {
+        "descripcion": "Solo se genera información auxiliar para pólizas de tipo 'I' y únicamente en inserciones; las actualizaciones no generan nada.",
+        "condicion": "V_TPO_PLZA = 'I' AND INSERTING",
+        "tablas": ["PLZAS"],
+        "fuente": "L36-L132"
+      },
+      {
+        "descripcion": "Obtiene el tipo de movimiento desde POLIZAS_SIMON para la solicitud (compañía 3, sección 37, ramo 486, cargue SIMON 'C', cargue SAI nulo, fecha de cargue de hoy o nula). Si hay varias filas toma la de menor SECUENCIA. Cualquier otro error, incluida la ausencia de filas, rechaza la operación.",
+        "condicion": "P.SOLICITUD = :NEW.RHV_NMRO_ITEM AND ESTADO_CARGUE_SIMON = 'C' AND ESTADO_CARGUE_SAI IS NULL",
+        "tablas": [],
+        "fuente": "L40-L81"
+      },
+      {
+        "descripcion": "Traduce el tipo de movimiento a tipo de ejecución: 4 = 'CAN', 2 = 'MDE', 5 = 'REH', 3 = 'REN'.",
+        "condicion": "V_TIP_MOV IN (4, 2, 5, 3)",
+        "tablas": [],
+        "fuente": "L83-L91"
+      },
+      {
+        "descripcion": "Copia el valor (certificado, ítem, concepto, ramo, amparo, póliza, clase, valor, fecha de modificación, usuario) a RSGOS_RCBO_VLOR_AUX_POL_IND con el tipo de movimiento y de ejecución, salvo cuando el movimiento es 5 (rehabilitación).",
+        "condicion": "INSERTING AND V_TIP_MOV != 5",
+        "tablas": ["RSGOS_RCBO_VLOR_AUX_POL_IND"],
+        "fuente": "L93-L129"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:RVI_UK",
+    "descripcion": "Se dispara antes de insertar en RSGOS_VGNTES, pero su cuerpo ejecuta solo NULL. La validación de riesgo asegurado duplicado (error -20501) está comentada y por eso no se aplica.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": []
+  },
+  {
+    "objeto": "TRIGGER:ADT_TASAS",
+    "descripcion": "Antes de actualizar una fila de RSGOS_VGNTES_AMPRO, si cambia la tasa del amparo (RVA_TSA_AMPRO), guarda en ADTRIA_CMBIO_TSA los valores anteriores: amparo, ítem, póliza, certificado, prima neta, valor asegurado total y tasa, junto con el usuario y la fecha del sistema.",
+    "efecto_en_forma": "Registra la auditoría del cambio de tasa y rechaza la actualización con el error -20101 si no puede insertarla.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Audita cada cambio de tasa del amparo guardando los valores anteriores (:OLD) y quién y cuándo lo hizo.",
+        "condicion": ":OLD.RVA_TSA_AMPRO != :NEW.RVA_TSA_AMPRO",
+        "tablas": ["ADTRIA_CMBIO_TSA"],
+        "fuente": "L16-L21"
+      },
+      {
+        "descripcion": "Cualquier error durante el trigger se convierte en el error -20101 'Error al insertar Auditoria de Cambio de Tasas' y cancela la actualización.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["ADTRIA_CMBIO_TSA"],
+        "fuente": "L22-L24"
+      }
+    ]
+  }
+]

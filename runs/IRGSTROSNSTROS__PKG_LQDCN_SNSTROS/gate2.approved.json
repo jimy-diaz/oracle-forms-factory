@@ -1,0 +1,7 @@
+{
+  "aprobado_por": "jidiaz",
+  "fecha_utc": "2026-11-21T03:20:43+00:00",
+  "artefacto": "design.json",
+  "sha256": "c609b90821a4d0e65941da9319b7598869791e0b95d046765096f9fa29eec451",
+  "excepciones": "Pre-check marca SNA_PRDO y SNA_FCHA_PGO en PRC_CARGAR_AVISO (la descripcion dice que NO se leen, DA-20) y SNA_PRDO en PRC_CARGAR_FECHA_PAGO (campo de contexto, el periodo sale de FUN_FCHA_PAGO). Falsos positivos de la verificacion previa; verify del codigo generado vuelve a comprobar las columnas."
+}

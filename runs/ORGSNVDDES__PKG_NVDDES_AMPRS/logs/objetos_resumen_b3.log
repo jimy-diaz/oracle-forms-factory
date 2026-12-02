@@ -1,0 +1,34 @@
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `resumen_b3.json` con los 6 triggers del lote, en el orden del brief. No lo validé con un parser JSON.
+
+Ruta: `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\objetos_bd_codigo\resumen_b3.json`
+
+Cuatro puntos del código que conviene revisar:
+- **`TRG_DDAS_ARRNDTRIOS_CRM`:** un `WHEN OTHERS THEN NULL` ignora cualquier error al registrar la migración. El trigger falla en silencio.
+- **`TRG_DEUDOR_DEUDAS`:** los códigos de error -20505 y -20506 se usan dos veces, en las ramas 'I' y 'C'.
+- **`TRG_DDAS_PLZAS_CRM`:** el movimiento de borrado hacia el CRM está comentado, así que solo limpia las tablas de migración.
+- **`TRG_INDUCCIONES_DDAS`:** ignora en silencio la clave duplicada y la solicitud no encontrada.

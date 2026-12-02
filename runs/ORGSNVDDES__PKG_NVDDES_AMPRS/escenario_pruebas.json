@@ -1,0 +1,23 @@
+{
+ "descripcion": "Escenario de camino feliz de las consultas, sobre una solicitud real del ambiente de desarrollo (10.1.2.76). Solo lectura.",
+ "entrada": {
+  "P_USUARIO": "UTPLSQL",
+  "P_CODIGO_MODULO": "2",
+  "P_SOLICITUD": 78824973,
+  "P_NOVEDAD": "01",
+  "P_AMPARO": "01"
+ },
+ "operaciones_solo_lectura": ["PRC_CONSULTAR_SOLICITUD", "PRC_CONSULTAR_VALORES_AMPARO"],
+ "datos": {
+  "fuente": "Consultas de solo lectura con oracle-sai el 2026-11-25",
+  "ramo": "12",
+  "clase_poliza": "00",
+  "poliza": 13016,
+  "estado_poliza": "V",
+  "amparos_de_la_solicitud": ["01", "08"],
+  "ingreso_riesgo": "2026-05-01",
+  "alternativas": [12517339, 12516072, 12578466],
+  "no_sirven": "Solicitudes sin fila en RSGOS_VGNTES devuelven 1304 (aviso: sin fecha de ingreso), no 0; las de certificado de periodo anterior devuelven 1235."
+ },
+ "operaciones_que_escriben_sin_escenario": "Ingresar, retirar, aumentar, reingresar, ceder, cambiar inmueble, devolver primas y reliquidar tasa escriben datos (algunas confirman por su cuenta o escriben por DB link). Siguen deshabilitadas hasta decidir un ambiente aislado."
+}

@@ -1,0 +1,3378 @@
+{
+ "ACTUALIZAR_TASA": {
+  "huella": "d1fde2b98b1ca359",
+  "titulo": "Cambia la tasa de un amparo y propaga la prima recalculada a certificados y pólizas"
+ },
+ "ACTUALIZA_PGO": {
+  "huella": "2edb180b05e7285b",
+  "titulo": "Audita cada cambio de un estudio de solicitud y recalcula si tiene deuda"
+ },
+ "ADT_TASAS": {
+  "huella": "65750d3086b38e33",
+  "titulo": "Audita el valor anterior de un amparo cuando cambia su tasa"
+ },
+ "ANULA_SINIESTRO": {
+  "huella": "3928043293b6c2d3",
+  "titulo": "Valida las condiciones para anular un siniestro y bloquea su reactivación"
+ },
+ "AUD_BRRDO": {
+  "huella": "a2ace80ebffcd595",
+  "titulo": "Bloquea el borrado del detalle de una liquidación que ya está terminada"
+ },
+ "AUT_ESTDOS": {
+  "huella": "17e9b780681e4cf9",
+  "titulo": "Audita los cambios de estado del siniestro y clasifica el caso al crearlo"
+ },
+ "BORRAR_LIQUIDACION_NEG": {
+  "huella": "594b8e91d61c156b",
+  "titulo": "Borra las liquidaciones negativas de una solicitud para una fecha de mora"
+ },
+ "BUSCAR_CERTIFICADO": {
+  "huella": "122d059186c37cbb",
+  "titulo": "Consulta el número de certificado de una póliza para el periodo actual"
+ },
+ "BUSCAR_PERIODO": {
+  "huella": "0cee74eb90f8ba0c",
+  "titulo": "Consulta el periodo actual de trabajo definido en los parámetros"
+ },
+ "B_VLRES_DDAS": {
+  "huella": "9016c4bea929ca90",
+  "titulo": "Guarda una copia de los valores de la deuda antes de modificarlos o borrarlos"
+ },
+ "CERTIFICADOS": {
+  "huella": "34648ca531ae3b6f",
+  "titulo": "Crea el certificado de una póliza que aún no lo tiene y actualiza el consecutivo de extractos"
+ },
+ "CLIENTE_RESTRINGIDO": {
+  "huella": "319b79ef39319976",
+  "titulo": "Indica si un tercero es cliente restringido a partir de su documento"
+ },
+ "CO532_TR_SINCRONIZA_SINIESTRO": {
+  "huella": "ccf28bab1268ed47",
+  "titulo": "Sincroniza con integración SAI el siniestro cuando cambian sus fechas, valores o estados"
+ },
+ "ENVIAR_CORREO": {
+  "huella": "8268af1a29cb4311",
+  "titulo": "Envía un correo HTML a uno o varios destinatarios por SMTP"
+ },
+ "FECHA_INGRESO_SEG": {
+  "huella": "db8d47cfa2ec34d9",
+  "titulo": "Calcula la fecha de ingreso de un riesgo desde sus novedades de ingreso"
+ },
+ "FECHA_RETIRO_SEG": {
+  "huella": "3dc41ea12d2b48f1",
+  "titulo": "Calcula la fecha de retiro de un riesgo que ya no está vigente"
+ },
+ "FUN_CIUDADES_AUTORIZADAS": {
+  "huella": "ebb22d7ba2076e18",
+  "titulo": "Indica si una ciudad está autorizada para una sucursal"
+ },
+ "FU_RESTA_MES30": {
+  "huella": "554a82a031db0237",
+  "titulo": "Calcula los días entre dos fechas con meses comerciales de 30 días"
+ },
+ "INMUEBLE": {
+  "huella": "0597fff295967a88",
+  "titulo": "Aplica una novedad de inmueble y actualiza la dirección de residencia de la solicitud"
+ },
+ "INSERTAR_AUDITORIA": {
+  "huella": "8e37de771acb62ae",
+  "titulo": "Registra en la auditoría un cambio con su valor anterior, nuevo y razón"
+ },
+ "INSERTAR_CERTIFICADO": {
+  "huella": "9dedd2b34c3559ab",
+  "titulo": "Genera el certificado de una póliza con su número y consecutivo de extractos"
+ },
+ "INSERTAR_REGISTRO": {
+  "huella": "05980128afbe957a",
+  "titulo": "Registra la póliza nueva y la anterior de una solicitud con fecha de mora"
+ },
+ "INSERTA_CONCEPTO_LIQUIDACION": {
+  "huella": "22a19812efb4309b",
+  "titulo": "Registra un concepto de valor en la liquidación de una solicitud y periodo"
+ },
+ "INSERTA_RECHAZO": {
+  "huella": "a692821f67145aa0",
+  "titulo": "Registra una novedad rechazada con su código de rechazo y contenido"
+ },
+ "NOVEDAD_JURIDICO_AMPARO": {
+  "huella": "5e6d414bf79d211c",
+  "titulo": "Indica si un amparo de una solicitud tiene novedad por proceso jurídico"
+ },
+ "OBJ-001": {
+  "huella": "d220160e502484c5",
+  "titulo": "Sin certificado de la póliza en el registro de pólizas se informa error y se termina"
+ },
+ "OBJ-002": {
+  "huella": "a5261742c2e31a59",
+  "titulo": "Con certificado 0 se toma el certificado cuyo periodo coincide con el periodo actual"
+ },
+ "OBJ-003": {
+  "huella": "20d33341869eb002",
+  "titulo": "El IVA se toma del parámetro más reciente; si no se halla se informa error y se termina"
+ },
+ "OBJ-004": {
+  "huella": "fa8ed17d056d037f",
+  "titulo": "Con solicitud informada se actualiza solo esa; sin ella, todas las del estudio de la póliza"
+ },
+ "OBJ-005": {
+  "huella": "b9964d71c4db5aa5",
+  "titulo": "Si el amparo vigente no existe para el riesgo se informa que no está asegurado"
+ },
+ "OBJ-006": {
+  "huella": "bf459539b15e411a",
+  "titulo": "En amparos adicionales la cuota retroactiva sale de la novedad tipo 11 del periodo"
+ },
+ "OBJ-007": {
+  "huella": "31191afb69da804d",
+  "titulo": "Si la tasa nueva es igual a la actual no se reliquida el riesgo"
+ },
+ "OBJ-008": {
+  "huella": "8de15e703cff6319",
+  "titulo": "La prima y el IVA se calculan según tasa mensual, única o anual; otro tipo se rechaza"
+ },
+ "OBJ-009": {
+  "huella": "4a3af5eb12b6cd32",
+  "titulo": "Sin errores tras el cálculo se actualizan la tasa y las primas del amparo"
+ },
+ "OBJ-010": {
+  "huella": "d654a964cc1723ff",
+  "titulo": "Cada cambio de tasa del amparo queda registrado en auditoría con valor anterior y nuevo"
+ },
+ "OBJ-011": {
+  "huella": "f15f90cd4b391ce1",
+  "titulo": "Las primas del riesgo se ajustan restando el valor anterior y sumando el nuevo"
+ },
+ "OBJ-012": {
+  "huella": "4bf55bc79a6fbb00",
+  "titulo": "Con cuota retroactiva en un amparo adicional, las primas nuevas se reparten entre las cuotas"
+ },
+ "OBJ-013": {
+  "huella": "9f3af3b37746165a",
+  "titulo": "Sin cuota retroactiva en un amparo adicional se registra una novedad 11 con la diferencia"
+ },
+ "OBJ-014": {
+  "huella": "135034800378618a",
+  "titulo": "En el amparo principal se ajustan certificado, primas e IVA de la póliza y acumulados"
+ },
+ "OBJ-015": {
+  "huella": "359f1a283a4c49cc",
+  "titulo": "Con novedad retroactiva tipo 12 en el amparo principal, las diferencias se multiplican por los meses"
+ },
+ "OBJ-016": {
+  "huella": "fecdab4835049488",
+  "titulo": "Si todo salió bien se confirma el cambio; si hubo error se revierte y se reporta la solicitud"
+ },
+ "OBJ-017": {
+  "huella": "2d2bc11ba912d4f0",
+  "titulo": "Solo se borran liquidaciones de la solicitud y fecha de mora en estado 01 con origen N"
+ },
+ "OBJ-018": {
+  "huella": "461b3be0dbf371a3",
+  "titulo": "Si no se borra ningún valor de liquidación de origen N se rechaza con error"
+ },
+ "OBJ-019": {
+  "huella": "60ea853f48499d06",
+  "titulo": "Si falla el borrado del detalle de la liquidación en estado 01 se rechaza con error"
+ },
+ "OBJ-020": {
+  "huella": "e5875b7f546e8081",
+  "titulo": "Si falla el borrado de la liquidación de la solicitud y periodo se rechaza con error"
+ },
+ "OBJ-021": {
+  "huella": "9351445ed1f7f7c3",
+  "titulo": "Si al terminar no se borró ninguna liquidación se rechaza con error"
+ },
+ "OBJ-022": {
+  "huella": "cc99b3a1730af97e",
+  "titulo": "Si el periodo actual no se obtiene, no se busca el certificado"
+ },
+ "OBJ-023": {
+  "huella": "0e431cc0f3adee35",
+  "titulo": "El certificado se toma de la póliza por número, ramo y clase; sin póliza no se asigna"
+ },
+ "OBJ-024": {
+  "huella": "d5e1c96436faa3fa",
+  "titulo": "El periodo actual es la referencia del parámetro de periodo vigente"
+ },
+ "OBJ-025": {
+  "huella": "20a86e075642d7e3",
+  "titulo": "Sin periodo actual definido en parámetros se devuelve mensaje de error"
+ },
+ "OBJ-026": {
+  "huella": "771bf8059f70b1e5",
+  "titulo": "Si la póliza no existe al consultar su certificado actual se informa error"
+ },
+ "OBJ-027": {
+  "huella": "01d0383ef04e371b",
+  "titulo": "Solo se genera un certificado nuevo si la póliza aún no tiene certificado asignado"
+ },
+ "OBJ-028": {
+  "huella": "6eeb42e3767bf726",
+  "titulo": "Con el periodo ya cerrado en una póliza vigente tipo C, el certificado nace el mes siguiente"
+ },
+ "OBJ-029": {
+  "huella": "65eb547c963885f6",
+  "titulo": "Si la póliza no existe al leer sus datos no se crea el certificado"
+ },
+ "OBJ-030": {
+  "huella": "9a6f14dc2dc379e5",
+  "titulo": "Sin numeración de extractos, o si falla su lectura, no se crea el certificado"
+ },
+ "OBJ-031": {
+  "huella": "1f28274cfc7aaf46",
+  "titulo": "El consecutivo de extractos aumenta en uno y, si falla, se informa error y se termina"
+ },
+ "OBJ-032": {
+  "huella": "844d9b0f183d1c9b",
+  "titulo": "El certificado nuevo se crea en estado 00, tipo I, con saldo, cuota y totales en cero"
+ },
+ "OBJ-033": {
+  "huella": "6b02aa60f6d05fab",
+  "titulo": "El número del certificado nuevo queda como certificado actual de la póliza"
+ },
+ "OBJ-034": {
+  "huella": "82f5dda320da8ee5",
+  "titulo": "Un tipo de identificación inexistente en tipos de documento se rechaza"
+ },
+ "OBJ-035": {
+  "huella": "32e31699028ce732",
+  "titulo": "Un cliente es restringido si está marcado como restringido y no tiene fecha de baja"
+ },
+ "OBJ-036": {
+  "huella": "4f31d29fdaccdd50",
+  "titulo": "Cualquier falla al consultar clientes restringidos se reporta con un mensaje genérico"
+ },
+ "OBJ-037": {
+  "huella": "2db055acfb1a9b49",
+  "titulo": "Cada dirección separada por punto y coma se registra como destinatario del correo"
+ },
+ "OBJ-038": {
+  "huella": "a7360c5b303fd658",
+  "titulo": "El asunto del correo se codifica para admitir caracteres especiales"
+ },
+ "OBJ-039": {
+  "huella": "1008881e4aa86d03",
+  "titulo": "El cuerpo del correo se envía como HTML en codificación UTF-8"
+ },
+ "OBJ-040": {
+  "huella": "8f33c3ed7da88f54",
+  "titulo": "La fecha de ingreso es la menor de las novedades de ingreso del riesgo"
+ },
+ "OBJ-041": {
+  "huella": "7cae3c9d4ccfdb2b",
+  "titulo": "Sin fecha en las novedades vigentes, el ingreso es la menor novedad de ingreso del riesgo"
+ },
+ "OBJ-042": {
+  "huella": "c0334f3421f63596",
+  "titulo": "Sin datos en la segunda búsqueda la fecha de ingreso es nula y otro error se rechaza"
+ },
+ "OBJ-043": {
+  "huella": "8d965439523babe0",
+  "titulo": "Un riesgo y amparo aún vigentes se consideran no retirados y no tienen fecha de retiro"
+ },
+ "OBJ-044": {
+  "huella": "0394271974b79ac2",
+  "titulo": "Un riesgo ya no vigente toma como retiro la mayor fecha de novedad de retiro"
+ },
+ "OBJ-045": {
+  "huella": "9c572e7419a7f543",
+  "titulo": "Sin novedad de retiro la fecha es nula y cualquier otro error se rechaza"
+ },
+ "OBJ-046": {
+  "huella": "f2e377706c65a77f",
+  "titulo": "Una ciudad está autorizada si tiene registro de autorización para esa sucursal"
+ },
+ "OBJ-047": {
+  "huella": "a9a0e2bac5488d19",
+  "titulo": "Sin registro, la ciudad es autorizada si hay sucursal de la compañía 40 en ella"
+ },
+ "OBJ-048": {
+  "huella": "4276e949df540f5d",
+  "titulo": "Una ciudad sin autorización ni sucursal de la compañía 40 no está autorizada"
+ },
+ "OBJ-049": {
+  "huella": "b955524cb07a92ed",
+  "titulo": "Si la fecha final es anterior a la inicial no se calculan días y se informa el error"
+ },
+ "OBJ-050": {
+  "huella": "066ca131550760fd",
+  "titulo": "Cada mes completo entre las fechas vale 30 días más los días sobrantes del mes incompleto"
+ },
+ "OBJ-051": {
+  "huella": "012487cf9f577243",
+  "titulo": "Los meses de 31 días se cuentan como 30 restando un día al final del periodo"
+ },
+ "OBJ-052": {
+  "huella": "dfd107160d9dede7",
+  "titulo": "Se resta un día en periodos de 1 a 3 meses que van del día 31 al último día 30"
+ },
+ "OBJ-053": {
+  "huella": "75b1e705f181746e",
+  "titulo": "Sin mes completo, los días son la diferencia entre fechas, con ajuste de los meses de 31"
+ },
+ "OBJ-054": {
+  "huella": "c13f9945edf60218",
+  "titulo": "Un periodo dentro de febrero se ajusta para que febrero cuente como mes de 30 días"
+ },
+ "OBJ-055": {
+  "huella": "6a476cf5b79d11a5",
+  "titulo": "Un periodo desde el 30 de diciembre hasta febrero se ajusta según el día final"
+ },
+ "OBJ-056": {
+  "huella": "b69f7ee117c9bec8",
+  "titulo": "Un periodo desde el 29 de diciembre hasta el 27 de febrero no bisiesto suma un día"
+ },
+ "OBJ-057": {
+  "huella": "021d2cc98c3d58ad",
+  "titulo": "Una solicitud sin arrendatario asociado termina sin cambios e informa el error"
+ },
+ "OBJ-058": {
+  "huella": "c7d6504dc0ac4a1a",
+  "titulo": "La dirección de residencia de la solicitud se actualiza con su división política y usuario"
+ },
+ "OBJ-059": {
+  "huella": "c6db114e194bd2c9",
+  "titulo": "El teléfono de la dirección de residencia solo se actualiza si se envía uno"
+ },
+ "OBJ-060": {
+  "huella": "cfd2fcb4195d866f",
+  "titulo": "El estrato de la dirección de residencia solo se actualiza si se envía uno"
+ },
+ "OBJ-061": {
+  "huella": "45bb2e0abaded5cc",
+  "titulo": "El área de la dirección de residencia solo se actualiza si se envía el metraje"
+ },
+ "OBJ-062": {
+  "huella": "8437baad928194c4",
+  "titulo": "Se registra la novedad de riesgo vigente y, si ya existe en el periodo, se informa y continúa"
+ },
+ "OBJ-063": {
+  "huella": "8780b4143061dcae",
+  "titulo": "Modificar datos con tarifación externa exige anexo de hogar y asistencia en la nueva ciudad"
+ },
+ "OBJ-064": {
+  "huella": "317f59018eb3e9b9",
+  "titulo": "Un error al registrar la auditoría se informa en el mensaje sin detener el proceso"
+ },
+ "OBJ-065": {
+  "huella": "e4d6bfba0b362c00",
+  "titulo": "El certificado cubre desde el primer hasta el último día del mes del periodo recibido"
+ },
+ "OBJ-066": {
+  "huella": "0e51cf8e1eaf8c25",
+  "titulo": "No se crea el certificado si la póliza no existe"
+ },
+ "OBJ-067": {
+  "huella": "dd0b2e9f004c0514",
+  "titulo": "No se crea el certificado si falta la numeración de extractos o falla su lectura"
+ },
+ "OBJ-068": {
+  "huella": "dc78f287a9d4b68e",
+  "titulo": "El consecutivo de extractos aumenta en uno y se rechaza si no hay numeración"
+ },
+ "OBJ-069": {
+  "huella": "21724abe46aa5679",
+  "titulo": "El certificado se crea con los datos de la póliza, 30 días de vigencia y valores en cero"
+ },
+ "OBJ-070": {
+  "huella": "503360d00ef4dca5",
+  "titulo": "Se rechaza la creación del certificado si el registro no se puede insertar"
+ },
+ "OBJ-071": {
+  "huella": "a3f64a3083695b29",
+  "titulo": "El nuevo certificado se asigna a la póliza y se rechaza si ninguna póliza coincide"
+ },
+ "OBJ-072": {
+  "huella": "2274d314b6a833fb",
+  "titulo": "Todo registro guarda el usuario de base de datos y la fecha del sistema como auditoría"
+ },
+ "OBJ-073": {
+  "huella": "44c511e494fa0ae4",
+  "titulo": "Cualquier error al insertar el registro se rechaza con el texto del error original"
+ },
+ "OBJ-074": {
+  "huella": "70366478223ad2a0",
+  "titulo": "Sin encabezado de liquidación para la solicitud y periodo, se crea con la fecha de pago"
+ },
+ "OBJ-075": {
+  "huella": "c30a885b1e7fbae9",
+  "titulo": "Una liquidación con otra fecha de pago pasa a tipo 03 con un encabezado nuevo o existente"
+ },
+ "OBJ-076": {
+  "huella": "9687c0c64ed40274",
+  "titulo": "La serie del detalle de liquidación es la mayor existente más uno, o uno si no hay"
+ },
+ "OBJ-077": {
+  "huella": "6f66edde3a2f9e72",
+  "titulo": "Se crea detalle de liquidación si no hay uno abierto en las fechas o si cambia el valor asegurado"
+ },
+ "OBJ-078": {
+  "huella": "bc0e640b055114f2",
+  "titulo": "Un concepto de valor de recuperación siempre genera una nueva fila de valores de liquidación"
+ },
+ "OBJ-079": {
+  "huella": "3bb7dabc07fed121",
+  "titulo": "Un concepto sin recuperación actualiza el valor de liquidación o lo inserta si no existe"
+ },
+ "OBJ-080": {
+  "huella": "954374d97ca22782",
+  "titulo": "Todo rechazo se guarda con el ramo fijo 12 sin importar el ramo recibido"
+ },
+ "OBJ-081": {
+  "huella": "a681b2b2c985873a",
+  "titulo": "Un rechazo ya registrado se ignora sin error ni mensaje"
+ },
+ "OBJ-082": {
+  "huella": "2f987c7f8db13991",
+  "titulo": "Cualquier otro fallo al registrar un rechazo se informa en el mensaje sin lanzar excepción"
+ },
+ "OBJ-083": {
+  "huella": "c7d75795675130b6",
+  "titulo": "Con demanda vigente en estado 01 y misma fecha de mora del amparo, el siniestro cuenta como jurídico"
+ },
+ "OBJ-084": {
+  "huella": "f60ffa99d4f6aa68",
+  "titulo": "Sin demanda coincidente, la sucursal y el siniestro se toman del aviso de siniestro de la solicitud"
+ },
+ "OBJ-085": {
+  "huella": "c5332c86339dcd7e",
+  "titulo": "Sin demanda, la novedad jurídica es 0 si el proceso responde N y 1 en los demás casos"
+ },
+ "OBJ-086": {
+  "huella": "c069dd86250d6964",
+  "titulo": "En contratos de destino comercial, un porcentaje de aumento nulo o en cero se toma como 100"
+ },
+ "OBJ-087": {
+  "huella": "15d6a711929f430a",
+  "titulo": "Con destino comercial y concepto 01 se crea el contrato con los datos de aumento e ingreso recibidos"
+ },
+ "OBJ-088": {
+  "huella": "d4d552c397fd5779",
+  "titulo": "Con destino comercial y otro concepto distinto de 01 solo se actualiza la cuota inicial del contrato"
+ },
+ "OBJ-089": {
+  "huella": "88138ee16b944e91",
+  "titulo": "Con destino no comercial y concepto 01 se crea el contrato con aumento tipo 1 y porcentaje 100"
+ },
+ "OBJ-090": {
+  "huella": "f1afc2881d569dd4",
+  "titulo": "Con destino no comercial y otro concepto distinto de 01 se actualiza la cuota inicial del contrato"
+ },
+ "OBJ-091": {
+  "huella": "40c9fd6c8518f247",
+  "titulo": "Un error al ingresar los datos del contrato se informa como error 20501 con el detalle original"
+ },
+ "OBJ-092": {
+  "huella": "952ef4b2f9d44401",
+  "titulo": "La fecha de la novedad de reingreso se calcula y, si hay mensaje, el reingreso se rechaza"
+ },
+ "OBJ-093": {
+  "huella": "6bd1fbca54948b1d",
+  "titulo": "Con amparo 01 se reingresan todos los amparos del ramo, de lo contrario solo el indicado"
+ },
+ "OBJ-094": {
+  "huella": "f02ed968b6257675",
+  "titulo": "El reingreso usa los valores más recientes de cada concepto del amparo, sin los amparos 02 y 03"
+ },
+ "OBJ-095": {
+  "huella": "fc66296309b252fd",
+  "titulo": "Antes de reingresar se busca la tasa del riesgo retirado y un mensaje rechaza la operación"
+ },
+ "OBJ-096": {
+  "huella": "14686b563da8fc39",
+  "titulo": "Con el primer concepto de cada amparo se valida el seguro y la regla manual de la operación"
+ },
+ "OBJ-097": {
+  "huella": "74450f19caf26e03",
+  "titulo": "Un rechazo de tipo error en la validación impide el reingreso al seguro"
+ },
+ "OBJ-098": {
+  "huella": "b1f06e026735cc7f",
+  "titulo": "Cada concepto reingresado se registra como novedad y se copia, y un mensaje rechaza el reingreso"
+ },
+ "OBJ-099": {
+  "huella": "93862395b0945182",
+  "titulo": "El reingreso al seguro se audita una sola vez por amparo, con su primer concepto"
+ },
+ "OBJ-100": {
+  "huella": "a4ccf19407565b73",
+  "titulo": "Al reingresar el amparo 01 se reingresa también el contrato"
+ },
+ "OBJ-101": {
+  "huella": "5902409d2270f706",
+  "titulo": "El reingreso reactiva el pago de siniestros de las coberturas y reporta el error de activación"
+ },
+ "OBJ-102": {
+  "huella": "404aba9f46a97cc6",
+  "titulo": "Sin errores en el reingreso se levanta la suspensión de la solicitud y se confirma la transacción"
+ },
+ "OBJ-103": {
+  "huella": "363c516ca29a1bce",
+  "titulo": "El amparo debe existir para el ramo y de él se toman tarificación, ramo Tronador y subproducto"
+ },
+ "OBJ-104": {
+  "huella": "df88c77ae3a2e1d0",
+  "titulo": "El concepto debe existir para el ramo y de él se toma el código de cobertura"
+ },
+ "OBJ-105": {
+  "huella": "4a773f35536f1626",
+  "titulo": "La prima solo se calcula si el amparo tiene tarificación externa"
+ },
+ "OBJ-106": {
+  "huella": "e800ffb2c5edcf0f",
+  "titulo": "El valor de referencia de la prima es el canon vigente de la solicitud, o 0 si no hay datos"
+ },
+ "OBJ-107": {
+  "huella": "830be1cb68f2b116",
+  "titulo": "La prima de hogar solo se calcula con canon mayor que 0, usando cliente especial o genérico"
+ },
+ "OBJ-108": {
+  "huella": "f280d59bcde8b1a1",
+  "titulo": "Para asistencia, el código Tronador sale de la dirección de riesgo o, si falta, de la de envío"
+ },
+ "OBJ-109": {
+  "huella": "56b16a33cdf05b72",
+  "titulo": "La prima de asistencia sale de la tarifa externa con valor asegurado 0, o 0 si no hay dato"
+ },
+ "OBJ-110": {
+  "huella": "737dfc0c00a5126b",
+  "titulo": "El aumento de cláusula penal solo actúa cuando la novedad es de aumentos"
+ },
+ "OBJ-111": {
+  "huella": "c4f917f3b589064a",
+  "titulo": "El aumento de cláusula penal solo sigue si la solicitud tiene el concepto de cláusula penal"
+ },
+ "OBJ-112": {
+  "huella": "85c6b093799b46cf",
+  "titulo": "Si falla la consulta del valor asegurado de la cláusula penal, se informa el error y se termina"
+ },
+ "OBJ-113": {
+  "huella": "785f92f6ffa3ec6e",
+  "titulo": "El aumento de cláusula penal solo sigue si la solicitud tiene el concepto de canon"
+ },
+ "OBJ-114": {
+  "huella": "b54c03e5d323076f",
+  "titulo": "El aumento solo se aplica si cambia el valor del canon respecto al anterior"
+ },
+ "OBJ-115": {
+  "huella": "108cab1a52e4229a",
+  "titulo": "La cláusula penal nueva equivale a dos cánones, tomando el canon sin IVA si la cláusula lo tiene"
+ },
+ "OBJ-116": {
+  "huella": "6f77475a5a36eec0",
+  "titulo": "Un cambio en el valor de la cláusula penal se registra como novedad de aumento y se marca realizado"
+ },
+ "OBJ-117": {
+  "huella": "2bd755cb9d61346f",
+  "titulo": "El valor asegurado de la cláusula penal exige que el amparo se tarifique por el sistema propio"
+ },
+ "OBJ-118": {
+  "huella": "ac9dd17e0d146a6c",
+  "titulo": "El canon de referencia para la cláusula penal es la suma del canon de la solicitud, o 0 si falla"
+ },
+ "OBJ-119": {
+  "huella": "d4d86d608d0a5b38",
+  "titulo": "En inmuebles de vivienda, el valor asegurado de la cláusula penal es dos veces el canon"
+ },
+ "OBJ-120": {
+  "huella": "1f6501f950772462",
+  "titulo": "En inmuebles comerciales con IVA en el canon, la cláusula penal es dos veces el canon sin IVA"
+ },
+ "OBJ-121": {
+  "huella": "4addced28e17a457",
+  "titulo": "Con destino comercial sin IVA incluido el valor asegurado es el canon por 2"
+ },
+ "OBJ-122": {
+  "huella": "a97092f1ae7d2bf4",
+  "titulo": "Impide devolver primas de un amparo con tarificación externa aún vigente en la solicitud"
+ },
+ "OBJ-123": {
+  "huella": "1533fe49c63ddc68",
+  "titulo": "Consulta si la tarifa del amparo incluye IVA para liquidar la devolución de primas"
+ },
+ "OBJ-124": {
+  "huella": "7fca785c2f58cb08",
+  "titulo": "Obtiene el IVA vigente para la devolución y la cancela si no lo encuentra"
+ },
+ "OBJ-125": {
+  "huella": "737696797b638d47",
+  "titulo": "Calcula prima neta, IVA y total de la devolución según si la tarifa incluye IVA"
+ },
+ "OBJ-126": {
+  "huella": "e66d0766ebd00695",
+  "titulo": "Rechaza la devolución de un amparo sin vigencia si la prima neta supera lo facturado sin IVA"
+ },
+ "OBJ-127": {
+  "huella": "ee90f70781740045",
+  "titulo": "Descuenta del certificado de la póliza la prima neta, el IVA y el total devueltos"
+ },
+ "OBJ-128": {
+  "huella": "70ee5720d7c89776",
+  "titulo": "Registra la novedad de devolución de primas y, si falla, la guarda con el certificado"
+ },
+ "OBJ-129": {
+  "huella": "48a6814f015c134e",
+  "titulo": "Audita el cambio de la prima neta del certificado por una devolución de primas"
+ },
+ "OBJ-130": {
+  "huella": "ef24e8c16454c699",
+  "titulo": "Consulta si la tarifa del amparo incluye IVA y sigue el proceso si no existe"
+ },
+ "OBJ-131": {
+  "huella": "7be1314519e9fa6c",
+  "titulo": "Obtiene el IVA vigente en la devolución de la póliza y la cancela si falla"
+ },
+ "OBJ-132": {
+  "huella": "afb77422432594f9",
+  "titulo": "Calcula prima neta, IVA y total de la devolución de la póliza según la tarifa"
+ },
+ "OBJ-133": {
+  "huella": "841a1a9d7b1eb699",
+  "titulo": "Descuenta del certificado de la póliza las primas devueltas y avisa si no actualiza"
+ },
+ "OBJ-134": {
+  "huella": "98aef5417e21c51c",
+  "titulo": "Registra la novedad de devolución de la póliza con solicitud fija 1 y prima neta"
+ },
+ "OBJ-135": {
+  "huella": "eb5df1a52a4041f4",
+  "titulo": "Audita el cambio de prima neta del certificado en la devolución de la póliza"
+ },
+ "OBJ-136": {
+  "huella": "70ea1ec89434cd06",
+  "titulo": "Guarda el parámetro de IVA de la cláusula penal con usuario y fecha de creación"
+ },
+ "OBJ-137": {
+  "huella": "c0252cf94d907735",
+  "titulo": "Convierte cualquier falla al guardar el IVA de la cláusula penal en un error genérico"
+ },
+ "OBJ-138": {
+  "huella": "457bd93738988ddf",
+  "titulo": "Busca el arrendatario principal de la solicitud con su identificación"
+ },
+ "OBJ-139": {
+  "huella": "a1b98f8a101c9a14",
+  "titulo": "Obtiene tasa, descuento y cuotas del amparo y cancela si no hay tarifa"
+ },
+ "OBJ-140": {
+  "huella": "14088a96a4192f5b",
+  "titulo": "Consulta el concepto de valor y su base y cancela si el concepto no existe"
+ },
+ "OBJ-141": {
+  "huella": "2eae159e10041eae",
+  "titulo": "Trae deducible, suma al valor asegurado y tarificación externa del amparo"
+ },
+ "OBJ-142": {
+  "huella": "997e984354e0ba85",
+  "titulo": "Consulta el tipo de tasa del amparo en el riesgo vigente de la solicitud"
+ },
+ "OBJ-143": {
+  "huella": "a7c6a39a3c06276c",
+  "titulo": "Obtiene el IVA vigente más reciente para las novedades y cancela si no lo halla"
+ },
+ "OBJ-144": {
+  "huella": "28e91d5d09ee9635",
+  "titulo": "En novedades web no se aceptan aumentos ni retiros del periodo con ingreso, salvo cláusula penal"
+ },
+ "OBJ-145": {
+  "huella": "bae3c958dbfc7290",
+  "titulo": "Liquida con rutina distinta los retiros de riesgos que no son de tipo M ni U"
+ },
+ "OBJ-146": {
+  "huella": "e613040eb4751307",
+  "titulo": "Cancela la novedad al primer mensaje de error, ignorando los de restringido en algunos pasos"
+ },
+ "OBJ-147": {
+  "huella": "1c5fdb400be74fff",
+  "titulo": "No actualiza valores asegurados ni de primas en un aumento de cláusula penal"
+ },
+ "OBJ-148": {
+  "huella": "e727316fcaedea3c",
+  "titulo": "Audita el cambio de la diferencia de valor de la novedad en la primera ejecución"
+ },
+ "OBJ-149": {
+  "huella": "236829ca1221ceba",
+  "titulo": "Exige valor base en los conceptos de ingresos y reingresos"
+ },
+ "OBJ-150": {
+  "huella": "1c524d95a26814cf",
+  "titulo": "Rechaza la novedad con fecha anterior a la vigencia de la póliza, salvo retiros tipo I"
+ },
+ "OBJ-151": {
+  "huella": "a8ec474492ced2ac",
+  "titulo": "Crea un certificado nuevo del periodo si la póliza no tiene uno abierto"
+ },
+ "OBJ-152": {
+  "huella": "4c35c4967afa3326",
+  "titulo": "Obtiene el periodo del certificado o usa el vigente si no lo encuentra"
+ },
+ "OBJ-153": {
+  "huella": "71f81a0b9f675cc1",
+  "titulo": "Exige los parámetros de días de ingreso y meses de vigencia del resultado"
+ },
+ "OBJ-154": {
+  "huella": "bfd50b4e1aed99b2",
+  "titulo": "Rechaza el ingreso web si la solicitud y el amparo ya tienen un retiro"
+ },
+ "OBJ-155": {
+  "huella": "abe649e83770d123",
+  "titulo": "Rechaza el ingreso cuyo valor del concepto 01 no es válido para el amparo"
+ },
+ "OBJ-156": {
+  "huella": "e125924730b7777b",
+  "titulo": "Rechaza el ingreso de solicitudes con novedad jurídica en novedades no web"
+ },
+ "OBJ-157": {
+  "huella": "2586da79250b24f0",
+  "titulo": "Exige anexo, asistencia, destino, periodo y plazo en ingresos de amparos adicionales de hogar"
+ },
+ "OBJ-158": {
+  "huella": "4d2eb37c157ed89e",
+  "titulo": "Exige un resultado de estudio aprobado en la solicitud para aceptar la novedad"
+ },
+ "OBJ-159": {
+  "huella": "45e683ff35962288",
+  "titulo": "Rechaza el ingreso del amparo básico si venció el plazo de ingreso desde el resultado"
+ },
+ "OBJ-160": {
+  "huella": "a31545c573c66732",
+  "titulo": "Rechaza la novedad anterior a la fecha del resultado o con resultado demasiado antiguo"
+ },
+ "OBJ-161": {
+  "huella": "547b175ffbbaec52",
+  "titulo": "El concepto 02 exige canon previo y los demás conceptos rechazan un amparo ya ingresado"
+ },
+ "OBJ-162": {
+  "huella": "4fc14fb312123ca3",
+  "titulo": "El canon y la cuota no pueden superar los máximos parametrizados ni el total asegurado"
+ },
+ "OBJ-163": {
+  "huella": "83ed158d460d8018",
+  "titulo": "Una novedad se rechaza si excede los días máximos de ingreso desde el último resultado"
+ },
+ "OBJ-164": {
+  "huella": "d27aa47ce8123513",
+  "titulo": "Un valor menor al mínimo del concepto se rechaza en la validación manual"
+ },
+ "OBJ-165": {
+  "huella": "5f93866ddc3fe323",
+  "titulo": "Una solicitud con novedad jurídica se rechaza según el rol del usuario en ingresos no web"
+ },
+ "OBJ-166": {
+  "huella": "c74f2f8213d679d7",
+  "titulo": "Un amparo adicional exige amparo básico, amparo requerido y canon vigentes al ingresar"
+ },
+ "OBJ-167": {
+  "huella": "33eb5870fbb41e5e",
+  "titulo": "El valor del amparo no puede ser menor al mínimo asegurable para el rango del canon"
+ },
+ "OBJ-168": {
+  "huella": "7291fbc37e1e78c8",
+  "titulo": "Los conceptos 03, 05, 14 y 16 se rechazan si su valor no es válido"
+ },
+ "OBJ-169": {
+  "huella": "570afbcffea6ea82",
+  "titulo": "En novedades web, canon y cuota se limitan al máximo web y deben sumar el total asegurado"
+ },
+ "OBJ-170": {
+  "huella": "86d832edb5fd598a",
+  "titulo": "Un amparo adicional con tarificación externa debe cumplir las validaciones del hogar"
+ },
+ "OBJ-171": {
+  "huella": "075d85c9856c1c57",
+  "titulo": "En ingresos web de amparos adicionales, la fecha debe coincidir con la del amparo básico"
+ },
+ "OBJ-172": {
+  "huella": "ef802f7546928211",
+  "titulo": "La cláusula penal exige canon asociado, amparo básico con ingreso y plazo permitido"
+ },
+ "OBJ-173": {
+  "huella": "f59d17948438c8f6",
+  "titulo": "El retiro del amparo básico se rechaza por novedad jurídica, retiro previo o valor distinto"
+ },
+ "OBJ-174": {
+  "huella": "e1f32209adee9aaa",
+  "titulo": "El retiro de un amparo adicional se rechaza si ya existe o es previo al pago total"
+ },
+ "OBJ-175": {
+  "huella": "0713dd99e9f9041b",
+  "titulo": "Un aumento se rechaza si su valor excede lo permitido o hay novedad jurídica"
+ },
+ "OBJ-176": {
+  "huella": "9b237a6064c71e6c",
+  "titulo": "Un aumento no web se rechaza si la fecha excede los meses permitidos desde hoy"
+ },
+ "OBJ-177": {
+  "huella": "63c881058277c905",
+  "titulo": "Un cambio de inmueble se rechaza si pasaron más días del permitido desde el ingreso"
+ },
+ "OBJ-178": {
+  "huella": "5a202c9780b407ab",
+  "titulo": "Una cesión exige riesgo retirado, sin novedad jurídica y dentro del plazo en meses"
+ },
+ "OBJ-179": {
+  "huella": "3f88baf286d2edcd",
+  "titulo": "Un reingreso se rechaza si el amparo está vigente, sin retiro previo o fuera de plazo"
+ },
+ "OBJ-180": {
+  "huella": "fa5ce218c5a5174f",
+  "titulo": "El reingreso de un amparo adicional con tarificación externa exige anexo y destino de hogar"
+ },
+ "OBJ-181": {
+  "huella": "cf3e699d58264d11",
+  "titulo": "La fecha de pago de siniestros toma la forma de giro de la póliza y falla si no existe"
+ },
+ "OBJ-182": {
+  "huella": "84e9bfd5d630844c",
+  "titulo": "La fecha de pago usa el tipo de siniestro 'N' salvo que la forma de giro cubra ambos"
+ },
+ "OBJ-183": {
+  "huella": "09f8518be63d0313",
+  "titulo": "Una forma de giro sin fechas de pago parametrizadas se rechaza al calcular la fecha"
+ },
+ "OBJ-184": {
+  "huella": "df1f998a5c4be95b",
+  "titulo": "La fecha de pago es la menor fecha vigente de la forma de giro y tipo de siniestro"
+ },
+ "OBJ-185": {
+  "huella": "39c1203c58262457",
+  "titulo": "Si la póliza tiene cierre en la fecha de pago, se toma la siguiente fecha vigente"
+ },
+ "OBJ-186": {
+  "huella": "16acdc5b1249f603",
+  "titulo": "El periodo de la fecha de pago se expresa como mes y año de la fecha calculada"
+ },
+ "OBJ-187": {
+  "huella": "0df3b9b0d7901a35",
+  "titulo": "Una falla al consultar fechas de pago o cierres se rechaza con error específico"
+ },
+ "OBJ-188": {
+  "huella": "8f908328ccae9f41",
+  "titulo": "La fecha de pago por solicitud toma la forma de giro de la póliza y falla si no existe"
+ },
+ "OBJ-189": {
+  "huella": "934357784d02444c",
+  "titulo": "El tipo de siniestro se deduce de la solicitud y su fecha de mora si el giro no es ambos"
+ },
+ "OBJ-190": {
+  "huella": "b7485be90ea8be4c",
+  "titulo": "Una forma de giro sin fecha para el tipo de siniestro de la solicitud se rechaza"
+ },
+ "OBJ-191": {
+  "huella": "09f8518be63d0313",
+  "titulo": "Una forma de giro sin fechas parametrizadas se rechaza al calcular la fecha por solicitud"
+ },
+ "OBJ-192": {
+  "huella": "df1f998a5c4be95b",
+  "titulo": "La fecha de pago por solicitud es la menor vigente de la forma de giro y tipo de siniestro"
+ },
+ "OBJ-193": {
+  "huella": "39c1203c58262457",
+  "titulo": "Con cierre de póliza en la fecha de pago por solicitud, se pasa a la siguiente vigente"
+ },
+ "OBJ-194": {
+  "huella": "16acdc5b1249f603",
+  "titulo": "El periodo de salida de la fecha de pago por solicitud es mes y año de esa fecha"
+ },
+ "OBJ-195": {
+  "huella": "7513824b231cbd1c",
+  "titulo": "Toda falla al consultar fechas de pago y cierres se unifica en un solo error"
+ },
+ "OBJ-196": {
+  "huella": "8f908328ccae9f41",
+  "titulo": "La fecha de pago por siniestro toma la forma de giro de la póliza y falla si no existe"
+ },
+ "OBJ-197": {
+  "huella": "993c956bea1d3442",
+  "titulo": "El tipo de siniestro se deduce del número de siniestro si el giro no es ambos"
+ },
+ "OBJ-198": {
+  "huella": "3a8e0f2ad31f1b89",
+  "titulo": "Una forma de giro sin fechas de nuevos y vigentes para el tipo de siniestro se rechaza"
+ },
+ "OBJ-199": {
+  "huella": "09f8518be63d0313",
+  "titulo": "Una forma de giro sin fechas parametrizadas se rechaza al calcular la fecha por siniestro"
+ },
+ "OBJ-200": {
+  "huella": "df1f998a5c4be95b",
+  "titulo": "La fecha de pago por siniestro es la menor vigente de la forma de giro y tipo de siniestro"
+ },
+ "OBJ-201": {
+  "huella": "39c1203c58262457",
+  "titulo": "Con cierre de póliza en la fecha de pago se toma la siguiente fecha vigente"
+ },
+ "OBJ-202": {
+  "huella": "16acdc5b1249f603",
+  "titulo": "El periodo de la fecha de pago se entrega como mes y año (MMYYYY)"
+ },
+ "OBJ-203": {
+  "huella": "448adf23ba146baf",
+  "titulo": "Cualquier falla al consultar fechas de pago y cierres se rechaza con el error -20809"
+ },
+ "OBJ-204": {
+  "huella": "7d669fbbeb033439",
+  "titulo": "La consulta de cliente restringido usa sistema origen 9050, movimiento 5 y estado inicial 0"
+ },
+ "OBJ-205": {
+  "huella": "80dec2924e9ad5ee",
+  "titulo": "Un error del servicio de restricciones se rechaza con -20502 y otra falla con -20501"
+ },
+ "OBJ-206": {
+  "huella": "213aa7132f1b5105",
+  "titulo": "Fuera del módulo RSTDOS un bloqueo deja estado 2 y no frena la operación"
+ },
+ "OBJ-207": {
+  "huella": "7e0f764c7fdacece",
+  "titulo": "En el módulo RSTDOS un bloqueo deja estado 1 con el mensaje al usuario"
+ },
+ "OBJ-208": {
+  "huella": "721f46f036939901",
+  "titulo": "Un bloqueo con inserción solicitada queda registrado en la auditoría de restringidos"
+ },
+ "OBJ-209": {
+  "huella": "a483e8dce227f606",
+  "titulo": "Si no se puede registrar la auditoría de restringidos se rechaza con el error -20507"
+ },
+ "OBJ-210": {
+  "huella": "f4e10b3cdd2dd901",
+  "titulo": "Un resultado con advertencia sin bloqueo deja estado 2 y no registra auditoría"
+ },
+ "OBJ-211": {
+  "huella": "1c4f67df6b9a5bed",
+  "titulo": "Un tercero sin restricción deja estado 5 y mensaje vacío"
+ },
+ "OBJ-212": {
+  "huella": "038af84f0be27e5e",
+  "titulo": "Si la consulta de restricción termina bien, el tipo de restricción queda en 0"
+ },
+ "OBJ-213": {
+  "huella": "c9ed207c25adb9df",
+  "titulo": "Con tipo de documento 'ww' el número se toma como secuencia del tercero"
+ },
+ "OBJ-214": {
+  "huella": "41e47cc90e97b874",
+  "titulo": "El nombre de personas naturales se arma con apellidos y nombres; el de jurídicas va tal cual"
+ },
+ "OBJ-215": {
+  "huella": "ea396fe72e91d936",
+  "titulo": "El resultado de la consulta de nombres del tercero se guarda en memoria del paquete"
+ },
+ "OBJ-216": {
+  "huella": "26d4ab9a349dfbf7",
+  "titulo": "Cualquier falla al consultar los nombres del tercero se rechaza con el error -20700"
+ },
+ "OBJ-217": {
+  "huella": "96011ba922c37cd6",
+  "titulo": "La dirección se pasa a mayúsculas y se abrevian sus expresiones antes de validarla"
+ },
+ "OBJ-218": {
+  "huella": "4817dbc597e9a454",
+  "titulo": "En la dirección, todo carácter que no sea letra mayúscula o dígito pasa a espacio"
+ },
+ "OBJ-219": {
+  "huella": "8e08628dac00bd08",
+  "titulo": "La dirección normalizada se valida con el paquete de validaciones de terceros"
+ },
+ "OBJ-220": {
+  "huella": "d36d021a847d1a19",
+  "titulo": "Una dirección urbana con vía CR, CL, TV o DG que no cumple estándar se rechaza con -20500"
+ },
+ "OBJ-221": {
+  "huella": "60aed5f425edada6",
+  "titulo": "Una dirección que empieza por vía sin tipo completo se rechaza con el error -20501"
+ },
+ "OBJ-222": {
+  "huella": "239e398a4a11e7ba",
+  "titulo": "Solo se corrigen liquidaciones de arriendo del amparo 01 y concepto 01 no corregidas antes"
+ },
+ "OBJ-223": {
+  "huella": "68f09da82d2fd5ee",
+  "titulo": "El nuevo valor se pasa a valor diario entre 30 y se registra la diferencia con el original"
+ },
+ "OBJ-224": {
+  "huella": "2eb7559b4dde0cc0",
+  "titulo": "Sin fecha de pago obtenible la corrección se rechaza con -20501, y con fecha nula con -20502"
+ },
+ "OBJ-225": {
+  "huella": "a6ccf4bfc5098d8d",
+  "titulo": "Solo una diferencia distinta de cero genera un valor adicional de origen A"
+ },
+ "OBJ-226": {
+  "huella": "39c16c2d6a680290",
+  "titulo": "Si el registro del concepto falla o devuelve mensaje, la corrección termina sin más cambios"
+ },
+ "OBJ-227": {
+  "huella": "c96e856da556af62",
+  "titulo": "La diferencia se suma al valor original de la liquidación anterior"
+ },
+ "OBJ-228": {
+  "huella": "c37eec1faedabafc",
+  "titulo": "El recorrido de liquidaciones se detiene cuando el mensaje queda nulo"
+ },
+ "OBJ-229": {
+  "huella": "5039767244c66693",
+  "titulo": "Se seleccionan siniestros vigentes de la solicitud con arrendamiento en estado 01"
+ },
+ "OBJ-230": {
+  "huella": "08fa7a0d6dc46c6c",
+  "titulo": "Un siniestro que no es nuevo pasa a estado de pago 04 al retirar el seguro"
+ },
+ "OBJ-231": {
+  "huella": "24722315d38d1d8d",
+  "titulo": "Si falla el cambio de estado de pago se informa error y el proceso continúa"
+ },
+ "OBJ-232": {
+  "huella": "1d1f809132cfc096",
+  "titulo": "Cada siniestro seleccionado queda suspendido por retiro del seguro con código 21"
+ },
+ "OBJ-233": {
+  "huella": "08489b8ad4086d56",
+  "titulo": "Si la suspensión por retiro ya existe, se actualizan su usuario y fechas"
+ },
+ "OBJ-234": {
+  "huella": "679202e7fea75e80",
+  "titulo": "Los fallos al registrar la suspensión se informan sin detener el proceso"
+ },
+ "OBJ-235": {
+  "huella": "b94a0b78923bc572",
+  "titulo": "Solo se ajustan amparos 01 del ramo 12, clase de póliza 00 y tasa 3.3"
+ },
+ "OBJ-236": {
+  "huella": "9b8b29f5ff844300",
+  "titulo": "Se omiten riesgos con vigencia desde entre septiembre de 2000 y junio de 2001"
+ },
+ "OBJ-237": {
+  "huella": "47e540bca69f6471",
+  "titulo": "La tasa pasa a 3.5 y se recalculan la prima neta y la prima anual"
+ },
+ "OBJ-238": {
+  "huella": "5846690a6e5f9554",
+  "titulo": "Cada riesgo ajustado se confirma y los fallos solo se muestran como mensaje"
+ },
+ "OBJ-239": {
+  "huella": "782e00f54b4bd99c",
+  "titulo": "Solo se revisan liquidaciones de la solicitud y fecha de mora en estado 01 con origen N"
+ },
+ "OBJ-240": {
+  "huella": "692bfa4af0f5dbd7",
+  "titulo": "La marca de existencia de factura pasa de N a S si hay liquidaciones que cumplen"
+ },
+ "OBJ-241": {
+  "huella": "b7f20e4bda581b04",
+  "titulo": "Por cada liquidación se registra una deuda de cesión de póliza de tipo C"
+ },
+ "OBJ-242": {
+  "huella": "097e833d95dd8037",
+  "titulo": "Un error al registrar la deuda de cesión de póliza se rechaza con el error 20501"
+ },
+ "OBJ-243": {
+  "huella": "99ad8bbd87486f5a",
+  "titulo": "El tipo de movimiento y el motivo se extraen del campo de deuda, con tipo UP por defecto"
+ },
+ "OBJ-244": {
+  "huella": "2c7e4e9db66af729",
+  "titulo": "Un estudio nuevo de tipo NV genera auditoría con sus valores, descuento, usuario y motivo"
+ },
+ "OBJ-245": {
+  "huella": "02a6e065667e6d1b",
+  "titulo": "Un estudio nuevo de otro tipo genera auditoría tipo CI con estudio y descuento en cero"
+ },
+ "OBJ-246": {
+  "huella": "93e10e1409ba7c22",
+  "titulo": "Al cambiar canon, cuota, estudio, descuento, póliza, UAR o estrategia se audita la diferencia"
+ },
+ "OBJ-247": {
+  "huella": "8a7751fc19951815",
+  "titulo": "Al borrar un estudio se audita con tipo BR y los valores antiguos de la fila"
+ },
+ "OBJ-248": {
+  "huella": "fc6cf6679c9d3467",
+  "titulo": "El estudio queda con deuda S si el saldo por pagar es positivo y N si es cero o negativo"
+ },
+ "OBJ-249": {
+  "huella": "709a4c6014fbe6d4",
+  "titulo": "Cualquier error en la actualización del pago del estudio se rechaza con el error 20101"
+ },
+ "OBJ-250": {
+  "huella": "0bfd10a9b353f556",
+  "titulo": "Cada cambio de tasa de un amparo se audita con valores anteriores, usuario y fecha"
+ },
+ "OBJ-251": {
+  "huella": "4ea535e06abe5ec0",
+  "titulo": "Si falla la auditoría del cambio de tasas se cancela la actualización con error 20101"
+ },
+ "OBJ-252": {
+  "huella": "c5852655d3591fe7",
+  "titulo": "Un siniestro solo se anula si su estado de pago es 02"
+ },
+ "OBJ-253": {
+  "huella": "eb80f9cfbb360c24",
+  "titulo": "Un siniestro anulado no se puede reactivar ni cambiar a otro estado"
+ },
+ "OBJ-254": {
+  "huella": "e7a4df6b64533ed5",
+  "titulo": "No se permite borrar el detalle de una liquidación que ya está terminada"
+ },
+ "OBJ-255": {
+  "huella": "7c03e2f5dcd3a7fb",
+  "titulo": "Cada cambio de estado de siniestro o de pago registra los estados anteriores, usuario y fecha"
+ },
+ "OBJ-256": {
+  "huella": "ff53391bf38c09d4",
+  "titulo": "Si falla el registro del historial de estados se rechaza la operación sobre el siniestro"
+ },
+ "OBJ-257": {
+  "huella": "2196cc527e8ff348",
+  "titulo": "Todo siniestro nuevo se crea con clasificación de caso 1 y la fecha actual"
+ },
+ "OBJ-258": {
+  "huella": "025d885356b67169",
+  "titulo": "Al actualizar o borrar un valor de deuda se guarda la imagen anterior con usuario y fecha"
+ },
+ "OBJ-259": {
+  "huella": "2e0abf8ee608b1c3",
+  "titulo": "Al sincronizar un siniestro, un valor nuevo nulo se reemplaza por el valor anterior"
+ },
+ "OBJ-260": {
+  "huella": "284b331f21e28b20",
+  "titulo": "Un siniestro con estado distinto de vigente se sincroniza con SAI y se audita como ok"
+ },
+ "OBJ-261": {
+  "huella": "4274265d7347f21b",
+  "titulo": "Un error al sincronizar el siniestro se audita con su mensaje y no se propaga"
+ },
+ "OBJ-262": {
+  "huella": "1472c7fa8af3dad9",
+  "titulo": "Al cambiar la póliza del siniestro se actualizan los datos de la deuda del cliente"
+ },
+ "OBJ-263": {
+  "huella": "683a447d7556f685",
+  "titulo": "Si la deuda del cliente no se actualiza por cambio de póliza se registra inconsistencia"
+ },
+ "OBJ-264": {
+  "huella": "cc77539ba4da40a2",
+  "titulo": "Al cambiar el estado del siniestro se replica en la deuda del cliente o se registra inconsistencia"
+ },
+ "OBJ-265": {
+  "huella": "3bf6ae55f92f00d3",
+  "titulo": "Al cambiar el estado de pago se replica en la deuda del cliente o se registra inconsistencia"
+ },
+ "OBJ-266": {
+  "huella": "9707a5b9aa7fc89a",
+  "titulo": "Al anular un siniestro que estaba en estado 01 se termina su alistamiento en jurídico"
+ },
+ "OBJ-267": {
+  "huella": "a427d05621c78bcd",
+  "titulo": "Al anular un siniestro en estado 01 se retira el caso de los casos a cobrar"
+ },
+ "OBJ-268": {
+  "huella": "9b0e17977ea2133d",
+  "titulo": "Un siniestro desistido o en estado 03 se retira de los casos a cobrar"
+ },
+ "OBJ-269": {
+  "huella": "0e8f47101c6e3c1c",
+  "titulo": "Al trasladar un caso de cobranza a jurídica se retira de los casos a cobrar"
+ },
+ "OBJ-270": {
+  "huella": "8994d978b5111dad",
+  "titulo": "Una solicitud nueva de cambio de inquilino genera una novedad RI pendiente"
+ },
+ "OBJ-271": {
+  "huella": "bdcd56f44867bd7b",
+  "titulo": "Una solicitud nueva no RI y no creada por análisis web genera una novedad GRL pendiente"
+ },
+ "OBJ-272": {
+  "huella": "02d9b0567f939bf0",
+  "titulo": "Cambiar el destino o el tipo del inmueble genera una novedad CTI pendiente"
+ },
+ "OBJ-273": {
+  "huella": "a03836277952d545",
+  "titulo": "Actualizar una solicitud AC, AD, RC, RE, TS o AV genera una novedad del mismo tipo"
+ },
+ "OBJ-274": {
+  "huella": "e8b41927bf735e10",
+  "titulo": "Los errores al generar novedades de solicitudes se ignoran y la operación continúa"
+ },
+ "OBJ-275": {
+  "huella": "3f80903399e36cfe",
+  "titulo": "La operación auditada de límites se clasifica como actualización o borrado"
+ },
+ "OBJ-276": {
+  "huella": "056e06765cf045ae",
+  "titulo": "Todo cambio o borrado de límites de riesgo registra una cabecera de auditoría"
+ },
+ "OBJ-277": {
+  "huella": "986e3bf2d0520925",
+  "titulo": "Todo cambio o borrado de límites de indemnización registra el detalle con valor nuevo y anterior"
+ },
+ "OBJ-278": {
+  "huella": "3ed38a19b0a0953f",
+  "titulo": "El aumento de hogar solo aplica si el concepto es 01 y el amparo tiene tarifa externa"
+ },
+ "OBJ-279": {
+  "huella": "c12b6d31e1b78aef",
+  "titulo": "El aumento de hogar sigue solo si el seguro está vigente y el valor asegurado cambió"
+ },
+ "OBJ-280": {
+  "huella": "d5d1fdad303e3233",
+  "titulo": "Para el aumento de hogar se toman la sucursal y la compañía de la póliza"
+ },
+ "OBJ-281": {
+  "huella": "fad8d0cc291752fa",
+  "titulo": "Sin fecha de ingreso al seguro del ítem se rechaza el aumento de hogar"
+ },
+ "OBJ-282": {
+  "huella": "7ec08037f6356ee2",
+  "titulo": "El aumento de hogar se rechaza si el cálculo con el valor asegurado devuelve un mensaje"
+ },
+ "OBJ-283": {
+  "huella": "09b1ba373d3d4543",
+  "titulo": "Los fallos al calcular valor asegurado, fechas o consultar la póliza se informan con error propio"
+ },
+ "OBJ-284": {
+  "huella": "0425440235a9ea53",
+  "titulo": "Un siniestro nuevo o modificado se registra para el CRM si aún no estaba migrado"
+ },
+ "OBJ-285": {
+  "huella": "f0b1e1bf09b3e1f2",
+  "titulo": "Al crear un siniestro se deja un movimiento de inserción pendiente para el CRM"
+ },
+ "OBJ-286": {
+  "huella": "d1b789d3044566a3",
+  "titulo": "Al modificar un siniestro se deja un movimiento de actualización pendiente para el CRM"
+ },
+ "OBJ-287": {
+  "huella": "8d55c686b4475a9f",
+  "titulo": "Un siniestro borrado sin código en el CRM elimina su registro de migración y movimientos"
+ },
+ "OBJ-288": {
+  "huella": "28cf4e97b967949d",
+  "titulo": "Con el registro de novedades activo no se aceptan valores negativos en las solicitudes"
+ },
+ "OBJ-289": {
+  "huella": "85cf9005489beaab",
+  "titulo": "El cambio de fecha de inicio del contrato se replica en la deuda del cliente"
+ },
+ "OBJ-290": {
+  "huella": "cec47cccd38382dc",
+  "titulo": "El cambio del tipo de incremento del contrato se replica como incremento pactado en la deuda"
+ },
+ "OBJ-291": {
+  "huella": "114d325ab9e44f69",
+  "titulo": "El cambio del monto de incremento se replica como incremento pactado de la cuota en la deuda"
+ },
+ "OBJ-292": {
+  "huella": "6a3932f0b2eb7069",
+  "titulo": "El cambio del canon inicial se replica como valor de cuota inicial en la deuda"
+ },
+ "OBJ-293": {
+  "huella": "9df89e48ade6b5c7",
+  "titulo": "El cambio de la administración inicial se replica como valor de administración en la deuda"
+ },
+ "OBJ-294": {
+  "huella": "1f11482de0537148",
+  "titulo": "El cambio del periodo inicial se replica como término inicial del contrato en la deuda"
+ },
+ "OBJ-295": {
+  "huella": "71a517a9206bfad9",
+  "titulo": "El cambio del tipo de incremento de administración se replica en la deuda del cliente"
+ },
+ "OBJ-296": {
+  "huella": "3c43cfd29e98c6c3",
+  "titulo": "El cambio del porcentaje de incremento de administración se replica en la deuda del cliente"
+ },
+ "OBJ-297": {
+  "huella": "3f6894a24fc75a09",
+  "titulo": "Si falla la actualización de la deuda se registra la inconsistencia y se rechaza la operación"
+ },
+ "OBJ-298": {
+  "huella": "a8e1d26d89dac74b",
+  "titulo": "Una cesión de póliza nueva o modificada se registra para el CRM si aún no estaba migrada"
+ },
+ "OBJ-299": {
+  "huella": "a37e03ee9ea9a7e6",
+  "titulo": "Al borrar una cesión de póliza se consulta si ya tiene código del CRM"
+ },
+ "OBJ-300": {
+  "huella": "70926df4233477e2",
+  "titulo": "Una cesión de póliza sin identificador de migración toma el consecutivo del movimiento"
+ },
+ "OBJ-301": {
+  "huella": "f2f1e1146b9da01f",
+  "titulo": "Al crear una cesión de póliza se deja un movimiento de inserción pendiente para el CRM"
+ },
+ "OBJ-302": {
+  "huella": "2fb6782583872eb3",
+  "titulo": "Al modificar una cesión de póliza se deja un movimiento de actualización pendiente al CRM"
+ },
+ "OBJ-303": {
+  "huella": "842f97dbec9a3014",
+  "titulo": "Una cesión de póliza borrada que ya tiene código del CRM no genera movimiento"
+ },
+ "OBJ-304": {
+  "huella": "849183af854d48ac",
+  "titulo": "Una cesión de póliza borrada sin código del CRM elimina su registro y movimientos pendientes"
+ },
+ "OBJ-305": {
+  "huella": "ad6505e6dee67372",
+  "titulo": "Cada registro histórico del contrato recibe un consecutivo propio"
+ },
+ "OBJ-306": {
+  "huella": "97eec7ae3c4f8b84",
+  "titulo": "El histórico del contrato distingue si el cambio fue una actualización o un borrado"
+ },
+ "OBJ-307": {
+  "huella": "0848974b2435f2b7",
+  "titulo": "Antes de cambiar o borrar un contrato se guarda su versión anterior en el histórico"
+ },
+ "OBJ-308": {
+  "huella": "1b11267c92487424",
+  "titulo": "Si falla el registro del histórico del contrato se aborta la operación"
+ },
+ "OBJ-309": {
+  "huella": "0a25a57bccb7ae35",
+  "titulo": "Cada cambio en una demanda de arrendatario recibe un consecutivo de movimiento"
+ },
+ "OBJ-310": {
+  "huella": "8448a46de5df6078",
+  "titulo": "El cambio en una demanda de arrendatario se clasifica como actualización o borrado"
+ },
+ "OBJ-311": {
+  "huella": "9cc1bc7b1bfc1379",
+  "titulo": "Los datos anteriores de la demanda de arrendatario se guardan en la tabla de migración"
+ },
+ "OBJ-312": {
+  "huella": "6a520195c927c88b",
+  "titulo": "Cada cambio en demandas de arrendatarios genera un movimiento para el CRM"
+ },
+ "OBJ-313": {
+  "huella": "5681721028c158b8",
+  "titulo": "Los fallos del registro de migración de arrendatarios se ignoran sin detener la operación"
+ },
+ "OBJ-314": {
+  "huella": "f0dc9709897465d1",
+  "titulo": "Cada cambio en una demanda de póliza recibe un consecutivo de movimiento"
+ },
+ "OBJ-315": {
+  "huella": "c8431c9efcb048ff",
+  "titulo": "Una demanda de póliza nueva o modificada se registra para el CRM si no estaba migrada"
+ },
+ "OBJ-316": {
+  "huella": "2bd1de3a775fcd88",
+  "titulo": "Al borrar una demanda de póliza se consulta si ya tiene código del CRM"
+ },
+ "OBJ-317": {
+  "huella": "c471a318134c43d0",
+  "titulo": "Una demanda de póliza sin identificador de migración toma el consecutivo del movimiento"
+ },
+ "OBJ-318": {
+  "huella": "75643f7ed6018fd9",
+  "titulo": "Al crear o modificar una demanda de póliza se deja un movimiento pendiente para el CRM"
+ },
+ "OBJ-319": {
+  "huella": "54bde94fa92c99fe",
+  "titulo": "Una demanda de póliza borrada sin código del CRM elimina su registro y movimientos pendientes"
+ },
+ "OBJ-320": {
+  "huella": "aeb8050b8a4522ab",
+  "titulo": "El cambio de destino del inmueble queda registrado en una auditoría de tipo CD"
+ },
+ "OBJ-321": {
+  "huella": "de3671ae5999f3ad",
+  "titulo": "Un cambio en el tipo de inmueble queda auditado con el motivo y el nuevo tipo"
+ },
+ "OBJ-322": {
+  "huella": "e3817d3b0330be53",
+  "titulo": "El histórico de casos marca 'A' si hubo actualización y 'D' si hubo borrado"
+ },
+ "OBJ-323": {
+  "huella": "8e93de74852f42cf",
+  "titulo": "Todo cambio o borrado de un caso guarda sus valores anteriores en el histórico"
+ },
+ "OBJ-324": {
+  "huella": "380dc444e9127882",
+  "titulo": "Las deudas de una obligación excluyen siniestros en estado 03, 04 o 06"
+ },
+ "OBJ-325": {
+  "huella": "8cf04161988c5e6e",
+  "titulo": "Al cambiar un amparo básico con concepto 01 se ajusta la cuota asegurada de la deuda"
+ },
+ "OBJ-326": {
+  "huella": "c256d15cde8fa235",
+  "titulo": "Al cambiar un amparo básico con otro concepto se ajusta la administración de la deuda"
+ },
+ "OBJ-327": {
+  "huella": "3c6c40334a54a7cf",
+  "titulo": "Al cambiar un amparo no básico se ajusta la cuota asegurada de la deuda coincidente"
+ },
+ "OBJ-328": {
+  "huella": "5b84bb84de528933",
+  "titulo": "Al eliminar un amparo básico con concepto 01 la cuota asegurada de la deuda queda en 0"
+ },
+ "OBJ-329": {
+  "huella": "4c63509accee1796",
+  "titulo": "Al eliminar un amparo básico con otro concepto la administración asegurada queda en 0"
+ },
+ "OBJ-330": {
+  "huella": "cf601585b960f2a6",
+  "titulo": "Al eliminar un amparo no básico la cuota asegurada de la deuda coincidente queda en 0"
+ },
+ "OBJ-331": {
+  "huella": "ee2a86622b352ab6",
+  "titulo": "Un cambio de identificación del arrendatario principal se replica en las deudas del cliente"
+ },
+ "OBJ-332": {
+  "huella": "231ac6cc671fbe6c",
+  "titulo": "El nuevo documento del arrendatario principal se aplica solo a los deudores principales"
+ },
+ "OBJ-333": {
+  "huella": "93ab22ba96438746",
+  "titulo": "El arrendatario tipo I propaga su nueva identificación si no se aplicó la rama principal"
+ },
+ "OBJ-334": {
+  "huella": "28f4c8dbbdce045f",
+  "titulo": "El cambio de identificación de un codeudor solo actualiza al deudor que la tenía"
+ },
+ "OBJ-335": {
+  "huella": "8d6a7d135bb99702",
+  "titulo": "Toda actualización de deudas y deudores registra el usuario y la fecha de modificación"
+ },
+ "OBJ-336": {
+  "huella": "b9987400d467e8f4",
+  "titulo": "Una falla al consultar o actualizar deudas y deudores rechaza la operación con código propio"
+ },
+ "OBJ-337": {
+  "huella": "071b2f09b956278d",
+  "titulo": "El histórico de direcciones marca 'A' si hubo actualización y 'D' si hubo borrado"
+ },
+ "OBJ-338": {
+  "huella": "9125ded885fd155f",
+  "titulo": "Todo cambio o borrado de una dirección guarda sus valores anteriores en el histórico"
+ },
+ "OBJ-339": {
+  "huella": "12da1a3fb0d031d1",
+  "titulo": "Si falla el histórico de direcciones se aborta la operación con el error -20550"
+ },
+ "OBJ-340": {
+  "huella": "b080743e911aece8",
+  "titulo": "Antes de insertar un certificado se verifica si ya existe uno con su fecha de producción"
+ },
+ "OBJ-341": {
+  "huella": "967ad392aa1bf130",
+  "titulo": "No se registra un certificado si la póliza ya tiene otro con la misma fecha de producción"
+ },
+ "OBJ-342": {
+  "huella": "fdaa630808c878a9",
+  "titulo": "Solo las direcciones de tipo R generan movimientos hacia el CRM"
+ },
+ "OBJ-343": {
+  "huella": "7b260380a9cddbe6",
+  "titulo": "Los avisos de siniestro de la solicitud de la dirección se ubican con su secuencia de migración"
+ },
+ "OBJ-344": {
+  "huella": "e7e73d63d37e52e2",
+  "titulo": "Cada aviso de siniestro afectado por una dirección residencial genera un movimiento pendiente al CRM"
+ },
+ "OBJ-345": {
+  "huella": "31afe3e286d1073b",
+  "titulo": "Un fallo al registrar el movimiento de dirección no impide actualizarla"
+ },
+ "OBJ-346": {
+  "huella": "3f47d463cc228456",
+  "titulo": "Un documento de siniestro nuevo se registra para envío al CRM si aún no estaba migrado"
+ },
+ "OBJ-347": {
+  "huella": "29f979bae6ecdcca",
+  "titulo": "Al borrar un documento de siniestro se consulta su código en el CRM"
+ },
+ "OBJ-348": {
+  "huella": "b4699b07005873e4",
+  "titulo": "Sin secuencia de migración previa se usa la secuencia nueva como identificador"
+ },
+ "OBJ-349": {
+  "huella": "d05a7c90d21fe2bf",
+  "titulo": "Un documento de siniestro insertado genera un movimiento de inserción pendiente al CRM"
+ },
+ "OBJ-350": {
+  "huella": "eea10956d9b6805f",
+  "titulo": "Un documento de siniestro modificado genera un movimiento de actualización pendiente al CRM"
+ },
+ "OBJ-351": {
+  "huella": "7597ae4a751fa526",
+  "titulo": "Borrar un documento ya registrado en el CRM no genera movimiento de borrado"
+ },
+ "OBJ-352": {
+  "huella": "42f70850102f9cc2",
+  "titulo": "Borrar un documento sin código en el CRM elimina su migración y movimientos pendientes"
+ },
+ "OBJ-353": {
+  "huella": "9c64abe609d341ac",
+  "titulo": "Un cambio de cobrador o fecha de asignación del caso de cobro genera un movimiento al CRM"
+ },
+ "OBJ-354": {
+  "huella": "03b4c6cb724b178d",
+  "titulo": "Si el siniestro no está migrado, el movimiento del caso de cobro se omite sin aviso"
+ },
+ "OBJ-355": {
+  "huella": "6e2242d28ff15a0a",
+  "titulo": "El histórico de documentos marca 'A' si hubo actualización y 'D' si hubo borrado"
+ },
+ "OBJ-356": {
+  "huella": "c2f9d442181f5eab",
+  "titulo": "Todo cambio o borrado de un documento de siniestro guarda sus valores anteriores"
+ },
+ "OBJ-357": {
+  "huella": "a648e0c599fbeb88",
+  "titulo": "El histórico de límites marca 'A' al actualizar y 'D' al borrar"
+ },
+ "OBJ-358": {
+  "huella": "50dd5696e8746b18",
+  "titulo": "Todo cambio o borrado de un límite de indemnización guarda sus valores anteriores"
+ },
+ "OBJ-359": {
+  "huella": "828e1b88a207367e",
+  "titulo": "Si falla el histórico de límites de indemnización se rechaza la operación con -20500"
+ },
+ "OBJ-360": {
+  "huella": "a3374819472b54d7",
+  "titulo": "Todo cambio o borrado de una suspensión de siniestro queda en el histórico con su operación"
+ },
+ "OBJ-361": {
+  "huella": "f6d0b7a988076d91",
+  "titulo": "Cualquier error al registrar el histórico de suspensiones se reporta como error -20101"
+ },
+ "OBJ-362": {
+  "huella": "945d454bd14d4d7e",
+  "titulo": "Al guardar un arrendatario se consulta el tipo de solicitud y la póliza de su solicitud"
+ },
+ "OBJ-363": {
+  "huella": "2de6941dcb812f2c",
+  "titulo": "Con solicitud encontrada se registra una novedad de tipo 04 para el arrendatario"
+ },
+ "OBJ-364": {
+  "huella": "9229fa7ca38b584f",
+  "titulo": "Si la novedad del arrendatario ya existe, se omite y la operación continúa"
+ },
+ "OBJ-365": {
+  "huella": "21fbe2bd97919b06",
+  "titulo": "Si no se encuentra la solicitud del arrendatario, no se registra novedad y se continúa"
+ },
+ "OBJ-366": {
+  "huella": "277e969ff6fcf3c2",
+  "titulo": "Otro error al registrar la novedad del arrendatario rechaza la operación con error -20501"
+ },
+ "OBJ-367": {
+  "huella": "9daa8cd256cdc272",
+  "titulo": "Un límite de riesgo que no está en la migración al CRM se crea con su secuencia"
+ },
+ "OBJ-368": {
+  "huella": "73b36076f6b25c4e",
+  "titulo": "El límite de riesgo ya migrado conserva su identificador; si es nuevo usa el del movimiento"
+ },
+ "OBJ-369": {
+  "huella": "d607cdeeacdcc510",
+  "titulo": "Insertar o actualizar un límite de riesgo deja un movimiento pendiente de envío al CRM"
+ },
+ "OBJ-370": {
+  "huella": "ec043987c719d37f",
+  "titulo": "Borrar un límite de riesgo ya enviado al CRM no genera movimiento de borrado"
+ },
+ "OBJ-371": {
+  "huella": "792f0f3945e055ed",
+  "titulo": "Borrar un límite de riesgo nunca enviado al CRM elimina su registro y movimientos pendientes"
+ },
+ "OBJ-372": {
+  "huella": "8e58c0a51fdb6bdc",
+  "titulo": "Una liquidación sin registro de migración se crea con el número de siniestro de su solicitud"
+ },
+ "OBJ-373": {
+  "huella": "fd4d3b5fb19808e5",
+  "titulo": "Si falla la creación de la liquidación en la migración, el error se ignora y se continúa"
+ },
+ "OBJ-374": {
+  "huella": "14cea3ea1cb91e4d",
+  "titulo": "La liquidación ya migrada conserva su identificador; si es nueva usa el del movimiento"
+ },
+ "OBJ-375": {
+  "huella": "d607cdeeacdcc510",
+  "titulo": "Insertar o actualizar una liquidación deja un movimiento pendiente de envío al CRM"
+ },
+ "OBJ-376": {
+  "huella": "3719bb6ce99e607d",
+  "titulo": "Borrar una liquidación ya enviada al CRM no genera movimiento de borrado"
+ },
+ "OBJ-377": {
+  "huella": "37698d05c3d0f4af",
+  "titulo": "Borrar una liquidación nunca enviada al CRM elimina su registro y movimientos pendientes"
+ },
+ "OBJ-378": {
+  "huella": "ffb5f5cb4233b716",
+  "titulo": "Un detalle de liquidación sin registro de migración se crea con secuencia nueva y fecha actual"
+ },
+ "OBJ-379": {
+  "huella": "a7a80caec2a49e13",
+  "titulo": "Sin secuencia de migración previa, el detalle de liquidación usa la secuencia nueva"
+ },
+ "OBJ-380": {
+  "huella": "cb65ea1239ba9cbf",
+  "titulo": "Insertar un detalle de liquidación registra un movimiento de inserción pendiente para el CRM"
+ },
+ "OBJ-381": {
+  "huella": "08da1fef5db75be8",
+  "titulo": "Actualizar un detalle de liquidación registra un movimiento de actualización pendiente"
+ },
+ "OBJ-382": {
+  "huella": "42cd3df7d514a795",
+  "titulo": "Borrar un detalle de liquidación nunca enviado al CRM elimina su registro y movimientos"
+ },
+ "OBJ-383": {
+  "huella": "e7dced69b20e1e0d",
+  "titulo": "El movimiento al CRM solo se genera si la liquidación tiene un concepto con cuenta activa"
+ },
+ "OBJ-384": {
+  "huella": "51c0609aed387e0f",
+  "titulo": "Una liquidación con concepto de cuenta activa marca el siniestro como actualizado para el CRM"
+ },
+ "OBJ-385": {
+  "huella": "ab89e1e6c8581952",
+  "titulo": "Cualquier error al avisar el siniestro se ignora y no se registra el movimiento"
+ },
+ "OBJ-386": {
+  "huella": "2c2778f50c55e684",
+  "titulo": "Registrar una novedad de retiro informa el retiro del seguro a la interfaz jurídica"
+ },
+ "OBJ-387": {
+  "huella": "9c11e55874dd2eb0",
+  "titulo": "Eliminar una novedad de retiro informa su reversión a la interfaz jurídica"
+ },
+ "OBJ-388": {
+  "huella": "4dbde41696759fa9",
+  "titulo": "Registrar una novedad de cesión de contrato la informa a la interfaz jurídica"
+ },
+ "OBJ-389": {
+  "huella": "b3ad3315bbf51e11",
+  "titulo": "Eliminar una novedad de cesión de contrato la reversa en la interfaz jurídica"
+ },
+ "OBJ-390": {
+  "huella": "18575fc06b4f94be",
+  "titulo": "El control de novedades de reserva se dispara según el estado del siniestro y de su pago"
+ },
+ "OBJ-391": {
+  "huella": "a99ccbf397c6c065",
+  "titulo": "Una póliza sin marca de pago anticipado no admite una forma de giro anticipada"
+ },
+ "OBJ-392": {
+  "huella": "0c1b16351e6902b2",
+  "titulo": "Una póliza con marca de pago anticipado exige una forma de giro anticipada"
+ },
+ "OBJ-393": {
+  "huella": "51f9b2d9004308a9",
+  "titulo": "Cambiar la marca de pago anticipado o la forma de giro repite la validación de coherencia"
+ },
+ "OBJ-394": {
+  "huella": "f93c71ade06d8da3",
+  "titulo": "No se cambia la forma de giro si tiene fechas de pago pendientes de cerrar"
+ },
+ "OBJ-395": {
+  "huella": "c96870e5d827085e",
+  "titulo": "Cada operación sobre una póliza toma un consecutivo nuevo como identificador del movimiento"
+ },
+ "OBJ-396": {
+  "huella": "bccb75c8f510072d",
+  "titulo": "Una póliza que no está en la migración al CRM se registra con consecutivo y fecha actual"
+ },
+ "OBJ-397": {
+  "huella": "409ea56f54553908",
+  "titulo": "Una póliza sin secuencia de migración previa usa el consecutivo del movimiento"
+ },
+ "OBJ-398": {
+  "huella": "93c8b133ca6390ea",
+  "titulo": "Crear una póliza registra un movimiento de inserción pendiente para el CRM"
+ },
+ "OBJ-399": {
+  "huella": "caa3b1f6507be6c7",
+  "titulo": "Modificar una póliza registra un movimiento de actualización pendiente para el CRM"
+ },
+ "OBJ-400": {
+  "huella": "f3ac781fac6817c9",
+  "titulo": "Borrar una póliza nunca enviada al CRM elimina su registro y movimientos pendientes"
+ },
+ "OBJ-401": {
+  "huella": "9dff9e84750f3423",
+  "titulo": "Al borrar una póliza ya registrada en el CRM no se genera movimiento de borrado"
+ },
+ "OBJ-402": {
+  "huella": "59f63e589d9f7c2f",
+  "titulo": "Registra el cambio de facturación mensual o de estado de la póliza con su valor anterior"
+ },
+ "OBJ-403": {
+  "huella": "12506fd852425912",
+  "titulo": "Guarda el histórico con los datos anteriores de la póliza en cada modificación"
+ },
+ "OBJ-404": {
+  "huella": "4195763952525751",
+  "titulo": "Si falla el histórico de la póliza se aborta la modificación con error de auditoría"
+ },
+ "OBJ-405": {
+  "huella": "7fd3820cf190e8b4",
+  "titulo": "Rechaza el registro de amparos si la póliza no existe"
+ },
+ "OBJ-406": {
+  "huella": "c6f2610ea8ddb007",
+  "titulo": "El registro auxiliar de amparos solo aplica a pólizas individuales"
+ },
+ "OBJ-407": {
+  "huella": "f4f9659716611156",
+  "titulo": "El movimiento de un amparo se toma del cargue SIMON pendiente de su solicitud"
+ },
+ "OBJ-408": {
+  "huella": "6404f6f999e3143e",
+  "titulo": "El movimiento del amparo define su ejecución: cancelación, modificación, rehabilitación o renovación"
+ },
+ "OBJ-409": {
+  "huella": "d1332548ccf729c1",
+  "titulo": "Los amparos de una rehabilitación no se registran en la tabla auxiliar"
+ },
+ "OBJ-410": {
+  "huella": "1057bfe3519f15b0",
+  "titulo": "Un amparo nuevo se copia completo a la tabla auxiliar de amparos"
+ },
+ "OBJ-411": {
+  "huella": "24ab6cb7bb53762a",
+  "titulo": "Al actualizar un amparo se registra la diferencia de valores asegurados y primas"
+ },
+ "OBJ-412": {
+  "huella": "c109a8a00940ae6a",
+  "titulo": "Si falla el registro auxiliar del amparo se rechaza la operación con error"
+ },
+ "OBJ-413": {
+  "huella": "5b31cf21b7c42cd9",
+  "titulo": "Rechaza el registro de valores de recibo si la póliza no existe"
+ },
+ "OBJ-414": {
+  "huella": "c6f2610ea8ddb007",
+  "titulo": "El registro auxiliar de valores de recibo solo aplica a pólizas individuales"
+ },
+ "OBJ-415": {
+  "huella": "1992280be4412be6",
+  "titulo": "El movimiento de un valor de recibo se toma del cargue SIMON pendiente de su solicitud"
+ },
+ "OBJ-416": {
+  "huella": "6404f6f999e3143e",
+  "titulo": "El movimiento del valor de recibo define si se cancela, modifica, rehabilita o renueva"
+ },
+ "OBJ-417": {
+  "huella": "84186da05c3ad5d2",
+  "titulo": "Un valor de recibo nuevo se copia a la tabla auxiliar, salvo en rehabilitaciones"
+ },
+ "OBJ-418": {
+  "huella": "9df5e94b114b810d",
+  "titulo": "Si falla el registro auxiliar del valor de recibo se rechaza la operación con error"
+ },
+ "OBJ-419": {
+  "huella": "ccf0caa68b7ac0eb",
+  "titulo": "Rechaza el registro de identificaciones del recibo si la póliza no existe"
+ },
+ "OBJ-420": {
+  "huella": "c6f2610ea8ddb007",
+  "titulo": "El registro auxiliar de identificaciones solo aplica a pólizas individuales"
+ },
+ "OBJ-421": {
+  "huella": "e56f13b46b6f8095",
+  "titulo": "El movimiento de una identificación se toma del cargue SIMON pendiente de su solicitud"
+ },
+ "OBJ-422": {
+  "huella": "6404f6f999e3143e",
+  "titulo": "El movimiento de la identificación define si se cancela, modifica, rehabilita o renueva"
+ },
+ "OBJ-423": {
+  "huella": "6d3fe45d767361b5",
+  "titulo": "Una identificación nueva se copia a la tabla auxiliar, salvo en rehabilitaciones"
+ },
+ "OBJ-424": {
+  "huella": "aae1fab619205081",
+  "titulo": "Si falla el registro auxiliar de identificaciones se rechaza la operación con error"
+ },
+ "OBJ-425": {
+  "huella": "8299319435196ce3",
+  "titulo": "Rechaza la novedad de recibo si la póliza no existe"
+ },
+ "OBJ-426": {
+  "huella": "f2f188e73a23c768",
+  "titulo": "La información auxiliar de novedades solo se genera para pólizas individuales"
+ },
+ "OBJ-427": {
+  "huella": "ac6e28c97412f49f",
+  "titulo": "El movimiento de una novedad se toma del cargue SIMON pendiente, y sin él se rechaza"
+ },
+ "OBJ-428": {
+  "huella": "6404f6f999e3143e",
+  "titulo": "El movimiento de la novedad define si se cancela, modifica, rehabilita o renueva"
+ },
+ "OBJ-429": {
+  "huella": "5cdde3bdd71ac27a",
+  "titulo": "Las novedades de una rehabilitación no se registran en la tabla auxiliar"
+ },
+ "OBJ-430": {
+  "huella": "f9026c7eff9554b5",
+  "titulo": "Una novedad nueva se copia con sus datos a la tabla auxiliar de novedades"
+ },
+ "OBJ-431": {
+  "huella": "1a77e5350465d8ac",
+  "titulo": "Al actualizar una novedad se busca la última fecha de modificación previa de la póliza"
+ },
+ "OBJ-432": {
+  "huella": "54dc171fca0b76c3",
+  "titulo": "Una cancelación sin modificación previa corrige el valor de la novedad auxiliar existente"
+ },
+ "OBJ-433": {
+  "huella": "1aa37d71aef1187b",
+  "titulo": "Una modificación o cancelación posterior registra la diferencia de valor de la novedad"
+ },
+ "OBJ-434": {
+  "huella": "1dba75e78b05b9a8",
+  "titulo": "Rechaza la novedad de valor si la póliza no existe"
+ },
+ "OBJ-435": {
+  "huella": "f2f188e73a23c768",
+  "titulo": "La información auxiliar de novedades de valor solo se genera para pólizas individuales"
+ },
+ "OBJ-436": {
+  "huella": "17a15a7beac778ca",
+  "titulo": "El movimiento de una novedad de valor se toma del cargue SIMON pendiente, y sin él se rechaza"
+ },
+ "OBJ-437": {
+  "huella": "6404f6f999e3143e",
+  "titulo": "El movimiento de la novedad de valor define si se cancela, modifica, rehabilita o renueva"
+ },
+ "OBJ-438": {
+  "huella": "c2fd79800ec7ca43",
+  "titulo": "Una novedad de valor se copia a la tabla auxiliar, salvo en rehabilitaciones"
+ },
+ "OBJ-439": {
+  "huella": "b202efd610b258fe",
+  "titulo": "Rechaza el histórico de valores del recibo si la póliza no existe, incluso al actualizar"
+ },
+ "OBJ-440": {
+  "huella": "c5c894489794bf5e",
+  "titulo": "El histórico auxiliar de valores solo se genera al insertar y para pólizas individuales"
+ },
+ "OBJ-441": {
+  "huella": "bebb31a6a8125892",
+  "titulo": "El tipo de movimiento del valor auxiliar se toma de la póliza SIMON pendiente de cargue"
+ },
+ "OBJ-442": {
+  "huella": "6404f6f999e3143e",
+  "titulo": "El movimiento 4, 2, 5 o 3 del valor auxiliar se traduce a CAN, MDE, REH o REN"
+ },
+ "OBJ-443": {
+  "huella": "fab2dc1288b12982",
+  "titulo": "Con un valor auxiliar nuevo se copia al histórico, salvo que sea rehabilitación"
+ },
+ "OBJ-444": {
+  "huella": "c3471a6ad2ae09c0",
+  "titulo": "El riesgo exige que la póliza exista, de lo contrario se rechaza por tipo no encontrado"
+ },
+ "OBJ-445": {
+  "huella": "d6ab82299f3d4e00",
+  "titulo": "El tratamiento de riesgos aplica solo a pólizas de tipo individual"
+ },
+ "OBJ-446": {
+  "huella": "611f1ac3c517cec9",
+  "titulo": "El movimiento de un riesgo individual se toma de la póliza SIMON pendiente de cargue"
+ },
+ "OBJ-447": {
+  "huella": "6404f6f999e3143e",
+  "titulo": "El movimiento 4, 2, 5 o 3 del riesgo se traduce a CAN, MDE, REH o REN"
+ },
+ "OBJ-448": {
+  "huella": "bb0d3eda76f44231",
+  "titulo": "Un riesgo individual nuevo se copia al auxiliar con su movimiento, incluida la rehabilitación"
+ },
+ "OBJ-449": {
+  "huella": "f6aaa314a16951eb",
+  "titulo": "Al actualizar un riesgo en cancelación se registra la diferencia de valores y primas"
+ },
+ "OBJ-450": {
+  "huella": "b6a0a5ead0da8539",
+  "titulo": "Al actualizar un riesgo sin cancelación se reemplazan sus valores asegurados y primas"
+ },
+ "OBJ-451": {
+  "huella": "7db8cf0d73eca5f0",
+  "titulo": "Si falla la copia del riesgo al auxiliar se rechaza la operación"
+ },
+ "OBJ-452": {
+  "huella": "85dbb2932c560c4d",
+  "titulo": "Un contrato vigente sin registro de migración al CRM lo recibe al guardarse"
+ },
+ "OBJ-453": {
+  "huella": "80994447c6567cd7",
+  "titulo": "Un contrato vigente nuevo genera un movimiento de inserción pendiente para el CRM"
+ },
+ "OBJ-454": {
+  "huella": "18f82c6076041be0",
+  "titulo": "Un contrato vigente modificado genera un movimiento de actualización para el CRM"
+ },
+ "OBJ-455": {
+  "huella": "330d6a47393ca5ea",
+  "titulo": "Al borrar un contrato aún no enviado al CRM se eliminan su migración y movimientos pendientes"
+ },
+ "OBJ-456": {
+  "huella": "705104be11c4ca2d",
+  "titulo": "El valor base índice del amparo toma el valor fijo de la tarifa cuando esta es por valor"
+ },
+ "OBJ-457": {
+  "huella": "0024c59c4e2ba338",
+  "titulo": "Sin tarifa para el amparo, el valor base índice se deja sin cambios"
+ },
+ "OBJ-458": {
+  "huella": "b4044c9f6310fba0",
+  "titulo": "Las fechas de inicio del contrato y de la cuota no pueden ser posteriores a hoy"
+ },
+ "OBJ-459": {
+  "huella": "04001dc3b235558c",
+  "titulo": "Cada inconsistencia de deuda recibe su secuencia consecutiva al crearse"
+ },
+ "OBJ-460": {
+  "huella": "37a63f331c8fae93",
+  "titulo": "Una inconsistencia de deuda nueva queda auditada con usuario y fecha de creación"
+ },
+ "OBJ-461": {
+  "huella": "08ab574768d00821",
+  "titulo": "Una suspensión de siniestro sin registro de migración lo recibe al guardarse"
+ },
+ "OBJ-462": {
+  "huella": "25d045803aa4f656",
+  "titulo": "Una suspensión de siniestro nueva genera un movimiento de inserción pendiente para el CRM"
+ },
+ "OBJ-463": {
+  "huella": "eccaa607533301bc",
+  "titulo": "Una suspensión de siniestro modificada genera un movimiento de actualización para el CRM"
+ },
+ "OBJ-464": {
+  "huella": "de394a87c817b2cd",
+  "titulo": "Al borrar una suspensión no enviada al CRM se eliminan su migración y movimientos pendientes"
+ },
+ "OBJ-465": {
+  "huella": "80d4568d798dc67e",
+  "titulo": "Los conceptos de deuda se generan solo si el siniestro queda en estado 04 y no existen"
+ },
+ "OBJ-466": {
+  "huella": "2272f6cf35f0acfd",
+  "titulo": "Al generar conceptos de deuda se crea uno por cada valor del siniestro"
+ },
+ "OBJ-467": {
+  "huella": "7c9ced86001a8bfa",
+  "titulo": "Si no se genera ningún concepto de deuda para el siniestro se rechaza la operación"
+ },
+ "OBJ-468": {
+  "huella": "b4f5a040033281af",
+  "titulo": "La fecha de ingreso de un reintegro debe ser la de hoy"
+ },
+ "OBJ-469": {
+  "huella": "30066c92efac2306",
+  "titulo": "Un error de objeto inexistente en deudas de clientes se notifica por correo"
+ },
+ "OBJ-470": {
+  "huella": "6345ded839d9a3c4",
+  "titulo": "Si la búsqueda del periodo devuelve un mensaje, se rechaza la operación"
+ },
+ "OBJ-471": {
+  "huella": "058933f40d887132",
+  "titulo": "La fecha de mora y el periodo se toman del dato nuevo o del anterior según la operación"
+ },
+ "OBJ-472": {
+  "huella": "b7a932f3c5afb7fd",
+  "titulo": "La menor fecha de pago de la liquidación se busca con el dato nuevo y luego con el anterior"
+ },
+ "OBJ-473": {
+  "huella": "0bbdd8b64d22a50a",
+  "titulo": "La fecha hasta no puede superar el último día del mes de la menor fecha de pago"
+ },
+ "OBJ-474": {
+  "huella": "15478832d661f57b",
+  "titulo": "Si cambia el concepto o el amparo de una deuda, se replica en su migración al CRM"
+ },
+ "OBJ-475": {
+  "huella": "c0aaa5b8c3f1ab20",
+  "titulo": "Una deuda sin registro de migración lo recibe al guardarse"
+ },
+ "OBJ-476": {
+  "huella": "1b4c2450cef079b2",
+  "titulo": "Una deuda nueva o modificada genera su movimiento pendiente para el CRM"
+ },
+ "OBJ-477": {
+  "huella": "c1c8b54aa7789cd3",
+  "titulo": "Al borrar una deuda no enviada al CRM se eliminan su migración y movimientos pendientes"
+ },
+ "OBJ-478": {
+  "huella": "634e2e06200bace6",
+  "titulo": "Un valor de liquidación sin registro de migración lo recibe al guardarse"
+ },
+ "OBJ-479": {
+  "huella": "5cf19294f8243886",
+  "titulo": "Un valor de liquidación nuevo o modificado genera su movimiento pendiente para el CRM"
+ },
+ "OBJ-480": {
+  "huella": "cd4b48ca9d873165",
+  "titulo": "Al borrar un valor de liquidación no enviado al CRM se eliminan su migración y movimientos"
+ },
+ "OBJ-481": {
+  "huella": "f0cbf83347774c7f",
+  "titulo": "Un valor negativo de ciertos orígenes exige detalle de liquidación y siniestro, o se rechaza"
+ },
+ "OBJ-482": {
+  "huella": "c9f48cd2b4ca2744",
+  "titulo": "Un valor negativo exige conocer el tipo de valor del concepto en los productos"
+ },
+ "OBJ-483": {
+  "huella": "cc8de9a056352ed7",
+  "titulo": "Si el concepto es de tipo S, se registra la deuda de la póliza por días y valor"
+ },
+ "OBJ-484": {
+  "huella": "7ccf9149cc3a40a3",
+  "titulo": "Si el concepto no es de tipo S pero es retención, también se registra la deuda de la póliza"
+ },
+ "OBJ-485": {
+  "huella": "0d7aa88751c5891a",
+  "titulo": "Al actualizar un valor negativo de origen D se exige el detalle de la liquidación"
+ },
+ "OBJ-486": {
+  "huella": "e596da40bafe53d4",
+  "titulo": "La variación de deuda es la diferencia entre valor nuevo y anterior por los días"
+ },
+ "OBJ-487": {
+  "huella": "70d676fd5dd890d8",
+  "titulo": "La deuda vigente de la desocupación es la de la serie máxima, o cero si no existe"
+ },
+ "OBJ-488": {
+  "huella": "16eabcf651d863dc",
+  "titulo": "Si el periodo de liquidación coincide con el de la deuda, se suma la variación a las deudas"
+ },
+ "OBJ-489": {
+  "huella": "68d6c8c73d46c8fc",
+  "titulo": "Si el periodo difiere del de la deuda, se suma el valor y se amplía el periodo adeudado"
+ },
+ "OBJ-490": {
+  "huella": "c3f0e6da2bce605b",
+  "titulo": "No se permite registrar valores de liquidación con los conceptos 07, 08, 09 o 13"
+ },
+ "OBJ-491": {
+  "huella": "35499a4d4f5eaa0a",
+  "titulo": "Cada cambio de un valor de liquidación se respalda con un consecutivo propio"
+ },
+ "OBJ-492": {
+  "huella": "f93cfafc2b39b9a0",
+  "titulo": "Al actualizar o borrar un valor de liquidación se guarda su imagen anterior con usuario"
+ },
+ "OBJ-493": {
+  "huella": "70e2f3c02c94e2ee",
+  "titulo": "Cualquier error no controlado en valores de liquidación se informa como error 20021"
+ },
+ "OBJ-494": {
+  "huella": "0f773c02c27a7e3f",
+  "titulo": "Solo se actúa si la liquidación se suspende por anulación de la deducción"
+ },
+ "OBJ-495": {
+  "huella": "a7937c9d8f5d6f75",
+  "titulo": "El valor de la deducción anulada sale del valor anterior por los días del detalle"
+ },
+ "OBJ-496": {
+  "huella": "3d3dea4f74274cfb",
+  "titulo": "Si falla la consulta del detalle de la liquidación se rechaza la anulación de la deducción"
+ },
+ "OBJ-497": {
+  "huella": "a7eb7aeb6b6b848c",
+  "titulo": "La anulación de una deducción automática queda registrada en la auditoría"
+ },
+ "OBJ-498": {
+  "huella": "b36cdcccacece565",
+  "titulo": "Si falla el registro en la auditoría de la deducción anulada se rechaza la operación"
+ },
+ "OBJ-499": {
+  "huella": "a08a4c14685ea4d3",
+  "titulo": "Una novedad de enero no puede tener año posterior al siguiente, salvo las de tipo 11"
+ },
+ "OBJ-500": {
+  "huella": "df8e00c083be5f73",
+  "titulo": "Una novedad fuera de enero no puede ser de año futuro, salvo las de tipo 06 y 11"
+ },
+ "OBJ-501": {
+  "huella": "4c8dd438fbfd35a6",
+  "titulo": "No se permite una imagen de valor de liquidación con operación A y origen E"
+ },
+ "OBJ-502": {
+  "huella": "69403dcf853c933a",
+  "titulo": "El certificado debe pertenecer a una póliza de clase 00 y ramo 12"
+ },
+ "OBJ-503": {
+  "huella": "623e9815b4695649",
+  "titulo": "Un certificado de póliza tipo C no cerrado no admite cambios de prima neta ni IVA"
+ },
+ "OBJ-504": {
+  "huella": "1fa00ca593544506",
+  "titulo": "La fecha hasta de la liquidación no puede pasar del fin del mes a tres meses"
+ },
+ "OBJ-505": {
+  "huella": "ffe4f35b13552ca4",
+  "titulo": "El tipo de operación auditada se define como inserción, actualización o borrado"
+ },
+ "OBJ-506": {
+  "huella": "99c4b769ed47d801",
+  "titulo": "Todo cambio en el detalle de liquidación se copia a una tabla de respaldo"
+ },
+ "OBJ-507": {
+  "huella": "35dd0b49edbf645d",
+  "titulo": "Al actualizar o borrar el detalle de liquidación se guarda su imagen anterior"
+ },
+ "OBJ-508": {
+  "huella": "a3f1754a7ced4802",
+  "titulo": "Al suspender una liquidación con siniestro activo sin suspensión de hoy, se audita y se avisa"
+ },
+ "OBJ-509": {
+  "huella": "e3817d3b0330be53",
+  "titulo": "El histórico de deudas de pólizas marca la operación como actualización o borrado"
+ },
+ "OBJ-510": {
+  "huella": "7e5d1e9b2711ac29",
+  "titulo": "Al actualizar o borrar una deuda de póliza se guarda su imagen completa anterior"
+ },
+ "OBJ-511": {
+  "huella": "5b2f8429459143a2",
+  "titulo": "El factor de IVA sale del parámetro más reciente, y sin él se rechaza la operación"
+ },
+ "OBJ-512": {
+  "huella": "dd0c036d4847df83",
+  "titulo": "El convenio particular vigente se busca por la radicación y la póliza del amparo"
+ },
+ "OBJ-513": {
+  "huella": "8b7aeddde61697dd",
+  "titulo": "Sin radicación, se usa el convenio vigente como inducción si el titular lo pide por web"
+ },
+ "OBJ-514": {
+  "huella": "aee8b251560cbb3b",
+  "titulo": "Si el titular de la póliza no tiene novedad web en el convenio, no se aplican tasas"
+ },
+ "OBJ-515": {
+  "huella": "a65985f3cab1cf4c",
+  "titulo": "Un convenio no puede ser retroactivo respecto al inicio de vigencia del amparo"
+ },
+ "OBJ-516": {
+  "huella": "7d6a71f9da3cdd08",
+  "titulo": "Para el amparo 01 se fija la tasa del convenio y se recalculan las primas"
+ },
+ "OBJ-517": {
+  "huella": "7acadfa6d0d2dcc6",
+  "titulo": "Para el amparo 08 integral se fija la tasa integral y se descuenta la prima neta"
+ },
+ "OBJ-518": {
+  "huella": "75c006a7cb2b942f",
+  "titulo": "La solicitud web del titular con amparo 01 se radica en el convenio como inducción"
+ },
+ "OBJ-519": {
+  "huella": "8ba9b1ae22df7516",
+  "titulo": "El amparo se registra como asegurado del convenio y se ignora si ya existe"
+ },
+ "OBJ-520": {
+  "huella": "4878143f9be95b4b",
+  "titulo": "La rama de inducción repite el cálculo de tasas, la validación y los registros del convenio"
+ },
+ "OBJ-521": {
+  "huella": "2e05e82027cbd4ab",
+  "titulo": "Un error inesperado al insertar un asegurado del convenio rechaza la inserción"
+ },
+ "OBJ-522": {
+  "huella": "6fdc907459675f8e",
+  "titulo": "Con convenio particular integral vigente y tasa 0, la diferencia de la novedad queda en 0"
+ },
+ "OBJ-523": {
+  "huella": "54ed27954c4f37a9",
+  "titulo": "Un error inesperado en el cálculo del convenio integral se rechaza con el código -20107"
+ },
+ "OBJ-524": {
+  "huella": "cabf3c4ef0d62b0a",
+  "titulo": "Un compromiso de reintegro ya recibido pasa automáticamente a estado T"
+ },
+ "OBJ-525": {
+  "huella": "6bf595fdd9f1bb7c",
+  "titulo": "Al cambiar fecha o concepto de un compromiso de reintegro se registra la cabecera de auditoría"
+ },
+ "OBJ-526": {
+  "huella": "3380873c4f00bdf3",
+  "titulo": "Al cambiar fecha o concepto de un compromiso se guarda el detalle anterior para auditoría"
+ },
+ "OBJ-527": {
+  "huella": "6ac48dac0d7ec148",
+  "titulo": "Si falla el registro de auditoría del compromiso de reintegro se rechaza la operación"
+ },
+ "OBJ-528": {
+  "huella": "eb726bccae631259",
+  "titulo": "Un error inesperado al actualizar un compromiso de reintegro se rechaza con el código -20500"
+ },
+ "OBJ-529": {
+  "huella": "5a98fe47644f4337",
+  "titulo": "La deuda de póliza queda pagada o no pagada según la diferencia entre deuda y pagado"
+ },
+ "OBJ-530": {
+  "huella": "c2d75740b612b9fe",
+  "titulo": "Un error inesperado al marcar el pago de una deuda de póliza se rechaza con el código -20501"
+ },
+ "OBJ-531": {
+  "huella": "17706a9cae01ccb3",
+  "titulo": "El número de pagos de un límite individual se copia a la deuda del cliente asociada"
+ },
+ "OBJ-532": {
+  "huella": "f69ed7abf0a562ba",
+  "titulo": "Si falla la sincronización de pagos con la deuda del cliente se registra una inconsistencia"
+ },
+ "OBJ-533": {
+  "huella": "58cb62ef4f8cc199",
+  "titulo": "Una liquidación solo se acepta si su fecha de pago está vigente"
+ },
+ "OBJ-534": {
+  "huella": "0b896e1391b32074",
+  "titulo": "Una fecha de pago no parametrizada no impide registrar la liquidación"
+ },
+ "OBJ-535": {
+  "huella": "810c5fd30392f130",
+  "titulo": "Un error al consultar la vigencia de la fecha de pago rechaza la liquidación"
+ },
+ "OBJ-536": {
+  "huella": "ba57c071c9c7fc58",
+  "titulo": "Al crear una liquidación se guarda una copia de respaldo con sus valores nuevos"
+ },
+ "OBJ-537": {
+  "huella": "4086fcead3090e48",
+  "titulo": "Al modificar o borrar una liquidación se guarda una copia de respaldo con sus valores anteriores"
+ },
+ "OBJ-538": {
+  "huella": "7e9dc552275fdd5b",
+  "titulo": "Al crear una deuda de póliza con compromiso de reintegro, este se marca como rentado"
+ },
+ "OBJ-539": {
+  "huella": "d073f5cb01b1eb15",
+  "titulo": "Cuando la deuda de póliza queda totalmente pagada, el compromiso se marca como recaudado"
+ },
+ "OBJ-540": {
+  "huella": "7718d4c37d5da91e",
+  "titulo": "Un error inesperado al marcar un compromiso de reintegro se rechaza con el código -20500"
+ },
+ "OBJ-541": {
+  "huella": "0ad824d7968f4e74",
+  "titulo": "El concepto de la deuda determina si corresponde a un siniestro"
+ },
+ "OBJ-542": {
+  "huella": "7d07fd31c43044ed",
+  "titulo": "Si falla la consulta del tipo de concepto se registra una inconsistencia y se continúa"
+ },
+ "OBJ-543": {
+  "huella": "402476ec69f00927",
+  "titulo": "Una deuda nueva por siniestro aumenta los abonos totales y de siniestro del cliente"
+ },
+ "OBJ-544": {
+  "huella": "3340741b68ed55d6",
+  "titulo": "Al borrar una deuda por siniestro se reducen los abonos totales y de siniestro del cliente"
+ },
+ "OBJ-545": {
+  "huella": "c89ac05b78a9fdb9",
+  "titulo": "Si falla la actualización de abonos del cliente se registra una inconsistencia y se continúa"
+ },
+ "OBJ-546": {
+  "huella": "ff3bfbcbbaeaeca1",
+  "titulo": "El valor de un concepto debe existir en los riesgos vigentes de pólizas de menos de 100000"
+ },
+ "OBJ-547": {
+  "huella": "25ea07acd2f5c0bd",
+  "titulo": "Un cambio en el valor del concepto debe coincidir con el valor registrado en el riesgo vigente"
+ },
+ "OBJ-548": {
+  "huella": "5548007d568e261c",
+  "titulo": "El valor del concepto 01 no puede ser cero"
+ },
+ "OBJ-549": {
+  "huella": "957c172aff0381a9",
+  "titulo": "El concepto de valor debe estar parametrizado en el producto y aporta el valor base"
+ },
+ "OBJ-550": {
+  "huella": "c02dc83d855892a8",
+  "titulo": "El amparo debe existir en los riesgos vigentes y aporta el valor asegurado total"
+ },
+ "OBJ-551": {
+  "huella": "ef49c0631130177d",
+  "titulo": "Se suman los valores de los conceptos del amparo distintos del valor base"
+ },
+ "OBJ-552": {
+  "huella": "0021107e19583b61",
+  "titulo": "El valor asegurado del amparo debe ser igual a la suma de sus conceptos"
+ },
+ "PKG_DETALLE_OPERACION.CREAR_DATOS_CONTRATO": {
+  "huella": "2bd9aad891420c38",
+  "titulo": "Crea o actualiza los datos del contrato de una solicitud según el concepto"
+ },
+ "PKG_DETALLE_OPERACION.PRC_REINGRESO_SEGURO": {
+  "huella": "5c01001bbbb26dcd",
+  "titulo": "Reingresa al seguro una solicitud retirada y levanta la suspensión de pagos"
+ },
+ "PKG_INTERFACE_TRONADOR.PRC_VALOR_PRIMA": {
+  "huella": "4f448ad4c80c40a8",
+  "titulo": "Calcula la prima y el valor asegurado de un amparo tarifado en Tronador"
+ },
+ "PKG_NOVEDADES_WEB_JAVA.PRC_RLZAR_AMNTO_CP": {
+  "huella": "0a0b9bdc1ff56540",
+  "titulo": "Duplica el valor asegurado de la cláusula penal cuando aumenta el canon"
+ },
+ "PKG_OPERACION.PRC_CALC_VLOR_ASGDO_CLSLA_PENL": {
+  "huella": "3335c6b514338579",
+  "titulo": "Calcula el valor asegurado de la cláusula penal como el doble del canon"
+ },
+ "PKG_OPERACION.PRC_DEV_PRIMAS": {
+  "huella": "f1806c8aa8429337",
+  "titulo": "Registra la devolución de primas de un amparo y la descuenta del certificado"
+ },
+ "PKG_OPERACION.PRC_DEV_PRIMAS_POLIZA": {
+  "huella": "1e91a602b1e052d3",
+  "titulo": "Registra la devolución de primas de un amparo a nivel de póliza"
+ },
+ "PKG_OPERACION.PRC_GUARDA_IVA_CLSLA_PENL": {
+  "huella": "d6036e3fdc7bad06",
+  "titulo": "Guarda el parámetro de IVA de la cláusula penal de una solicitud"
+ },
+ "PKG_OPERACION.PRC_NOVEDADES": {
+  "huella": "692afc0ef9ce5b49",
+  "titulo": "Registra una novedad de un amparo tras validar y liquidar sus primas"
+ },
+ "PKG_OPERACION.PRC_VALIDA_MANUAL": {
+  "huella": "0694ca8289eb907f",
+  "titulo": "Valida una novedad manual o web y crea el certificado del periodo si falta"
+ },
+ "PKG_SINIESTROS.FUN_FCHA_PAGO": {
+  "huella": "74c9c7b7e844516b",
+  "titulo": "Calcula la próxima fecha de pago vigente de una póliza y su periodo"
+ },
+ "PKG_SINIESTROS.FUN_FECHA_PAGO": {
+  "huella": "a449cbfb92b515c1",
+  "titulo": "Calcula la próxima fecha de pago de un siniestro según giro y fecha de mora"
+ },
+ "PK_TERCEROS.CLIENTE_RESTRINGIDO": {
+  "huella": "230fec5e53d0a404",
+  "titulo": "Consulta el estado de restricción de un tercero y audita los bloqueos"
+ },
+ "PK_TERCEROS.F_NOMBRES": {
+  "huella": "4ef718b694196238",
+  "titulo": "Devuelve el nombre completo de un tercero según su tipo de persona"
+ },
+ "PK_TERCEROS.PRC_VALIDAR_DIRECCION": {
+  "huella": "9752d5126335603b",
+  "titulo": "Normaliza, valida y estandariza una dirección escrita por el usuario"
+ },
+ "PR_CORREGIR_LIQUIDACION": {
+  "huella": "185e9bea2e72c5da",
+  "titulo": "Corrige el canon de las liquidaciones de una solicitud desde una fecha dada"
+ },
+ "R-G1-002": {
+  "huella": "1a64d3c7871b5136",
+  "titulo": "Al abrir la forma se fijan los códigos de novedad y se limpian los datos de la solicitud"
+ },
+ "R-G1-003": {
+  "huella": "1659845edca85c8f",
+  "titulo": "Al iniciar se consultan coberturas y amparos y se oculta la marca de IVA"
+ },
+ "R-G1-004": {
+  "huella": "187f141cb79ed8a5",
+  "titulo": "El encabezado muestra el usuario de base de datos y oculta los botones de ayuda"
+ },
+ "R-G1-005": {
+  "huella": "1b5154651b9a8330",
+  "titulo": "Al salir de la forma se conserva el número de solicitud para las formas llamadas"
+ },
+ "R-G1-006": {
+  "huella": "f2d32e5d9e885b85",
+  "titulo": "Con novedad de ingreso se habilitan dirección, destino y tipo del inmueble"
+ },
+ "R-G1-007": {
+  "huella": "98186c62994b568a",
+  "titulo": "Tras elegir la novedad el cursor pasa al código del amparo"
+ },
+ "R-G1-009": {
+  "huella": "e6f02128cb6d4a06",
+  "titulo": "Consulta el significado de un código de dominio y deja el valor devuelto vacío"
+ },
+ "R-G1-010": {
+  "huella": "d4d3fef9d81b90b5",
+  "titulo": "Traduce errores conocidos de la forma a alertas de precaución y detiene la operación"
+ },
+ "R-G1-011": {
+  "huella": "9f3e960f0005a8b8",
+  "titulo": "Ante un error en dirección o solicitud se muestra el mensaje y se detiene la operación"
+ },
+ "R-G1-015": {
+  "huella": "8aa25880ca0974e4",
+  "titulo": "El número de solicitud se replica entre bloques y se despliegan sus datos"
+ },
+ "R-G1-032": {
+  "huella": "df9456e092c89cd7",
+  "titulo": "Los límites de cobertura e indemnización quedan siempre deshabilitados"
+ },
+ "R-G1-034": {
+  "huella": "5b85303c669d11ef",
+  "titulo": "La consulta de límites de cobertura e indemnización está comentada y no se ejecuta"
+ },
+ "R-G1-038": {
+  "huella": "98dc398ce8835277",
+  "titulo": "El botón de registro repite la validación de fechas iguales y el guardado"
+ },
+ "R-G1-052": {
+  "huella": "11bf9d4e46e6d621",
+  "titulo": "El reingreso del adicional no compara la fecha de retiro del amparo básico"
+ },
+ "R-G1-059": {
+  "huella": "cd109458ed27b978",
+  "titulo": "El ajuste de fecha de la cuota de administración en ingreso quedó desactivado"
+ },
+ "R-G1-084": {
+  "huella": "51ee18e3e8bec5f5",
+  "titulo": "Al cambiar la marca de IVA se recalcula el valor asegurado de la cláusula penal"
+ },
+ "R-G1-091": {
+  "huella": "851e3d3d5606e4b3",
+  "titulo": "Al consultar la solicitud se resuelven tipo y destino del inmueble y nombre de póliza"
+ },
+ "R-G1-122": {
+  "huella": "897e3df0e0beb602",
+  "titulo": "Al abrir el bloque se limpia el teléfono y al cancelar se vuelve a la solicitud"
+ },
+ "R-G1-147": {
+  "huella": "786c84328b01c905",
+  "titulo": "La cesión vuelve a verificar que el amparo tenga retiro en la póliza actual"
+ },
+ "R-G1-157": {
+  "huella": "d4bde0679b98624f",
+  "titulo": "La segunda pantalla de solicitud despliega los datos sin validar que haya novedades"
+ },
+ "R-G1-175": {
+  "huella": "8d264646d3a50de0",
+  "titulo": "La búsqueda de tasas por amparo, póliza o riesgo no es verificable en este código"
+ },
+ "RN-001": {
+  "huella": "465cd082f9153e86",
+  "titulo": "Con módulo 3 se deshabilitan las novedades de ingreso, retiro, cesión y similares"
+ },
+ "RN-002": {
+  "huella": "a79cf8bf7f1f93fe",
+  "titulo": "Una póliza individual no admite novedades, aunque esta rama nunca se alcanza"
+ },
+ "RN-003": {
+  "huella": "925c351e1dc0c54e",
+  "titulo": "Las pólizas de cumplimiento (garantía 820) no admiten novedades"
+ },
+ "RN-004": {
+  "huella": "5b517dac6558c2ac",
+  "titulo": "No se permiten novedades en pólizas del NIT de Aseguradora El Libertador"
+ },
+ "RN-005": {
+  "huella": "1ed6f1509e9d909b",
+  "titulo": "Sin dirección registrada solo se permite digitarla con novedad 17 y módulo 2"
+ },
+ "RN-006": {
+  "huella": "58f652d6350783ea",
+  "titulo": "Con ingreso, todos los valores nuevos deben tener la misma fecha de novedad"
+ },
+ "RN-007": {
+  "huella": "286afc3b87266305",
+  "titulo": "No se ingresa la cuota de administración si la solicitud ya la tiene asegurada"
+ },
+ "RN-008": {
+  "huella": "5b604852cc5e8816",
+  "titulo": "Un inmueble de destino comercial toma tipo de aumento, porcentaje e IVA de parámetros"
+ },
+ "RN-009": {
+  "huella": "ce7783b06bd6840f",
+  "titulo": "En la cláusula penal sin mensaje se guarda el IVA elegido por el usuario"
+ },
+ "RN-010": {
+  "huella": "0782a8c7a432509c",
+  "titulo": "En el cambio de inmueble con novedad jurídica el canon no puede aumentar"
+ },
+ "RN-011": {
+  "huella": "cabcfaa9c3146c74",
+  "titulo": "Un canon que sube más de 40% exige confirmar reestudio y queda auditado"
+ },
+ "RN-012": {
+  "huella": "ed45b3935c31d126",
+  "titulo": "Un aumento con cambios registra la novedad y sin cambios se revierte"
+ },
+ "RN-013": {
+  "huella": "e2f20938de00985a",
+  "titulo": "En indemnizaciones el aumento solo se permite según el estado de pago y del siniestro"
+ },
+ "RN-014": {
+  "huella": "31591832e8dc27cf",
+  "titulo": "El reingreso se rechaza solo para los amparos 02 y 03, sin exigir el amparo básico"
+ },
+ "RN-015": {
+  "huella": "be20462f39e7a84e",
+  "titulo": "Una solicitud ya asegurada por un amparo no puede ingresar de nuevo por ese amparo"
+ },
+ "RN-017": {
+  "huella": "38d59336ea43bbe9",
+  "titulo": "La póliza destino de la cesión no puede ser la misma póliza de origen"
+ },
+ "RN-018": {
+  "huella": "ec55195a9779df08",
+  "titulo": "La póliza destino de la cesión debe existir y estar vigente"
+ },
+ "RN-019": {
+  "huella": "00c2cbcbe40404cf",
+  "titulo": "La cesión exige un retiro previo del amparo en la póliza actual"
+ },
+ "RN-020": {
+  "huella": "570da03ff0372266",
+  "titulo": "El mes del retiro debe coincidir con el período si la póliza destino se expidió en ese mes"
+ },
+ "RN-021": {
+  "huella": "3bf0408fc2db43db",
+  "titulo": "La solicitud no puede seguir vigente en riesgos asegurados para ceder el contrato"
+ },
+ "RN-022": {
+  "huella": "38f5791aba60f4f2",
+  "titulo": "Al cerrar la cesión, la estrategia 3 de una póliza tipo C pasa a 5"
+ },
+ "RN-023": {
+  "huella": "ab12bd6e22868d62",
+  "titulo": "El cambio de inmueble solo se permite para el amparo básico"
+ },
+ "RN-024": {
+  "huella": "183d73ddeb2b3bae",
+  "titulo": "El valor asegurado del cambio de inmueble no puede ser cero"
+ },
+ "RN-025": {
+  "huella": "c5f988aec73d7b63",
+  "titulo": "La dirección del nuevo inmueble es obligatoria para aplicar el cambio de inmueble"
+ },
+ "RN-026-CI": {
+  "huella": "cc3d5e8f4e0bf624",
+  "titulo": "Con anexo de hogar el cambio de inmueble lo retira siempre antes de continuar"
+ },
+ "RN-026-DIR": {
+  "huella": "5ac764e3c5afaad1",
+  "titulo": "Sin servicio de asistencia en la ciudad no se inserta la dirección de un riesgo con amparo externo"
+ },
+ "RN-027": {
+  "huella": "eade7c97098e8b6d",
+  "titulo": "Con la cláusula penal la devolución no puede ser menor a 1 peso"
+ },
+ "RN-028": {
+  "huella": "b9dfca93b6cdf422",
+  "titulo": "La devolución no puede superar la prima neta de referencia del amparo"
+ },
+ "RN-029": {
+  "huella": "23d1daa35b47a91e",
+  "titulo": "La devolución de cláusula penal no se permite pasado un año desde el ingreso del amparo"
+ },
+ "RN-030": {
+  "huella": "790c9834a02da1cc",
+  "titulo": "Con siniestros del amparo de cláusula penal en la solicitud no se permite la devolución"
+ },
+ "RN-031": {
+  "huella": "47b1dcffdf3c69fb",
+  "titulo": "Sin fecha de retiro del amparo de cláusula penal no se permite la devolución"
+ },
+ "RN-032": {
+  "huella": "d719c2a3583e6466",
+  "titulo": "La fecha de novedad es obligatoria"
+ },
+ "RN-033": {
+  "huella": "85a3292d2ce336eb",
+  "titulo": "La fecha de novedad no puede ser anterior a la fecha de ingreso del canon"
+ },
+ "RN-034": {
+  "huella": "3974bb3741351861",
+  "titulo": "Sin fecha de ingreso, la fecha no puede ser anterior al canon ni a la fecha de la póliza"
+ },
+ "RN-035": {
+  "huella": "bdc7951343fa41b1",
+  "titulo": "La fecha de novedad debe corresponder al día primero del mes"
+ },
+ "RN-036": {
+  "huella": "d3bf96d0e22ce9b0",
+  "titulo": "El año de la fecha de novedad no puede ser anterior al año pasado"
+ },
+ "RN-037": {
+  "huella": "e55bf877ffa86aef",
+  "titulo": "La fecha de novedad no puede superar el mes siguiente al actual"
+ },
+ "RN-038": {
+  "huella": "ae3f150efffa1ed1",
+  "titulo": "La fecha de novedad no puede ser anterior a doce meses atrás"
+ },
+ "RN-039": {
+  "huella": "5d429c1857137dd5",
+  "titulo": "En el ingreso de la cuota la fecha debe coincidir con la fecha del período"
+ },
+ "RN-040-DIR": {
+  "huella": "f13aa4ed91711ee9",
+  "titulo": "El estrato de la dirección del inmueble, si se informa, debe estar entre 1 y 7"
+ },
+ "RN-040-DRC": {
+  "huella": "fb3a868807aa90ef",
+  "titulo": "El estrato del nuevo inmueble, si se informa, debe estar entre 1 y 7"
+ },
+ "RN-040-DRC2": {
+  "huella": "1d900cbbe9d8ec24",
+  "titulo": "El estrato del inmueble en la segunda pantalla de cambio, si se informa, debe estar entre 1 y 7"
+ },
+ "RN-040-SES": {
+  "huella": "597aab3742c8e2f6",
+  "titulo": "El estrato del inmueble debe estar entre 1 y 7"
+ },
+ "RN-041-DIR": {
+  "huella": "c3f0568a9213e208",
+  "titulo": "El área de la dirección del inmueble, si se informa, debe estar entre 1 y 400 m²"
+ },
+ "RN-041-DRC": {
+  "huella": "360e845717d4c184",
+  "titulo": "El área del nuevo inmueble, si se informa, debe estar entre 1 y 400 m²"
+ },
+ "RN-041-DRC2": {
+  "huella": "ac6fac58e2fa1dfd",
+  "titulo": "El área del inmueble en la segunda pantalla de cambio debe estar entre 1 y 400 m²"
+ },
+ "RN-041-SES": {
+  "huella": "1183f1bcff858efa",
+  "titulo": "El área del inmueble debe estar entre 1 y 400 metros cuadrados"
+ },
+ "RN-042-DIR": {
+  "huella": "e2b4943d682094ee",
+  "titulo": "La ciudad de la dirección del inmueble debe estar dentro de las zonas de cobertura"
+ },
+ "RN-042-DRC": {
+  "huella": "ccdcd4afbb8a3c94",
+  "titulo": "La ciudad del inmueble en el cambio debe estar autorizada para la sucursal y existir"
+ },
+ "RN-042-DRC2": {
+  "huella": "d22eca4fe221e53c",
+  "titulo": "La ciudad del inmueble en la segunda pantalla de cambio debe estar dentro de la cobertura"
+ },
+ "RN-042-SES": {
+  "huella": "6a0735592c8a0677",
+  "titulo": "La ciudad del inmueble debe estar autorizada para la sucursal y existir en el catálogo"
+ },
+ "RN-043-DIR": {
+  "huella": "9b7a6976f1c113fc",
+  "titulo": "La dirección del inmueble se estandariza y luego el cursor avanza al teléfono"
+ },
+ "RN-043-DRC": {
+  "huella": "d5876de59dbb3ebd",
+  "titulo": "La dirección del nuevo inmueble se estandariza y es error si queda vacía o con mensaje"
+ },
+ "RN-043-DRC2": {
+  "huella": "f7154f70d006a83e",
+  "titulo": "La dirección del inmueble en la segunda pantalla se estandariza antes de pasar al teléfono"
+ },
+ "RN-043-SES": {
+  "huella": "7c60b11382a1029f",
+  "titulo": "En el ingreso la dirección del inmueble se estandariza y se rechaza si queda vacía"
+ },
+ "RN-044": {
+  "huella": "4d131041b920a3f9",
+  "titulo": "Sin novedad escogida se rechaza la solicitud; con novedad se despliegan sus datos"
+ },
+ "RN-045": {
+  "huella": "24322d687af086d9",
+  "titulo": "No se permite trabajar en la solicitud sin haber digitado su número"
+ },
+ "RN-046": {
+  "huella": "bde52b022f6dbce1",
+  "titulo": "La póliza de devolución debe existir con la misma compañía y sucursal del usuario"
+ },
+ "RN-047": {
+  "huella": "cbc1c33b75a0cf85",
+  "titulo": "Una tasa de riesgo nula o en cero impide la devolución de primas"
+ },
+ "RN-048": {
+  "huella": "8ba2de387641121b",
+  "titulo": "Se validan las primas antes de exigir que el valor de devolución no sea nulo"
+ },
+ "RN-049": {
+  "huella": "8008e95dd7c7e09f",
+  "titulo": "La devolución por póliza exige indicar la póliza y el valor a devolver"
+ },
+ "RN-NEW-01": {
+  "huella": "8c3d9f9d19033d67",
+  "titulo": "El valor del amparo solo se edita si el amparo permite modificar valores asegurados"
+ },
+ "RN-NEW-02": {
+  "huella": "26558a0cd55ef633",
+  "titulo": "Se marca si la solicitud tiene seguro vigente y si tiene valor de cuota"
+ },
+ "RN-NEW-03": {
+  "huella": "250606e8afbec90a",
+  "titulo": "Se informa si la solicitud ingresó por un convenio vigente"
+ },
+ "RN-NEW-04": {
+  "huella": "779099355543f3aa",
+  "titulo": "Se cargan los datos de la solicitud en estudio: póliza, arrendatario, canon y límites"
+ },
+ "RN-NEW-05": {
+  "huella": "befb7404a5a5af0a",
+  "titulo": "Si la solicitud no existe en estudio, vigentes ni recibos, se informa que no existe"
+ },
+ "RN-NEW-06": {
+  "huella": "3c74b2c6c7226fa9",
+  "titulo": "Se carga la dirección de riesgo del inmueble, o la de estudio si no existe"
+ },
+ "RN-NEW-07": {
+  "huella": "26d2f3b2ca666f4f",
+  "titulo": "El arrendatario vigente se toma de la solicitud o, si no hay, de los recibos"
+ },
+ "RN-NEW-08": {
+  "huella": "4274342b60368bcf",
+  "titulo": "Solo se informa si la póliza consultada pertenece a otra sucursal"
+ },
+ "RN-NEW-09": {
+  "huella": "64cfc22d61402911",
+  "titulo": "Se determinan las fechas de ingreso del canon, la cuota y los amparos adicionales"
+ },
+ "RN-NEW-10": {
+  "huella": "6ece2c6307831742",
+  "titulo": "Se determinan las fechas de aumento y de retiro del canon, la cuota y los adicionales"
+ },
+ "RN-NEW-11": {
+  "huella": "415f6bd6e7d06df9",
+  "titulo": "Se obtienen el nombre y estado de la póliza y el período de la novedad"
+ },
+ "RN-NEW-12": {
+  "huella": "74f23b9c20dde348",
+  "titulo": "Los valores del amparo se cargan de los vigentes, los históricos o los conceptos del amparo"
+ },
+ "RN-NEW-13": {
+  "huella": "db8a2cc038950a6c",
+  "titulo": "El valor asegurado nuevo se calcula por prima salvo que el amparo permita modificarlo"
+ },
+ "RN-NEW-14": {
+  "huella": "61586fbf10bd3e78",
+  "titulo": "En cláusula penal el valor asegurado se calcula y se habilita el IVA para destino comercial"
+ },
+ "RN-NEW-15": {
+  "huella": "707089f39221fde2",
+  "titulo": "Se identifica el amparo de hogar y su valor asegurado vigente"
+ },
+ "RN-NEW-16": {
+  "huella": "98a09ab0f9d448af",
+  "titulo": "La fecha de la novedad depende del certificado, su estado y el período de cierre"
+ },
+ "RN-NEW-17": {
+  "huella": "6caece051d6109f7",
+  "titulo": "Se reliquida el riesgo con la nueva tasa del amparo si hay código y descripción"
+ },
+ "RN-NEW-18": {
+  "huella": "9bbef3d2b1fb9573",
+  "titulo": "Con ingreso de solo la cuota se trata como aumento y se ajusta el contador"
+ },
+ "RN-NEW-19": {
+  "huella": "b0499c0732a9ce91",
+  "titulo": "El tipo de inmueble debe corresponder al destino antes de guardar"
+ },
+ "RN-NEW-20": {
+  "huella": "a283f03c46769404",
+  "titulo": "El amparo 11 de un inmueble comercial exige área mayor que cero salvo en novedad 02"
+ },
+ "RN-NEW-21": {
+  "huella": "6d8ce8d1c249ea2f",
+  "titulo": "Con convenio vigente, el amparo integral no admite aumentos y la cesión no toma sus tasas"
+ },
+ "RN-NEW-22": {
+  "huella": "c5beb7b9e7d87199",
+  "titulo": "Con póliza vigente y novedad distinta de retiro se rechaza al arrendatario restringido"
+ },
+ "RN-NEW-23": {
+  "huella": "e8b8b7a98b432fd6",
+  "titulo": "Con la póliza no vigente solo se permite la cesión y se rechazan las demás novedades"
+ },
+ "RN-NEW-24": {
+  "huella": "3f90fbf3b110d326",
+  "titulo": "Los amparos 02 y 03 no admiten novedades y los de límite de tiempo rechazan algunas"
+ },
+ "RN-NEW-25": {
+  "huella": "e877485de94c7785",
+  "titulo": "El ingreso solo se hace desde Operación y se bloquea si el retiro es del mismo período"
+ },
+ "RN-NEW-26": {
+  "huella": "9579f0f19a93de92",
+  "titulo": "El retiro solo se hace desde Operación y borra los vigentes que quedan sin amparo básico"
+ },
+ "RN-NEW-27": {
+  "huella": "007e98afb73cce11",
+  "titulo": "El aumento no puede dejar el valor asegurado en cero salvo en la cuota de administración"
+ },
+ "RN-NEW-28": {
+  "huella": "e99e3fdb1667182b",
+  "titulo": "Cada novedad abre su ventana y casi todas exigen estar en el módulo de Operación"
+ },
+ "RN-NEW-29": {
+  "huella": "806772457f2d3629",
+  "titulo": "El reingreso exige haber estado asegurado, retiro menor de doce meses y sin retiro automático"
+ },
+ "RN-NEW-30": {
+  "huella": "c32927561f14751a",
+  "titulo": "Al reingresar se ejecuta el reingreso, se graba la novedad 05 y se confirma"
+ },
+ "RN-NEW-31": {
+  "huella": "58e278c4e1453010",
+  "titulo": "La modificación de datos exige solicitud asegurada y módulo de Operación"
+ },
+ "RN-NEW-32": {
+  "huella": "489a47daebb2dfa7",
+  "titulo": "La novedad 17 solo abre la ventana de dirección si no existe dirección de riesgo"
+ },
+ "RN-NEW-33": {
+  "huella": "04a1d2bd371cae91",
+  "titulo": "El concepto de valor debe existir para el ramo y el concepto 04 toma el valor de renta"
+ },
+ "RN-NEW-34": {
+  "huella": "2e922deb08e4de25",
+  "titulo": "Los valores de canon y renta digitados se guardan para validar los demás conceptos"
+ },
+ "RN-NEW-35": {
+  "huella": "81c7c87c25faa4b4",
+  "titulo": "La fecha digitada del canon sirve de fecha de referencia para los demás conceptos"
+ },
+ "RN-NEW-36": {
+  "huella": "2c706b02598c00b0",
+  "titulo": "El ingreso solo procede con fecha de máximo doce meses atrás y amparos distintos de 02 y 03"
+ },
+ "RN-NEW-37": {
+  "huella": "1c52a17688855ad2",
+  "titulo": "En el ingreso se omite la cuota en cero y se rechaza el amparo ya asegurado"
+ },
+ "RN-NEW-38": {
+  "huella": "8a559d0690d5c04c",
+  "titulo": "La primera novedad de la solicitud pasa por la validación manual de operación"
+ },
+ "RN-NEW-39": {
+  "huella": "73a3c9648ce58a3d",
+  "titulo": "Un rechazo se consulta por código y ramo, y según su tipo bloquea o pide confirmación"
+ },
+ "RN-NEW-40": {
+  "huella": "1ab34df89b62720f",
+  "titulo": "Tras un rechazo no bloqueante el usuario decide si lo registra o continúa la novedad"
+ },
+ "RN-NEW-41": {
+  "huella": "6fdd43a94bbb3385",
+  "titulo": "Si la póliza no tiene certificado se crea uno nuevo con numeración de extractos"
+ },
+ "RN-NEW-42": {
+  "huella": "0b410f088a64e36e",
+  "titulo": "La novedad se aplica por registro y un mensaje de restringido se trata como aviso"
+ },
+ "RN-NEW-43": {
+  "huella": "f2bf8e48e7559835",
+  "titulo": "Cuando hubo rechazo no bloqueante se audita la diferencia de valor sobre el límite permitido"
+ },
+ "RN-NEW-44": {
+  "huella": "a751ff667c7714fe",
+  "titulo": "La cuota de administración reemplaza el rastro de novedad previo con la misma fecha"
+ },
+ "RN-NEW-45": {
+  "huella": "49f8d80cd026e9c2",
+  "titulo": "Al terminar se actualizan destino y tipo del inmueble de la solicitud si cambiaron"
+ },
+ "RN-NEW-46": {
+  "huella": "f2fa3028bfd5278e",
+  "titulo": "La dirección de riesgo se inserta con la ciudad principal y se actualiza si ya existe"
+ },
+ "RN-NEW-47": {
+  "huella": "22b57ec797585a8a",
+  "titulo": "Al ingresar el amparo básico sin datos de contrato se crean por cada concepto vigente"
+ },
+ "RN-NEW-48": {
+  "huella": "6bfb8cd45bb46e92",
+  "titulo": "Al validar una dirección distinta de la original se actualiza o inserta la dirección de riesgo"
+ },
+ "RN-NEW-49": {
+  "huella": "f466873c92a49867",
+  "titulo": "Cualquier cambio en los datos de dirección marca que debe actualizarse la dirección existente"
+ },
+ "RN-NEW-50": {
+  "huella": "720e5adc8133d85b",
+  "titulo": "Las novedades de ingreso o reactivación registran una fila por cada valor nuevo mayor a cero"
+ },
+ "RN-NEW-51": {
+  "huella": "6afbad7ce5d742fc",
+  "titulo": "Las novedades de aumento, cesión y retiro registran solo los valores que cambiaron"
+ },
+ "RN-NEW-52": {
+  "huella": "f7ab33764e968ed3",
+  "titulo": "Las novedades de modificación, devolución y cuota registran una sola fila con concepto 01"
+ },
+ "RN-NEW-53": {
+  "huella": "f2983d31a78b366d",
+  "titulo": "Si la solicitud está siniestrada se pregunta si se rechaza la novedad de retiro"
+ },
+ "RN-NEW-54": {
+  "huella": "30451f60a5065742",
+  "titulo": "El retiro del amparo básico retira todos los amparos del ramo con valor cero"
+ },
+ "RN-NEW-55": {
+  "huella": "7e11852344b2f8a9",
+  "titulo": "Un amparo con daños y faltantes vigente debe retirarse antes que los demás amparos"
+ },
+ "RN-NEW-56": {
+  "huella": "2b15d402669ed41f",
+  "titulo": "Al quedar sin riesgos vigentes el retiro suspende el siniestro y registra la novedad"
+ },
+ "RN-NEW-57": {
+  "huella": "55d5b16ba784adc5",
+  "titulo": "La suspensión de pagos por retiro confirma o levanta error según el mensaje recibido"
+ },
+ "RN-NEW-58": {
+  "huella": "7dbb1616236f8994",
+  "titulo": "La devolución del período traslada las novedades 09 a la tabla de novedades definitiva"
+ },
+ "RN-NEW-59": {
+  "huella": "3d888b1584ca2799",
+  "titulo": "Un retiro sin amparo básico borra todos los registros vigentes de la solicitud"
+ },
+ "RN-NEW-60": {
+  "huella": "a12836da1b74dc5a",
+  "titulo": "El retiro de cuota de administración se ejecuta como un aumento a cero"
+ },
+ "RN-NEW-61": {
+  "huella": "e35c3ebeb25647e9",
+  "titulo": "El retiro de cuota deja su rastro en el historial de cuotas y registra la novedad 15"
+ },
+ "RN-NEW-62": {
+  "huella": "a376800dd88d5bb1",
+  "titulo": "La modificación de datos del inmueble exige una dirección"
+ },
+ "RN-NEW-63": {
+  "huella": "0b767eddca35ed83",
+  "titulo": "El cambio de dirección registra la novedad de modificación si no hay mensaje de error"
+ },
+ "RN-NEW-64": {
+  "huella": "b139e3def3f0dda9",
+  "titulo": "El valor asegurado de un aumento no puede ser cero salvo en la cuota de administración"
+ },
+ "RN-NEW-65": {
+  "huella": "0cc225121c147a1e",
+  "titulo": "Un aumento de valor asegurado se valida, puede rechazarse y exige certificado de la póliza"
+ },
+ "RN-NEW-66": {
+  "huella": "b9d00a15106abe70",
+  "titulo": "Un aumento del canon del amparo básico también aumenta la cláusula penal automáticamente"
+ },
+ "RN-NEW-67": {
+  "huella": "1a10017de4012833",
+  "titulo": "En indemnizaciones el aumento ajusta el valor del ajuste del siniestro o lo crea"
+ },
+ "RN-NEW-68": {
+  "huella": "dea2d4f2ed843d5d",
+  "titulo": "Un rechazo no bloqueante en el aumento deja auditoría por exceder el límite permitido"
+ },
+ "RN-NEW-69": {
+  "huella": "c47ed6bd0b197b62",
+  "titulo": "El cambio de inmueble valida cada valor y lo aplica como una novedad de aumento"
+ },
+ "RN-NEW-70": {
+  "huella": "3204ddf760bf0fb6",
+  "titulo": "El cambio de inmueble retira los amparos adicionales del ramo salvo el de hogar"
+ },
+ "RN-NEW-71": {
+  "huella": "e3a91084e1509f84",
+  "titulo": "El cambio de inmueble registra la nueva dirección y la novedad si no hay error"
+ },
+ "RN-NEW-72": {
+  "huella": "a44657a51a470d98",
+  "titulo": "Para aplicar la cesión es obligatorio indicar la póliza destino"
+ },
+ "RN-NEW-73": {
+  "huella": "0b799a66f5ab5108",
+  "titulo": "La cesión de contrato solo aplica al amparo básico 01"
+ },
+ "RN-NEW-74": {
+  "huella": "f833c32bf14de2fc",
+  "titulo": "Con un solo contrato vigente la cesión traslada contrato y documentos de siniestro a la nueva póliza"
+ },
+ "RN-NEW-75": {
+  "huella": "82e61f49309c7f26",
+  "titulo": "La cesión copia a la nueva póliza los últimos límites de indemnización y cobertura"
+ },
+ "RN-NEW-76": {
+  "huella": "b747da961f0fe6bb",
+  "titulo": "Con siniestro, la cesión traslada siniestros y deudas a la nueva póliza y levanta la suspensión"
+ },
+ "RN-NEW-77": {
+  "huella": "fe3a935b9038b20d",
+  "titulo": "Se detecta si el siniestro tiene otra suspensión no levantada además de la del retiro"
+ },
+ "RN-NEW-78": {
+  "huella": "eedf4cdcf870132a",
+  "titulo": "Sin otra suspensión, la cesión genera liquidación y reactiva el pago del siniestro"
+ },
+ "RN-NEW-79": {
+  "huella": "048b91e23a4b2b8c",
+  "titulo": "Tras reactivar el pago se traslada el límite de indemnización y se borra la liquidación negativa"
+ },
+ "RN-NEW-80": {
+  "huella": "b0ebb26fbc31eb74",
+  "titulo": "El ingreso del básico en la nueva póliza usa la fecha de ingreso original del riesgo"
+ },
+ "RN-NEW-81": {
+  "huella": "ab3beb0cf7671728",
+  "titulo": "La liquidación de la cesión usa IVA y tasa vigentes y rechaza asistencia no contratada en el destino"
+ },
+ "RN-NEW-82": {
+  "huella": "86030495f91ce4f9",
+  "titulo": "La cesión registra la novedad con la prima retroactiva y actualiza los valores del certificado"
+ },
+ "RN-NEW-83": {
+  "huella": "e847eb9b5d1218e3",
+  "titulo": "El cobro de primas entre retiro y siguiente cobro no se ejecuta en la cesión por tasas sin asignar"
+ },
+ "RN-NEW-84": {
+  "huella": "211019111b3f7dc0",
+  "titulo": "Los amparos adicionales vigentes pasan a la nueva póliza con sus últimos valores y fecha de ingreso"
+ },
+ "RN-NEW-85": {
+  "huella": "19aab561af07d876",
+  "titulo": "Las cuotas del amparo con fecha desde el período se copian a la nueva póliza"
+ },
+ "RN-NEW-86": {
+  "huella": "ef0ee9e73f2265a2",
+  "titulo": "Al cerrar la cesión se actualiza la póliza de la solicitud, se graba la novedad y se confirma"
+ },
+ "RN-NEW-87": {
+  "huella": "17b9392ec3e26f53",
+  "titulo": "Una devolución mayor a 200000 requiere confirmación; si se rechaza, no se ejecuta"
+ },
+ "RN-NEW-88": {
+  "huella": "9d83d9a9769b2156",
+  "titulo": "La devolución de primas por solicitud exige razón y registra la novedad si no hay error"
+ },
+ "RN-NEW-89": {
+  "huella": "784ae68a7b21690e",
+  "titulo": "La devolución de primas por póliza exige razón y registra la novedad si no hay error"
+ },
+ "RN-NEW-90": {
+  "huella": "5df2ff923ca290a6",
+  "titulo": "Al insertar una dirección se asignan el usuario y la fecha de modificación"
+ },
+ "RN-NEW-91": {
+  "huella": "6834e68b0d309276",
+  "titulo": "Al confirmar, se inserta la dirección de riesgo de la solicitud"
+ },
+ "RN-NEW-92": {
+  "huella": "7f619e9cb971becd",
+  "titulo": "Al confirmar, se permite actualizar la dirección de riesgo, sin eliminarla ni consultarla"
+ },
+ "RN-NEW-93": {
+  "huella": "33d30f42eba83cc3",
+  "titulo": "Al salir se exigen dirección y ciudad; si están completas se registra la novedad de ingreso"
+ },
+ "RVI_UK": {
+  "huella": "61dcc2e2ed0c040e",
+  "titulo": "Intenta validar el riesgo asegurado duplicado, pero la validación está desactivada"
+ },
+ "SUSPENSION_PAGOS_RETIRO": {
+  "huella": "7e414665938ef9a0",
+  "titulo": "Suspende el pago de los siniestros vigentes de un amparo retirado del seguro"
+ },
+ "TASAS": {
+  "huella": "d905ea2e04e90f64",
+  "titulo": "Corrige masivamente la tasa de 3.3 a 3.5 en amparos de arrendamiento vigentes"
+ },
+ "TRG_ACTUALIZA_ESTADO": {
+  "huella": "b684fec35e778f5c",
+  "titulo": "Propaga los cambios del siniestro a las deudas y marca los casos por cobrar"
+ },
+ "TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI": {
+  "huella": "6a1b3d4551e3ec10",
+  "titulo": "Registra una novedad pendiente de sincronización cuando cambia una solicitud de estudio"
+ },
+ "TRG_AUD_LIMITES": {
+  "huella": "1a4af4eb0049ac19",
+  "titulo": "Audita los cambios y borrados del límite de indemnización de un riesgo"
+ },
+ "TRG_AUMENTO_HOGAR": {
+  "huella": "164c3fc7e0e1b27d",
+  "titulo": "Ejecuta el aumento de hogar cuando cambia el valor asegurado de un amparo vigente"
+ },
+ "TRG_AUMNTO_HOGAR": {
+  "huella": "7bf6fda9830b8638",
+  "titulo": "Conserva los valores anteriores y nuevos del riesgo para procesar el aumento de hogar"
+ },
+ "TRG_AVSOS_SNSTROS_CRM": {
+  "huella": "a7358daf9b7ec91f",
+  "titulo": "Registra los cambios de un aviso de siniestro para migrarlos al CRM"
+ },
+ "TRG_BIU_RSGOS_VGNTES_AVLOR_RVA": {
+  "huella": "270ea652f8ab0b06",
+  "titulo": "Impide valores negativos en el riesgo cuando el registro de novedades está activo"
+ },
+ "TRG_CNTRTOS_DEUDAS": {
+  "huella": "77bc193c1ecdf79e",
+  "titulo": "Copia a la deuda del cliente los datos del contrato que cambiaron"
+ },
+ "TRG_CSNES_PLZAS_CRM": {
+  "huella": "228513f86f7566c2",
+  "titulo": "Registra los cambios de las cesiones de póliza para migrarlos al CRM"
+ },
+ "TRG_DATOS_CONTRATO": {
+  "huella": "107775658f0706c3",
+  "titulo": "Guarda el histórico de los datos de un contrato al modificarlo o borrarlo"
+ },
+ "TRG_DDAS_ARRNDTRIOS_CRM": {
+  "huella": "607341a268683752",
+  "titulo": "Registra para el CRM los cambios de identificación o tipo de un arrendatario"
+ },
+ "TRG_DDAS_PLZAS_CRM": {
+  "huella": "4cfed0ac008325a2",
+  "titulo": "Registra los cambios de los datos de una póliza para migrarlos al CRM"
+ },
+ "TRG_DESTINO_TIPO": {
+  "huella": "e6f8e440d3990beb",
+  "titulo": "Audita el cambio de destino o de tipo del inmueble en una solicitud"
+ },
+ "TRG_DETALLE_CASOS": {
+  "huella": "c96e5e6c52eef580",
+  "titulo": "Guarda el histórico de un caso por cobrar antes de modificarlo o borrarlo"
+ },
+ "TRG_DEUDA_VASGRDO": {
+  "huella": "aea28e15e32b5ae0",
+  "titulo": "Sincroniza el valor asegurado de las deudas cuando cambia o se elimina el del riesgo"
+ },
+ "TRG_DEUDOR_DEUDAS": {
+  "huella": "c8849379f0ca15b0",
+  "titulo": "Propaga el cambio de identificación del arrendatario a las deudas y deudores"
+ },
+ "TRG_DIRECCIONES": {
+  "huella": "3c360fda57abc7e7",
+  "titulo": "Guarda el histórico de una dirección antes de modificarla o borrarla"
+ },
+ "TRG_DOBLE_CRTFCDO": {
+  "huella": "3c693ab306dc1e7b",
+  "titulo": "Consulta si ya existe un certificado con la misma fecha de producción antes de crearlo"
+ },
+ "TRG_DOBLE_CRTFCDO_AFT": {
+  "huella": "c457173194c1429d",
+  "titulo": "Rechaza un certificado nuevo si ya existe otro con la misma fecha de producción"
+ },
+ "TRG_DRCCNES_SNSTROS_RN": {
+  "huella": "26ced54422b861dc",
+  "titulo": "Notifica al CRM los avisos de siniestro afectados por un cambio de dirección de riesgo"
+ },
+ "TRG_DTLLE_DCMNTOS_SNSTRO_CRM": {
+  "huella": "3f15d616ab06ef20",
+  "titulo": "Registra los cambios de documentos de siniestro para migrarlos al CRM"
+ },
+ "TRG_DT_CSOS_CBRAR_SNSTROS_RN": {
+  "huella": "8141390d1b63f358",
+  "titulo": "Notifica al CRM el cambio de cobrador o fecha de asignación de un caso por cobrar"
+ },
+ "TRG_HSTRCO_DTLLE_DCMNTOS": {
+  "huella": "be5a194148ca326a",
+  "titulo": "Guarda el histórico del detalle de documentos de siniestro al modificarlo o borrarlo"
+ },
+ "TRG_HSTRCO_LIMITES": {
+  "huella": "36bbf36a0ea9767a",
+  "titulo": "Guarda el histórico del límite de indemnización antes de modificarlo o borrarlo"
+ },
+ "TRG_HSTRCO_SSPNSNES": {
+  "huella": "1321dd4044692dab",
+  "titulo": "Guarda el histórico de una suspensión de siniestro al modificarla o borrarla"
+ },
+ "TRG_INDUCCIONES_DDAS": {
+  "huella": "95e83826d409e029",
+  "titulo": "Registra una novedad de datacrédito por inducción al guardar datos del arrendatario"
+ },
+ "TRG_LMTES_IND_RSGOS_CRM": {
+  "huella": "52ef0790af5ae4c8",
+  "titulo": "Registra los cambios de límites de indemnización para sincronizarlos con el CRM"
+ },
+ "TRG_LQDCNES_CRM": {
+  "huella": "874287a41dde6a2c",
+  "titulo": "Registra los cambios de una liquidación para sincronizarla con el CRM"
+ },
+ "TRG_LQDCNES_DTLLE_CRM": {
+  "huella": "ae24c802c2f62fa7",
+  "titulo": "Registra los cambios del detalle de una liquidación para enviarlos al CRM"
+ },
+ "TRG_LQDCNES_DTLLE_SNSTROS_RN": {
+  "huella": "4c80be51c9f95c11",
+  "titulo": "Notifica al CRM el siniestro cuando una liquidación terminada tiene valores de cuenta"
+ },
+ "TRG_NOV_CREAREGINOVEDAD": {
+  "huella": "fd7fec9b8f860a3a",
+  "titulo": "Informa al módulo jurídico el registro o la eliminación de una novedad de retiro"
+ },
+ "TRG_NOV_CREAREGNOVEDAD": {
+  "huella": "4c524a488f44ffef",
+  "titulo": "Informa a la interfaz jurídica la creación o eliminación de una cesión de contrato"
+ },
+ "TRG_NVDES_MVNTOS_RESERVA": {
+  "huella": "3c11238da9d7b5de",
+  "titulo": "Controla las novedades de reserva cuando cambia el estado del siniestro o del pago"
+ },
+ "TRG_PLZAS_ANTCPDO": {
+  "huella": "5fdba316e645890d",
+  "titulo": "Valida que el pago anticipado de la póliza corresponda a su forma de giro"
+ },
+ "TRG_PLZAS_CRM": {
+  "huella": "18ea6c78fee57f3a",
+  "titulo": "Registra los cambios de una póliza para migrarlos al CRM"
+ },
+ "TRG_PLZAS_FAC": {
+  "huella": "671d1d15701698a9",
+  "titulo": "Audita los cambios de una póliza y guarda su histórico de valores anteriores"
+ },
+ "TRG_RGOS_RBOS_AMP_AUX_POL_IND": {
+  "huella": "6ee982b8f3820f6b",
+  "titulo": "Registra en el auxiliar los movimientos de amparos de pólizas de tipo individual"
+ },
+ "TRG_RGOS_RBOS_AVLR_AUX_POL_IND": {
+  "huella": "6882c3393b35adbc",
+  "titulo": "Copia al auxiliar los valores por amparo de pólizas individuales, salvo movimiento 5"
+ },
+ "TRG_RGOS_RBOS_NITS_AUX_POL_IND": {
+  "huella": "40a52379927f6813",
+  "titulo": "Copia al auxiliar los NITs por riesgo de pólizas individuales, salvo movimiento 5"
+ },
+ "TRG_RGOS_RBO_NVDAD_AUX_POL_IND": {
+  "huella": "d1a061da1ecb5dfd",
+  "titulo": "Replica en el auxiliar las novedades de riesgo de pólizas de tipo individual"
+ },
+ "TRG_RGOS_RBO_NVLOR_AUX_POL_IND": {
+  "huella": "f2a06313767ee371",
+  "titulo": "Copia al auxiliar las novedades de valor de riesgo de pólizas individuales"
+ },
+ "TRG_RGOS_RBO_VLOR_AUX_POL_IND": {
+  "huella": "dc9ab97bb4283a2d",
+  "titulo": "Copia al auxiliar el valor del riesgo al crearlo en pólizas individuales"
+ },
+ "TRG_RGOS_RCBOS_AUX_POL_IND": {
+  "huella": "061ad76a8c3baab3",
+  "titulo": "Replica en el auxiliar los riesgos de pólizas individuales según el movimiento"
+ },
+ "TRG_RSGOS_VGNTES_CNTRTOS_CRM": {
+  "huella": "8603aa19729b6ff9",
+  "titulo": "Prepara la migración al CRM de los cambios en contratos vigentes"
+ },
+ "TRG_RVA_ASIS": {
+  "huella": "d9bbe068df3cf405",
+  "titulo": "Toma de la tarifa el valor fijo base del amparo al insertarlo"
+ },
+ "TRG_RVC_FECHA": {
+  "huella": "2afcc1cd70896a18",
+  "titulo": "Valida que las fechas de inicio del contrato y de la cuota no sean futuras"
+ },
+ "TRG_SECUENCIA_INCONSISTENCIAS": {
+  "huella": "adf584f17712358c",
+  "titulo": "Asigna secuencia, usuario y fecha de creación a las inconsistencias de deudas"
+ },
+ "TRG_SSPNSNES_SNSTROS_CRM": {
+  "huella": "1789ef5745e940d8",
+  "titulo": "Prepara la migración al CRM de las suspensiones de siniestros"
+ },
+ "TRG_VALDA_VLD": {
+  "huella": "9d40e504617b08b8",
+  "titulo": "Copia los conceptos del siniestro a las deudas cuando su estado pasa a 04"
+ },
+ "TRG_VALIDA_DDPLZAS": {
+  "huella": "645029b08dff10c7",
+  "titulo": "Valida que la fecha de ingreso de la deuda de póliza sea la del día"
+ },
+ "TRG_VALIDA_ERROR_DEUDA": {
+  "huella": "c77501cc9dc649f9",
+  "titulo": "Envía correo de alerta cuando una inconsistencia de deuda indica objeto inexistente"
+ },
+ "TRG_VALIDA_FECHA": {
+  "huella": "9c00f0b1e5a2ce19",
+  "titulo": "Valida que la fecha hasta del detalle de liquidación no pase del periodo vigente"
+ },
+ "TRG_VLRES_DDAS_CRM": {
+  "huella": "7077fab0c89fd59c",
+  "titulo": "Prepara la migración al CRM de los valores de deudas"
+ },
+ "TRG_VLRES_LQDCION_CRM": {
+  "huella": "1d4f451839522943",
+  "titulo": "Prepara la migración al CRM de los valores de liquidación"
+ },
+ "TRI_ACT_DDAS": {
+  "huella": "c2e804b5c6d872e7",
+  "titulo": "Actualiza las deudas de póliza cuando cambian valores negativos de liquidación"
+ },
+ "TRI_ACT_LIQUI": {
+  "huella": "f94a57e237e1fc65",
+  "titulo": "Rechaza conceptos de liquidación no válidos y guarda respaldo de cada cambio"
+ },
+ "TRI_DDCNES_ATMTCAS": {
+  "huella": "84e3141cc317fab3",
+  "titulo": "Audita la anulación de deducciones que suspenden una liquidación"
+ },
+ "TRI_FCHA_NVDAD": {
+  "huella": "e39d303c9ce20119",
+  "titulo": "Valida que el año de la fecha de novedad no supere el permitido"
+ },
+ "TR_ACTUALIZACION": {
+  "huella": "4ce35cd8c24c8acb",
+  "titulo": "Rechaza imágenes de liquidación con operación A y origen E (trigger deshabilitado)"
+ },
+ "TR_ACT_CER": {
+  "huella": "648b6a74f2ebef83",
+  "titulo": "Impide cambiar prima neta e IVA de certificados cerrados de pólizas tipo C"
+ },
+ "TR_AUD_ACTLZCION": {
+  "huella": "4d185afb76b928cc",
+  "titulo": "Audita cambios del detalle de liquidación y avisa por correo las suspensiones"
+ },
+ "TR_BRRDO_DDAS_PLZAS": {
+  "huella": "fbc939796d7d5a9e",
+  "titulo": "Guarda la imagen anterior de la deuda de póliza al actualizarla o borrarla"
+ },
+ "TR_CNV_ASEGURADOS": {
+  "huella": "6516907292cc83ba",
+  "titulo": "Recalcula tasa y primas del amparo con convenio particular vigente y registra asegurado"
+ },
+ "TR_CNV_INTEGRAL": {
+  "huella": "14a94b9081452704",
+  "titulo": "Pone en cero la diferencia de la novedad del amparo 08 con convenio integral"
+ },
+ "TR_ESTDO_CMPRMSO": {
+  "huella": "e678d915d151732f",
+  "titulo": "Marca el compromiso de rentas como terminado y audita sus cambios de fecha o concepto"
+ },
+ "TR_EST_DDA_POL": {
+  "huella": "b27ee0c88687dda6",
+  "titulo": "Marca como pagada o pendiente la deuda de póliza según lo abonado"
+ },
+ "TR_LIMITE_DEUDAS": {
+  "huella": "0bef72b459cfaeaf",
+  "titulo": "Traslada la cantidad de pagos del límite de riesgo a la deuda del cliente"
+ },
+ "TR_LQD_FCHA": {
+  "huella": "4866fa8d62b834a5",
+  "titulo": "Valida la vigencia de la fecha de pago de la liquidación y guarda respaldo"
+ },
+ "TR_MRCAS_CMPRMSO": {
+  "huella": "15ccdf5d0a19fe23",
+  "titulo": "Marca el compromiso de rentas según el ingreso y el pago de la deuda de póliza"
+ },
+ "TR_REIN_DEUDAS_CLIENTES": {
+  "huella": "a38c683fb51e1318",
+  "titulo": "Ajusta los abonos por siniestro de la deuda del cliente al crear o borrar deudas"
+ },
+ "TR_VLOR_RVA": {
+  "huella": "b8e63664edc4b698",
+  "titulo": "Compara el valor del concepto con el registrado y rechaza el concepto 01 en cero"
+ },
+ "TR_VLOR_RVL": {
+  "huella": "80154b307c075d84",
+  "titulo": "Verifica que el valor asegurado del amparo iguale la suma de sus conceptos"
+ },
+ "VERIFICAR_FACTURA_N": {
+  "huella": "7f32331f85300b59",
+  "titulo": "Registra como deuda de la póliza las liquidaciones nuevas por cesión de póliza"
+ }
+}

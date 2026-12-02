@@ -1,0 +1,156 @@
+[
+  {
+    "objeto": "ROUTINE:PR_CORREGIR_LIQUIDACION#1",
+    "descripcion": "Corrige el valor del canon (amparo '01', concepto '01') de las liquidaciones de una solicitud cuya fecha hasta (LQT_FCHA_HSTA) es mayor o igual a la fecha desde indicada. Por cada liquidación calcula la diferencia entre el nuevo valor diario (NUEVO_VALOR / 30) y VLQ_VLOR_ORGNAL, registra esa diferencia como un concepto adicional de origen 'A' y suma la diferencia a VLQ_VLOR_ORGNAL en VLRES_LQDCION.",
+    "efecto_en_forma": "Rechaza la operación con el error -20501 si falla la consulta de la fecha de pago o con -20502 si no la encuentra; otros fallos se devuelven en el parámetro MENSAJE.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo se consideran las liquidaciones de la solicitud con fecha hasta mayor o igual a la fecha desde, del amparo '01' y concepto '01', cuyo origen no es 'A' (no corregidas antes).",
+        "condicion": "LQT_NMRO_SLCTUD = SOLICITUD AND LQT_FCHA_HSTA >= FCHA_DSDE AND VLQ_CDGO_AMPRO = '01' AND VLQ_CNCPTO_VLOR = '01' AND VLQ_ORGEN <> 'A'",
+        "tablas": ["LQDCNES_DTLLE", "VLRES_LQDCION"],
+        "fuente": "L35-L72"
+      },
+      {
+        "descripcion": "El nuevo valor se convierte a valor diario dividiéndolo entre 30 y la diferencia a registrar es ese valor menos el valor original de la liquidación.",
+        "condicion": "VALOR_NUEVO = NUEVO_VALOR / 30; VLOR = VALOR_NUEVO - VLQ_VLOR_ORGNAL",
+        "tablas": ["VLRES_LQDCION"],
+        "fuente": "L90-L91"
+      },
+      {
+        "descripcion": "Si no se puede obtener la fecha de pago con PKG_SINIESTROS.FUN_FECHA_PAGO se rechaza con el error -20501; si la fecha resulta nula se rechaza con el error -20502.",
+        "condicion": "Error en FUN_FECHA_PAGO (-20501) o FCHA_PGO IS NULL (-20502)",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L100-L110"
+      },
+      {
+        "descripcion": "Solo si la diferencia es distinta de cero se calculan los días con FU_RESTA_MES30 y se inserta el valor adicional con origen 'A' mediante INSERTA_CONCEPTO_LIQUIDACION.",
+        "condicion": "VLOR <> 0",
+        "tablas": ["VLRES_LQDCION"],
+        "fuente": "L120-L140"
+      },
+      {
+        "descripcion": "Si INSERTA_CONCEPTO_LIQUIDACION devuelve un mensaje, el procedimiento termina sin más cambios; si lanza cualquier excepción, devuelve 'Error cambiando la liquidacion actual.' y termina.",
+        "condicion": "MENSAJE IS NOT NULL tras INSERTA_CONCEPTO_LIQUIDACION, o WHEN OTHERS",
+        "tablas": [],
+        "fuente": "L141-L148"
+      },
+      {
+        "descripcion": "Incrementa VLQ_VLOR_ORGNAL con la diferencia en la liquidación anterior y avisa con un mensaje si no se actualizó ninguna fila.",
+        "condicion": "Inserción del valor adicional sin mensaje de error; SQL%NOTFOUND tras el UPDATE",
+        "tablas": ["VLRES_LQDCION"],
+        "fuente": "L149-L164"
+      },
+      {
+        "descripcion": "Detiene el recorrido de liquidaciones cuando MENSAJE queda nulo después de procesar una.",
+        "condicion": "MENSAJE IS NULL",
+        "tablas": [],
+        "fuente": "L168-L170"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:SUSPENSION_PAGOS_RETIRO#1",
+    "descripcion": "Para los siniestros vigentes de una solicitud y un amparo (estados '01','02','05','07','08' con arrendamiento vigente), marca el estado de pago de AVSOS_SNSTROS como '04' cuando el siniestro no es nuevo y registra en SSPNSNES_SNSTROS una suspensión con código '21' y motivo 'RETIRO DEL SEGURO'. Si la suspensión ya existe, actualiza su usuario y fechas.",
+    "efecto_en_forma": "Suspende el pago de los siniestros afectados por el retiro del seguro y devuelve en MENSAJE un texto de error si alguna actualización o inserción falla.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Selecciona los siniestros de la solicitud, en los estados '01','02','05','07','08', del amparo y ramo dados, con una solicitud de arrendamiento en estado '01'.",
+        "condicion": "SNA_NMRO_ITEM = SOLICITUD AND SNA_ESTDO_SNSTRO IN ('01','02','05','07','08') AND AMS_CDGO_AMPRO = AMPARO AND AMS_RAM_CDGO = RAMO AND DVA_ESTDO = '01'",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L8-L19"
+      },
+      {
+        "descripcion": "Si el siniestro no es nuevo (estado distinto de '01'), cambia su estado de pago a '04'. Un siniestro nuevo conserva su estado de pago.",
+        "condicion": "SNA_ESTDO_SNSTRO != '01'",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L33-L45"
+      },
+      {
+        "descripcion": "Si falla la actualización del estado de pago, devuelve 'ERROR ACTUALIZANDO SINIESTRO' en MENSAJE y continúa con el siguiente paso.",
+        "condicion": "WHEN OTHERS en el UPDATE de AVSOS_SNSTROS",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L41-L44"
+      },
+      {
+        "descripcion": "Inserta la suspensión del siniestro con código '21', motivo 'RETIRO DEL SEGURO', fecha actual, usuario recibido y el valor '3' en la última columna.",
+        "condicion": "Para cada siniestro seleccionado",
+        "tablas": ["SSPNSNES_SNSTROS"],
+        "fuente": "L47-L62"
+      },
+      {
+        "descripcion": "Si la suspensión ya existe, actualiza el usuario, la fecha de actualización y la fecha de suspensión de la suspensión '21' del siniestro y amparo.",
+        "condicion": "WHEN DUP_VAL_ON_INDEX",
+        "tablas": ["SSPNSNES_SNSTROS"],
+        "fuente": "L64-L77"
+      },
+      {
+        "descripcion": "Informa por MENSAJE los fallos al insertar o actualizar la suspensión, sin detener el proceso.",
+        "condicion": "SQL%NOTFOUND tras el INSERT, o WHEN OTHERS",
+        "tablas": ["SSPNSNES_SNSTROS"],
+        "fuente": "L60-L80"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:TASAS#1",
+    "descripcion": "Procedimiento de corrección masiva: en los riesgos vigentes del ramo '12', clase '00', amparo '01' con tasa 3.3, cuya fecha desde actual está fuera del rango 01/09/2000 a 30/06/2001, cambia en RSGOS_VGNTES_AMPRO la tasa a 3.5 y recalcula la prima neta y la prima anual.",
+    "efecto_en_forma": "Actualiza las tasas y primas de los amparos seleccionados y confirma cada cambio con COMMIT; los fallos solo se muestran por DBMS_OUTPUT.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo se tratan los amparos '01' del ramo '12', clase de póliza '00' y con tasa 3.3.",
+        "condicion": "RVA_CDGO_AMPRO = '01' AND RVA_RAM_CDGO = '12' AND RVA_CLSE_PLZA = '00' AND RVA_TSA_AMPRO = 3.3",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L12-L24"
+      },
+      {
+        "descripcion": "Se omiten los riesgos cuya fecha desde actual está entre el 01/09/2000 y el 30/06/2001.",
+        "condicion": "TRUNC(FECHA) < 01/09/2000 OR TRUNC(FECHA) > 30/06/2001",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L43-L43"
+      },
+      {
+        "descripcion": "Fija la tasa en 3.5, calcula la prima neta como (asegurado * 3.5 / 100) / 1.16 y la prima anual como (asegurado * 3.5 / 100) * 12.",
+        "condicion": "Riesgo seleccionado fuera del rango de fechas",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L45-L56"
+      },
+      {
+        "descripcion": "Confirma con COMMIT cada riesgo actualizado; si no actualiza filas o falla, solo escribe un mensaje con DBMS_OUTPUT.",
+        "condicion": "SQL%NOTFOUND o WHEN OTHERS",
+        "tablas": ["RSGOS_VGNTES_AMPRO"],
+        "fuente": "L57-L64"
+      }
+    ]
+  },
+  {
+    "objeto": "ROUTINE:VERIFICAR_FACTURA_N#1",
+    "descripcion": "Revisa las liquidaciones nuevas (origen 'N') en estado '01' de una solicitud y fecha de mora. Por cada una inserta en DDAS_PLZAS una deuda de la póliza por cesión de póliza e indica en P_TIENE si encontró alguna.",
+    "efecto_en_forma": "Devuelve P_TIENE = 'S' si registró deudas o 'N' si no había liquidaciones; rechaza la operación con el error -20501 si falla la inserción.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo se consideran las liquidaciones de la solicitud y fecha de mora dadas, en estado '01' y con valores de origen 'N'.",
+        "condicion": "LQT_NMRO_SLCTUD = P_SOLICITUD AND LQT_FCHA_MRA = P_FECHA_MORA AND LQT_ESTDO_LQDCION = '01' AND VLQ_ORGEN = 'N'",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L17-L28"
+      },
+      {
+        "descripcion": "P_TIENE vale 'N' al inicio y pasa a 'S' cuando se procesa al menos una liquidación.",
+        "condicion": "Existe al menos una liquidación que cumple el filtro",
+        "tablas": ["DDAS_PLZAS"],
+        "fuente": "L39-L51"
+      },
+      {
+        "descripcion": "Inserta en DDAS_PLZAS un registro por liquidación con una serie nueva de SEQ_SERIE, valor igual al valor por los días redondeado a entero, tipo 'C', usuario y fecha actuales, y la observación 'CESION DE POLIZA '.",
+        "condicion": "Para cada liquidación seleccionada",
+        "tablas": ["DDAS_PLZAS"],
+        "fuente": "L46-L54"
+      },
+      {
+        "descripcion": "Cualquier error al insertar se rechaza con el error -20501 y el mensaje original de Oracle.",
+        "condicion": "WHEN OTHERS en el INSERT en DDAS_PLZAS",
+        "tablas": ["DDAS_PLZAS"],
+        "fuente": "L55-L57"
+      }
+    ]
+  }
+]

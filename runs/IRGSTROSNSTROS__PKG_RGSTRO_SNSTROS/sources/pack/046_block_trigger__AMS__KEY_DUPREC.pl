@@ -1,0 +1,2 @@
+-- fuente: IRGSTROSNSTROS_CLEAN.fmt L5544-L5545 | KEY-DUPREC (AMS)
+null;

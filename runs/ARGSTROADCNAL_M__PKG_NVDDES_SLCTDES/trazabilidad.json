@@ -1,0 +1,2866 @@
+{
+ "generado": "2026-11-30",
+ "corrida": "ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES",
+ "paquetes_hermanos": [],
+ "tablas": [
+  {
+   "tabla": "A1000100",
+   "categoria": "Solo pantalla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [
+    "R_LOCALIDAD"
+   ],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "AEW_DEUDORES",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "AEW_ESTUDIOS",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "unidades_que_leen": [
+    "CAMBIO_INQUILINO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "ANLSTAS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "POST-QUERY (SES)",
+    "WHEN-NEW-FORM-INSTANCE"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-77"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "ARRNDTRIOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "CAMBIO_INQUILINO",
+    "PRE-DELETE (SES)"
+   ],
+   "unidades_que_leen": [
+    "CAMBIO_INQUILINO",
+    "PRE-INSERT (ARR)",
+    "WHEN-VALIDATE-ITEM (ARR.ARR_NMRO_IDNTFCCION)",
+    "WHEN-VALIDATE-ITEM (ARR.ARR_NMRO_SLCTUD)",
+    "WHEN-VALIDATE-ITEM (ARR.ARR_SOLICITUD)"
+   ],
+   "bloques_o_lov": [
+    "ARR"
+   ],
+   "reglas_que_aplican": [
+    "RN-NEW-20",
+    "RN-NEW-32"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "AUDTRIAS_SLCTDES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT"
+   ],
+   "unidades_que_escriben": [
+    "KEY-COMMIT"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-32",
+    "RN-NEW-62",
+    "RN-TRA"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CDGOS_RSLTDS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-APR",
+    "RN-NEW-64"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CG_REF_CODES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CGDV$CHK_CHAR_REF_CODES",
+    "KEY-NEXT-ITEM (SES.SES_ESTRATEGIA)",
+    "POST-QUERY (SES)"
+   ],
+   "bloques_o_lov": [
+    "CGDV$DESTINO_INMUEBLE",
+    "CGDV$TIPO_ARRENDATARIO",
+    "ESTRATEGIAS"
+   ],
+   "reglas_que_aplican": [
+    "RN-NEW-04",
+    "RN-NEW-41",
+    "RN-NEW-55",
+    "RN-NEW-74"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "NUMERACIONR.TRAE_SECUENCIA"
+   ]
+  },
+  {
+   "tabla": "CNCPTOS_DTLLE_RCBOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT"
+   ],
+   "unidades_que_escriben": [
+    "ABR_INSERTA_RCBO",
+    "PRC_INSERTA_RCBO_DSCNTO"
+   ],
+   "unidades_que_leen": [
+    "KEY-COMMIT"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-47",
+    "RN-NEW-48",
+    "RN-NEW-54",
+    "RN-NEW-55"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CNCPTOS_IMPSTOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-39-IVA",
+    "RN-NEW-19"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CNCPTOS_RCDOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "RETDESCCONCPTO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-39-IVA",
+    "RN-NEW-19",
+    "RN-NEW-47"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CNSCTVOS_SLCTUD",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ACT_CONSEC"
+   ],
+   "unidades_que_leen": [
+    "ACT_CONSEC",
+    "F_CONSECUTIVO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CNVRSION_TRNDOR",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PRE-FORM",
+    "PRE99FORM"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-03"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "DIRECCIONES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "CAMBIO_INQUILINO",
+    "PRC_EXISTE_DRCCION"
+   ],
+   "unidades_que_leen": [
+    "ABR_INSERTA_RCBO",
+    "CAMBIO_INQUILINO",
+    "DESPLEGAR_CIUDAD",
+    "ON-CHECK-DELETE-MASTER (SES)",
+    "PRC_EXISTE_DRCCION",
+    "WHEN-BUTTON-PRESSED (SES.DIR_ESTUDIO)"
+   ],
+   "bloques_o_lov": [
+    "DIR",
+    "DRCCNES"
+   ],
+   "reglas_que_aplican": [
+    "RN-NEW-21",
+    "RN-NEW-31",
+    "RN-NEW-44",
+    "RN-NEW-62"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "MERGE",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "DIVISION_POLITICAS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CAMBIAR_CIUDAD",
+    "WHEN-BUTTON-PRESSED (SES.DIR_ESTUDIO)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-21",
+    "RN-NEW-77"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "DTLLES_RCBOS_CJA",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ABR_INSERTA_RCBO",
+    "PRC_INSERTA_RCBO_DSCNTO",
+    "RECUPERARESTDIO"
+   ],
+   "unidades_que_leen": [
+    "KEY-COMMIT",
+    "RECUPERARESTDIO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-46",
+    "RN-NEW-54",
+    "RN-NEW-55"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "ESTADO_CTA_RCBOS",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "RECUPERARESTDIO",
+    "VALIDAR_ESTADO",
+    "VERRECBAN"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "FCTRCION_SLCTDES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ABR_INSERTA_RCBO",
+    "CAMBIO_INQUILINO",
+    "KEY-COMMIT"
+   ],
+   "unidades_que_leen": [
+    "CAMBIO_INQUILINO",
+    "KEY-COMMIT"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-51",
+    "RN-NEW-52",
+    "RN-NEW-53"
+   ],
+   "reglas_descartadas": [
+    "RN-NEW-91"
+   ],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "HIST_LIMITES_COB_INDEM",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "ON-CHECK-DELETE-MASTER (SES)"
+   ],
+   "bloques_o_lov": [
+    "HIST_LIM_COB_INDEM"
+   ],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "IMPSTOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "IMPUESTOS"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-39-IVA",
+    "RN-NEW-19",
+    "RN-NEW-60"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "JURIDICOS",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CONSULTAR_TERCERO_ANT",
+    "IMPUESTOS"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "LOCALIDADES",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PONER_LOCALIDAD"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "LQD_HNRRIOS",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "NOTAS_CREDITO_CREAR",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ABR_INSERTA_RCBO",
+    "CAMBIO_INQUILINO"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-044",
+    "RN-NEW-77"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "INSERT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PLZAS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "ABR_INSERTA_RCBO",
+    "KEY-COMMIT",
+    "POST-QUERY (SES)",
+    "WHEN-VALIDATE-ITEM (SES.SES_NMRO_PLZA)"
+   ],
+   "bloques_o_lov": [
+    "CGFK$SES_SES_NMRO_PLZA"
+   ],
+   "reglas_que_aplican": [
+    "RN-003",
+    "RN-016",
+    "RN-017",
+    "RN-NEW-50",
+    "RN-NEW-52",
+    "RN-NEW-53",
+    "RN-NEW-71",
+    "RN-NEW-73",
+    "RN-NEW-74",
+    "RN-NEW-75"
+   ],
+   "reglas_descartadas": [
+    "RN-03",
+    "RN-16",
+    "RN-17",
+    "RN-NEW-84",
+    "RN-NEW-85",
+    "RN-NEW-91"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PRMTROS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PRE-FORM"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-04",
+    "RN-NEW-60"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PRMTRS_FCTRCN",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "ABR_INSERTA_RCBO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-044",
+    "RN-NEW-77"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PRSNAS",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "INSERT"
+   ],
+   "unidades_que_escriben": [
+    "CREAR_PERSONA"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PUNTOS_ATENCION_RADICACION",
+   "categoria": "Solo pantalla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [
+    "LOV_PUNTOS_ATENCION"
+   ],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RCBOS_CJA",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ABR_INSERTA_RCBO",
+    "KEY-COMMIT",
+    "PRC_INSERTA_RCBO_DSCNTO",
+    "VALIDAR_ESTADO"
+   ],
+   "unidades_que_leen": [
+    "KEY-COMMIT"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-39",
+    "RN-NEW-41",
+    "RN-NEW-44",
+    "RN-NEW-54",
+    "RN-NEW-55"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RCBOS_CJA_NRCION",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE"
+   ],
+   "unidades_que_escriben": [
+    "POST-QUERY (SES)"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-40"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "DELETE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RELACION_FACTURAS_RCBOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT"
+   ],
+   "unidades_que_escriben": [
+    "ABR_INSERTA_RCBO",
+    "KEY-COMMIT"
+   ],
+   "unidades_que_leen": [
+    "KEY-COMMIT"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-51",
+    "RN-NEW-52",
+    "RN-NEW-53"
+   ],
+   "reglas_descartadas": [
+    "RN-NEW-91"
+   ],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RLCION_RCBOS_CJA",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT"
+   ],
+   "unidades_que_escriben": [
+    "ABR_INSERTA_RCBO",
+    "PRC_INSERTA_RCBO_DSCNTO"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-49",
+    "RN-NEW-55"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "INSERT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "ROLES_USRIOS",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PRE-BLOCK (SES)",
+    "PR_CONTROL_TRANSACCION"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RSGOS_VGNTES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "POST-QUERY (SES)",
+    "VALIDAR_SOLICITUD",
+    "WHEN-CHECKBOX-CHANGED (ARR.ARR_ESTDO_CMBIO)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-ASG"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RSLTDOS_ARRNDTRIOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT"
+   ],
+   "unidades_que_escriben": [
+    "DAR_RESULTADO_PROVISIONAL"
+   ],
+   "unidades_que_leen": [
+    "VERIFICAR_RESULTADO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-20-AC",
+    "RN-NEW-32",
+    "RN-NEW-33",
+    "RN-NEW-34",
+    "RN-NEW-35",
+    "RN-NEW-36",
+    "RN-NEW-38",
+    "RN-TS-GRP",
+    "RN-TS-OK"
+   ],
+   "reglas_descartadas": [
+    "RN-NEW-88"
+   ],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RSLTDO_ESTDIO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "VERIFICAR_RESULTADO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-20-AC",
+    "RN-20-LMI",
+    "RN-20-TS",
+    "RN-AC-APR",
+    "RN-APR",
+    "RN-LMI",
+    "RN-NEW-10",
+    "RN-NEW-32",
+    "RN-NEW-36",
+    "RN-NEW-37",
+    "RN-TS-GRP",
+    "RN-TS-OK"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "DELETE",
+    "INSERT",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "SEQ_NC_IND",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-77"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "SLCTDES_ESTDIOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE",
+    "INSERT",
+    "SELECT"
+   ],
+   "unidades_que_escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "unidades_que_leen": [
+    "CAMBIO_INQUILINO"
+   ],
+   "bloques_o_lov": [
+    "SES"
+   ],
+   "reglas_que_aplican": [
+    "RN-005",
+    "RN-006",
+    "RN-008",
+    "RN-009",
+    "RN-045",
+    "RN-40",
+    "RN-NEW-05",
+    "RN-NEW-09",
+    "RN-NEW-11",
+    "RN-NEW-12",
+    "RN-NEW-16",
+    "RN-NEW-23",
+    "RN-NEW-24",
+    "RN-NEW-25",
+    "RN-NEW-26",
+    "RN-NEW-27",
+    "RN-NEW-28",
+    "RN-NEW-29",
+    "RN-NEW-30",
+    "RN-NEW-32",
+    "RN-NEW-36",
+    "RN-NEW-57",
+    "RN-NEW-62",
+    "RN-RAD",
+    "RN-TS-OK"
+   ],
+   "reglas_descartadas": [
+    "RN-007",
+    "RN-011",
+    "RN-38",
+    "RN-NEW-92"
+   ],
+   "operaciones_paquete": [
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": [
+    "ASIGNAR_ANALISTA_UNIDAD"
+   ]
+  },
+  {
+   "tabla": "SLCTDES_PRMTOR",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "CAMBIO_INQUILINO"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "TIPOS_DOCUMENTO",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "WHEN-VALIDATE-ITEM (ARR.ARR_TPO_IDNTFCCION)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "UNDDES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-77"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "VALIDA_CONTRON",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "SALIDA"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-01"
+   ],
+   "reglas_descartadas": [
+    "RN-001"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "VLRES_ESTDIO_INVSA",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CALCULAR_ESTUDIOS"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-039",
+    "RN-39-TAR",
+    "RN-NEW-14",
+    "RN-NEW-64"
+   ],
+   "reglas_descartadas": [
+    "RN-39"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "V_DIVISION_POLITICAS",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "WHEN-VALIDATE-ITEM (ARR.CIUDAD_ARR)"
+   ],
+   "bloques_o_lov": [
+    "CGFK$CIU_CDGO",
+    "LOV_CIUDAD"
+   ],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "V_JURIDICOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-71",
+    "RN-NEW-75",
+    "RN-NEW-76"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "V_TIPOS_DOCUMENTO",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CONSULTAR_TERCERO",
+    "CONSULTAR_TERCERO_ANT",
+    "INSERTAR_TERCERO",
+    "INSERTAR_TERCERO_ANT",
+    "POST-INSERT (ARR)"
+   ],
+   "bloques_o_lov": [
+    "CGDV$TIPO_IDENTIFICACION"
+   ],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "V_TIPO_INMUEBLE",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "POST-QUERY (SES)"
+   ],
+   "bloques_o_lov": [
+    "CGDV$TIPO_INMUEBLE"
+   ],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  }
+ ],
+ "unidades": [
+  {
+   "unidad": "ABR_INSERTA_RCBO",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-044",
+    "RN-NEW-42",
+    "RN-NEW-43",
+    "RN-NEW-44",
+    "RN-NEW-45",
+    "RN-NEW-46",
+    "RN-NEW-47",
+    "RN-NEW-48",
+    "RN-NEW-49",
+    "RN-NEW-50",
+    "RN-NEW-51"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_CONCEPTOS_RECIBO",
+    "PRC_GENERAR_RECIBO",
+    "PRC_INSERTAR_CONCEPTOS_RECIBO",
+    "PRC_INSERTAR_DETALLE_RECIBO",
+    "PRC_INSERTAR_ENCABEZADO_RECIBO",
+    "PRC_REGISTRAR_DOCUMENTO_TRONADOR",
+    "PRC_REGISTRAR_FACTURACION_MENSUAL",
+    "PRC_REGISTRAR_NOTA_CREDITO",
+    "PRC_RELACIONAR_RECIBO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ACTIVAR_CONTROLES",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-NEW-86"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "habilitar o deshabilitar campos de pantalla; en la API los campos aplicables están en la tabla de parámetros"
+   ]
+  },
+  {
+   "unidad": "ACTIVAR_CONTROLES | WHEN-VALIDATE-ITEM (SES.TMP_VLR_ESTDIOS)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-NEW-89"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "campo deshabilitado de pantalla; el estudio de la novedad lo calcula el paquete"
+   ]
+  },
+  {
+   "unidad": "CALCULAR_ESTUDIOS",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-038",
+    "RN-039",
+    "RN-NEW-13",
+    "RN-NEW-14"
+   ],
+   "reglas_descartadas": [
+    "RN-040",
+    "RN-NEW-82"
+   ],
+   "procedimientos": [
+    "PRC_CALCULAR_BASE_ESTUDIO",
+    "PRC_CALCULAR_ESTUDIO_TOTAL",
+    "PRC_CARGAR_TARIFA_ESTUDIO"
+   ],
+   "motivos_descarte": [
+    "duplicada de Q-020 (el IVA del estudio se lee de IMPSTOS, no de la cadena P_IMPUESTOS; sin IVA => 9999 RN-39)",
+    "duplicada de Q-024 (el requerimiento define el estudio de la novedad como diferencia contra lo acumulado y el descuento se maneja aparte)",
+    "duplicada de Q-024 (misma diferencia estudio total - acumulado, con 1..10 => 0 y nunca negativo)"
+   ]
+  },
+  {
+   "unidad": "CAMBIO_ESTADO",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CAMBIO_INQUILINO",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CGDV$CHK_CHAR_REF_CODES",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CGTE$CHECK_CONSTRAINT_VIO",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CHECK_PACKAGE_FAILURE",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "Commit implicito del bloque SES",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-30"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_SOLICITUD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "DAR_RESULTADO_PROVISIONAL",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-33",
+    "RN-NEW-34",
+    "RN-NEW-35"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_REGISTRAR_REESTUDIO",
+    "PRC_REGISTRAR_RESULTADO",
+    "PRC_VALIDAR_ARRENDATARIOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "IMPUESTOS",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "IMPUESTOS.CalcPgoSol",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-19"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_CONCEPTOS_RECIBO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-COMMIT",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-003",
+    "RN-NEW-18",
+    "RN-NEW-39",
+    "RN-NEW-52",
+    "RN-NEW-53",
+    "RN-NEW-54",
+    "RN-NEW-57",
+    "RN-NEW-58"
+   ],
+   "reglas_descartadas": [
+    "RN-042",
+    "RN-NEW-78",
+    "RN-NEW-79",
+    "RN-NEW-87",
+    "RN-NEW-88",
+    "RN-NEW-90"
+   ],
+   "procedimientos": [
+    "PRC_EJECUTAR_BLINDADO",
+    "PRC_GENERAR_RECIBO",
+    "PRC_LOG",
+    "PRC_PROCESAR_NOVEDAD",
+    "PRC_REGISTRAR_FACTURACION_MENSUAL",
+    "PRC_RESOLVER_DESCUENTO",
+    "PRC_SET_ERROR",
+    "PRC_VALIDAR_POLIZA_VIGENTE",
+    "PRC_VERIFICAR_FACTURACION_MENSUAL",
+    "PRC_VERIFICAR_RECIBO"
+   ],
+   "motivos_descarte": [
+    "describe ramas de otras novedades (RI, AV, AD, RC, RE) en las que AC/TS no entran; sin efecto de negocio",
+    "enrutamiento de ramas de KEY-COMMIT; la API ya enruta solo AC/TS (Q-009)",
+    "no vigente: código comentado y reemplazado por el proyecto de facturación electrónica"
+   ]
+  },
+  {
+   "unidad": "KEY-COMMIT / SALIDA",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-001"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "reemplazada por Q-050 (la conexión con Tronador se valida solo cuando hay cobro, código 2001)"
+   ]
+  },
+  {
+   "unidad": "KEY-COMMIT | WHEN-VALIDATE-ITEM (DATOS.REA_PUNTO_ATENCION)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-002"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "reemplazada por Q-002 (punto de atención con default '01'; 1002 solo como salvaguarda)"
+   ]
+  },
+  {
+   "unidad": "KEY-NEXT-ITEM (SES.LIQ_NO)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-NEXT-ITEM (SES.SES_ESTRATEGIA)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-NEXT-ITEM (SES.SES_NMRO_PLZA)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "MENSAJE_ERRORES",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "MENSAJE_INFORMATIVOS",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ON-CHECK-DELETE-MASTER (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ON-ERROR (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ON-POPULATE-DETAILS (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (SES)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-12",
+    "RN-NEW-40"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_SOLICITUD",
+    "PRC_OBTENER_NUMERACION_RECIBO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-UPDATE (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRC_EXISTE_DRCCION",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-BLOCK (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-DELETE (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-FORM",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-INSERT (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-QUERY (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-UPDATE (SES)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-005",
+    "RN-045",
+    "RN-NEW-23",
+    "RN-NEW-24",
+    "RN-NEW-25",
+    "RN-NEW-26",
+    "RN-NEW-27",
+    "RN-NEW-28"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_SOLICITUD",
+    "PRC_CALCULAR_CAMPOS_SOLICITUD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE99FORM",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "QUERY_MASTER_DETAILS",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 1 / 5.3.1 escenario 12",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-59"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_AMPLIACION_CANON",
+    "PRC_EJECUTAR_BLINDADO",
+    "PRC_EJECUTAR_NOVEDAD",
+    "PRC_TRASLADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 1 / 8.4 / 10.5",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-62"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_PROCESAR_NOVEDAD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 1 / 9.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-56"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_EJECUTAR_AC",
+    "PRC_EJECUTAR_APLAZAMIENTO",
+    "PRC_EJECUTAR_BLINDADO",
+    "PRC_EJECUTAR_TS",
+    "PRC_PROCESAR_NOVEDAD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 10.1",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-38"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-016"
+   ]
+  },
+  {
+   "unidad": "REQ 10.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-39-TAR"
+   ],
+   "reglas_descartadas": [
+    "RN-39"
+   ],
+   "procedimientos": [
+    "PRC_CARGAR_TARIFA_ESTUDIO"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-020 (misma fórmula; tasa de IVA como fracción 0,19 en NUMBER(5,2))"
+   ]
+  },
+  {
+   "unidad": "REQ 10.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-40"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_ESTUDIO_NOVEDAD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 10.4 / 9.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-17"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_RESOLVER_DESCUENTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 10.5",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-29"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_CAMPOS_SOLICITUD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 10.5 / 10.7",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-NEW-92"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-046 (y de R-038, R-041, R-042, R-043, R-045 que detallan las columnas persistidas)"
+   ]
+  },
+  {
+   "unidad": "REQ 10.6 / 13.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-55"
+   ],
+   "reglas_descartadas": [
+    "RN-NEW-91"
+   ],
+   "procedimientos": [
+    "PRC_GENERAR_RECIBO"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-063 (y R-065 para el caso con liquidación en cero)"
+   ]
+  },
+  {
+   "unidad": "REQ 11",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-72",
+    "RN-NEW-73",
+    "RN-NEW-74",
+    "RN-NEW-75"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_OBTENER_NOMBRE_INMOBILIARIA",
+    "PRC_VALIDAR_POLIZA_INMOBILIARIA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 12",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-70"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_EJECUTAR_NOVEDAD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 13.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-63"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_RESOLVER_DESCUENTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 13.4 / 13.5",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-60"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_CONCEPTOS_RECIBO",
+    "PRC_CARGAR_IVA_ESTUDIO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-65",
+    "RN-NEW-66",
+    "RN-NEW-67",
+    "RN-NEW-68"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_AMPLIACION_CANON",
+    "PRC_EJECUTAR_NOVEDAD",
+    "PRC_SET_ERROR",
+    "PRC_SET_OK",
+    "PRC_TRASLADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 2 / 11",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-71"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CONSULTAR_INMOBILIARIA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1 / 3.1.1 C",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-06"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_RESOLVER_DESCUENTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1 / 3.3.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-31"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_DIRECCION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1.1 / 3.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-07"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_APLICAR_DEFAULTS_FIJOS",
+    "PRC_VALIDAR_AC_POLIZA_CANON",
+    "PRC_VALIDAR_TS_POLIZA_DESTINO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1.1 / 5.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-02"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_APLICAR_DEFAULTS_FIJOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1.1 A",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-02"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_APLICAR_DEFAULTS_FIJOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1.1 B",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-04"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_DERIVAR_OFICINA_CIUDAD_TESO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1.1 B / 5.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-03"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_DERIVAR_CONVERSION_TRONADOR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1.1 C",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-05"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_APLICAR_DEFAULTS_OPERACION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.1.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-GRP"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_APLICAR_DEFAULTS_FIJOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.3.1 / 4.2 / 9.7",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-36"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_RESULTADO_ANTERIOR",
+    "PRC_EJECUTAR_AC",
+    "PRC_INSERTAR_RESULTADO_NUEVO",
+    "PRC_REGISTRAR_RESULTADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 3.3.2 / 4.3 / 4.5.4",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-TS-OK"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_DETERMINAR_RESULTADO_TS",
+    "PRC_EJECUTAR_TS",
+    "PRC_INSERTAR_RESULTADO_NUEVO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.1 / 5.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-09"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_SOLICITUD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.1 / 5.3.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-01"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_PROCESAR_NOVEDAD",
+    "PRC_VALIDAR_AC",
+    "PRC_VALIDAR_TS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 (10) / 10.2",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-39"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-018 (R-018 adaptada ya rechaza con 1011 cuando no hay tarifa)"
+   ]
+  },
+  {
+   "unidad": "REQ 4.2 (10b) / 10.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-39-IVA"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_IVA_ESTUDIO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 (11) / 13.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-41"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_LIQUIDACION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 (6)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-AC-APR"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_AC_APROBADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 (6-bis) / 4.3 (7)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-RAD"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_RADICACION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 (7)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-11"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_AC_POLIZA_CANON"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 (8) / 5.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-06"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_AC_POLIZA_CANON"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 (9) / 5.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-20-AC"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CONSOLIDAR_APLAZAMIENTO",
+    "PRC_EJECUTAR_APLAZAMIENTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 / 4.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-10"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_RESULTADO_PREVIO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.2 / 4.3 / 6",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-ASG"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_ASEGURABILIDAD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.3 (10)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-17"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-032 (el código 1008 se aplica al implementar R-032)"
+   ]
+  },
+  {
+   "unidad": "REQ 4.3 (11, 14) / 4.5.4",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-20-TS"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_INCREMENTO",
+    "PRC_CONSOLIDAR_APLAZAMIENTO",
+    "PRC_EJECUTAR_APLAZAMIENTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.3 (13) / 8.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-21"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_TS_DIRECCION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.3 (14b)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-LMI"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CONSOLIDAR_APLAZAMIENTO",
+    "PRC_EJECUTAR_APLAZAMIENTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.3 (14c)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-20-LMI"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CONSOLIDAR_APLAZAMIENTO",
+    "PRC_EJECUTAR_APLAZAMIENTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.3 (3) / 12",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-BRK",
+    "RN-INM"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_POLIZA_ESPECIAL_ORIGEN"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.3 (6) / 4.4",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-APR"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_TS_APROBACION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.3 (8)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-TRA"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_TS_TRASLADOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.3 (9)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-16"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-031 (el código 1007 se aplica al implementar R-031)"
+   ]
+  },
+  {
+   "unidad": "REQ 4.5.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-37"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_RESULTADO_ANTERIOR",
+    "PRC_INSERTAR_RESULTADO_NUEVO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.5.2 / 5.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-TS-GRP"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_RESULTADO_ANTERIOR",
+    "PRC_DETERMINAR_RESULTADO_TS",
+    "PRC_EJECUTAR_TS",
+    "PRC_INSERTAR_RESULTADO_NUEVO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 4.5.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-22"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CONSOLIDAR_APLAZAMIENTO",
+    "PRC_DETERMINAR_RESULTADO_TS",
+    "PRC_PROCESAR_NOVEDAD",
+    "PRC_VALIDAR_TS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 5.1",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-03"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-003 (el código de resultado 1003 se aplica al implementar R-003)"
+   ]
+  },
+  {
+   "unidad": "REQ 5.1 / 13.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-41"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_OBTENER_NUMERACION_RECIBO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 5.2 / 7.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-32"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ELIMINAR_RESULTADO_ANTERIOR",
+    "PRC_INSERTAR_RESULTADO_NUEVO",
+    "PRC_MARCAR_RESULTADO_DEFINITIVO",
+    "PRC_REGISTRAR_REESTUDIO",
+    "PRC_REGISTRAR_RESULTADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 5.3.1 escenario 2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-08"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_APLICAR_DEFAULTS_FIJOS",
+    "PRC_EJECUTAR_NOVEDAD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 5.3.1 escenario 9",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-20"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_ARRENDATARIOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 8.1 / 5.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-01"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_EJECUTAR_BLINDADO",
+    "PRC_VALIDAR_TRONADOR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 8.2 / 11",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-76"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CONSULTAR_INMOBILIARIA",
+    "PRC_OBTENER_NOMBRE_INMOBILIARIA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 8.2 / 8.3",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-77"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_REASIGNAR_ANALISTA",
+    "PRC_REGISTRAR_DOCUMENTO_TRONADOR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 9.2 / 13.1",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-61"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_RESOLVER_DESCUENTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 9.3 / 5.2",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-38"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_MARCAR_RESULTADO_DEFINITIVO",
+    "PRC_REGISTRAR_RESULTADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 9.4 / 12",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-69"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "FUN_CATEGORIA",
+    "PRC_EJECUTAR_NOVEDAD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "REQ 9.6 / 9.7",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-64"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_TARIFA_ESTUDIO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "RETDESCCONCPTO",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "SALIDA",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "SUMATOTAL",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-041-MPV",
+    "RN-041-OTRO",
+    "RN-041-VPM"
+   ],
+   "reglas_descartadas": [
+    "RN-041-DES"
+   ],
+   "procedimientos": [
+    "PRC_CALCULAR_LIQUIDACION"
+   ],
+   "motivos_descarte": [
+    "reemplazada por Q-025 (liquidación negativa se rechaza con 1009)"
+   ]
+  },
+  {
+   "unidad": "VALIDAR_ESTADO",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "VERRECBAN",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-BUTTON-PRESSED (SES.DIR_ESTUDIO)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-BUTTON-PRESSED (SES.HIST_LIM)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-BUTTON-PRESSED (SES.L_POLIZA)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-NEW-85"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "botón y LOV de pantalla"
+   ]
+  },
+  {
+   "unidad": "WHEN-BUTTON-PRESSED (SES.REGRESAR)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-LIST-CHANGED (SES.TMP_TPO_SLCTUD)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-LIST-CHANGED (SES.TMP_TPO_SLCTUD) | ACTIVAR_CONTROLES | WHEN-NEW-BLOCK-INSTANCE (SES) | KEY-COMMIT",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-NEW-80"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "bandera GLOBAL.TERMINA_BIEN de pantalla; en la API el flujo de éxito/error lo da el código de resultado"
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DATOS.REA_PUNTO_ATENCION)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SES.LIQ_NO)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SES.SES_CNON_ARRNDMNTO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-006",
+    "RN-NEW-15",
+    "RN-NEW-16"
+   ],
+   "reglas_descartadas": [
+    "RN-007"
+   ],
+   "procedimientos": [
+    "PRC_APLICAR_DEFAULTS_OPERACION",
+    "PRC_CALCULAR_ESTUDIO_NOVEDAD",
+    "PRC_REASIGNAR_ANALISTA"
+   ],
+   "motivos_descarte": [
+    "reemplazada por Q-017 (en AC el canon <= 0 se rechaza con 1005; ya no se restaura el valor anterior)"
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SES.SES_CTA_ADMNSTRCION)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-008",
+    "RN-009"
+   ],
+   "reglas_descartadas": [
+    "RN-NEW-81"
+   ],
+   "procedimientos": [
+    "PRC_APLICAR_DEFAULTS_OPERACION"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-012 (el recálculo del estudio y total se ejecuta una sola vez en la API)"
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SES.SES_NMRO_PLZA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-016",
+    "RN-017"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_TS_POLIZA_DESTINO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SES.SES_NMRO_PLZA) | KEY-COMMIT",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-NEW-84"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "efecto colateral de la variable :ESTADO de pantalla; conflicto: la forma evalúa R-003 con la póliza destino, el requerimiento evalúa 1003 so"
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SES.TIPO)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-NEW-83"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "evento de pantalla al cambiar el concepto; en la API el concepto lo fija Q-026 o lo envía el consumidor"
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SES.TMP_VLOR_DESCTO)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-011",
+    "RN-013"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de Q-007 (descuento nulo o <= 0 se normaliza a 0)",
+    "reemplazada por Q-026 (con el interruptor en 'S' concepto DES y descuento = estudio de la novedad)"
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SES.TMP_VLR_ESTDIOS)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN9NEW9BLOCK9INSTANCE (SES)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  }
+ ],
+ "objetos_bd": [
+  {
+   "objeto": "NUMERACIONR.BORRAR_RELACION",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "POST-QUERY (SES)"
+  },
+  {
+   "objeto": "NUMERACIONR.INSERTA_NUMERO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "POST-QUERY (SES)"
+  },
+  {
+   "objeto": "NUMERACIONR.TRAE_NUMERO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "POST-QUERY (SES)"
+  },
+  {
+   "objeto": "NUMERACIONR.TRAE_SECUENCIA",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "POST-QUERY (SES)"
+  },
+  {
+   "objeto": "NUMERACIONR.TRAE_SECUENCIA",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "POST-QUERY (SES)"
+  },
+  {
+   "objeto": "PKG_TERCEROS_WRAPPER.CREA_TERCERO_JURIDICO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "INSERTAR_TERCERO"
+  },
+  {
+   "objeto": "PKG_TERCEROS_WRAPPER.CREA_TERCERO_NATURAL",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "INSERTAR_TERCERO"
+  },
+  {
+   "objeto": "PK_INTER_TESO_SAI_INT.CERRAR_LIQUIDACION",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "ABR_INSERTA_RCBO"
+  },
+  {
+   "objeto": "PK_INTER_TESO_SAI_INT.DET_CONCEPTO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "ABR_INSERTA_RCBO"
+  },
+  {
+   "objeto": "PK_INTER_TESO_SAI_INT.NUEVO_DOCU",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "ABR_INSERTA_RCBO"
+  },
+  {
+   "objeto": "PK_INTER_TESO_SAI_INT.PROCESADO_SAI",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "VALIDAR_ESTADO"
+  },
+  {
+   "objeto": "PK_INTER_TESO_SAI_INT.TOTAL_CONCEPTO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "ABR_INSERTA_RCBO"
+  },
+  {
+   "objeto": "PK_INTER_TESO_SAI_INT.VERIFICA_ESTADO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "VALIDAR_ESTADO"
+  },
+  {
+   "objeto": "PK_TERCEROS.CLIENTE_RESTRINGIDO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-NEXT-ITEM (ARR.ARR_NMRO_IDNTFCCION)"
+  },
+  {
+   "objeto": "PK_TERCEROS.F_DIRECCION_D",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "CONSULTAR_TERCERO_ANT"
+  },
+  {
+   "objeto": "PK_TERCEROS.F_DIRECCION_TERCERO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "CONSULTAR_TERCERO_ANT"
+  },
+  {
+   "objeto": "PK_TERCEROS.F_ESTANDARIZACION_DIRECCIONES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "WHEN-VALIDATE-ITEM (DIR.DI_DIRECCION)"
+  },
+  {
+   "objeto": "PK_TERCEROS.F_NOMBRES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "POST-QUERY (SES)"
+  },
+  {
+   "objeto": "PK_TERCEROS.PRC_DIRECCIONES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "CONSULTAR_TERCERO_ANT"
+  },
+  {
+   "objeto": "PK_TERCEROS.PRC_VALIDAR_DIRECCION",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "WHEN-VALIDATE-ITEM (DIR.DI_DIRECCION)"
+  },
+  {
+   "objeto": "ASIGNAR_ANALISTA_UNIDAD",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "WHEN-VALIDATE-ITEM (SES.SES_CNON_ARRNDMNTO)"
+  },
+  {
+   "objeto": "BUSCAR_ANTERIOR",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "WHEN-VALIDATE-ITEM (ARR.ARR_NMRO_IDNTFCCION)"
+  },
+  {
+   "objeto": "DIGITO_CHEQUEO",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "CREAR_PERSONA"
+  },
+  {
+   "objeto": "INSERTA_LOG_AUDITORIA",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "INSERTAR_TERCERO"
+  },
+  {
+   "objeto": "JURIDICO_ANALISIS",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PRE-INSERT (ARR)"
+  },
+  {
+   "objeto": "VERIFICAR_ASEGURABILIDAD",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "POST-TEXT-ITEM (ARR.ARR_NMRO_IDNTFCCION)"
+  },
+  {
+   "objeto": "VERIFICAR_ESPECIAL",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PRE-INSERT (ARR)"
+  },
+  {
+   "objeto": "ACTUALIZA_PGO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "SLCTDES_ESTDIOS (UPDATE, INSERT, DELETE)"
+  },
+  {
+   "objeto": "ADTRIA_BRRDO_SLCTDES",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "ARRNDTRIOS (UPDATE, DELETE)"
+  },
+  {
+   "objeto": "CP_ESTADOCTARCBOS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "CNCPTOS_DTLLE_RCBOS (INSERT, DELETE, UPDATE)"
+  },
+  {
+   "objeto": "TRG_ACTUALIZA_SCRSL",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "DTLLES_RCBOS_CJA (INSERT)"
+  },
+  {
+   "objeto": "TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "SLCTDES_ESTDIOS (INSERT, UPDATE)"
+  },
+  {
+   "objeto": "TRG_CNCPTOS_DTLLE_RCBOS_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "CNCPTOS_DTLLE_RCBOS (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_DESTINO_TIPO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "SLCTDES_ESTDIOS (UPDATE)"
+  },
+  {
+   "objeto": "TRG_DIRECCIONES",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "DIRECCIONES (UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_DRCCNES_SNSTROS_RN",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "DIRECCIONES (UPDATE)"
+  },
+  {
+   "objeto": "TRG_DTLLES_RCBOS_CJA_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "DTLLES_RCBOS_CJA (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_PGOS_CNCRSO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "RCBOS_CJA (UPDATE)"
+  },
+  {
+   "objeto": "TRG_PRSNAS_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "PRSNAS (INSERT)"
+  },
+  {
+   "objeto": "TRG_RCBOS_CJA_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "RCBOS_CJA (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_RECUADO_EMP",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "RCBOS_CJA (UPDATE)"
+  },
+  {
+   "objeto": "TRI_ESTDO_PGO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "FCTRCION_SLCTDES (INSERT, UPDATE)"
+  },
+  {
+   "objeto": "TR_CNV_SOLICITUDES",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "SLCTDES_ESTDIOS (INSERT)"
+  },
+  {
+   "objeto": "TR_NUEVA",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "ARRNDTRIOS (INSERT)"
+  },
+  {
+   "objeto": "UPD_ESTADOCTARCBOS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "RCBOS_CJA (INSERT, UPDATE)"
+  }
+ ]
+}

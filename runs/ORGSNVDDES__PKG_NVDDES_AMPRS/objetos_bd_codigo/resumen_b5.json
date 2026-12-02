@@ -1,0 +1,158 @@
+[
+  {
+    "objeto": "TRIGGER:TRG_DIRECCIONES",
+    "descripcion": "Antes de actualizar o borrar una fila de DIRECCIONES, guarda en DIRECCIONES_HIS una copia de los valores anteriores de la dirección (solicitud, tipo, dirección, división política, usuario, fecha de modificación, teléfono, extensión, estrato y área), junto con el usuario y la fecha del cambio.",
+    "efecto_en_forma": "Rechaza la actualización o el borrado con el error -20550 si no se puede registrar el histórico.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Marca el histórico con operación 'A' cuando el cambio es una actualización y con 'D' cuando es un borrado.",
+        "condicion": "UPDATING (operación 'A'); en otro caso (operación 'D')",
+        "tablas": ["DIRECCIONES_HIS"],
+        "fuente": "L19-L23"
+      },
+      {
+        "descripcion": "Registra en DIRECCIONES_HIS los valores :OLD de la dirección con un consecutivo de SEQ_DIRECCIONES_HIS, el usuario de la sesión (USER) y la fecha actual (SYSDATE).",
+        "condicion": "Toda actualización o borrado de una fila de DIRECCIONES",
+        "tablas": ["DIRECCIONES_HIS"],
+        "fuente": "L25-L29"
+      },
+      {
+        "descripcion": "Si falla el registro del histórico, aborta la operación con el error -20550 'Error en trigger trg_direcciones historico' seguido del mensaje original.",
+        "condicion": "WHEN OTHERS al insertar en DIRECCIONES_HIS",
+        "tablas": ["DIRECCIONES_HIS"],
+        "fuente": "L30-L33"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DRCCNES_SNSTROS_RN",
+    "descripcion": "Después de actualizar DI_DIRECCION o DI_DIVPOL_CODIGO en DIRECCIONES, y solo si la dirección es de tipo 'R', registra un movimiento de actualización en MIG_MOVIMIENTOS_CRM por cada registro migrado (MIG_AVSOS_SNSTROS) de los avisos de siniestro de AVSOS_SNSTROS cuyo SNA_NMRO_ITEM es igual a DI_SOLICITUD de la dirección.",
+    "efecto_en_forma": "Deja pendientes de envío al CRM los movimientos de los avisos de siniestro afectados, sin impedir nunca la actualización de la dirección porque cualquier error se ignora.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo se generan movimientos cuando la dirección modificada es de tipo 'R'.",
+        "condicion": ":NEW.DI_TPO_DRCCION = 'R'",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L27-L33"
+      },
+      {
+        "descripcion": "Ubica los avisos de siniestro de la solicitud de la dirección y toma la secuencia de migración correspondiente (cruce por SNA_NMRO_SNSTRO y SNA_RAM_CDGO).",
+        "condicion": "A.SNA_NMRO_ITEM = :OLD.DI_SOLICITUD",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L16-L22"
+      },
+      {
+        "descripcion": "Por cada aviso encontrado inserta en MIG_MOVIMIENTOS_CRM un movimiento de tabla 'AVSOS_SNSTROS', operación 'U' y estado 'I', con un consecutivo de SEQ_MIG_MCRM y la fecha actual.",
+        "condicion": "Por cada fila del cursor SEC cuando la dirección es de tipo 'R'",
+        "tablas": ["MIG_MOVIMIENTOS_CRM", "AVSOS_SNSTROS"],
+        "fuente": "L28-L32"
+      },
+      {
+        "descripcion": "Ignora cualquier error ocurrido en el trigger, de modo que un fallo al registrar el movimiento no afecta la actualización de la dirección.",
+        "condicion": "WHEN OTHERS",
+        "tablas": [],
+        "fuente": "L34-L36"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DTLLE_DCMNTOS_SNSTRO_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de DTLLE_DCMNTOS_SNSTRO, mantiene el control de migración al CRM. Registra el documento en MIG_DTLLE_DCMNTOS_SNSTRO si aún no existe y deja un movimiento pendiente en MIG_MOVIMIENTOS_CRM. Al borrar un documento que aún no tiene código en el CRM, elimina sus registros de migración.",
+    "efecto_en_forma": "Sin efecto visible para el usuario; no rechaza la operación y solo actualiza las tablas de migración al CRM.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si el documento (DDS_NMRO_ITEM, DDS_CODIGO_DOCUMENTO) no está en MIG_DTLLE_DCMNTOS_SNSTRO, lo registra con una nueva secuencia de SEQ_MIG_MCRM y la fecha actual para su envío al CRM.",
+        "condicion": "INSERTING OR UPDATING y NO_DATA_FOUND en MIG_DTLLE_DCMNTOS_SNSTRO",
+        "tablas": ["MIG_DTLLE_DCMNTOS_SNSTRO"],
+        "fuente": "L21-L33"
+      },
+      {
+        "descripcion": "Al borrar, consulta la secuencia y el código de CRM (COD_RIGHTNOW) del documento; si no existe registro de migración deja el código en nulo.",
+        "condicion": "DELETING",
+        "tablas": ["MIG_DTLLE_DCMNTOS_SNSTRO"],
+        "fuente": "L34-L44"
+      },
+      {
+        "descripcion": "Si no se obtuvo una secuencia de migración existente, usa como identificador de migración la secuencia nueva generada en la ejecución.",
+        "condicion": "v_sec_mig IS NULL",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L46-L48"
+      },
+      {
+        "descripcion": "Registra un movimiento de inserción pendiente en MIG_MOVIMIENTOS_CRM para la tabla DTLLE_DCMNTOS_SNSTRO.",
+        "condicion": "INSERTING (operación 'I', estado 'I')",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L49-L51"
+      },
+      {
+        "descripcion": "Registra un movimiento de actualización pendiente en MIG_MOVIMIENTOS_CRM para la tabla DTLLE_DCMNTOS_SNSTRO.",
+        "condicion": "UPDATING (operación 'U', estado 'I')",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L52-L54"
+      },
+      {
+        "descripcion": "Al borrar un documento que ya tiene código en el CRM no genera ningún movimiento, porque el registro del movimiento de borrado está comentado.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NOT NULL",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L56-L59"
+      },
+      {
+        "descripcion": "Al borrar un documento sin código en el CRM, elimina su registro de MIG_DTLLE_DCMNTOS_SNSTRO y los movimientos de MIG_MOVIMIENTOS_CRM con ese id_mig que sigan en estado 'I'.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_DTLLE_DCMNTOS_SNSTRO", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L60-L67"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_HSTRCO_DTLLE_DCMNTOS",
+    "descripcion": "Antes de actualizar o borrar una fila de DTLLE_DCMNTOS_SNSTRO, guarda en HSTRCO_DTLLE_DCMNTOS los valores anteriores de DDS_NMRO_ITEM, DDS_CODIGO_DOCUMENTO, DDS_NMRO_PLZA, USUARIO_MODIFICACION y FECHA_MODIFICACION, con el usuario y la fecha del cambio.",
+    "efecto_en_forma": "Deja un registro histórico de cada actualización o borrado del detalle de documentos; no cambia ni rechaza la operación.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Marca el histórico con operación 'A' si el cambio es una actualización y con 'D' si es un borrado.",
+        "condicion": "UPDATING (operación 'A'); en otro caso (operación 'D')",
+        "tablas": ["HSTRCO_DTLLE_DCMNTOS"],
+        "fuente": "L18-L22"
+      },
+      {
+        "descripcion": "Inserta en HSTRCO_DTLLE_DCMNTOS los valores :OLD con un consecutivo de SEQ_HSTRCO_DTLLE_DCMNTOS, el usuario de la sesión (USER), la fecha actual (SYSDATE) y la operación.",
+        "condicion": "Toda actualización o borrado de una fila de DTLLE_DCMNTOS_SNSTRO",
+        "tablas": ["HSTRCO_DTLLE_DCMNTOS"],
+        "fuente": "L24-L31"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_SECUENCIA_INCONSISTENCIAS",
+    "descripcion": "Antes de insertar una fila en INCONSISTENCIAS_DEUDAS, asigna a SECUENCIA el siguiente valor de SEQ_INCONSIS_DEUDAS, a USUARIO el usuario de la sesión (USER) y a FECHA_CREACION la fecha actual (SYSDATE).",
+    "efecto_en_forma": "Los valores de SECUENCIA, USUARIO y FECHA_CREACION se fijan siempre en el servidor y reemplazan los que envíe quien inserta.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La clave SECUENCIA de cada inconsistencia de deuda se toma de la secuencia SEQ_INCONSIS_DEUDAS.",
+        "condicion": "INSERTING",
+        "tablas": ["INCONSISTENCIAS_DEUDAS"],
+        "fuente": "L16-L19"
+      },
+      {
+        "descripcion": "Registra como auditoría el usuario de la sesión y la fecha de creación.",
+        "condicion": "INSERTING",
+        "tablas": ["INCONSISTENCIAS_DEUDAS"],
+        "fuente": "L21-L22"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_VALIDA_ERROR_DEUDA",
+    "descripcion": "Antes de insertar una fila en INCONSISTENCIAS_DEUDAS, revisa si OBSERVACIONES contiene el texto 'object no longer exists'. Si lo contiene, arma un mensaje con SOLICITUD, FECHA_MORA y OBSERVACIONES y lo envía por correo con ENVIAR_CORREO a dos destinatarios fijos, con el asunto 'Error en deuas Clientes'.",
+    "efecto_en_forma": "Sin efecto visible para el usuario; la inserción continúa y solo se envían los correos de alerta.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Cuando la observación indica que un objeto ya no existe, notifica por correo el error en la tabla de deudas de clientes a dos destinatarios fijos escritos en el código.",
+        "condicion": ":NEW.OBSERVACIONES LIKE '%object no longer exists%'",
+        "tablas": ["INCONSISTENCIAS_DEUDAS"],
+        "fuente": "L15-L19"
+      }
+    ]
+  }
+]

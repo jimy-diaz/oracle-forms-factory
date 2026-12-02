@@ -4,7 +4,9 @@ __pycache__
 .pytest_cache
 dist
 node_modules
-runs/
+# runs/ se versiona (repositorio privado, decisión del 2026-12-01); los respaldos no, porque git ya guarda la historia
+runs/**/respaldos_bd/
+runs/**/output/respaldo_manual_*/
 *.bak
 .obsidian/
 validacion_*/

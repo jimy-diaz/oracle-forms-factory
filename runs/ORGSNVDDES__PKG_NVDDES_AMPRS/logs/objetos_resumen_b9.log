@@ -1,0 +1,32 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí el resultado en `objetos_bd_codigo\resumen_b9.json`, con los 6 triggers del lote en el orden del brief. No validé el JSON con ninguna herramienta.
+
+Tres decisiones que conviene revisar:
+
+- **POLIZAS_SIMON:** los hechos de los triggers de auxiliares no la listan. La nombro en las descripciones, pero la dejé fuera de `tablas`, porque pediste usar solo tablas de los hechos.
+- **RVI_UK:** su cuerpo ejecuta solo `NULL`, porque la validación de duplicados (error -20501) está comentada. Quedó sin reglas y con "Sin efecto visible para el usuario".
+- **TRG_RGOS_RBO_VLOR_AUX_POL_IND:** se declara para INSERT y UPDATE, pero solo actúa en INSERT. La consulta a PLZAS sí corre también en UPDATE.

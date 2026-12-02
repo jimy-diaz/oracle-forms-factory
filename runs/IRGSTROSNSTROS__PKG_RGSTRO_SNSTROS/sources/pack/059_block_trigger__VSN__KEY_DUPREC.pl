@@ -1,0 +1,2 @@
+-- fuente: IRGSTROSNSTROS_CLEAN.fmt L6936-L6937 | KEY-DUPREC (VSN)
+null;

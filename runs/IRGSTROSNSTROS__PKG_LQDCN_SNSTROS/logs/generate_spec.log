@@ -1,0 +1,20 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la especificación en `runs\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\output\PKG_LQDCN_SNSTROS.pks`. No la compilé en la base ni corrí `docs_check`.
+
+La especificación incluye:
+- Las constantes `C_CNF_*`, las de negocio y los códigos de resultado, con los valores del brief.
+- Los tipos públicos `T_RESULTADO` y `T_ENTRADA`. Los tres campos de `T_ENTRADA` con valor por defecto (`P_GENERA`, `P_RETIRO` y `P_CAMBIO_FECHA`, todos 'N') y `P_CAMBIO_FECHA`/`P_VLDO` también ('N') llevan ese default en el record.
+- Las firmas de las seis operaciones públicas de la sección 7. Las cinco de escritura llevan `P_CONFIRMAR IN BOOLEAN DEFAULT TRUE`. `PRC_VALIDAR_EDICION_CONCEPTO` no lo lleva, porque es de solo lectura.
+
+No declaré `FUN_CATEGORIA` ni las utilidades de la sección 1 (`PRC_SET_OK`, `PRC_SET_ERROR`, `PRC_LOG`, `PRC_FINALIZAR_TRANSACCION`, `PRC_VALIDAR_ENTRADA`). El brief no las pide en la capa pública, así que deben quedar privadas en el cuerpo.
+
+Dos tamaños de campo no vienen en el brief y los fijé yo: `CATEGORIA` es `VARCHAR2(20)` y `REGLA` es `VARCHAR2(30)`.

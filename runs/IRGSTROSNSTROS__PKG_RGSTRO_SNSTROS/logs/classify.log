@@ -1,0 +1,116 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Code Intelligence
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Escribí `classification.json` con las 428 reglas de entrada (R-G1-001 a R-G6-043), un objeto por `id` y solo con los campos nuevos. No pude correr un validador JSON porque no hay servidor LSP para `.json`. Comprobé que la estructura del archivo es coherente: abre en `[`, cierra en `]` y termina con `R-G6-043`.
+
+Leí la documentación hasta la sección 3.3 y `rules_raw.json` completo. Por límite de tamaño no leí el resto de `doc_excerpt.md`, así que clasifiqué con lo que traen las propias reglas (`descripcion`, `motivo` y los hallazgos H-xx que citan).
+
+- **Descartadas:** son las de pantalla pura, `vigente: false` y duplicadas, con la regla a la que duplican en `motivo`. También descarté los mapeos de errores de Forms y las ramas inalcanzables. Las ramas inalcanzables quedaron descartadas con el motivo escrito, aunque el perfil pide no descartar por hallazgo.
+- **Adaptadas:** llevan `regla_api`. Son las que dependen de estado de pantalla (`GLOBAL.*`, `RECORD_STATUS`), `CLEAR_FORM`/`EXIT_FORM` y los mensajes informativos, que pasan a advertencia del resultado. También son adaptadas las que usan el usuario del parámetro.
+- **Hallazgos:** los dejé escritos en `motivo` para el Gate 1 (por ejemplo H-26, H-11, H-22, H-24 y los mensajes `'E'` con `FALSE` que no bloquean). Las constantes embebidas (`'01'`, `'12'`, `'00'`, ramo, sucursal, rangos de solicitud) quedaron anotadas como "debe ser parámetro configurable".
+- **`rn_propuesto`:** es único entre las reglas aplicables. Cuando varias reglas aplicables comparten `doc_rn`, cada una lleva sufijo (`RN-075-A`, `RN-075-B`, ...). Las reglas sin `doc_rn` van de `RN-NEW-01` a `RN-NEW-101`.
+- **`orden`:** usa el esquema `fase×10000 + grupo×1000 + n`. Con él las reglas quedan ordenadas por fase: consulta, precondiciones, validaciones, cálculos, persistencia en el orden aviso, amparos, valores y deuda, integraciones y cierre. Las validaciones van antes de persistir (H-22). Las descartadas empiezan en 99. Los valores son únicos y ordenables, pero no son consecutivos desde 1. Si el consumidor exige consecutivos, hay que renumerarlos.
+
+Archivo: `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\classification.json`

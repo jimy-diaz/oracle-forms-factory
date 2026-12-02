@@ -1,0 +1,11 @@
+--- generado por el agente (output/parts)
++++ PKG_RGSTRO_SNSTROS.pkb actual
+@@ -145,7 +145,7 @@
+     SNA_ESTDO_SNSTRO           VARCHAR2(2),
+     SNA_ESTDO_PGO              VARCHAR2(2),
+     SNA_TPO_CBRNZA             VARCHAR2(1),
+-    SNA_DSCRPCION_ESTDO        VARCHAR2(1),
++    SNA_DSCRPCION_ESTDO        AVSOS_SNSTROS.SNA_DSCRPCION_ESTDO%TYPE,
+     SNA_MARCA_POLIZA           VARCHAR2(1),
+     SNA_MARCA_OPERA_SNSTRO     VARCHAR2(1),
+     SNA_NMRO_CRTFCDO           NUMBER,

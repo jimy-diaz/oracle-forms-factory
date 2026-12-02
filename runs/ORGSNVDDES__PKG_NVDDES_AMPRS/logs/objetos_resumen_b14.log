@@ -1,0 +1,32 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `resumen_b14.json` completo, con los 6 objetos del lote en el orden del brief. No lo validé con ninguna herramienta.
+
+El error venía de `ROUTINE:BUSCAR_CERTIFICADO#1`. Su regla 1 incluía `PRMTROS`, que no está en los hechos del objeto. Esa tabla la lee `BUSCAR_PERIODO`, no `BUSCAR_CERTIFICADO`. Ahora esa regla tiene `tablas: []`, y la regla de la consulta de certificado usa solo `PLZAS`.
+
+Apliqué el mismo criterio a los demás objetos y dejé `tablas` vacío cuando una regla no toca ninguna tabla de los hechos:
+- **`TR_ACTUALIZACION`:** `VLRES_LQDCION_IMG` solo aparece como tabla del trigger, no en sus hechos de lectura o escritura.
+- **`TRI_DDCNES_ATMTCAS`:** `VLRES_LQDCION` queda igual de fuera, porque solo figura como tabla del trigger.

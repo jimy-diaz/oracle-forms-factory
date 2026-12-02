@@ -1,0 +1,47 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Verifico que no queden restos de los procedimientos eliminados y que cada procedimiento esté cerrado.
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+He corregido `sec_5.sql`: ya no están `INSERTAR_FILA`, `COPIAR_PREVIOS`, `FUN_DESCRIPCION` ni `INSERTAR_CONCEPTO`. Una búsqueda de esos nombres en el archivo no devuelve coincidencias. No compilé el SQL ni lo ejecuté contra la base.
+
+La salida de las búsquedas se cortó, así que no pude comprobar que todos los procedimientos quedaran cerrados con su `END`.
+
+- **`PRC_INSERTAR_RESULTADO_NUEVO`**: la lógica de los dos auxiliares quedó dentro del procedimiento, con el mismo comportamiento.
+  - Por cada arrendatario arma una lista de subcódigos pendientes, sin duplicados.
+  - En AC y 1031 (copia exacta) toma los subcódigos previos del propio arrendatario. Si no tiene, usa los del principal.
+  - En los demás casos toma primero los nuevos (189/190/191) y luego los previos permitidos.
+  - Al final hace un solo `INSERT` en `RSLTDO_ESTDIO` por cada subcódigo pendiente.
+- **`PRC_INSERTAR_CONCEPTOS_RECIBO`**: ahora usa un bucle de dos pasos. El paso 1 inserta el concepto `PSE` y llama a `TOTAL_CONCEPTO`. El paso 2 inserta `IVAS` y llama a `DET_CONCEPTO`. En cada paso lee antes la descripción en `CNCPTOS_RCDOS`. La etapa del log (`RN-NEW-47` o `RN-NEW-48`) se conserva.
+
+El resto de los procedimientos de la sección no cambió y sigue siendo el que lista el diseño.

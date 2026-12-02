@@ -1,0 +1,8 @@
+[
+ {
+  "record": "T_CONTEXTO",
+  "campo": "SNA_DSCRPCION_ESTDO",
+  "antes": "VARCHAR2(1)",
+  "despues": "AVSOS_SNSTROS.SNA_DSCRPCION_ESTDO%TYPE"
+ }
+]

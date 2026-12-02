@@ -1,0 +1,37 @@
+{
+ "modo": "compilar",
+ "host": "10.1.2.76",
+ "base": "PSAI",
+ "usuario": "ADMSISA",
+ "esquema": "ADMSISA",
+ "paquete": "PKG_RGSTRO_SNSTROS",
+ "estado_actual": {
+  "PACKAGE": {
+   "estado": "VALID",
+   "ddl": "2026-11-26 10:25:33"
+  },
+  "PACKAGE BODY": {
+   "estado": "VALID",
+   "ddl": "2026-12-01 16:24:52"
+  }
+ },
+ "respaldo": [
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261201T231415Z\\PKG_RGSTRO_SNSTROS.pks",
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261201T231415Z\\PKG_RGSTRO_SNSTROS.pkb"
+ ],
+ "ejecutado_especificacion": "PKG_RGSTRO_SNSTROS.pks",
+ "ejecutado_cuerpo": "PKG_RGSTRO_SNSTROS.pkb",
+ "errores": [],
+ "estado_final": {
+  "PACKAGE": {
+   "estado": "VALID",
+   "ddl": "2026-11-26 10:25:33"
+  },
+  "PACKAGE BODY": {
+   "estado": "VALID",
+   "ddl": "2026-12-01 18:14:16"
+  }
+ },
+ "compila": true,
+ "fecha": "2026-12-01T23:14:18+00:00"
+}

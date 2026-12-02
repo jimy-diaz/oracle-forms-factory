@@ -1,0 +1,19 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Eliminé `AGREGAR_SUBCODIGO` de `sec_6.sql`. Su lógica quedó dentro de `PRC_EJECUTAR_APLAZAMIENTO`, y la sección 6 ya solo define los 9 procedimientos del diseño. No compilé el archivo ni lo probé contra la base.
+
+El procedimiento recorre una sola vez `P_CTX.SUBCODIGOS_NUEVOS` para ver si ya están el 190 (incremento) y el 191 (LMI). Después agrega solo los que faltan, según `CODIGO_DECISION`, como antes. El resto del archivo no cambió.

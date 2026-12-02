@@ -1,0 +1,170 @@
+[
+  {
+    "objeto": "TRIGGER:ANULA_SINIESTRO",
+    "descripcion": "Antes de actualizar cada fila de AVSOS_SNSTROS, valida las condiciones para anular un siniestro (SNA_ESTDO_SNSTRO = '06') y bloquea la reactivación de un siniestro ya anulado.",
+    "efecto_en_forma": "Rechaza la actualización con el error -20501 si se anula con un estado de pago distinto de '02' o si se intenta sacar un siniestro del estado anulado.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Un siniestro solo puede pasar a estado anulado ('06') si su estado de pago es '02'.",
+        "condicion": "UPDATING AND :NEW.SNA_ESTDO_SNSTRO = '06' AND :NEW.SNA_ESTDO_PGO != '02'",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L16-L21"
+      },
+      {
+        "descripcion": "Un siniestro anulado no puede cambiar a otro estado (no se puede reactivar).",
+        "condicion": "UPDATING AND :OLD.SNA_ESTDO_SNSTRO = '06' AND :NEW.SNA_ESTDO_SNSTRO != '06'",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L22-L24"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:AUT_ESTDOS",
+    "descripcion": "Antes de insertar o actualizar cada fila de AVSOS_SNSTROS, toma un número de la secuencia EST_SEQ y, si cambia SNA_ESTDO_SNSTRO o SNA_ESTDO_PGO, guarda en ESTDOS_SNSTROS los valores anteriores como auditoría. Al insertar un siniestro, fija CLASIFICACION_CASO y FECHA_CLASIFICACION.",
+    "efecto_en_forma": "Rechaza la operación con el error -20001 si no puede insertar el registro de auditoría en ESTDOS_SNSTROS; en los inserts deja CLASIFICACION_CASO = 1 y FECHA_CLASIFICACION = SYSDATE.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Cada cambio del estado del siniestro o del estado de pago registra en ESTDOS_SNSTROS el número de ítem, la fecha del siniestro, el estado de siniestro y el estado de pago anteriores, junto con el usuario y la fecha del cambio.",
+        "condicion": ":OLD.SNA_ESTDO_SNSTRO != :NEW.SNA_ESTDO_SNSTRO OR :OLD.SNA_ESTDO_PGO != :NEW.SNA_ESTDO_PGO",
+        "tablas": ["ESTDOS_SNSTROS"],
+        "fuente": "L21-L33"
+      },
+      {
+        "descripcion": "Si falla el registro de auditoría de estados, se rechaza la operación sobre el siniestro con un error que incluye el mensaje original.",
+        "condicion": "WHEN OTHERS al insertar en ESTDOS_SNSTROS",
+        "tablas": ["ESTDOS_SNSTROS"],
+        "fuente": "L25-L32"
+      },
+      {
+        "descripcion": "Todo siniestro nuevo se crea con CLASIFICACION_CASO = 1 y FECHA_CLASIFICACION con la fecha y hora actuales, sin importar el valor enviado.",
+        "condicion": "INSERTING",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L35-L38"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:CO532_TR_SINCRONIZA_SINIESTRO",
+    "descripcion": "Después de actualizar una fila de AVSOS_SNSTROS en que cambia alguno de los campos SNA_FCHA_AVSO, SNA_FCHA_SNSTRO, SNA_VLOR_AVSDO, SNA_VLOR_CNSTTDO, SNA_VLOR_PGDO, SNA_ESTDO_SNSTRO, SNA_ESTDO_PGO, SNA_VLOR_GSTOS o SNA_FCHA_ESTDO, sincroniza el siniestro llamando a CO532_PK_INTEGRACION_SAI.PR_ACTUALIZAR_SINIESTROS y deja constancia en CO532_AUD_DIST. SNA_FCHA_MDFCCION figura en la lista de columnas del trigger pero su comparación está comentada en el WHEN.",
+    "efecto_en_forma": "Sin efecto visible para el usuario: cualquier error se captura y se registra en CO532_AUD_DIST sin interrumpir la actualización.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Para cada campo del siniestro (número, póliza, causa, ramo, clase de póliza, estados, valores, fecha e ítem), si el valor nuevo es nulo se usa el valor anterior al enviarlo a la sincronización.",
+        "condicion": "NVL(:NEW.campo, :OLD.campo) para cada campo copiado",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L30-L52"
+      },
+      {
+        "descripcion": "Si el nuevo estado del siniestro no es '02' (vigente), sincroniza el siniestro con el paquete de integración SAI y registra en CO532_AUD_DIST una auditoría con observación 'ok'.",
+        "condicion": ":NEW.SNA_ESTDO_SNSTRO <> '02'",
+        "tablas": ["CO532_AUD_DIST"],
+        "fuente": "L53-L72"
+      },
+      {
+        "descripcion": "Si ocurre cualquier error en la sincronización, registra en CO532_AUD_DIST el mensaje del error (SQLERRM) con código de historia -1 y no propaga el error.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["CO532_AUD_DIST"],
+        "fuente": "L74-L92"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_ACTUALIZA_ESTADO",
+    "descripcion": "Antes de actualizar cada fila de AVSOS_SNSTROS, propaga a DEUDAS_CLIENTES los cambios de póliza, estado de siniestro y estado de pago, y cuando el siniestro se anula, se desiste, se cambia a estado '03' o pasa de cobranza 'C' a jurídica 'J', marca el caso en DETALLE_CASOS_COBRAR como estado 'R' y gestión 'C'. Los bloques de distribución de cartera para estado de pago '03', estado de siniestro '09' y reversa a cobranza 'C' están comentados y solo ejecutan NULL.",
+    "efecto_en_forma": "Mantiene sincronizadas las deudas del cliente y los casos por cobrar; los fallos se registran en INCONSISTENCIAS_DEUDAS sin detener la operación. Si la nueva póliza no existe en PLZAS, el SELECT sin manejo de excepción hace fallar la actualización con NO_DATA_FOUND.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Cuando cambia la póliza del siniestro, toma de PLZAS el tipo y número de identificación y la sucursal de la nueva póliza, y actualiza en DEUDAS_CLIENTES la póliza, el agente, la sucursal y el usuario de modificación para la obligación y fecha de siniestro.",
+        "condicion": ":OLD.SNA_NMRO_PLZA != :NEW.SNA_NMRO_PLZA",
+        "tablas": ["PLZAS", "DEUDAS_CLIENTES"],
+        "fuente": "L33-L53"
+      },
+      {
+        "descripcion": "Si la actualización de la póliza en DEUDAS_CLIENTES no afecta ninguna fila, registra una inconsistencia mediante PRC_INSERTA_INCONSISTENCIAS_D.",
+        "condicion": "SQL%NOTFOUND tras UPDATE DEUDAS_CLIENTES por cambio de póliza",
+        "tablas": ["DEUDAS_CLIENTES", "INCONSISTENCIAS_DEUDAS"],
+        "fuente": "L49-L52"
+      },
+      {
+        "descripcion": "Cuando cambia el estado del siniestro, replica el nuevo estado y el usuario en ESTADO_SINIESTRO de DEUDAS_CLIENTES; si no se actualiza ninguna fila, registra una inconsistencia.",
+        "condicion": ":OLD.SNA_ESTDO_SNSTRO != :NEW.SNA_ESTDO_SNSTRO",
+        "tablas": ["DEUDAS_CLIENTES", "INCONSISTENCIAS_DEUDAS"],
+        "fuente": "L55-L66"
+      },
+      {
+        "descripcion": "Cuando cambia el estado de pago, replica el nuevo estado y el usuario en ESTADO_PAGO de DEUDAS_CLIENTES; si no se actualiza ninguna fila, registra una inconsistencia.",
+        "condicion": ":OLD.SNA_ESTDO_PGO != :NEW.SNA_ESTDO_PGO",
+        "tablas": ["DEUDAS_CLIENTES", "INCONSISTENCIAS_DEUDAS"],
+        "fuente": "L68-L79"
+      },
+      {
+        "descripcion": "Al anular un siniestro que estaba en estado '01', termina el alistamiento en jurídico llamando a PKG_INTERFAZ_JURIDICO.PRC_TERMINA_ANULADO; si falla, inserta la observación en INCONSISTENCIAS_DEUDAS y descarta cualquier error posterior.",
+        "condicion": ":OLD.SNA_ESTDO_SNSTRO = '01' AND :NEW.SNA_ESTDO_SNSTRO IN ('06')",
+        "tablas": ["INCONSISTENCIAS_DEUDAS"],
+        "fuente": "L83-L100"
+      },
+      {
+        "descripcion": "Al anular un siniestro que estaba en estado '01', marca el caso en DETALLE_CASOS_COBRAR con ESTADO_CASO = 'R' y GESTION = 'C'; los errores se ignoran.",
+        "condicion": ":OLD.SNA_ESTDO_SNSTRO = '01' AND :NEW.SNA_ESTDO_SNSTRO IN ('06')",
+        "tablas": ["DETALLE_CASOS_COBRAR"],
+        "fuente": "L114-L122"
+      },
+      {
+        "descripcion": "Si el siniestro pasa de '01' a '04' (desistido), o queda en estado '03', marca el caso en DETALLE_CASOS_COBRAR con ESTADO_CASO = 'R' y GESTION = 'C'; los errores se ignoran.",
+        "condicion": "(:OLD.SNA_ESTDO_SNSTRO = '01' AND :NEW.SNA_ESTDO_SNSTRO = '04') OR (:NEW.SNA_ESTDO_SNSTRO = '03')",
+        "tablas": ["DETALLE_CASOS_COBRAR"],
+        "fuente": "L126-L157"
+      },
+      {
+        "descripcion": "Cuando el caso se traslada de cobranza 'C' a jurídica 'J', marca el caso en DETALLE_CASOS_COBRAR con ESTADO_CASO = 'R' y GESTION = 'C' para retirarlo de los casos a cobrar; los errores se ignoran.",
+        "condicion": ":OLD.SNA_TPO_CBRNZA = 'C' AND :NEW.SNA_TPO_CBRNZA = 'J'",
+        "tablas": ["DETALLE_CASOS_COBRAR"],
+        "fuente": "L161-L177"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_AVSOS_SNSTROS_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar cada fila de AVSOS_SNSTROS, registra el siniestro en MIG_AVSOS_SNSTROS si aún no existe y deja un movimiento pendiente en MIG_MOVIMIENTOS_CRM para enviarlo al CRM. Al borrar un siniestro que no tiene código en CRM, elimina sus registros de migración.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si el siniestro (número y ramo) no existe en MIG_AVSOS_SNSTROS, lo registra con una secuencia nueva y la fecha actual para enviarlo al CRM.",
+        "condicion": "INSERTING OR UPDATING Y no existe fila en MIG_AVSOS_SNSTROS para SNA_NMRO_SNSTRO y SNA_RAM_CDGO (NO_DATA_FOUND)",
+        "tablas": ["MIG_AVSOS_SNSTROS"],
+        "fuente": "L21-L33"
+      },
+      {
+        "descripcion": "Cada inserción de un siniestro registra un movimiento 'I' en estado 'P' (pendiente) en MIG_MOVIMIENTOS_CRM para la tabla AVSOS_SNSTROS.",
+        "condicion": "INSERTING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L49-L51"
+      },
+      {
+        "descripcion": "Cada actualización de un siniestro registra un movimiento 'U' en estado 'P' (pendiente) en MIG_MOVIMIENTOS_CRM para la tabla AVSOS_SNSTROS.",
+        "condicion": "UPDATING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L52-L54"
+      },
+      {
+        "descripcion": "Al borrar un siniestro que no tiene código de CRM (COD_RIGHTNOW nulo), elimina su registro de MIG_AVSOS_SNSTROS y los movimientos de MIG_MOVIMIENTOS_CRM en estado 'I' asociados a su secuencia de migración. Si ya tiene código en CRM no hace nada, porque el registro del movimiento de borrado está comentado.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_AVSOS_SNSTROS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L55-L67"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_NVDES_MVNTOS_RESERVA",
+    "descripcion": "Trigger compuesto sobre la actualización de SNA_ESTDO_SNSTRO o SNA_ESTDO_PGO de AVSOS_SNSTROS. Guarda por fila el número de siniestro, el ramo y los estados nuevos, y al terminar la sentencia llama a PKG_CNTROL_RESERVA.PRC_CNTROL_NVDS_RESERVA con los valores de la última fila procesada cuando el estado cumple las condiciones de reserva.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Dispara el control de novedades de reserva del siniestro cuando el estado es anulado ('06'), desistido ('04') o '03'; vigente ('02') con estado de pago '02'; o '09' con estado de pago '03'.",
+        "condicion": "V_SNA_ESTDO_SNSTRO IN ('06','04','03') OR (V_SNA_ESTDO_SNSTRO = '02' AND V_SNA_ESTDO_PGO = '02') OR (V_SNA_ESTDO_SNSTRO = '09' AND V_SNA_ESTDO_PGO = '03')",
+        "tablas": ["AVSOS_SNSTROS"],
+        "fuente": "L26-L38"
+      }
+    ]
+  }
+]

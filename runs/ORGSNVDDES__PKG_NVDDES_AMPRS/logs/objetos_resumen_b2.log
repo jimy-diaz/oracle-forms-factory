@@ -1,0 +1,32 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `resumen_b2.json` en `objetos_bd_codigo` con los 6 objetos del brief, en el mismo orden. No validé el JSON con un parser ni lo abrí de nuevo después de escribirlo.
+
+- **`TRG_DOBLE_CRTFCDO` y `TRG_DOBLE_CRTFCDO_AFT`:** la validación real vive en `PKG_CONSULTA_OPERACION` (`PRC_EXISTE_CRTFCDO` y `FUN_EXISTE_CRTFCDO`), y ese código no estaba en el contexto. Por eso `TRG_DOBLE_CRTFCDO` queda como "No se puede determinar", y en ambos dejé `tablas` vacío. El trigger `_AFT` solo se describe por el error -20019 que lanza cuando la función responde 'S'.
+- **`TRG_CSNES_PLZAS_CRM`:** el INSERT en `MIG_MOVIMIENTOS_CRM` para borrados con código CRM está comentado, así que lo documenté como "no registra ningún movimiento".

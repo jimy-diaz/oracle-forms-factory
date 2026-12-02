@@ -1,0 +1,67 @@
+Empiezo leyendo los tres documentos de entrada.[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Escribí `rules_raw_forma_g1.json` con 84 reglas (`R-G1-001` a `R-G1-084`) para F2, F3 y F4. No pude ejecutar un validador de JSON en este entorno, así que no está confirmado como JSON válido. Solo hice una revisión con búsquedas de texto: cada regla ocupa una línea con la estructura esperada y no encontré comillas dobles sin escapar.
+
+- **Cobertura del catálogo:** están todos los `RN` de tu catálogo: RN-011 a RN-030, RN-071 a RN-075, RN-268 y RN-270. Cuando un `RN` aparece en dos unidades o tiene dos condiciones, lo partí en varias reglas con el mismo `doc_rn`. Por ejemplo, RN-022 va dos veces, en WHEN-VALIDATE-ITEM y en KEY-NEXT-ITEM de `DVA_FCHA_MRA`, y RN-029 se separa en igualdad de mes y fecha anterior.
+- **Reglas sin catálogo:** hay reglas con `doc_rn: null` y `en_catalogo_doc: false`. Son los POST-QUERY de SNA, AMS y VSN, los cálculos de fechas de `DRV_FCHA_AVISO`, las ramas de `FU_VALIDA_SOLICITUD` y las validaciones de `VERIFICAR_SIN_ANTERIOR`.
+- **Código comentado:** marqué `vigente: false` en `TRAER_ULTIMO_AUMENTO`, el chequeo de saldo por `CRTFCDOS`, la rama `ESTADO NOT IN ('V','P')` con mensaje comentado, la alerta `pkg_analisis`, la variante de liquidaciones con estado `'01'` y `TRAER_PERIODOS`. Esta última no tiene invocadores y es el hallazgo H-11.
+- **Persistencia:** `R-G1-081` a `R-G1-084` cubren el INSERT y UPDATE implícitos de los bloques DVA y SNA. Además `R-G1-027` registra el `DELETE` explícito de `FU_VALIDA_SOLICITUD`.
+
+**Por revisar**
+- **Citas de fuente (`fuente`):** casi todas son rangos de unidad completa en el `.fmt`, como `fmt:L2432-L2626`, porque no tenía números de línea más finos.
+- **WHERE de bloque (RN-071 y RN-072):** es propiedad del bloque y no hay trigger. No pude hacer grep en el `.fmt` desde aquí, y cité el rango del documento (`doc:L1068-L1284`).
+- **Columnas de las reglas de persistencia (`R-G1-082` a `R-G1-084`):** las inferí de los campos documentados, porque el pack no trae un PRE-UPDATE de DVA ni el resto del PRE-INSERT de SNA. Las marqué con confianza media o baja. Las columnas restantes del aviso (PRE-INSERT SNA) corresponden a la llamada de F5.

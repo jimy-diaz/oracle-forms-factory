@@ -1,0 +1,63 @@
+-- Triggers/ACTUALIZA_PGO.trg, líneas 1-63
+     1| --
+     2| -- ACTUALIZA_PGO  (Trigger) 
+     3| --
+     4| --  Dependencies: 
+     5| --   SLCTDES_ESTDIOS (Table)
+     6| --   AUDTRIAS_SLCTDES (Table)
+     7| --   DBMS_STANDARD (Package)
+     8| --   STANDARD (Package)
+     9| --
+    10| CREATE OR REPLACE TRIGGER ADMSISA.ACTUALIZA_PGO
+    11|    BEFORE UPDATE OR INSERT OR DELETE ON ADMSISA.SLCTDES_ESTDIOS FOR EACH ROW
+    12| DECLARE
+    13|     SALDO  NUMBER := 0;
+    14|     Tipo   VARCHAR2(4);
+    15|     Motivo VARCHAR2(500);
+    16| BEGIN
+    17|   Tipo := NVL(RTRIM(substr(:NEW.SES_DEUDA,1,4)),'UP');
+    18|   Motivo := RTRIM(substr(:NEW.SES_DEUDA,5,504));
+    19|   --NV = NUEVO; S = NUEVO ACTUALIZADO
+    20|   IF INSERTING THEN
+    21|      IF Tipo = 'NV' THEN
+    22|          INSERT INTO AUDTRIAS_SLCTDES VALUES(:NEW.SES_NMRO, :NEW.SES_NMRO_PLZA, Tipo, :NEW.SES_CNON_ARRNDMNTO,
+    23|            :NEW.SES_VLR_ESTDIO, :NEW.SES_VLOR_DESCTO, USER, SYSDATE, :NEW.SES_USRIO_DESC, Motivo, NULL,
+    24|            :NEW.SES_CTA_ADMNSTRCION, :NEW.SES_UAR, :NEW.SES_ESTRATEGIA);
+    25|      ELSE
+    26|            INSERT INTO AUDTRIAS_SLCTDES VALUES(:NEW.SES_NMRO, :NEW.SES_NMRO_PLZA, 'CI', :NEW.SES_CNON_ARRNDMNTO,
+    27|              0, 0, USER, SYSDATE, :NEW.SES_USRIO_DESC, Motivo, NULL, :NEW.SES_CTA_ADMNSTRCION, :NEW.SES_UAR,
+    28|              :NEW.SES_ESTRATEGIA);
+    29|      END IF;
+    30|   ELSIF UPDATING AND (
+    31|               (NVL(:NEW.SES_CNON_ARRNDMNTO,0) - NVL(:OLD.SES_CNON_ARRNDMNTO,0)) <> 0
+    32|            OR (NVL(:NEW.SES_CTA_ADMNSTRCION,0) - NVL(:OLD.SES_CTA_ADMNSTRCION,0)) <> 0
+    33|            OR (NVL(:NEW.SES_VLR_ESTDIO,0) - NVL(:OLD.SES_VLR_ESTDIO,0))  <> 0
+    34|            OR (NVL(:NEW.SES_VLOR_DESCTO,0) - NVL(:OLD.SES_VLOR_DESCTO,0)) <> 0)   
+    35|            OR (:OLD.SES_NMRO_PLZA <> :NEW.SES_NMRO_PLZA)
+    36|            OR (:OLD.SES_UAR <> :NEW.SES_UAR)
+    37|            OR (:OLD.SES_ESTRATEGIA <> :NEW.SES_ESTRATEGIA) THEN
+    38|      INSERT INTO AUDTRIAS_SLCTDES VALUES(:NEW.SES_NMRO, :NEW.SES_NMRO_PLZA, Tipo,
+    39|         (:NEW.SES_CNON_ARRNDMNTO - :OLD.SES_CNON_ARRNDMNTO), (:NEW.SES_VLR_ESTDIO - :OLD.SES_VLR_ESTDIO),
+    40|         (:NEW.SES_VLOR_DESCTO - :OLD.SES_VLOR_DESCTO), USER, SYSDATE, :NEW.SES_USRIO_DESC, Motivo, NULL,
+    41|         :NEW.SES_CTA_ADMNSTRCION, :NEW.SES_UAR, :NEW.SES_ESTRATEGIA);
+    42|    ELSIF DELETING THEN
+    43|       INSERT INTO AUDTRIAS_SLCTDES VALUES(:OLD.SES_NMRO, :OLD.SES_NMRO_PLZA, 'BR', :OLD.SES_CNON_ARRNDMNTO,
+    44|         :OLD.SES_VLR_ESTDIO, :OLD.SES_VLOR_DESCTO, USER, SYSDATE, :OLD.SES_USRIO_DESC, NULL, NULL,
+    45|         :NEW.SES_CTA_ADMNSTRCION, :OLD.SES_UAR, :OLD.SES_ESTRATEGIA);
+    46|    END IF;
+    47|    IF NOT DELETING THEN
+    48|       SALDO := NVL(:NEW.SES_VLR_ESTDIO,0) - NVL(:NEW.SES_VLOR_DESCTO,0) - NVL(:NEW.SES_PGO_PGDO,0);
+    49|       IF SALDO = 0 THEN
+    50|         :NEW.SES_DEUDA := 'N'; 	/* Cancelo todo*/
+    51|         -- SPPC. 02/12/2020. FEL.
+    52|       ELSIF SALDO < 0 THEN
+    53|         :NEW.SES_DEUDA := 'N'; 	/* Pago m�s de lo de estudios*/
+    54|       ELSE
+    55|         :NEW.SES_DEUDA := 'S';    /* Tiene deuda*/
+    56|       END IF;
+    57|    END IF;
+    58| EXCEPTION
+    59| WHEN OTHERS THEN
+    60|     raise_application_error(-20101, 'Error al insertar PRMTROS ' || SQLERRM);
+    61| END;
+    62| /

@@ -1,0 +1,510 @@
+[
+ {
+  "caso": "TC-OP-PRC_CONSULTAR_SOLICITUD",
+  "regla": null,
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "camino_feliz",
+  "esperado": 0,
+  "constante": "C_OK",
+  "datos": "Solicitud 6341511: poliza colectiva 1836/00/12 de la sucursal 2501; riesgo vigente en RSGOS_VGNTES con asegurado 2.553.711 (amparo 01); titular con tipo NT; dos arrendatarios",
+  "obtenido": 0,
+  "regla_obtenida": null,
+  "advertencias": [
+   5012,
+   5018
+  ],
+  "mensaje": "Consulta realizada",
+  "traza": "ARRENDATARIOS: V 2",
+  "comprobaciones": [
+   {
+    "campo": "NMRO_PLZA",
+    "esperado": "= 1836",
+    "obtenido": "1836",
+    "ok": true
+   },
+   {
+    "campo": "CLSE_PLZA",
+    "esperado": "= 00",
+    "obtenido": "00",
+    "ok": true
+   },
+   {
+    "campo": "RAM_CDGO",
+    "esperado": "= 12",
+    "obtenido": "12",
+    "ok": true
+   },
+   {
+    "campo": "TIPO_POLIZA",
+    "esperado": "= C",
+    "obtenido": "C",
+    "ok": true
+   },
+   {
+    "campo": "PRS_TPO_IDNTFCCION",
+    "esperado": "= NT",
+    "obtenido": "NT",
+    "ok": true
+   },
+   {
+    "campo": "PRS_NMRO_IDNTFCCION",
+    "esperado": "no nulo",
+    "obtenido": "(con valor)",
+    "ok": true
+   },
+   {
+    "campo": "FCHA_AVISO",
+    "esperado": "= 2026-12-01",
+    "obtenido": "2026-12-01",
+    "ok": true
+   },
+   {
+    "campo": "FCHA_MRA",
+    "esperado": "no nulo",
+    "obtenido": "(con valor)",
+    "ok": true
+   },
+   {
+    "campo": "FCHA_DSDE_COBRO",
+    "esperado": "no nulo",
+    "obtenido": "(con valor)",
+    "ok": true
+   },
+   {
+    "campo": "FCHA_HSTA_COBRO",
+    "esperado": "no nulo",
+    "obtenido": "(con valor)",
+    "ok": true
+   },
+   {
+    "campo": "FCHA_PGO",
+    "esperado": "no nulo",
+    "obtenido": "(con valor)",
+    "ok": true
+   },
+   {
+    "campo": "PRDO_PGO",
+    "esperado": "no nulo",
+    "obtenido": "(con valor)",
+    "ok": true
+   },
+   {
+    "campo": "PERIODOS",
+    "esperado": ">= 1",
+    "obtenido": "1",
+    "ok": true
+   },
+   {
+    "campo": "REQUIERE_DIRECCION",
+    "esperado": "no nulo",
+    "obtenido": "(con valor)",
+    "ok": true
+   },
+   {
+    "campo": "RIESGOS",
+    "esperado": "= 1",
+    "obtenido": "1",
+    "ok": true
+   },
+   {
+    "campo": "RIESGOS(1).ORIGEN",
+    "esperado": "= V",
+    "obtenido": "V",
+    "ok": true
+   },
+   {
+    "campo": "RIESGOS(1).VLOR_ASGRDO_FLTNTE",
+    "esperado": "= 2553711",
+    "obtenido": "2553711",
+    "ok": true
+   },
+   {
+    "campo": "CONCEPTOS",
+    "esperado": ">= 1",
+    "obtenido": "2",
+    "ok": true
+   },
+   {
+    "campo": "CONCEPTOS(1).ORIGEN",
+    "esperado": "= S",
+    "obtenido": "S",
+    "ok": true
+   },
+   {
+    "campo": "CONCEPTOS(1).CNCPTO_VLOR",
+    "esperado": "= 01",
+    "obtenido": "01",
+    "ok": true
+   },
+   {
+    "campo": "CONCEPTOS(1).VLOR_AVSDO_MENSUAL",
+    "esperado": ">= 1",
+    "obtenido": "1900711",
+    "ok": true
+   },
+   {
+    "campo": "ARRENDATARIOS",
+    "esperado": ">= 1",
+    "obtenido": "2",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-015-1",
+  "regla": "RN-015",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 1004,
+  "constante": "C_ERR_POLIZA_OTRA_SUCURSAL",
+  "datos": "Solicitud 6341511, poliza 1836 de la sucursal 2501; se consulta con la sucursal 513",
+  "obtenido": 1004,
+  "regla_obtenida": "RN-015",
+  "advertencias": [],
+  "mensaje": "No puede ingresar el siniestro. La poliza de la solicitud pertenece a otra sucursal",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-012-1",
+  "regla": "RN-012",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 1102,
+  "constante": "C_ERR_SINIESTRO_YA_EXISTE",
+  "datos": "Ya existe el siniestro 2026101484 de la solicitud 6341511 con mora 2026-10-01",
+  "obtenido": 1102,
+  "regla_obtenida": "RN-025",
+  "advertencias": [
+   5012
+  ],
+  "mensaje": "El siniestro ya ha sido ingresado. Existe el numero de la solicitud y la fecha de mora creados.",
+  "traza": "FCHA_INGRESO: 20180601",
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-025-1",
+  "regla": "RN-025",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 1102,
+  "constante": "C_ERR_SINIESTRO_YA_EXISTE",
+  "datos": "Ya existe el siniestro 2026101484 de la solicitud 6341511 con mora 2026-10-01",
+  "obtenido": 1102,
+  "regla_obtenida": "RN-025",
+  "advertencias": [
+   5012
+  ],
+  "mensaje": "El siniestro ya ha sido ingresado. Existe el numero de la solicitud y la fecha de mora creados.",
+  "traza": "FCHA_INGRESO: 20180601",
+  "comprobaciones": [
+   {
+    "campo": "FCHA_MRA",
+    "esperado": "= 2026-10-01",
+    "obtenido": "2026-10-01",
+    "ok": true
+   },
+   {
+    "campo": "NMRO_PLZA",
+    "esperado": "= 1836",
+    "obtenido": "1836",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-021-1",
+  "regla": "RN-021",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 1010,
+  "constante": "C_ERR_FECHA_AVISO_FUTURA",
+  "datos": "Fecha de aviso cinco dias en el futuro",
+  "obtenido": 1010,
+  "regla_obtenida": "RN-021",
+  "advertencias": [
+   5012
+  ],
+  "mensaje": "La Fecha de Aviso no Puede ser Mayor a la Fecha Actual",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-022-1",
+  "regla": "RN-022",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 1012,
+  "constante": "C_ERR_MORA_MUY_ANTIGUA",
+  "datos": "Mora de hace 200 dias (limite 180)",
+  "obtenido": 1012,
+  "regla_obtenida": "RN-022",
+  "advertencias": [
+   5012
+  ],
+  "mensaje": "La Fecha de Mora no Puede ser menor a 6 meses",
+  "traza": null,
+  "comprobaciones": [
+   {
+    "campo": "FCHA_MRA",
+    "esperado": "= 2026-05-15",
+    "obtenido": "2026-05-15",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-023-1",
+  "regla": "RN-023",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 1013,
+  "constante": "C_ERR_MORA_MAYOR_AVISO",
+  "datos": "Mora posterior a la fecha de aviso",
+  "obtenido": 1013,
+  "regla_obtenida": "RN-023",
+  "advertencias": [
+   5012
+  ],
+  "mensaje": "La Fecha de Mora no Puede ser Mayor a la Fecha de Aviso",
+  "traza": null,
+  "comprobaciones": [
+   {
+    "campo": "FCHA_MRA",
+    "esperado": "= 2026-11-26",
+    "obtenido": "2026-11-26",
+    "ok": true
+   },
+   {
+    "campo": "FCHA_AVISO",
+    "esperado": "= 2026-11-21",
+    "obtenido": "2026-11-21",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-026-1",
+  "regla": "RN-026",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 1103,
+  "constante": "C_ERR_MORA_MAS_RECIENTE",
+  "datos": "El ultimo siniestro basico de la solicitud 6341511 tiene mora 2026-10-01; se pide una mora anterior",
+  "obtenido": 1103,
+  "regla_obtenida": "RN-026",
+  "advertencias": [
+   5012
+  ],
+  "mensaje": "Existe un siniestro con fecha de mora mas reciente 01/10/2026. No se puede grabar este siniestro.",
+  "traza": "FCHA_INGRESO: 20180601",
+  "comprobaciones": [
+   {
+    "campo": "FCHA_MRA",
+    "esperado": "= 2026-09-01",
+    "obtenido": "2026-09-01",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-014-1",
+  "regla": "RN-014",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 1003,
+  "constante": "C_ERR_SOLICITUD_NO_ESTUDIADA",
+  "datos": "La solicitud 999999990 no existe en SLCTDES_ESTDIOS ni en AVSOS_SNSTROS",
+  "obtenido": 1003,
+  "regla_obtenida": "RN-014",
+  "advertencias": [],
+  "mensaje": "La Solicitud no ha sido Estudiada",
+  "traza": "ARRENDATARIO: sin datos 999999990",
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-NEW-15-1",
+  "regla": "RN-NEW-15",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "negativo",
+  "esperado": 2001,
+  "constante": "C_ERR_DEP_PAGO_POLIZA",
+  "datos": "Poliza individual 153651 (solicitud 11938298). En dev PKG_OPERACION.FUN_VALIDA_PAGO_PLZA falla con ORA-20502 para las 10 individuales de la muestra",
+  "obtenido": 2001,
+  "regla_obtenida": "RN-NEW-15",
+  "advertencias": [],
+  "mensaje": "Error consultando el saldo de la poliza Individual.",
+  "traza": "PAGO_POLIZA: -20502",
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-ENT-CONSULTA-01",
+  "regla": "ENTRADA",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "caracterizacion",
+  "esperado": 1001,
+  "constante": "C_ERR_ENTRADA_INVALIDA",
+  "datos": "",
+  "obtenido": 1001,
+  "regla_obtenida": null,
+  "advertencias": [],
+  "mensaje": "Debe informar usuario, solicitud, sucursal y compania",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-ENT-REGISTRO-01",
+  "regla": "ENTRADA",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "caracterizacion",
+  "esperado": 1001,
+  "constante": "C_ERR_ENTRADA_INVALIDA",
+  "datos": "",
+  "obtenido": 1001,
+  "regla_obtenida": null,
+  "advertencias": [],
+  "mensaje": "Debe informar usuario, solicitud, sucursal, compania y fecha de mora",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-ENT-REGISTRO-02",
+  "regla": "ENTRADA",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "caracterizacion",
+  "esperado": 1001,
+  "constante": "C_ERR_ENTRADA_INVALIDA",
+  "datos": "",
+  "obtenido": 1001,
+  "regla_obtenida": null,
+  "advertencias": [],
+  "mensaje": "El codigo de amparo informado no es valido",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-262-A-1",
+  "regla": "RN-262-A",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1032,
+  "constante": "C_ERR_CAUSA_NO_EXISTE",
+  "datos": "La causa ZZ no existe en CAUSAS_SNSTRO; la cabecera de la solicitud 6341511 es valida",
+  "obtenido": 1032,
+  "regla_obtenida": "RN-262-B",
+  "advertencias": [],
+  "mensaje": "La Causa No Existe para el Ramo",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-REG-RN-025",
+  "regla": "RN-025",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1102,
+  "constante": "C_ERR_SINIESTRO_YA_EXISTE",
+  "datos": "Mismo rechazo de TC-RN-025-1 por la operacion de registro: el siniestro 2026101484 ya existe",
+  "obtenido": 1102,
+  "regla_obtenida": "RN-012",
+  "advertencias": [],
+  "mensaje": "Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 01/10/2026",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-032-1",
+  "regla": "RN-032",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1031,
+  "constante": "C_ERR_VALORES_EN_CERO",
+  "datos": "Alta sin valores avisados ni constituidos (sin conceptos). RN-022 por el registro no se prueba: la mora informada se ignora (ver PRUEBAS_EJECUTADAS) y el alta llegaria a escribir",
+  "obtenido": 1031,
+  "regla_obtenida": "RN-032",
+  "advertencias": [],
+  "mensaje": "No Puede Crear un Siniestro con Valores en Cero",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-046-1",
+  "regla": "RN-046",
+  "operacion": "PRC_ANULAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1001,
+  "constante": "C_ERR_ENTRADA_INVALIDA",
+  "datos": "Anulacion sin fecha de mora",
+  "obtenido": 1001,
+  "regla_obtenida": "RN-046",
+  "advertencias": [],
+  "mensaje": "Debe escoger primero el siniestro que desea anular.",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-232-1",
+  "regla": "RN-232",
+  "operacion": "PRC_ANULAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1201,
+  "constante": "C_ERR_SINIESTRO_NO_EXISTE",
+  "datos": "El siniestro 999999990 no existe",
+  "obtenido": 1201,
+  "regla_obtenida": "RN-232",
+  "advertencias": [],
+  "mensaje": "El siniestro no existe.",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-044-1",
+  "regla": "RN-044",
+  "operacion": "PRC_ANULAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1106,
+  "constante": "C_ERR_PAGOS_INMOBILIARIA",
+  "datos": "Siniestro 2026067061 con 5.190.375 pagados a la inmobiliaria (V_ABRESTDCUENTASTT) y sin abonos del inquilino",
+  "obtenido": 1106,
+  "regla_obtenida": "RN-044",
+  "advertencias": [],
+  "mensaje": "Ya se han efectuado pagos a la inmobiliaria. Por lo tanto no se puede anular el siniestro.",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-181-1",
+  "regla": "RN-181",
+  "operacion": "PRC_BORRAR_CONCEPTO",
+  "tipo": "negativo",
+  "esperado": 1108,
+  "constante": "C_ERR_SINIESTRO_OBJETADO",
+  "datos": "Siniestro 2026098130 con estado de pago 03 (objetado) y concepto 01",
+  "obtenido": 1108,
+  "regla_obtenida": "RN-181",
+  "advertencias": [],
+  "mensaje": "El siniestro se encuentra Objetado, no puede borrar el concepto.",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ }
+]

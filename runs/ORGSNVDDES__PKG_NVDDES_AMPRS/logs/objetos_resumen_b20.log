@@ -1,0 +1,20 @@
+[ERROR] [KRS] HTTP 403 requestId=(none) body=<!--# QrPK8rCFn7HFF40RjbQHCQbnPrspWc8r69M64b6d-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3c.org/TR/1999/REC-html401-19991224/loose.dtd">
+<html>
+<head>
+<meta name="description" content="Zscaler makes the internet safe for businesses by protecting their employees from malware, viruses, and other security threats.">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inte
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Corregí el error de formato. En `ROUTINE:TASAS#1`, la regla 2 tenía `fuente` como `L43` y ahora dice `L43-L43`, que cumple el formato `L<inicio>-L<fin>`. El cambio está en `resumen_b20.json`.
+
+Solo cambié ese campo. No volví a abrir los archivos de código ni revisé el resto del contenido.

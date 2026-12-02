@@ -1,0 +1,15 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la especificación en `runs\ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES\output\PKG_NVDDES_SLCTDES.pks`. No la compilé, porque no tengo conexión a la base. Tampoco la releí después de escribirla.
+
+Incluye:
+- **Constantes y códigos:** todas las constantes y todos los códigos de resultado del brief, cada uno con su comentario.
+- **Tipos:** `T_RESULTADO` con los 11 campos y `T_ENTRADA` con los 24 campos del brief (los de ambiente son opcionales).
+- **Operaciones públicas:** las cuatro firmas, con su comentario de bloque y `@param`.
+
+El brief usa `T_LISTA_SUBCODIGOS` y `T_LISTA_TIPOS` pero no dice dónde están definidos. Los declaré dentro del paquete como `TABLE OF NUMBER` y `TABLE OF VARCHAR2(10)`. Si ya existen como tipos de esquema, hay que quitar esas dos declaraciones para evitar el conflicto de nombres.

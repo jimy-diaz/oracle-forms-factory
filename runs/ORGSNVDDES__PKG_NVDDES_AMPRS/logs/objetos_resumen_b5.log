@@ -1,0 +1,30 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `resumen_b5.json` en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\objetos_bd_codigo\`. Contiene los 6 objetos del lote, en el orden del brief. No validé el JSON con un parser.
+
+- **Correos en `TRG_VALIDA_ERROR_DEUDA`:** el código tiene dos correos fijos como literales. No los copié y los describí como «dos destinatarios fijos».
+- **`MIG_AVSOS_SNSTROS` en `TRG_DRCCNES_SNSTROS_RN`:** aparece en el cursor del código, pero no en los hechos del brief. Lo nombro en la descripción y lo dejé fuera de `tablas`, porque esa lista solo admite tablas de los hechos.
+- **`SECUENCIA` en `TRG_SECUENCIA_INCONSISTENCIAS`:** el brief solo lista `FECHA_CREACION` y `USUARIO` como columnas sobrescritas. El código también asigna `SECUENCIA`, así que lo incluí en las reglas.

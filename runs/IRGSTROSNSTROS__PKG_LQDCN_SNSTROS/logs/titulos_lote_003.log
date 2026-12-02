@@ -1,0 +1,8 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `lote_003.out.json` con los 20 títulos, uno por cada clave del archivo de entrada. No validé el largo de los títulos ni que no haya repetidos. Eso lo hace el código que me invoca.

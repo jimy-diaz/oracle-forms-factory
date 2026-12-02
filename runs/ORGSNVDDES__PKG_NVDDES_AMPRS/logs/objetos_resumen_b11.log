@@ -1,0 +1,30 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=12
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `resumen_b11.json` con los seis objetos del lote, en el orden del brief. No lo validé con un parser JSON.
+
+En `TR_VLOR_RVA` y `TR_VLOR_RVL`, la condición `N_RVL_NMRO_PLZA < 100000 AND (< 9000 AND > 9999)` no la cumple ningún valor. Por eso las validaciones de esos dos triggers que dependen de ella nunca se ejecutan. Lo dejé dicho en las descripciones. En `TR_VLOR_RVA` la regla que rechaza el concepto `'01'` con valor cero queda fuera de esa condición y sí se aplica.
+
+En `TRG_NOV_CREAREGNOVEDAD` no se puede determinar qué hace `PKG_INTERFAZ_JURIDICO.PRC_CESION_CONTRATO`, porque su código no está en el brief. Lo anoté así en el resumen.

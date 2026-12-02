@@ -1,0 +1,126 @@
+Escribí 70 reglas para AC y TS en `rules_raw.json`. No pude ejecutar un validador de JSON porque no tengo terminal. Solo revisé con grep que no haya comillas sueltas dentro de los textos, así que conviene correr un `json.load` antes de usarlo.
+
+**Cobertura de las reglas**
+- **Precondiciones y estado:** conexión con Tronador, punto de atención, póliza vigente, y la validación de la póliza destino en TS.
+- **Validaciones de campo:** autocorrecciones del canon (×1000 y restauración), de la cuota de administración y del descuento.
+- **Cálculos:** `CALCULAR_ESTUDIOS`, `SUMATOTAL`, `CalcPgoSol` y los valores iniciales que carga `POST-QUERY`.
+- **Efectos:** resultado provisional por arrendatario, liquidación y recibo, y los registros de factura mensual.
+- **Persistencia de la solicitud:** lo que escribe `PRE-UPDATE` en `SLCTDES_ESTDIOS`.
+- **Commit implícito del bloque SES:** una regla (R-046). Lista las columnas `SES_CNON_ARRNDMNTO` y `SES_CTA_ADMNSTRCION` para AC y TS, y `SES_NMRO_PLZA` solo para TS.
+
+**Dónde el código contradice a la documentación**
+- **`SES_TPO_SLCTUD` (R-005, R-038):** la documentación F3 dice que AC no lo actualiza, pero `PRE-UPDATE` sí lo hace para AC y TS.
+- **Resultado provisional (R-047):** la documentación dice que siempre se genera. El código lo condiciona a `GLOBAL.SIN_RESULTADO = 'N'`, y esa variable no se asigna en el paquete.
+- **Tipo `MPV` (R-021):** `CALCULAR_ESTUDIOS` compara `TIPO = 'MVP'`, un typo. Con `MPV` ninguna sub-rama aplica y el valor del estudio queda sin cambio.
+- **Descuento (R-028):** el descuento mayor que el estudio no da error para DES no-GL. La rama de "No se encuentra autorizado" es inalcanzable porque `autor := true`.
+- **Factura mensual en AC (R-064):** la verificación depende de `POLIZA_MENSUAL_TS`, que solo se carga en TS. En AC nunca se ejecuta.
+- **`ZERO_DIVIDE` en la base del estudio (R-017):** si el canon original es 0, la división cuota/canon falla sin protección.
+- **Recibo posterior (R-067):** `MAX()` sobre cero filas no lanza excepción, así que la anulación del recibo por detalle o conceptos faltantes no se dispara.
+
+**Limitaciones**
+- **Líneas del `.fmt`:** las citas de `fuente` usan el rango completo de la unidad de código. No calculé sub-rangos por línea.
+- **Fuente de R-046:** usa `doc:L796-L798`, que estimé a partir de los encabezados de `doc_excerpt.md`.
+- **Documentación truncada:** `doc_excerpt.md` salió truncado al leerlo (leí hasta ~L1079 de la segunda página). No vi el resto de la sección 3.4 ni lo que siga al resumen final.
+- **Funciones fuera del paquete:** no están `ASIGNAR_ANALISTA_UNIDAD` ni `VERRECBAN`; por eso R-011 queda en confianza media.
+- **Regla vigente: false:** R-070 registra el código comentado de `KEY-COMMIT`.
+
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed

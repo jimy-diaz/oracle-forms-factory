@@ -1,0 +1,42 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la sección 6 en `output\parts\sec_6.sql`. Tiene los 17 procedimientos del brief, en orden de dependencia, y cada uno cierra con su `END`. No la compilé ni la releí completa después de escribirla. Solo reabrí el tramo final de `PRC_ORQ_REGISTRAR` para corregirlo.
+
+Solo llaman a lo que permite su `llama_a` y a utilidades de la sección 1, y no hay `COMMIT` ni `ROLLBACK`. `sec_1.sql` no se tocó.
+
+Las decisiones y supuestos que tomé:
+
+- **Resultado:** cada orquestador se detiene en el primer `P_RES.CODIGO` distinto de OK. Supongo que las secciones 2 a 5 dejan los errores en `P_RES` y las notificaciones en las advertencias.
+- **Contexto y modo:** `PRC_INICIALIZAR_CONTEXTO` limpia el contexto, así que `PRC_ORQ_CONSULTAR_CABECERA` conserva el `MODO` que traía. `PRC_ORQ_REGISTRAR` lo fija: `A` si no hay número de siniestro, `D` si el amparo es adicional, `M` en los demás casos. Los literales `'A'`, `'M'` y `'D'` quedan en el código porque no se pueden declarar constantes después de subprogramas en el cuerpo.
+- **Modificación con cambio de mora:** `PRC_ORQ_VALIDAR_MODIFICACION` no valida los conceptos en ese caso. `PRC_ORQ_REGISTRAR` llama a `PRC_ORQ_CARGAR_CONCEPTOS_ALTA` (que hace la recarga) y luego valida. Lo hice así porque la recarga no está en el `llama_a` de la validación.
+- **Amparo adicional (`D`):** `PRC_ORQ_PERSISTIR_CABECERA_ALTA` solo inserta el amparo. Después se persisten los conceptos y se omiten desfase, arrendatarios, cierre de deuda e integraciones finales. Así no toca mora ni deuda (DA-19).
+- **Carga de riesgos única:** `PRC_ORQ_CARGAR_CONCEPTOS_ALTA` usa `YA_GENERO` como guarda para ejecutarla una sola vez (RN-NEW-26).
+- **Modificar poliza o ramo:** se rechaza con `C_ERR_CAMPOS_NO_MODIFICABLES` si la póliza o el ramo del contexto difieren de los del aviso cargado.
+- **Salida del registro:** `PRC_ORQ_REGISTRAR` también llena `P_CTX.SALIDA`. Es inofensivo si la sección 7 la llena de nuevo.
+- **Guardas adicionales:** puse condiciones propias donde el diseño no lo precisa:
+  - **Reserva:** solo si la póliza es la que genera reserva.
+  - **Ajustes de canon y cuota:** solo si hay ajuste.
+  - **Desfase:** solo si hay valor de desfase.
+  - **Aumentos:** solo si los valores 1 y 2 del concepto difieren.
+
+No ejecuté `docs_check`, porque no cambié código de la fábrica ni una corrida.

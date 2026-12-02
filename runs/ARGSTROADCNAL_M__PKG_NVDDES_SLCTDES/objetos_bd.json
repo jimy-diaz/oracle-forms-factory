@@ -1,0 +1,3245 @@
+{
+ "forma": "ARGSTROADCNAL_M",
+ "paquete": "PKG_NVDDES_SLCTDES",
+ "profundidad": 2,
+ "generado": "2026-11-24",
+ "repositorio": "C:\\Proyectos\\Bolivar-SAI-apis\\psai-admsisa-oracle-db\\Base Datos",
+ "objetos": {
+  "ROUTINE:ASIGNAR_ANALISTA_UNIDAD#1": {
+   "tipo": "rutina_suelta",
+   "paquete": null,
+   "nombre": "ASIGNAR_ANALISTA_UNIDAD",
+   "aridad": 5,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: WHEN-VALIDATE-ITEM (SES.SES_CNON_ARRNDMNTO)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Funciones/ASIGNAR_ANALISTA_UNIDAD.fnc",
+    "linea_inicio": 1,
+    "linea_fin": 40,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "SLCTDES_ESTDIOS",
+     "linea": 15,
+     "fragmento": "from slctdes_estdios, anlstas where canon between ana_rngo_rsltdo_dsde and ana_rngo_rsltdo_hsta and ana_estdo_"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "dependencias_declaradas": [
+    "ANLSTAS (Table)",
+    "SLCTDES_ESTDIOS (Table)",
+    "SYS_STUB_FOR_PURITY_ANALYSIS (Package)"
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:BUSCAR_ANTERIOR#1": {
+   "tipo": "rutina_suelta",
+   "paquete": null,
+   "nombre": "BUSCAR_ANTERIOR",
+   "aridad": 2,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: WHEN-VALIDATE-ITEM (ARR.ARR_NMRO_IDNTFCCION)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Funciones/BUSCAR_ANTERIOR.fnc",
+    "linea_inicio": 1,
+    "linea_fin": 44,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "ARRNDTRIOS",
+     "linea": 7,
+     "fragmento": "FROM ARRNDTRIOS,SLCTDES_ESTDIOS WHERE ARR_NMRO_IDNTFCCION = IDENTIFICACION AND ARR_TPO_IDNTFCCION = TIPO_IDENT"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "ARRNDTRIOS",
+     "linea": 11,
+     "fragmento": "FROM ARRNDTRIOS,SLCTDES_ESTDIOS WHERE ARR_NMRO_IDNTFCCION = IDENTIFICACION AND ARR_TPO_IDNTFCCION = TIPO_IDENT"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "dependencias_declaradas": [
+    "ARRNDTRIOS (Table)",
+    "SLCTDES_ESTDIOS (Table)",
+    "SYS_STUB_FOR_PURITY_ANALYSIS (Package)"
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:DIGITO_CHEQUEO#1": {
+   "tipo": "rutina_suelta",
+   "paquete": null,
+   "nombre": "DIGITO_CHEQUEO",
+   "aridad": 1,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: CREAR_PERSONA",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Funciones/DIGITO_CHEQUEO.fnc",
+    "linea_inicio": 1,
+    "linea_fin": 39,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "dependencias_declaradas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:INSERTA_LOG_AUDITORIA#1": {
+   "tipo": "rutina_suelta",
+   "paquete": null,
+   "nombre": "INSERTA_LOG_AUDITORIA",
+   "aridad": 9,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: INSERTAR_TERCERO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Procedimientos/INSERTA_LOG_AUDITORIA.prc",
+    "linea_inicio": 1,
+    "linea_fin": 53,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "LOG_AUDITORIA",
+     "linea": 16,
+     "fragmento": "INSERT INTO LOG_AUDITORIA ( nombre_proceso, valores_anteriores, valores_nuevos, tipo_modificacion, usuario_mod",
+     "tabla_desconocida": true
+    }
+   ],
+   "lecturas": [],
+   "transacciones": [
+    {
+     "tipo": "COMMIT",
+     "linea": 37
+    }
+   ],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [
+    "DBMS_OUTPUT"
+   ],
+   "autonoma": true,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "dependencias_declaradas": [
+    "LOG_AUDITORIA (Table)",
+    "DBMS_OUTPUT (Synonym)",
+    "SYS_STUB_FOR_PURITY_ANALYSIS (Package)"
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:JURIDICO_ANALISIS#1": {
+   "tipo": "rutina_suelta",
+   "paquete": null,
+   "nombre": "JURIDICO_ANALISIS",
+   "aridad": 4,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: PRE-INSERT (ARR)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Procedimientos/JURIDICO_ANALISIS.prc",
+    "linea_inicio": 1,
+    "linea_fin": 71,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "ARRNDTRIOS",
+     "linea": 7,
+     "fragmento": "FROM ARRNDTRIOS, SLCTDES_ESTDIOS, ddas_vgntes_arrndmntos WHERE ARR_NMRO_IDNTFCCION = NMRO_IDEN AND ARR_TPO_IDN"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "AVSOS_SNSTROS",
+     "linea": 15,
+     "fragmento": "FROM AVSOS_SNSTROS WHERE SNA_NMRO_ITEM = DVA_NMRO_SLCTUD AND SNA_FCHA_SNSTRO = DVA_FCHA_MRA)"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "dependencias_declaradas": [
+    "ARRNDTRIOS (Table)",
+    "AVSOS_SNSTROS (Table)",
+    "DDAS_VGNTES_ARRNDMNTOS (Table)",
+    "SLCTDES_ESTDIOS (Table)",
+    "SYS_STUB_FOR_PURITY_ANALYSIS (Package)"
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:NUMERACIONR.BORRAR_RELACION#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "NUMERACIONR",
+   "nombre": "BORRAR_RELACION",
+   "aridad": 1,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "privada",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: POST-QUERY (SES)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/NUMERACIONR.pkb",
+    "linea_inicio": 14,
+    "linea_fin": 24,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [
+    {
+     "operacion": "DELETE",
+     "tabla": "RLCION_RCBOS_CJA",
+     "linea": 16,
+     "fragmento": "DELETE FROM RLCION_RCBOS_CJA WHERE RLR_CDGO_CIA = '40' AND (RLR_NMRO_RCBO_INVESA = numero_rec OR RLR_NMRO_RCBO"
+    }
+   ],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20010,
+     "mensaje": "Error en TRAE_SECUENCIA. ",
+     "linea": 22
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": false
+  },
+  "ROUTINE:NUMERACIONR.INSERTA_NUMERO#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "NUMERACIONR",
+   "nombre": "INSERTA_NUMERO",
+   "aridad": 4,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "privada",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: POST-QUERY (SES)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/NUMERACIONR.pkb",
+    "linea_inicio": 81,
+    "linea_fin": 97,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": false
+  },
+  "ROUTINE:NUMERACIONR.TRAE_NUMERO#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "NUMERACIONR",
+   "nombre": "TRAE_NUMERO",
+   "aridad": 5,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "privada",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: POST-QUERY (SES)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/NUMERACIONR.pkb",
+    "linea_inicio": 46,
+    "linea_fin": 79,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20010,
+     "mensaje": "Error en TRAENUMERO ",
+     "linea": 78
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [
+    {
+     "destino": "NUMERACIONR.BORRAR_RELACION",
+     "ambito": "interna"
+    }
+   ],
+   "fecha_ddl": "",
+   "solicitada": false
+  },
+  "ROUTINE:NUMERACIONR.TRAE_SECUENCIA#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "NUMERACIONR",
+   "nombre": "TRAE_SECUENCIA",
+   "aridad": 5,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: POST-QUERY (SES)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/NUMERACIONR.pkb",
+    "linea_inicio": 99,
+    "linea_fin": 182,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "CG_REF_CODES",
+     "linea": 146,
+     "fragmento": "FROM CG_REF_CODES WHERE RV_HIGH_VALUE IS NULL AND ValorBusc IN (RV_LOW_VALUE, RV_ABBREVIATION) AND RV_DOMAIN ="
+    }
+   ],
+   "transacciones": [
+    {
+     "tipo": "COMMIT",
+     "linea": 181
+    }
+   ],
+   "errores": [
+    {
+     "codigo": -20015,
+     "mensaje": "Error en traer el nombre de secuencia TRAE_SECUENCIA. ",
+     "linea": 153
+    },
+    {
+     "codigo": -20010,
+     "mensaje": "Error en TRAE_SECUENCIA. ",
+     "linea": 173
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": true,
+   "sql_dinamico": [
+    {
+     "tipo": "EXECUTE IMMEDIATE",
+     "linea": 164
+    }
+   ],
+   "cifrado": false,
+   "llamadas": [
+    {
+     "destino": "NUMERACIONR.INSERTA_NUMERO",
+     "ambito": "interna"
+    },
+    {
+     "destino": "NUMERACIONR.TRAE_NUMERO",
+     "ambito": "interna"
+    }
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:NUMERACIONR.TRAE_SECUENCIA#2": {
+   "tipo": "rutina_paquete",
+   "paquete": "NUMERACIONR",
+   "nombre": "TRAE_SECUENCIA",
+   "aridad": 6,
+   "ordinal": 2,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: POST-QUERY (SES)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/NUMERACIONR.pkb",
+    "linea_inicio": 184,
+    "linea_fin": 266,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "CG_REF_CODES",
+     "linea": 232,
+     "fragmento": "FROM CG_REF_CODES WHERE RV_HIGH_VALUE IS NULL AND ValorBusc IN (RV_LOW_VALUE, RV_ABBREVIATION) AND RV_DOMAIN ="
+    }
+   ],
+   "transacciones": [
+    {
+     "tipo": "COMMIT",
+     "linea": 265
+    }
+   ],
+   "errores": [
+    {
+     "codigo": -20015,
+     "mensaje": "Error en traer el nombre de secuencia TRAE_SECUENCIA. ",
+     "linea": 239
+    },
+    {
+     "codigo": -20010,
+     "mensaje": "Error en TRAE_SECUENCIA. ",
+     "linea": 257
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": true,
+   "sql_dinamico": [
+    {
+     "tipo": "EXECUTE IMMEDIATE",
+     "linea": 248
+    }
+   ],
+   "cifrado": false,
+   "llamadas": [
+    {
+     "destino": "NUMERACIONR.INSERTA_NUMERO",
+     "ambito": "interna"
+    },
+    {
+     "destino": "NUMERACIONR.TRAE_NUMERO",
+     "ambito": "interna"
+    }
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PKG_OPERACION.FUN_VALOR_IVA#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PKG_OPERACION",
+   "nombre": "FUN_VALOR_IVA",
+   "aridad": 0,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "diseño: reglas que aplican",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PKG_OPERACION.pkb",
+    "linea_inicio": 163,
+    "linea_fin": 187,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "PRMTROS",
+     "linea": 170,
+     "fragmento": "FROM PRMTROS WHERE PAR_MDLO = '6' and PAR_CDGO = '4' AND PAR_VLOR1= '01' AND PAR_FCHA_CREACION = (SELECT MAX(P"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "PRMTROS",
+     "linea": 175,
+     "fragmento": "FROM PRMTROS WHERE PAR_MDLO = '6' and par_cdgo = '4' and PAR_VLOR1= '01')"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20501,
+     "mensaje": "No Se Encontro el Valor del I.V.A.",
+     "linea": 182
+    },
+    {
+     "codigo": -20501,
+     "mensaje": "No Se Encontro el Valor del I.V.A.",
+     "linea": 184
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PKG_TERCEROS_WRAPPER.CREA_TERCERO_JURIDICO#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PKG_TERCEROS_WRAPPER",
+   "nombre": "CREA_TERCERO_JURIDICO",
+   "aridad": 4,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: INSERTAR_TERCERO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PKG_TERCEROS_WRAPPER.pkb",
+    "linea_inicio": 26,
+    "linea_fin": 37,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PKG_TERCEROS_WRAPPER.CREA_TERCERO_NATURAL#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PKG_TERCEROS_WRAPPER",
+   "nombre": "CREA_TERCERO_NATURAL",
+   "aridad": 4,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: INSERTAR_TERCERO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PKG_TERCEROS_WRAPPER.pkb",
+    "linea_inicio": 12,
+    "linea_fin": 23,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_INTER_TESO_SAI_INT.CERRAR_LIQUIDACION#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_INTER_TESO_SAI_INT",
+   "nombre": "CERRAR_LIQUIDACION",
+   "aridad": 4,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: ABR_INSERTA_RCBO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_INTER_TESO_SAI_INT.pkb",
+    "linea_inicio": 340,
+    "linea_fin": 440,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [
+    {
+     "operacion": "UPDATE",
+     "tabla": "A5021113",
+     "linea": 420,
+     "fragmento": "update a5021113 set mca_estado = 'V', fecha_satelite = to_date(v_fecha_satelite, 'yyyymmdd hh24:mi:ss') where "
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021115",
+     "linea": 362,
+     "fragmento": "from a5021115 where num_liquidacion = v_num_liquidacion"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021122",
+     "linea": 373,
+     "fragmento": "from a5021122 where num_liquidacion = v_num_liquidacion and cod_cpto_cob_pag = i.cod_cpto_cob_pag"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021113",
+     "linea": 396,
+     "fragmento": "from a5021113 where num_liquidacion = v_num_liquidacion and cod_cia = v_cod_cia and mca_estado is null and sub"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20023,
+     "mensaje": "Datos invalidos para el Procedimiento Cerrar_liq",
+     "linea": 353
+    },
+    {
+     "codigo": -20024,
+     "mensaje": "error dato 1122-oracle:",
+     "linea": 378
+    },
+    {
+     "codigo": -20062,
+     "mensaje": "no se encontro liquidacion para cerrar:",
+     "linea": 402
+    },
+    {
+     "codigo": -20026,
+     "mensaje": "errro 1113-oracle:",
+     "linea": 405
+    },
+    {
+     "codigo": -20027,
+     "mensaje": "valor concepto desc. ",
+     "linea": 412
+    },
+    {
+     "codigo": -20028,
+     "mensaje": "errror 1113-oracle:",
+     "linea": 429
+    },
+    {
+     "codigo": -20058,
+     "mensaje": "no hay datos para cerrar-:",
+     "linea": 435
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_INTER_TESO_SAI_INT.DET_CONCEPTO#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_INTER_TESO_SAI_INT",
+   "nombre": "DET_CONCEPTO",
+   "aridad": 5,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: ABR_INSERTA_RCBO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_INTER_TESO_SAI_INT.pkb",
+    "linea_inicio": 264,
+    "linea_fin": 339,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [
+    {
+     "operacion": "UPDATE",
+     "tabla": "A5021122",
+     "linea": 303,
+     "fragmento": "update a5021122 set valor_movimiento = valor_movimiento + v_valor_movimiento where num_liquidacion = v_num_liq"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "A5021122",
+     "linea": 317,
+     "fragmento": "insert into a5021122 (num_liquidacion, cod_cpto_cob_pag, concepto_impuesto, desc_impto, valor_movimiento) VALU"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021115",
+     "linea": 283,
+     "fragmento": "from a5021115 where num_liquidacion = v_num_liquidacion"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021122",
+     "linea": 293,
+     "fragmento": "from a5021122 where num_liquidacion = v_num_liquidacion and cod_cpto_cob_pag = v_cod_cpto_cob_pag and concepto"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20017,
+     "mensaje": "Datos invalidos para el Procedimiento det_concepto",
+     "linea": 277
+    },
+    {
+     "codigo": -20019,
+     "mensaje": "datos sin encabezado, o esta cerrado",
+     "linea": 287
+    },
+    {
+     "codigo": -20033,
+     "mensaje": "error oracle update datos 1122- oracle:  ",
+     "linea": 311
+    },
+    {
+     "codigo": -20022,
+     "mensaje": "error oracle insert datos 1122- oracle:  ",
+     "linea": 331
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_INTER_TESO_SAI_INT.NUEVO_DOCU#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_INTER_TESO_SAI_INT",
+   "nombre": "NUEVO_DOCU",
+   "aridad": 13,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: ABR_INSERTA_RCBO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_INTER_TESO_SAI_INT.pkb",
+    "linea_inicio": 22,
+    "linea_fin": 189,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "A5021113",
+     "linea": 127,
+     "fragmento": "insert into a5021113 (num_liquidacion, cod_cia, sub_tipo_ord, fecha_satelite, cod_benef, cod_act_benef, ind_pa"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "A1000900",
+     "linea": 75,
+     "fragmento": "from a1000900 where cod_cia = v_cod_cia"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021109",
+     "linea": 85,
+     "fragmento": "from a5021109 where sub_tipo_ord = v_sub_tipo_ord"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021100",
+     "linea": 95,
+     "fragmento": "from a5021100 where cod_cpto_cob_pag = v_cpto_teso and cod_cia = v_cod_cia and mca_cob_pag = 'C'"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A1000702",
+     "linea": 106,
+     "fragmento": "from a1000702 where cod_agencia = v_cod_ofic_contab"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021113",
+     "linea": 116,
+     "fragmento": "from a5021113 where cod_cia = v_cod_cia and num_liquidacion = v_num_liquidacion and sub_tipo_ord = v_sub_tipo_"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20001,
+     "mensaje": "Datos invalidos para el procedimiento\n\t\t\tNuevo Documento",
+     "linea": 49
+    },
+    {
+     "codigo": -20003,
+     "mensaje": "Tercero no existe en la\n\t\t\t\tTabla de Terceros ",
+     "linea": 68
+    },
+    {
+     "codigo": -20005,
+     "mensaje": "Compania no existe a1000900",
+     "linea": 79
+    },
+    {
+     "codigo": -20007,
+     "mensaje": "subtipo no definido tabla a5021109",
+     "linea": 89
+    },
+    {
+     "codigo": -20057,
+     "mensaje": "concepto de cobro no existe a5021100",
+     "linea": 100
+    },
+    {
+     "codigo": -20059,
+     "mensaje": "Oficina no existe a1000702",
+     "linea": 110
+    },
+    {
+     "codigo": -20008,
+     "mensaje": "Registro ya existe, datos 1113",
+     "linea": 121
+    },
+    {
+     "codigo": -20009,
+     "mensaje": "error insertar datos, 1113-oracle:",
+     "linea": 171
+    },
+    {
+     "codigo": -20010,
+     "mensaje": "error datos, 1113-oracle: ",
+     "linea": 176
+    },
+    {
+     "codigo": -20011,
+     "mensaje": "este es otro error:",
+     "linea": 188
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_INTER_TESO_SAI_INT.PROCESADO_SAI#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_INTER_TESO_SAI_INT",
+   "nombre": "PROCESADO_SAI",
+   "aridad": 3,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: VALIDAR_ESTADO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_INTER_TESO_SAI_INT.pkb",
+    "linea_inicio": 441,
+    "linea_fin": 495,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [
+    {
+     "operacion": "UPDATE",
+     "tabla": "A5021113",
+     "linea": 479,
+     "fragmento": "update a5021113 set mca_estado = 'P' where num_liquidacion = v_num_liquidacion and cod_cia = v_cod_cia and sub"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021113",
+     "linea": 458,
+     "fragmento": "from a5021113 where num_liquidacion = v_num_liquidacion and cod_cia = v_cod_cia and nvl(mca_estado, 'V') <> 'T"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021115",
+     "linea": 470,
+     "fragmento": "from a5021115 where num_liquidacion = v_num_liquidacion and nvl(mca_estado, 'X') <> 'C'"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20029,
+     "mensaje": "Datos invalidos para el Procedimiento procesa sai",
+     "linea": 452
+    },
+    {
+     "codigo": -20031,
+     "mensaje": "Informacion no se puede procesar",
+     "linea": 464
+    },
+    {
+     "codigo": -20033,
+     "mensaje": "Informacion no se puede procesar-1115",
+     "linea": 475
+    },
+    {
+     "codigo": -20035,
+     "mensaje": "error update estado-oracle",
+     "linea": 487
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_INTER_TESO_SAI_INT.TOTAL_CONCEPTO#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_INTER_TESO_SAI_INT",
+   "nombre": "TOTAL_CONCEPTO",
+   "aridad": 4,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: ABR_INSERTA_RCBO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_INTER_TESO_SAI_INT.pkb",
+    "linea_inicio": 190,
+    "linea_fin": 263,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [
+    {
+     "operacion": "UPDATE",
+     "tabla": "A5021115",
+     "linea": 230,
+     "fragmento": "update a5021115 set valor_total_concepto = valor_total_concepto + v_valor_total_concepto where num_liquidacion"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "A5021115",
+     "linea": 243,
+     "fragmento": "insert into a5021115 (num_liquidacion, cod_cpto_cob_pag, desc_cpto, valor_total_concepto) VALUES (v_num_liquid"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021113",
+     "linea": 207,
+     "fragmento": "from a5021113 where num_liquidacion = v_num_liquidacion"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021115",
+     "linea": 217,
+     "fragmento": "from a5021115 where num_liquidacion = v_num_liquidacion and cod_cpto_cob_pag = v_cod_cpto_cob_pag"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20011,
+     "mensaje": "Datos invalidos para el Procedimiento Detalle_Documento",
+     "linea": 201
+    },
+    {
+     "codigo": -20013,
+     "mensaje": "datos sin encabezado, o esta cerrado",
+     "linea": 211
+    },
+    {
+     "codigo": -20014,
+     "mensaje": "error datos 1115-oracle:",
+     "linea": 222
+    },
+    {
+     "codigo": -20028,
+     "mensaje": "error actualizando datos 1115-oracle:",
+     "linea": 237
+    },
+    {
+     "codigo": -20016,
+     "mensaje": "error oracle insert datos 1115- oracle:  ",
+     "linea": 255
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_INTER_TESO_SAI_INT.VERIFICA_ESTADO#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_INTER_TESO_SAI_INT",
+   "nombre": "VERIFICA_ESTADO",
+   "aridad": 7,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: VALIDAR_ESTADO",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_INTER_TESO_SAI_INT.pkb",
+    "linea_inicio": 572,
+    "linea_fin": 605,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "A5021113",
+     "linea": 588,
+     "fragmento": "from a5021113 where num_liquidacion = v_num_liquidacion and cod_cia = v_cod_cia and sub_tipo_ord = v_sub_tipo_"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20045,
+     "mensaje": "Datos invalidos para el Procedimiento verifica estado",
+     "linea": 582
+    },
+    {
+     "codigo": -20046,
+     "mensaje": "no encontro liquidacion ",
+     "linea": 593
+    },
+    {
+     "codigo": -20047,
+     "mensaje": "duplicada liquidacion ",
+     "linea": 597
+    },
+    {
+     "codigo": -20048,
+     "mensaje": "error oracle: ",
+     "linea": 601
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_TERCEROS.CLIENTE_RESTRINGIDO#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_TERCEROS",
+   "nombre": "CLIENTE_RESTRINGIDO",
+   "aridad": 8,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: KEY-NEXT-ITEM (ARR.ARR_NMRO_IDNTFCCION)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_TERCEROS.pkb",
+    "linea_inicio": 818,
+    "linea_fin": 919,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "AUDITORIA_RESTRING",
+     "linea": 866,
+     "fragmento": "INSERT INTO AUDITORIA_RESTRING VALUES(P_IDENT,P_TIPO_IDEN,op_inf_respuesta_w.codigo,NVL(P_OPERACION,'P'),USER,"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "AUDITORIA_RESTRING",
+     "linea": 892,
+     "fragmento": "INSERT INTO AUDITORIA_RESTRING VALUES(P_IDENT,P_TIPO_IDEN,op_inf_respuesta_w.codigo,NVL(P_OPERACION,'P'),USER,"
+    }
+   ],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20503,
+     "mensaje": "Error insertando la auditor�a de restringidos ",
+     "linea": 869
+    },
+    {
+     "codigo": -20507,
+     "mensaje": "Error insertando la auditor�a de restringidos ",
+     "linea": 873
+    },
+    {
+     "codigo": -20503,
+     "mensaje": "Error insertando la auditor�a de restringidos ",
+     "linea": 895
+    },
+    {
+     "codigo": -20507,
+     "mensaje": "Error insertando la auditor�a de restringidos ",
+     "linea": 899
+    },
+    {
+     "codigo": -20502,
+     "mensaje": "Error consultando si el cliente es cliente restringido ",
+     "linea": 915
+    },
+    {
+     "codigo": -20501,
+     "mensaje": "Error consultando si el cliente es cliente restringido ",
+     "linea": 917
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_TERCEROS.F_DIRECCION_D#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_TERCEROS",
+   "nombre": "F_DIRECCION_D",
+   "aridad": 2,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: CONSULTAR_TERCERO_ANT",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_TERCEROS.pkb",
+    "linea_inicio": 467,
+    "linea_fin": 477,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20700,
+     "mensaje": "error consultando los nombres del tercero ",
+     "linea": 476
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [
+    {
+     "destino": "PK_TERCEROS.PRC_DIRECCIONES",
+     "ambito": "interna"
+    }
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_TERCEROS.F_DIRECCION_TERCERO#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_TERCEROS",
+   "nombre": "F_DIRECCION_TERCERO",
+   "aridad": 3,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: CONSULTAR_TERCERO_ANT",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_TERCEROS.pkb",
+    "linea_inicio": 507,
+    "linea_fin": 532,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "V_DIVISION_POLITICAS",
+     "linea": 522,
+     "fragmento": "FROM v_Division_Politicas WHERE Codigo_Ciu = v_Drcciones.p_Division_Politica"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_TERCEROS.F_ESTANDARIZACION_DIRECCIONES#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_TERCEROS",
+   "nombre": "F_ESTANDARIZACION_DIRECCIONES",
+   "aridad": 2,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: WHEN-VALIDATE-ITEM (DIR.DI_DIRECCION)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_TERCEROS.pkb",
+    "linea_inicio": 1039,
+    "linea_fin": 1196,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": false
+  },
+  "ROUTINE:PK_TERCEROS.F_NOMBRES#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_TERCEROS",
+   "nombre": "F_NOMBRES",
+   "aridad": 2,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: POST-QUERY (SES)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_TERCEROS.pkb",
+    "linea_inicio": 391,
+    "linea_fin": 415,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20700,
+     "mensaje": "error consultando los nombres del tercero ",
+     "linea": 414
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:PK_TERCEROS.PRC_DIRECCIONES#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_TERCEROS",
+   "nombre": "PRC_DIRECCIONES",
+   "aridad": 1,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: CONSULTAR_TERCERO_ANT",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_TERCEROS.pkb",
+    "linea_inicio": 154,
+    "linea_fin": 165,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "V_DIRECCIONES",
+     "linea": 158,
+     "fragmento": "FROM v_Direcciones WHERE Secuencia = v_Direc.Secuencia"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "fecha_ddl": "",
+   "solicitada": false
+  },
+  "ROUTINE:PK_TERCEROS.PRC_VALIDAR_DIRECCION#1": {
+   "tipo": "rutina_paquete",
+   "paquete": "PK_TERCEROS",
+   "nombre": "PRC_VALIDAR_DIRECCION",
+   "aridad": 4,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: WHEN-VALIDATE-ITEM (DIR.DI_DIRECCION)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Packages/PK_TERCEROS.pkb",
+    "linea_inicio": 1200,
+    "linea_fin": 1335,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [
+    {
+     "destino": "PK_TERCEROS.F_ESTANDARIZACION_DIRECCIONES",
+     "ambito": "interna"
+    }
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:VERIFICAR_ASEGURABILIDAD#1": {
+   "tipo": "rutina_suelta",
+   "paquete": null,
+   "nombre": "VERIFICAR_ASEGURABILIDAD",
+   "aridad": 2,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: POST-TEXT-ITEM (ARR.ARR_NMRO_IDNTFCCION)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Funciones/VERIFICAR_ASEGURABILIDAD.fnc",
+    "linea_inicio": 1,
+    "linea_fin": 36,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "RSGOS_VGNTES_NITS",
+     "linea": 12,
+     "fragmento": "FROM RSGOS_VGNTES_NITS WHERE RVN_PRS_NMRO_IDNTFCCION = NMRO_IDEN AND RVN_PRS_TPO_IDNTFCCION = TIPO_IDEN"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "dependencias_declaradas": [
+    "RSGOS_VGNTES_NITS (Table)",
+    "SYS_STUB_FOR_PURITY_ANALYSIS (Package)"
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "ROUTINE:VERIFICAR_ESPECIAL#1": {
+   "tipo": "rutina_suelta",
+   "paquete": null,
+   "nombre": "VERIFICAR_ESPECIAL",
+   "aridad": 3,
+   "ordinal": 1,
+   "estado": "DESCONOCIDO",
+   "visibilidad": "publica",
+   "limites": "verificados",
+   "nivel": 0,
+   "origen": "forma: PRE-INSERT (ARR)",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Procedimientos/VERIFICAR_ESPECIAL.prc",
+    "linea_inicio": 1,
+    "linea_fin": 33,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "ARCHVO_ESPCIAL",
+     "linea": 5,
+     "fragmento": "FROM ARCHVO_ESPCIAL WHERE AES_PRS_TPO_IDNTFCCION = TIPO_IDEN AND AES_PRS_NMRO_IDNTFCCION = IDENT"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "llamadas": [],
+   "dependencias_declaradas": [
+    "ARCHVO_ESPCIAL (Table)",
+    "SYS_STUB_FOR_PURITY_ANALYSIS (Package)"
+   ],
+   "fecha_ddl": "",
+   "solicitada": true
+  },
+  "TRIGGER:ACTUALIZA_PGO": {
+   "tipo": "trigger",
+   "nombre": "ACTUALIZA_PGO",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> DELETE,INSERT,UPDATE SLCTDES_ESTDIOS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/ACTUALIZA_PGO.trg",
+    "linea_inicio": 12,
+    "linea_fin": 63,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "SLCTDES_ESTDIOS",
+   "momento": "BEFORE",
+   "eventos": [
+    "UPDATE",
+    "INSERT",
+    "DELETE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [
+    "SES_DEUDA"
+   ],
+   "usa_new": [
+    "SES_CNON_ARRNDMNTO",
+    "SES_CTA_ADMNSTRCION",
+    "SES_DEUDA",
+    "SES_ESTRATEGIA",
+    "SES_NMRO",
+    "SES_NMRO_PLZA",
+    "SES_PGO_PGDO",
+    "SES_UAR",
+    "SES_USRIO_DESC",
+    "SES_VLOR_DESCTO",
+    "SES_VLR_ESTDIO"
+   ],
+   "usa_old": [
+    "SES_CNON_ARRNDMNTO",
+    "SES_CTA_ADMNSTRCION",
+    "SES_ESTRATEGIA",
+    "SES_NMRO",
+    "SES_NMRO_PLZA",
+    "SES_UAR",
+    "SES_USRIO_DESC",
+    "SES_VLOR_DESCTO",
+    "SES_VLR_ESTDIO"
+   ],
+   "condiciones_evento": [
+    "DELETING",
+    "INSERTING",
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": true,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "AUDTRIAS_SLCTDES",
+     "linea": 22,
+     "fragmento": "INSERT INTO AUDTRIAS_SLCTDES VALUES(:NEW.SES_NMRO, :NEW.SES_NMRO_PLZA, Tipo, :NEW.SES_CNON_ARRNDMNTO, :NEW.SES"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "AUDTRIAS_SLCTDES",
+     "linea": 26,
+     "fragmento": "INSERT INTO AUDTRIAS_SLCTDES VALUES(:NEW.SES_NMRO, :NEW.SES_NMRO_PLZA, 'CI', :NEW.SES_CNON_ARRNDMNTO, 0, 0, US"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "AUDTRIAS_SLCTDES",
+     "linea": 38,
+     "fragmento": "INSERT INTO AUDTRIAS_SLCTDES VALUES(:NEW.SES_NMRO, :NEW.SES_NMRO_PLZA, Tipo, (:NEW.SES_CNON_ARRNDMNTO - :OLD.S"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "AUDTRIAS_SLCTDES",
+     "linea": 43,
+     "fragmento": "INSERT INTO AUDTRIAS_SLCTDES VALUES(:OLD.SES_NMRO, :OLD.SES_NMRO_PLZA, 'BR', :OLD.SES_CNON_ARRNDMNTO, :OLD.SES"
+    }
+   ],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20101,
+     "mensaje": "Error al insertar PRMTROS ",
+     "linea": 60
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "SLCTDES_ESTDIOS (Table)",
+    "AUDTRIAS_SLCTDES (Table)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:ADTRIA_BRRDO_SLCTDES": {
+   "tipo": "trigger",
+   "nombre": "ADTRIA_BRRDO_SLCTDES",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> DELETE,INSERT,UPDATE ARRNDTRIOS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/ADTRIA_BRRDO_SLCTDES.trg",
+    "linea_inicio": 13,
+    "linea_fin": 40,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "ARRNDTRIOS",
+   "momento": "BEFORE",
+   "eventos": [
+    "UPDATE",
+    "DELETE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "ARR_NMRO_IDNTFCCION",
+    "ARR_TPO_IDNTFCCION"
+   ],
+   "usa_old": [
+    "ARR_NMRO_IDNTFCCION",
+    "ARR_NMRO_SLCTUD",
+    "ARR_SES_NMRO",
+    "ARR_TPO_IDNTFCCION"
+   ],
+   "condiciones_evento": [
+    "DELETING",
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": true,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "ADTRIA_CMBIO_CDLAS",
+     "linea": 20,
+     "fragmento": "INSERT INTO ADTRIA_CMBIO_CDLAS VALUES(:NEW.ARR_NMRO_IDNTFCCION,:NEW.ARR_TPO_IDNTFCCION,:OLD.ARR_NMRO_IDNTFCCIO"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "ADTRIA_CMBIO_CDLAS",
+     "linea": 30,
+     "fragmento": "INSERT INTO ADTRIA_CMBIO_CDLAS VALUES(:OLD.ARR_NMRO_IDNTFCCION,:OLD.ARR_TPO_IDNTFCCION,:OLD.ARR_NMRO_IDNTFCCIO"
+    }
+   ],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20104,
+     "mensaje": "Error en Trigger ADTRIA_BRRDO_SLCTDES. ",
+     "linea": 25
+    },
+    {
+     "codigo": -20105,
+     "mensaje": "Error en Trigger ADTRIA_BRRDO_SLCTDES. ",
+     "linea": 35
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "ARRNDTRIOS (Table)",
+    "ADTRIA_CMBIO_CDLAS (Table)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:CP_ESTADOCTARCBOS": {
+   "tipo": "trigger",
+   "nombre": "CP_ESTADOCTARCBOS",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT CNCPTOS_DTLLE_RCBOS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/CP_ESTADOCTARCBOS.trg",
+    "linea_inicio": 11,
+    "linea_fin": 37,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "CNCPTOS_DTLLE_RCBOS",
+   "momento": "BEFORE",
+   "eventos": [
+    "INSERT",
+    "DELETE",
+    "UPDATE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "CDR_CDGO_CIA",
+    "CDR_CDGO_CNCPTO",
+    "CDR_FCHA_DSDE",
+    "CDR_FCHA_HSTA",
+    "CDR_NMRO_RCBO",
+    "CDR_RFRNCIA",
+    "CDR_TPO_RCBO",
+    "CDR_VLOR"
+   ],
+   "usa_old": [
+    "CDR_CDGO_CIA",
+    "CDR_CDGO_CNCPTO",
+    "CDR_NMRO_RCBO",
+    "CDR_RFRNCIA",
+    "CDR_TPO_RCBO",
+    "CDR_VLOR"
+   ],
+   "condiciones_evento": [
+    "INSERTING",
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "CNCPTOS_DTLLE_RCBOS (Table)",
+    "ACTUALIZA_ESTDO_RCBOS (Package)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_ACTUALIZA_SCRSL": {
+   "tipo": "trigger",
+   "nombre": "TRG_ACTUALIZA_SCRSL",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE DTLLES_RCBOS_CJA",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_ACTUALIZA_SCRSL.trg",
+    "linea_inicio": 14,
+    "linea_fin": 42,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "DTLLES_RCBOS_CJA",
+   "momento": "AFTER",
+   "eventos": [
+    "INSERT"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "DRC_CDGO_CIA",
+    "DRC_NMRO_RCBO",
+    "DRC_ORGEN_RCDO",
+    "DRC_RFRNCIA",
+    "DRC_TPO_RCBO"
+   ],
+   "usa_old": [],
+   "condiciones_evento": [],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "UPDATE",
+     "tabla": "RCBOS_CJA",
+     "linea": 30,
+     "fragmento": "UPDATE RCBOS_CJA SET RCC_SUC_CDGO = V_SUCURSAL, RCC_DIV_CDGO = V_DIVISION WHERE RCC_NMRO_RCBO = :NEW.DRC_NMRO_"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "PLZAS",
+     "linea": 25,
+     "fragmento": "FROM PLZAS, SCRSL WHERE POL_NMRO_PLZA = V_POLIZA AND POL_SUC_CDGO = SUC_CDGO AND SUC_CIA_CDGO = POL_SUC_CIA_CD"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20550,
+     "mensaje": "Error actualizando la sucursal...... ",
+     "linea": 37
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "DTLLES_RCBOS_CJA (Table)",
+    "PLZAS (Table)",
+    "RCBOS_CJA (Table)",
+    "SCRSL (Table)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI": {
+   "tipo": "trigger",
+   "nombre": "TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> DELETE,INSERT,UPDATE SLCTDES_ESTDIOS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI.trg",
+    "linea_inicio": 4,
+    "linea_fin": 91,
+    "modificado": "2026-03-12T08:50:56-05:00"
+   },
+   "tabla": "SLCTDES_ESTDIOS",
+   "momento": "AFTER",
+   "eventos": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "SES_DSTNO_INMBLE",
+    "SES_NMRO",
+    "SES_TPO_INMBLE",
+    "SES_TPO_SLCTUD",
+    "SES_USRIO"
+   ],
+   "usa_old": [
+    "SES_DSTNO_INMBLE",
+    "SES_TPO_INMBLE"
+   ],
+   "condiciones_evento": [
+    "INSERTING",
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "AEW_SINC_NVDDES_SAI",
+     "linea": 11,
+     "fragmento": "INSERT INTO AEW_SINC_NVDDES_SAI ( NMRO_SOLICITUD, TIPO_NOVEDAD, ESTADO, INTENTOS_PROCESAMIENTO, FECHA_NOVEDAD ",
+     "tabla_desconocida": true
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "AEW_SINC_NVDDES_SAI",
+     "linea": 28,
+     "fragmento": "INSERT INTO AEW_SINC_NVDDES_SAI ( NMRO_SOLICITUD, TIPO_NOVEDAD, ESTADO, INTENTOS_PROCESAMIENTO, FECHA_NOVEDAD ",
+     "tabla_desconocida": true
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "AEW_SINC_NVDDES_SAI",
+     "linea": 51,
+     "fragmento": "INSERT INTO AEW_SINC_NVDDES_SAI ( NMRO_SOLICITUD, TIPO_NOVEDAD, ESTADO, INTENTOS_PROCESAMIENTO, FECHA_NOVEDAD ",
+     "tabla_desconocida": true
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "AEW_SINC_NVDDES_SAI",
+     "linea": 70,
+     "fragmento": "INSERT INTO AEW_SINC_NVDDES_SAI ( NMRO_SOLICITUD, TIPO_NOVEDAD, ESTADO, INTENTOS_PROCESAMIENTO, FECHA_NOVEDAD ",
+     "tabla_desconocida": true
+    }
+   ],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_CNCPTOS_DTLLE_RCBOS_CRM": {
+   "tipo": "trigger",
+   "nombre": "TRG_CNCPTOS_DTLLE_RCBOS_CRM",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT CNCPTOS_DTLLE_RCBOS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_CNCPTOS_DTLLE_RCBOS_CRM.trg",
+    "linea_inicio": 15,
+    "linea_fin": 89,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "CNCPTOS_DTLLE_RCBOS",
+   "momento": "BEFORE",
+   "eventos": [
+    "INSERT",
+    "UPDATE",
+    "DELETE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "CDR_CDGO_CIA",
+    "CDR_CDGO_CNCPTO",
+    "CDR_CDGO_RCDO",
+    "CDR_NMRO_RCBO",
+    "CDR_ORGEN_RCDO",
+    "CDR_RFRNCIA",
+    "CDR_TPO_RCBO"
+   ],
+   "usa_old": [
+    "CDR_CDGO_CIA",
+    "CDR_CDGO_CNCPTO",
+    "CDR_CDGO_RCDO",
+    "CDR_NMRO_RCBO",
+    "CDR_ORGEN_RCDO",
+    "CDR_RFRNCIA",
+    "CDR_TPO_RCBO"
+   ],
+   "condiciones_evento": [
+    "DELETING",
+    "INSERTING",
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_CNCPTOS_DTLLE_RCBOS",
+     "linea": 35,
+     "fragmento": "INSERT INTO MIG_CNCPTOS_DTLLE_RCBOS(SECUENCIA,CDR_RFRNCIA,CDR_NMRO_RCBO, CDR_CDGO_CIA,CDR_TPO_RCBO,CDR_ORGEN_R"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 63,
+     "fragmento": "INSERT INTO MIG_MOVIMIENTOS_CRM (ID_MOV,ID_MIG,NOMBRE_TABLA,OPERACION,ESTADO,FECHA,FECHA_INSERT) VALUES (V_SEC"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 66,
+     "fragmento": "INSERT INTO MIG_MOVIMIENTOS_CRM (ID_MOV,ID_MIG,NOMBRE_TABLA,OPERACION,ESTADO,FECHA,FECHA_INSERT) VALUES (V_SEC"
+    },
+    {
+     "operacion": "DELETE",
+     "tabla": "MIG_CNCPTOS_DTLLE_RCBOS",
+     "linea": 74,
+     "fragmento": "DELETE MIG_CNCPTOS_DTLLE_RCBOS M WHERE M.CDR_RFRNCIA = :OLD.CDR_RFRNCIA AND M.CDR_NMRO_RCBO = :OLD.CDR_NMRO_RC"
+    },
+    {
+     "operacion": "DELETE",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 82,
+     "fragmento": "DELETE MIG_MOVIMIENTOS_CRM M WHERE M.ID_MIG = V_SEC_MIG AND M.ESTADO = 'I'"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "MIG_CNCPTOS_DTLLE_RCBOS",
+     "linea": 25,
+     "fragmento": "FROM MIG_CNCPTOS_DTLLE_RCBOS M WHERE M.CDR_RFRNCIA = :NEW.CDR_RFRNCIA AND M.CDR_NMRO_RCBO = :NEW.CDR_NMRO_RCBO"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "MIG_CNCPTOS_DTLLE_RCBOS",
+     "linea": 46,
+     "fragmento": "FROM MIG_CNCPTOS_DTLLE_RCBOS M WHERE M.CDR_RFRNCIA = :OLD.CDR_RFRNCIA AND M.CDR_NMRO_RCBO = :OLD.CDR_NMRO_RCBO"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [
+    "SEQ_MIG_MCRM.NEXTVAL"
+   ],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "CNCPTOS_DTLLE_RCBOS (Table)",
+    "MIG_CNCPTOS_DTLLE_RCBOS (Table)",
+    "MIG_MOVIMIENTOS_CRM (Table)",
+    "SEQ_MIG_MCRM (Sequence)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_DESTINO_TIPO": {
+   "tipo": "trigger",
+   "nombre": "TRG_DESTINO_TIPO",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> DELETE,INSERT,UPDATE SLCTDES_ESTDIOS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_DESTINO_TIPO.trg",
+    "linea_inicio": 12,
+    "linea_fin": 41,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "SLCTDES_ESTDIOS",
+   "momento": "BEFORE",
+   "eventos": [
+    "UPDATE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "SES_DSTNO_INMBLE",
+    "SES_TPO_INMBLE"
+   ],
+   "usa_old": [
+    "SES_CNON_ARRNDMNTO",
+    "SES_CTA_ADMNSTRCION",
+    "SES_DSTNO_INMBLE",
+    "SES_ESTRATEGIA",
+    "SES_NMRO",
+    "SES_NMRO_PLZA",
+    "SES_TPO_INMBLE",
+    "SES_UAR",
+    "SES_USRIO_DESC",
+    "SES_VLOR_DESCTO",
+    "SES_VLR_ESTDIO"
+   ],
+   "condiciones_evento": [],
+   "columnas_updating": [],
+   "usa_user": true,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "AUDTRIAS_SLCTDES",
+     "linea": 15,
+     "fragmento": "INSERT INTO AUDTRIAS_SLCTDES VALUES(:OLD.SES_NMRO,:OLD.SES_NMRO_PLZA, 'CD',:OLD.SES_CNON_ARRNDMNTO, :OLD.SES_V"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "AUDTRIAS_SLCTDES",
+     "linea": 28,
+     "fragmento": "INSERT INTO AUDTRIAS_SLCTDES VALUES(:OLD.SES_NMRO,:OLD.SES_NMRO_PLZA, 'CT',:OLD.SES_CNON_ARRNDMNTO, :OLD.SES_V"
+    }
+   ],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20101,
+     "mensaje": "Error al insertar en auditoria Destino de Inmueble. TRG_DESTINO_TIPO ",
+     "linea": 22
+    },
+    {
+     "codigo": -20102,
+     "mensaje": "Error al insertar en auditoria Tipo de Inmueble . TRG_DESTINO_TIPO ",
+     "linea": 35
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "SLCTDES_ESTDIOS (Table)",
+    "AUDTRIAS_SLCTDES (Table)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_DIRECCIONES": {
+   "tipo": "trigger",
+   "nombre": "TRG_DIRECCIONES",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE DIRECCIONES",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_DIRECCIONES.trg",
+    "linea_inicio": 14,
+    "linea_fin": 37,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "DIRECCIONES",
+   "momento": "BEFORE",
+   "eventos": [
+    "UPDATE",
+    "DELETE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [],
+   "usa_old": [
+    "DI_AREA",
+    "DI_DIRECCION",
+    "DI_DIVPOL_CODIGO",
+    "DI_ESTRTO",
+    "DI_EXTNSION",
+    "DI_FCHA_MDFCCION",
+    "DI_SOLICITUD",
+    "DI_TLFNO",
+    "DI_TPO_DRCCION",
+    "DI_USRIO"
+   ],
+   "condiciones_evento": [
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": true,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "DIRECCIONES_HIS",
+     "linea": 26,
+     "fragmento": "INSERT INTO DIRECCIONES_HIS VALUES(SEQ_DIRECCIONES_HIS.NEXTVAL,:OLD.DI_SOLICITUD,:OLD.DI_TPO_DRCCION,:OLD.DI_D"
+    }
+   ],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20550,
+     "mensaje": "Error en trigger trg_direcciones historico ",
+     "linea": 32
+    }
+   ],
+   "secuencias": [
+    "SEQ_DIRECCIONES_HIS.NEXTVAL"
+   ],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "DIRECCIONES (Table)",
+    "DIRECCIONES_HIS (Table)",
+    "SEQ_DIRECCIONES_HIS (Sequence)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_DRCCNES_SNSTROS_RN": {
+   "tipo": "trigger",
+   "nombre": "TRG_DRCCNES_SNSTROS_RN",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE DIRECCIONES",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_DRCCNES_SNSTROS_RN.trg",
+    "linea_inicio": 14,
+    "linea_fin": 39,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "DIRECCIONES",
+   "momento": "AFTER",
+   "eventos": [
+    "UPDATE"
+   ],
+   "columnas_de": [
+    "DI_DIRECCION",
+    "DI_DIVPOL_CODIGO"
+   ],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "DI_TPO_DRCCION"
+   ],
+   "usa_old": [
+    "DI_SOLICITUD"
+   ],
+   "condiciones_evento": [],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 30,
+     "fragmento": "INSERT INTO MIG_MOVIMIENTOS_CRM (ID_MOV,ID_MIG,NOMBRE_TABLA,OPERACION,ESTADO,FECHA,FECHA_INSERT) VALUES (V_SEC"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "AVSOS_SNSTROS",
+     "linea": 18,
+     "fragmento": "FROM AVSOS_SNSTROS A, MIG_AVSOS_SNSTROS MA WHERE A.SNA_NMRO_SNSTRO = MA.SNA_NMRO_SNSTRO AND A.SNA_RAM_CDGO = M"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [
+    "SEQ_MIG_MCRM.NEXTVAL"
+   ],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "DIRECCIONES (Table)",
+    "AVSOS_SNSTROS (Table)",
+    "MIG_AVSOS_SNSTROS (Table)",
+    "MIG_MOVIMIENTOS_CRM (Table)",
+    "SEQ_MIG_MCRM (Sequence)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_DTLLES_RCBOS_CJA_CRM": {
+   "tipo": "trigger",
+   "nombre": "TRG_DTLLES_RCBOS_CJA_CRM",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE DTLLES_RCBOS_CJA",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_DTLLES_RCBOS_CJA_CRM.trg",
+    "linea_inicio": 15,
+    "linea_fin": 78,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "DTLLES_RCBOS_CJA",
+   "momento": "BEFORE",
+   "eventos": [
+    "INSERT",
+    "UPDATE",
+    "DELETE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "DRC_CDGO_CIA",
+    "DRC_NMRO_RCBO",
+    "DRC_RFRNCIA",
+    "DRC_TPO_RCBO"
+   ],
+   "usa_old": [
+    "DRC_CDGO_CIA",
+    "DRC_NMRO_RCBO",
+    "DRC_RFRNCIA",
+    "DRC_TPO_RCBO"
+   ],
+   "condiciones_evento": [
+    "DELETING",
+    "INSERTING",
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_DTLLES_RCBOS_CJA",
+     "linea": 33,
+     "fragmento": "INSERT INTO MIG_DTLLES_RCBOS_CJA (SECUENCIA,DRC_RFRNCIA, DRC_NMRO_RCBO, DRC_CDGO_CIA, DRC_TPO_RCBO,FCREA) VALU"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 55,
+     "fragmento": "INSERT INTO MIG_MOVIMIENTOS_CRM (ID_MOV,ID_MIG,NOMBRE_TABLA,OPERACION,ESTADO,FECHA,FECHA_INSERT) VALUES (V_SEC"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 58,
+     "fragmento": "INSERT INTO MIG_MOVIMIENTOS_CRM (ID_MOV,ID_MIG,NOMBRE_TABLA,OPERACION,ESTADO,FECHA,FECHA_INSERT) VALUES (V_SEC"
+    },
+    {
+     "operacion": "DELETE",
+     "tabla": "MIG_DTLLES_RCBOS_CJA",
+     "linea": 66,
+     "fragmento": "DELETE FROM MIG_DTLLES_RCBOS_CJA DRC WHERE DRC.DRC_RFRNCIA = :OLD.DRC_RFRNCIA AND DRC.DRC_NMRO_RCBO = :OLD.DRC"
+    },
+    {
+     "operacion": "DELETE",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 71,
+     "fragmento": "DELETE FROM MIG_MOVIMIENTOS_CRM CM WHERE CM.ID_MIG = V_SEC_MIG AND CM.ESTADO = 'I'"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "MIG_DTLLES_RCBOS_CJA",
+     "linea": 26,
+     "fragmento": "FROM MIG_DTLLES_RCBOS_CJA DRC WHERE DRC.DRC_RFRNCIA = :NEW.DRC_RFRNCIA AND DRC.DRC_NMRO_RCBO = :NEW.DRC_NMRO_R"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "MIG_DTLLES_RCBOS_CJA",
+     "linea": 41,
+     "fragmento": "FROM MIG_DTLLES_RCBOS_CJA DRC WHERE DRC.DRC_RFRNCIA = :OLD.DRC_RFRNCIA AND DRC.DRC_NMRO_RCBO = :OLD.DRC_NMRO_R"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [
+    "SEQ_MIG_MCRM.NEXTVAL"
+   ],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "DTLLES_RCBOS_CJA (Table)",
+    "MIG_DTLLES_RCBOS_CJA (Table)",
+    "MIG_MOVIMIENTOS_CRM (Table)",
+    "SEQ_MIG_MCRM (Sequence)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_PGOS_CNCRSO": {
+   "tipo": "trigger",
+   "nombre": "TRG_PGOS_CNCRSO",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE RCBOS_CJA",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_PGOS_CNCRSO.trg",
+    "linea_inicio": 13,
+    "linea_fin": 40,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "RCBOS_CJA",
+   "momento": "BEFORE",
+   "eventos": [
+    "UPDATE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "RCC_CIA_CDGO",
+    "RCC_ESTDO_RCBO",
+    "RCC_FCHA_RCBO",
+    "RCC_NMRO_RCBO",
+    "RCC_TPO_RCBO"
+   ],
+   "usa_old": [],
+   "condiciones_evento": [],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "ESTADO_CTA_RCBOS",
+     "linea": 20,
+     "fragmento": "from estado_cta_rcbos e where e.est_nmro_rcbo = :NEW.RCC_NMRO_RCBO AND e.est_cia_cdgo = :NEW.RCC_CIA_CDGO AND "
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20100,
+     "mensaje": "Error en trigger TRG_PGOS_CNCRSO. En el procedimiento PR_VALORES_LIQUIDADOS ",
+     "linea": 33
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "RCBOS_CJA (Table)",
+    "ESTADO_CTA_RCBOS (Table)",
+    "PR_ACUMULADOS_CONCURSO (Procedure)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_PRSNAS_CRM": {
+   "tipo": "trigger",
+   "nombre": "TRG_PRSNAS_CRM",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT PRSNAS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_PRSNAS_CRM.trg",
+    "linea_inicio": 15,
+    "linea_fin": 69,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "PRSNAS",
+   "momento": "BEFORE",
+   "eventos": [
+    "INSERT"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "PRS_NMRO_IDNTFCCION",
+    "PRS_TPO_IDNTFCCION"
+   ],
+   "usa_old": [
+    "PRS_NMRO_IDNTFCCION",
+    "PRS_TPO_IDNTFCCION"
+   ],
+   "condiciones_evento": [
+    "DELETING",
+    "INSERTING"
+   ],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_PRSNAS",
+     "linea": 32,
+     "fragmento": "INSERT INTO MIG_PRSNAS (SECUENCIA,PRS_NMRO_IDNTFCCION,PRS_TPO_IDNTFCCION,FCREA) VALUES (V_SEC_MOV,:NEW.PRS_NMR"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 51,
+     "fragmento": "INSERT INTO MIG_MOVIMIENTOS_CRM (ID_MOV,ID_MIG,NOMBRE_TABLA,OPERACION,ESTADO,FECHA,FECHA_INSERT) VALUES (V_SEC"
+    },
+    {
+     "operacion": "DELETE",
+     "tabla": "MIG_PRSNAS",
+     "linea": 59,
+     "fragmento": "DELETE MIG_PRSNAS MP WHERE MP.PRS_NMRO_IDNTFCCION = :OLD.PRS_NMRO_IDNTFCCION AND MP.PRS_TPO_IDNTFCCION = :OLD."
+    },
+    {
+     "operacion": "DELETE",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 62,
+     "fragmento": "DELETE MIG_MOVIMIENTOS_CRM M WHERE M.ID_MIG = V_SEC_MIG AND M.ESTADO = 'I'"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "MIG_PRSNAS",
+     "linea": 27,
+     "fragmento": "FROM MIG_PRSNAS MP WHERE MP.PRS_NMRO_IDNTFCCION = :NEW.PRS_NMRO_IDNTFCCION AND MP.PRS_TPO_IDNTFCCION = :NEW.PR"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "MIG_PRSNAS",
+     "linea": 39,
+     "fragmento": "FROM MIG_PRSNAS MP WHERE MP.PRS_NMRO_IDNTFCCION = :OLD.PRS_NMRO_IDNTFCCION AND MP.PRS_TPO_IDNTFCCION = :OLD.PR"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [
+    "SEQ_MIG_MCRM.NEXTVAL"
+   ],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "PRSNAS (Table)",
+    "MIG_MOVIMIENTOS_CRM (Table)",
+    "MIG_PRSNAS (Table)",
+    "SEQ_MIG_MCRM (Sequence)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_RCBOS_CJA_CRM": {
+   "tipo": "trigger",
+   "nombre": "TRG_RCBOS_CJA_CRM",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE RCBOS_CJA",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_RCBOS_CJA_CRM.trg",
+    "linea_inicio": 15,
+    "linea_fin": 75,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "RCBOS_CJA",
+   "momento": "BEFORE",
+   "eventos": [
+    "INSERT",
+    "UPDATE",
+    "DELETE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "RCC_CIA_CDGO",
+    "RCC_NMRO_RCBO",
+    "RCC_TPO_RCBO"
+   ],
+   "usa_old": [
+    "RCC_CIA_CDGO",
+    "RCC_NMRO_RCBO",
+    "RCC_TPO_RCBO"
+   ],
+   "condiciones_evento": [
+    "DELETING",
+    "INSERTING",
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_RCBOS_CJA",
+     "linea": 32,
+     "fragmento": "INSERT INTO MIG_RCBOS_CJA (SECUENCIA,RCC_NMRO_RCBO, RCC_CIA_CDGO, RCC_TPO_RCBO,FCREA) VALUES (V_SEC_MOV,:NEW.R"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 53,
+     "fragmento": "INSERT INTO MIG_MOVIMIENTOS_CRM (ID_MOV,ID_MIG,NOMBRE_TABLA,OPERACION,ESTADO,FECHA,FECHA_INSERT) VALUES (V_SEC"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 56,
+     "fragmento": "INSERT INTO MIG_MOVIMIENTOS_CRM (ID_MOV,ID_MIG,NOMBRE_TABLA,OPERACION,ESTADO,FECHA,FECHA_INSERT) VALUES (V_SEC"
+    },
+    {
+     "operacion": "DELETE",
+     "tabla": "MIG_RCBOS_CJA",
+     "linea": 64,
+     "fragmento": "DELETE FROM MIG_RCBOS_CJA RC WHERE RC.RCC_NMRO_RCBO = :OLD.RCC_NMRO_RCBO AND RC.RCC_CIA_CDGO = :OLD.RCC_CIA_CD"
+    },
+    {
+     "operacion": "DELETE",
+     "tabla": "MIG_MOVIMIENTOS_CRM",
+     "linea": 68,
+     "fragmento": "DELETE FROM MIG_MOVIMIENTOS_CRM CM WHERE CM.ID_MIG = V_SEC_MIG AND CM.ESTADO = 'I'"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "MIG_RCBOS_CJA",
+     "linea": 26,
+     "fragmento": "FROM MIG_RCBOS_CJA RC WHERE RC.RCC_NMRO_RCBO = :NEW.RCC_NMRO_RCBO AND RC.RCC_CIA_CDGO = :NEW.RCC_CIA_CDGO AND "
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "MIG_RCBOS_CJA",
+     "linea": 40,
+     "fragmento": "FROM MIG_RCBOS_CJA RC WHERE RC.RCC_NMRO_RCBO = :OLD.RCC_NMRO_RCBO AND RC.RCC_CIA_CDGO = :OLD.RCC_CIA_CDGO AND "
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [
+    "SEQ_MIG_MCRM.NEXTVAL"
+   ],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "RCBOS_CJA (Table)",
+    "MIG_MOVIMIENTOS_CRM (Table)",
+    "MIG_RCBOS_CJA (Table)",
+    "SEQ_MIG_MCRM (Sequence)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRG_RECUADO_EMP": {
+   "tipo": "trigger",
+   "nombre": "TRG_RECUADO_EMP",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE RCBOS_CJA",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRG_RECUADO_EMP.trg",
+    "linea_inicio": 15,
+    "linea_fin": 121,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "RCBOS_CJA",
+   "momento": "BEFORE",
+   "eventos": [
+    "UPDATE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "RCC_ESTDO_RCBO"
+   ],
+   "usa_old": [
+    "RCC_ESTDO_RCBO",
+    "RCC_NMRO_RCBO"
+   ],
+   "condiciones_evento": [],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "UPDATE",
+     "tabla": "OBLIGACIONES_PAGAR",
+     "linea": 73,
+     "fragmento": "UPDATE OBLIGACIONES_PAGAR O SET O.ESTADO_SOLICITUD = 'A' WHERE O.SECUENCIA = V_SECUENCIA AND O.SOLICITUD = V_S"
+    },
+    {
+     "operacion": "UPDATE",
+     "tabla": "OBLIGACIONES_PAGAR",
+     "linea": 97,
+     "fragmento": "UPDATE OBLIGACIONES_PAGAR O SET O.ESTADO_SOLICITUD = 'I' WHERE O.SECUENCIA = V_SECUENCIA AND O.SOLICITUD = V_S"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "DTLLES_RCBOS_CJA",
+     "linea": 45,
+     "fragmento": "FROM DTLLES_RCBOS_CJA D WHERE D.DRC_NMRO_RCBO = :OLD.RCC_NMRO_RCBO AND ROWNUM = 1"
+    },
+    {
+     "operacion": "SELECT",
+     "tabla": "LIQUIDACIONES_OBLIGACION",
+     "linea": 61,
+     "fragmento": "FROM LIQUIDACIONES_OBLIGACION L, OBLIGACIONES_PAGAR O WHERE L.NUMERO_LIQUIDACION = :OLD.RCC_NMRO_RCBO AND L.SE"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20507,
+     "mensaje": "",
+     "linea": 51
+    },
+    {
+     "codigo": -20507,
+     "mensaje": "",
+     "linea": 79
+    },
+    {
+     "codigo": -20507,
+     "mensaje": "",
+     "linea": 103
+    },
+    {
+     "codigo": -20507,
+     "mensaje": "",
+     "linea": 113
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "RCBOS_CJA (Table)",
+    "DTLLES_RCBOS_CJA (Table)",
+    "LIQUIDACIONES_OBLIGACION (Table)",
+    "OBLIGACIONES_PAGAR (Table)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TRI_ESTDO_PGO": {
+   "tipo": "trigger",
+   "nombre": "TRI_ESTDO_PGO",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE FCTRCION_SLCTDES",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TRI_ESTDO_PGO.trg",
+    "linea_inicio": 11,
+    "linea_fin": 22,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "FCTRCION_SLCTDES",
+   "momento": "BEFORE",
+   "eventos": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [
+    "FCS_PGDO"
+   ],
+   "usa_new": [
+    "FCS_PGDO",
+    "FCS_VLOR_FCTRDO",
+    "FCS_VLOR_PGDO"
+   ],
+   "usa_old": [],
+   "condiciones_evento": [],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "FCTRCION_SLCTDES (Table)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TR_CNV_SOLICITUDES": {
+   "tipo": "trigger",
+   "nombre": "TR_CNV_SOLICITUDES",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> DELETE,INSERT,UPDATE SLCTDES_ESTDIOS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TR_CNV_SOLICITUDES.trg",
+    "linea_inicio": 14,
+    "linea_fin": 75,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "SLCTDES_ESTDIOS",
+   "momento": "AFTER",
+   "eventos": [
+    "INSERT"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "SES_CLSE_PLZA",
+    "SES_NMRO",
+    "SES_NMRO_PLZA",
+    "SES_RAM_CDGO",
+    "SES_TPO_SLCTUD"
+   ],
+   "usa_old": [],
+   "condiciones_evento": [],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "INSERT",
+     "tabla": "CNV_RADICACIONES",
+     "linea": 40,
+     "fragmento": "Insert Into Cnv_Radicaciones Values (:New.Ses_Nmro_Plza, :New.Ses_Clse_Plza, :New.Ses_Ram_Cdgo, :New.Ses_Nmro,"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "CNV_RADICACIONES",
+     "linea": 51,
+     "fragmento": "Insert Into Cnv_Radicaciones Values (:New.Ses_Nmro_Plza, :New.Ses_Clse_Plza, :New.Ses_Ram_Cdgo, :New.Ses_Nmro,"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "CNV_CONVENIO_PARTICULAR",
+     "linea": 20,
+     "fragmento": "From Cnv_Convenio_Particular Cp, Cnv_Tipo_Convenio Tc Where Cp.Pol_Nmro_Plza = :New.Ses_Nmro_Plza And Cp.Pol_C"
+    }
+   ],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20102,
+     "mensaje": "Error al insertar en Cnv_Radicaciones . TR_CNV_SOLICITUDES ",
+     "linea": 69
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "SLCTDES_ESTDIOS (Table)",
+    "CNV_CONVENIO_PARTICULAR (Table)",
+    "CNV_RADICACIONES (Table)",
+    "CNV_TIPO_CONVENIO (Table)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:TR_NUEVA": {
+   "tipo": "trigger",
+   "nombre": "TR_NUEVA",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> DELETE,INSERT,UPDATE ARRNDTRIOS",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/TR_NUEVA.trg",
+    "linea_inicio": 13,
+    "linea_fin": 36,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "ARRNDTRIOS",
+   "momento": "AFTER",
+   "eventos": [
+    "INSERT"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [],
+   "usa_new": [
+    "ARR_FCHA_ACTLZCION",
+    "ARR_NMRO_IDNTFCCION",
+    "ARR_SES_NMRO",
+    "ARR_TPO_IDNTFCCION",
+    "ARR_USRIO"
+   ],
+   "usa_old": [],
+   "condiciones_evento": [],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [
+    {
+     "operacion": "UPDATE",
+     "tabla": "ARCHVO_ARRNDTRIOS",
+     "linea": 23,
+     "fragmento": "Update Archvo_Arrndtrios set aar_slctud=:NEW.arr_ses_nmro WHERE aar_tpo_idntfccion =:NEW.arr_tpo_idntfccion AN"
+    },
+    {
+     "operacion": "INSERT",
+     "tabla": "ARCHVO_ARRNDTRIOS",
+     "linea": 29,
+     "fragmento": "Insert into Archvo_Arrndtrios Values(:NEW.arr_tpo_idntfccion,:NEW.arr_nmro_idntfccion ,:NEW.arr_ses_nmro, :NEW"
+    }
+   ],
+   "lecturas": [
+    {
+     "operacion": "SELECT",
+     "tabla": "ARCHVO_ARRNDTRIOS",
+     "linea": 18,
+     "fragmento": "FROM Archvo_Arrndtrios WHERE aar_tpo_idntfccion =:NEW.arr_tpo_idntfccion AND aar_nmro_idntfccion=:NEW.arr_nmro"
+    }
+   ],
+   "transacciones": [],
+   "errores": [],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "ARRNDTRIOS (Table)",
+    "ARCHVO_ARRNDTRIOS (Table)"
+   ],
+   "fecha_ddl": ""
+  },
+  "TRIGGER:UPD_ESTADOCTARCBOS": {
+   "tipo": "trigger",
+   "nombre": "UPD_ESTADOCTARCBOS",
+   "estado": "ENABLED",
+   "nivel": 0,
+   "origen": "forma -> INSERT,UPDATE RCBOS_CJA",
+   "fuente": {
+    "origen": "local",
+    "archivo": "Triggers/UPD_ESTADOCTARCBOS.trg",
+    "linea_inicio": 11,
+    "linea_fin": 25,
+    "modificado": "2025-03-21T13:13:31-05:00"
+   },
+   "tabla": "RCBOS_CJA",
+   "momento": "BEFORE",
+   "eventos": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "columnas_de": [],
+   "por_fila": true,
+   "cuando": null,
+   "sigue_a": [],
+   "columnas_nuevas_asignadas": [
+    "RCC_USRIO"
+   ],
+   "usa_new": [
+    "RCC_CIA_CDGO",
+    "RCC_ESTDO_RCBO",
+    "RCC_FCHA_RCBO",
+    "RCC_NMRO_RCBO",
+    "RCC_TPO_RCBO",
+    "RCC_USRIO"
+   ],
+   "usa_old": [
+    "RCC_USRIO"
+   ],
+   "condiciones_evento": [
+    "INSERTING",
+    "UPDATING"
+   ],
+   "columnas_updating": [],
+   "usa_user": false,
+   "escrituras": [],
+   "lecturas": [],
+   "transacciones": [],
+   "errores": [
+    {
+     "codigo": -20501,
+     "mensaje": "No se puden usar este numero de recibo de Caja",
+     "linea": 15
+    }
+   ],
+   "secuencias": [],
+   "db_links": [],
+   "paquetes_sistema": [],
+   "autonoma": false,
+   "sql_dinamico": [],
+   "cifrado": false,
+   "dependencias_declaradas": [
+    "RCBOS_CJA (Table)",
+    "ACTUALIZA_ESTDO_RCBOS (Package)"
+   ],
+   "fecha_ddl": ""
+  }
+ },
+ "no_analizados": [
+  {
+   "objeto": "TRIGGER:TRDELSA_ADMSISAARRNDTRIOS",
+   "motivo": "DISABLED",
+   "origen": "forma -> DELETE,INSERT,UPDATE ARRNDTRIOS"
+  },
+  {
+   "objeto": "TRIGGER:TRINSSA_ADMSISARCBOS_CJA",
+   "motivo": "DISABLED",
+   "origen": "forma -> INSERT,UPDATE RCBOS_CJA"
+  },
+  {
+   "objeto": "TRIGGER:TRUPDSA_ADMSISAARRNDTRIOS",
+   "motivo": "DISABLED",
+   "origen": "forma -> DELETE,INSERT,UPDATE ARRNDTRIOS"
+  },
+  {
+   "objeto": "TRIGGER:TRUPDSA_ADMSISACNCPTOS_DTLLE_",
+   "motivo": "DISABLED",
+   "origen": "forma -> INSERT CNCPTOS_DTLLE_RCBOS"
+  },
+  {
+   "objeto": "TRIGGER:TRUPDSA_ADMSISADIRECCIONES",
+   "motivo": "DISABLED",
+   "origen": "forma -> INSERT,UPDATE DIRECCIONES"
+  },
+  {
+   "objeto": "TRIGGER:TRUPDSA_ADMSISADTLLES_RCBOS_C",
+   "motivo": "DISABLED",
+   "origen": "forma -> INSERT,UPDATE DTLLES_RCBOS_CJA"
+  },
+  {
+   "objeto": "TRIGGER:TRUPDSA_ADMSISAOBLIGACIONES_P",
+   "motivo": "DISABLED",
+   "origen": "trigger TRG_RECUADO_EMP -> UPDATE OBLIGACIONES_PAGAR"
+  },
+  {
+   "objeto": "TRIGGER:TRUPDSA_ADMSISARCBOS_CJA",
+   "motivo": "DISABLED",
+   "origen": "forma -> INSERT,UPDATE RCBOS_CJA"
+  },
+  {
+   "objeto": "TRIGGER:TRUPDSA_ADMSISARLCION_RCBOS_C",
+   "motivo": "DISABLED",
+   "origen": "forma -> INSERT RLCION_RCBOS_CJA"
+  },
+  {
+   "objeto": "TRIGGER:TRUPDSA_ADMSISARSLTDOS_ARRNDT",
+   "motivo": "DISABLED",
+   "origen": "forma -> INSERT RSLTDOS_ARRNDTRIOS"
+  }
+ ],
+ "escrituras_forma": {
+  "AEW_DEUDORES": [
+   "UPDATE"
+  ],
+  "AEW_ESTUDIOS": [
+   "DELETE",
+   "INSERT",
+   "UPDATE"
+  ],
+  "ARRNDTRIOS": [
+   "DELETE",
+   "INSERT",
+   "UPDATE"
+  ],
+  "AUDTRIAS_SLCTDES": [
+   "INSERT"
+  ],
+  "CNCPTOS_DTLLE_RCBOS": [
+   "INSERT"
+  ],
+  "CNSCTVOS_SLCTUD": [
+   "UPDATE"
+  ],
+  "DIRECCIONES": [
+   "INSERT",
+   "UPDATE"
+  ],
+  "DTLLES_RCBOS_CJA": [
+   "INSERT",
+   "UPDATE"
+  ],
+  "FCTRCION_SLCTDES": [
+   "INSERT",
+   "UPDATE"
+  ],
+  "LQD_HNRRIOS": [
+   "UPDATE"
+  ],
+  "NOTAS_CREDITO_CREAR": [
+   "INSERT",
+   "UPDATE"
+  ],
+  "PRSNAS": [
+   "INSERT"
+  ],
+  "RCBOS_CJA": [
+   "INSERT",
+   "UPDATE"
+  ],
+  "RCBOS_CJA_NRCION": [
+   "DELETE"
+  ],
+  "RELACION_FACTURAS_RCBOS": [
+   "INSERT"
+  ],
+  "RLCION_RCBOS_CJA": [
+   "INSERT"
+  ],
+  "RSLTDOS_ARRNDTRIOS": [
+   "INSERT"
+  ],
+  "SLCTDES_ESTDIOS": [
+   "DELETE",
+   "INSERT",
+   "UPDATE"
+  ],
+  "SLCTDES_PRMTOR": [
+   "UPDATE"
+  ]
+ },
+ "semillas_diseno": [
+  "ASIGNAR_ANALISTA_UNIDAD",
+  "NUMERACIONR.TRAE_SECUENCIA",
+  "PKG_OPERACION.FUN_VALOR_IVA",
+  "PK_INTER_TESO_SAI_INT.CERRAR_LIQUIDACION",
+  "PK_INTER_TESO_SAI_INT.DET_CONCEPTO",
+  "PK_INTER_TESO_SAI_INT.NUEVO_DOCU",
+  "PK_INTER_TESO_SAI_INT.TOTAL_CONCEPTO",
+  "PK_TERCEROS.F_NOMBRES",
+  "PK_TERCEROS.PRC_VALIDAR_DIRECCION"
+ ],
+ "cascada": [
+  {
+   "origen": "TRIGGER:TRG_ACTUALIZA_SCRSL",
+   "tabla": "RCBOS_CJA",
+   "operaciones": [
+    "UPDATE"
+   ],
+   "disparan": [
+    "TRIGGER:TRG_PGOS_CNCRSO",
+    "TRIGGER:TRG_RCBOS_CJA_CRM",
+    "TRIGGER:TRG_RECUADO_EMP",
+    "TRIGGER:UPD_ESTADOCTARCBOS"
+   ]
+  },
+  {
+   "origen": "forma",
+   "tabla": "ARRNDTRIOS",
+   "operaciones": [
+    "DELETE",
+    "INSERT",
+    "UPDATE"
+   ],
+   "disparan": [
+    "TRIGGER:ADTRIA_BRRDO_SLCTDES",
+    "TRIGGER:TR_NUEVA"
+   ]
+  },
+  {
+   "origen": "forma",
+   "tabla": "CNCPTOS_DTLLE_RCBOS",
+   "operaciones": [
+    "INSERT"
+   ],
+   "disparan": [
+    "TRIGGER:CP_ESTADOCTARCBOS",
+    "TRIGGER:TRG_CNCPTOS_DTLLE_RCBOS_CRM"
+   ]
+  },
+  {
+   "origen": "forma",
+   "tabla": "DIRECCIONES",
+   "operaciones": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "disparan": [
+    "TRIGGER:TRG_DIRECCIONES",
+    "TRIGGER:TRG_DRCCNES_SNSTROS_RN"
+   ]
+  },
+  {
+   "origen": "forma",
+   "tabla": "DTLLES_RCBOS_CJA",
+   "operaciones": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "disparan": [
+    "TRIGGER:TRG_ACTUALIZA_SCRSL",
+    "TRIGGER:TRG_DTLLES_RCBOS_CJA_CRM"
+   ]
+  },
+  {
+   "origen": "forma",
+   "tabla": "FCTRCION_SLCTDES",
+   "operaciones": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "disparan": [
+    "TRIGGER:TRI_ESTDO_PGO"
+   ]
+  },
+  {
+   "origen": "forma",
+   "tabla": "PRSNAS",
+   "operaciones": [
+    "INSERT"
+   ],
+   "disparan": [
+    "TRIGGER:TRG_PRSNAS_CRM"
+   ]
+  },
+  {
+   "origen": "forma",
+   "tabla": "RCBOS_CJA",
+   "operaciones": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "disparan": [
+    "TRIGGER:TRG_PGOS_CNCRSO",
+    "TRIGGER:TRG_RCBOS_CJA_CRM",
+    "TRIGGER:TRG_RECUADO_EMP",
+    "TRIGGER:UPD_ESTADOCTARCBOS"
+   ]
+  },
+  {
+   "origen": "forma",
+   "tabla": "SLCTDES_ESTDIOS",
+   "operaciones": [
+    "DELETE",
+    "INSERT",
+    "UPDATE"
+   ],
+   "disparan": [
+    "TRIGGER:ACTUALIZA_PGO",
+    "TRIGGER:TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI",
+    "TRIGGER:TRG_DESTINO_TIPO",
+    "TRIGGER:TR_CNV_SOLICITUDES"
+   ]
+  }
+ ]
+}

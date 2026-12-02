@@ -1,0 +1,42 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Generé la sección 4 en `output\parts\sec_4.sql`. No la compilé, porque no tengo conexión a la base. Solo comprobé con una búsqueda que los procedimientos tienen su `END`. Esa búsqueda solo listó los tres primeros procedimientos, así que el cierre de los otros seis no está verificado.
+
+Contiene los nueve procedimientos privados del brief, sin ninguno extra:
+- `PRC_VALIDAR_AC_APROBADO`
+- `PRC_VALIDAR_RADICACION`
+- `PRC_VALIDAR_AC_POLIZA_CANON`
+- `PRC_VALIDAR_TS_APROBACION`
+- `PRC_VALIDAR_TS_TRASLADOS`
+- `PRC_VALIDAR_TS_POLIZA_DESTINO`
+- `PRC_VALIDAR_TS_DIRECCION`
+- `PRC_CONSOLIDAR_APLAZAMIENTO`
+- `PRC_DETERMINAR_RESULTADO_TS`
+
+No modifiqué `sec_1.sql` ni la especificación, y no agregué campos a `T_CONTEXTO`.
+
+Decisiones mías, donde el brief no lo fija:
+- **Subcódigos permitidos:** `PRC_CONSOLIDAR_APLAZAMIENTO` y `PRC_DETERMINAR_RESULTADO_TS` los toman de `SUBCODIGOS_PREVIOS` con `ES_PERMITIDO = 'S'`, sin repetidos, y los agregan a `SUBCODIGOS_NUEVOS`. Esto depende de que la sección 3 llene `ES_PERMITIDO`. Si la sección 5 también agrega los permitidos desde `SUBCODIGOS_PREVIOS`, quedarían duplicados.
+- **Código 1020 en AC:** el mensaje se reemplaza con el porcentaje calculado, como pide RN-20-AC.
+- **Códigos 1020/1021/1025:** usan las etiquetas de regla `RN-20`, `RN-LMI` y `RN-20-LMI`.
+- **`PRC_VALIDAR_TS_APROBACION`:** busca la última fecha de resultado entre los arrendatarios de la solicitud (`ARRNDTRIOS.ARR_SES_NMRO`), porque `RET_NMRO_SLCTUD` es el número del arrendatario. Un subcódigo que `CDGOS_RSLTDS` no clasifica no permite el traslado.
+- **`PRC_VALIDAR_TS_POLIZA_DESTINO`:** filtra `PLZAS` con `CLASE` y `RAMO` de la entrada (D-14). Trunca el nombre del tomador a 30 caracteres, porque `DESTINO_TOMADOR` mide 30.
+- **`PRC_VALIDAR_TS_DIRECCION`:** si la dirección estandarizada supera 200 caracteres, responde 1014 para no truncarla.
+- **Excepciones:** las lecturas de base no capturan `NO_CONEXION`. Dejé que la excepción suba al orquestador.

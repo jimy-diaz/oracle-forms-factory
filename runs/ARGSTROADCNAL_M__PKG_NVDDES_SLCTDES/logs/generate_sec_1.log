@@ -1,0 +1,26 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+La sección 1 está escrita en `output\parts\sec_1.sql`. Los cinco procedimientos del brief están definidos y cerrados con su `END`. No pude compilarla, porque la sección sola no es un paquete completo.
+
+Contiene, en orden de dependencia:
+- **Declaraciones:** la excepción `NO_CONEXION` (-3114), `T_TAB_NUMEROS`, `T_SUBCODIGO_ARR`, `T_TAB_SUBCODIGOS_ARR`, `T_CONTEXTO` y la variable `G_CORRELACION_ID`.
+- **`FUN_CATEGORIA`:** 0, 1024 y 1031 dan OK. 1009 queda en VALIDACION. 2001 es DEPENDENCIA y 3001/9999 son INTERNO.
+- **`FUN_MENSAJE_CODIGO`:** mensajes saneados por código. El 1018 cambia el texto según sea AC o TS.
+- **`PRC_LOG`:** usa `DBMS_APPLICATION_INFO.SET_CLIENT_INFO` y nunca lanza excepción.
+- **`PRC_SET_OK`:** conserva los campos de liquidación ya calculados.
+- **`PRC_SET_ERROR`:** el estado es APLAZADO para 1020/1021/1025 y ERROR en los demás casos, y deja los campos de liquidación en NULL.
+
+- **`T_CONTEXTO`:** no tenía una lista de campos definida, así que los elegí leyendo las descripciones de las secciones 2 a 6. Si otra sección usa un nombre distinto, habrá que alinearlo.
+- **`G_CORRELACION_ID`:** `PRC_SET_ERROR` no recibe la correlación, así que declaré esta variable privada para que `PRC_LOG` la use. Las secciones 6 y 7 deben asignarla.
+- **Colecciones:** en `T_CONTEXTO` usé colecciones indexadas propias en lugar de `T_LISTA_SUBCODIGOS`. Así no hace falta inicializarlas ni usar `EXTEND`.

@@ -1,0 +1,2 @@
+-- fuente: IRGSTROSNSTROS_CLEAN.fmt L5549-L5550 | KEY-DUP-ITEM (AMS)
+null;

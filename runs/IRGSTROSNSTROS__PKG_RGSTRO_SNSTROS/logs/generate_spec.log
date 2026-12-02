@@ -1,0 +1,27 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed: aborted
+[tool] status: Failed: aborted
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la especificación en `runs\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\output\PKG_RGSTRO_SNSTROS.pks`. No la compilé ni la revisé más allá de leer lo que escribí.
+
+El archivo incluye:
+- **Constantes:** las `C_CNF_*`, las constantes de negocio y todos los códigos `C_OK`, `C_ERR_*` y `C_NTF_*` del brief, cada una con su comentario.
+- **Tipos públicos:** en el orden del brief, terminando en `T_SALIDA_REGISTRO` y `T_ENTRADA` con sus 17 campos.
+- **Firmas:** las cuatro operaciones públicas (`PRC_CONSULTAR_SOLICITUD`, `PRC_REGISTRAR_SINIESTRO`, `PRC_ANULAR_SINIESTRO`, `PRC_BORRAR_CONCEPTO`), cada una con su comentario de bloque.
+- **Cierre:** `END PKG_RGSTRO_SNSTROS;` y `/` en una línea aparte.
+
+No declaré `FUN_CATEGORIA`. Las convenciones la mencionan, pero el brief fija solo cuatro operaciones públicas y no la incluye en la lista. Si la quieres pública, hay que agregarla.

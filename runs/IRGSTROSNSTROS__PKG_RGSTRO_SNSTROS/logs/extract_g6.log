@@ -1,0 +1,33 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=12
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí 43 reglas en `rules_raw_forma_g6.json` (F15, F16 y F17). No pude ejecutar nada para validar el JSON. Lo escribí con cuidado, pero no relí el archivo ni lo parseé, así que falta esa comprobación.
+
+- **Catálogo:** cubre los 27 RN del `catalogo_grupo_6.md`. Son RN-140 a RN-158 para F15, RN-160 a RN-163 para F16 y RN-164 a RN-167 para F17. Cada uno está en `doc_rn` de al menos una regla. RN-155 quedó partido en dos reglas, la consulta del responsable y el `UPDATE` de `CARPETA_UBICACION`.
+- **Reglas fuera del catálogo (`doc_rn: null`, `en_catalogo_doc: false`):**
+  - Las unidades auxiliares de F15: `VALIDAR_DVA`, `BORRAR_DVA`, `VALIDAR_DEUDA`, `F_VALIDA_VLRES_DDAS`, `FU_ACTUALIZA_DEUDA` (borrado, valor por concepto, reparto de pagos, upsert y verificación final), `VALIDA_SEGURO_INDEMNIZA` y `PR_COMMIT`.
+  - El bloque `VALIDAR_INGRESO_SINIESTRO`, que está comentado y por eso lo marqué `vigente: false`.
+  - La llamada a `VALIDAR_CUOTA` y `VALIDA_CNCPTO_SIN` (F13).
+  - El mensaje de error 'Error creando deuda.'.
+- **Líneas del `.fmt`:** las líneas de `fuente` para `KEY-COMMIT` salen de la secuencia de la sección 3.4 de `doc_excerpt.md`. Algunos rangos son aproximados (por ejemplo `fmt:L396-L414` para el tramo de límites de cobertura). No revisé el `.fmt` con grep para ajustarlos. `VALIDA_SEGURO_INDEMNIZA` solo tiene la línea de inicio.
+- **Persistencia implícita de bloques:** el `POST` de `KEY-COMMIT` inserta los bloques base `DVA`, `SNA`, `AMS` y `VSN`. Lo registré como una sola regla con `confianza: "media"` y sin lista de columnas. Las columnas están en la documentación de las funcionalidades de esos bloques, que no son de esta llamada.
+- **Reglas con `vigente: false`:** `F_VALIDA_VLRES_DDAS` (sin invocadores activos, H-04) y el bloque comentado de delegación.

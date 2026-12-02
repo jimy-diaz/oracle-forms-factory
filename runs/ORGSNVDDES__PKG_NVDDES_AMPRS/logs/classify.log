@@ -1,0 +1,72 @@
+[ERROR] [KRS] HTTP 403 requestId=(none) body=<!--# 4SMDfMt63vtQqFR0kjs5D3P5fM7DTTfMS6q3Dq0d-->
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3c.org/TR/1999/REC-html401-19991224/loose.dtd">
+<html>
+<head>
+<meta name="description" content="Zscaler makes the internet safe for businesses by protecting their employees from malware, viruses, and other security threats.">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inte
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] Append to File
+[tool] status: Completed
+[tool] status: Pending
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] Append to File
+[tool] status: Completed
+[tool] status: Pending
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí `classification.json` con las 175 reglas de `rules_raw.json`, cada una con su `id` original. No ejecuté ninguna validación del JSON.
+
+La estructura la armé a mano con un `fs_write` y varios `fs_append`. Por eso conviene validar el JSON y contar los `id` antes del Gate 1.
+
+- **Documentación:** no leí `doc_excerpt.md` completa. Busqué "Hallazgo" y "H-nn" en ese archivo y no encontré nada. Los hallazgos que anoté en `motivo` salen de las descripciones de las propias reglas.
+- **Resumen:** las que aplican son directas o adaptadas, y las descartadas son 33.
+- **Descartadas por duplicado:** R-G1-038 (de 037), R-G1-147 (de 138) y R-G1-157 (de 013).
+- **Descartadas por no vigentes:** R-G1-034, 052, 059 y 175.
+- **Adaptadas:** las alertas Sí/No pasan a parámetros de confirmación, y `GLOBAL.*` pasa a parámetro o valor calculado. Cada una lleva `regla_api`.
+- **`orden`:** usé bandas de miles para no renumerar a mano. Carga es 1xxx, precondiciones 2xxx, validaciones 3xxx, cálculos 4xxx, persistencia 5xxx, integraciones 6xxx, cierre 7xxx y descartadas 9xxx. Dentro de cada banda va el número de la regla. Los valores son enteros únicos, pero no consecutivos desde 1.
+- **`rn_propuesto`:** donde varias reglas compartían `doc_rn`, les agregué sufijo, por ejemplo `RN-042-SES`, `RN-040-DRC`, `RN-043-DIR` o `RN-026-CI`. Las reglas sin `doc_rn` van de `RN-NEW-01` a `RN-NEW-93`. Las descartadas conservan su `doc_rn` o quedan en `null`.
+
+Hay un punto que la persona debe resolver en el Gate 1. R-G1-001 deshabilita en módulo '3' las opciones de ingreso, retiro y otras, pero no toca 15 ni 17. R-G1-049 exige módulo '2' para 15 y 17. Dejé R-G1-001 como adaptada y anoté el conflicto en `motivo`.

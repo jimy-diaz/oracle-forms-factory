@@ -1,0 +1,48 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Escribí `classification.json` con las 74 reglas, cada una con su `id` original y solo los campos nuevos. No pude revisar el archivo completo después de escribirlo. La verificación que hice solo mostró las primeras líneas, así que no confirmé que el JSON sea válido ni que cada `id` aparezca una vez.
+
+**Resultado:** 70 reglas aplican al paquete (49 `directa` y 21 `adaptada`) y 4 quedan `descartada`.
+
+**Descartadas:**
+- **R-G1-007:** tiene `vigente` en `false` (ramas inalcanzables).
+- **R-G1-038:** tiene `vigente` en `false` (hallazgo H-04, sin invocadores).
+- **R-G1-062:** tiene `vigente` en `false` (validación comentada en `PR_ENVIA_LIQUIDACION`).
+- **R-G1-013:** es un mensaje de depuración activo (H-02). Aborta el trigger hoy, así que anoté en el `motivo` que omitirlo lo decide la persona.
+
+**Adaptadas:** son las que dependen de `GLOBAL.*` o `SYSTEM.*`, de `MOSTRAR_MENSAJE` con `FALSE`, de `CLEAR_FORM` o de mensajes que hablan de la pantalla. Cada una lleva su `regla_api`.
+
+**Hallazgos que dejé para el Gate 1:** no los corregí ni los descarté, y cada uno está en el `motivo`.
+- **R-G1-006, R-G1-021 y R-G1-027:** `PR_CAMBIO_SEGURO` nunca devuelve mensaje. Por eso se igualan constituido y asegurado al avisado incluso con rechazo tipo `E`.
+- **R-G1-035:** la validación es inoperante (H-06).
+- **R-G1-055:** en el período 2 compara `DRV_DIAS1` en lugar de `DRV_DIAS2`.
+- **R-G1-064 y R-G1-074:** borran detalles de liquidación sin filtrar por estado y ocultan los errores.
+- **R-G1-069 y R-G1-074:** se contradicen sobre si los `FU_*` retornan valor.
+- **R-G1-060 y R-G1-062:** la validación de fecha desde contra la mora está activa en un procedimiento y comentada en el otro.
+
+**Otros puntos:**
+- **`rn_propuesto`:** reutiliza `doc_rn` y agrega sufijos (por ejemplo `RN-214-A`) cuando varias reglas lo comparten. Las reglas sin `doc_rn` usan `RN-NEW-01` en adelante.
+- **`orden`:** sigue la secuencia del perfil, con las descartadas al final.

@@ -1,0 +1,56 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí el diseño en `design.json`, pero no pude confirmar que el JSON sea válido. No hay un parser disponible aquí, así que solo comprobé con una búsqueda que no haya comas sobrantes antes de `]` o `}`. Conviene abrirlo con un validador antes de usarlo.
+
+- **Cobertura:** todas las reglas `RN-xx` que lei en el brief están asignadas a al menos un procedimiento. Me quedé en las 154 que lei, no pude contrastar contra el total de 154 que declara el brief. `RN-NEW-83` (el cobro de la cesión) queda documentada en `PRC_VALIDAR_TASA_IVA_CESION` como omitida, según DA-09.
+- **Procedimientos:** 14 operaciones públicas en sección 7. Las secciones 1 a 6 suman unas 170 rutinas privadas. Cada una de las secciones 1 a 5 implementa como máximo 5 reglas y declara como máximo 3 sentencias SQL. No ejecuté ninguna validación automática de ese límite.
+- **Contrato:** `T_ENTRADA` es un solo record. Todas las operaciones llevan `P_RESULTADO OUT T_RESULTADO`; las que escriben llevan además `P_CONFIRMAR`. `PRC_REINGRESAR_SEGURO` y `PRC_RELIQUIDAR_TASA` la ignoran y confirman por su cuenta, según DA-20.
+- **Decisiones del aprobador:** apliqué las DA-08, 09, 10, 12, 14, 15, 16, 19, 20, 21 y 25.
+- **Decisiones abiertas:** hay 27 (D-01 a D-27), con propuesta en cada una. Las que más pesan:
+  - D-16: varios objetos de base no están verificados en DA-19, entre ellos `PKG_INTERFACE_TRONADOR.PRC_VALOR_PRIMA` y `PKG_NOVEDADES_WEB_JAVA.PRC_RLZAR_AMNTO_CP`. Hay que confirmar que existan antes de generar código.
+  - D-17: `PRC_ORDEN_PAGO` (la reimplementación de `PK_LIQUIDACION_ORDEN_PAGO`) declara 3 sentencias por estimación, porque no leí el código de la forma. Si tiene más, hay que dividirlo antes de generar.
+  - D-02 y D-22: dos escrituras que la forma hace dentro de una validación (crear el certificado del periodo y `PR_CORREGIR_LIQUIDACION`) pasan a la fase de persistencia.
+  - D-03: con módulo '3' solo quedan permitidas el aumento y la devolución por póliza.
+
+No declaré `T_RESULTADO` ni `T_CONTEXTO` en `tipos`: el primero lo da la convención y el segundo es privado.

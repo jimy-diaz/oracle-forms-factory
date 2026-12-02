@@ -1,0 +1,88 @@
+-- fuente: IRGSTROSNSTROS_CLEAN.fmt L14749-L14836 | CALCULAR_DESFASE
+PROCEDURE CALCULAR_DESFASE IS
+     CURSOR C_VLRES_SNSTRO IS
+           SELECT RVL_CNCPTO_VLOR, RVL_VLOR ,DECODE(RVL_CNCPTO_VLOR,'01','RE01','RE02') REC
+             FROM RSGOS_VGNTES_AVLOR 
+            WHERE RVL_NMRO_ITEM = :DVA_NMRO_SLCTUD 
+              AND RVL_CNCPTO_VLOR IN ( '01' ,'02')
+              AND RVL_CDGO_AMPRO  = '01'
+              AND RVL_RAM_CDGO    = :SNA_RAM_CDGO;
+
+   P_VLRES_SNSTRO   C_VLRES_SNSTRO%ROWTYPE;
+   V_VALOR NUMBER;
+BEGIN
+    OPEN C_VLRES_SNSTRO;
+    LOOP
+      FETCH C_VLRES_SNSTRO INTO P_VLRES_SNSTRO;
+      IF C_VLRES_SNSTRO%NOTFOUND THEN     
+        EXIT;
+      ELSE
+        V_VALOR := (:DVA_DIAS_DSFSE/30) *  (P_VLRES_SNSTRO.RVL_VLOR);
+        BEGIN
+        UPDATE VLRES_SNSTROS
+           SET VSN_VLOR_AVSDO    = V_VALOR,
+               VSN_PRDOS         = :DVA_DIAS_DSFSE/30,
+               VSN_USRIO         = :PARAMETER.P_CODIGO_USUARIO,
+               VSN_FCHA_MDFCCION = SYSDATE
+         WHERE VSN_CNCPTO_VLOR   = P_VLRES_SNSTRO.REC
+           AND VSN_NMRO_SNSTRO   = :SNA_NMRO_SNSTRO
+           AND VSN_CDGO_AMPRO    = '01'
+           AND VSN_RAM_CDGO      = :SNA_RAM_CDGO;
+        EXCEPTION
+          WHEN OTHERS THEN 
+            MOSTRAR_MENSAJE('No se pudo actualizar el valor por recuperación. '||SQLERRM,'E',TRUE); 
+        END;
+        IF SQL%NOTFOUND THEN
+          BEGIN 
+           INSERT INTO VLRES_SNSTROS
+           (VSN_CNCPTO_VLOR,VSN_NMRO_SNSTRO,VSN_CDGO_AMPRO,VSN_RAM_CDGO,VSN_LQDCION,
+            VSN_VLOR_AVSDO,VSN_VLOR_CNSTTDO,VSN_FCHA_RPRTE,VSN_ESTDO,VSN_USRIO,
+            VSN_FCHA_MDFCCION,VSN_PRDOS)
+           VALUES(P_VLRES_SNSTRO.REC,:SNA_NMRO_SNSTRO,'01',:SNA_RAM_CDGO,'02',
+           V_VALOR,0,SYSDATE,'02',:PARAMETER.P_CODIGO_USUARIO,
+           SYSDATE,(:DVA_DIAS_DSFSE/30));
+           IF SQL%NOTFOUND THEN
+             MOSTRAR_MENSAJE('No se pudo ingresar el valor por recuperación.'||SQLERRM,'E',TRUE);
+           END IF;
+          EXCEPTION
+            WHEN OTHERS THEN
+             MOSTRAR_MENSAJE('No se pudo ingresar el valor por recuperación.','E',TRUE);
+          END;
+        END IF;
+        :AMS_VLOR_AVSDO := :AMS_VLOR_AVSDO + V_VALOR;
+        :SNA_VLOR_AVSDO := :SNA_VLOR_AVSDO + V_VALOR;
+        :SUM_SNA_VLOR_AVSDO := :SUM_SNA_VLOR_AVSDO + V_VALOR;
+      END IF;
+
+      --- mantis 67821 GGM. 18/10/2018 TIENE QUE INSERTAR EN LA TABLA VLRES_DDAS PARA CUANDO INGRESEN EL RECIBO EL SUSTEMA LAS DESPLIEGUE
+      BEGIN
+        UPDATE VLRES_DDAS
+           SET VLD_VLOR_CNSTTDO    = V_VALOR,
+               VLD_USRIO         = :PARAMETER.P_CODIGO_USUARIO,
+               VLD_FCHA_MDFCCION = SYSDATE
+         WHERE VLD_CNCPTO_VLOR   = P_VLRES_SNSTRO.REC
+           AND VLD_NMRO_SNSTRO   = :SNA_NMRO_SNSTRO
+           AND VLD_CDGO_AMPRO    = '01';
+      EXCEPTION
+        WHEN OTHERS THEN 
+          MOSTRAR_MENSAJE('No se pudo actualizar el valor por recuperación EN VLRES_DDAS.  ','E',TRUE); 
+      END;
+      IF SQL%NOTFOUND THEN
+        BEGIN 
+          INSERT INTO VLRES_DDAS
+              (VLD_NMRO_SLCTUD, VLD_FCHA_MRA, VLD_RAM_CDGO, VLD_CNCPTO_VLOR, VLD_NMRO_SNSTRO, VLD_CDGO_AMPRO, 
+               VLD_VLOR_PGDO_CIA, VLD_VLOR_CNSTTDO, VLD_VLOR_PGDO_AFNZDO, VLD_USRIO, VLD_FCHA_MDFCCION, VLD_ORGEN, VLD_NMRO_PGOS)
+            VALUES(:SNA_NMRO_ITEM,:SNA_FCHA_SNSTRO,:SNA_RAM_CDGO,P_VLRES_SNSTRO.REC,:SNA_NMRO_SNSTRO,'01',0,V_VALOR,
+                   0,:PARAMETER.P_CODIGO_USUARIO,SYSDATE,'G',0);
+          IF SQL%NOTFOUND THEN
+            MOSTRAR_MENSAJE('No se pudo ingresar el valor por recuperación. en vlres_ddas  '||SQLERRM,'E',TRUE);
+          END IF;
+        EXCEPTION
+          WHEN OTHERS THEN
+            MOSTRAR_MENSAJE('No se pudo ingresar el valor por recuperación. en vlres_ddas  '||SQLERRM,'E',TRUE);
+        END;
+      END IF; 
+
+    END LOOP;
+    CLOSE C_VLRES_SNSTRO;
+END;

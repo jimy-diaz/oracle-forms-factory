@@ -1,0 +1,1509 @@
+{
+ "generado": "2026-11-25",
+ "corrida": "IRGSTROSNSTROS__PKG_LQDCN_SNSTROS",
+ "cobertura": {
+  "reglas_aplicables": 67,
+  "reglas_con_caso": 67,
+  "reglas_sin_caso": [],
+  "casos_sin_operacion": []
+ },
+ "casos": [
+  {
+   "id": "TC-OP-PRC_BORRAR_LIQUIDACION_CONCEPTO",
+   "regla": null,
+   "regla_catalogo": null,
+   "tipo_caso": "camino_feliz",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO"
+   ],
+   "precondicion": "Entrada válida y solicitud en estado que permite la operación.",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Operacion publica 3 (FU_BORRA_AMNTOS, FU_BORRA_LIQ, PR_BORRA_VALOR). Borra aumentos y liquidaciones de un concepto. Registro la invoca despues de borrar la fila del concepto. Misma politica de excepciones y de P_CONFIRMAR."
+  },
+  {
+   "id": "TC-OP-PRC_CAMBIAR_LIQUIDACION",
+   "regla": null,
+   "regla_catalogo": null,
+   "tipo_caso": "camino_feliz",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION"
+   ],
+   "precondicion": "Entrada válida y solicitud en estado que permite la operación.",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Operacion publica 2 (PR_CAMBIA_LIQUIDACION). Cambia la liquidacion al cambiar el avisado. Misma politica de excepciones y de P_CONFIRMAR."
+  },
+  {
+   "id": "TC-OP-PRC_CAMBIAR_SEGURO",
+   "regla": null,
+   "regla_catalogo": null,
+   "tipo_caso": "camino_feliz",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "Entrada válida y solicitud en estado que permite la operación.",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Operacion publica 5 (PR_CAMBIO_SEGURO y PR_CORREGIR_LIQ_AUMENTOS, con la correccion DA-05: devuelve exito o error). No aplica el rechazo de edicion de concepto registrado (DA-19). Misma politica de excepciones y de P_CONFIRMAR."
+  },
+  {
+   "id": "TC-OP-PRC_GENERAR_LIQUIDACION",
+   "regla": null,
+   "regla_catalogo": null,
+   "tipo_caso": "camino_feliz",
+   "operaciones": [
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "Entrada válida y solicitud en estado que permite la operación.",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Operacion publica 1 (PR_ENVIA_LIQUIDACION). Genera la liquidacion de un concepto 01 o 02. Nunca propaga excepciones: las captura por nombre, las mapea y devuelve T_RESULTADO. Con P_CONFIRMAR TRUE hace COMMIT o ROLLBACK; con FALSE solo devuelve el resultado."
+  },
+  {
+   "id": "TC-OP-PRC_VALIDAR_CUOTA",
+   "regla": null,
+   "regla_catalogo": null,
+   "tipo_caso": "camino_feliz",
+   "operaciones": [
+    "PRC_VALIDAR_CUOTA"
+   ],
+   "precondicion": "Entrada válida y solicitud en estado que permite la operación.",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Operacion publica 4 (VALIDAR_CUOTA). Asegura el aumento 02 de cada aumento 01 de la solicitud, siniestro y mora. Misma politica de excepciones y de P_CONFIRMAR."
+  },
+  {
+   "id": "TC-OP-PRC_VALIDAR_EDICION_CONCEPTO",
+   "regla": null,
+   "regla_catalogo": null,
+   "tipo_caso": "camino_feliz",
+   "operaciones": [
+    "PRC_VALIDAR_EDICION_CONCEPTO"
+   ],
+   "precondicion": "Entrada válida y solicitud en estado que permite la operación.",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Operacion publica 6, solo lectura, sin COMMIT ni ROLLBACK (DA-19). Recibe el concepto y el avisado nuevo, y devuelve el rechazo de RN-094 o RN-NEW-06, o OK. Registro la usa en la edicion directa de un concepto ya registrado."
+  },
+  {
+   "id": "TC-RN-095-1",
+   "regla": "RN-095",
+   "regla_catalogo": "R-G1-005",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": ":DRV_VLOR_AVSDO < :DRV_ASGRDO AND :GLOBAL.ADICIONALES = 'N' -> PR_CAMBIO_SEGURO(MENSAJE)",
+   "esperado": {
+    "codigo": 1103,
+    "constante": "C_NTF_ACTUALIZA_VALOR_MENOR",
+    "categoria": "NOTIFICACION",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Si el valor avisado es menor que el valor asegurado vigente y GLOBAL.ADICIONALES = 'N', se muestra la alerta MSG_PRECAUCION y se invoca PR_CAMBIO_SEGURO (cambio de valor asegurado en Operación). Por decisión de la compañía se actualiza siempre: la respuesta del usuario a la alerta se sobrescribe con ALERT_BUTTON1 y la pregunta original está comentada. Con ADICIONALES <> 'N' no se hace nada (sin ELSE)."
+  },
+  {
+   "id": "TC-RN-096-1",
+   "regla": "RN-096",
+   "regla_catalogo": "R-G1-006",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF MENSAJE IS NULL THEN :DRV_VLOR_CNSTTDO := :DRV_VLOR_AVSDO; :VSN_VLOR_CNSTTDO := :DRV_VLOR_AVSDO; :DRV_ASGRDO := :DRV_VLOR_AVSDO; :VSN.VSN_VLOR_CNSTTDO := :VSN.DRV_VLOR_CNSTTDO * :VSN_PRDOS; AMS/SNA/SUM_SNA_VLOR_CNSTTDO := NVL(acum,0) - NVL(SVE_VSN_VLOR_CNSTTDO,0) + NVL(VSN_VLOR_CNSTTDO,0)",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Si PR_CAMBIO_SEGURO no devuelve mensaje, se iguala el valor constituido y el asegurado al valor avisado y se recalcula VSN_VLOR_CNSTTDO (x períodos) y los acumulados de constituido de AMS, SNA y DVA. Si devuelve mensaje, no se iguala nada."
+  },
+  {
+   "id": "TC-RN-206-1",
+   "regla": "RN-206",
+   "regla_catalogo": "R-G1-016",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "FECHA := TO_CHAR(:DVA_FCHA_MRA,'DD/MM/YYYY')||' 12:01:06'; FECHA_AUMENTO := TO_DATE(FECHA,'DD/MM/YYYY H24:MI:SS')",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "La fecha de la novedad de aumento es la fecha de mora a las 12:01:06. Así se permite un aumento en el mismo mes que uno hecho en Operación; Indemnizaciones lo corregirá."
+  },
+  {
+   "id": "TC-RN-209-1",
+   "regla": "RN-209",
+   "regla_catalogo": "R-G1-022",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN PRC_NOVEDADES(... :DRV_ASGRDO, CERTIFICADO, :DRV_VLOR_AVSDO, :GLOBAL.NOVEDAD_AUMENTO, ENTRO, ..., MENSAJE, ..., 'NO','SI',V_PERIODO,NULL,NULL,'N') ELSE PRC_NOVEDADES(... :DRV_VLOR_CNSTTDO ...)",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Con rechazo no bloqueante (tipo distinto de 'E') o sin rechazo, se registra la novedad con PKG_OPERACION.PRC_NOVEDADES: para aviso con aumento (SNA_DSCRPCION_ESTDO = 'A') se envía el valor asegurado (DRV_ASGRDO); en otro caso el valor constituido (DRV_VLOR_CNSTTDO). En ambos casos el valor avisado es DRV_VLOR_AVSDO; los literales 'NO','SI','N' y V_PERIODO se pasan posicionales (significado no visible)."
+  },
+  {
+   "id": "TC-RN-210-A-1",
+   "regla": "RN-210-A",
+   "regla_catalogo": "R-G1-025",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE(MENSAJE||SQLERRM,'E',FALSE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE(MENSAJE,'E',TRUE)",
+   "esperado": {
+    "codigo": 1009,
+    "constante": "C_ERR_NOVEDAD_AUMENTO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Sin rechazo, PRC_NOVEDADES se ejecuta en un bloque cuyo WHEN OTHERS solo muestra el error con FALSE (no detiene el flujo). Luego, si MENSAJE no es nulo se muestra el error y se aborta (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-210-B-1",
+   "regla": "RN-210-B",
+   "regla_catalogo": "R-G1-026",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF MENSAJE IS NULL AND :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN PR_CORREGIR_LIQ_AUMENTOS(:DVA_NMRO_SLCTUD,:DVA_RAM_CDGO,:DVA_NMRO_PLZA,:DVA_CLSE_PLZA,:AMS.AMS_CDGO_AMPRO,:VSN_CNCPTO_VLOR,:DRV_VLOR_AVSDO,:DVA_FCHA_MRA,:PARAMETER.P_CODIGO_USUARIO,MENSAJE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE(MENSAJE,'E',TRUE)",
+   "esperado": {
+    "codigo": 1010,
+    "constante": "C_ERR_CORRECCION_LIQUIDACIONES",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Sin rechazo y sin error de PRC_NOVEDADES, si el aviso es con aumento (SNA_DSCRPCION_ESTDO = 'A') se corrigen las liquidaciones con PR_CORREGIR_LIQ_AUMENTOS (solicitud, ramo, póliza, clase, amparo, concepto, nuevo valor avisado, fecha de mora, usuario); un MENSAJE no nulo aborta (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-211-1",
+   "regla": "RN-211",
+   "regla_catalogo": "R-G1-034",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_VALIDAR_CUOTA"
+   ],
+   "precondicion": "SELECT AMN_VLOR INTO VALOR FROM AMNTOS_SNSTROS WHERE AMN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND AMN_SLCTUD = :DVA_NMRO_SLCTUD AND AMN_FCHA_MRA = :DVA_FCHA_MRA AND AMN_CNCPTO = '02' AND TRUNC(AMN_FCHA_AMNTO) = FECHA; EXCEPTION WHEN NO_DATA_FOUND THEN INSERT INTO AMNTOS_SNSTROS VALUES(:SNA_NMRO_SNSTRO,:SNA_RAM_CDGO,:AMS_CDGO_AMPRO,FECHA,'02',0,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,:PARAMETER.P_CODIGO_USUARIO,FECHA,NULL)",
+   "esperado": {
+    "codigo": 1012,
+    "constante": "C_ERR_CUOTA_AUMENTO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "AMNTOS_SNSTROS"
+   ],
+   "prioridad": "alta",
+   "descripcion": "Antes de guardar, por cada aumento de cuota del concepto '01' de la solicitud, siniestro y mora, debe existir el aumento '02' del mismo día en AMNTOS_SNSTROS; si no existe (NO_DATA_FOUND) se inserta con valores 0. Si hay dos aumentos '02' el mismo día ocurre TOO_MANY_ROWS, que lo toma el WHEN OTHERS externo y aborta el bucle. El INSERT es posicional: (siniestro, ramo, amparo, fecha de aumento, '02', 0, 0, solicitud, mora, usuario, fecha de aumento, NULL)."
+  },
+  {
+   "id": "TC-RN-214-A-1",
+   "regla": "RN-214-A",
+   "regla_catalogo": "R-G1-030",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "VALOR_NUEVO := NUEVO_VALOR/30; VALOR_ANTER := P_LQDCNES_DTLLE.VLQ_VLOR_ORGNAL; VLOR := VALOR_NUEVO - VALOR_ANTER; IF VLOR <> 0 THEN DIAS := FU_RESTA_MES30(FCHA_HSTA, P_LQDCNES_DTLLE.LQT_FCHA_DSDE, MENSAJE)",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [
+    "VLRES_LQDCION"
+   ],
+   "prioridad": "alta",
+   "descripcion": "Por cada liquidación afectada, el nuevo valor diario es NUEVO_VALOR/30 y la diferencia con el valor original anterior (VLQ_VLOR_ORGNAL) se liquida solo si es distinta de cero. Los días se calculan con FU_RESTA_MES30 (base mes de 30) entre fecha hasta y fecha desde de la liquidación."
+  },
+  {
+   "id": "TC-RN-214-B-1",
+   "regla": "RN-214-B",
+   "regla_catalogo": "R-G1-032",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "INSERTA_CONCEPTO_LIQUIDACION(SOLICITUD,PRDO,LQT_NMRO_SNSTRO,LQT_FCHA_DSDE,LQT_FCHA_HSTA,LQT_TPO_LQDCION,USUARIO,DIAS,LQT_FCHA_MRA,RAM_CDGO,VLQ_CDGO_AMPRO,VLQ_CNCPTO_VLOR,VLOR,0,'A',FCHA_PGO,MENSAJE); IF SQL%NOTFOUND THEN MENSAJE := 'No se pudo Insertar el Valor Adicional en la Liquidacion '",
+   "esperado": {
+    "codigo": 1010,
+    "constante": "C_ERR_CORRECCION_LIQUIDACIONES",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "VLRES_LQDCION",
+    "LQDCNES_DTLLE",
+    "LQDCNES"
+   ],
+   "prioridad": "alta",
+   "descripcion": "Inserta una liquidación adicional (origen 'A') por la diferencia diaria con INSERTA_CONCEPTO_LIQUIDACION (solicitud, período, siniestro, desde, hasta, tipo de liquidación de la liquidación original, usuario, días, mora, ramo, amparo, concepto, VLOR, 0, 'A', fecha de pago). Si devuelve MENSAJE no nulo sale de la unidad (RETURN); cualquier excepción asigna 'Error cambiando la liquidacion actual.' y sale. Si SQL%NOTFOUND asigna el mensaje de no inserción (SQL%NOTFOUND refleja la última sentencia SQL dentro del procedimiento externo, no un resultado confiable)."
+  },
+  {
+   "id": "TC-RN-214-C-1",
+   "regla": "RN-214-C",
+   "regla_catalogo": "R-G1-033",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "UPDATE VLRES_LQDCION SET VLQ_VLOR_ORGNAL = VLQ_VLOR_ORGNAL + VLOR WHERE VLQ_NMRO_SLCTUD = P.VLQ_NMRO_SLCTUD AND VLQ_TPO_LQDCION = P.VLQ_TPO_LQDCION AND VLQ_PRDO = P.VLQ_PRDO AND VLQ_SERIE = P.VLQ_SERIE AND VLQ_RAM_CDGO = P.VLQ_RAM_CDGO AND VLQ_CDGO_AMPRO = P.VLQ_CDGO_AMPRO AND VLQ_CNCPTO_VLOR = P.VLQ_CNCPTO_VLOR; IF SQL%NOTFOUND THEN MENSAJE := 'No se pudo Actualizar el Valor Original en la Liquidacion Anterior'",
+   "esperado": {
+    "codigo": 1013,
+    "constante": "C_ERR_ACTUALIZAR_VALOR_ORIGINAL",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "VLRES_LQDCION"
+   ],
+   "prioridad": "alta",
+   "descripcion": "Tras insertar la liquidación adicional, suma la diferencia al valor original de la liquidación anterior (mismo período, serie, ramo, amparo y concepto). Si no actualiza ninguna fila asigna el mensaje de error; el bucle termina cuando MENSAJE no es nulo."
+  },
+  {
+   "id": "TC-RN-215-1",
+   "regla": "RN-215",
+   "regla_catalogo": "R-G1-042",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "TPO_LQDCION := '04'",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "El tipo de liquidación es fijo '04' en PR_ENVIA_LIQUIDACION y PR_CAMBIA_LIQUIDACION."
+  },
+  {
+   "id": "TC-RN-216-A-1",
+   "regla": "RN-216-A",
+   "regla_catalogo": "R-G1-043",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :VSN.DRV_VLOR1 = :VSN.DRV_VLOR2 THEN :VSN.DRV_VLOR1 := :VSN.DRV_VLOR1 + :VSN.DRV_VLOR2; :VSN.DRV_VLOR2 := 0; :VSN.DRV_DIAS1 := :VSN.DRV_DIAS1 + :VSN.DRV_DIAS2",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Si ambos períodos tienen el mismo valor se unifican en un solo período: DRV_VLOR1 := VLOR1 + VLOR2, DRV_VLOR2 := 0, DRV_DIAS1 := DIAS1 + DIAS2. En PR_CAMBIA_LIQUIDACION la unificación es más simple (DSDE2/HSTA2 pasan a NULL y HSTA1 := HSTA2) y, como antes se fuerza DRV_VLOR1 := AVSDO x PRDOS y DRV_VLOR2 := 0, solo se cumple si el avisado es 0."
+  },
+  {
+   "id": "TC-RN-216-B-1",
+   "regla": "RN-216-B",
+   "regla_catalogo": "R-G1-044",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :GLOBAL.VLDO = 'N' THEN IF TO_CHAR(:DVA_FCHA_MRA,'DD') = '01' THEN :VSN.DRV_FCHA_DSDE1 := :VSN.DRV_FCHA_DSDE2 ELSIF :VSN.DRV_FCHA_DSDE1 != :VSN.DRV_FCHA_DSDE2 THEN IF :VSN.DRV_FCHA_HSTA2 < :VSN.DRV_FCHA_DSDE1 THEN :VSN.DRV_FCHA_DSDE1 := :VSN.DRV_FCHA_DSDE2 ELSE :VSN.DRV_FCHA_HSTA1 := :VSN.DRV_FCHA_HSTA2; :VSN.DRV_FCHA_HSTA2 := NULL; :VSN.DRV_FCHA_DSDE2 := NULL",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Tras unificar períodos (PR_ENVIA_LIQUIDACION), y solo si GLOBAL.VLDO = 'N', se reubican las fechas: si la mora es día '01' DSDE1 := DSDE2; en otro caso, si DSDE1 difiere de DSDE2: si HSTA2 < DSDE1 entonces DSDE1 := DSDE2, si no HSTA1 := HSTA2. Luego DSDE2 y HSTA2 quedan NULL."
+  },
+  {
+   "id": "TC-RN-217-1",
+   "regla": "RN-217",
+   "regla_catalogo": "R-G1-045",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :VSN.DRV_DIAS1 = 30 AND :VSN.DRV_DIAS2 = 0 AND :VSN.DRV_FCHA_HSTA1 - :VSN.DRV_FCHA_DSDE1 > 30 THEN IF TO_CHAR(:DVA_FCHA_MRA,'DD') = '01' THEN :VSN.DRV_FCHA_HSTA1 := :VSN.DRV_FCHA_HSTA1 - 1",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Siniestros fraccionados (pruebas de pagos anticipados, GGM 04/02/2013): si DRV_DIAS1 = 30 y DRV_DIAS2 = 0 pero el rango real supera 30 días y la mora es día '01', se resta un día a DRV_FCHA_HSTA1."
+  },
+  {
+   "id": "TC-RN-218-A-1",
+   "regla": "RN-218-A",
+   "regla_catalogo": "R-G1-046",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :VSN.DRV_FCHA_DSDE1 IS NOT NULL AND :VSN.DRV_VLOR1 > 0 THEN IF :VSN.DRV_VLOR1 >= :VSN.DRV_VLOR_AVSDO THEN MENOR_VLOR := :VSN.DRV_VLOR_AVSDO ELSE MENOR_VLOR := :VSN.DRV_VLOR1",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Rama VLOR1 = VLOR2 (período único, VLOR1 > 0 y DSDE1 no nula): el valor base a liquidar es el menor entre DRV_VLOR1 y DRV_VLOR_AVSDO. En PR_CAMBIA_LIQUIDACION (donde DRV_VLOR1 := AVSDO x PRDOS), la misma regla se aplica con VLOR1 y VLOR_AVSDO."
+  },
+  {
+   "id": "TC-RN-218-B-1",
+   "regla": "RN-218-B",
+   "regla_catalogo": "R-G1-047",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :VSN.DRV_VLOR1 >= :VSN.DRV_VLOR_AVSDO THEN IF :VSN.DRV_VLOR1 != 0 AND :VSN.DRV_VLOR2 != 0 THEN MENOR_VLOR := :VSN.DRV_VLOR1 ELSE MENOR_VLOR := :VSN.DRV_VLOR_AVSDO; período 2: IF :VSN.DRV_VLOR1 < :VSN.DRV_VLOR2 THEN MENOR_VLOR := :VSN.DRV_VLOR2 ELSE MENOR_VLOR := :VSN.DRV_VLOR1",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Rama VLOR1 <> VLOR2 (fraccionados, Mantis 1982, GGM 11/11/2011): para el período 1, si VLOR1 >= AVSDO y ambos períodos son distintos de cero se toma VLOR1, y si alguno es cero se toma el avisado; si VLOR1 < AVSDO se toma VLOR1. Para el período 2, si VLOR2 >= AVSDO con ambos períodos no nulos se toma el mayor de los dos; con alguno en cero el avisado; si VLOR2 < AVSDO se toma VLOR2. Misma regla en PR_CAMBIA_LIQUIDACION, aunque ahí el período 2 con ambos distintos de cero toma VLOR1 (no el mayor)."
+  },
+  {
+   "id": "TC-RN-219-A-1",
+   "regla": "RN-219-A",
+   "regla_catalogo": "R-G1-048",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :TAP_TPO_TSA = 'M' THEN MENOR_VLOR := MENOR_VLOR/30; IF :DRV_FCHA_HSTA1 > :DVA_FCHA_DSCPCION THEN :DRV_FCHA_HSTA1 := :DVA_FCHA_DSCPCION",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Tarifa mensual (TAP_TPO_TSA = 'M'): el valor diario es MENOR_VLOR / 30 y la fecha hasta no puede exceder la fecha de desocupación (DVA_FCHA_DSCPCION). En PR_CAMBIA_LIQUIDACION, al recortar HSTA se recalculan los días con FU_RESTA_MES30; en los demás casos los días quedan en VSN_PRDOS x 30."
+  },
+  {
+   "id": "TC-RN-219-B-1",
+   "regla": "RN-219-B",
+   "regla_catalogo": "R-G1-049",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "ELSIF :TAP_TPO_TSA = 'U' THEN IF :VSN.DRV_VLOR1 >= :VSN.DRV_VLOR_AVSDO THEN MENOR_VLOR := :VSN.DRV_VLOR_AVSDO ELSE MENOR_VLOR := :VSN.DRV_VLOR1; :DRV_FCHA_HSTA1 := :DRV_FCHA_DSDE1",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Tarifa única (TAP_TPO_TSA = 'U'): DRV_FCHA_HSTA1 := DRV_FCHA_DSDE1 y el valor es el menor entre VLOR1 y avisado, sin dividir entre 30. En PR_ENVIA_LIQUIDACION esta rama no asigna DESDE (queda NULL al llamar a INSERTA_CONCEPTO_LIQUIDACION). En el período 2, la rama 'U' usa DRV_VLOR1 y DRV_FCHA_DSDE1/HSTA1 del período 1 en lugar de los del período 2. Si TAP_TPO_TSA no es 'M' ni 'U' no se calcula días ni desde."
+  },
+  {
+   "id": "TC-RN-220-A-1",
+   "regla": "RN-220-A",
+   "regla_catalogo": "R-G1-050",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :VSN_PRDOS = 2 THEN :DRV_DIAS1 := FU_RESTA_MES30(:DRV_FCHA_HSTA1,:DRV_FCHA_DSDE1,MENSAJE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE(MENSAJE,'E',FALSE); CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK); PRESENTACION; DESDE := :DRV_FCHA_DSDE1",
+   "esperado": {
+    "codigo": 1018,
+    "constante": "C_ERR_CALCULO_DIAS",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Días de liquidación con base de mes de 30 (FU_RESTA_MES30 hasta/desde). Si VSN_PRDOS = 2 se usa DSDE1 como desde. Un MENSAJE devuelto por FU_RESTA_MES30 se muestra con E y FALSE, y se ejecuta CLEAR_FORM(NO_COMMIT, FULL_ROLLBACK) y PRESENTACION sin abortar el trigger."
+  },
+  {
+   "id": "TC-RN-220-B-1",
+   "regla": "RN-220-B",
+   "regla_catalogo": "R-G1-051",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "ELSIF :GLOBAL.CAMBIO_FECHA = 'N' THEN IF :GLOBAL.RETIRO = 'S' THEN :DRV_DIAS1 := FU_RESTA_MES30(:DRV_FCHA_HSTA1,:DRV_FCHA_DSDE1,MENSAJE); DESDE := :DRV_FCHA_DSDE1",
+   "esperado": {
+    "codigo": 1018,
+    "constante": "C_ERR_CALCULO_DIAS",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Si no hubo cambio de fecha de mora (CAMBIO_FECHA = 'N') y la solicitud es retirada (RETIRO = 'S') los días se calculan desde DSDE1 con el mismo manejo de error de FU_RESTA_MES30 (clear form y rollback)."
+  },
+  {
+   "id": "TC-RN-220-C-1",
+   "regla": "RN-220-C",
+   "regla_catalogo": "R-G1-052",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :DRV_FCHA_HSTA1 < ADD_MONTHS(:DRV_FCHA_DSDE1,1) AND :SNA_DSCRPCION_ESTDO != 'A' THEN DESDE := ADD_MONTHS(:DRV_FCHA_DSDE1,1) ELSE DESDE := :DRV_FCHA_DSDE1; :DRV_DIAS1 := FU_RESTA_MES30(:DRV_FCHA_HSTA1,DESDE,MENSAJE)",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Si no hubo cambio de fecha de mora y no es retiro, el desde se adelanta un mes cuando HSTA1 es anterior a DSDE1 + 1 mes y el aviso no es con aumento ('A'); en otro caso desde = DSDE1. En esta ruta el MENSAJE de FU_RESTA_MES30 no se evalúa. Con CAMBIO_FECHA distinto de 'N', los días se calculan desde DSDE1 sin evaluar MENSAJE."
+  },
+  {
+   "id": "TC-RN-224-1",
+   "regla": "RN-224",
+   "regla_catalogo": "R-G1-056",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF TO_CHAR(:DRV_FCHA_HSTA1,'MM') = '02' AND F_ESBISIESTO(:DRV_FCHA_HSTA1) = 'S' THEN IF TO_CHAR(:DVA_FCHA_MRA,'DD') IN ('29') THEN :DRV_FCHA_HSTA1 := :DRV_FCHA_HSTA1 + 1 ELSIF TO_CHAR(:DVA_FCHA_MRA,'DD') = '30' THEN :DRV_DIAS1 := :DRV_DIAS1 + 1; período 2: ... = '29' THEN :DRV_DIAS2 := :DRV_DIAS2 - 1",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Año bisiesto (Mantis 42975, GGM 26/02/2015 y 26/02/2016), solo en PR_ENVIA_LIQUIDACION. Período 1: si HSTA1 cae en febrero bisiesto y la mora es día 29 se suma un día a DRV_FCHA_HSTA1; si es día 30 se suma un día a DRV_DIAS1. Período 2: si HSTA2 cae en febrero bisiesto y la mora es día 29 se resta un día a DRV_DIAS2."
+  },
+  {
+   "id": "TC-RN-225-1",
+   "regla": "RN-225",
+   "regla_catalogo": "R-G1-057",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "INSERTA_CONCEPTO_LIQUIDACION(:SNA_NMRO_ITEM,:SNA_PRDO,:SNA_NMRO_SNSTRO,DESDE,:DRV_FCHA_HSTA1,TPO_LQDCION,:PARAMETER.P_CODIGO_USUARIO,:DRV_DIAS1,:DVA_FCHA_MRA,:SNA_RAM_CDGO,:AMS_CDGO_AMPRO,:VSN_CNCPTO_VLOR,MENOR_VLOR,MENOR_VLOR,'G',:SNA_FCHA_PGO,MENSAJE); IF MENSAJE IS NOT NULL THEN MOSTRAR_MENSAJE('No se Realizo la Liquidacion ','E',TRUE)",
+   "esperado": {
+    "codigo": 1017,
+    "constante": "C_ERR_LIQUIDACION_NO_REALIZADA",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "LQDCNES",
+    "LQDCNES_DTLLE",
+    "VLRES_LQDCION"
+   ],
+   "prioridad": "alta",
+   "descripcion": "Con valor neto positivo, la liquidación se registra con INSERTA_CONCEPTO_LIQUIDACION (solicitud, período, siniestro, desde, hasta, tipo '04', usuario, días, mora, ramo, amparo, concepto, MENOR_VLOR, MENOR_VLOR, origen 'G', fecha de pago del aviso). Un MENSAJE no nulo aborta (raise TRUE). En el período 2 de PR_ENVIA_LIQUIDACION el insert va en un bloque cuyo WHEN OTHERS muestra SQLERRM con E y raise TRUE."
+  },
+  {
+   "id": "TC-RN-227-A-1",
+   "regla": "RN-227-A",
+   "regla_catalogo": "R-G1-063",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "DELETE VLRES_LQDCION WHERE VLQ_NMRO_SLCTUD = :SNA.SNA_NMRO_ITEM AND VLQ_PRDO = :SNA_PRDO AND VLQ_RAM_CDGO = :SNA.SNA_RAM_CDGO AND VLQ_CDGO_AMPRO = :AMS.AMS_CDGO_AMPRO AND VLQ_CNCPTO_VLOR = :VSN.VSN_CNCPTO_VLOR AND EXISTS (SELECT * FROM LQDCNES_DTLLE WHERE LQT_NMRO_SLCTUD = VLQ_NMRO_SLCTUD AND LQT_TPO_LQDCION = VLQ_TPO_LQDCION AND LQT_PRDO = VLQ_PRDO AND LQT_SERIE = VLQ_SERIE AND LQT_NMRO_SNSTRO = :SNA.SNA_NMRO_SNSTRO AND LQT_ESTDO_LQDCION = '01')",
+   "esperado": {
+    "codigo": 1019,
+    "constante": "C_ERR_BORRAR_LIQUIDACION",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "VLRES_LQDCION",
+    "LQDCNES_DTLLE"
+   ],
+   "prioridad": "alta",
+   "descripcion": "PR_CAMBIA_LIQUIDACION borra primero los valores de liquidación pendientes del concepto y período: filas de VLRES_LQDCION de la solicitud, período, ramo, amparo y concepto que tengan detalle en LQDCNES_DTLLE del siniestro con estado '01' (el filtro por tipo '04' está comentado). Un error aborta con raise TRUE (Mantis 5973 y 6400, 12/04/2012)."
+  },
+  {
+   "id": "TC-RN-227-B-1",
+   "regla": "RN-227-B",
+   "regla_catalogo": "R-G1-064",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "DELETE LQDCNES_DTLLE WHERE LQT_NMRO_SLCTUD = :SNA.SNA_NMRO_ITEM AND LQT_PRDO = :SNA_PRDO AND LQT_NMRO_SNSTRO = :SNA.SNA_NMRO_SNSTRO; EXCEPTION WHEN OTHERS THEN NULL",
+   "esperado": {
+    "codigo": 1022,
+    "constante": "C_ERR_BORRAR_DETALLE_LIQUIDACION",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "LQDCNES_DTLLE"
+   ],
+   "prioridad": "alta",
+   "descripcion": "PR_CAMBIA_LIQUIDACION borra los detalles de liquidación del siniestro y período. Contrario a lo que dice el catálogo ('pendientes'), el código no filtra por estado '01' ni por tipo (ambos comentados): puede borrar detalles ya pagados. Los errores se ignoran (WHEN OTHERS THEN NULL, mensaje comentado). Gana el código."
+  },
+  {
+   "id": "TC-RN-227-C-1",
+   "regla": "RN-227-C",
+   "regla_catalogo": "R-G1-065",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "DELETE LQDCNES WHERE LQD_NMRO_SLCTUD = :SNA.SNA_NMRO_ITEM AND LQD_TPO_LQDCION = '04' AND LQD_PRDO = :SNA_PRDO; EXCEPTION WHEN OTHERS THEN NULL",
+   "esperado": {
+    "codigo": 1022,
+    "constante": "C_ERR_BORRAR_DETALLE_LIQUIDACION",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "LQDCNES"
+   ],
+   "prioridad": "alta",
+   "descripcion": "PR_CAMBIA_LIQUIDACION borra la cabecera de liquidación tipo '04' de la solicitud y período, sin filtrar por estado. Los errores se ignoran."
+  },
+  {
+   "id": "TC-RN-227-D-1",
+   "regla": "RN-227-D",
+   "regla_catalogo": "R-G1-066",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION"
+   ],
+   "precondicion": ":VSN.DRV_VLOR1 := :VSN.DRV_VLOR_AVSDO*:VSN_PRDOS; :VSN.DRV_VLOR2 := 0; :VSN.DRV_DIAS1 := :VSN_PRDOS*30",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Después de borrar, PR_CAMBIA_LIQUIDACION fuerza el período 1 al total del avisado: DRV_VLOR1 := DRV_VLOR_AVSDO x VSN_PRDOS, DRV_VLOR2 := 0 y DRV_DIAS1 := VSN_PRDOS x 30; descarta lo calculado por el usuario o por la carga automática."
+  },
+  {
+   "id": "TC-RN-229-B-1",
+   "regla": "RN-229-B",
+   "regla_catalogo": "R-G1-070",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO"
+   ],
+   "precondicion": "DELETE VLRES_SNSTROS WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND VSN_CNCPTO_VLOR = :VPR_VLOR_BSE AND VSN_CDGO_AMPRO = :VSN_CDGO_AMPRO AND VSN_RAM_CDGO = :VSN_RAM_CDGO AND VSN_LQDCION = '02'",
+   "esperado": {
+    "codigo": 3002,
+    "constante": "C_ERR_BORRAR_VALOR_BASE",
+    "categoria": "INTERNO",
+    "http": 500
+   },
+   "efecto_en_bd": [
+    "VLRES_SNSTROS"
+   ],
+   "prioridad": "alta",
+   "descripcion": "PR_BORRA_VALOR elimina el concepto base de recuperación del siniestro (VSN_LQDCION = '02', G.G.M. 23/02/2011). No tiene manejo de excepciones: cualquier error propaga ORA-xxxx al trigger POST-DELETE de VSN."
+  },
+  {
+   "id": "TC-RN-229-C-1",
+   "regla": "RN-229-C",
+   "regla_catalogo": "R-G1-071",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "DELETE FROM VLRES_LQDCION WHERE VLQ_NMRO_SLCTUD = :SNA_NMRO_ITEM AND VLQ_PRDO = :SNA_PRDO AND VLQ_RAM_CDGO = :VSN_RAM_CDGO AND VLQ_CDGO_AMPRO = :VSN_CDGO_AMPRO AND VLQ_CNCPTO_VLOR = :VSN_CNCPTO_VLOR AND EXISTS (SELECT * FROM LQDCNES_DTLLE WHERE LQT_NMRO_SLCTUD = VLQ_NMRO_SLCTUD AND LQT_TPO_LQDCION = VLQ_TPO_LQDCION AND LQT_PRDO = VLQ_PRDO AND LQT_SERIE = VLQ_SERIE AND LQT_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND LQT_ESTDO_LQDCION = '01')",
+   "esperado": {
+    "codigo": 1019,
+    "constante": "C_ERR_BORRAR_LIQUIDACION",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "VLRES_LQDCION",
+    "LQDCNES_DTLLE"
+   ],
+   "prioridad": "alta",
+   "descripcion": "PR_BORRA_VALOR borra las filas de VLRES_LQDCION del concepto con detalle de liquidación del siniestro en estado '01' (pendiente). El filtro por tipo '04' se quitó para borrar todos los tipos (G.G.M. 23/02/2011)."
+  },
+  {
+   "id": "TC-RN-229-D-1",
+   "regla": "RN-229-D",
+   "regla_catalogo": "R-G1-072",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO"
+   ],
+   "precondicion": "DELETE AMNTOS_SNSTROS WHERE AMN_NMRO_SNSTRO = SINIESTRO AND AMN_RAM_CDGO = RAMO AND AMN_SLCTUD = SOLICITUD AND AMN_CNCPTO = CONCEPTO",
+   "esperado": {
+    "codigo": 1020,
+    "constante": "C_ERR_BORRAR_AUMENTOS",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "AMNTOS_SNSTROS"
+   ],
+   "prioridad": "alta",
+   "descripcion": "FU_BORRA_AMNTOS borra los aumentos del concepto para ramo, siniestro y solicitud. Un error aborta con raise TRUE."
+  },
+  {
+   "id": "TC-RN-229-E-1",
+   "regla": "RN-229-E",
+   "regla_catalogo": "R-G1-073",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "DELETE VLRES_LQDCION WHERE VLQ_NMRO_SLCTUD = SOLICITUD AND VLQ_PRDO = :SNA_PRDO AND VLQ_RAM_CDGO = RAMO AND VLQ_CDGO_AMPRO = AMPARO AND VLQ_CNCPTO_VLOR = CONCEPTO AND EXISTS (SELECT * FROM LQDCNES_DTLLE WHERE ... AND LQT_NMRO_SNSTRO = SINIESTRO AND LQT_ESTDO_LQDCION = '01')",
+   "esperado": {
+    "codigo": 1019,
+    "constante": "C_ERR_BORRAR_LIQUIDACION",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "VLRES_LQDCION",
+    "LQDCNES_DTLLE"
+   ],
+   "prioridad": "alta",
+   "descripcion": "FU_BORRA_LIQ borra los valores de liquidación del concepto (VLRES_LQDCION) que tengan detalle pendiente ('01') del siniestro; un error aborta con raise TRUE. El filtro por tipo '04' está comentado."
+  },
+  {
+   "id": "TC-RN-229-F-1",
+   "regla": "RN-229-F",
+   "regla_catalogo": "R-G1-074",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO"
+   ],
+   "precondicion": "DELETE LQDCNES_DTLLE WHERE LQT_NMRO_SLCTUD = SOLICITUD AND LQT_TPO_LQDCION = '04' AND LQT_PRDO = :SNA_PRDO AND LQT_NMRO_SNSTRO = SINIESTRO AND LQT_RAM_CDGO = RAMO; DELETE LQDCNES WHERE LQD_NMRO_SLCTUD = SOLICITUD AND LQD_TPO_LQDCION = '04' AND LQD_PRDO = :SNA_PRDO; EXCEPTION WHEN OTHERS THEN NULL",
+   "esperado": {
+    "codigo": 1022,
+    "constante": "C_ERR_BORRAR_DETALLE_LIQUIDACION",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [
+    "LQDCNES_DTLLE",
+    "LQDCNES"
+   ],
+   "prioridad": "alta",
+   "descripcion": "FU_BORRA_LIQ borra los detalles (LQDCNES_DTLLE tipo '04', período, siniestro, ramo) sin filtrar por estado, a diferencia de VLRES_LQDCION: puede borrar detalles ya pagados del período. Luego borra la cabecera LQDCNES tipo '04' del período. Los errores de ambos DELETE se ignoran. Los nombres FU_* son procedimientos y no retornan valor."
+  },
+  {
+   "id": "TC-RN-NEW-03-1",
+   "regla": "RN-NEW-03",
+   "regla_catalogo": "R-G1-010",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": ":VSN.VSN_VLOR_AVSDO := :VSN.DRV_VLOR_AVSDO * :VSN_PRDOS; AMS_VLOR_AVSDO, SNA_VLOR_AVSDO, DVA.SUM_SNA_VLOR_AVSDO := NVL(acum,0) - NVL(:AMS.SVE_VSN_VLOR_AVSDO,0) + NVL(:VSN.VSN_VLOR_AVSDO,0)",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Recalcula el valor avisado total del concepto y los acumulados de avisado del amparo, el siniestro y la deuda restando el valor previo (SVE) y sumando el nuevo."
+  },
+  {
+   "id": "TC-RN-NEW-04-1",
+   "regla": "RN-NEW-04",
+   "regla_catalogo": "R-G1-011",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN recalcula AMS_VLOR_CNSTTDO, SNA_VLOR_CNSTTDO, SUM_SNA_VLOR_CNSTTDO",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Si el aviso es con aumento entre meses (SNA_DSCRPCION_ESTDO = 'A') también se recalculan los acumulados de constituido (AMS, SNA, DVA). El documento solo muestra el comentario del cálculo; el detalle exacto no está transcrito."
+  },
+  {
+   "id": "TC-RN-NEW-05-1",
+   "regla": "RN-NEW-05",
+   "regla_catalogo": "R-G1-012",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION"
+   ],
+   "precondicion": ":SYSTEM.RECORD_STATUS = 'CHANGED' AND :ANT_VLOR_AVSDO != :DRV_VLOR_AVSDO -> SELECT RVI_FCHA_DSDE_ACTUAL INTO :DRV_FCHA_DSDE1 FROM RSGOS_VGNTES WHERE RVI_NMRO_ITEM = :SNA_NMRO_ITEM AND RVI_NMRO_PLZA = :SNA_NMRO_PLZA AND RVI_CLSE_PLZA = :SNA_CLSE_PLZA AND RVI_RAM_CDGO = :SNA_RAM_CDGO; IF :DRV_FCHA_DSDE1 < :DVA_FCHA_MRA THEN :DRV_FCHA_DSDE1 := :DVA_FCHA_MRA; :DRV_FCHA_HSTA1 := ADD_MONTHS(:DRV_FCHA_DSDE1,:VSN_PRDOS)-1",
+   "esperado": {
+    "codigo": 1102,
+    "constante": "C_NTF_RIESGO_NO_VIGENTE",
+    "categoria": "NOTIFICACION",
+    "http": 200
+   },
+   "efecto_en_bd": [
+    "RSGOS_VGNTES"
+   ],
+   "prioridad": "alta",
+   "descripcion": "Si el registro está CHANGED y cambió el valor avisado, la fecha desde del primer mes se toma de la fecha de inicio vigente del riesgo (RSGOS_VGNTES.RVI_FCHA_DSDE_ACTUAL); si no existe vigente se informa error con FALSE. Si queda anterior a la mora, se usa la mora. La fecha hasta es DSDE1 + VSN_PRDOS meses - 1 día."
+  },
+  {
+   "id": "TC-RN-NEW-07-1",
+   "regla": "RN-NEW-07",
+   "regla_catalogo": "R-G1-015",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "V_PERIODO := PKG_SINIESTROS.FUN_CONSULTA_PERIODO(:DVA_NMRO_PLZA,:DVA_CLSE_PLZA,:DVA_RAM_CDGO); EXCEPTION WHEN OTHERS",
+   "esperado": {
+    "codigo": 2001,
+    "constante": "C_ERR_PERIODO_NO_DISPONIBLE",
+    "categoria": "DEPENDENCIA",
+    "http": 503
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Antes de proponer el aumento se consulta el período con PKG_SINIESTROS.FUN_CONSULTA_PERIODO; cualquier excepción aborta con el mensaje de error (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-NEW-08-1",
+   "regla": "RN-NEW-08",
+   "regla_catalogo": "R-G1-018",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "PKG_OPERACION.PRC_VALIDA_MANUAL('N', :GLOBAL.NOVEDAD_AUMENTO, :DVA_NMRO_SLCTUD, :DVA_NMRO_PLZA, :DVA_CLSE_PLZA, :DVA_RAM_CDGO, :AMS.AMS_CDGO_AMPRO, FECHA_AUMENTO, CERTIFICADO, :VSN_CNCPTO_VLOR, :DRV_VLOR_AVSDO, :PARAMETER.P_CODIGO_COMPAÑIA, :PARAMETER.P_CODIGO_SUCURSAL, :AMS.TPO_AMPRO, RECHAZO, MENSAJE, :PARAMETER.P_CODIGO_MODULO, :PARAMETER.P_CODIGO_USUARIO, V_MENSAJE, 0, 'N', ..., 'S', NULL, NULL)",
+   "esperado": {
+    "codigo": 2003,
+    "constante": "C_ERR_VALIDA_MANUAL_NO_DISPONIBLE",
+    "categoria": "DEPENDENCIA",
+    "http": 503
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Valida el aumento en Operación con PKG_OPERACION.PRC_VALIDA_MANUAL (28 parámetros posicionales: 'N', novedad, solicitud, póliza, clase, ramo, amparo, fecha de aumento, certificado OUT, concepto, valor avisado, compañía, sucursal, tipo de amparo, rechazo OUT, mensaje OUT, módulo, usuario, mensaje2 OUT, 0, 'N', destino de la solicitud (FUN_DESTINO_SOLICITUD), división de dirección (FUN_DIVISION_DIRECCION), 'S', NULL, NULL). El significado de los literales no es visible en el .fmt. La novedad es GLOBAL.NOVEDAD_AUMENTO = '04'."
+  },
+  {
+   "id": "TC-RN-NEW-11-1",
+   "regla": "RN-NEW-11",
+   "regla_catalogo": "R-G1-027",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "PROCEDURE PR_CAMBIO_SEGURO(MENSAJE1 OUT VARCHAR2): MENSAJE1 sin asignación; el llamador usa PR_CAMBIO_SEGURO(MENSAJE) con su propia variable local",
+   "esperado": {
+    "codigo": 1008,
+    "constante": "C_ERR_AUMENTO_RECHAZADO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "CORRECCIÓN: en la forma el parámetro OUT MENSAJE1 de PR_CAMBIO_SEGURO nunca se asignaba, así que el llamador (DRV_VLOR_AVSDO) recibía siempre NULL e igualaba constituido y asegurado al avisado incluso cuando el cambio de seguro había sido rechazado con tipo 'E'. En este paquete el cambio de seguro devuelve su resultado al llamador."
+  },
+  {
+   "id": "TC-RN-NEW-12-1",
+   "regla": "RN-NEW-12",
+   "regla_catalogo": "R-G1-028",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_CAMBIAR_SEGURO",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "FCHA_PGO := PKG_SINIESTROS.FUN_FCHA_PAGO(:SNA_NMRO_PLZA,:SNA_CLSE_PLZA,:SNA_RAM_CDGO,PRDO); EXCEPTION WHEN OTHERS; IF FCHA_PGO IS NULL",
+   "esperado": {
+    "codigo": 1021,
+    "constante": "C_ERR_FECHA_PAGO_NO_ENCONTRADA",
+    "categoria": "NO_ENCONTRADO",
+    "http": 404
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Corrección de liquidaciones: la fecha de pago se obtiene con PKG_SINIESTROS.FUN_FCHA_PAGO (póliza, clase y ramo del aviso, PRDO OUT); una excepción o una fecha nula abortan (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-NEW-12-2",
+   "regla": "RN-NEW-12",
+   "regla_catalogo": "R-G1-028",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_CAMBIAR_SEGURO",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "FCHA_PGO := PKG_SINIESTROS.FUN_FCHA_PAGO(:SNA_NMRO_PLZA,:SNA_CLSE_PLZA,:SNA_RAM_CDGO,PRDO); EXCEPTION WHEN OTHERS; IF FCHA_PGO IS NULL",
+   "esperado": {
+    "codigo": 2002,
+    "constante": "C_ERR_FECHA_PAGO_NO_DISPONIBLE",
+    "categoria": "DEPENDENCIA",
+    "http": 503
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Corrección de liquidaciones: la fecha de pago se obtiene con PKG_SINIESTROS.FUN_FCHA_PAGO (póliza, clase y ramo del aviso, PRDO OUT); una excepción o una fecha nula abortan (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-NEW-15-1",
+   "regla": "RN-NEW-15",
+   "regla_catalogo": "R-G1-037",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "SELECT RVL_VLOR INTO :VSN.DRV_ASGRDO FROM RSGOS_VGNTES_AVLOR WHERE RVL_CDGO_AMPRO = :AMS.AMS_CDGO_AMPRO AND RVL_NMRO_ITEM = :SNA.SNA_NMRO_ITEM AND RVL_NMRO_PLZA = :DVA_NMRO_PLZA AND RVL_CLSE_PLZA = :SNA.SNA_CLSE_PLZA AND RVL_RAM_CDGO = :SNA.SNA_RAM_CDGO AND RVL_CNCPTO_VLOR = :VSN.VSN_CNCPTO_VLOR; EXCEPTION WHEN NO_DATA_FOUND THEN :VSN.DRV_ASGRDO := 0",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [
+    "RSGOS_VGNTES_AVLOR"
+   ],
+   "prioridad": "alta",
+   "descripcion": "El valor asegurado vigente (DRV_ASGRDO) de un concepto digitado se toma de RSGOS_VGNTES_AVLOR por amparo, ítem, póliza, clase, ramo y concepto; si no hay fila vale 0. La unidad se invoca desde triggers de VSN fuera de F13."
+  },
+  {
+   "id": "TC-RN-NEW-17-1",
+   "regla": "RN-NEW-17",
+   "regla_catalogo": "R-G1-039",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "UPDATE VLRES_SNSTROS SET VSN_VLOR_AVSDO, VSN_VLOR_CNSTTDO WHERE <clave: VSN_NMRO_SNSTRO, VSN_RAM_CDGO, VSN_CDGO_AMPRO, VSN_CNCPTO_VLOR>; PRE-UPDATE: IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN :VSN.VSN_VLOR_CNSTTDO := :VSN.DRV_VLOR_AVSDO * :VSN.VSN_PRDOS; :VSN.VSN_VLOR_AVSDO := :VSN.DRV_VLOR_AVSDO * :VSN.VSN_PRDOS; IF :VPR_TPO_VLOR = 'R' THEN :VSN_VLOR_CNSTTDO := :VSN_VLOR_AVSDO / :VSN_PRDOS",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [
+    "VLRES_SNSTROS"
+   ],
+   "prioridad": "alta",
+   "descripcion": "Commit implícito del bloque VSN (tabla base VLRES_SNSTROS, permisos SEL INS UPD DEL): al guardar un concepto modificado, el bloque actualiza sus columnas de valor. En F13 se afectan VSN_VLOR_AVSDO y VSN_VLOR_CNSTTDO (recalculados por DRV_VLOR_AVSDO). En PRE-UPDATE, con aviso con aumento ('A'), ambos se fuerzan a DRV_VLOR_AVSDO x VSN_PRDOS; si el concepto es recuperación (R), VSN_VLOR_CNSTTDO := VSN_VLOR_AVSDO / VSN_PRDOS."
+  },
+  {
+   "id": "TC-RN-NEW-18-1",
+   "regla": "RN-NEW-18",
+   "regla_catalogo": "R-G1-040",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION"
+   ],
+   "precondicion": ":AMS.SVE_VSN_VLOR_AVSDO != :VSN.VSN_VLOR_AVSDO AND :VSN.VSN_CNCPTO_VLOR IN ('01','02') -> IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN PR_CAMBIA_LIQUIDACION ELSE PR_ENVIA_LIQUIDACION; EXCEPTION WHEN OTHERS",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Al actualizar un concepto cuyo valor avisado cambió respecto al previo del amparo, y el concepto es '01' o '02', se genera la liquidación: PR_CAMBIA_LIQUIDACION si el aviso es con aumento (SNA_DSCRPCION_ESTDO = 'A') y PR_ENVIA_LIQUIDACION en otro caso. Cualquier excepción se informa con tipo E y raise TRUE."
+  },
+  {
+   "id": "TC-RN-NEW-19-1",
+   "regla": "RN-NEW-19",
+   "regla_catalogo": "R-G1-041",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :VSN.VSN_CNCPTO_VLOR IN ('01','02') THEN PR_ENVIA_LIQUIDACION",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Al insertar un concepto '01' o '02' se genera la liquidación con PR_ENVIA_LIQUIDACION (en el alta no se evalúa SNA_DSCRPCION_ESTDO)."
+  },
+  {
+   "id": "TC-RN-NEW-20-1",
+   "regla": "RN-NEW-20",
+   "regla_catalogo": "R-G1-058",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :VSN.DRV_FCHA_DSDE2 IS NULL AND TO_CHAR(:DVA_FCHA_MRA,'DD') <> '01' AND :GLOBAL.RETIRO = 'S' THEN :VSN.DRV_FCHA_DSDE2 := :DVA_FCHA_MRA; :VSN.DRV_FCHA_HSTA2 := FECHA_RETIRO_SEG(:DVA_NMRO_SLCTUD,:DVA_NMRO_PLZA,:DVA_CLSE_PLZA,:DVA_RAM_CDGO,'01') - 1",
+   "esperado": {
+    "codigo": 1014,
+    "constante": "C_ERR_FECHA_RETIRO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "alta",
+   "descripcion": "Solo para solicitudes retiradas y fraccionadas (marca 'RE OJO DAP'): si no hay período 2 (DSDE2 nula), la mora no es día '01' y RETIRO = 'S', el período 2 empieza en la mora y termina un día antes de la fecha de retiro del seguro (FECHA_RETIRO_SEG con ramo, solicitud, póliza, clase y '01'); un error aborta con el mensaje (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-094-1",
+   "regla": "RN-094",
+   "regla_catalogo": "R-G1-002",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_VALIDAR_EDICION_CONCEPTO"
+   ],
+   "precondicion": ":VPR_TPO_VLOR = 'S' AND :SYSTEM.RECORD_STATUS IN ('QUERY') AND :ANT_VLOR_AVSDO != :DRV_VLOR_AVSDO AND :ANT_VLOR_AVSDO IS NOT NULL -> :DRV_VLOR_AVSDO := :ANT_VLOR_AVSDO",
+   "esperado": {
+    "codigo": 1004,
+    "constante": "C_ERR_CAMBIO_VLOR_SINIESTRO",
+    "categoria": "CONFLICTO",
+    "http": 409
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "Un concepto de siniestro (S) en un registro consultado no se puede modificar: se restaura el valor anterior y se aborta (raise TRUE). El cambio debe hacerse por aumento de valor asegurado."
+  },
+  {
+   "id": "TC-RN-097-1",
+   "regla": "RN-097",
+   "regla_catalogo": "R-G1-008",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "ELSE de IF :DRV_VLOR_AVSDO < :DRV_ASGRDO",
+   "esperado": {
+    "codigo": 1101,
+    "constante": "C_NTF_VALOR_MAYOR_ASEGURADO",
+    "categoria": "NOTIFICACION",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "Si el valor avisado es mayor o igual al asegurado solo se informa (tipo I, sin abortar)."
+  },
+  {
+   "id": "TC-RN-098-1",
+   "regla": "RN-098",
+   "regla_catalogo": "R-G1-009",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": ":DRV_VLOR_AVSDO > :DRV_VLOR_CNSTTDO AND :VPR_VLOR_BSE IS NULL AND :VPR_TPO_VLOR = 'S'",
+   "esperado": {
+    "codigo": 1006,
+    "constante": "C_ERR_SIN_CONCEPTO_RECUPERACION",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "En la rama de avisado >= asegurado, si el avisado supera el constituido y el concepto es de siniestro (S) sin concepto de recuperación mensual base (VPR_VLOR_BSE), se rechaza (raise TRUE). Incluye la descripción del concepto (:DSP_DSCRPCION)."
+  },
+  {
+   "id": "TC-RN-099-1",
+   "regla": "RN-099",
+   "regla_catalogo": "R-G1-014",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": ":VSN_CNCPTO_VLOR IS NOT NULL AND :VPR_TPO_VLOR = 'R' AND NVL(:DRV_VLOR_AVSDO,0) = 0",
+   "esperado": {
+    "codigo": 1003,
+    "constante": "C_ERR_RECUPERACION_EN_CERO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "Una recuperación (R) no puede ingresarse con valor avisado en cero. La misma validación existe en VERIFICAR_SIN_ANTERIOR (fuera del alcance de esta llamada)."
+  },
+  {
+   "id": "TC-RN-205-1",
+   "regla": "RN-205",
+   "regla_catalogo": "R-G1-017",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF :VSN.DRV_VLOR_AVSDO = 0",
+   "esperado": {
+    "codigo": 1007,
+    "constante": "C_ERR_AVISADO_CERO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "El valor avisado no puede ser cero para solicitar el aumento al seguro (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-207-1",
+   "regla": "RN-207",
+   "regla_catalogo": "R-G1-020",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF RECHAZO IS NOT NULL THEN SELECT RCN_TPO_CDGO, RCN_DSCRPCION INTO TIPO, DESCRIPCION FROM RCHZOS_NVDDES WHERE RCN_CDGO = RECHAZO AND RCN_RAM_CDGO = :SNA_RAM_CDGO; EXCEPTION WHEN NO_DATA_FOUND",
+   "esperado": {
+    "codigo": 3001,
+    "constante": "C_ERR_RECHAZO_NO_CATALOGADO",
+    "categoria": "INTERNO",
+    "http": 500
+   },
+   "efecto_en_bd": [
+    "RCHZOS_NVDDES"
+   ],
+   "prioridad": "media",
+   "descripcion": "Si PRC_VALIDA_MANUAL devuelve un código de rechazo, este debe existir en RCHZOS_NVDDES para el ramo del aviso; si no existe se aborta (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-208-A-1",
+   "regla": "RN-208-A",
+   "regla_catalogo": "R-G1-021",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF TIPO = 'E' THEN MOSTRAR_MENSAJE(...,'E',FALSE); MENSAJE := 'ERROR'",
+   "esperado": {
+    "codigo": 1008,
+    "constante": "C_ERR_AUMENTO_RECHAZADO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "Un rechazo de tipo 'E' impide el aumento: se muestra el error con FALSE (no aborta el trigger) y se marca MENSAJE := 'ERROR'; PR_CAMBIO_SEGURO termina sin llamar a PRC_NOVEDADES. Como MENSAJE queda no nulo, DRV_VLOR_AVSDO no iguala constituido y asegurado."
+  },
+  {
+   "id": "TC-RN-213-1",
+   "regla": "RN-213",
+   "regla_catalogo": "R-G1-031",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF P_LQDCNES_DTLLE.LQT_FCHA_DSDE < P_LQDCNES_DTLLE.LQT_FCHA_MRA",
+   "esperado": {
+    "codigo": 1011,
+    "constante": "C_ERR_FECHA_DESDE_MENOR_MORA",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "Al corregir liquidaciones, la fecha desde de la liquidación no puede ser menor que la fecha de mora (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-222-1",
+   "regla": "RN-222",
+   "regla_catalogo": "R-G1-054",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF MENOR_VLOR > 0 THEN ... ELSE MOSTRAR_MENSAJE('El valor de la reclamación es menor que el valor del deducible mínimo, por tanto no se generará liquidación para este siniestro','E',TRUE)",
+   "esperado": {
+    "codigo": 1015,
+    "constante": "C_ERR_VALOR_LIQUIDAR_NO_POSITIVO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "En PR_ENVIA_LIQUIDACION no se liquida si el valor a liquidar (MENOR_VLOR, sin deducible) es menor o igual a cero y se rechaza con el mensaje. En PR_CAMBIA_LIQUIDACION no existe ese rechazo: si el valor es <= 0 simplemente no se genera liquidación ni mensaje."
+  },
+  {
+   "id": "TC-RN-223-1",
+   "regla": "RN-223",
+   "regla_catalogo": "R-G1-055",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :DRV_DIAS1 > 60 THEN",
+   "esperado": {
+    "codigo": 1016,
+    "constante": "C_ERR_MAXIMO_DIAS_LIQUIDACION",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "No se pueden liquidar más de 60 días en una sola liquidación (raise TRUE). La comparación usa DRV_DIAS1 también en los bloques del período 2 (no DRV_DIAS2). PR_CAMBIA_LIQUIDACION no tiene esta validación."
+  },
+  {
+   "id": "TC-RN-228-A-1",
+   "regla": "RN-228-A",
+   "regla_catalogo": "R-G1-060",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF :DRV_FCHA_DSDE1 < :DVA_FCHA_MRA THEN",
+   "esperado": {
+    "codigo": 1011,
+    "constante": "C_ERR_FECHA_DESDE_MENOR_MORA",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "En PR_CAMBIA_LIQUIDACION, con valor neto positivo y antes de insertar la liquidación del período 1, la fecha desde no puede ser menor a la fecha de mora (G.G.M. 17/08/2011, solicitud 4878494: se cambió la mora sin dar Enter y la liquidación quedó pagando julio y agosto). La misma validación en PR_ENVIA_LIQUIDACION está comentada."
+  },
+  {
+   "id": "TC-RN-228-B-1",
+   "regla": "RN-228-B",
+   "regla_catalogo": "R-G1-061",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF :DRV_FCHA_DSDE2 < :DVA_FCHA_MRA THEN",
+   "esperado": {
+    "codigo": 1011,
+    "constante": "C_ERR_FECHA_DESDE_MENOR_MORA",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "Igual que la regla del período 1, para el período 2 en PR_CAMBIA_LIQUIDACION: la fecha desde del período 2 no puede ser menor a la fecha de mora (raise TRUE)."
+  },
+  {
+   "id": "TC-RN-NEW-06-1",
+   "regla": "RN-NEW-06",
+   "regla_catalogo": "R-G1-013",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_VALIDAR_EDICION_CONCEPTO"
+   ],
+   "precondicion": "concepto ya registrado (existe en VLRES_SNSTROS) AND DRV_VLOR_AVSDO distinto del valor guardado => rechazo",
+   "esperado": {
+    "codigo": 1005,
+    "constante": "C_ERR_EDICION_CONCEPTO_REGISTRADO",
+    "categoria": "CONFLICTO",
+    "http": 409
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "Modificar el valor avisado (DRV_VLOR_AVSDO) de un concepto ya registrado no está permitido. En la forma, cuando se edita el avisado de un registro guardado (RECORD_STATUS = 'CHANGED' y ANT_VLOR_AVSDO distinto), el trigger recalcula las fechas y muestra el mensaje de depuración 'cambio la fecha hasta' con tipo E y raise TRUE (H-02), que levanta FORM_TRIGGER_FAILURE: el usuario no puede salir del campo y el cambio no se guarda. Para los conceptos de siniestro (S) el cambio ya se rechaza antes (R-G1-002) y los ítems no son editables (R-G4-031)."
+  },
+  {
+   "id": "TC-RN-NEW-10-1",
+   "regla": "RN-NEW-10",
+   "regla_catalogo": "R-G1-024",
+   "tipo_caso": "negativo",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "ELSE (TIPO <> 'E'): MENSAJE := NULL; PRC_NOVEDADES(... MENSAJE ...); sin IF MENSAJE IS NOT NULL posterior",
+   "esperado": {
+    "codigo": 1009,
+    "constante": "C_ERR_NOVEDAD_AUMENTO",
+    "categoria": "VALIDACION",
+    "http": 422
+   },
+   "efecto_en_bd": [],
+   "prioridad": "media",
+   "descripcion": "En la rama de rechazo no bloqueante, MENSAJE se asigna a NULL antes de PRC_NOVEDADES y su resultado no se evalúa después: un error devuelto por PRC_NOVEDADES no se muestra ni detiene el proceso en esa rama (a diferencia de la rama sin rechazo, RN-210)."
+  },
+  {
+   "id": "TC-RN-093-1",
+   "regla": "RN-093",
+   "regla_catalogo": "R-G1-001",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_CAMBIAR_SEGURO",
+    "PRC_GENERAR_LIQUIDACION",
+    "PRC_VALIDAR_CUOTA",
+    "PRC_VALIDAR_EDICION_CONCEPTO"
+   ],
+   "precondicion": "SELECT VPR_TPO_VLOR INTO :VPR_TPO_VLOR FROM VLRES_PRDCTO WHERE VPR_RAM_CDGO = :SNA_RAM_CDGO AND VPR_CDGO = :VSN_CNCPTO_VLOR; EXCEPTION WHEN NO_DATA_FOUND",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [
+    "VLRES_PRDCTO"
+   ],
+   "prioridad": "baja",
+   "descripcion": "Al validar el valor avisado se consulta el tipo del concepto (S/R/D) en VLRES_PRDCTO para el ramo del aviso; si no existe solo se muestra el error con FALSE y el trigger continúa."
+  },
+  {
+   "id": "TC-RN-208-B-1",
+   "regla": "RN-208-B",
+   "regla_catalogo": "R-G1-023",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "IF ENTRO = 0 THEN insertar_auditoria('RSGOS_VGNTES_NVDDES', TO_CHAR(SYSDATE), :AMS.AMS_CDGO_AMPRO, :DVA_RAM_CDGO, TO_CHAR(:DVA_NMRO_SLCTUD), TO_CHAR(:DVA_NMRO_PLZA), :GLOBAL.NOVEDAD_AUMENTO, NULL,NULL,NULL,NULL, 'RIVN_VLOR_DFRNCIA', TO_CHAR(:DRV_VLOR_CNSTTDO), TO_CHAR(:DRV_VLOR_AVSDO), :PARAMETER.P_CODIGO_MODULO, :PARAMETER.P_CODIGO_USUARIO, SYSDATE, 'Pasa el límite permitido', MENSAJE)",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [
+    "RSGOS_VGNTES_NVDDES"
+   ],
+   "prioridad": "baja",
+   "descripcion": "En la rama de rechazo no bloqueante, si PRC_NOVEDADES deja ENTRO = 0 se registra auditoría 'Pasa el límite permitido' en RSGOS_VGNTES_NVDDES con el valor constituido y el avisado (campo RIVN_VLOR_DFRNCIA). Después se asignan ENTRO := 1 y RECHAZO := NULL (asignaciones sin efecto posterior)."
+  },
+  {
+   "id": "TC-RN-229-A-1",
+   "regla": "RN-229-A",
+   "regla_catalogo": "R-G1-069",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO"
+   ],
+   "precondicion": "IF FU_BORRA_CONCEPTO_DEUDA(:AMS_RAM_CDGO,:AMS_CDGO_AMPRO,:AMS_NMRO_SNSTRO,:DVA_NMRO_SLCTUD,:VSN_CNCPTO_VLOR) THEN FU_BORRA_AMNTOS(...); FU_BORRA_LIQ(...); POST-DELETE (VSN): PR_BORRA_VALOR",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "baja",
+   "descripcion": "Al borrar un concepto (KEY-DELREC de VSN), solo si FU_BORRA_CONCEPTO_DEUDA devuelve verdadero se ejecutan FU_BORRA_AMNTOS y FU_BORRA_LIQ para ramo, amparo, siniestro, solicitud y concepto. Tras el borrado de la fila (POST-DELETE) se ejecuta PR_BORRA_VALOR."
+  },
+  {
+   "id": "TC-RN-NEW-01-1",
+   "regla": "RN-NEW-01",
+   "regla_catalogo": "R-G1-003",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_CAMBIAR_SEGURO",
+    "PRC_GENERAR_LIQUIDACION",
+    "PRC_VALIDAR_EDICION_CONCEPTO"
+   ],
+   "precondicion": ":AMS.SVE_VSN_VLOR_AVSDO := :VSN.VSN_VLOR_AVSDO; :AMS.SVE_VSN_VLOR_CNSTTDO := :VSN.VSN_VLOR_CNSTTDO; :ANT_VLOR_AVSDO := :DRV_VLOR_AVSDO",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "baja",
+   "descripcion": "Guarda el valor avisado previo y los acumulados previos del concepto antes de editar DRV_VLOR_AVSDO; esos valores se usan luego para restaurar (ANT_VLOR_AVSDO) y para recalcular acumulados (SVE_*)."
+  },
+  {
+   "id": "TC-RN-NEW-02-1",
+   "regla": "RN-NEW-02",
+   "regla_catalogo": "R-G1-004",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": ":GLOBAL.GENERA = 'N' AND :VSN.DRV_VLOR_AVSDO * :VSN_PRDOS <> :AMS.SVE_VSN_VLOR_AVSDO",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "baja",
+   "descripcion": "La lógica de cambio de seguro y de acumulados solo se ejecuta si no es carga automática (GENERA = 'N') y el valor avisado total (mensual x períodos) difiere del avisado previo del amparo (SVE_VSN_VLOR_AVSDO). Con GENERA = 'S' se omiten estas validaciones."
+  },
+  {
+   "id": "TC-RN-NEW-09-1",
+   "regla": "RN-NEW-09",
+   "regla_catalogo": "R-G1-019",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": ":GLOBAL.NOVEDAD_AUMENTO := '04'",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "baja",
+   "descripcion": "El código de novedad de aumento de valor asegurado es fijo '04' (GLOBAL.NOVEDAD_AUMENTO, asignado en WHEN-NEW-FORM-INSTANCE). Coincide con REN_TPO_NVDAD = '04' en TRAER_ULTIMO_AUMENTO."
+  },
+  {
+   "id": "TC-RN-NEW-13-1",
+   "regla": "RN-NEW-13",
+   "regla_catalogo": "R-G1-029",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "precondicion": "FROM LQDCNES_DTLLE, VLRES_LQDCION WHERE LQT_NMRO_SLCTUD = SOLICITUD AND LQT_FCHA_HSTA >= P_FCHA_DSDE AND VLQ_* = LQT_* AND VLQ_CDGO_AMPRO = '01' AND VLQ_CNCPTO_VLOR = '01' AND VLQ_ORGEN <> 'A'",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [
+    "LQDCNES_DTLLE",
+    "VLRES_LQDCION"
+   ],
+   "prioridad": "baja",
+   "descripcion": "La corrección solo aplica a canon: el cursor toma el detalle de liquidaciones de la solicitud con fecha hasta >= fecha desde recibida, amparo '01', concepto '01' y origen distinto de 'A' (las liquidaciones adicionales ya generadas no se corrigen de nuevo). Comentario del código: 'mientras lo trabajamos genérico'."
+  },
+  {
+   "id": "TC-RN-NEW-14-1",
+   "regla": "RN-NEW-14",
+   "regla_catalogo": "R-G1-036",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_VALIDAR_CUOTA"
+   ],
+   "precondicion": "IF VALIDAR_DVA = 'N' THEN VALIDAR_CUOTA; IF FU_ACTUALIZA_DEUDA(...)",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "baja",
+   "descripcion": "KEY-COMMIT invoca VALIDAR_CUOTA solo si VALIDAR_DVA devuelve 'N', antes de FU_ACTUALIZA_DEUDA. VALIDA_CNCPTO_SIN ya no se invoca (H-06: era inoperante)."
+  },
+  {
+   "id": "TC-RN-NEW-21-1",
+   "regla": "RN-NEW-21",
+   "regla_catalogo": "R-G1-059",
+   "tipo_caso": "comportamiento",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "precondicion": "IF :VSN.DRV_FCHA_DSDE1 IS NOT NULL AND :VSN.DRV_VLOR1 > 0 ... IF :VSN.DRV_FCHA_DSDE2 IS NOT NULL AND :VSN.DRV_VLOR2 > 0",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK",
+    "http": 200
+   },
+   "efecto_en_bd": [],
+   "prioridad": "baja",
+   "descripcion": "Cada período se liquida solo si tiene fecha desde y valor mayor que cero: período 1 con DRV_FCHA_DSDE1 no nula y DRV_VLOR1 > 0; período 2 con DRV_FCHA_DSDE2 no nula y DRV_VLOR2 > 0."
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+-- fuente: ORGSNVDDES_CLEAN.fmt L1915-L1916 | KEY-UP (DIR)
+NULL;

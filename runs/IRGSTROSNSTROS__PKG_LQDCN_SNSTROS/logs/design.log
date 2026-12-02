@@ -1,0 +1,80 @@
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Failed: The model hit its output token limit before this tool call finished streaming, so the call was truncated and the tool was NOT executed. Tool call arguments are generated as model output and count a...
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Append to File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Escribí el diseño en `runs\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\design.json`. No pude validar el JSON con un parser porque no tengo shell. Lo armé en varios bloques y solo revisé a ojo los trozos que corregí al final. Conviene pasarle `python -m json.tool` antes de seguir.
+
+**Contenido**
+- **Entrada y tipos:** `T_ENTRADA` tiene 22 campos, que cubren el usuario, la clave del aviso, el avisado actual y el previo, los indicadores `GLOBAL.*` y los datos de los períodos 1 y 2. No declaré tipos adicionales porque ninguna operación recibe listas.
+- **Códigos:** 49 códigos entre errores, notificaciones y los de dependencia e internos.
+- **Procedimientos:** 70 procedimientos, de la sección 1 a la 7.
+- **Operaciones públicas:** las 6 de DA-18 y DA-19. `PRC_VALIDAR_EDICION_CONCEPTO` es de solo lectura y es la única que ejecuta RN-094 y RN-NEW-06.
+- **Cobertura:** las 67 reglas están asignadas. RN-210-B, RN-229-A, RN-NEW-14, RN-NEW-18 y RN-NEW-19 viven en la sección 6, junto con las orquestaciones que deciden cuándo se ejecutan.
+- **Granularidad:** en las secciones 1 a 5 ningún procedimiento tiene más de 5 reglas ni más de 3 sentencias SQL, y `sentencias_sql` está declarado en cada uno.
+- **Decisiones abiertas:** 18 (D-11, D-16, D-20 a D-36).
+
+**Decisiones de diseño que conviene revisar**
+- **D-16:** `PKG_OPERACION.PRC_NOVEDADES` hace COMMIT y ROLLBACK sin bandera. En `PRC_CAMBIAR_SEGURO`, con `P_CONFIRMAR` en FALSE, esa llamada puede confirmar o deshacer el trabajo pendiente del paquete de registro.
+- **D-20:** el catálogo no dice cómo se calculan los datos de los períodos 1 y 2, que la pantalla producía fuera de F13 y F14. Los pedí como campos opcionales de `T_ENTRADA`.
+- **D-22:** RN-227-B, RN-227-C y RN-229-F ignoraban todos los errores. Propongo registrar solo el -20500 de `AUD_BRRDO` y rechazar cualquier otro error.
+- **D-29:** el catálogo no define quién guarda los acumulados de `AMPROS_SNSTROS` y `AVSOS_SNSTROS`. Propongo que este paquete los guarde en el cambio de seguro.
+- **D-36:** DA-18 no dice quién elige entre generar y cambiar liquidación. `PRC_CAMBIAR_LIQUIDACION` decide: con aviso 'A' cambia la liquidación y con otro estado genera.
+- **D-11:** el valor `'SNSTROS'` de `C_CNF_MODULO` es provisional, porque el catálogo no trae el módulo.

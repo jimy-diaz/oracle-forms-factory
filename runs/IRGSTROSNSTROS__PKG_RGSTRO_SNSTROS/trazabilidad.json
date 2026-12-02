@@ -1,0 +1,4988 @@
+{
+ "generado": "2026-11-30",
+ "corrida": "IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS",
+ "paquetes_hermanos": [
+  "IRGSTROSNSTROS__PKG_LQDCN_SNSTROS"
+ ],
+ "tablas": [
+  {
+   "tabla": "AJSTES_SNSTROS",
+   "categoria": "Regla implementada sin usar la tabla",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CGRI$CHK_AVSOS_SNSTROS"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-042-A",
+    "RN-252-G"
+   ],
+   "reglas_descartadas": [
+    "RN-042",
+    "RN-265"
+   ],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "AMNTOS_SNSTROS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "FU_BORRA_AMNTOS",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "POST-UPDATE (VSN)",
+    "VALIDAR_CUOTA",
+    "VALIDA_CNCPTO_SIN"
+   ],
+   "unidades_que_leen": [
+    "TRAER_ULTIMO_AUMENTO",
+    "VALIDAR_CUOTA",
+    "VALIDA_CNCPTO_SIN"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-148",
+    "RN-149",
+    "RN-173-A",
+    "RN-173-B",
+    "RN-174-A",
+    "RN-175",
+    "RN-176-A",
+    "RN-176-B",
+    "RN-177",
+    "RN-183-A",
+    "RN-NEW-101"
+   ],
+   "reglas_descartadas": [
+    "RN-183"
+   ],
+   "operaciones_paquete": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "AMPROS_PRDCTO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CGFK$CHK_AMS_AMS_APR_FK"
+   ],
+   "bloques_o_lov": [
+    "CGFK$AMS_DSP_APR_DSCRPCION"
+   ],
+   "reglas_que_aplican": [
+    "RN-081",
+    "RN-263-B",
+    "RN-NEW-07",
+    "RN-NEW-67",
+    "RN-NEW-70",
+    "RN-NEW-71",
+    "RN-NEW-79"
+   ],
+   "reglas_descartadas": [
+    "R-G3-028",
+    "RN-106",
+    "RN-108"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "AMPROS_SNSTROS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [
+    "AMS"
+   ],
+   "reglas_que_aplican": [
+    "RN-012",
+    "RN-026",
+    "RN-038",
+    "RN-100",
+    "RN-101",
+    "RN-102-A",
+    "RN-102-B",
+    "RN-107-A",
+    "RN-107-B",
+    "RN-107-C",
+    "RN-107-D",
+    "RN-252-F",
+    "RN-254-B",
+    "RN-NEW-36",
+    "RN-NEW-59",
+    "RN-NEW-60",
+    "RN-NEW-61"
+   ],
+   "reglas_descartadas": [
+    "R-G6-030",
+    "RN-026",
+    "RN-103",
+    "RN-104",
+    "RN-108"
+   ],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "ARRENDATARIOS_APROBADOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-235-C",
+    "RN-NEW-56"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "ARRNDTRIOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "FU_VALIDA_SOLICITUD",
+    "GUARDAR_ARRENDATARIOS",
+    "NRO_SOL",
+    "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)"
+   ],
+   "bloques_o_lov": [
+    "ARR"
+   ],
+   "reglas_que_aplican": [
+    "RN-014",
+    "RN-020-A",
+    "RN-073",
+    "RN-118",
+    "RN-239-A",
+    "RN-NEW-01",
+    "RN-NEW-17",
+    "RN-NEW-54",
+    "RN-NEW-56",
+    "RN-NEW-57",
+    "RN-NEW-64"
+   ],
+   "reglas_descartadas": [
+    "R-G4-017",
+    "RN-053"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "IBUSCA_ARRENDATARIO"
+   ]
+  },
+  {
+   "tabla": "AVSOS_SNSTROS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ANULAR_SINIESTRO",
+    "ASIGNA_CASO",
+    "ON-DELETE (SNA)",
+    "PR_ASIGNA_CASO"
+   ],
+   "unidades_que_leen": [
+    "ANULAR_SINIESTRO",
+    "CGRI$CHK_DDAS_VGNTES_ARRNDMNTO",
+    "FU_ACTUALIZA_DEUDA",
+    "FU_VALIDA_SOLICITUD",
+    "KEY-CLRBLK (SNA)",
+    "KEY-CLRREC (SNA)",
+    "KEY-COMMIT",
+    "KEY-DELREC (VSN)",
+    "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)",
+    "KEY-NEXT-ITEM (DVA.DVA_FCHA_MRA)",
+    "PRE-QUERY (SNA)",
+    "PR_BUSCA_CONCEPTO_SNSTRO",
+    "VALIDAR_DVA",
+    "VALIDA_SEGURO_INDEMNIZA",
+    "VERIFICAR_SIN_ANTERIOR"
+   ],
+   "bloques_o_lov": [
+    "SNA"
+   ],
+   "reglas_que_aplican": [
+    "RN-012",
+    "RN-025",
+    "RN-026",
+    "RN-031",
+    "RN-032",
+    "RN-034",
+    "RN-035-A",
+    "RN-035-B",
+    "RN-036",
+    "RN-037-A",
+    "RN-037-B",
+    "RN-040",
+    "RN-041",
+    "RN-042-B",
+    "RN-045",
+    "RN-047",
+    "RN-072",
+    "RN-100",
+    "RN-123",
+    "RN-146",
+    "RN-150",
+    "RN-155-A",
+    "RN-181",
+    "RN-232",
+    "RN-234-A",
+    "RN-250",
+    "RN-254-A",
+    "RN-NEW-04",
+    "RN-NEW-05",
+    "RN-NEW-06",
+    "RN-NEW-101",
+    "RN-NEW-13",
+    "RN-NEW-21",
+    "RN-NEW-24",
+    "RN-NEW-33",
+    "RN-NEW-35",
+    "RN-NEW-41",
+    "RN-NEW-42",
+    "RN-NEW-43",
+    "RN-NEW-44",
+    "RN-NEW-45",
+    "RN-NEW-46",
+    "RN-NEW-51",
+    "RN-NEW-52",
+    "RN-NEW-97"
+   ],
+   "reglas_descartadas": [
+    "R-G1-023",
+    "R-G1-083",
+    "R-G1-084",
+    "R-G2-048",
+    "R-G6-030",
+    "R-G6-031",
+    "RN-026",
+    "RN-033",
+    "RN-042",
+    "RN-049",
+    "RN-109",
+    "RN-233",
+    "RN-251",
+    "RN-264"
+   ],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": [
+    "PKG_CNTROL_RESERVA.PRC_INGRESO_RESERVA"
+   ]
+  },
+  {
+   "tabla": "CARPETA_UBICACION",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "KEY-COMMIT"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-155-B"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CASOS_CBRNZA",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ANULAR_SINIESTRO",
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "unidades_que_leen": [
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-047",
+    "RN-234-C"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "UPDATE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CAUSAS_SNSTRO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CGFK$CHK_SNA_SNA_CAS_FK"
+   ],
+   "bloques_o_lov": [
+    "CGFK$SNA_SNA_RAM_CDGO"
+   ],
+   "reglas_que_aplican": [
+    "RN-262-A",
+    "RN-262-B",
+    "RN-NEW-03"
+   ],
+   "reglas_descartadas": [
+    "R-G1-023",
+    "RN-251"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CBRDRES",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CDGOS_RCDO_RTGRO",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CG_REF_CODES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "CGDV$CHK_CHAR_REF_CODES"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-075-A",
+    "RN-075-B",
+    "RN-075-C"
+   ],
+   "reglas_descartadas": [
+    "R-G3-017"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CNTRTOS_DVLVER",
+   "categoria": "Regla implementada sin usar la tabla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-252-E"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "COLAS_MRCCINES",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT"
+   ],
+   "unidades_que_escriben": [
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "unidades_que_leen": [
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "CRTFCDOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-56"
+   ],
+   "reglas_descartadas": [
+    "R-G1-035"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "DDAS_ARRNDTRIOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT"
+   ],
+   "unidades_que_escriben": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "unidades_que_leen": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-239-A",
+    "RN-239-B",
+    "RN-NEW-50",
+    "RN-NEW-55"
+   ],
+   "reglas_descartadas": [
+    "R-G2-089",
+    "R-G2-119"
+   ],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "DDAS_VGNTES_ARRNDMNTOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ANULAR_SINIESTRO",
+    "ASIGNA_CASO",
+    "BORRAR_DVA",
+    "FU_VALIDA_SOLICITUD",
+    "PR_ASIGNA_CASO"
+   ],
+   "unidades_que_leen": [
+    "FU_VALIDA_SOLICITUD",
+    "VALIDAR_DEUDA",
+    "VALIDAR_DVA"
+   ],
+   "bloques_o_lov": [
+    "DVA"
+   ],
+   "reglas_que_aplican": [
+    "RN-012",
+    "RN-013",
+    "RN-042-C",
+    "RN-047",
+    "RN-067",
+    "RN-069",
+    "RN-071",
+    "RN-150",
+    "RN-234-B",
+    "RN-268",
+    "RN-269-A",
+    "RN-269-B",
+    "RN-270",
+    "RN-NEW-05",
+    "RN-NEW-104",
+    "RN-NEW-23",
+    "RN-NEW-37",
+    "RN-NEW-38",
+    "RN-NEW-87"
+   ],
+   "reglas_descartadas": [
+    "R-G2-092",
+    "R-G2-126",
+    "R-G6-030",
+    "R-G6-031",
+    "R-G6-032",
+    "RN-031",
+    "RN-070",
+    "RN-082",
+    "RN-253",
+    "RN-254",
+    "RN-271"
+   ],
+   "operaciones_paquete": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "DEUDAS_CLIENTES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-155-A"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "DIRECCIONES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "SELECT"
+   ],
+   "unidades_que_escriben": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "unidades_que_leen": [
+    "WHEN-NEW-BLOCK-INSTANCE (DRC)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-236",
+    "RN-238-A",
+    "RN-238-B",
+    "RN-NEW-53"
+   ],
+   "reglas_descartadas": [
+    "R-G2-119"
+   ],
+   "operaciones_paquete": [
+    "INSERT",
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "DTLLE_DCMNTOS_SNSTRO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-18"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "ESTADO_CTA_RCBOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "ANULAR_SINIESTRO",
+    "FU_ACTUALIZA_DEUDA",
+    "KEY-DELREC (VSN)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-043",
+    "RN-181",
+    "RN-182",
+    "RN-NEW-47",
+    "RN-NEW-96"
+   ],
+   "reglas_descartadas": [
+    "RN-230"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "HIST_LIMITES_COB_INDEM",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "KEY-COMMIT"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-160",
+    "RN-161"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "LQDCNES",
+   "categoria": "La usa el paquete hermano",
+   "operaciones_forma": [
+    "DELETE"
+   ],
+   "unidades_que_escriben": [
+    "FU_BORRA_LIQ",
+    "PR_CAMBIA_LIQUIDACION"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-174-B",
+    "RN-183-A"
+   ],
+   "reglas_descartadas": [
+    "RN-183"
+   ],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "LQDCNES_DTLLE",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "ANULAR_SINIESTRO",
+    "FU_BORRA_LIQ",
+    "PR_CAMBIA_LIQUIDACION"
+   ],
+   "unidades_que_leen": [
+    "FU_BORRA_LIQ",
+    "KEY-COMMIT",
+    "PR_BORRA_VALOR",
+    "PR_CAMBIA_LIQUIDACION",
+    "PR_CORREGIR_LIQ_AUMENTOS",
+    "PR_VALIDA_PAGO_ANTERIOR",
+    "VERIFICAR_SIN_ANTERIOR"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-027-B",
+    "RN-047",
+    "RN-147",
+    "RN-174-B",
+    "RN-183-A",
+    "RN-229",
+    "RN-234-D",
+    "RN-NEW-36"
+   ],
+   "reglas_descartadas": [
+    "R-G1-079",
+    "RN-183"
+   ],
+   "operaciones_paquete": [
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "LQDCNES_SNSTROS",
+   "categoria": "Regla implementada sin usar la tabla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-252-D"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "OBJCNES_SNSTROS",
+   "categoria": "Regla implementada sin usar la tabla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-252-C"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "OBLIGACIONES_ALISTAMIENTO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-155-A"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PGOS_EFCTDOS_SNSTROS",
+   "categoria": "Regla implementada sin usar la tabla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-252-B"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PLZAS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "FU_VALIDA_SOLICITUD",
+    "KEY-COMMIT",
+    "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)",
+    "PR_ASIGNA_CASO",
+    "WHEN-VALIDATE-ITEM (VSN.VSN_CNCPTO_VLOR)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-014",
+    "RN-015",
+    "RN-016",
+    "RN-017",
+    "RN-028-A",
+    "RN-028-B",
+    "RN-029-A",
+    "RN-029-B",
+    "RN-073",
+    "RN-083",
+    "RN-140",
+    "RN-141",
+    "RN-164",
+    "RN-NEW-01",
+    "RN-NEW-02",
+    "RN-NEW-14",
+    "RN-NEW-16",
+    "RN-NEW-28"
+   ],
+   "reglas_descartadas": [
+    "RN-016",
+    "RN-142"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "BUSCAR_CERTIFICADO",
+    "F_VALORES_ASEGURADOS",
+    "IBUSCA_POLIZA",
+    "PKG_CNTROL_RESERVA.PRC_INGRESO_RESERVA"
+   ]
+  },
+  {
+   "tabla": "PLZAS_CBRDRES",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "PR_ASIGNA_CASO"
+   ],
+   "unidades_que_leen": [
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "POLIZAS_SIMON",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "UP_VLDAR_RGSTRO_SNSTRO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-82",
+    "RN-NEW-83"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PRDCTO_RCDO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-181",
+    "RN-182",
+    "RN-NEW-96"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PRMTROS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "ASIGNA_CASO",
+    "GUARDAR_ARRENDATARIOS",
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-237-A",
+    "RN-237-B"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "PRMTROS_DLGCION",
+   "categoria": "Fuera del alcance",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "ENVIAR_CORREO_ELEC"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RCHZOS_NVDDES",
+   "categoria": "La usa el paquete hermano",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_CAMBIO_SEGURO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "ROLES_USRIOS",
+   "categoria": "Cubierta por la base",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "BUSCAR_ROL",
+    "WHEN-BUTTON-PRESSED (TOOLBAR.CNSLTA_LQDCION)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": [
+    "FUN_PERMISO_USUARIO"
+   ]
+  },
+  {
+   "tabla": "RSGOS_RCBOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "PR_VALIDA_CONCEPTO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-112",
+    "RN-113-A",
+    "RN-113-B",
+    "RN-114",
+    "RN-115",
+    "RN-125",
+    "RN-NEW-63",
+    "RN-NEW-64",
+    "RN-NEW-73",
+    "RN-NEW-74",
+    "RN-NEW-75",
+    "RN-NEW-76",
+    "RN-NEW-77",
+    "RN-NEW-78"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "IBUSCA_POLIZA"
+   ]
+  },
+  {
+   "tabla": "RSGOS_RCBOS_AMPRO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-112",
+    "RN-113-A",
+    "RN-113-B",
+    "RN-117-A",
+    "RN-117-B",
+    "RN-NEW-63",
+    "RN-NEW-70",
+    "RN-NEW-71",
+    "RN-NEW-76",
+    "RN-NEW-78",
+    "RN-NEW-79"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RSGOS_RCBOS_AVLOR",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "PR_VALIDA_CONCEPTO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-112",
+    "RN-113-A",
+    "RN-113-B",
+    "RN-117-A",
+    "RN-117-B",
+    "RN-120-B",
+    "RN-126-B",
+    "RN-NEW-63",
+    "RN-NEW-70",
+    "RN-NEW-71",
+    "RN-NEW-73",
+    "RN-NEW-74",
+    "RN-NEW-75",
+    "RN-NEW-78",
+    "RN-NEW-79"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "F_VALORES_ASEGURADOS"
+   ]
+  },
+  {
+   "tabla": "RSGOS_RCBOS_NITS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "bloques_o_lov": [
+    "ARR_RET"
+   ],
+   "reglas_que_aplican": [
+    "RN-051-B",
+    "RN-052",
+    "RN-053",
+    "RN-235-A",
+    "RN-NEW-56"
+   ],
+   "reglas_descartadas": [
+    "RN-054"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RSGOS_RCBOS_NVDAD",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "TRAER_ULTIMO_AUMENTO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-116-A",
+    "RN-116-B"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "FECHA_INGRESO_SEG",
+    "FUN_FCHA_INGRSO"
+   ]
+  },
+  {
+   "tabla": "RSGOS_SGMNTO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_CONSULTA_RSGOS_SGMNTO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-074"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RSGOS_VGNTES",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)",
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "PR_VALIDA_CONCEPTO",
+    "WHEN-BUTTON-PRESSED (TOOLBAR.ARRENDATARIOS)",
+    "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-014",
+    "RN-051-A",
+    "RN-073",
+    "RN-111",
+    "RN-113-A",
+    "RN-115",
+    "RN-NEW-01",
+    "RN-NEW-26",
+    "RN-NEW-27",
+    "RN-NEW-31",
+    "RN-NEW-32",
+    "RN-NEW-72",
+    "RN-NEW-73",
+    "RN-NEW-74",
+    "RN-NEW-76",
+    "RN-NEW-77"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "IBUSCA_ARRENDATARIO",
+    "IBUSCA_POLIZA"
+   ]
+  },
+  {
+   "tabla": "RSGOS_VGNTES_AMPRO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-111",
+    "RN-112",
+    "RN-114",
+    "RN-134",
+    "RN-NEW-67",
+    "RN-NEW-76",
+    "RN-NEW-77",
+    "RN-NEW-79"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "RSGOS_VGNTES_AVLOR",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "BUSCAR_ASEGURADO",
+    "CALCULAR_DESFASE",
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "PR_VALIDA_CONCEPTO",
+    "WHEN-VALIDATE-ITEM (DVA.DVA_VLOR_DSFSE)",
+    "WHEN-VALIDATE-ITEM (SNA.SNA_POLIZA_SIMON)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-078-A",
+    "RN-079-A",
+    "RN-111",
+    "RN-114",
+    "RN-120-A",
+    "RN-126-A",
+    "RN-201",
+    "RN-NEW-101",
+    "RN-NEW-69",
+    "RN-NEW-72",
+    "RN-NEW-73",
+    "RN-NEW-74",
+    "RN-NEW-79"
+   ],
+   "reglas_descartadas": [
+    "R-G5-067"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "F_VALORES_ASEGURADOS"
+   ]
+  },
+  {
+   "tabla": "RSGOS_VGNTES_NITS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "bloques_o_lov": [
+    "ARR_VIG"
+   ],
+   "reglas_que_aplican": [
+    "RN-051-A",
+    "RN-053",
+    "RN-235-B",
+    "RN-NEW-56"
+   ],
+   "reglas_descartadas": [
+    "RN-054"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "SLCTDES_ENVIAR_AREAS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT"
+   ],
+   "unidades_que_escriben": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-240-A",
+    "RN-240-B",
+    "RN-240-C"
+   ],
+   "reglas_descartadas": [
+    "R-G2-119"
+   ],
+   "operaciones_paquete": [
+    "INSERT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "SLCTDES_ESTDIOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "WHEN-VALIDATE-ITEM (SNA.SNA_FCHA_AVSO)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-014",
+    "RN-073",
+    "RN-118",
+    "RN-NEW-01",
+    "RN-NEW-17",
+    "RN-NEW-25",
+    "RN-NEW-64",
+    "RN-NEW-65",
+    "RN-NEW-78"
+   ],
+   "reglas_descartadas": [
+    "R-G4-017"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": [
+    "F_VALORES_ASEGURADOS"
+   ]
+  },
+  {
+   "tabla": "SNSTROS_ALTRA",
+   "categoria": "Regla implementada sin usar la tabla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-252-A"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "SNSTROS_NUEVOS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "POST-UPDATE (VSN)"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-179",
+    "RN-180"
+   ],
+   "reglas_descartadas": [
+    "RN-153",
+    "RN-157"
+   ],
+   "operaciones_paquete": [
+    "INSERT",
+    "UPDATE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "TRFA_AMPROS_PRDCTO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "PR_TIPO_DE_PRIMA"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-NEW-08"
+   ],
+   "reglas_descartadas": [
+    "R-G3-006",
+    "R-G3-007",
+    "R-G3-018",
+    "R-G3-028"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "VLRES_AJSTDOS",
+   "categoria": "Regla implementada sin usar la tabla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-107-D"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "VLRES_AMPRO_PRDCTO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [
+    "CGFK$VSN_CNCPTO_VLOR"
+   ],
+   "reglas_que_aplican": [
+    "RN-NEW-90"
+   ],
+   "reglas_descartadas": [
+    "RN-184"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "VLRES_DDAS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "CALCULAR_DESFASE",
+    "FU_ACTUALIZA_DEUDA",
+    "INSERTA_CONCEPTO_DEDUCIBLE",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)"
+   ],
+   "unidades_que_leen": [
+    "FU_ACTUALIZA_DEUDA",
+    "F_VALIDA_VLRES_DDAS",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "VALIDAR_DEUDA"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-077",
+    "RN-080",
+    "RN-107-C",
+    "RN-151",
+    "RN-152",
+    "RN-154",
+    "RN-178",
+    "RN-183-A",
+    "RN-NEW-100",
+    "RN-NEW-104",
+    "RN-NEW-86",
+    "RN-NEW-96",
+    "RN-NEW-98",
+    "RN-NEW-99"
+   ],
+   "reglas_descartadas": [
+    "R-G6-034",
+    "R-G6-041",
+    "R-G6-043",
+    "RN-156",
+    "RN-203"
+   ],
+   "operaciones_paquete": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": [
+    "FU_BORRA_CONCEPTO_DEUDA",
+    "PKG_OBJETAR_SUBSANAR.PRC_OBJETAR"
+   ]
+  },
+  {
+   "tabla": "VLRES_LQDCION",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "FU_BORRA_LIQ",
+    "PR_BORRA_VALOR",
+    "PR_CAMBIA_LIQUIDACION",
+    "PR_CORREGIR_LIQ_AUMENTOS"
+   ],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-027-B",
+    "RN-174-B",
+    "RN-183-A",
+    "RN-229",
+    "RN-NEW-36"
+   ],
+   "reglas_descartadas": [
+    "RN-183"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "VLRES_PGO_EFCTDOS",
+   "categoria": "Regla implementada sin usar la tabla",
+   "operaciones_forma": [],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-107-B"
+   ],
+   "reglas_descartadas": [],
+   "operaciones_paquete": [],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "VLRES_PRDCTO",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "FU_ACTUALIZA_DEUDA",
+    "INSERTA_CONCEPTO_DEDUCIBLE",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "PRE-INSERT (VSN)",
+    "PR_DESCRIBE_CONCEPTO",
+    "VERIFICAR_SIN_ANTERIOR",
+    "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "WHEN-VALIDATE-ITEM (VSN.VSN_CNCPTO_VLOR)",
+    "WHEN-VALIDATE-ITEM (VSN.VSN_FCHA_DSDE)",
+    "WHEN-VALIDATE-ITEM (VSN.VSN_FCHA_HSTA)"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-043",
+    "RN-083",
+    "RN-084",
+    "RN-088",
+    "RN-089",
+    "RN-090",
+    "RN-091-A",
+    "RN-092-A",
+    "RN-117-B",
+    "RN-121",
+    "RN-122",
+    "RN-147",
+    "RN-178",
+    "RN-181",
+    "RN-182",
+    "RN-NEW-10",
+    "RN-NEW-33",
+    "RN-NEW-34",
+    "RN-NEW-35",
+    "RN-NEW-36",
+    "RN-NEW-47",
+    "RN-NEW-71",
+    "RN-NEW-90",
+    "RN-NEW-96",
+    "RN-NEW-97"
+   ],
+   "reglas_descartadas": [
+    "RN-156",
+    "RN-230"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "VLRES_SNSTROS",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "unidades_que_escriben": [
+    "CALCULAR_DESFASE",
+    "INSERTAR_RECUPERACION",
+    "POST-INSERT (VSN)",
+    "POST-UPDATE (VSN)",
+    "PR_BORRA_VALOR",
+    "WHEN-VALIDATE-ITEM (DVA.DVA_VLOR_DSFSE)",
+    "WHEN-VALIDATE-ITEM (SNA.SNA_POLIZA_SIMON)"
+   ],
+   "unidades_que_leen": [
+    "FU_ACTUALIZA_DEUDA",
+    "KEY-CLRREC (VSN)",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "POST-UPDATE (VSN)",
+    "PR_BUSCA_CONCEPTO_SNSTRO",
+    "VALIDAR_DEUDA",
+    "VERIFICAR_SIN_ANTERIOR"
+   ],
+   "bloques_o_lov": [
+    "VSN"
+   ],
+   "reglas_que_aplican": [
+    "RN-039",
+    "RN-077",
+    "RN-078-B",
+    "RN-079-A",
+    "RN-079-B",
+    "RN-105-A",
+    "RN-107-A",
+    "RN-123",
+    "RN-147",
+    "RN-173-A",
+    "RN-173-B",
+    "RN-178",
+    "RN-180",
+    "RN-183-A",
+    "RN-200",
+    "RN-202",
+    "RN-229",
+    "RN-254-C",
+    "RN-NEW-09",
+    "RN-NEW-10",
+    "RN-NEW-104",
+    "RN-NEW-35",
+    "RN-NEW-86",
+    "RN-NEW-92",
+    "RN-NEW-93",
+    "RN-NEW-94",
+    "RN-NEW-95",
+    "RN-NEW-97"
+   ],
+   "reglas_descartadas": [
+    "R-G2-086",
+    "R-G2-088",
+    "R-G5-014",
+    "R-G5-017",
+    "R-G5-068",
+    "R-G6-030",
+    "RN-104",
+    "RN-156",
+    "RN-157",
+    "RN-255"
+   ],
+   "operaciones_paquete": [
+    "DELETE",
+    "INSERT",
+    "SELECT",
+    "UPDATE"
+   ],
+   "cubierta_por": []
+  },
+  {
+   "tabla": "V_ABRESTDCUENTASTT",
+   "categoria": "Usada por el paquete",
+   "operaciones_forma": [
+    "SELECT"
+   ],
+   "unidades_que_escriben": [],
+   "unidades_que_leen": [
+    "ANULAR_SINIESTRO"
+   ],
+   "bloques_o_lov": [],
+   "reglas_que_aplican": [
+    "RN-044",
+    "RN-NEW-48"
+   ],
+   "reglas_descartadas": [
+    "RN-231"
+   ],
+   "operaciones_paquete": [
+    "SELECT"
+   ],
+   "cubierta_por": []
+  }
+ ],
+ "unidades": [
+  {
+   "unidad": "ACT_CONSEC",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-033"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ASIGNAR_CONSECUTIVO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ANULAR_SINIESTRO",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-043",
+    "RN-044",
+    "RN-045",
+    "RN-047",
+    "RN-232",
+    "RN-234-A",
+    "RN-234-B",
+    "RN-234-C",
+    "RN-234-D",
+    "RN-NEW-47",
+    "RN-NEW-48"
+   ],
+   "reglas_descartadas": [
+    "RN-230",
+    "RN-231",
+    "RN-233"
+   ],
+   "procedimientos": [
+    "PRC_ANULAR_AVISO_Y_DEUDA",
+    "PRC_ANULAR_COBRANZA_Y_LIQUIDACIONES",
+    "PRC_CARGAR_AVISO_EXISTENTE",
+    "PRC_VALIDAR_PAGOS_ANULACION"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G2-027 (RN-230): rama TOO_MANY_ROWS inalcanzable con SUM sin GROUP BY.",
+    "duplicada de R-G2-030 (RN-231 es entrada duplicada del catálogo).",
+    "duplicada de R-G2-034 (RN-233 es entrada duplicada del catálogo)."
+   ]
+  },
+  {
+   "unidad": "BORRAR_DVA",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G6-032"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G1-027 (borrado de la cabecera DVA huérfana)."
+   ]
+  },
+  {
+   "unidad": "BOTON_BARRA",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "BUSCAR_ASEGURADO",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "BUSCA_ESTUDIO (PR_BUSCAR_RSGOS_VGNTES)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-118",
+    "RN-NEW-65"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_ESTUDIO_SOLICITUD"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CALCULAR_DESFASE",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-079-A",
+    "RN-079-B",
+    "RN-080",
+    "RN-201",
+    "RN-NEW-85"
+   ],
+   "reglas_descartadas": [
+    "RN-203"
+   ],
+   "procedimientos": [
+    "PRC_CALCULAR_CONCEPTOS_DESFASE",
+    "PRC_REFLEJAR_RECUPERACION_EN_DEUDA",
+    "PRC_UPSERT_RECUPERACION_CONCEPTOS"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G5-010 (RN-203: el código está en CALCULAR_DESFASE, no en INSERTAR_RECUPERACION)."
+   ]
+  },
+  {
+   "unidad": "CALCULAR_DESFASE | INSERTAR_RECUPERACION",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-200"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_CONCEPTOS_DESFASE"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CGDV$CHK_CHAR_REF_CODES",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CGFK$CHK_AMS_AMS_APR_FK",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-263-A",
+    "RN-263-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_AMPARO_ENTRADA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CGFK$CHK_SNA_SNA_CAS_FK",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-262-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_CAUSA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CGRI$CHK_AVSOS_SNSTROS",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-265"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G2-058 (aviso con ajustes AJSTES_SNSTROS no se borra); RN-265 es la rutina CGRI de la misma comprobación."
+   ]
+  },
+  {
+   "unidad": "CGRI$CHK_DDAS_VGNTES_ARRNDMNTO",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-264"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G2-024 y R-G2-020 (no borrar deuda con avisos)."
+   ]
+  },
+  {
+   "unidad": "CGTE$CHECK_CONSTRAINT_VIO",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-254-A",
+    "RN-254-B",
+    "RN-254-C",
+    "RN-256-A",
+    "RN-256-B"
+   ],
+   "reglas_descartadas": [
+    "RN-254",
+    "RN-255",
+    "RN-256"
+   ],
+   "procedimientos": [
+    "PRC_MAPEAR_ERROR_USUARIO_BD",
+    "PRC_MAPEAR_PK_DUPLICADA"
+   ],
+   "motivos_descarte": [
+    "Control de flujo interno del manejador de errores de la forma (RETURN FALSE); sin efecto de negocio.",
+    "duplicada de R-G1-067 (RN-025: ya existe deuda con la misma solicitud y mora); aquí es el mapeo de DVA_PK.",
+    "duplicada de R-G2-064 (mapeo de ORA-00001 VSN_PK); V_ERROR es bandera de pantalla."
+   ]
+  },
+  {
+   "unidad": "CONCEPTO_PERIODO_ACTUAL (PR_VALIDA_CONCEPTO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-126-A"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_PERIODOS_CONCEPTO_UNICO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "CONCEPTO_PERIODO_ANTERIOR (PR_VALIDA_CONCEPTO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-126-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_PERIODOS_CONCEPTO_UNICO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "Commit implicito de los bloques DVA, SNA, AMS y VSN (POST en KEY-COMMIT)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G6-030"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G1-081, R-G1-083, R-G3-029, R-G5-064 y R-G2-087 (orden de persistencia del POST; en la API las validaciones van antes de pers"
+   ]
+  },
+  {
+   "unidad": "Commit implicito del bloque AMS",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-59",
+    "RN-NEW-60",
+    "RN-NEW-61"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_AMPARO",
+    "PRC_INSERTAR_AMPARO",
+    "PRC_ORQ_ANULAR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "Commit implicito del bloque DVA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-37",
+    "RN-NEW-38",
+    "RN-NEW-87"
+   ],
+   "reglas_descartadas": [
+    "R-G2-092",
+    "R-G2-126"
+   ],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_DESFASE_DEUDA",
+    "PRC_ACTUALIZAR_DEUDA_MORA",
+    "PRC_INSERTAR_DEUDA"
+   ],
+   "motivos_descarte": [
+    "DA-03: la fecha de desocupación la escribe PKG_NVDDES_INDMNZCNES.PRC_DESOCUPA (UPDATE de DVA_FCHA_DSCPCION y del estado del aviso a '05'), q",
+    "duplicada de R-G1-081 (INSERT de la deuda en DDAS_VGNTES_ARRNDMNTOS)."
+   ]
+  },
+  {
+   "unidad": "Commit implicito del bloque SNA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-51",
+    "RN-NEW-52"
+   ],
+   "reglas_descartadas": [
+    "R-G1-083",
+    "R-G1-084"
+   ],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_AVISO",
+    "PRC_INSERTAR_AVISO"
+   ],
+   "motivos_descarte": [
+    "DA-04: duplicada de R-G2-091. Además incluía SNA_NMRO_PLZA, SNA_CLSE_PLZA y SNA_RAM_CDGO, que en el .fmt tienen Update Allowed = No y no se ",
+    "DA-15: duplicada de R-G2-090, que es el INSERT completo de AVSOS_SNSTROS. Este era un INSERT parcial (6 columnas) y faltaban 13 columnas NOT"
+   ]
+  },
+  {
+   "unidad": "Commit implicito del bloque VSN",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-93",
+    "RN-NEW-94",
+    "RN-NEW-95"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_CONCEPTO_VALOR",
+    "PRC_ELIMINAR_CONCEPTO_VALOR",
+    "PRC_INSERTAR_CONCEPTO_VALOR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "FU_ACTUALIZA_DEUDA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-100",
+    "RN-NEW-96",
+    "RN-NEW-97",
+    "RN-NEW-98",
+    "RN-NEW-99"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_DEUDA_POR_CONCEPTO",
+    "PRC_RECONSTRUIR_DEUDA_VALORES",
+    "PRC_VERIFICAR_DEUDA_GENERADA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "FU_BORRA_AMNTOS",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "FU_BORRA_AMNTOS | FU_BORRA_LIQ",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-183"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "DA-01: duplicada de R-G1-072, R-G1-073 y R-G1-074 del paquete de liquidación, que es dueña del borrado en cascada de aumentos y liquidacione"
+   ]
+  },
+  {
+   "unidad": "FU_BORRA_LIQ",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "FU_VALIDA_SOLICITUD",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-012",
+    "RN-013",
+    "RN-014",
+    "RN-015",
+    "RN-016",
+    "RN-017",
+    "RN-NEW-14",
+    "RN-NEW-15",
+    "RN-NEW-16",
+    "RN-NEW-17"
+   ],
+   "reglas_descartadas": [
+    "R-G1-035",
+    "RN-016"
+   ],
+   "procedimientos": [
+    "PRC_CARGAR_ARRENDATARIO_PRINCIPAL",
+    "PRC_CARGAR_DATOS_POLIZA",
+    "PRC_CARGAR_POLIZA_SOLICITUD",
+    "PRC_ELIMINAR_DEUDA_HUERFANA",
+    "PRC_VALIDAR_POLIZA_INDIVIDUAL",
+    "PRC_VALIDAR_SOLICITUD"
+   ],
+   "motivos_descarte": [
+    "vigente=false: rama con mensaje comentado que ejecuta null.",
+    "vigente=false: verificación por CRTFCDOS comentada, reemplazada por FUN_VALIDA_PAGO_PLZA."
+   ]
+  },
+  {
+   "unidad": "F_POLIZA_PROVISORIA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-29"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_POLIZA_NO_PROVISORIA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "F_VALIDA_VLRES_DDAS",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G6-034"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "vigente=false: F_VALIDA_VLRES_DDAS sin invocadores activos (H-04)."
+   ]
+  },
+  {
+   "unidad": "GUARDAR_ARRENDATARIOS",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-236",
+    "RN-239-B",
+    "RN-NEW-54",
+    "RN-NEW-55",
+    "RN-NEW-56"
+   ],
+   "reglas_descartadas": [
+    "R-G2-119"
+   ],
+   "procedimientos": [
+    "PRC_ASOCIAR_ARRENDATARIOS_DEUDA",
+    "PRC_CARGAR_ARRENDATARIOS_FUENTES",
+    "PRC_RESOLVER_NUMERO_SOLICITUD_ARRENDATARIO",
+    "PRC_VALIDAR_DIRECCION_INMUEBLE"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G2-116, R-G2-108 y R-G2-112 (resumen de sus INSERT)."
+   ]
+  },
+  {
+   "unidad": "GUARDAR_ARRENDATARIOS (C_ARRNDTRIOS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-239-A"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_ARRENDATARIOS_FALLBACK"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "GUARDAR_ARRENDATARIOS (TPO_NIT = 'I')",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-237-B",
+    "RN-238-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_INSERTAR_DIRECCION_RIESGO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "GUARDAR_ARRENDATARIOS (TPO_NIT = 'P')",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-237-A",
+    "RN-238-A"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_INSERTAR_DIRECCION_RIESGO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "GUARDAR_ARRENDATARIOS (cursor ARRENDATARIOS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-235-C",
+    "RN-240-C"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_SOLICITAR_ARCHIVO_SOLICITUD",
+    "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "GUARDAR_ARRENDATARIOS (cursor NITS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-235-B",
+    "RN-240-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_SOLICITAR_ARCHIVO_SOLICITUD",
+    "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "GUARDAR_ARRENDATARIOS (cursor NITS_RET)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-235-A",
+    "RN-240-A"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_SOLICITAR_ARCHIVO_SOLICITUD",
+    "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "INSERTAR_RECUPERACION",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-202"
+   ],
+   "reglas_descartadas": [
+    "R-G5-014"
+   ],
+   "procedimientos": [
+    "PRC_UPSERT_RE01_DESDE_DESFASE"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G5-013 (hallazgo de redondeo registrado allí)."
+   ]
+  },
+  {
+   "unidad": "INSERTAR_RECUPERACION | ACT_CONSEC",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-204"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ASIGNAR_CONSECUTIVO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "INSERTA_CONCEPTO_DEDUCIBLE",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-CLRBLK (AMS)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-CLRBLK (SNA)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-049"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: limpiar bloque y recalcular sumarios de pantalla (KEY-CLRBLK)."
+   ]
+  },
+  {
+   "unidad": "KEY-CLRBLK (VSN)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-CLRBLK (VSN) | KEY-DUPREC (VSN) | KEY-DUP-ITEM (VSN)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G5-069"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: teclas anuladas en VSN (H-10)."
+   ]
+  },
+  {
+   "unidad": "KEY-CLRBLK / KEY-DUPREC / KEY-DUP-ITEM (AMS)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G3-027"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: teclas anuladas en AMS (H-10)."
+   ]
+  },
+  {
+   "unidad": "KEY-CLRREC (SNA)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-049"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: ajuste de sumario de pantalla al limpiar registro (KEY-CLRREC)."
+   ]
+  },
+  {
+   "unidad": "KEY-CLRREC (VSN)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G5-068"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: KEY-CLRREC de VSN ajusta acumulados de pantalla al limpiar un registro."
+   ]
+  },
+  {
+   "unidad": "KEY-COMMIT",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-140",
+    "RN-141",
+    "RN-146",
+    "RN-147",
+    "RN-148",
+    "RN-149",
+    "RN-150",
+    "RN-151",
+    "RN-152",
+    "RN-154",
+    "RN-155-A",
+    "RN-155-B",
+    "RN-158",
+    "RN-NEW-102"
+   ],
+   "reglas_descartadas": [
+    "R-G2-089",
+    "R-G6-042",
+    "R-G6-043",
+    "RN-142",
+    "RN-143",
+    "RN-144",
+    "RN-145",
+    "RN-153",
+    "RN-156",
+    "RN-157"
+   ],
+   "procedimientos": [
+    "PRC_AJUSTAR_DEUDA_CANON_CUOTA",
+    "PRC_COPIAR_RESPONSABLE_COBRO",
+    "PRC_INSERTAR_AJUSTE_CANON_CUOTA",
+    "PRC_INVOCAR_VALIDAR_CUOTA",
+    "PRC_REGISTRAR_SINIESTRO",
+    "PRC_VALIDAR_COHERENCIA_FECHAS",
+    "PRC_VALIDAR_FECHA_DESDE_LIQUIDACION",
+    "PRC_VERIFICAR_AVISO_CREADO",
+    "PRC_VERIFICAR_DEUDA_GENERADA"
+   ],
+   "motivos_descarte": [
+    "Confirmación con Enter y GLOBAL.CAMBIO_FECHA son de pantalla; el recálculo por cambio de mora lo cubre R-G1-073.",
+    "Orden de ejecución de pantalla (POST antes de validaciones, H-22); en la API las validaciones van antes de cualquier persistencia.",
+    "duplicada de R-G1-031 (RN-016: póliza individual con vigencia terminada). Hallazgo: aquí V_POL_FCHA_HSTA_ACTUAL solo se asigna si SNA_POLIZA"
+   ]
+  },
+  {
+   "unidad": "KEY-COMMIT (tramo límites de cobertura)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-160",
+    "RN-161",
+    "RN-162",
+    "RN-163"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_VENCIMIENTO_LIMITE",
+    "PRC_OBJETAR_POR_LIMITE"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-COMMIT (tramo reservas MABO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-164",
+    "RN-165",
+    "RN-166",
+    "RN-167"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_RESERVA",
+    "PRC_INGRESAR_RESERVA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-DELREC (DVA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-042-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ORQ_ANULAR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-DELREC (SNA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-042-A"
+   ],
+   "reglas_descartadas": [
+    "RN-049"
+   ],
+   "procedimientos": [
+    "PRC_ORQ_ANULAR"
+   ],
+   "motivos_descarte": [
+    "ui: ajuste de sumario de pantalla al borrar registro (KEY-DELREC); los sumarios los calcula R-G1-022."
+   ]
+  },
+  {
+   "unidad": "KEY-DELREC (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-181",
+    "RN-182",
+    "RN-183-A"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_BORRAR_CONCEPTO_DEUDA_Y_TOTALES",
+    "PRC_VALIDAR_BORRADO_CONCEPTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-DELREC (VSN) | POST-DELETE (VSN)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-229"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G5-055 y R-G5-057 (descripción de la secuencia de borrado)."
+   ]
+  },
+  {
+   "unidad": "KEY-DUP-ITEM (AMS)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-DUP-ITEM (VSN)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-DUPREC (AMS)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-DUPREC (SNA)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-049"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: ajuste de sumario de pantalla al duplicar registro (KEY-DUPREC)."
+   ]
+  },
+  {
+   "unidad": "KEY-DUPREC (VSN)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-029-A",
+    "RN-029-B",
+    "RN-030",
+    "RN-NEW-21",
+    "RN-NEW-22",
+    "RN-NEW-23",
+    "RN-NEW-24",
+    "RN-NEW-26",
+    "RN-NEW-27",
+    "RN-NEW-28"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_RANGO_COBRO",
+    "PRC_CARGAR_AVISO_OBJETADO",
+    "PRC_CARGAR_FECHA_PAGO",
+    "PRC_ORQ_CARGAR_CONCEPTOS_ALTA",
+    "PRC_RECONCILIAR_POLIZA_CESION",
+    "PRC_VALIDAR_VIGENCIA_COBRO_INDIVIDUAL"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO) / F_POLIZA_PROVISORIA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-028-A",
+    "RN-028-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_POLIZA_NO_PROVISORIA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "KEY-NEXT-ITEM (DVA.DVA_FCHA_MRA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-024",
+    "RN-025",
+    "RN-026",
+    "RN-027-A",
+    "RN-NEW-31",
+    "RN-NEW-32"
+   ],
+   "reglas_descartadas": [
+    "RN-022"
+   ],
+   "procedimientos": [
+    "PRC_ORQ_CARGAR_CONCEPTOS_ALTA",
+    "PRC_VALIDAR_MORA_UNICA",
+    "PRC_VALIDAR_PAGO_ANTERIOR",
+    "PRC_VALIDAR_RANGO_FECHA_MORA"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G1-063 (misma regla de 180 días en otro trigger)."
+   ]
+  },
+  {
+   "unidad": "KEY-NEXT-ITEM (VSN.VSN_CNCPTO_VLOR)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "LOV CGFK$VSN_CNCPTO_VLOR",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-90"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_CONCEPTO_PRODUCTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "MENSAJE_ERRORES",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-260"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "Código de error de Forms 40100 (primer registro); pantalla pura.",
+    "Código de error de Forms 40102; pantalla pura.",
+    "Código de error de Forms 40103; pantalla pura."
+   ]
+  },
+  {
+   "unidad": "MENSAJE_INFORMATIVOS",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "NRO_SOL",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-57"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_RESOLVER_NUMERO_SOLICITUD_ARRENDATARIO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ON-CHECK-DELETE-MASTER (AMS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-039"
+   ],
+   "reglas_descartadas": [
+    "RN-104"
+   ],
+   "procedimientos": [
+    "PRC_ORQ_ANULAR"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G2-019 (amparo no se borra con conceptos hijos)."
+   ]
+  },
+  {
+   "unidad": "ON-CHECK-DELETE-MASTER (DVA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-040"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ORQ_ANULAR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ON-CHECK-DELETE-MASTER (SNA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-038"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ORQ_ANULAR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ON-DELETE (SNA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-041"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ANULAR_AVISO_Y_DEUDA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "ON-ERROR (AMS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-107-A",
+    "RN-107-B",
+    "RN-107-C",
+    "RN-107-D"
+   ],
+   "reglas_descartadas": [
+    "R-G3-026",
+    "RN-108",
+    "RN-109"
+   ],
+   "procedimientos": [
+    "PRC_MAPEAR_FK_AMPARO_HIJOS"
+   ],
+   "motivos_descarte": [
+    "Error de Forms 41105 de navegación (buscar amparos sin aviso).",
+    "Error de Forms 41106 (insertar amparos sin aviso); en la API los amparos se registran con el aviso.",
+    "duplicada de R-G3-003 (el amparo debe existir); aquí es el mapeo de ORA-02291 AMS_APR_FK."
+   ]
+  },
+  {
+   "unidad": "ON-ERROR (SNA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-250",
+    "RN-252-A",
+    "RN-252-B",
+    "RN-252-C",
+    "RN-252-D",
+    "RN-252-E",
+    "RN-252-F",
+    "RN-252-G"
+   ],
+   "reglas_descartadas": [
+    "RN-251",
+    "RN-253",
+    "RN-257",
+    "RN-258",
+    "RN-259"
+   ],
+   "procedimientos": [
+    "PRC_MAPEAR_FK_AVISO_HIJOS_1",
+    "PRC_MAPEAR_FK_AVISO_HIJOS_2"
+   ],
+   "motivos_descarte": [
+    "Error de Forms 41105 de navegación (buscar avisos sin registro de deuda); en la API deuda y aviso se registran juntos.",
+    "Error de Forms 41106 de navegación (insertar aviso sin registro de deuda); en la API se registran juntos.",
+    "Error de Forms no clasificado; pantalla pura."
+   ]
+  },
+  {
+   "unidad": "ON-ERROR (VSN)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-184",
+    "RN-185"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "Error de Forms 41105/41106 de navegación (amparo requerido para buscar o insertar valores); en la API se registran juntos.",
+    "duplicada de R-G5-024 y R-G4-030 (el concepto debe existir y estar permitido); aquí es el mapeo de ORA-02291 VSN_VAR_FK."
+   ]
+  },
+  {
+   "unidad": "POST-DELETE (VSN)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-DELETE (VSN) | PR_BORRA_VALOR",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-229"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_INVOCAR_BORRADO_LIQUIDACION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-FORM",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-INSERT (AMS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-105-A",
+    "RN-105-B"
+   ],
+   "reglas_descartadas": [
+    "R-G5-017"
+   ],
+   "procedimientos": [
+    "PRC_ORQ_PERSISTIR_CABECERA_ALTA"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G3-014 (RN-105: INSERTAR_RECUPERACION tras insertar el amparo)."
+   ]
+  },
+  {
+   "unidad": "POST-INSERT (SNA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-50"
+   ],
+   "reglas_descartadas": [
+    "R-G2-088"
+   ],
+   "procedimientos": [
+    "PRC_ASOCIAR_ARRENDATARIOS_DEUDA"
+   ],
+   "motivos_descarte": [
+    "vigente=false: INSERTAR_LIMITE comentado (pasó a un trigger de BD)."
+   ]
+  },
+  {
+   "unidad": "POST-INSERT (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-173-B",
+    "RN-174-A",
+    "RN-174-B",
+    "RN-175",
+    "RN-178",
+    "RN-179",
+    "RN-NEW-86"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_INSERTAR_AUMENTOS_CONCEPTO",
+    "PRC_INSERTAR_VALORES_DEUDA_FALTANTES",
+    "PRC_INVOCAR_LIQUIDACION_ALTA",
+    "PRC_ORQ_PERSISTIR_DESFASE",
+    "PRC_REGISTRAR_SINIESTRO_NUEVO",
+    "PRC_UPSERT_RECUPERACION_MENSUAL"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (AMS)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G3-017",
+    "R-G3-018",
+    "RN-106"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G1-011 (significado de AMS_ESTDO).",
+    "duplicada de R-G1-017 (PR_TIPO_DE_PRIMA al consultar).",
+    "duplicada de R-G3-001 y R-G1-016 (re-validación del amparo existente al consultar)."
+   ]
+  },
+  {
+   "unidad": "POST-QUERY (AMS) / CGDV$CHK_CHAR_REF_CODES",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-075-C"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_SIGNIFICADOS_ESTADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (AMS) / CGFK$CHK_AMS_AMS_APR_FK",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-07"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_AMPARO_ENTRADA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (AMS) / PR_TIPO_DE_PRIMA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-08"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_TIPO_TARIFA_AMPARO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (ARR_RET)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-054"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G1-021 (nombre del arrendatario con PK_TERCEROS.F_NOMBRES; retirados)."
+   ]
+  },
+  {
+   "unidad": "POST-QUERY (ARR_RET) | POST-QUERY (ARR_VIG)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-12"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_ARRENDATARIOS_CONSULTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (ARR_VIG)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-054"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G1-021 (nombre del arrendatario con PK_TERCEROS.F_NOMBRES; vigentes)."
+   ]
+  },
+  {
+   "unidad": "POST-QUERY (DVA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-073",
+    "RN-NEW-01",
+    "RN-NEW-02"
+   ],
+   "reglas_descartadas": [
+    "R-G1-008"
+   ],
+   "procedimientos": [
+    "PRC_CARGAR_ARRENDATARIO_PRINCIPAL",
+    "PRC_CARGAR_POLIZA_SOLICITUD"
+   ],
+   "motivos_descarte": [
+    "vigente=false: TRAER_ULTIMO_AUMENTO comentada por lentitud."
+   ]
+  },
+  {
+   "unidad": "POST-QUERY (SNA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-04",
+    "RN-NEW-05",
+    "RN-NEW-06"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_AVISOS_CONSULTA",
+    "PRC_CARGAR_FECHA_PAGO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (SNA) / CGDV$CHK_CHAR_REF_CODES",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-075-A",
+    "RN-075-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_SIGNIFICADOS_ESTADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (SNA) / CGFK$CHK_SNA_SNA_CAS_FK",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-03"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_CAUSA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-QUERY (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-09",
+    "RN-NEW-10",
+    "RN-NEW-11"
+   ],
+   "reglas_descartadas": [
+    "R-G5-067"
+   ],
+   "procedimientos": [
+    "PRC_CARGAR_CONCEPTOS_CONSULTA"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G1-018, R-G1-019 y R-G1-020 (POST-QUERY de VSN)."
+   ]
+  },
+  {
+   "unidad": "POST-UPDATE (DVA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-268"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_DEUDA_MORA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-UPDATE (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-173-A",
+    "RN-176-A",
+    "RN-176-B",
+    "RN-180",
+    "RN-NEW-91"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO",
+    "PRC_INVOCAR_LIQUIDACION_CAMBIO",
+    "PRC_REGISTRAR_SINIESTRO_NUEVO",
+    "PRC_UPSERT_RECUPERACION_MENSUAL"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-UPDATE (VSN) | POST-INSERT (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-172",
+    "RN-177"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ACTUALIZAR_RECUPERACION_RM",
+    "PRC_VALIDAR_RECUPERACION_MENSUAL_BASE"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "POST-UPDATE (VSN) | POST-INSERT (VSN) | PRE-UPDATE (VSN) | PRE-INSERT (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-103"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_PERIODOS_CONCEPTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-DELETE (DVA)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-042"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "Sin efecto: verificación con P_CHECK_BOTH=FALSE; cubierta por R-G2-024."
+   ]
+  },
+  {
+   "unidad": "PRE-DELETE (SNA)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-042"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "Sin efecto: CGRI$CHK_AVSOS_SNSTROS con P_CHECK_BOTH=FALSE no comprueba nada; cubierta por R-G2-022."
+   ]
+  },
+  {
+   "unidad": "PRE-INSERT (AMS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-100",
+    "RN-101",
+    "RN-102-A",
+    "RN-102-B"
+   ],
+   "reglas_descartadas": [
+    "RN-103"
+   ],
+   "procedimientos": [
+    "PRC_PREPARAR_DATOS_AMPARO"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G2-001 (RN-031: rechazo por doble reporte antes de insertar)."
+   ]
+  },
+  {
+   "unidad": "PRE-INSERT (DVA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-269-A",
+    "RN-269-B"
+   ],
+   "reglas_descartadas": [
+    "R-G2-086",
+    "RN-031",
+    "RN-070"
+   ],
+   "procedimientos": [
+    "PRC_PREPARAR_DATOS_DEUDA"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G2-001 (misma validación RN-031 en PRE-INSERT de DVA).",
+    "duplicada de R-G2-084 (fecha de desocupación NULL al insertar la deuda).",
+    "vigente=false: bloque comentado del PRE-INSERT de DVA."
+   ]
+  },
+  {
+   "unidad": "PRE-INSERT (SNA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-031",
+    "RN-032",
+    "RN-034",
+    "RN-035-A",
+    "RN-035-B",
+    "RN-036",
+    "RN-037-A",
+    "RN-037-B",
+    "RN-NEW-41",
+    "RN-NEW-42",
+    "RN-NEW-43",
+    "RN-NEW-44",
+    "RN-NEW-45",
+    "RN-NEW-46"
+   ],
+   "reglas_descartadas": [
+    "RN-033"
+   ],
+   "procedimientos": [
+    "PRC_CALCULAR_MARCAS_AVISO_DESEMPLEO",
+    "PRC_INSERTAR_AVISO",
+    "PRC_MARCAR_AVISO_AUMENTO",
+    "PRC_PREPARAR_AUDITORIA_AVISO",
+    "PRC_PREPARAR_DATOS_AVISO",
+    "PRC_RECHAZAR_DOBLE_REPORTE",
+    "PRC_VALIDAR_CAUSA",
+    "PRC_VALIDAR_VALORES_AVISO"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G2-004 (condición de invocación y doble manejo de errores del mismo consecutivo)."
+   ]
+  },
+  {
+   "unidad": "PRE-INSERT (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-092-A",
+    "RN-NEW-92"
+   ],
+   "reglas_descartadas": [
+    "RN-186"
+   ],
+   "procedimientos": [
+    "PRC_CALCULAR_TOTALES_CONCEPTO",
+    "PRC_PREPARAR_DATOS_CONCEPTO"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G2-001 (RN-031: rechazo por doble reporte antes de insertar)."
+   ]
+  },
+  {
+   "unidad": "PRE-QUERY (DVA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-270"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_DEUDA_CONSULTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-QUERY (SNA)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G2-048"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: advertencia de sumarios en consulta restringida; duplicada de R-G1-022."
+   ]
+  },
+  {
+   "unidad": "PRE-QUERY (SNA) / CGFK$DEFAULT_WHERE",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G1-023"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: restricción de ENTER-QUERY por descripción de causa."
+   ]
+  },
+  {
+   "unidad": "PRE-QUERY (SNA) / CGSD$GET_SUM_ON_QUERY",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-13"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_AVISOS_CONSULTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (DVA.DVA_DIAS_DSFSE)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (DVA.DVA_DIAS_DSFSE) | PRE-TEXT-ITEM (DVA.DVA_VLOR_DSFSE)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G5-003"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: guarda valores previos en variables de pantalla (ANT_*); el paquete los lee de BD."
+   ]
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (DVA.DVA_FCHA_MRA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-30"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_AVISO_EXISTENTE"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (DVA.DVA_VLOR_DSFSE)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (SNA.SNA_POLIZA_SIMON)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (VSN.DRV_DIAS1)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (VSN.DRV_DIAS2)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (VSN.DRV_VLOR1)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (VSN.DRV_VLOR2)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (VSN.DRV_VLOR_AVSDO)",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRE-TEXT-ITEM (VSN.VSN_PRDOS)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G5-026"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: guarda valores previos en SVE_VSN_* de pantalla."
+   ]
+  },
+  {
+   "unidad": "PRE-UPDATE (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-092-B"
+   ],
+   "reglas_descartadas": [
+    "RN-170"
+   ],
+   "procedimientos": [
+    "PRC_CALCULAR_TOTALES_CONCEPTO"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G5-037 (RN-170 es el mismo cálculo del PRE-UPDATE con marca 'A')."
+   ]
+  },
+  {
+   "unidad": "PRE-UPDATE (VSN) | PRE-INSERT (VSN)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-171"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_TOTALES_CONCEPTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PRESENTACION",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_BORRA_VALOR",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_BUSCAR_RSGOS_VGNTES",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-110",
+    "RN-111",
+    "RN-112",
+    "RN-113-A",
+    "RN-113-B",
+    "RN-114",
+    "RN-115",
+    "RN-116-A",
+    "RN-116-B",
+    "RN-117-A",
+    "RN-117-B",
+    "RN-119",
+    "RN-NEW-62",
+    "RN-NEW-63",
+    "RN-NEW-64",
+    "RN-NEW-66"
+   ],
+   "reglas_descartadas": [
+    "R-G4-003",
+    "R-G4-011",
+    "R-G4-017",
+    "R-G4-022"
+   ],
+   "procedimientos": [
+    "PRC_AJUSTAR_MORA_A_PERIODO",
+    "PRC_CARGAR_FECHA_RETIRO",
+    "PRC_CARGAR_RIESGO_VIGENTE",
+    "PRC_INICIALIZAR_CONTEXTO",
+    "PRC_ORQ_CARGAR_CONCEPTOS_ALTA",
+    "PRC_RESOLVER_CARGA_MORA_ANTERIOR_SIN_RECIBO",
+    "PRC_RESOLVER_CARGA_RETIRO",
+    "PRC_RESOLVER_CARGA_VIGENTE",
+    "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL"
+   ],
+   "motivos_descarte": [
+    "Rama inalcanzable: el IF interno 'mora < RVI_FCHA_DSDE_ACTUAL' siempre se cumple dentro del ELSE externo.",
+    "Restablecimiento de banderas y foco de pantalla (GENERA, PRIMER, GO_ITEM).",
+    "duplicada de R-G1-029 (IBUSCA_POLIZA); solo V_RESUL se usa después."
+   ]
+  },
+  {
+   "unidad": "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-127",
+    "RN-128-A",
+    "RN-128-B",
+    "RN-128-C",
+    "RN-128-D",
+    "RN-128-E",
+    "RN-128-F",
+    "RN-129",
+    "RN-130",
+    "RN-131",
+    "RN-132",
+    "RN-133",
+    "RN-134",
+    "RN-NEW-76",
+    "RN-NEW-77",
+    "RN-NEW-78"
+   ],
+   "reglas_descartadas": [
+    "R-G4-058"
+   ],
+   "procedimientos": [
+    "PRC_AJUSTAR_ACUMULADOS_RECORTE",
+    "PRC_CARGAR_FECHA_AUMENTO_RIESGO",
+    "PRC_DECIDIR_RECORTE_PERIODOS",
+    "PRC_RECARGAR_POR_CAMBIO_MORA",
+    "PRC_RECORTAR_FRACCIONADO_ANTERIOR",
+    "PRC_RECORTAR_FRACCIONADO_CIERRE",
+    "PRC_RECORTAR_NO_FRACCIONADO"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G4-021 (UP_VLDAR_RGSTRO_SNSTRO al terminar la carga); el resto es restablecimiento de banderas y foco de pantalla."
+   ]
+  },
+  {
+   "unidad": "PR_BUSCA_CONCEPTO_SNSTRO",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-123"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_CONCEPTO_NO_REGISTRADO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_CAMBIA_LIQUIDACION",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_CAMBIO_SEGURO",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_COMMIT",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G6-041"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "ui: PR_COMMIT con alerta CG$ASK_COMMIT y limpieza de bloque; el cálculo de deuda lo cubre R-G6-012."
+   ]
+  },
+  {
+   "unidad": "PR_CONSULTA_RSGOS_SGMNTO",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-074"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_CAMBIOS_ARRENDATARIOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_CORREGIR_LIQ_AUMENTOS",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_DESCRIBE_CONCEPTO",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-121",
+    "RN-122"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_CONCEPTO_PRODUCTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_ENVIA_LIQUIDACION",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "PR_TIPO_DE_PRIMA",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G3-006",
+    "R-G3-007"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G1-017 (PR_TIPO_DE_PRIMA).",
+    "duplicada de R-G1-017 (tarifa 'U' por defecto)."
+   ]
+  },
+  {
+   "unidad": "PR_VALIDA_AMPARO",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G3-028"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "vigente=false: PR_VALIDA_AMPARO sin invocadores (H-04)."
+   ]
+  },
+  {
+   "unidad": "PR_VALIDA_CONCEPTO",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-125",
+    "RN-NEW-72",
+    "RN-NEW-73",
+    "RN-NEW-74",
+    "RN-NEW-75"
+   ],
+   "reglas_descartadas": [
+    "RN-124"
+   ],
+   "procedimientos": [
+    "PRC_RECALCULAR_CONCEPTO_UNICO"
+   ],
+   "motivos_descarte": [
+    "Rama inalcanzable: repite la condición implícita del ELSE externo (mensaje informativo)."
+   ]
+  },
+  {
+   "unidad": "PR_VALIDA_PAGO_ANTERIOR",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-027-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_PAGO_ANTERIOR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "Propiedades de bloque ARR",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-053"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "El bloque ARR no se usa: ningún trigger abre WINDOW3 ni navega a él (posible resto de versión anterior)."
+   ]
+  },
+  {
+   "unidad": "Propiedades de bloque ARR_RET / ARR_VIG",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-053"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_ARRENDATARIOS_CONSULTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "Propiedades de bloque DVA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-042-C"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ORQ_ANULAR"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "Query WHERE del bloque DVA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-071"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_DEUDA_CONSULTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "Query WHERE del bloque SNA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-072"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_AVISOS_CONSULTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "RIESGO_PERIODO_ACTUAL (PR_BUSCAR_RSGOS_VGNTES)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-120-A",
+    "RN-NEW-67",
+    "RN-NEW-68",
+    "RN-NEW-69"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_PERIODO_VIGENTE"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "RIESGO_PERIODO_ANTERIOR (PR_BUSCAR_RSGOS_VGNTES)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-120-B",
+    "RN-NEW-70"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_PERIODO_RECIBOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "RIESGO_PERIODO_ANTERIOR / RIESGO_PERIODO_ACTUAL (PR_BUSCAR_RSGOS_VGNTES_DIF_MRA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-79"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_RECARGAR_POR_CAMBIO_MORA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "RIESGO_PERIODO_ANTERIOR_R (PR_BUSCAR_RSGOS_VGNTES)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-71"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_PERIODO_RECIBOS_RECUPERACION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "TRAER_PERIODOS",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-80",
+    "RN-NEW-81"
+   ],
+   "reglas_descartadas": [
+    "R-G1-080",
+    "R-G4-061"
+   ],
+   "procedimientos": [
+    "PRC_CARGAR_PERIODO_CONTABLE"
+   ],
+   "motivos_descarte": [
+    "Rama inalcanzable de TRAER_PERIODOS (resta negativa >= 5 es siempre falsa).",
+    "vigente=false: TRAER_PERIODOS no se invoca y su salida nunca se asigna (H-11)."
+   ]
+  },
+  {
+   "unidad": "UP_VLDAR_RGSTRO_SNSTRO",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-82",
+    "RN-NEW-83"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "VALIDAR_CUOTA",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "VALIDAR_DEUDA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-104"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_CONCEPTOS_MINIMOS"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "VALIDAR_DVA",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G6-031"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G6-011 (RN-150: existencia de cabecera y aviso)."
+   ]
+  },
+  {
+   "unidad": "VALIDA_CNCPTO_SIN",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "VALIDA_SEGURO_INDEMNIZA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-101"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_AJUSTE_CANON_CUOTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "VERIFICAR_SIN_ANTERIOR",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-33",
+    "RN-NEW-34",
+    "RN-NEW-35",
+    "RN-NEW-36"
+   ],
+   "reglas_descartadas": [
+    "R-G1-079",
+    "RN-026"
+   ],
+   "procedimientos": [
+    "PRC_VERIFICAR_DOBLE_REPORTE_LIQUIDADO",
+    "PRC_VERIFICAR_DOBLE_REPORTE_MES_ANTERIOR",
+    "PRC_VERIFICAR_MISMA_MORA"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G1-068 (misma validación en VERIFICAR_SIN_ANTERIOR).",
+    "vigente=false: variante comentada."
+   ]
+  },
+  {
+   "unidad": "WHEN-BUTTON-PRESSED (DRC.SALIR)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-055"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G2-105 (dirección del inmueble obligatoria); aquí es el botón SALIR de DRC (navegación)."
+   ]
+  },
+  {
+   "unidad": "WHEN-BUTTON-PRESSED (TOOLBAR.ANULAR)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-046",
+    "RN-048",
+    "RN-NEW-49"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_ORQ_ANULAR",
+    "PRC_VALIDAR_ENTRADA_ANULACION"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-BUTTON-PRESSED (TOOLBAR.ARRENDATARIOS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-051-A",
+    "RN-051-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_ARRENDATARIOS_CONSULTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-BUTTON-PRESSED (TOOLBAR.DESOCUPA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-067",
+    "RN-068"
+   ],
+   "reglas_descartadas": [
+    "R-G2-125",
+    "RN-271"
+   ],
+   "procedimientos": [
+    "PRC_VALIDAR_DESOCUPACION"
+   ],
+   "motivos_descarte": [
+    "Navegación: PR_COMMIT y CALL_FORM('IDSCPCION').",
+    "Retorno de la forma llamada IDSCPCION por GLOBAL.FCHA_DSCPCION; la reconsulta descarta la asignación de pantalla."
+   ]
+  },
+  {
+   "unidad": "WHEN-CREATE-RECORD (DVA)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-CREATE-RECORD (SNA)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "RN-050"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G2-013 (herencia de póliza, clase y ramo al aviso); GLOBAL.DIRECCION es estado de pantalla."
+   ]
+  },
+  {
+   "unidad": "WHEN-NEW-BLOCK-INSTANCE (DRC)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-53"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_DIRECCION_ESTUDIO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-NEW-RECORD-INSTANCE (VSN.VSN_PRDOS)",
+   "categoria": "Descartada",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [
+    "R-G5-030"
+   ],
+   "procedimientos": [],
+   "motivos_descarte": [
+    "duplicada de R-G4-021 (UP_VLDAR_RGSTRO_SNSTRO); aquí es el disparo al entrar a un registro de pantalla."
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (AMS.AMS_CDGO_AMPRO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-069",
+    "RN-081",
+    "RN-082"
+   ],
+   "reglas_descartadas": [
+    "RN-082"
+   ],
+   "procedimientos": [
+    "FUN_ES_AMPARO_ADICIONAL",
+    "PRC_VALIDAR_AMPARO_ADICIONAL",
+    "PRC_VALIDAR_AMPARO_ENTRADA"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G2-122 (misma condición de desocupación para amparos '02'..'05')."
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DVA.DRV_FCHA_AVISO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-021",
+    "RN-NEW-20"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ORQ_VALIDAR_FECHAS_ALTA",
+    "PRC_VALIDAR_FECHA_AVISO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DVA.DVA_DIAS_DSFSE)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-076",
+    "RN-077"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_DESFASE_MANUAL"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DVA.DVA_FCHA_MRA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-022",
+    "RN-023"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_RANGO_FECHA_MORA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-011",
+    "RN-020-A",
+    "RN-NEW-18",
+    "RN-NEW-19"
+   ],
+   "reglas_descartadas": [
+    "R-G1-025",
+    "R-G1-044"
+   ],
+   "procedimientos": [
+    "PRC_CARGAR_CAMBIOS_ARRENDATARIOS",
+    "PRC_CARGAR_MARCAS_DESEMPLEO",
+    "PRC_ORQ_CONSULTAR_CABECERA",
+    "PRC_VALIDAR_SOLICITUD"
+   ],
+   "motivos_descarte": [
+    "Reinicio de variables de pantalla; el paquete calcula las marcas en cada llamada.",
+    "vigente=false: alerta de límite especial comentada."
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD) / PKG_POLIZA_DESEMPLEO.prc_dat_plza_dsmpleo",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-020-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_MARCAS_DESEMPLEO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD) / PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_PERI_CARENCIA",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-019"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_MARCAS_DESEMPLEO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD) / PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_POLDES_VIGENTE",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-018"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_MARCAS_DESEMPLEO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (DVA.DVA_VLOR_DSFSE)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-078-A",
+    "RN-078-B",
+    "RN-NEW-84"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_ACUMULADOS_DESFASE",
+    "PRC_UPSERT_RE01_DESDE_DESFASE",
+    "PRC_VALIDAR_DESFASE_MANUAL"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SNA.SNA_CAUSA_SNSTRO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-262-A"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_CAUSA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SNA.SNA_FCHA_AVSO)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-25"
+   ],
+   "reglas_descartadas": [
+    "RN-030"
+   ],
+   "procedimientos": [
+    "PRC_CARGAR_ESTUDIO_SOLICITUD"
+   ],
+   "motivos_descarte": [
+    "duplicada de R-G1-048 y R-G1-051 (mismo cálculo y rechazo en otro trigger)."
+   ]
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (SNA.SNA_POLIZA_SIMON)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.DRV_DIAS1)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.DRV_DIAS2)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR1)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR2)",
+   "categoria": "Sin reglas en esta corrida",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+   "categoria": "Reglas en el paquete hermano",
+   "reglas_que_aplican": [],
+   "reglas_descartadas": [],
+   "procedimientos": [],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.VSN_CNCPTO_VLOR)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-083",
+    "RN-084",
+    "RN-NEW-89"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CALCULAR_ACUMULADOS_CONCEPTOS",
+    "PRC_VALIDAR_CONCEPTO_RECUPERACION_POLIZA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.VSN_CNCPTO_VLOR) | KEY-NEXT-ITEM (VSN.VSN_CNCPTO_VLOR)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-NEW-88"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_ORQ_CARGAR_CONCEPTOS_ALTA"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.VSN_FCHA_DSDE)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-088",
+    "RN-089"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_FECHAS_CONCEPTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.VSN_FCHA_HSTA)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-090",
+    "RN-091-A",
+    "RN-091-B"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_VALIDAR_FECHAS_CONCEPTO"
+   ],
+   "motivos_descarte": []
+  },
+  {
+   "unidad": "WHEN-VALIDATE-ITEM (VSN.VSN_PRDOS)",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-085",
+    "RN-086",
+    "RN-087"
+   ],
+   "reglas_descartadas": [
+    "RN-086"
+   ],
+   "procedimientos": [
+    "PRC_AJUSTAR_PRIMER_MES_FRACCIONADO",
+    "PRC_CALCULAR_TOTALES_CONCEPTO",
+    "PRC_VALIDAR_PERIODOS_CONCEPTO"
+   ],
+   "motivos_descarte": [
+    "vigente=false: rama comentada de RN-086."
+   ]
+  },
+  {
+   "unidad": "WHERE / ORDER BY del bloque ARR_RET",
+   "categoria": "Implementada",
+   "reglas_que_aplican": [
+    "RN-052"
+   ],
+   "reglas_descartadas": [],
+   "procedimientos": [
+    "PRC_CARGAR_ARRENDATARIOS_CONSULTA"
+   ],
+   "motivos_descarte": []
+  }
+ ],
+ "objetos_bd": [
+  {
+   "objeto": "PKG_CNTROL_RESERVA.PRC_GENERA_LOG",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_CNTROL_RESERVA.PRC_INGRESO_RESERVA",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_CNTROL_RESERVA.PRC_REF_CODES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_CNTROL_RESERVA.REGISTRO_CONTABLE_RSV",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_OBJETAR_SUBSANAR.FUN_CDGO_RECUP",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_OBJETAR_SUBSANAR.PRC_BORRA_DDCCIONES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_OBJETAR_SUBSANAR.PRC_CAMBIA_CONCEPTOS",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_OBJETAR_SUBSANAR.PRC_CAMBIA_ESTDO_SNSTRO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_OBJETAR_SUBSANAR.PRC_INSERT_VLRES_DDAS_TMP",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_OBJETAR_SUBSANAR.PRC_OBJETAR",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_OBJETAR_SUBSANAR.PRC_SUSPENDE_LQDCION",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_ANEXO_HOGAR",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_DESTINO_SOLICITUD",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_DIVISION_DIRECCION",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_MESES_HOGAR",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_REQUIERE_AMPARO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_REQUIERE_BASICO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_SERVICIO_ASISTENCIA",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_TIENE_RETIRO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_VALIDA_PAGO_PLZA",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "FU_VALIDA_SOLICITUD"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_VALIDA_SEGURO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_VALIDA_SEGURO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_VALIDA_VALOR",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.FUN_VALOR_CONCEPTO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_ACTUALIZA_AMPAROS",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_ACTUALIZA_VALOR",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_ACTUALIZA_VALORES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_AMPAROS",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_ARRENDATARIOS",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_BORRAR_REGISTROS",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_CALCULAR_RETROACTIVIDAD",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_INGRESOS",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_INSERTA_NOVEDAD",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_LIQUIDACION",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_LIQUIDACION_T",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_NOVEDADES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_VALIDAR_ANULADO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_VALIDA_MANUAL",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_VALORES_PRIMAS",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_OPERACION.PRC_VALOR_BASE",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_POLIZA_DESEMPLEO.PRC_DAT_PLZA_DSMPLEO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)"
+  },
+  {
+   "objeto": "PKG_SINIESTROS.FUN_CONSULTA_PERIODO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "PKG_SINIESTROS.FUN_FCHA_PAGO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)"
+  },
+  {
+   "objeto": "PKG_SINIESTROS.FUN_FORMA_GIRO_PLZA",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)"
+  },
+  {
+   "objeto": "PKG_SINIESTROS.FUN_TPO_SNSTRO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)"
+  },
+  {
+   "objeto": "PKG_SINIESTROS.FUN_VALIDA_ORDEN",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)"
+  },
+  {
+   "objeto": "PKG_SINIESTROS.VALIDA_ORDEN_FECHA",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)"
+  },
+  {
+   "objeto": "PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_FECHA_SINIDES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "PRE-INSERT (SNA)"
+  },
+  {
+   "objeto": "PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_PERI_CARENCIA",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)"
+  },
+  {
+   "objeto": "PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_POLDES_VIGENTE",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)"
+  },
+  {
+   "objeto": "PKG_SINIESTRO_DESEMPLEO.PRC_INS_ERRORES_INTERFAZ",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)"
+  },
+  {
+   "objeto": "PK_TERCEROS.CLIENTE_RESTRINGIDO",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "GUARDAR_ARRENDATARIOS"
+  },
+  {
+   "objeto": "PK_TERCEROS.F_NOMBRES",
+   "tipo": "rutina_paquete",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "POST-QUERY (ARR_RET)"
+  },
+  {
+   "objeto": "BUSCAR_CERTIFICADO",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "PRE-INSERT (SNA)"
+  },
+  {
+   "objeto": "DEDUCIBLES",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_ENVIA_LIQUIDACION"
+  },
+  {
+   "objeto": "ENVIAR_CORREO",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "ENVIAR_CORREO_ELEC"
+  },
+  {
+   "objeto": "FECHA_INGRESO_SEG",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "KEY-COMMIT"
+  },
+  {
+   "objeto": "FECHA_RETIRO_SEG",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_ENVIA_LIQUIDACION"
+  },
+  {
+   "objeto": "FUN_FCHA_INGRSO",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "KEY-NEXT-ITEM (DVA.DVA_FCHA_MRA)"
+  },
+  {
+   "objeto": "FUN_PERMISO_USUARIO",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "WHEN-BUTTON-PRESSED (TOOLBAR.DEVOLUCION)"
+  },
+  {
+   "objeto": "FU_BORRA_CONCEPTO_DEUDA",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "KEY-DELREC (VSN)"
+  },
+  {
+   "objeto": "FU_RESTA_MES30",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "PR_ENVIA_LIQUIDACION"
+  },
+  {
+   "objeto": "F_ESBISIESTO",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "PR_ENVIA_LIQUIDACION"
+  },
+  {
+   "objeto": "F_NMRCION_SNSTROS",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "ACT_CONSEC"
+  },
+  {
+   "objeto": "F_VALORES_ASEGURADOS",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "WHEN-VALIDATE-ITEM (DVA.DVA_DIAS_DSFSE)"
+  },
+  {
+   "objeto": "IBUSCA_ARRENDATARIO",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "POST-QUERY (DVA)"
+  },
+  {
+   "objeto": "IBUSCA_POLIZA",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "La invoca el paquete",
+   "detalle": "POST-QUERY (DVA)"
+  },
+  {
+   "objeto": "INSERTAR_AUDITORIA",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_CAMBIO_SEGURO"
+  },
+  {
+   "objeto": "INSERTA_CONCEPTO_LIQUIDACION",
+   "tipo": "rutina_suelta",
+   "estado": "DESCONOCIDO",
+   "categoria": "El paquete no la invoca",
+   "detalle": "PR_ENVIA_LIQUIDACION"
+  },
+  {
+   "objeto": "ANULA_SINIESTRO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AVSOS_SNSTROS (UPDATE)"
+  },
+  {
+   "objeto": "AUD_AMNTOS_SNSTROS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AMNTOS_SNSTROS (DELETE, UPDATE)"
+  },
+  {
+   "objeto": "AUD_BRRDO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "LQDCNES_DTLLE (DELETE)"
+  },
+  {
+   "objeto": "AUT_ESTDOS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AVSOS_SNSTROS (INSERT, UPDATE)"
+  },
+  {
+   "objeto": "AUT_ESTDOS_DVA",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "DDAS_VGNTES_ARRNDMNTOS (INSERT, UPDATE)"
+  },
+  {
+   "objeto": "B_VLRES_DDAS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "VLRES_DDAS (DELETE, UPDATE)"
+  },
+  {
+   "objeto": "CO532_TR_INSERTA_SINIESTRO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AMPROS_SNSTROS (INSERT)"
+  },
+  {
+   "objeto": "CO532_TR_SINCRONIZA_SINIESTRO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AVSOS_SNSTROS (UPDATE)"
+  },
+  {
+   "objeto": "TRG_ACTLZA_AVSOS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "CASOS_CBRNZA (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_ACTUALIZA_ESTADO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AVSOS_SNSTROS (UPDATE)"
+  },
+  {
+   "objeto": "TRG_AMNTOS_SNSTROS_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AMNTOS_SNSTROS (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_AMPROS_SNSTROS_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AMPROS_SNSTROS (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_AVSOS_SNSTROS_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AVSOS_SNSTROS (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_CLASIFICACION_SINIESTRO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AVSOS_SNSTROS (INSERT)"
+  },
+  {
+   "objeto": "TRG_DEUDOR_DEUDAS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "DDAS_ARRNDTRIOS (INSERT, UPDATE)"
+  },
+  {
+   "objeto": "TRG_HSTRCO_VLRES",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "VLRES_SNSTROS (UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_INDUCCIONES_DDAS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "DDAS_ARRNDTRIOS (INSERT, UPDATE)"
+  },
+  {
+   "objeto": "TRG_LIMITE_SNSTRO",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "VLRES_SNSTROS (INSERT)"
+  },
+  {
+   "objeto": "TRG_LQDCNES_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "LQDCNES (UPDATE, INSERT, DELETE)"
+  },
+  {
+   "objeto": "TRG_LQDCNES_DTLLE_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "LQDCNES_DTLLE (UPDATE, INSERT, DELETE)"
+  },
+  {
+   "objeto": "TRG_LQDCNES_DTLLE_SNSTROS_RN",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "LQDCNES_DTLLE (UPDATE)"
+  },
+  {
+   "objeto": "TRG_NVDES_MVNTOS_RESERVA",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AVSOS_SNSTROS (UPDATE)"
+  },
+  {
+   "objeto": "TRG_VALDA_VLD",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AVSOS_SNSTROS (UPDATE)"
+  },
+  {
+   "objeto": "TRG_VALIDA_FECHA",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "LQDCNES_DTLLE (UPDATE, INSERT)"
+  },
+  {
+   "objeto": "TRG_VLRES_DDAS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "VLRES_DDAS (DELETE)"
+  },
+  {
+   "objeto": "TRG_VLRES_DDAS_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "VLRES_DDAS (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRG_VLRES_LQDCION_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "VLRES_LQDCION (UPDATE, INSERT, DELETE)"
+  },
+  {
+   "objeto": "TRG_VLRES_SNSTROS_CRM",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "VLRES_SNSTROS (INSERT, UPDATE, DELETE)"
+  },
+  {
+   "objeto": "TRI_ACT_DDAS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "VLRES_LQDCION (UPDATE, INSERT)"
+  },
+  {
+   "objeto": "TRI_ACT_LIQUI",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "VLRES_LQDCION (UPDATE, INSERT, DELETE)"
+  },
+  {
+   "objeto": "TRI_DDCNES_ATMTCAS",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "VLRES_LQDCION (UPDATE)"
+  },
+  {
+   "objeto": "TR_AUD_ACTLZCION",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "LQDCNES_DTLLE (UPDATE, INSERT, DELETE)"
+  },
+  {
+   "objeto": "TR_DEUDAS_CLIENTES",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "AMPROS_SNSTROS (INSERT)"
+  },
+  {
+   "objeto": "TR_LQD_FCHA",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "El paquete no la dispara",
+   "detalle": "LQDCNES (UPDATE, INSERT, DELETE)"
+  },
+  {
+   "objeto": "TR_VLDAR_VLRES",
+   "tipo": "trigger",
+   "estado": "ENABLED",
+   "categoria": "La dispara también el paquete",
+   "detalle": "VLRES_SNSTROS (INSERT, UPDATE)"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `lote_005.out.json` con los 35 títulos, uno por cada clave de la entrada. No validé el JSON ni el largo de los títulos con ninguna herramienta.
+
+Algunos títulos son poco específicos porque la entrada no da más detalle:
+- **R-G2-073 a R-G2-079:** las descripciones solo dicen "MENSAJE_ERRORES con ERROR_CODE <n>". Los títulos de esas siete reglas solo se distinguen por el código de error.
+- **RN-254-C:** la descripción solo dice que se pone `:V_ERROR := 'S'`. Interpreté VSN_PK como un concepto de valor duplicado y lo escribí así. Es una inferencia mía.

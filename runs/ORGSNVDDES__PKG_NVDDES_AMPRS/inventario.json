@@ -1,0 +1,835 @@
+{
+ "forma": "ORGSNVDDES",
+ "tablas": {
+  "AJSTES_SNSTROS": {
+   "operaciones": {
+    "UPDATE": 1,
+    "INSERT": 1
+   },
+   "escriben": [
+    "AUMENTO_SEGURO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "AMNTOS_SNSTROS": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "CESION_CONTRATO",
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "AMPROS_PRDCTO": {
+   "operaciones": {
+    "SELECT": 6
+   },
+   "escriben": [],
+   "leen": [
+    "CAMBIO_INMUEBLE",
+    "CESION_CONTRATO",
+    "DESPLEGAR_DATOS",
+    "RETIRO_SEGURO",
+    "RETIRO_SEGURO_CUOTA"
+   ],
+   "bloques": [
+    "AMP"
+   ],
+   "record_groups": []
+  },
+  "AMPROS_SNSTROS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ARRNDTRIOS": {
+   "operaciones": {
+    "SELECT": 4
+   },
+   "escriben": [],
+   "leen": [
+    "ARRENDATARIOS",
+    "CESION_CONTRATO",
+    "DESPLEGAR_DATOS",
+    "VALIDAR_ANULADO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "AVSOS_SNSTROS": {
+   "operaciones": {
+    "SELECT": 5,
+    "UPDATE": 5
+   },
+   "escriben": [
+    "CESION_CONTRATO",
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "leen": [
+    "AUMENTO_SEGURO",
+    "CESION_CONTRATO",
+    "PK_LIQUIDACION_ORDEN_PAGO",
+    "REACTIVAR_PAGOS",
+    "UP_VLDAR_DVLCION_PRMAS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CG_REF_CODES": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CGDV$CHK_CHAR_REF_CODES"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGFK$DSTNO_INMBLE"
+   ]
+  },
+  "CLSE_PLZAS": {
+   "operaciones": {},
+   "escriben": [],
+   "leen": [],
+   "bloques": [
+    "CLSE_PLZAS"
+   ],
+   "record_groups": []
+  },
+  "CNSCTVOS_EXTRCTOS": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "INGRESO_SEGURO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CNV_RADICACIONES": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "DESPLEGAR_DATOS",
+    "HACER_COMMIT"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CRTFCDOS": {
+   "operaciones": {
+    "INSERT": 3,
+    "UPDATE": 5,
+    "SELECT": 1
+   },
+   "escriben": [
+    "CESION_CON",
+    "COBRO",
+    "COBRO_REINGRESO",
+    "INGRESO_SEGURO"
+   ],
+   "leen": [
+    "TRAER_FECHA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DATOS_CONTRATOS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "INGRESO_SEGURO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DDAS_ARRNDTRIOS": {
+   "operaciones": {
+    "UPDATE": 1
+   },
+   "escriben": [
+    "CESION_CONTRATO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DDAS_VGNTES_ARRNDMNTOS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CESION_CONTRATO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DIRECCIONES": {
+   "operaciones": {
+    "SELECT": 6,
+    "UPDATE": 3,
+    "INSERT": 2
+   },
+   "escriben": [
+    "CESION_CONTRATO",
+    "INGRESO_SEGURO",
+    "WHEN-VALIDATE-ITEM (SES.SES_DRCCION)"
+   ],
+   "leen": [
+    "DESPLEGAR_DATOS",
+    "HACER_COMMIT",
+    "WHEN-VALIDATE-ITEM (SES.SES_DRCCION)"
+   ],
+   "bloques": [
+    "DIR"
+   ],
+   "record_groups": []
+  },
+  "DTLLE_DCMNTOS_SNSTRO": {
+   "operaciones": {
+    "SELECT": 1,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "CESION_CONTRATO"
+   ],
+   "leen": [
+    "CESION_CONTRATO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "FCHAS_PGO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "TRAER_FECHA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "HIST_LIMITES_COB_INDEM": {
+   "operaciones": {
+    "SELECT": 4,
+    "INSERT": 2
+   },
+   "escriben": [
+    "CESION_CONTRATO"
+   ],
+   "leen": [
+    "CESION_CONTRATO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "LMTES_IND_RSGOS": {
+   "operaciones": {
+    "SELECT": 3,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "CESION_CONTRATO"
+   ],
+   "leen": [
+    "CESION_CONTRATO",
+    "PK_LIQUIDACION_ORDEN_PAGO",
+    "REACTIVAR_PAGOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "LQDCNES": {
+   "operaciones": {
+    "UPDATE": 1,
+    "DELETE": 1,
+    "SELECT": 2,
+    "INSERT": 2
+   },
+   "escriben": [
+    "CESION_CONTRATO",
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "leen": [
+    "PK_LIQUIDACION_ORDEN_PAGO",
+    "REACTIVAR_PAGOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "LQDCNES_DTLLE": {
+   "operaciones": {
+    "SELECT": 8,
+    "UPDATE": 3,
+    "DELETE": 1,
+    "INSERT": 1
+   },
+   "escriben": [
+    "CESION_CONTRATO",
+    "PK_LIQUIDACION_ORDEN_PAGO",
+    "REACTIVAR_PAGOS"
+   ],
+   "leen": [
+    "CESION_CONTRATO",
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "NVDDES": {
+   "operaciones": {
+    "INSERT": 1
+   },
+   "escriben": [
+    "DEVOLUCION"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "NVDDES_CTA": {
+   "operaciones": {
+    "DELETE": 2,
+    "INSERT": 2,
+    "UPDATE": 2
+   },
+   "escriben": [
+    "INGRESO_SEGURO",
+    "RETIRO_SEGURO_CUOTA"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "OBJCNES_SNSTROS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "REACTIVAR_PAGOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ORDNES_PGO": {
+   "operaciones": {
+    "INSERT": 1,
+    "UPDATE": 3
+   },
+   "escriben": [
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PD_NOVEDADES_SEGURO": {
+   "operaciones": {
+    "INSERT": 4
+   },
+   "escriben": [
+    "PRC_GRABA_NOVEDAD"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PLZAS": {
+   "operaciones": {
+    "SELECT": 15,
+    "UPDATE": 3
+   },
+   "escriben": [
+    "INGRESO_SEGURO"
+   ],
+   "leen": [
+    "BUSCAR_TASA",
+    "CESION_CON",
+    "CESION_CONTRATO",
+    "DESPLEGAR_DATOS",
+    "INGRESO_SEGURO",
+    "PK_LIQUIDACION_ORDEN_PAGO",
+    "POST-QUERY (SES)",
+    "TRAER_FECHA",
+    "WHEN-BUTTON-PRESSED (POL.APLICAR_CESION)",
+    "WHEN-VALIDATE-ITEM (DEVO.AGENCIA)",
+    "WHEN-VALIDATE-ITEM (POL.NUEVA_AGENCIA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PRMTROS": {
+   "operaciones": {
+    "SELECT": 10
+   },
+   "escriben": [],
+   "leen": [
+    "CESION_CON",
+    "COBRO",
+    "COBRO_REINGRESO",
+    "INGRESO_SEGURO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RCHZOS_NVDDES": {
+   "operaciones": {
+    "SELECT": 9
+   },
+   "escriben": [],
+   "leen": [
+    "AUMENTO_SEGURO",
+    "CAMBIO_INMUEBLE",
+    "INGRESO_SEGURO",
+    "REINGRESO_SEGURO_ANTERIOR",
+    "RETIRO_SEGURO",
+    "RETIRO_SEGURO_CUOTA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RETIROS_SEGURO_COBERTURA": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "HACER_COMMIT"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS": {
+   "operaciones": {
+    "SELECT": 5
+   },
+   "escriben": [],
+   "leen": [
+    "ARRENDATARIOS",
+    "DESPLEGAR_DATOS",
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_AMPRO": {
+   "operaciones": {
+    "SELECT": 18
+   },
+   "escriben": [],
+   "leen": [
+    "BUSCAR_TASA",
+    "BUSCAR_TASA_REINGRESO",
+    "COBRO",
+    "COBRO_REINGRESO",
+    "WHEN-BUTTON-PRESSED (DEV.APLICAR_DEV)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_AVLOR": {
+   "operaciones": {
+    "SELECT": 10
+   },
+   "escriben": [],
+   "leen": [
+    "CAMBIO_INMUEBLE",
+    "CESION_CONTRATO",
+    "DESPLEGAR_DATOS",
+    "RETIRO_SEGURO",
+    "RETIRO_SEGURO_CUOTA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_NITS": {
+   "operaciones": {
+    "SELECT": 2,
+    "INSERT": 1
+   },
+   "escriben": [
+    "ARRENDATARIOS"
+   ],
+   "leen": [
+    "ARRENDATARIOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_NVDAD": {
+   "operaciones": {
+    "SELECT": 29,
+    "DELETE": 1
+   },
+   "escriben": [
+    "DEVOLUCION"
+   ],
+   "leen": [
+    "CESION_CONTRATO",
+    "COBRO",
+    "COBRO_REINGRESO",
+    "COPIAR_NOVEDADES",
+    "DESPLEGAR_DATOS",
+    "DEVOLUCION",
+    "INGRESA_CUOTAS_AMPARO",
+    "REINGRESO_MENOR_DOCE_MESES",
+    "UP_VLDAR_DVLCION_PRMAS",
+    "VALIDA_ESTUVO_ASEGURADA",
+    "WHEN-BUTTON-PRESSED (POL.APLICAR_CESION)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_NVLOR": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "COPIAR_NOVEDADES"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES": {
+   "operaciones": {
+    "SELECT": 11,
+    "DELETE": 2
+   },
+   "escriben": [
+    "BORRAR_REGISTROS",
+    "VALIDA_RETIRO"
+   ],
+   "leen": [
+    "CESION_CONTRATO",
+    "DESPLEGAR_DATOS",
+    "HACER_COMMIT",
+    "PK_LIQUIDACION_ORDEN_PAGO",
+    "RETIRO_SEGURO",
+    "WHEN-VALIDATE-ITEM (RAV.FECHA_NVDAD)",
+    "WHEN-VALIDATE-ITEM (SLC.SOLICITUD)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_AMPRO": {
+   "operaciones": {
+    "SELECT": 8,
+    "DELETE": 2
+   },
+   "escriben": [
+    "BORRAR_REGISTROS",
+    "VALIDA_RETIRO"
+   ],
+   "leen": [
+    "BORRAR_REGISTROS",
+    "BUSCAR_TASA",
+    "CAMBIO_INMUEBLE",
+    "HACER_COMMIT",
+    "PRE-INSERT (DIR)",
+    "RETIRO_SEGURO",
+    "VALIDAR_SEGURO",
+    "WHEN-BUTTON-PRESSED (DEV.APLICAR_DEV)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_AVLOR": {
+   "operaciones": {
+    "SELECT": 12,
+    "DELETE": 3
+   },
+   "escriben": [
+    "BORRAR_REGISTROS",
+    "VALIDA_RETIRO"
+   ],
+   "leen": [
+    "AUMENTO_SEGURO",
+    "BORRAR_REGISTROS",
+    "CAMBIO_INMUEBLE",
+    "CESION_CONTRATO",
+    "DESPLEGAR_DATOS",
+    "INGRESO_SEGURO",
+    "POST-TEXT-ITEM (RAV.RVL_CNCPTO_VLOR)",
+    "RETIRO_SEGURO",
+    "RETIRO_SEGURO_CUOTA",
+    "UP_VLDAR_DVLCION_PRMAS",
+    "WHEN-VALIDATE-ITEM (SLC.SOLICITUD)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_CNTRTOS": {
+   "operaciones": {
+    "SELECT": 1,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "CESION_CONTRATO"
+   ],
+   "leen": [
+    "CESION_CONTRATO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_NITS": {
+   "operaciones": {
+    "DELETE": 2,
+    "SELECT": 1,
+    "INSERT": 3
+   },
+   "escriben": [
+    "ARRENDATARIOS",
+    "BORRAR_REGISTROS",
+    "VALIDA_RETIRO"
+   ],
+   "leen": [
+    "ARRENDATARIOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_NVDDES": {
+   "operaciones": {
+    "SELECT": 5,
+    "UPDATE": 10,
+    "INSERT": 12,
+    "DELETE": 2
+   },
+   "escriben": [
+    "BORRAR_REGISTROS",
+    "CESION_CON",
+    "COBRO",
+    "COBRO_REINGRESO",
+    "COPIAR_NOVEDADES",
+    "INGRESA_CUOTAS_AMPARO",
+    "VALIDA_RETIRO"
+   ],
+   "leen": [
+    "DESPLEGAR_DATOS",
+    "DEVOLUCION",
+    "UP_VLDAR_DVLCION_PRMAS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_NVLOR": {
+   "operaciones": {
+    "DELETE": 2,
+    "SELECT": 1,
+    "INSERT": 1
+   },
+   "escriben": [
+    "BORRAR_REGISTROS",
+    "COPIAR_NOVEDADES",
+    "VALIDA_RETIRO"
+   ],
+   "leen": [
+    "BORRAR_REGISTROS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_VLRES": {
+   "operaciones": {
+    "DELETE": 4
+   },
+   "escriben": [
+    "BORRAR_REGISTROS",
+    "VALIDA_RETIRO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSLTDOS_ARRNDTRIOS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "VALIDAR_ANULADO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SCRSL": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "WHEN-VALIDATE-ITEM (SES.SES_DRCCION)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SLCTDES_ESTDIOS": {
+   "operaciones": {
+    "UPDATE": 7,
+    "SELECT": 1
+   },
+   "escriben": [
+    "CESION_CONTRATO",
+    "INGRESO_SEGURO"
+   ],
+   "leen": [
+    "DESPLEGAR_DATOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SLCTDES_VGNTES": {
+   "operaciones": {
+    "DELETE": 2
+   },
+   "escriben": [
+    "BORRAR_REGISTROS",
+    "VALIDA_RETIRO"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SSPNSNES_SNSTROS": {
+   "operaciones": {
+    "UPDATE": 2,
+    "SELECT": 4
+   },
+   "escriben": [
+    "CESION_CONTRATO",
+    "REACTIVAR_PAGOS"
+   ],
+   "leen": [
+    "CESION_CONTRATO",
+    "PRC_VALIDA_ORDEN",
+    "REACTIVAR_PAGOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "TRFA_AMPROS_PRDCTO": {
+   "operaciones": {
+    "SELECT": 6
+   },
+   "escriben": [],
+   "leen": [
+    "BUSCAR_TASA",
+    "BUSCAR_TASA_REINGRESO",
+    "CESION_CON",
+    "COBRO",
+    "COBRO_REINGRESO",
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VLRES_DDAS": {
+   "operaciones": {
+    "UPDATE": 1,
+    "INSERT": 1,
+    "SELECT": 3
+   },
+   "escriben": [
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "leen": [
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VLRES_LQDCION": {
+   "operaciones": {
+    "DELETE": 1,
+    "UPDATE": 1,
+    "INSERT": 1,
+    "SELECT": 1
+   },
+   "escriben": [
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "leen": [
+    "PRC_VALIDA_ORDEN"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VLRES_PRDCTO": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "DESPLEGAR_DATOS",
+    "POST-QUERY (RAV)",
+    "POST-TEXT-ITEM (RAV.RVL_CNCPTO_VLOR)"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CPTOS_NVDDES"
+   ]
+  },
+  "VLRES_SNSTROS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "PK_LIQUIDACION_ORDEN_PAGO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "V_DIVISION_POLITICAS": {
+   "operaciones": {
+    "SELECT": 4
+   },
+   "escriben": [],
+   "leen": [
+    "WHEN-VALIDATE-ITEM (DIR.DI_DIVPOL_CODIGO)",
+    "WHEN-VALIDATE-ITEM (DRC.DIV_PLTCA_INMBLE)",
+    "WHEN-VALIDATE-ITEM (DRC2.DIV_POLITICA)",
+    "WHEN-VALIDATE-ITEM (SES.DIV_PLTCA)"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "LOV_CIUDAD"
+   ]
+  },
+  "V_TIPO_INMUEBLE": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "HACER_COMMIT"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CFGK$SES_TPO_INMBLE"
+   ]
+  }
+ }
+}

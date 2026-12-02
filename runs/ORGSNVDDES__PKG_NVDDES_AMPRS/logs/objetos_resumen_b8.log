@@ -1,0 +1,30 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí el resultado en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\objetos_bd_codigo\resumen_b8.json`. Contiene los 6 triggers del lote, en el orden del brief. No validé el JSON con ninguna herramienta.
+
+- **`TRG_RGOS_RBOS_NITS_AUX_POL_IND`:** el trigger es solo `AFTER INSERT`, así que su rama de `UPDATING` no se ejecuta nunca. Lo dejé dicho en la descripción.
+- **`TRG_RGOS_RCBOS_AUX_POL_IND`:** el `ROLLBACK` y el `RETURN` que siguen al `RAISE_APPLICATION_ERROR(-20002)` no se alcanzan, porque el error termina el trigger antes. También lo dejé dicho en la regla correspondiente.
+- **`POLIZAS_SIMON`:** no figura en los hechos del brief. La nombro en las descripciones, pero no la puse en el campo `tablas`.

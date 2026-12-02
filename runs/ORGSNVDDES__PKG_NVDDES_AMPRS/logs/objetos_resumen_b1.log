@@ -1,0 +1,31 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=7
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí el resultado con los 6 triggers del lote, en el orden del brief, en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\objetos_bd_codigo\resumen_b1.json`. No lo validé con un parser JSON ni lo ejecuté.
+
+Los hallazgos del código que quedaron anotados en el JSON:
+- **`AUT_ESTDOS`:** al insertar, el trigger usa `:OLD` para el registro de auditoría. Ese bloque solo corre si cambia algún estado.
+- **`TRG_ACTUALIZA_ESTADO`:** el `SELECT` a `PLZAS` no tiene manejo de excepción. Si la póliza nueva no existe, falla con `NO_DATA_FOUND`. Los bloques comentados de cartera quedaron fuera de las reglas.
+- **`TRG_NVDES_MVNTOS_RESERVA`:** al terminar la sentencia solo usa los valores de la última fila procesada.

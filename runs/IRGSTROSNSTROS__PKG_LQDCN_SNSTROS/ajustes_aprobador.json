@@ -1,0 +1,74 @@
+{
+  "R-G1-027": {
+    "tipo": "integracion",
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "descripcion": "CORRECCIÓN: en la forma el parámetro OUT MENSAJE1 de PR_CAMBIO_SEGURO nunca se asignaba, así que el llamador (DRV_VLOR_AVSDO) recibía siempre NULL e igualaba constituido y asegurado al avisado incluso cuando el cambio de seguro había sido rechazado con tipo 'E'. En este paquete el cambio de seguro devuelve su resultado al llamador.",
+    "regla_api": "El cambio de seguro devuelve su resultado: éxito, o error con mensaje (rechazo tipo 'E' de PRC_VALIDA_MANUAL, R-G1-021, u otro mensaje de error). Si termina con error, no se igualan el valor constituido y el asegurado al avisado (R-G1-006) y la operación devuelve ese error. Solo si termina sin error se iguala, como hace la forma en el caso feliz.",
+    "motivo": "DA-05: corrección decidida por el aprobador. El resultado del cambio de seguro condiciona la igualación de constituido y asegurado; la forma igualaba siempre."
+  },
+  "R-G1-035": {
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "DA-06 (H-06): se replica lo que hace hoy la forma. VALIDA_CNCPTO_SIN usa SELECT SUM, que nunca lanza NO_DATA_FOUND, así que nunca inserta el concepto '01' de relleno; no se implementa. En los últimos 24 meses 5.947 de 198.637 aumentos '02' (3,0%) no tienen '01' el mismo día.",
+    "rn_propuesto": null,
+    "orden": 991035
+  },
+  "R-G1-036": {
+    "descripcion": "KEY-COMMIT invoca VALIDAR_CUOTA solo si VALIDAR_DVA devuelve 'N', antes de FU_ACTUALIZA_DEUDA. VALIDA_CNCPTO_SIN ya no se invoca (H-06: era inoperante).",
+    "condicion": "IF VALIDAR_DVA = 'N' THEN VALIDAR_CUOTA; IF FU_ACTUALIZA_DEUDA(...)",
+    "regla_api": "Antes de actualizar la deuda se ejecuta la validación de cuota (VALIDAR_CUOTA) solo si la validación de la deuda (VALIDAR_DVA) devuelve 'N'. En la API se ejecuta antes de cualquier persistencia (H-22). No existe la validación de concepto de siniestro (VALIDA_CNCPTO_SIN): se replica lo que hace hoy la forma.",
+    "motivo": "Orquestación de KEY-COMMIT; el orden se ajusta por H-22 (validar antes de insertar). DA-06: sin VALIDA_CNCPTO_SIN."
+  },
+  "R-G1-013": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "tipo": "validacion_campo",
+    "descripcion": "Modificar el valor avisado (DRV_VLOR_AVSDO) de un concepto ya registrado no está permitido. En la forma, cuando se edita el avisado de un registro guardado (RECORD_STATUS = 'CHANGED' y ANT_VLOR_AVSDO distinto), el trigger recalcula las fechas y muestra el mensaje de depuración 'cambio la fecha hasta' con tipo E y raise TRUE (H-02), que levanta FORM_TRIGGER_FAILURE: el usuario no puede salir del campo y el cambio no se guarda. Para los conceptos de siniestro (S) el cambio ya se rechaza antes (R-G1-002) y los ítems no son editables (R-G4-031).",
+    "condicion": "concepto ya registrado (existe en VLRES_SNSTROS) AND DRV_VLOR_AVSDO distinto del valor guardado => rechazo",
+    "mensaje": "El valor avisado de un concepto ya registrado no se puede modificar",
+    "regla_api": "Si el concepto ya está registrado y el valor avisado recibido difiere del guardado, se rechaza la operación con el mensaje 'El valor avisado de un concepto ya registrado no se puede modificar' (texto propuesto; la forma mostraba el mensaje de depuración). No se ejecuta la asignación posterior de DRV_VLOR1. Los cambios de valor se hacen por aumento (R-G1-002).",
+    "confianza": "media",
+    "motivo": "DA-16 (H-02): el aprobador no conoce la regla; se adopta el comportamiento efectivo de hoy. Evidencia: en HSTRCO_VLRES_SNSTROS las modificaciones de conceptos de recuperación bajan de 205 (2021) a 39, 22, 12 y 4 (2022 a 2025), y las de los conceptos '01' y '02' vienen del flujo de aumentos. Confirmar con negocio.",
+    "rn_propuesto": "RN-NEW-06",
+    "orden": 34
+  },
+  "R-G1-053": {
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "DA-13 (H-13): los deducibles no se implementan. DEDUCIBLES devuelve 0 para todos los amparos que la forma admite (los vigentes tienen porcentaje y mínimo 0) y los amparos '02' y '03' con deducible están en estado 'R'. La liquidación usa el valor sin deducible.",
+    "rn_propuesto": null,
+    "orden": 991053
+  },
+  "R-G1-054": {
+    "modo_aplicacion": "adaptada",
+    "aplica_a_paquete": true,
+    "descripcion": "En PR_ENVIA_LIQUIDACION no se liquida si el valor a liquidar (MENOR_VLOR, sin deducible) es menor o igual a cero y se rechaza con el mensaje. En PR_CAMBIA_LIQUIDACION no existe ese rechazo: si el valor es <= 0 simplemente no se genera liquidación ni mensaje.",
+    "regla_api": "El valor a liquidar es MENOR_VLOR, sin deducible (DA-13). Al generar la liquidación, si MENOR_VLOR es menor o igual a cero se rechaza con el mensaje original. Al cambiar la liquidación no se rechaza: si MENOR_VLOR <= 0 no se genera liquidación ni mensaje (diferencia entre las dos operaciones, se conserva).",
+    "motivo": "DA-13: sin deducible el valor neto es MENOR_VLOR. El mensaje conserva el texto original aunque nombre el deducible."
+  },
+  "R-G1-067": {
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "DA-13 (H-13): los deducibles no se implementan; la consulta de la forma (VPR_TPO_VLOR = 'D') no coincide con ningún concepto y los conceptos de deducible están en VPR_ESTDO_CNTA = 'D'.",
+    "rn_propuesto": null,
+    "orden": 991067
+  },
+  "R-G1-068": {
+    "modo_aplicacion": "descartada",
+    "aplica_a_paquete": false,
+    "regla_api": null,
+    "motivo": "DA-13 (H-13): los deducibles no se implementan. Si algún día se implementan, el usuario que se guarda es el de entrada (DA-08).",
+    "rn_propuesto": null,
+    "orden": 991068
+  },
+  "R-G1-006": {
+    "motivo": "DA-05: la igualación ocurre solo si el cambio de seguro termina sin error (R-G1-027 corregida). En la forma se igualaba siempre porque MENSAJE1 nunca se asignaba."
+  },
+  "R-G1-021": {
+    "motivo": "DA-05: el rechazo tipo 'E' se devuelve al llamador como error del cambio de seguro, por lo que no se iguala constituido y asegurado (R-G1-006). MOSTRAR_MENSAJE con FALSE pasa a error en el resultado sin abortar toda la transacción."
+  }
+}

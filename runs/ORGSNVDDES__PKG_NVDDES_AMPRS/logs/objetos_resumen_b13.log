@@ -1,0 +1,27 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] Replace in File
+[tool] status: Pending
+[tool] Replace in File
+[tool] status: Pending
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+Corregí los cuatro campos `fuente` de `resumen_b13.json`. Cada uno tenía dos rangos separados por coma, así que los cambié por un único rango `L<inicio>-L<fin>` que cubre ambos:
+
+- **`TRG_SSPNSNES_SNSTROS_CRM` regla 4:** `L36-L73`.
+- **`TRG_VLRES_DDAS_CRM` regla 4:** `L51-L90`.
+- **`TRG_VLRES_LQDCION_CRM` regla 3:** `L38-L83`.
+- **`TRI_ACT_LIQUI` regla 3:** `L23-L67`.
+
+Cada rango nuevo queda dentro del rango de su objeto. No volví a abrir los archivos de código y no ejecuté ningún validador sobre el JSON. Los rangos unificados incluyen las líneas que hay entre los dos tramos originales, que no son parte de esa regla.

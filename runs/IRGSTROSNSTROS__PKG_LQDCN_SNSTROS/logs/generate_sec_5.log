@@ -1,0 +1,60 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Escribí la sección 5 en `output\parts\sec_5.sql` con los 12 procedimientos del brief. No pude compilarla ni probarla. Relei el archivo, pero la verificación de que cada procedimiento esté cerrado con su `END` fue manual, porque la búsqueda con grep no devolvió resultados.
+
+**Dos firmas distintas del brief.** `T_CONTEXTO` no tiene campos para la fila que recorre el cursor de `PRC_CORREGIR_LIQUIDACIONES`, y la sección 1 no se puede tocar. Tampoco puedo declarar tipos o variables nuevas en esta sección, porque van después de subprogramas de otras secciones. Por eso pasé la fila como parámetro `%ROWTYPE`:
+- `PRC_INSERTAR_LIQUIDACION_ADICIONAL(P_CTX IN, P_LIQ IN LQDCNES_DTLLE%ROWTYPE, P_DIFERENCIA, P_DIAS, P_RES OUT)`.
+- `PRC_ACTUALIZAR_VALOR_ORIGINAL(P_LIQ IN LQDCNES_DTLLE%ROWTYPE, P_DIFERENCIA, P_RES OUT)`. Aquí quité `P_CTX`, porque no lo usa.
+
+Solo `PRC_CORREGIR_LIQUIDACIONES` llama a estos dos. Si el diseño exige la firma original, hay que añadir campos a `T_CONTEXTO` en la sección 1.
+
+**Dos `-- PENDIENTE:` en el código:**
+- **Periodos en `PRC_INSERTAR_LIQUIDACION`:** tomo el `desde` efectivo de cada periodo de `P_FCHA_DSDE1` y `P_FCHA_DSDE2` de la entrada. El contexto solo tiene una fecha evaluada. Falta confirmar que las secciones 3 y 4 dejan ahí el `desde` ya ajustado.
+- **Constituido en `PRC_AUDITAR_LIMITE_NOVEDAD`:** el valor anterior es `SVE_VLOR_CNSTTDO / SVE_PRDOS`, es decir, el constituido previo mensual. Es un supuesto mío, porque `T_CONTEXTO` no tiene un campo de constituido mensual.
+
+**Decisiones mías que conviene revisar:**
+- **Manejo de errores:** las excepciones pasan por `PRC_MAPEAR_EXCEPCION`. Solo si queda `C_ERR_INTERNO` se reemplaza por el código específico del procedimiento, así los errores de trigger y de conexión conservan su código. `PRC_BORRAR_AUMENTOS_CONCEPTO` usa `PRC_LOG` y `PRC_SET_ERROR`, tal como lista el brief.
+- **Fecha del aumento de cuota (`PRC_ASEGURAR_AUMENTO_CUOTA`):** comparo `TRUNC` en ambos lados. La forma solo truncaba la columna, y eso no encontraba la cuota que la propia rutina inserta con hora. El ramo y el amparo del aumento nuevo salen del aumento de canon, porque `PRC_VALIDAR_CUOTA` no recibe amparo.
+- **Cálculo de días (`PRC_CORREGIR_LIQUIDACIONES`):** si `FU_RESTA_MES30` devuelve mensaje, rechazo con `C_ERR_CALCULO_DIAS`. La forma lo sobrescribía sin revisarlo.
+- **Actualización de valores (`PRC_ACTUALIZAR_VALORES_CONCEPTO`):** si el `UPDATE` no encuentra fila, termina en OK sin avisar. El brief no define un error para ese caso.
+- **Pragma en los borrados:** `EXCEPTION_INIT(-20500)` usa el literal, porque no confirmé que acepte la constante `C_ORA_TRIGGER_BRRDO`.
+
+No ejecuté `tests/docs_check.py`: esta tarea solo genera un archivo de la corrida.

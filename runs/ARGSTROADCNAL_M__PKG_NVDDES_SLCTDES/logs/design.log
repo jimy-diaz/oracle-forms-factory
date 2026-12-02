@@ -1,0 +1,42 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Escribí el diseño en `design.json`, pero no lo validé como JSON ni lo contrasté con el catálogo. No tengo shell en esta sesión, así que no corrí un parser. Tampoco comprobé por código el límite de 5 reglas y 3 sentencias SQL por procedimiento. Lo revisé a mano y corregí un error de tipeo que encontré (`T_CTX` en vez de `T_CONTEXTO`). Antes de usarlo, conviene correr una validación de JSON y de cobertura de reglas.
+
+El diseño trae 24 campos de entrada y unas 60 constantes. Tiene un catálogo de 38 códigos de resultado, de 0 a 9999. Define 77 procedimientos y funciones repartidos en las 7 secciones, y registra 17 decisiones abiertas.
+
+- **Cobertura:** todas las reglas del catálogo aparecen en al menos un procedimiento, según mi revisión manual.
+- **Entrada de ambiente:** `T_ENTRADA` incluye los campos de ambiente como opcionales. Si llegan NULL, el paquete los deriva de la base (DA-13 y DA-06 a DA-09).
+- **API pública:** son las 4 operaciones de DA-14, y las tres de novedad pasan por `PRC_EJECUTAR_BLINDADO`. No incluí una operación de solo validar, porque DA-13 y DA-14 tienen prioridad sobre las convenciones (decisión D-10).
+- **Códigos 1024 y 1031:** los dejé con categoría OK, aunque el estado sea APLAZADO o APROBADO (decisión D-15).
+- **Transacción:** hay un único COMMIT al final de la ejecución exitosa. Los aplazamientos (1020, 1021 y 1025) hacen un COMMIT interno de su resultado.
+
+Decisiones que necesitan confirmación de una persona:
+- **D-01:** el orden entre el aplazamiento por 20% en AC y los rechazos de tarifa, IVA y liquidación negativa. Propuse que el rechazo prevalezca, como en TS.
+- **D-02:** categoría y HTTP de los códigos que el catálogo no fija (1007, 1013, 1014, 1015, 1018, 1019, 1026 y 1027).
+- **D-03:** los triggers de base de datos de los que depende el diseño.
+- **D-04:** la estructura exacta de las tablas de resultado.
+- **D-05 a D-07:** el interruptor de cobro, la fuente del LMI y el conteo de traslados.
+- **D-12:** los objetos que asumí que existen en la base, sin poder confirmarlos.
+- **D-21:** las retenciones, que el paquete no calcula (DA-01).
+
+Archivo: `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES\design.json`

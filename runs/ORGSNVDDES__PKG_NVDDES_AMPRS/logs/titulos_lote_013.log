@@ -1,0 +1,10 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=8
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `lote_013.out.json` con los 40 títulos, uno por cada clave de OBJ-281 a OBJ-320. No volví a abrir el archivo ni ejecuté ninguna validación. No comprobé el largo máximo ni que los títulos sean distintos entre sí.
+
+Usé "cesión de póliza" para `TRG_CSNES_PLZAS_CRM` y "demanda de póliza" y "demanda de arrendatario" para `TRG_DDAS_PLZAS_CRM` y `TRG_DDAS_ARRNDTRIOS_CRM`. Son interpretaciones mías de los nombres de las tablas, porque el lote no las define.

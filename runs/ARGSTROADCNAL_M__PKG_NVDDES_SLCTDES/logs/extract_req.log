@@ -1,0 +1,77 @@
+Empiezo leyendo el requerimiento y el índice de reglas.[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=12
+
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Ya leí el documento completo. Ahora obtengo los números de línea para citar las fuentes.
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Escribí `rules_raw_req.json` con 72 reglas (Q-001 a Q-072) en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES\`. No pude ejecutar un parser JSON porque no tengo shell. La revisión fue un grep: encontró estructura de líneas válida (muestra parcial) y ninguna comilla doble sin escapar dentro de los textos.
+
+Leí el requerimiento completo, de la línea 1 al final, por tramos con offset. Cada código de resultado del documento aparece en `condicion` con el formato `=> codigo <n>`:
+
+- **Códigos AC/TS:** 1001 a 1005, 1007 a 1015 y 1017 a 1031.
+- **Otros códigos:** 2001, 3001 y 9999 (1006 y 1016 no existen en el catálogo del documento).
+- **Consulta de inmobiliaria:** 1012, 1028, 1029, 1030 y 9999.
+
+Las reglas con `REEMPLAZA` apuntan a estos ids de la forma:
+- R-001: la conexión con Tronador se valida solo con cobro.
+- R-002: el punto de atención toma el default `'01'`.
+- R-010: en AC un canon 0 o nulo se rechaza con 1005.
+- R-025: la liquidación negativa se rechaza con 1009.
+- R-028: con el interruptor en `'S'` el descuento es igual al estudio.
+- R-047: el resultado es definitivo y el COMMIT es único.
+- R-052: condiciones para generar el recibo.
+
+Lo que debe revisar:
+- **Números de línea:** las líneas 594 a 625 (catálogo de códigos), 64 a 67 (API pública) y varias de las secciones 4, 8, 9 y 10 salen de coincidencias de grep. El resto son estimaciones, y varias de la sección 10 en adelante pueden desviarse unas líneas.
+- **Confianza baja:**
+  - Q-039: el documento no dice de qué columna o tabla sale el límite de indemnización.
+  - Q-055: deja sin definir qué pasa con descuento mayor al estudio y con VPM/MPV cuando el interruptor está en `'N'`.
+- **Confianza media en Q-034:** la fuente del conteo de traslados en `AUDTRIAS_SLCTDES` se infiere de la sección 8.3.

@@ -1,0 +1,713 @@
+{
+ "forma": "IRGSTROSNSTROS",
+ "tablas": {
+  "AJSTES_SNSTROS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CGRI$CHK_AVSOS_SNSTROS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "AMNTOS_SNSTROS": {
+   "operaciones": {
+    "INSERT": 7,
+    "UPDATE": 10,
+    "DELETE": 2,
+    "SELECT": 5
+   },
+   "escriben": [
+    "FU_BORRA_AMNTOS",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "POST-UPDATE (VSN)",
+    "VALIDAR_CUOTA",
+    "VALIDA_CNCPTO_SIN"
+   ],
+   "leen": [
+    "TRAER_ULTIMO_AUMENTO",
+    "VALIDAR_CUOTA",
+    "VALIDA_CNCPTO_SIN"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "AMPROS_PRDCTO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CGFK$CHK_AMS_AMS_APR_FK"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGFK$AMS_DSP_APR_DSCRPCION"
+   ]
+  },
+  "AMPROS_SNSTROS": {
+   "operaciones": {},
+   "escriben": [],
+   "leen": [],
+   "bloques": [
+    "AMS"
+   ],
+   "record_groups": []
+  },
+  "ARRENDATARIOS_APROBADOS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ARRNDTRIOS": {
+   "operaciones": {
+    "SELECT": 7
+   },
+   "escriben": [],
+   "leen": [
+    "FU_VALIDA_SOLICITUD",
+    "GUARDAR_ARRENDATARIOS",
+    "NRO_SOL",
+    "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)"
+   ],
+   "bloques": [
+    "ARR"
+   ],
+   "record_groups": []
+  },
+  "AVSOS_SNSTROS": {
+   "operaciones": {
+    "SELECT": 18,
+    "UPDATE": 4
+   },
+   "escriben": [
+    "ANULAR_SINIESTRO",
+    "ASIGNA_CASO",
+    "ON-DELETE (SNA)",
+    "PR_ASIGNA_CASO"
+   ],
+   "leen": [
+    "ANULAR_SINIESTRO",
+    "CGRI$CHK_DDAS_VGNTES_ARRNDMNTO",
+    "FU_ACTUALIZA_DEUDA",
+    "FU_VALIDA_SOLICITUD",
+    "KEY-CLRBLK (SNA)",
+    "KEY-CLRREC (SNA)",
+    "KEY-COMMIT",
+    "KEY-DELREC (VSN)",
+    "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)",
+    "KEY-NEXT-ITEM (DVA.DVA_FCHA_MRA)",
+    "PRE-QUERY (SNA)",
+    "PR_BUSCA_CONCEPTO_SNSTRO",
+    "VALIDAR_DVA",
+    "VALIDA_SEGURO_INDEMNIZA",
+    "VERIFICAR_SIN_ANTERIOR"
+   ],
+   "bloques": [
+    "SNA"
+   ],
+   "record_groups": []
+  },
+  "CARPETA_UBICACION": {
+   "operaciones": {
+    "UPDATE": 1
+   },
+   "escriben": [
+    "KEY-COMMIT"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CASOS_CBRNZA": {
+   "operaciones": {
+    "SELECT": 2,
+    "INSERT": 4,
+    "UPDATE": 3
+   },
+   "escriben": [
+    "ANULAR_SINIESTRO",
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "leen": [
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CAUSAS_SNSTRO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CGFK$CHK_SNA_SNA_CAS_FK"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGFK$SNA_SNA_RAM_CDGO"
+   ]
+  },
+  "CBRDRES": {
+   "operaciones": {
+    "SELECT": 5
+   },
+   "escriben": [],
+   "leen": [
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CDGOS_RCDO_RTGRO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CG_REF_CODES": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CGDV$CHK_CHAR_REF_CODES"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "COLAS_MRCCINES": {
+   "operaciones": {
+    "SELECT": 4,
+    "INSERT": 4
+   },
+   "escriben": [
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "leen": [
+    "ASIGNA_CASO",
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DDAS_ARRNDTRIOS": {
+   "operaciones": {
+    "INSERT": 4,
+    "SELECT": 1
+   },
+   "escriben": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "leen": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DDAS_VGNTES_ARRNDMNTOS": {
+   "operaciones": {
+    "SELECT": 3,
+    "DELETE": 2,
+    "UPDATE": 3
+   },
+   "escriben": [
+    "ANULAR_SINIESTRO",
+    "ASIGNA_CASO",
+    "BORRAR_DVA",
+    "FU_VALIDA_SOLICITUD",
+    "PR_ASIGNA_CASO"
+   ],
+   "leen": [
+    "FU_VALIDA_SOLICITUD",
+    "VALIDAR_DEUDA",
+    "VALIDAR_DVA"
+   ],
+   "bloques": [
+    "DVA"
+   ],
+   "record_groups": []
+  },
+  "DIRECCIONES": {
+   "operaciones": {
+    "SELECT": 1,
+    "INSERT": 2
+   },
+   "escriben": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "leen": [
+    "WHEN-NEW-BLOCK-INSTANCE (DRC)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DTLLE_DCMNTOS_SNSTRO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "WHEN-VALIDATE-ITEM (DVA.DVA_NMRO_SLCTUD)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ESTADO_CTA_RCBOS": {
+   "operaciones": {
+    "SELECT": 4
+   },
+   "escriben": [],
+   "leen": [
+    "ANULAR_SINIESTRO",
+    "FU_ACTUALIZA_DEUDA",
+    "KEY-DELREC (VSN)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "HIST_LIMITES_COB_INDEM": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "KEY-COMMIT"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "LQDCNES": {
+   "operaciones": {
+    "DELETE": 2
+   },
+   "escriben": [
+    "FU_BORRA_LIQ",
+    "PR_CAMBIA_LIQUIDACION"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "LQDCNES_DTLLE": {
+   "operaciones": {
+    "SELECT": 7,
+    "UPDATE": 1,
+    "DELETE": 2
+   },
+   "escriben": [
+    "ANULAR_SINIESTRO",
+    "FU_BORRA_LIQ",
+    "PR_CAMBIA_LIQUIDACION"
+   ],
+   "leen": [
+    "FU_BORRA_LIQ",
+    "KEY-COMMIT",
+    "PR_BORRA_VALOR",
+    "PR_CAMBIA_LIQUIDACION",
+    "PR_CORREGIR_LIQ_AUMENTOS",
+    "PR_VALIDA_PAGO_ANTERIOR",
+    "VERIFICAR_SIN_ANTERIOR"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PLZAS": {
+   "operaciones": {
+    "SELECT": 6
+   },
+   "escriben": [],
+   "leen": [
+    "FU_VALIDA_SOLICITUD",
+    "KEY-COMMIT",
+    "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)",
+    "PR_ASIGNA_CASO",
+    "WHEN-VALIDATE-ITEM (VSN.VSN_CNCPTO_VLOR)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PLZAS_CBRDRES": {
+   "operaciones": {
+    "SELECT": 2,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "PR_ASIGNA_CASO"
+   ],
+   "leen": [
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "POLIZAS_SIMON": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "UP_VLDAR_RGSTRO_SNSTRO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PRMTROS": {
+   "operaciones": {
+    "SELECT": 4
+   },
+   "escriben": [],
+   "leen": [
+    "ASIGNA_CASO",
+    "GUARDAR_ARRENDATARIOS",
+    "PR_ASIGNA_CASO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "PRMTROS_DLGCION": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "ENVIAR_CORREO_ELEC"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RCHZOS_NVDDES": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "PR_CAMBIO_SEGURO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ROLES_USRIOS": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "BUSCAR_ROL",
+    "WHEN-BUTTON-PRESSED (TOOLBAR.CNSLTA_LQDCION)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS": {
+   "operaciones": {
+    "SELECT": 5
+   },
+   "escriben": [],
+   "leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "PR_VALIDA_CONCEPTO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_AMPRO": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_AVLOR": {
+   "operaciones": {
+    "SELECT": 4
+   },
+   "escriben": [],
+   "leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "PR_VALIDA_CONCEPTO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_NITS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "bloques": [
+    "ARR_RET"
+   ],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS_NVDAD": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "TRAER_ULTIMO_AUMENTO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_SGMNTO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "PR_CONSULTA_RSGOS_SGMNTO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES": {
+   "operaciones": {
+    "SELECT": 6
+   },
+   "escriben": [],
+   "leen": [
+    "KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)",
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "PR_VALIDA_CONCEPTO",
+    "WHEN-BUTTON-PRESSED (TOOLBAR.ARRENDATARIOS)",
+    "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_AMPRO": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_AVLOR": {
+   "operaciones": {
+    "SELECT": 7
+   },
+   "escriben": [],
+   "leen": [
+    "BUSCAR_ASEGURADO",
+    "CALCULAR_DESFASE",
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "PR_VALIDA_CONCEPTO",
+    "WHEN-VALIDATE-ITEM (DVA.DVA_VLOR_DSFSE)",
+    "WHEN-VALIDATE-ITEM (SNA.SNA_POLIZA_SIMON)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_NITS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "bloques": [
+    "ARR_VIG"
+   ],
+   "record_groups": []
+  },
+  "SLCTDES_ENVIAR_AREAS": {
+   "operaciones": {
+    "INSERT": 3
+   },
+   "escriben": [
+    "GUARDAR_ARRENDATARIOS"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SLCTDES_ESTDIOS": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "PR_BUSCAR_RSGOS_VGNTES",
+    "PR_BUSCAR_RSGOS_VGNTES_DIF_MRA",
+    "WHEN-VALIDATE-ITEM (SNA.SNA_FCHA_AVSO)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SNSTROS_NUEVOS": {
+   "operaciones": {
+    "INSERT": 2,
+    "UPDATE": 2
+   },
+   "escriben": [
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "POST-UPDATE (VSN)"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "TRFA_AMPROS_PRDCTO": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "PR_TIPO_DE_PRIMA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VLRES_AMPRO_PRDCTO": {
+   "operaciones": {},
+   "escriben": [],
+   "leen": [],
+   "bloques": [],
+   "record_groups": [
+    "CGFK$VSN_CNCPTO_VLOR"
+   ]
+  },
+  "VLRES_DDAS": {
+   "operaciones": {
+    "SELECT": 7,
+    "UPDATE": 5,
+    "INSERT": 7,
+    "DELETE": 1
+   },
+   "escriben": [
+    "CALCULAR_DESFASE",
+    "FU_ACTUALIZA_DEUDA",
+    "INSERTA_CONCEPTO_DEDUCIBLE",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)"
+   ],
+   "leen": [
+    "FU_ACTUALIZA_DEUDA",
+    "F_VALIDA_VLRES_DDAS",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "VALIDAR_DEUDA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VLRES_LQDCION": {
+   "operaciones": {
+    "DELETE": 3,
+    "UPDATE": 1
+   },
+   "escriben": [
+    "FU_BORRA_LIQ",
+    "PR_BORRA_VALOR",
+    "PR_CAMBIA_LIQUIDACION",
+    "PR_CORREGIR_LIQ_AUMENTOS"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VLRES_PRDCTO": {
+   "operaciones": {
+    "SELECT": 11
+   },
+   "escriben": [],
+   "leen": [
+    "FU_ACTUALIZA_DEUDA",
+    "INSERTA_CONCEPTO_DEDUCIBLE",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "PRE-INSERT (VSN)",
+    "PR_DESCRIBE_CONCEPTO",
+    "VERIFICAR_SIN_ANTERIOR",
+    "WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO)",
+    "WHEN-VALIDATE-ITEM (VSN.VSN_CNCPTO_VLOR)",
+    "WHEN-VALIDATE-ITEM (VSN.VSN_FCHA_DSDE)",
+    "WHEN-VALIDATE-ITEM (VSN.VSN_FCHA_HSTA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "VLRES_SNSTROS": {
+   "operaciones": {
+    "SELECT": 14,
+    "UPDATE": 5,
+    "INSERT": 6,
+    "DELETE": 1
+   },
+   "escriben": [
+    "CALCULAR_DESFASE",
+    "INSERTAR_RECUPERACION",
+    "POST-INSERT (VSN)",
+    "POST-UPDATE (VSN)",
+    "PR_BORRA_VALOR",
+    "WHEN-VALIDATE-ITEM (DVA.DVA_VLOR_DSFSE)",
+    "WHEN-VALIDATE-ITEM (SNA.SNA_POLIZA_SIMON)"
+   ],
+   "leen": [
+    "FU_ACTUALIZA_DEUDA",
+    "KEY-CLRREC (VSN)",
+    "KEY-COMMIT",
+    "POST-INSERT (VSN)",
+    "POST-UPDATE (VSN)",
+    "PR_BUSCA_CONCEPTO_SNSTRO",
+    "VALIDAR_DEUDA",
+    "VERIFICAR_SIN_ANTERIOR"
+   ],
+   "bloques": [
+    "VSN"
+   ],
+   "record_groups": []
+  },
+  "V_ABRESTDCUENTASTT": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "ANULAR_SINIESTRO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  }
+ }
+}

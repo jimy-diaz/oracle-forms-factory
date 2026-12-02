@@ -1,0 +1,397 @@
+{
+ "generado": "2026-12-01",
+ "corrida": "IRGSTROSNSTROS__PKG_LQDCN_SNSTROS",
+ "preguntas": [
+  {
+   "id": "Q-59b52e1f77",
+   "ref": "D-11",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Origen de las constantes C_CNF_*. C_CNF_MODULO ('SNSTROS') no consta en el catalogo: es el codigo de modulo de PRC_VALIDA_MANUAL, PRC_NOVEDADES e INSERTAR_AUDIT",
+   "pregunta": "Origen de las constantes C_CNF_*. C_CNF_MODULO ('SNSTROS') no consta en el catalogo: es el codigo de modulo de PRC_VALIDA_MANUAL, PRC_NOVEDADES e INSERTAR_AUDITORIA.",
+   "propuesta": "Por DA-19 quedan como constantes con su valor actual. Confirmar el valor real del modulo y, mas adelante, leer las C_CNF_* de PRMTROS (PAR_CDGO, PAR_MDLO, PAR_VLOR1).",
+   "reglas": [
+    "RN-NEW-08",
+    "RN-209",
+    "RN-208-B",
+    "RN-215",
+    "RN-NEW-09"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-9188a861d1",
+   "ref": "D-16",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "PKG_OPERACION.PRC_NOVEDADES hace COMMIT y ROLLBACK sin bandera. Con P_CONFIRMAR FALSE confirmaria o desharia el trabajo pendiente del paquete de registro.",
+   "pregunta": "PKG_OPERACION.PRC_NOVEDADES hace COMMIT y ROLLBACK sin bandera. Con P_CONFIRMAR FALSE confirmaria o desharia el trabajo pendiente del paquete de registro.",
+   "propuesta": "Dejar la llamada lo mas tarde posible dentro de PRC_CAMBIAR_SEGURO (despues de todas las validaciones) y pedir a su dueno una bandera de no confirmar. Mientras tanto, avisar a registro de que esa operacion puede confirmar su transaccion.",
+   "reglas": [
+    "RN-209",
+    "RN-NEW-10",
+    "RN-210-A"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-09aac93b66",
+   "ref": "D-20",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Los periodos DRV_FCHA_DSDE1/HSTA1, DRV_VLOR1, DRV_DIAS1 y los del periodo 2 se calculaban en la pantalla fuera de las funcionalidades F13 y F14. El catalogo sol",
+   "pregunta": "Los periodos DRV_FCHA_DSDE1/HSTA1, DRV_VLOR1, DRV_DIAS1 y los del periodo 2 se calculaban en la pantalla fuera de las funcionalidades F13 y F14. El catalogo solo explica el periodo 1 al cambiar (RN-NEW-05, RN-227-D). Ademas, al generar por la rama no A de PRC_CAMBIAR_LIQUIDACION tambien se necesitan.",
+   "propuesta": "Recibirlos en T_ENTRADA para generar liquidacion y para cambiar liquidacion cuando el aviso no es A (los valida PRC_VALIDAR_ENTRADA). Si registro no puede calcularlos, definir la regla de calculo en otra corrida.",
+   "reglas": [
+    "RN-NEW-21",
+    "RN-NEW-20",
+    "RN-216-A",
+    "RN-218-A"
+   ],
+   "responsable": "negocio",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-5e7d87f27c",
+   "ref": "D-22",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-227-B, RN-227-C y RN-229-F ignoran todos los errores (WHEN OTHERS THEN NULL) y borran detalles sin filtrar estado; el trigger AUD_BRRDO lanza -20500 si la li",
+   "pregunta": "RN-227-B, RN-227-C y RN-229-F ignoran todos los errores (WHEN OTHERS THEN NULL) y borran detalles sin filtrar estado; el trigger AUD_BRRDO lanza -20500 si la liquidacion esta pagada. Las convenciones prohiben ese patron.",
+   "propuesta": "Capturar -20500 por nombre, registrarlo en el log y continuar (el comportamiento visible de la forma); cualquier otro error rechaza con C_ERR_BORRAR_DETALLE_LIQUIDACION. Confirmar si borrar detalles pagados debe quedar permitido.",
+   "reglas": [
+    "RN-227-B",
+    "RN-227-C",
+    "RN-229-F"
+   ],
+   "responsable": "negocio",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-fc8e6f487b",
+   "ref": "D-24",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "TAP_TPO_PLZA de TRFA_AMPROS_PRDCTO se llena con POL_TPOPLZA, y compania y sucursal con POL_SUC_CIA_CDGO y POL_SUC_CDGO de PLZAS. Los valores M y U de TAP_TPO_TS",
+   "pregunta": "TAP_TPO_PLZA de TRFA_AMPROS_PRDCTO se llena con POL_TPOPLZA, y compania y sucursal con POL_SUC_CIA_CDGO y POL_SUC_CDGO de PLZAS. Los valores M y U de TAP_TPO_TSA no estan confirmados (DA-22).",
+   "propuesta": "Usar esa correspondencia de columnas y pedir a una persona que confirme los nombres y los valores M y U con datos reales.",
+   "reglas": [
+    "RN-219-A",
+    "RN-219-B",
+    "RN-NEW-08",
+    "RN-209"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-7c20ba72e2",
+   "ref": "D-25",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "FUN_DIVISION_DIRECCION no existe en la base. DIRECCIONES tiene varios tipos de direccion por solicitud (DI_TPO_DRCCION) y no se sabe cual toma la forma.",
+   "pregunta": "FUN_DIVISION_DIRECCION no existe en la base. DIRECCIONES tiene varios tipos de direccion por solicitud (DI_TPO_DRCCION) y no se sabe cual toma la forma.",
+   "propuesta": "Tomar DI_DIVPOL_CODIGO del tipo de direccion del inmueble. Confirmar el tipo antes de la generacion; mientras no se confirme se envia nulo.",
+   "reglas": [
+    "RN-NEW-08"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-5183e8e911",
+   "ref": "D-26",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Pregunta para negocio (DA-20): SNA_FCHA_ULTMO_PGO podria ser la fecha de pago que usa la forma o solo el ultimo pago efectuado.",
+   "pregunta": "Pregunta para negocio (DA-20): SNA_FCHA_ULTMO_PGO podria ser la fecha de pago que usa la forma o solo el ultimo pago efectuado.",
+   "propuesta": "Mientras no se confirme se usa PKG_SINIESTROS.FUN_FCHA_PAGO, como PRC_CARGAR_FECHA_PAGO.",
+   "reglas": [
+    "RN-NEW-12",
+    "RN-225"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-e29882de86",
+   "ref": "D-27",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-098: el documento agrega que solo aplica con SNA_DSCRPCION_ESTDO nulo, condicion que el codigo de la forma no muestra.",
+   "pregunta": "RN-098: el documento agrega que solo aplica con SNA_DSCRPCION_ESTDO nulo, condicion que el codigo de la forma no muestra.",
+   "propuesta": "Implementar el codigo de la forma (sin condicion sobre SNA_DSCRPCION_ESTDO). Decision de la persona.",
+   "reglas": [
+    "RN-098"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-a222f1e43f",
+   "ref": "D-28",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-NEW-04: el detalle del calculo de los acumulados de constituido con aviso A no esta transcrito (confianza media).",
+   "pregunta": "RN-NEW-04: el detalle del calculo de los acumulados de constituido con aviso A no esta transcrito (confianza media).",
+   "propuesta": "Mismo calculo que el avisado: acumulado menos constituido previo mas constituido nuevo del concepto. Confirmar con la persona.",
+   "reglas": [
+    "RN-NEW-04"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-2728ae1711",
+   "ref": "D-29",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Los acumulados AMS_*, SNA_* y DVA.SUM_* eran items de pantalla. No esta definido que paquete guarda los acumulados de AMPROS_SNSTROS y AVSOS_SNSTROS, ni existe ",
+   "pregunta": "Los acumulados AMS_*, SNA_* y DVA.SUM_* eran items de pantalla. No esta definido que paquete guarda los acumulados de AMPROS_SNSTROS y AVSOS_SNSTROS, ni existe columna para el total de la deuda (DVA.SUM_*).",
+   "propuesta": "Este paquete guarda los de AMPROS_SNSTROS y AVSOS_SNSTROS en PRC_CAMBIAR_SEGURO; el total de deuda se calcula y no se guarda. Confirmar que registro no los actualiza tambien. Verificar que TRG_ACTUALIZA_ESTADO y TRG_LIMITE_SNSTRO no dupliquen el efecto.",
+   "reglas": [
+    "RN-NEW-03",
+    "RN-NEW-04",
+    "RN-096"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-021655e78f",
+   "ref": "D-30",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-218-B: en el periodo 2 con ambos valores distintos de cero, generar toma el mayor de VLOR1 y VLOR2 y cambiar toma VLOR1.",
+   "pregunta": "RN-218-B: en el periodo 2 con ambos valores distintos de cero, generar toma el mayor de VLOR1 y VLOR2 y cambiar toma VLOR1.",
+   "propuesta": "Conservar cada comportamiento segun el modo del contexto. Decision pendiente de la persona.",
+   "reglas": [
+    "RN-218-B"
+   ],
+   "responsable": "negocio",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-4b35e406cf",
+   "ref": "D-31",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-223: en el periodo 2 la forma compara DIAS1 en vez de DIAS2.",
+   "pregunta": "RN-223: en el periodo 2 la forma compara DIAS1 en vez de DIAS2.",
+   "propuesta": "Comparar DIAS2 en el periodo 2. Si la persona prefiere replicar la forma, comparar DIAS1.",
+   "reglas": [
+    "RN-223"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-0e6357977a",
+   "ref": "D-32",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-219-B: con tarifa U, generar no asigna el desde (queda nulo, y LQT_FCHA_DSDE es NOT NULL) y el periodo 2 usa VLOR1 y fechas del periodo 1.",
+   "pregunta": "RN-219-B: con tarifa U, generar no asigna el desde (queda nulo, y LQT_FCHA_DSDE es NOT NULL) y el periodo 2 usa VLOR1 y fechas del periodo 1.",
+   "propuesta": "Usar desde1 como desde y los datos de cada periodo. Decision pendiente de la persona.",
+   "reglas": [
+    "RN-219-B"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-6277b4d076",
+   "ref": "D-33",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-NEW-10: en la rama de rechazo no bloqueante el resultado de PRC_NOVEDADES no se evalua; un error no se muestra.",
+   "pregunta": "RN-NEW-10: en la rama de rechazo no bloqueante el resultado de PRC_NOVEDADES no se evalua; un error no se muestra.",
+   "propuesta": "Evaluar el mensaje y devolver C_ERR_NOVEDAD_AUMENTO, porque ignorarlo deja el aviso sin novedad. Si la persona decide replicar, solo se registra en el log.",
+   "reglas": [
+    "RN-NEW-10"
+   ],
+   "responsable": "negocio",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-0a71334cba",
+   "ref": "D-34",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-214-B: SQL%NOTFOUND tras un procedimiento externo no es confiable.",
+   "pregunta": "RN-214-B: SQL%NOTFOUND tras un procedimiento externo no es confiable.",
+   "propuesta": "Decidir el error solo por el MENSAJE de INSERTA_CONCEPTO_LIQUIDACION y por excepciones.",
+   "reglas": [
+    "RN-214-B"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-558f048c6a",
+   "ref": "D-35",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Dependencia de triggers: TR_VLDAR_VLRES (-20500, valida avisado y constituido), TRI_ACT_LIQUI (-20501, concepto de liquidacion invalido), TR_LQD_FCHA (-20501 a ",
+   "pregunta": "Dependencia de triggers: TR_VLDAR_VLRES (-20500, valida avisado y constituido), TRI_ACT_LIQUI (-20501, concepto de liquidacion invalido), TR_LQD_FCHA (-20501 a -20503, fecha de pago vigente), TRG_VALIDA_FECHA y TR_AUD_ACTLZCION (-20500 a -20502, fechas), TRI_ACT_DDAS (-20501, -20502, -20506, genera la deuda en VLRES_DDAS y DDAS_PLZAS) y AUD_BRRDO (-20500).",
+   "propuesta": "No duplicar su trabajo. Confirmar que existen y que la deuda la genera TRI_ACT_DDAS; sus errores se devuelven como C_ERR_TRIGGER_BD con detalle solo en el log.",
+   "reglas": [
+    "RN-NEW-17",
+    "RN-225",
+    "RN-214-B",
+    "RN-214-C"
+   ],
+   "responsable": "dba",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-97c1d023bb",
+   "ref": "D-36",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "RN-NEW-18 y RN-NEW-19 decidian en la forma entre PR_CAMBIA_LIQUIDACION y PR_ENVIA_LIQUIDACION; DA-18 deja dos operaciones publicas y no dice quien las elige.",
+   "pregunta": "RN-NEW-18 y RN-NEW-19 decidian en la forma entre PR_CAMBIA_LIQUIDACION y PR_ENVIA_LIQUIDACION; DA-18 deja dos operaciones publicas y no dice quien las elige.",
+   "propuesta": "Registro invoca PRC_GENERAR_LIQUIDACION en el alta y PRC_CAMBIAR_LIQUIDACION en la actualizacion. Esta ultima aplica el criterio: con concepto 01 o 02 y avisado distinto del previo, si el aviso es A cambia la liquidacion y si no genera. Con otro concepto o sin cambio termina OK sin hacer nada.",
+   "reglas": [
+    "RN-NEW-18",
+    "RN-NEW-19"
+   ],
+   "responsable": "negocio",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-aba9726b0b",
+   "ref": "PRC_CARGAR_DESTINO_DIVISION:683",
+   "tipo": "pendiente_codigo",
+   "origen": "PKG_LQDCN_SNSTROS.pkb / PRC_CARGAR_DESTINO_DIVISION",
+   "titulo": "PRC_CARGAR_DESTINO_DIVISION: tipo de direccion (DI_TPO_DRCCION) sin definir, ver D-25; con varias filas devuelve error",
+   "pregunta": "En PRC_CARGAR_DESTINO_DIVISION: tipo de direccion (DI_TPO_DRCCION) sin definir, ver D-25; con varias filas devuelve error",
+   "propuesta": "",
+   "reglas": [],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-04b802602f",
+   "ref": "(cabecera):1494",
+   "tipo": "pendiente_codigo",
+   "origen": "PKG_LQDCN_SNSTROS.pkb / (cabecera)",
+   "titulo": "(cabecera): T_CONTEXTO no tiene un campo para el desde efectivo del periodo 2.",
+   "pregunta": "En (cabecera): T_CONTEXTO no tiene un campo para el desde efectivo del periodo 2.",
+   "propuesta": "",
+   "reglas": [],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-eb8401601c",
+   "ref": "PRC_INSERTAR_LIQUIDACION:1876",
+   "tipo": "pendiente_codigo",
+   "origen": "PKG_LQDCN_SNSTROS.pkb / PRC_INSERTAR_LIQUIDACION",
+   "titulo": "PRC_INSERTAR_LIQUIDACION: el desde efectivo de cada periodo debe quedar en P_FCHA_DSDE1/P_FCHA_DSDE2 de la entrada (secciones 3 y 4)",
+   "pregunta": "En PRC_INSERTAR_LIQUIDACION: el desde efectivo de cada periodo debe quedar en P_FCHA_DSDE1/P_FCHA_DSDE2 de la entrada (secciones 3 y 4)",
+   "propuesta": "",
+   "reglas": [],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-9e26af469e",
+   "ref": "PRC_AUDITAR_LIMITE_NOVEDAD:2249",
+   "tipo": "pendiente_codigo",
+   "origen": "PKG_LQDCN_SNSTROS.pkb / PRC_AUDITAR_LIMITE_NOVEDAD",
+   "titulo": "PRC_AUDITAR_LIMITE_NOVEDAD: confirmar que el constituido mensual previo es SVE_VLOR_CNSTTDO / SVE_PRDOS (DRV_VLOR_CNSTTDO de la forma)",
+   "pregunta": "En PRC_AUDITAR_LIMITE_NOVEDAD: confirmar que el constituido mensual previo es SVE_VLOR_CNSTTDO / SVE_PRDOS (DRV_VLOR_CNSTTDO de la forma)",
+   "propuesta": "",
+   "reglas": [],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  }
+ ]
+}

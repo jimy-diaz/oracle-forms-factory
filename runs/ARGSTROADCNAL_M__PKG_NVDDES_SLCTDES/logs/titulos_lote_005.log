@@ -1,0 +1,8 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí los 20 títulos en `lote_005.out.json`, uno por cada clave de `lote_005.in.json`. No validé el archivo ni medí el largo de los títulos. De esa validación se encarga el código que te invoca.

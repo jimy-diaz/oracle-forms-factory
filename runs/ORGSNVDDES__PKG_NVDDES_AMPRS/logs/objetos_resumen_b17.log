@@ -1,0 +1,29 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí el resultado en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\objetos_bd_codigo\resumen_b17.json`. Contiene los 6 objetos del lote, en el orden del brief. No validé el JSON con un parser.
+
+- **`NOVEDAD_JURIDICO_AMPARO`:** el código también lee `AMPROS_SNSTROS` y `PLZAS`, pero no están en los hechos del brief. Por la regla de usar solo tablas de los hechos, en `tablas` dejé únicamente `AVSOS_SNSTROS` y `DDAS_VGNTES_ARRNDMNTOS`.
+- **`INSERTA_RECHAZO`:** el código graba siempre el ramo `'12'` e ignora el parámetro `RAMO`. Lo dejé como regla explícita.

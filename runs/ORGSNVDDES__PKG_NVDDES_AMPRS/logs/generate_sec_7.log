@@ -1,0 +1,45 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Necesito las firmas de las secciones 5 y 6. Leo el resto del brief.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí la sección 7 en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\output\parts\sec_7.sql`. Solo verifiqué con una búsqueda que los procedimientos del archivo estén definidos y cerrados con su `END`. Esa búsqueda solo me mostró 2 de los 14 completos, porque el resultado salió truncado y mezclado con las corridas de otros paquetes. No releí el archivo completo y no compilé nada.
+
+Contiene los 14 procedimientos públicos de la DA-01, con las firmas del brief. Ninguno propaga excepciones.
+
+- **Consultas** (`PRC_CONSULTAR_SOLICITUD` y `PRC_CONSULTAR_VALORES_AMPARO`):
+  - Usan `P_ENTRADA.P_NOVEDAD`.
+  - No llaman a `PRC_FINALIZAR_TRANSACCION`, porque no escriben.
+  - En error, `PRC_CONSULTAR_VALORES_AMPARO` deja `P_VALORES` vacío.
+- **Operaciones de escritura**:
+  - Siguen el orden iniciar contexto, orquestar y finalizar transacción con `P_CONFIRMAR`.
+  - Ante una excepción guardan `SQLCODE`, llaman a `PRC_TRATAR_EXCEPCION` y luego a `PRC_FINALIZAR_TRANSACCION`.
+  - Esa llamada final va en un bloque que solo registra el fallo con `PRC_LOG`. Así un error al finalizar tampoco sale al llamador.
+- **`PRC_REINGRESAR_SEGURO` y `PRC_RELIQUIDAR_TASA`**: ignoran `P_CONFIRMAR` según la DA-20 y llaman a `PRC_FINALIZAR_TRANSACCION` con `TRUE`. Las rutinas que invocan ya confirman por su cuenta. Lo documenté en el comentario de cada una.
+- **Tipo de novedad**: cada operación usa su constante `C_NOV_*`. `PRC_RELIQUIDAR_TASA` usa `P_ENTRADA.P_NOVEDAD`, porque el brief no le asigna una constante.
+
+No leí el `.pks` completo ni el final de `sec_1.sql`, por el límite de lectura. Las firmas de las secciones 1 a 6 las tomé del brief. Solo comprobé en `sec_1.sql` la de `PRC_TRATAR_EXCEPCION`. Tampoco vi el cuerpo de `PRC_FINALIZAR_TRANSACCION`, así que asumo que hace el COMMIT o ROLLBACK según `P_CONFIRMAR` y el resultado del contexto.

@@ -1,0 +1,194 @@
+[
+  {
+    "objeto": "TRIGGER:TRG_SSPNSNES_SNSTROS_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de SSPNSNES_SNSTROS, deja preparado el registro de migración hacia el CRM en MIG_SSPNSNES_SNSTROS y anota el movimiento en MIG_MOVIMIENTOS_CRM. Al borrar, si la fila migrada aún no tiene código de CRM (COD_RIGHTNOW), elimina sus registros de migración pendientes.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si la suspensión de siniestro no tiene registro de migración, lo crea en MIG_SSPNSNES_SNSTROS con una secuencia nueva (SEQ_MIG_MCRM) y la fecha actual.",
+        "condicion": "INSERTING OR UPDATING AND no existe fila en MIG_SSPNSNES_SNSTROS para SSN_NMRO_SNSTRO, SSN_RAM_CDGO, SSN_CDGO_AMPRO y SSN_CDGO_SSPNSION",
+        "tablas": ["MIG_SSPNSNES_SNSTROS"],
+        "fuente": "L21-L35"
+      },
+      {
+        "descripcion": "Registra en MIG_MOVIMIENTOS_CRM un movimiento de inserción ('I') con estado 'P' (pendiente) para la tabla SSPNSNES_SNSTROS.",
+        "condicion": "INSERTING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L53-L55"
+      },
+      {
+        "descripcion": "Registra en MIG_MOVIMIENTOS_CRM un movimiento de actualización ('U') con estado 'P' (pendiente) para la tabla SSPNSNES_SNSTROS, enlazado al registro de migración existente o al nuevo.",
+        "condicion": "UPDATING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L56-L58"
+      },
+      {
+        "descripcion": "Al borrar una suspensión que nunca fue enviada al CRM, elimina su registro de migración y los movimientos de MIG_MOVIMIENTOS_CRM con estado 'I' asociados. Si ya tiene código de CRM no registra nada (el movimiento de borrado está comentado).",
+        "condicion": "DELETING AND COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_SSPNSNES_SNSTROS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L36-L73"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:B_VLRES_DDAS",
+    "descripcion": "Antes de actualizar o borrar una fila de VLRES_DDAS, guarda en VLRES_DDAS_IMG una copia de los valores anteriores de la fila, junto con el usuario de base de datos, la fecha y el tipo de operación.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Audita cada actualización o borrado de VLRES_DDAS guardando la imagen anterior de la fila en VLRES_DDAS_IMG con USER, SYSDATE y la operación ('A' si se actualiza, 'D' si se borra).",
+        "condicion": "UPDATING (operación 'A') o DELETING (operación 'D')",
+        "tablas": ["VLRES_DDAS_IMG"],
+        "fuente": "L13-L23"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_VLRES_DDAS_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de VLRES_DDAS, mantiene el registro de migración hacia el CRM en MIG_VLRES_DDAS y anota el movimiento en MIG_MOVIMIENTOS_CRM. Cuando cambia el concepto o el amparo, también actualiza el registro de migración existente.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si cambia el concepto de valor o el código de amparo, replica el cambio en el registro de migración de MIG_VLRES_DDAS (VLD_CNCPTO_VLOR y VLD_CDGO_AMPRO).",
+        "condicion": "UPDATING AND (:NEW.VLD_CNCPTO_VLOR <> :OLD.VLD_CNCPTO_VLOR OR :NEW.VLD_CDGO_AMPRO <> :OLD.VLD_CDGO_AMPRO)",
+        "tablas": ["MIG_VLRES_DDAS"],
+        "fuente": "L22-L34"
+      },
+      {
+        "descripcion": "Si la deuda no tiene registro de migración, lo crea en MIG_VLRES_DDAS con una secuencia nueva (SEQ_MIG_MCRM) y la fecha actual.",
+        "condicion": "INSERTING OR UPDATING AND no existe fila en MIG_VLRES_DDAS para VLD_RAM_CDGO, VLD_CDGO_AMPRO, VLD_NMRO_SNSTRO, VLD_NMRO_SLCTUD y VLD_CNCPTO_VLOR",
+        "tablas": ["MIG_VLRES_DDAS"],
+        "fuente": "L35-L50"
+      },
+      {
+        "descripcion": "Registra en MIG_MOVIMIENTOS_CRM un movimiento de inserción ('I') o actualización ('U') con estado 'P' (pendiente) para la tabla VLRES_DDAS.",
+        "condicion": "INSERTING (operación 'I') o UPDATING (operación 'U')",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L69-L74"
+      },
+      {
+        "descripcion": "Al borrar una deuda que nunca fue enviada al CRM, elimina su registro de migración y los movimientos de MIG_MOVIMIENTOS_CRM con estado 'I' asociados. Si ya tiene código de CRM no registra nada (el movimiento de borrado está comentado).",
+        "condicion": "DELETING AND COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_VLRES_DDAS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L51-L90"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_VLRES_LQDCION_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de VLRES_LQDCION, mantiene el registro de migración hacia el CRM en MIG_VLRES_LQDCION y anota el movimiento en MIG_MOVIMIENTOS_CRM. Al borrar, si la fila migrada aún no tiene código de CRM, elimina sus registros de migración pendientes.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si el valor de liquidación no tiene registro de migración, lo crea en MIG_VLRES_LQDCION con una secuencia nueva (SEQ_MIG_MCRM) y la fecha actual.",
+        "condicion": "INSERTING OR UPDATING AND no existe fila en MIG_VLRES_LQDCION para VLQ_NMRO_SLCTUD, VLQ_TPO_LQDCION, VLQ_PRDO, VLQ_SERIE, VLQ_RAM_CDGO, VLQ_CDGO_AMPRO y VLQ_CNCPTO_VLOR",
+        "tablas": ["MIG_VLRES_LQDCION"],
+        "fuente": "L20-L37"
+      },
+      {
+        "descripcion": "Registra en MIG_MOVIMIENTOS_CRM un movimiento de inserción ('I') o actualización ('U') con estado 'P' (pendiente) para la tabla VLRES_LQDCION.",
+        "condicion": "INSERTING (operación 'I') o UPDATING (operación 'U')",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L59-L64"
+      },
+      {
+        "descripcion": "Al borrar un valor de liquidación que nunca fue enviado al CRM, elimina su registro de migración y los movimientos de MIG_MOVIMIENTOS_CRM con estado 'I' asociados. Si ya tiene código de CRM no registra nada (el movimiento de borrado está comentado).",
+        "condicion": "DELETING AND COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_VLRES_LQDCION", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L38-L83"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRI_ACT_DDAS",
+    "descripcion": "Después de insertar o actualizar una fila de VLRES_LQDCION, mantiene las deudas de pólizas. Al insertar valores negativos de ciertos orígenes registra la deuda de la póliza mediante el procedimiento DEUDA_CARGO_POLIZA. Al actualizar valores negativos de origen 'D' (desocupación) ajusta la deuda en DDAS_PLZAS y, si las fechas coinciden, también en VLRES_DDAS.",
+    "efecto_en_forma": "Rechaza la operación con un error entre -20501 y -20507 si no encuentra la liquidación o si no puede registrar o actualizar la deuda.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Un valor negativo cuyo origen no es 'E', 'N' ni 'A', o cuyo origen es 'E' con concepto 'RET', exige que exista el detalle de la liquidación en LQDCNES_DTLLE (junto con el siniestro). Si no existe, rechaza con -20501.",
+        "condicion": "INSERTING AND ((:NEW.VLQ_VLOR < 0 AND :NEW.VLQ_ORGEN NOT IN ('E','N','A')) OR (:NEW.VLQ_VLOR < 0 AND :NEW.VLQ_ORGEN = 'E' AND :NEW.VLQ_CNCPTO_VLOR = 'RET'))",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L33-L54"
+      },
+      {
+        "descripcion": "Consulta el tipo de valor del concepto en VLRES_PRDCTO (VPR_TPO_VLOR). Si falla la consulta, rechaza con -20506.",
+        "condicion": "INSERTING con valor negativo en los casos de la regla anterior",
+        "tablas": ["VLRES_PRDCTO"],
+        "fuente": "L56-L64"
+      },
+      {
+        "descripcion": "Si el tipo del concepto es 'S', registra la deuda de la póliza llamando a DEUDA_CARGO_POLIZA (ramo '12', clase '00') con valor ROUND(VLQ_VLOR * días * -1, 0). Si falla, rechaza con -20502.",
+        "condicion": "INSERTING con valor negativo en los casos anteriores AND V_TIPO = 'S'",
+        "tablas": ["LQDCNES_DTLLE", "VLRES_PRDCTO"],
+        "fuente": "L66-L83"
+      },
+      {
+        "descripcion": "Si el tipo del concepto no es 'S' pero el concepto es 'RET', registra la deuda de la póliza con DEUDA_CARGO_POLIZA con el mismo cálculo de valor. Si falla, rechaza con -20502.",
+        "condicion": "INSERTING con valor negativo en los casos anteriores AND V_TIPO <> 'S' AND :NEW.VLQ_CNCPTO_VLOR = 'RET'",
+        "tablas": ["LQDCNES_DTLLE", "VLRES_PRDCTO"],
+        "fuente": "L84-L103"
+      },
+      {
+        "descripcion": "Al actualizar un valor negativo de origen 'D', busca el detalle de la liquidación en LQDCNES_DTLLE para obtener fechas, días y póliza. Si no existe, rechaza con -20503.",
+        "condicion": "UPDATING AND :NEW.VLQ_VLOR < 0 AND :NEW.VLQ_ORGEN = 'D'",
+        "tablas": ["LQDCNES_DTLLE"],
+        "fuente": "L106-L125"
+      },
+      {
+        "descripcion": "Calcula la variación de deuda como ROUND((valor nuevo - valor anterior) * días * -1, 0). El valor anterior se invierte de signo si el origen anterior era 'A'.",
+        "condicion": "UPDATING AND :NEW.VLQ_VLOR < 0 AND :NEW.VLQ_ORGEN = 'D' AND :OLD.VLQ_VLOR < 0",
+        "tablas": [],
+        "fuente": "L126-L135"
+      },
+      {
+        "descripcion": "Lee la deuda vigente (serie máxima) de la desocupación en DDAS_PLZAS: valor y fechas desde/hasta. Si no la encuentra o falla, toma deuda 0.",
+        "condicion": "UPDATING AND :NEW.VLQ_VLOR < 0 AND :NEW.VLQ_ORGEN = 'D'",
+        "tablas": ["DDAS_PLZAS"],
+        "fuente": "L137-L161"
+      },
+      {
+        "descripcion": "Si el periodo de la liquidación coincide con el de la deuda registrada, suma la variación a DDAS_PLZAS (DDP_VLOR_DDA) de la serie máxima, y a VLRES_DDAS (VLD_VLOR_PGDO_AFNZDO y VLD_VLOR_CNSTTDO). Rechaza con -20504/-20505 si no actualiza deudas de pólizas y con -20506/-20507 si no actualiza la deuda del inquilino.",
+        "condicion": "UPDATING AND :NEW.VLQ_VLOR < 0 AND :NEW.VLQ_ORGEN = 'D' AND TRUNC(FECHA_D) = TRUNC(V_FECHA_D) AND TRUNC(FECHA_H) = TRUNC(V_FECHA_H)",
+        "tablas": ["DDAS_PLZAS", "VLRES_DDAS"],
+        "fuente": "L165-L206"
+      },
+      {
+        "descripcion": "Si las fechas no coinciden, suma ROUND(VLQ_VLOR * días * -1, 0) a DDP_VLOR_DDA en DDAS_PLZAS y amplía el periodo de la deuda (DDP_FCHA_DSDE a la fecha menor, DDP_FCHA_HSTA a la mayor). Rechaza con -20504/-20505 si no actualiza.",
+        "condicion": "UPDATING AND :NEW.VLQ_VLOR < 0 AND :NEW.VLQ_ORGEN = 'D' AND las fechas de la liquidación difieren de las de la deuda",
+        "tablas": ["DDAS_PLZAS"],
+        "fuente": "L207-L249"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRI_ACT_LIQUI",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de VLRES_LQDCION, rechaza los conceptos no válidos y guarda respaldo y auditoría de la fila en VLRES_LQDCION_BK y VLRES_LQDCION_IMG.",
+    "efecto_en_forma": "Rechaza la operación si el concepto es 07, 08, 09 o 13, o si falla el registro del respaldo. Todo error se devuelve como -20021, que envuelve a los errores internos -20501 y -20020.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "No permite insertar ni actualizar valores de liquidación con los conceptos '07', '08', '09' o '13'.",
+        "condicion": "(UPDATING OR INSERTING) AND :NEW.VLQ_CNCPTO_VLOR IN ('07','08','09','13')",
+        "tablas": ["VLRES_LQDCION"],
+        "fuente": "L20-L21"
+      },
+      {
+        "descripcion": "Guarda en VLRES_LQDCION_BK una copia de la fila con un consecutivo de SEQ_VLRESLQDCIONBK: valores nuevos si se inserta, valores anteriores si se actualiza o borra. Si falla, rechaza con -20020.",
+        "condicion": "INSERTING (usa :NEW) / UPDATING o DELETING (usa :OLD)",
+        "tablas": ["VLRES_LQDCION_BK"],
+        "fuente": "L31-L54"
+      },
+      {
+        "descripcion": "Guarda en VLRES_LQDCION_IMG la imagen anterior de la fila con el usuario, la fecha y la operación ('A' actualización, 'D' borrado). No registra imagen en las inserciones. Si falla, rechaza con -20020.",
+        "condicion": "UPDATING OR DELETING",
+        "tablas": ["VLRES_LQDCION_IMG"],
+        "fuente": "L23-L67"
+      },
+      {
+        "descripcion": "Cualquier error no controlado se convierte en el error -20021 con el mensaje original adjunto.",
+        "condicion": "WHEN OTHERS en el bloque principal",
+        "tablas": [],
+        "fuente": "L109-L111"
+      }
+    ]
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "objeto": "TRIGGER:TRG_DATOS_CONTRATO",
+    "descripcion": "Antes de actualizar o borrar una fila de DATOS_CONTRATOS, guarda en DATOS_CONTRATOS_HISTORICO una copia de los valores anteriores de la fila, junto con el tipo de operación, el usuario y la fecha.",
+    "efecto_en_forma": "Rechaza la actualización o el borrado con el error -20501 si no puede registrar el histórico.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Asigna a cada registro histórico un consecutivo tomado de la secuencia SEQ_HISTORICO_CONTRATO.",
+        "condicion": "Siempre (UPDATE o DELETE de DATOS_CONTRATOS)",
+        "tablas": ["DATOS_CONTRATOS_HISTORICO"],
+        "fuente": "L22-L24"
+      },
+      {
+        "descripcion": "Marca el histórico con la operación 'A' si es una actualización y 'B' si es un borrado.",
+        "condicion": "UPDATING => 'A'; en otro caso => 'B'",
+        "tablas": ["DATOS_CONTRATOS_HISTORICO"],
+        "fuente": "L26-L30"
+      },
+      {
+        "descripcion": "Registra en DATOS_CONTRATOS_HISTORICO los valores :OLD de la fila (contrato, solicitud, póliza, clase, ramo, canon, cuota, usuarios y fechas de creación y modificación, entre otros), con el usuario de base de datos y la fecha del sistema.",
+        "condicion": "Siempre (UPDATE o DELETE de DATOS_CONTRATOS)",
+        "tablas": ["DATOS_CONTRATOS_HISTORICO"],
+        "fuente": "L32-L57"
+      },
+      {
+        "descripcion": "Cualquier error al registrar el histórico aborta la operación con el error -20501 y el mensaje original de Oracle.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["DATOS_CONTRATOS_HISTORICO"],
+        "fuente": "L59-L61"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DDAS_ARRNDTRIOS_CRM",
+    "descripcion": "Después de actualizar DAR_TPO_ARRNDTRIO, DAR_TPO_IDNTFCCION o DAR_NMRO_IDNTFCCION, o de borrar una fila de DDAS_ARRNDTRIOS, registra el valor anterior de la fila en MIG_DDAS_ARRNDTRIOS y un movimiento pendiente en MIG_MOVIMIENTOS_CRM para su migración al CRM.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Toma un consecutivo de la secuencia SEQ_MIG_MCRM como identificador del movimiento.",
+        "condicion": "Siempre (UPDATE de las columnas indicadas o DELETE)",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L22-L22"
+      },
+      {
+        "descripcion": "Fija el tipo de operación en 'U' para actualizaciones y 'D' para borrados.",
+        "condicion": "UPDATING => 'U'; DELETING => 'D'",
+        "tablas": ["MIG_DDAS_ARRNDTRIOS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L23-L27"
+      },
+      {
+        "descripcion": "Guarda en MIG_DDAS_ARRNDTRIOS los valores anteriores (:OLD) de solicitud, fecha, tipo de arrendatario, tipo y número de identificación, con el tipo de operación y la fecha del sistema.",
+        "condicion": "Siempre (UPDATE de las columnas indicadas o DELETE)",
+        "tablas": ["MIG_DDAS_ARRNDTRIOS"],
+        "fuente": "L29-L31"
+      },
+      {
+        "descripcion": "Registra en MIG_MOVIMIENTOS_CRM un movimiento de la tabla DDAS_ARRNDTRIOS con estado 'I' y la fecha del día.",
+        "condicion": "Siempre (UPDATE de las columnas indicadas o DELETE)",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L33-L34"
+      },
+      {
+        "descripcion": "Cualquier error en el registro de migración se ignora en silencio, de modo que la operación sobre DDAS_ARRNDTRIOS continúa sin dejar rastro del fallo.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["MIG_DDAS_ARRNDTRIOS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L36-L37"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DEUDOR_DEUDAS",
+    "descripcion": "Antes de insertar o actualizar DDAS_ARRNDTRIOS, cuando cambia DAR_NMRO_IDNTFCCION, propaga el nuevo número y tipo de identificación a DEUDAS_CLIENTES y/o DEUDORES según el tipo de arrendatario (DAR_TPO_ARRNDTRIO: 'P', 'I' o 'C') y deja usuario y fecha de modificación.",
+    "efecto_en_forma": "Rechaza la operación con un error entre -20501 y -20506 si falla alguna de las actualizaciones o consultas de propagación.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si cambia la identificación de un arrendatario tipo 'P', actualiza el deudor y su tipo de identificación en DEUDAS_CLIENTES para la obligación y fecha de inicio de siniestro correspondientes.",
+        "condicion": ":OLD.DAR_NMRO_IDNTFCCION != :NEW.DAR_NMRO_IDNTFCCION AND :OLD.DAR_TPO_ARRNDTRIO = 'P'",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L23-L36"
+      },
+      {
+        "descripcion": "Para tipo 'P', consulta la secuencia de la deuda en DEUDAS_CLIENTES y actualiza la identificación en DEUDORES solo para los deudores cuyo tipo tiene MARCA_PRINCIPAL = 'S' en TIPOS_DEUDORES.",
+        "condicion": ":OLD.DAR_NMRO_IDNTFCCION != :NEW.DAR_NMRO_IDNTFCCION AND :OLD.DAR_TPO_ARRNDTRIO = 'P'",
+        "tablas": ["DEUDAS_CLIENTES", "DEUDORES", "TIPOS_DEUDORES"],
+        "fuente": "L38-L62"
+      },
+      {
+        "descripcion": "Para tipo 'I', aplica la misma propagación que para 'P' (DEUDAS_CLIENTES y deudor principal en DEUDORES), pero solo si no se ejecutó antes la rama de tipo 'P'.",
+        "condicion": "ENTRO = 0 AND :OLD.DAR_NMRO_IDNTFCCION != :NEW.DAR_NMRO_IDNTFCCION AND :OLD.DAR_TPO_ARRNDTRIO = 'I'",
+        "tablas": ["DEUDAS_CLIENTES", "DEUDORES", "TIPOS_DEUDORES"],
+        "fuente": "L65-L106"
+      },
+      {
+        "descripcion": "Para tipo 'C', consulta la secuencia de la deuda en DEUDAS_CLIENTES y actualiza en DEUDORES solo el deudor que tenía la identificación anterior (número y tipo), sin tocar DEUDAS_CLIENTES.",
+        "condicion": ":OLD.DAR_NMRO_IDNTFCCION != :NEW.DAR_NMRO_IDNTFCCION AND :OLD.DAR_TPO_ARRNDTRIO = 'C'",
+        "tablas": ["DEUDAS_CLIENTES", "DEUDORES"],
+        "fuente": "L108-L133"
+      },
+      {
+        "descripcion": "Cada actualización de DEUDAS_CLIENTES y DEUDORES fija USUARIO_MODIFICACION con el usuario de base de datos y FECHA_MODIFICACION con la fecha del sistema.",
+        "condicion": "En cualquiera de las ramas 'P', 'I' o 'C' cuando cambia la identificación",
+        "tablas": ["DEUDAS_CLIENTES", "DEUDORES"],
+        "fuente": "L26-L30"
+      },
+      {
+        "descripcion": "Si falla una actualización o consulta, rechaza la operación con un error específico: -20501 y -20504 (actualizar DEUDAS_CLIENTES), -20502 y -20505 (consultar la secuencia de la deuda), -20503 y -20506 (actualizar DEUDORES). Los códigos -20505 y -20506 se repiten en la rama 'C'.",
+        "condicion": "WHEN OTHERS en cada bloque de consulta o actualización",
+        "tablas": ["DEUDAS_CLIENTES", "DEUDORES"],
+        "fuente": "L33-L131"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_INDUCCIONES_DDAS",
+    "descripcion": "Antes de insertar o actualizar DDAS_ARRNDTRIOS, busca en SLCTDES_ESTDIOS (a través de ARRNDTRIOS) el tipo de solicitud y la póliza de la solicitud, y registra en NVDDES_DTCRDTO una novedad de datacrédito con observación 'SOLICITUD DE INDUCCION'.",
+    "efecto_en_forma": "Rechaza la operación con el error -20501 si falla la consulta de la solicitud o la inserción de la novedad.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Consulta el tipo de solicitud y la póliza de la solicitud del arrendatario relacionando ARRNDTRIOS con SLCTDES_ESTDIOS.",
+        "condicion": "Siempre (INSERT o UPDATE de DDAS_ARRNDTRIOS)",
+        "tablas": ["SLCTDES_ESTDIOS"],
+        "fuente": "L21-L25"
+      },
+      {
+        "descripcion": "Inserta en NVDDES_DTCRDTO una novedad con la solicitud, fecha, tipo y número de identificación nuevos, la póliza consultada, clase de póliza '00', ramo '12', tipo de novedad '04', usuario, fecha del sistema y estado de reporte 'R'.",
+        "condicion": "La consulta de la solicitud devuelve una fila",
+        "tablas": ["NVDDES_DTCRDTO"],
+        "fuente": "L28-L33"
+      },
+      {
+        "descripcion": "Si la novedad ya existe (clave duplicada), no hace nada y la operación continúa.",
+        "condicion": "WHEN DUP_VAL_ON_INDEX",
+        "tablas": ["NVDDES_DTCRDTO"],
+        "fuente": "L35-L36"
+      },
+      {
+        "descripcion": "Si la solicitud no se encuentra, no registra novedad y la operación continúa.",
+        "condicion": "WHEN NO_DATA_FOUND en la consulta de la solicitud",
+        "tablas": ["SLCTDES_ESTDIOS"],
+        "fuente": "L42-L43"
+      },
+      {
+        "descripcion": "Cualquier otro error al insertar la novedad o al consultar la solicitud rechaza la operación con el error -20501.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["NVDDES_DTCRDTO", "SLCTDES_ESTDIOS"],
+        "fuente": "L37-L45"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DDAS_PLZAS_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de DDAS_PLZAS, mantiene las tablas de migración al CRM: busca la póliza en MIG_DDAS_PLZAS (por número, clase, ramo y serie), la crea si no existe y registra un movimiento en MIG_MOVIMIENTOS_CRM. Al borrar, limpia los registros de migración que aún no se enviaron.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Toma un consecutivo de la secuencia SEQ_MIG_MCRM como identificador del movimiento.",
+        "condicion": "Siempre (INSERT, UPDATE o DELETE)",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L20-L20"
+      },
+      {
+        "descripcion": "Al insertar o actualizar, si la póliza no existe en MIG_DDAS_PLZAS, la crea con el consecutivo del movimiento y la fecha del sistema.",
+        "condicion": "(INSERTING OR UPDATING) AND no existe fila en MIG_DDAS_PLZAS para DDP_NMRO_PLZA, DDP_CLSE_PLZA, DDP_RAM_CDGO y DDP_SERIE",
+        "tablas": ["MIG_DDAS_PLZAS"],
+        "fuente": "L21-L35"
+      },
+      {
+        "descripcion": "Al borrar, consulta si la póliza ya tiene código de CRM (COD_RIGHTNOW) en MIG_DDAS_PLZAS; si no se encuentra, deja el código en nulo.",
+        "condicion": "DELETING",
+        "tablas": ["MIG_DDAS_PLZAS"],
+        "fuente": "L36-L50"
+      },
+      {
+        "descripcion": "Si la póliza no tenía identificador de migración, usa el consecutivo del movimiento como identificador.",
+        "condicion": "V_SEC_MIG IS NULL",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L51-L53"
+      },
+      {
+        "descripcion": "Registra en MIG_MOVIMIENTOS_CRM un movimiento de DDAS_PLZAS con operación 'I' (inserción) o 'U' (actualización), estado 'P' y la fecha del día.",
+        "condicion": "INSERTING => 'I'; UPDATING => 'U'",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L54-L59"
+      },
+      {
+        "descripcion": "Al borrar una póliza que aún no tiene código de CRM, elimina su registro de MIG_DDAS_PLZAS y los movimientos de MIG_MOVIMIENTOS_CRM con estado 'I' de ese identificador de migración. Si ya tiene código de CRM no registra nada, porque el registro del movimiento de borrado está comentado.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_DDAS_PLZAS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L60-L75"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_VALIDA_DDPLZAS",
+    "descripcion": "Después de insertar una fila en DDAS_PLZAS, comprueba que la fecha DDP_FCHA_MDFCCION sea la del día.",
+    "efecto_en_forma": "Rechaza la inserción con el error -20501 si la fecha de ingreso del reintegro no es la del día.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La fecha de ingreso del reintegro (DDP_FCHA_MDFCCION) debe ser igual a la fecha actual; si no, se rechaza la inserción.",
+        "condicion": "TRUNC(:NEW.DDP_FCHA_MDFCCION) != TRUNC(SYSDATE)",
+        "tablas": ["DDAS_PLZAS"],
+        "fuente": "L13-L15"
+      }
+    ]
+  }
+]

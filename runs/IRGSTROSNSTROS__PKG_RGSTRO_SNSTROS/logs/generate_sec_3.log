@@ -1,0 +1,43 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Quité `PRC_LEER_VALORES` y `FUN_VA_ANTES` de `sec_3.sql` y puse su lógica dentro de quien los usaba. No compilé ni revisé el archivo después de los cambios.
+
+- **`PRC_CALCULAR_AJUSTE_CANON_CUOTA`:** las dos consultas, una para canon y otra para cuota, ahora están escritas directamente en el cuerpo, cada una con su `NO_DATA_FOUND` que deja los valores en 0. El `TOO_MANY_ROWS` externo sigue igual y devuelve `C_ERR_CONSULTA_VALORES_SEGURO`.
+- **`PRC_CALCULAR_DEUDA_POR_CONCEPTO`:** la comparación de orden (tipo descendente, luego concepto ascendente) quedó dentro del ciclo de inserción. Agregué tres variables locales: `V_PREVIO`, `V_TPO_A` y `V_TPO_B`.
+
+El resto del archivo quedó igual. Las búsquedas con `grep_search` no encontraron nada en esa carpeta, así que localicé los dos bloques leyendo el archivo.

@@ -1,0 +1,145 @@
+Emp[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+iezo leyendo los archivos de entrada.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Falta la parte final de doc_grupo_2 (F8).
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+Leo las unidades clave de F5/F6/F8.
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí 126 reglas (`R-G2-001` a `R-G2-126`) en `rules_raw_forma_g2.json`. No pude releer el archivo como JSON válido porque no tengo intérprete. Solo comprobé con búsquedas de texto que cada línea cierre bien, que no queden comillas dobles sin escapar y que la última entrada termine sin coma.
+
+- **Cobertura del catálogo:** todas las filas de `catalogo_grupo_2.md` quedan en algún `doc_rn`. Son RN-031 a 055, 067 a 070, 230 a 240, 250 a 254, 256 a 260, 262, 264, 265, 269 y 271.
+- **Filas partidas:** las filas con varias condiciones van como reglas separadas con el mismo `doc_rn`. Por ejemplo RN-252 tiene 7 reglas, una por constraint, y RN-260 tiene 8, una por código de Forms.
+- **Duplicados del catálogo:** RN-043 y RN-230, RN-044 y RN-231, y RN-045 y RN-233 describen la misma condición. Cada una tiene su propia regla y la descripción lo aclara.
+- **Reglas fuera del catálogo:** hay 36 reglas con `en_catalogo_doc: false`. Incluyen el resto de las asignaciones de `SNA.PRE-INSERT`, los errores de `ANULAR_SINIESTRO`, la prioridad de fuentes de arrendatarios, `NRO_SOL` y la llamada a `IDSCPCION`.
+- **Código inactivo:** marqué `vigente: false` en `INSERTAR_LIMITE` comentado (R-G2-088) y en el bloque comentado de `DVA PRE-INSERT` (R-G2-086).
+- **Persistencia implícita:**
+  - INSERT sobre `AVSOS_SNSTROS` (R-G2-090), con las columnas de `PRE-INSERT`.
+  - UPDATE sobre `AVSOS_SNSTROS` (R-G2-091), con confianza `baja` porque las columnas salen solo de los ítems editables de la documentación.
+  - INSERT sobre `DDAS_VGNTES_ARRNDMNTOS` (R-G2-092).
+  - UPDATE de `DVA_FCHA_DSCPCION` (R-G2-126), también con confianza `baja`.
+- **Hallazgos de código reflejados en las reglas:**
+  - Los `PRE-DELETE` de `SNA` y `DVA` llaman a la verificación con `FALSE`, así que no validan nada. Solo valida `KEY-DELREC`.
+  - En `ANULAR_SINIESTRO`, `SUM` sin `GROUP BY` hace inalcanzables las ramas `NO_DATA_FOUND` y `TOO_MANY_ROWS`.
+  - La rama `ARRENDATARIOS` de `GUARDAR_ARRENDATARIOS` inserta en `SLCTDES_ENVIAR_AREAS` sin comprobar que `NMRO_SOL` no sea nulo.
+  - El fallback `ARRNDTRIOS` no verifica clientes restringidos.
+- **Líneas del `.fmt`:** en varias reglas puse el rango de línea de toda la unidad (por ejemplo `fmt:L3912-L3991`), no la línea exacta. Las que no tienen rango de unidad llevan `doc:L...` o una línea aproximada (`fmt:L8470`, `fmt:L1877-L1901`, `fmt:L8503-L8509`).

@@ -1,0 +1,176 @@
+[
+  {
+    "objeto": "TRIGGER:AUD_BRRDO",
+    "descripcion": "Antes de borrar una fila de LQDCNES_DTLLE, verifica el estado de la liquidación LQT_ESTDO_LQDCION y bloquea el borrado cuando está terminada.",
+    "efecto_en_forma": "Rechaza el borrado con el error -20500 si la liquidación tiene estado '03'.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "No se puede borrar un detalle de liquidación que está terminada.",
+        "condicion": ":OLD.LQT_ESTDO_LQDCION = '03'",
+        "tablas": [],
+        "fuente": "L14-L16"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_LQDCNES_DTLLE_CRM",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de LQDCNES_DTLLE, busca el registro de la liquidación en MIG_LQDCNES_DTLLE y registra el movimiento en MIG_MOVIMIENTOS_CRM para su envío al CRM. En inserción y actualización crea el registro en MIG_LQDCNES_DTLLE si no existe. En borrado, si no hay COD_RIGHTNOW, elimina los registros pendientes de migración.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si la liquidación no existe en MIG_LQDCNES_DTLLE al insertar o actualizar, se crea con una secuencia nueva y la fecha actual.",
+        "condicion": "(INSERTING OR UPDATING) AND NO_DATA_FOUND en MIG_LQDCNES_DTLLE por LQT_NMRO_SLCTUD, LQT_TPO_LQDCION, LQT_PRDO y LQT_SERIE",
+        "tablas": ["MIG_LQDCNES_DTLLE"],
+        "fuente": "L20-L34"
+      },
+      {
+        "descripcion": "Si no se encontró una secuencia de migración previa, se usa la secuencia nueva SEQ_MIG_MCRM como ID_MIG.",
+        "condicion": "V_SEC_MIG IS NULL",
+        "tablas": ["MIG_LQDCNES_DTLLE", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L50-L52"
+      },
+      {
+        "descripcion": "Al insertar una liquidación se registra un movimiento 'I' con estado 'P' sobre LQDCNES_DTLLE en MIG_MOVIMIENTOS_CRM.",
+        "condicion": "INSERTING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L53-L55"
+      },
+      {
+        "descripcion": "Al actualizar una liquidación se registra un movimiento 'U' con estado 'P' sobre LQDCNES_DTLLE en MIG_MOVIMIENTOS_CRM.",
+        "condicion": "UPDATING",
+        "tablas": ["MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L56-L58"
+      },
+      {
+        "descripcion": "Al borrar una liquidación que nunca llegó al CRM (sin COD_RIGHTNOW) se eliminan su registro en MIG_LQDCNES_DTLLE y sus movimientos pendientes con estado 'I' en MIG_MOVIMIENTOS_CRM.",
+        "condicion": "DELETING AND V_COD_RIGHTNOW IS NULL",
+        "tablas": ["MIG_LQDCNES_DTLLE", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L59-L73"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_LQDCNES_DTLLE_SNSTROS_RN",
+    "descripcion": "Después de actualizar una fila de LQDCNES_DTLLE que queda con LQT_ESTDO_LQDCION = '03' (la condición WHEN está en la cabecera del trigger), cuenta en VLRES_LQDCION los valores de la liquidación cuyo concepto en VLRES_PRDCTO tiene VPR_ESTDO_CNTA = 'S'. Si hay alguno, registra en MIG_MOVIMIENTOS_CRM un movimiento 'U' sobre AVSOS_SNSTROS para el siniestro de la liquidación.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo se genera el movimiento al CRM si la liquidación tiene al menos un valor cuyo concepto en VLRES_PRDCTO tiene VPR_ESTDO_CNTA = 'S'.",
+        "condicion": "V_EXIS_CPTO_STRO > 0",
+        "tablas": ["VLRES_LQDCION"],
+        "fuente": "L23-L34"
+      },
+      {
+        "descripcion": "Se registra en MIG_MOVIMIENTOS_CRM un movimiento 'U' con estado 'I' sobre AVSOS_SNSTROS, usando como ID_MIG la SECUENCIA del siniestro en MIG_AVSOS_SNSTROS.",
+        "condicion": "V_EXIS_CPTO_STRO > 0",
+        "tablas": ["MIG_AVSOS_SNSTROS", "MIG_MOVIMIENTOS_CRM"],
+        "fuente": "L35-L42"
+      },
+      {
+        "descripcion": "Cualquier error dentro del trigger se ignora sin avisar y no se registra el movimiento.",
+        "condicion": "WHEN OTHERS",
+        "tablas": [],
+        "fuente": "L45-L47"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_VALIDA_FECHA",
+    "descripcion": "Antes de insertar o actualizar una fila de LQDCNES_DTLLE, obtiene el periodo vigente con buscar_periodo y la menor fecha de pago LQD_FCHA_PGO de LQDCNES. Valida que LQT_FCHA_HSTA no supere el último día del mes de esa fecha.",
+    "efecto_en_forma": "Rechaza la operación con los errores -20500 a -20503 si falla la consulta del periodo o de la fecha, o si la fecha hasta supera el último día del periodo.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si buscar_periodo devuelve un mensaje, se rechaza la operación.",
+        "condicion": "MENSAJE IS NOT NULL",
+        "tablas": [],
+        "fuente": "L21-L24"
+      },
+      {
+        "descripcion": "La fecha de mora y el periodo se toman de :NEW al insertar y de :OLD al actualizar.",
+        "condicion": "INSERTING (:NEW.LQT_FCHA_MRA, :NEW.LQT_PRDO); en otro caso :OLD",
+        "tablas": [],
+        "fuente": "L27-L33"
+      },
+      {
+        "descripcion": "Se obtiene la menor fecha de pago de LQDCNES para la solicitud, tipo y periodo con los valores :NEW. Si no hay datos, se repite con los valores :OLD. Los demás errores se rechazan con -20501 o -20502.",
+        "condicion": "SELECT MIN(LQD_FCHA_PGO) FROM LQDCNES por LQD_NMRO_SLCTUD, LQD_TPO_LQDCION y LQD_PRDO",
+        "tablas": ["LQDCNES"],
+        "fuente": "L36-L58"
+      },
+      {
+        "descripcion": "La fecha hasta no puede ser mayor al último día del mes de la menor fecha de pago de la liquidación.",
+        "condicion": "TO_CHAR(FECHA_MRA,'DD') = '01' AND V_PERIODO = PERIODO AND TRUNC(:NEW.LQT_FCHA_HSTA) > LAST_DAY(L_FECHA)",
+        "tablas": ["LQDCNES"],
+        "fuente": "L60-L68"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TR_AUD_ACTLZCION",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de LQDCNES_DTLLE, valida la fecha hasta y guarda una copia de la fila en LQDCNES_DTLLE_BK. Si no es inserción, guarda también la imagen anterior en LQDCNES_DTLLE_IMG con usuario, fecha y operación. Cuando una liquidación pasa a estado '02' sin suspensión registrada ese día, la anota en ADTRIAS y envía un correo de aviso con ENVIAR_CORREO.",
+    "efecto_en_forma": "Rechaza la operación con -20500 o -20501 si la fecha hasta supera el máximo programado o si falla alguna escritura de auditoría.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "La fecha hasta no puede superar el último día del mes que está 3 meses adelante de la fecha actual.",
+        "condicion": ":NEW.LQT_FCHA_HSTA > LAST_DAY(ADD_MONTHS(SYSDATE,3))",
+        "tablas": [],
+        "fuente": "L28-L32"
+      },
+      {
+        "descripcion": "Se determina el tipo de operación para la auditoría: 'I' inserción, 'A' actualización, 'D' borrado.",
+        "condicion": "INSERTING / UPDATING / DELETING",
+        "tablas": [],
+        "fuente": "L34-L40"
+      },
+      {
+        "descripcion": "Cada inserción, actualización o borrado se copia en LQDCNES_DTLLE_BK, con valores :NEW al insertar y :OLD en los demás casos. Si falla, se rechaza la operación con -20501.",
+        "condicion": "INSERTING (valores :NEW); en otro caso (valores :OLD)",
+        "tablas": ["LQDCNES_DTLLE_BK"],
+        "fuente": "L43-L63"
+      },
+      {
+        "descripcion": "En actualización y borrado se guarda la imagen anterior de la fila en LQDCNES_DTLLE_IMG con usuario, fecha y operación. Si falla, se rechaza con -20500.",
+        "condicion": "OPERACION != 'I'",
+        "tablas": ["LQDCNES_DTLLE_IMG"],
+        "fuente": "L64-L74"
+      },
+      {
+        "descripcion": "Si una liquidación pasa a estado '02' (suspendida), el siniestro existe en AVSOS_SNSTROS con estado distinto de '01', '06' y '04', y no tiene suspensión en SSPNSNES_SNSTROS con fecha de actualización de hoy, se registra una auditoría en ADTRIAS y se envía un correo de aviso.",
+        "condicion": "UPDATING AND :OLD.LQT_ESTDO_LQDCION != :NEW.LQT_ESTDO_LQDCION AND :NEW.LQT_ESTDO_LQDCION = '02'",
+        "tablas": ["AVSOS_SNSTROS", "SSPNSNES_SNSTROS", "ADTRIAS"],
+        "fuente": "L80-L120"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_PLZAS_ANTCPDO",
+    "descripcion": "Antes de insertar o actualizar una fila de PLZAS, comprueba que la marca POL_PAGO_ANTICIPADO sea coherente con la forma de giro POL_FRMA_GIRO, usando PKG_SINIESTROS.FUN_VALIDA_MARCA_ANTICIPADA. En actualización, si cambia la forma de giro, comprueba con PKG_SINIESTROS.FUN_VALIDA_FECHA_CERRADA que la nueva forma no tenga fechas de pago pendientes de cerrar.",
+    "efecto_en_forma": "Rechaza la operación con los errores -20500, -20501 o -20502 si la marca de pago anticipado no corresponde a la forma de giro o si la nueva forma de giro tiene fechas de pago pendientes de cerrar.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Al insertar, si la marca de pago anticipado es 'N' y la forma de giro es anticipada, se rechaza y se pide actualizar la marca.",
+        "condicion": "INSERTING AND :NEW.POL_PAGO_ANTICIPADO = 'N' AND FUN_VALIDA_MARCA_ANTICIPADA(:NEW.POL_FRMA_GIRO) = 'S'",
+        "tablas": [],
+        "fuente": "L16-L20"
+      },
+      {
+        "descripcion": "Al insertar, si la marca de pago anticipado es 'S' y la forma de giro no es anticipada, se rechaza y se pide quitar la marca.",
+        "condicion": "INSERTING AND :NEW.POL_PAGO_ANTICIPADO = 'S' AND FUN_VALIDA_MARCA_ANTICIPADA(:NEW.POL_FRMA_GIRO) = 'N'",
+        "tablas": [],
+        "fuente": "L21-L24"
+      },
+      {
+        "descripcion": "Al actualizar, si cambia la marca o la forma de giro, se aplican las mismas dos validaciones de coherencia entre marca y forma de giro (errores -20500 y -20501).",
+        "condicion": "UPDATING AND (:OLD.POL_PAGO_ANTICIPADO != :NEW.POL_PAGO_ANTICIPADO OR :OLD.POL_FRMA_GIRO != :NEW.POL_FRMA_GIRO)",
+        "tablas": [],
+        "fuente": "L25-L35"
+      },
+      {
+        "descripcion": "Al actualizar, no se permite cambiar a una forma de giro que tiene fechas de pago pendientes de cerrar.",
+        "condicion": "UPDATING AND :OLD.POL_FRMA_GIRO != :NEW.POL_FRMA_GIRO AND FUN_VALIDA_FECHA_CERRADA(:NEW.POL_FRMA_GIRO) = 'S'",
+        "tablas": [],
+        "fuente": "L37-L42"
+      }
+    ]
+  }
+]

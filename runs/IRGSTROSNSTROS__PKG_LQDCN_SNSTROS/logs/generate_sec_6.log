@@ -1,0 +1,27 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=9
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí la sección 6 en `output\parts\sec_6.sql` con los 18 procedimientos del brief. Cada uno está definido y cerrado con su `END`, en orden de dependencia. No ejecuté nada: el archivo no se compiló ni se probó contra la base. No toqué `sec_1.sql`, no agregué campos a `T_CONTEXTO` y no corrí `docs_check`.
+
+Hay cinco puntos donde tuve que interpretar el brief, porque no define lo que hacen las secciones 2 a 5:
+
+- **Avisado distinto del previo:** `PRC_ORQ_CAMBIAR_LIQUIDACION` y `PRC_ORQ_CAMBIAR_SEGURO` comparan `P_VLOR_AVSDO` con `P_VLOR_AVSDO_PREVIO`. El brief habla de "avisado total", pero `PRC_CALCULAR_TOTALES_AVISADO` no está en su `llama_a`, así que no pude usarlo.
+- **Cuándo se aplica el aumento:** `PRC_ORQ_PERSISTIR_CAMBIO_SEGURO` llama a `PRC_ORQ_APLICAR_AUMENTO` cuando `EJECUTA_CAMBIO_SEGURO` es TRUE. Si falla, marca `CAMBIO_SEGURO_FALLIDO` y no aplica la igualación (DA-05). Dejé `REQUIERE_AUMENTO` sin usar.
+- **Corrección de liquidaciones:** `PRC_ORQ_APLICAR_AUMENTO` invoca `PRC_ORQ_CORREGIR_LIQ_AUMENTO` solo si `RCH_CDGO` es nulo, como en la rama sin rechazo de `PR_CAMBIO_SEGURO`. Esa corrección se omite si hay aviso distinto de A o `MENSAJE_NOVEDAD` no nulo.
+- **Fecha desde contra la mora (cambiar):** `PRC_ORQ_CALCULAR_CAMBIO` valida `P_FCHA_DSDE1` y `P_FCHA_DSDE2` contra la mora cuando `MENOR_VLOR1` o `MENOR_VLOR2` es mayor que 0 y la fecha no es nula. No usé `LIQUIDAR1` ni `LIQUIDAR2` porque no sé qué significan en las secciones anteriores.
+- **Validar cuota:** `PRC_ORQ_CARGAR_BASE` omite `PRC_CARGAR_TIPO_CONCEPTO` cuando la entrada no trae concepto, porque validar cuota no usa concepto.
+
+El brief llegó truncado a mitad del código fuente de `KEY-COMMIT`. Eso no afecta esta sección, porque `VALIDAR_CUOTA` solo se orquesta aquí.

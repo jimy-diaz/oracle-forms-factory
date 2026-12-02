@@ -1,0 +1,18 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Code Intelligence
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+Eliminé las 12 funciones anidadas de `PRC_VALIDAR_ENTRADA` en `sec_2.sql` y puse su lógica directamente en el cuerpo del procedimiento. No compilé el archivo ni corrí `docs_check`, así que el cambio no está verificado.
+
+- **Cuerpo:** son bloques `IF/ELSIF` en serie con el mismo orden y los mismos mensajes que antes: datos básicos, amparo y concepto, valores, indicadores y periodos. Cada bloque se salta si ya hay un mensaje de error.
+- **Periodos:** las comprobaciones de periodo completo, parcial e incoherente pasaron a cuatro variables booleanas locales (`V_P1_COMPLETO`, `V_P2_COMPLETO`, `V_P1_ALGUNO`, `V_P2_ALGUNO`).
+- **Resto del archivo:** los demás procedimientos y el final de `PRC_VALIDAR_ENTRADA` (`PRC_SET_ERROR` / `PRC_SET_OK`) quedan como estaban.
+- **Tamaño:** el procedimiento supera el máximo de ~60 líneas de las convenciones. Es el costo de inlinear todo en un solo procedimiento, porque el diseño no admite funciones auxiliares.

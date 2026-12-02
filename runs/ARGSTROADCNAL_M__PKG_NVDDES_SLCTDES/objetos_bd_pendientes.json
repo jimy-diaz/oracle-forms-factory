@@ -1,0 +1,18 @@
+{
+ "tablas_sin_diccionario": [],
+ "fuentes_faltantes": [],
+ "objetos_sin_estado": [
+  "ASIGNAR_ANALISTA_UNIDAD",
+  "BUSCAR_ANTERIOR",
+  "DIGITO_CHEQUEO",
+  "INSERTA_LOG_AUDITORIA",
+  "JURIDICO_ANALISIS",
+  "NUMERACIONR",
+  "PKG_OPERACION",
+  "PKG_TERCEROS_WRAPPER",
+  "PK_INTER_TESO_SAI_INT",
+  "PK_TERCEROS",
+  "VERIFICAR_ASEGURABILIDAD",
+  "VERIFICAR_ESPECIAL"
+ ]
+}

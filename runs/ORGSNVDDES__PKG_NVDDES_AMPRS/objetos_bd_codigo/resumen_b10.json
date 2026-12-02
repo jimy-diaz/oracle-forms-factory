@@ -1,0 +1,205 @@
+[
+  {
+    "objeto": "TRIGGER:TRG_RVA_ASIS",
+    "descripcion": "Antes de insertar una fila en RSGOS_VGNTES_AMPRO, busca en TRFA_AMPROS_PRDCTO (cruzada con PLZAS) la tarifa del amparo para la póliza, clase y ramo de la fila y copia su valor fijo TAP_VLOR_FJO en RVA_VLOR_BSE_INDCE. Si no existe tarifa que cumpla las condiciones, no cambia nada.",
+    "efecto_en_forma": "La fila insertada queda con RVA_VLOR_BSE_INDCE igual al valor fijo de la tarifa cuando existe una tarifa de tipo valor.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "El valor base índice del amparo se fija con el valor fijo de la tarifa del amparo cuando la tarifa es de tipo valor.",
+        "condicion": "TAP_CDGO_AMPRO = :NEW.RVA_CDGO_AMPRO AND TAP_TPO_PRCNTJE_TSA = 'V' (tarifa de la póliza, clase y ramo de la fila, con igual sucursal, compañía y tipo de póliza)",
+        "tablas": ["TRFA_AMPROS_PRDCTO"],
+        "fuente": "L18-L31"
+      },
+      {
+        "descripcion": "Si no se encuentra tarifa, se ignora la situación y RVA_VLOR_BSE_INDCE no se modifica.",
+        "condicion": "NO_DATA_FOUND en la consulta de TAP_VLOR_FJO",
+        "tablas": ["TRFA_AMPROS_PRDCTO"],
+        "fuente": "L33-L35"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TR_CNV_ASEGURADOS",
+    "descripcion": "Antes de insertar un amparo en RSGOS_VGNTES_AMPRO, determina si la póliza tiene un convenio particular vigente y autorizado (con radicación en CNV_RADICACIONES, o sin radicación cuando la solicitud entra por web como inducción). Si aplica, recalcula tasa y primas del amparo con el IVA de PRMTROS, rechaza convenios retroactivos y registra el asegurado en CNV_ASEGURADOS y, en el caso web, la radicación en CNV_RADICACIONES.",
+    "efecto_en_forma": "Ajusta RVA_TSA_AMPRO, RVA_VLOR_PRMA_NTA y RVA_VLOR_PRMA_ANUAL de la fila, registra el asegurado del convenio y rechaza la inserción con los errores -25002, -20101 o -20102 si falla alguna validación.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Obtiene el factor de IVA (porcentaje/100 + 1) del parámetro más reciente; si no existe, rechaza la operación.",
+        "condicion": "PRMTROS con PAR_CDGO = '4', PAR_MDLO = '6', PAR_VLOR1 = '01' y PAR_FCHA_CREACION máxima; NO_DATA_FOUND lanza -25002",
+        "tablas": ["PRMTROS"],
+        "fuente": "L40-L54"
+      },
+      {
+        "descripcion": "Busca el convenio particular vigente asociado a la radicación de la solicitud (item) y a la póliza, clase y ramo del amparo.",
+        "condicion": "CNV_RADICACIONES.SOLICITUD = :NEW.RVA_NMRO_ITEM, vigencia incluye SYSDATE, Tc.ESTADO = 'A', Cp.AUTORIZADO_TEC = 'S', Cp.AUTORIZADO_COM = 'S', Cp.ESTADO = 'V'",
+        "tablas": ["CNV_RADICACIONES", "CNV_CONVENIO_PARTICULAR"],
+        "fuente": "L59-L82"
+      },
+      {
+        "descripcion": "Si no hay radicación, busca igualmente un convenio particular vigente y autorizado para la póliza y lo trata como solicitud de inducción ('IN'); solo continúa si el usuario es el NIT de la póliza y el convenio admite novedad web.",
+        "condicion": "Contador = 0 en la búsqueda por radicación AND convenio vigente encontrado AND :NEW.RVA_USRIO = Nit_Poliza AND v_Web = 'S'",
+        "tablas": ["CNV_CONVENIO_PARTICULAR", "PLZAS"],
+        "fuente": "L151-L186"
+      },
+      {
+        "descripcion": "Cuando el usuario es el NIT de la póliza y el convenio no admite novedad web, no se aplican tasas ni se registra el asegurado en el convenio.",
+        "condicion": ":NEW.RVA_USRIO = Nit_Poliza AND v_Web = 'N'",
+        "tablas": ["PLZAS", "CNV_CONVENIO_PARTICULAR"],
+        "fuente": "L88-L97"
+      },
+      {
+        "descripcion": "Un convenio no puede ser retroactivo: si el inicio de vigencia del amparo es anterior al inicio del convenio, rechaza la operación.",
+        "condicion": "TRUNC(:NEW.RVA_FCHA_DSDE_ACTUAL) < v_Vigencia_Desde (error -20101)",
+        "tablas": ["CNV_CONVENIO_PARTICULAR"],
+        "fuente": "L99-L101"
+      },
+      {
+        "descripcion": "Para el amparo '01' fija la tasa (de inducción si la solicitud es 'IN' o 'IP', de lo contrario la tasa nueva del convenio) y recalcula la prima neta y la prima anual.",
+        "condicion": ":NEW.RVA_CDGO_AMPRO = '01' (tasa de inducción si v_Tipo_Solicitud IN ('IN','IP'))",
+        "tablas": ["CNV_CONVENIO_PARTICULAR"],
+        "fuente": "L103-L110"
+      },
+      {
+        "descripcion": "Para el amparo '08' con convenio de amparo integral fija la tasa integral y recalcula la prima neta aplicando el porcentaje de descuento.",
+        "condicion": ":NEW.RVA_CDGO_AMPRO = '08' AND v_Amparo_Integral = 'S'",
+        "tablas": ["CNV_CONVENIO_PARTICULAR"],
+        "fuente": "L112-L115"
+      },
+      {
+        "descripcion": "Registra la radicación del convenio como inducción ('IN') cuando la solicitud la hace el titular de la póliza por web con el amparo '01'; ignora si ya existe.",
+        "condicion": ":NEW.RVA_USRIO = Nit_Poliza AND v_Web = 'S' AND :NEW.RVA_CDGO_AMPRO = '01'",
+        "tablas": ["CNV_RADICACIONES"],
+        "fuente": "L118-L133"
+      },
+      {
+        "descripcion": "Registra el amparo como asegurado del convenio; si el registro ya existe, lo ignora.",
+        "condicion": "Convenio vigente encontrado y no se trata del caso usuario = NIT con v_Web = 'N'; DUP_VAL_ON_INDEX se ignora",
+        "tablas": ["CNV_ASEGURADOS"],
+        "fuente": "L135-L146"
+      },
+      {
+        "descripcion": "Aplica en la rama de inducción el mismo cálculo de tasa y primas, la validación de no retroactividad y los registros en CNV_RADICACIONES y CNV_ASEGURADOS.",
+        "condicion": "Contador >= 1 en la búsqueda sin radicación AND :NEW.RVA_USRIO = Nit_Poliza AND v_Web = 'S'",
+        "tablas": ["CNV_RADICACIONES", "CNV_ASEGURADOS"],
+        "fuente": "L186-L236"
+      },
+      {
+        "descripcion": "Cualquier error no controlado en el proceso rechaza la inserción con un mensaje genérico de error al insertar en CNV_ASEGURADOS.",
+        "condicion": "WHEN OTHERS (error -20102)",
+        "tablas": ["CNV_ASEGURADOS"],
+        "fuente": "L245-L248"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_AUMENTO_HOGAR",
+    "descripcion": "Después de actualizar RSGOS_VGNTES_AVLOR (a nivel de sentencia, no por fila), cuando el concepto de valor anterior es '01' y el valor asegurado cambió, para el amparo con tarifa externa de AMPROS_PRDCTO consulta la sucursal y compañía en PLZAS, la fecha de pago y la fecha de ingreso al seguro, y ejecuta PKG_OPERACION.PRC_AUMENTO_HOGAR con el nuevo valor asegurado. Usa los valores anteriores y nuevos guardados en PKG_OPERACION por TRG_AUMNTO_HOGAR.",
+    "efecto_en_forma": "Dispara el procedimiento de aumento de hogar y rechaza la actualización con errores -20501 a -20506 si falla cualquiera de las consultas o el procedimiento.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo actúa cuando el concepto de valor modificado es '01'; obtiene el amparo con tarifa externa y falla si la consulta no devuelve exactamente un amparo.",
+        "condicion": "PKG_OPERACION.V_RVL_CNCPTO_VLOR = '01' AND AMPROS_PRDCTO.APR_TRFCION_EXTRNA = 'S' (error -20501 si falla)",
+        "tablas": ["AMPROS_PRDCTO"],
+        "fuente": "L33-L42"
+      },
+      {
+        "descripcion": "Continúa solo si el ítem tiene el seguro vigente para el amparo según FUN_VALIDA_SEGURO y el valor asegurado cambió.",
+        "condicion": "V_AMPARO IS NOT NULL AND PKG_OPERACION.FUN_VALIDA_SEGURO(...) = 'S' AND PKG_OPERACION.V_RVL_VLOR != PKG_OPERACION.N_RVL_VLOR",
+        "tablas": ["AMPROS_PRDCTO"],
+        "fuente": "L43-L47"
+      },
+      {
+        "descripcion": "Toma la sucursal y la compañía de la póliza para pasarlas al proceso de aumento; si falla la consulta, rechaza con -20506.",
+        "condicion": "PLZAS.POL_NMRO_PLZA = PKG_OPERACION.V_RVL_NMRO_PLZA",
+        "tablas": ["PLZAS"],
+        "fuente": "L48-L52"
+      },
+      {
+        "descripcion": "Exige que la fecha de ingreso al seguro del ítem exista; si es nula, rechaza la operación con -20503.",
+        "condicion": "V_FECHA_INGRESO IS NULL",
+        "tablas": [],
+        "fuente": "L56-L59"
+      },
+      {
+        "descripcion": "Calcula el valor asegurado de hogar y ejecuta PRC_AUMENTO_HOGAR con el periodo de pago, la fecha de ingreso y ese valor; si devuelve un mensaje, rechaza la operación con -20501.",
+        "condicion": "V_FECHA_INGRESO IS NOT NULL; V_MENSAJE IS NOT NULL tras PRC_AUMENTO_HOGAR",
+        "tablas": ["AMPROS_PRDCTO", "PLZAS"],
+        "fuente": "L60-L90"
+      },
+      {
+        "descripcion": "Los errores al calcular el valor asegurado, la fecha de ingreso, la fecha de pago o consultar la póliza se convierten en errores específicos.",
+        "condicion": "WHEN OTHERS en cada bloque: -20502 valor asegurado, -20504 fecha de ingreso, -20505 fecha de pago, -20506 consulta de la póliza",
+        "tablas": ["PLZAS"],
+        "fuente": "L91-L109"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_AUMNTO_HOGAR",
+    "descripcion": "Antes de actualizar cada fila de RSGOS_VGNTES_AVLOR, copia los valores anteriores (:OLD) y nuevos (:NEW) de sus columnas (amparo, ramo, ítem, póliza, clase, concepto de valor, valor, usuario, fecha de modificación, primas, IVA y tasa) a las variables V_ y N_ de PKG_OPERACION. No lee ni escribe tablas.",
+    "efecto_en_forma": "Sin efecto visible para el usuario",
+    "reglas_implicitas": []
+  },
+  {
+    "objeto": "TRIGGER:TRG_BIU_RSGOS_VGNTES_AVLOR_RVA",
+    "descripcion": "Antes de insertar o actualizar cada fila de RSGOS_VGNTES_AVLOR, verifica en CG_REF_CODES si la funcionalidad de registro de novedades está activa (RV_DOMAIN = 'REGISTRO_NOVEDADES' y RV_LOW_VALUE = 'A'). Si lo está, impide registrar valores negativos en RVL_VLOR.",
+    "efecto_en_forma": "Rechaza la operación con el error -20010 si la funcionalidad está activa y RVL_VLOR es negativo.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si la funcionalidad de registro de novedades está activa, no se permiten valores negativos en las solicitudes.",
+        "condicion": "COUNT(CG_REF_CODES con RV_DOMAIN = 'REGISTRO_NOVEDADES' AND RV_LOW_VALUE = 'A') > 0 AND :NEW.RVL_VLOR < 0",
+        "tablas": ["CG_REF_CODES"],
+        "fuente": "L17-L30"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DEUDA_VASGRDO",
+    "descripcion": "Después de actualizar o borrar una fila de RSGOS_VGNTES_AVLOR, recorre las filas de DEUDAS_CLIENTES de la misma obligación (ítem) cuyo ESTADO_SINIESTRO no sea '03', '04' ni '06' y sincroniza sus valores asegurados: los actualiza al nuevo valor cuando se modifica y los pone en 0 cuando se elimina. Usa los valores guardados en PKG_OPERACION por TRG_AUMNTO_HOGAR.",
+    "efecto_en_forma": "Actualiza los valores asegurados en DEUDAS_CLIENTES y rechaza la operación con el error -20506 si esa actualización falla.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Solo se consideran las deudas de la obligación cuyo siniestro no está en los estados '03', '04' o '06'.",
+        "condicion": "NUMERO_OBLIGACION = PKG_OPERACION.V_RVL_NMRO_ITEM AND ESTADO_SINIESTRO NOT IN ('03','04','06')",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L16-L30"
+      },
+      {
+        "descripcion": "Al modificar el valor de un amparo básico con concepto '01', actualiza el valor de cuota asegurada y actual de la deuda al nuevo valor.",
+        "condicion": "UPDATING AND TIPO_AMPARO = 'B' AND V_RVL_CNCPTO_VLOR = '01' AND V_RVL_VLOR != N_RVL_VLOR",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L33-L46"
+      },
+      {
+        "descripcion": "Al modificar el valor de un amparo básico con otro concepto, actualiza el valor de administración asegurado y actual de la deuda al nuevo valor.",
+        "condicion": "UPDATING AND TIPO_AMPARO = 'B' AND V_RVL_CNCPTO_VLOR != '01' AND V_RVL_VLOR != N_RVL_VLOR",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L47-L60"
+      },
+      {
+        "descripcion": "Al modificar el valor de un amparo no básico que coincide con el amparo de la deuda, actualiza el valor de cuota asegurada y actual de la deuda.",
+        "condicion": "UPDATING AND TIPO_AMPARO != 'B' AND V_RVL_CDGO_AMPRO = APR_CDGO_AMPRO AND V_RVL_VLOR != N_RVL_VLOR",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L61-L76"
+      },
+      {
+        "descripcion": "Al eliminar un amparo básico con concepto '01', pone en 0 el valor de cuota asegurada de la deuda.",
+        "condicion": "DELETING AND TIPO_AMPARO = 'B' AND V_RVL_CNCPTO_VLOR = '01'",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L78-L88"
+      },
+      {
+        "descripcion": "Al eliminar un amparo básico con otro concepto, pone en 0 el valor de administración asegurado de la deuda.",
+        "condicion": "DELETING AND TIPO_AMPARO = 'B' AND V_RVL_CNCPTO_VLOR != '01'",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L89-L99"
+      },
+      {
+        "descripcion": "Al eliminar un amparo no básico que coincide con el amparo de la deuda, pone en 0 el valor de cuota asegurada de la deuda.",
+        "condicion": "DELETING AND TIPO_AMPARO != 'B' AND V_RVL_CDGO_AMPRO = APR_CDGO_AMPRO",
+        "tablas": ["DEUDAS_CLIENTES"],
+        "fuente": "L100-L112"
+      }
+    ]
+  }
+]

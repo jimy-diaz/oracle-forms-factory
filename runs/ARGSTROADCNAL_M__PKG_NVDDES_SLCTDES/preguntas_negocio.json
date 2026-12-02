@@ -1,0 +1,396 @@
+{
+ "generado": "2026-12-01",
+ "corrida": "ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES",
+ "preguntas": [
+  {
+   "id": "Q-39afa68ed6",
+   "ref": "D-01",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Orden entre el aplazamiento por 20% en AC (1020) y los rechazos de tarifa (1011), IVA (9999) y liquidacion negativa (1009). La tabla 4.2 pone el 20% antes, pero",
+   "pregunta": "Orden entre el aplazamiento por 20% en AC (1020) y los rechazos de tarifa (1011), IVA (9999) y liquidacion negativa (1009). La tabla 4.2 pone el 20% antes, pero el orquestador (RN-NEW-01) lo evalua despues de la validacion especifica.",
+   "propuesta": "Marcar el incremento al validar y resolver el aplazamiento tras la validacion completa, como en TS (RN-NEW-22): un rechazo prevalece sobre el aplazamiento.",
+   "reglas": [
+    "RN-20-AC",
+    "RN-NEW-01",
+    "RN-NEW-22"
+   ],
+   "responsable": "negocio",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-500d5446b3",
+   "ref": "D-02",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Categoria y HTTP de codigos que el catalogo no fija: 1007 (nula o inexistente), 1013, 1018, 1019, 1026, 1027, 1014 y 1015.",
+   "pregunta": "Categoria y HTTP de codigos que el catalogo no fija: 1007 (nula o inexistente), 1013, 1018, 1019, 1026, 1027, 1014 y 1015.",
+   "propuesta": "1007, 1014, 1015 VALIDACION 400; 1013, 1018, 1019, 1026, 1027 CONFLICTO 409, segun el catalogo de codigos de este diseno.",
+   "reglas": [
+    "RN-016",
+    "RN-NEW-10",
+    "RN-RAD",
+    "RN-TRA",
+    "RN-AC-APR",
+    "RN-ASG",
+    "RN-NEW-21"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-fcf27a0fa2",
+   "ref": "D-03",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Triggers de BD de los que depende el diseno: ACTUALIZA_PGO (SES_DEUDA y AUDTRIAS_SLCTDES), TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI y el de historial de DIRECCION",
+   "pregunta": "Triggers de BD de los que depende el diseno: ACTUALIZA_PGO (SES_DEUDA y AUDTRIAS_SLCTDES), TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI y el de historial de DIRECCIONES. Ademas, el UPDATE a SES_TPO_SLCTUD='RE' del reestudio dispara auditoria con el tipo 'RE' antes del UPDATE final de la novedad.",
+   "propuesta": "Confirmar que existen y estan habilitados, y que la fila de auditoria con tipo 'RE' es el comportamiento esperado (el paquete no inserta en AUDTRIAS_SLCTDES).",
+   "reglas": [
+    "RN-NEW-62",
+    "RN-NEW-32",
+    "RN-045",
+    "RN-NEW-31"
+   ],
+   "responsable": "dba",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-5b01d18119",
+   "ref": "D-04",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Estructura exacta de RSLTDO_ESTDIO y RSLTDOS_ARRNDTRIOS (cabecera frente a subcodigos, observacion, marca D/P, analista) y el tipo del arrendatario principal qu",
+   "pregunta": "Estructura exacta de RSLTDO_ESTDIO y RSLTDOS_ARRNDTRIOS (cabecera frente a subcodigos, observacion, marca D/P, analista) y el tipo del arrendatario principal que decide 01/02.",
+   "propuesta": "Verificar contra la base y el pack_index antes de generar el cuerpo; el diseno asume una fila por subcodigo en RSLTDO_ESTDIO y una fila por arrendatario en RSLTDOS_ARRNDTRIOS.",
+   "reglas": [
+    "RN-NEW-32",
+    "RN-NEW-36",
+    "RN-NEW-37",
+    "RN-TS-GRP"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-6b6a7a9aab",
+   "ref": "D-05",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Con C_DESCONTAR_LIQUIDACION='N': quien calcula el descuento, si un descuento DES mayor al estudio rechaza (1009) o deja saldo a favor, y si VPM/MPV validan rang",
+   "pregunta": "Con C_DESCONTAR_LIQUIDACION='N': quien calcula el descuento, si un descuento DES mayor al estudio rechaza (1009) o deja saldo a favor, y si VPM/MPV validan rangos. La ruta de cobro no esta probada.",
+   "propuesta": "Rechazar con 1009, no validar rangos de VPM/MPV y que el consumidor decida el descuento; dejar el interruptor en 'S' hasta definirlo.",
+   "reglas": [
+    "RN-NEW-61",
+    "RN-NEW-63",
+    "RN-41"
+   ],
+   "responsable": "negocio",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-1261741eda",
+   "ref": "D-06",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Fuente del limite de indemnizacion (LMI > 0) del requerimiento (DA-15).",
+   "pregunta": "Fuente del limite de indemnizacion (LMI > 0) del requerimiento (DA-15).",
+   "propuesta": "Usar SLCTDES_ESTDIOS.SES_LMTE_INDMNZCON leida en PRC_CARGAR_SOLICITUD; negocio debe confirmar la columna.",
+   "reglas": [
+    "RN-LMI",
+    "RN-20-LMI"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-f210c91b30",
+   "ref": "D-07",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Conteo de traslados completados (DA-16): supuesto sin confirmar.",
+   "pregunta": "Conteo de traslados completados (DA-16): supuesto sin confirmar.",
+   "propuesta": "Contar filas de AUDTRIAS_SLCTDES con TRIM(SLC_NVDAD)='TS' de la solicitud, excluyendo SLC_NMRO_PLZA = 999, y rechazar con 1019 si son >= 2.",
+   "reglas": [
+    "RN-TRA"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-9e08cc7797",
+   "ref": "D-08",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "ASIGNAR_ANALISTA_UNIDAD necesita el codigo de unidad (GLOBAL.CODIGO_UNIDAD), que no es un dato de la entrada.",
+   "pregunta": "ASIGNAR_ANALISTA_UNIDAD necesita el codigo de unidad (GLOBAL.CODIGO_UNIDAD), que no es un dato de la entrada.",
+   "propuesta": "Derivar la unidad del analista actual de la solicitud con ANLSTAS/UNDDES; si falla o no hay unidad, conservar el analista actual sin bloquear.",
+   "reglas": [
+    "RN-NEW-16",
+    "RN-NEW-77"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-988eb437eb",
+   "ref": "D-09",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "USUARIO nulo: el requerimiento lo marca obligatorio pero sin codigo de rechazo.",
+   "pregunta": "USUARIO nulo: el requerimiento lo marca obligatorio pero sin codigo de rechazo.",
+   "propuesta": "Rechazar con 1012 en PRC_APLICAR_DEFAULTS_FIJOS porque alimenta auditoria y recibo.",
+   "reglas": [
+    "RN-NEW-07"
+   ],
+   "responsable": "negocio",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-8910bc4667",
+   "ref": "D-10",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Las convenciones piden una operacion publica de solo validar; DA-13/DA-14 fijan cuatro puntos de entrada sin ella.",
+   "pregunta": "Las convenciones piden una operacion publica de solo validar; DA-13/DA-14 fijan cuatro puntos de entrada sin ella.",
+   "propuesta": "Prevalece el requerimiento: no se expone operacion de solo validar; la validacion previa a escribir ocurre dentro de PRC_PROCESAR_NOVEDAD.",
+   "reglas": [
+    "RN-NEW-65",
+    "RN-NEW-66",
+    "RN-NEW-67",
+    "RN-NEW-71"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-cedcd85938",
+   "ref": "D-11",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Codigo para DIVPOL_CODIGO ausente cuando llega DIRECCION (confianza media del catalogo).",
+   "pregunta": "Codigo para DIVPOL_CODIGO ausente cuando llega DIRECCION (confianza media del catalogo).",
+   "propuesta": "Usar 1015 (VALIDACION).",
+   "reglas": [
+    "RN-NEW-07",
+    "RN-NEW-21"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-24b59c503b",
+   "ref": "D-12",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "NUMERACIONR, PK_INTER_TESO_SAI_INT, VALIDA_CONTRON, ASIGNAR_ANALISTA_UNIDAD y PKG_OPERACION.FUN_VALOR_IVA se asumen objetos de base de datos sin confirmar contr",
+   "pregunta": "NUMERACIONR, PK_INTER_TESO_SAI_INT, VALIDA_CONTRON, ASIGNAR_ANALISTA_UNIDAD y PKG_OPERACION.FUN_VALOR_IVA se asumen objetos de base de datos sin confirmar contra la base; NUMERACIONR consume la secuencia aunque haya ROLLBACK (huecos).",
+   "propuesta": "Confirmar existencia, firmas y permisos; aceptar los huecos de numeracion.",
+   "reglas": [
+    "RN-NEW-40",
+    "RN-NEW-45",
+    "RN-01",
+    "RN-NEW-16",
+    "RN-NEW-60"
+   ],
+   "responsable": "dba",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-62eaf24afe",
+   "ref": "D-13",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Las dos fuentes de IVA (IMPSTOS para el estudio y PRMTROS modulo 6 codigo 4 via FUN_VALOR_IVA para el recibo) pueden divergir.",
+   "pregunta": "Las dos fuentes de IVA (IMPSTOS para el estudio y PRMTROS modulo 6 codigo 4 via FUN_VALOR_IVA para el recibo) pueden divergir.",
+   "propuesta": "No validar igualdad en el paquete; control de configuracion fuera del codigo.",
+   "reglas": [
+    "RN-NEW-60",
+    "RN-39-IVA"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-f2d831a75a",
+   "ref": "D-14",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Las constantes de clase y ramo de poliza de DA-09 coinciden con C_CLASE_DEFAULT y C_RAMO_DEFAULT del requerimiento; el valor de ENTRADA CLASE/RAMO podria cambia",
+   "pregunta": "Las constantes de clase y ramo de poliza de DA-09 coinciden con C_CLASE_DEFAULT y C_RAMO_DEFAULT del requerimiento; el valor de ENTRADA CLASE/RAMO podria cambiar el filtro de PLZAS.",
+   "propuesta": "Usar CLASE y RAMO de la entrada (ya con default) como filtro de PLZAS, sin constantes duplicadas.",
+   "reglas": [
+    "RN-NEW-02",
+    "RN-003",
+    "RN-016"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "alta",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-23e7fd6e48",
+   "ref": "D-15",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Cuando la novedad es TS y el estado del resultado es APROBADO por 1031, se mantiene categoria OK. La forma no distingue estados; el contrato exige enrutar por C",
+   "pregunta": "Cuando la novedad es TS y el estado del resultado es APROBADO por 1031, se mantiene categoria OK. La forma no distingue estados; el contrato exige enrutar por CATEGORIA.",
+   "propuesta": "Mantener FUN_CATEGORIA devolviendo OK para 1024 y 1031 y documentar que 1022/1023 salen con estado ERROR y categoria NOTIFICACION.",
+   "reglas": [
+    "RN-NEW-69",
+    "RN-TS-GRP",
+    "RN-TS-OK"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-3f2a3de98f",
+   "ref": "D-16",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Tipo de solicitud IN: no se genera recibo (Mantis 65705); el estudio de la novedad ya es 0 para IN/IP/PR/AJ.",
+   "pregunta": "Tipo de solicitud IN: no se genera recibo (Mantis 65705); el estudio de la novedad ya es 0 para IN/IP/PR/AJ.",
+   "propuesta": "Mantener la condicion de PRC_GENERAR_RECIBO sobre SES_TPO_SLCTUD <> 'IN' como en la forma.",
+   "reglas": [
+    "RN-NEW-39",
+    "RN-NEW-55",
+    "RN-NEW-13"
+   ],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-ce9bd17b14",
+   "ref": "D-21",
+   "tipo": "decision_diseno",
+   "origen": "design.json",
+   "titulo": "Retenciones (RET, RIVA, ICA) que IMPUESTOS.CalcPgoSol calcula segun el tipo de tercero: el paquete no las calcula (DA-01). Negocio debe confirmar si un recibo d",
+   "pregunta": "Retenciones (RET, RIVA, ICA) que IMPUESTOS.CalcPgoSol calcula segun el tipo de tercero: el paquete no las calcula (DA-01). Negocio debe confirmar si un recibo de estudio las lleva.",
+   "propuesta": "No calcularlas; el recibo solo separa base PSE e IVA IVAS.",
+   "reglas": [
+    "RN-NEW-19",
+    "RN-041-OTRO",
+    "RN-NEW-47",
+    "RN-NEW-48"
+   ],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-e934abd246",
+   "ref": "PRC_VALIDAR_ARRENDATARIOS:872",
+   "tipo": "pendiente_codigo",
+   "origen": "PKG_NVDDES_SLCTDES.pkb / PRC_VALIDAR_ARRENDATARIOS",
+   "titulo": "PRC_VALIDAR_ARRENDATARIOS: confirmar con negocio el valor de ARR_ESTDO que identifica a un arrendatario vigente",
+   "pregunta": "En PRC_VALIDAR_ARRENDATARIOS: confirmar con negocio el valor de ARR_ESTDO que identifica a un arrendatario vigente",
+   "propuesta": "",
+   "reglas": [],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-4c599625ea",
+   "ref": "PRC_OBTENER_NOMBRE_INMOBILIARIA:1061",
+   "tipo": "pendiente_codigo",
+   "origen": "PKG_NVDDES_SLCTDES.pkb / PRC_OBTENER_NOMBRE_INMOBILIARIA",
+   "titulo": "PRC_OBTENER_NOMBRE_INMOBILIARIA: T_TOMADOR debe declarar TIPO_IDENTIFICACION (VARCHAR2) y NUMERO_IDENTIFICACION (NUMBER)",
+   "pregunta": "En PRC_OBTENER_NOMBRE_INMOBILIARIA: T_TOMADOR debe declarar TIPO_IDENTIFICACION (VARCHAR2) y NUMERO_IDENTIFICACION (NUMBER)",
+   "propuesta": "",
+   "reglas": [],
+   "responsable": "negocio",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  },
+  {
+   "id": "Q-883f67d811",
+   "ref": "PRC_GENERAR_RECIBO:2349",
+   "tipo": "pendiente_codigo",
+   "origen": "PKG_NVDDES_SLCTDES.pkb / PRC_GENERAR_RECIBO",
+   "titulo": "PRC_GENERAR_RECIBO: confirmar el nombre de la columna de factura mensual de PLZAS; el refresco de",
+   "pregunta": "En PRC_GENERAR_RECIBO: confirmar el nombre de la columna de factura mensual de PLZAS; el refresco de",
+   "propuesta": "",
+   "reglas": [],
+   "responsable": "arquitectura",
+   "prioridad": "media",
+   "estado": "abierta",
+   "respuesta": "",
+   "responde": "",
+   "fecha": ""
+  }
+ ]
+}

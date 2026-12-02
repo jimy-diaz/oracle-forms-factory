@@ -1,0 +1,46 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+La búsqueda trajo archivos de otras corridas y cortó mis resultados. Verifico solo el archivo de esta corrida.
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+Escribí la sección 1 en `C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\ORGSNVDDES__PKG_NVDDES_AMPRS\output\parts\sec_1.sql`. No la compilé ni la ejecuté contra la base.
+
+Releí el archivo con búsquedas. Solo se mostraron los primeros 5 cierres `END` (`PRC_LOG` a `FUN_ES_MENSAJE_RESTRINGIDO`) y el resto se cortó. Escribí los 13 procedimientos del brief y cada uno lleva su `END`, pero no vi los 8 últimos en la búsqueda.
+
+**Declaraciones**
+- Cuatro excepciones con `PRAGMA EXCEPTION_INIT` para -3114, -3113, -4068 y -6508.
+- Constantes privadas para categorías, estados, límites de longitud y prefijos de rechazo.
+- `T_CONTEXTO` con todos los campos que necesitan las secciones 2 a 7.
+
+**Procedimientos**
+- Están los 13 que pide el brief, en este orden: `PRC_LOG`, `FUN_CATEGORIA`, `FUN_MENSAJE`, `FUN_PREFIJO_RECHAZO`, `FUN_ES_MENSAJE_RESTRINGIDO`, `FUN_PRIMER_DIA_MES`, `FUN_FECHA_CON_HORA_ACTUAL`, `FUN_HAY_ERROR`, `PRC_INICIAR_CONTEXTO`, `PRC_SET_OK`, `PRC_SET_ERROR`, `PRC_AGREGAR_AVISO` y `PRC_TRATAR_EXCEPCION`.
+- Cada uno lleva su bloque de comentario con `RN-xx`, `Origen:` y `@param`.
+- `PRC_SET_ERROR` repite la comprobación de `FUN_HAY_ERROR` en vez de llamarla, porque el brief no la lista en su `llama_a`.
+
+**Supuestos que tomé**
+- El brief no define los valores de `ESTADO`. Usé `OK`, `AVISO` y `ERROR`.
+- `PRC_AGREGAR_AVISO` consume `COMPLEMENTO` y lo deja en blanco para que el texto no se repita en el siguiente aviso. Las secciones que llamen a `PRC_AGREGAR_AVISO` deben asignar `COMPLEMENTO` justo antes de cada llamada.
+- Los mensajes de `FUN_MENSAJE` los redacté yo a partir del nombre de cada código y de las reglas. El brief no trae el texto del catálogo, así que conviene revisarlos.
+- Los tipos de `SUCURSAL` y `COMPANIA` en `T_CONTEXTO` son `NUMBER`. El brief no los indica y los dejé así por defecto.
+- `TASA_ESPECIAL`, `BANDERA_NVD_2` y `BANDERA_NVD_3` son los tres últimos flags que se pasan a `PRC_NOVEDADES` y arrancan en `'NO'`, `'SI'` y `'N'`. Esos nombres son míos.

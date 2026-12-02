@@ -1,0 +1,44 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=10
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Replace in File
+[tool] status: Pending
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Code Intelligence
+[tool] status: Completed
+[tool] Grep Search
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+Corregí `sec_4.sql`: eliminé los cuatro procedimientos anidados y pasé su lógica a los procedimientos que los usaban. Sin ejecutar nada, solo comprobé a ojo que `PRC_APLICAR_TARIFA_PERIODO` quedó bien. Mis búsquedas con `grep` no devolvieron resultados en este archivo (la carpeta `runs` no parece indexarse), así que no pude comprobar con ellas que los cuatro nombres ya no aparecen.
+
+- **`PRC_PERIODO_MENSUAL` y `PRC_PERIODO_UNICO`:** ahora son un bucle `FOR V_PERIODO IN 1 .. 2` dentro de `PRC_APLICAR_TARIFA_PERIODO`. Mantiene las reglas RN-219-A y RN-219-B y deja `FCHA_DSDE_EVALUADA` solo en el periodo 1 con tarifa U. Si la tarifa no es M ni U, retorna sin calcular.
+- **`PRC_DIAS`:** su lógica está en un bucle equivalente dentro de `PRC_CALCULAR_DIAS_PERIODO`. Si la ruta evalúa el mensaje y este no es nulo, rechaza con `C_ERR_CALCULO_DIAS` y sale del bucle.
+- **`PRC_LLAMAR_NOVEDADES`:** la llamada a `PKG_OPERACION.PRC_NOVEDADES` aparece una sola vez en `PRC_REGISTRAR_NOVEDAD_AUMENTO`, dentro de un bloque `BEGIN ... EXCEPTION`. Con rechazo no bloqueante el manejador relanza la excepción, igual que la conexión caída (`-3114`). En el otro caso la registra en el log y continúa.
+
+Dos cambios menores de comportamiento:
+- En `PRC_CALCULAR_DIAS_PERIODO` ahora los días y el desde efectivo del periodo se guardan antes de rechazar.
+- En `PRC_APLICAR_TARIFA_PERIODO` el cálculo del periodo 1 ya no depende de que el periodo 2 exista.
+
+El resto del archivo no cambió.

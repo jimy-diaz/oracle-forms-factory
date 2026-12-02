@@ -1,0 +1,53 @@
+[INFO] [KRS] <-- GenerateAssistantResponseCommand done totalEvents=11
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] List Directory
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+Leo las unidades clave del código: CGFK$CHK_AMS_AMS_APR_FK, PR_TIPO_DE_PRIMA, 049, 051, 050, 043.
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí 31 reglas de F9 en `rules_raw_forma_g3.json`, con ids `R-G3-001` a `R-G3-031`. No pude ejecutar un validador y solo revisé la sintaxis a ojo. Antes de usar el archivo conviene correr un `json.load` o similar.
+
+- **Cobertura del catálogo:** están los 14 RN del catálogo del grupo 3: RN-081, RN-082, RN-100 a RN-109 y RN-263. Partí en varias reglas los que tienen más de una condición:
+  - RN-082: marca de adicionales y precondición de desocupación.
+  - RN-102: estado y valor pagado, más la auditoría.
+  - RN-105: invocación de la recuperación y manejo de excepción.
+  - RN-107: una regla por cada FK (`VSN_AMS_FK`, `VPE_AMS_FK`, `VLD_AMS_FK`, `VAJ_AMS_FK`).
+  - RN-109: una regla por código 41105 y otra por 41106.
+  - RN-263: rechazo de los amparos `'02'` y `'03'`, y amparo no encontrado.
+- **Reglas fuera del catálogo** (`en_catalogo_doc: false`): `PR_TIPO_DE_PRIMA` y su fallback `'U'`, el significado del estado con el dominio `ESTADO_SINIESTRO`, el mensaje por defecto del `ON-ERROR`, las teclas anuladas y `PR_VALIDA_AMPARO`.
+- **Código muerto:** `PR_VALIDA_AMPARO` va con `vigente: false` porque no tiene invocadores (H-04).
+- **Persistencia:** hay tres reglas de commit implícito del bloque `AMS`, para INSERT, UPDATE y DELETE sobre `AMPROS_SNSTROS`. El INSERT usa las columnas de `TABLE USAGES`. La condición `WHERE` del UPDATE y del DELETE la inferí de los globals `CG$AMS_*` (siniestro, ramo, código de amparo), por eso tienen confianza media.
+- **Columnas sin asignación visible:** `AMS_CLSE_PLZA` y `AMS_NMRO_PLZA` figuran como INS, pero ningún trigger de `AMS` las asigna, y lo dejé anotado en la regla de INSERT.
+- **Mensaje 41106:** el código dice "Debe Tener un Registro en Avisos Siniestros para Insertar Amparos", y el catálogo lo resume distinto. Copié el texto del código.
+- **Cobertura de código:** no abrí `PR_TIPO_DE_PRIMA` ni los `ON-CHECK-DELETE-MASTER` y `ON-ERROR` en el paquete. Tomé esos fragmentos de `doc_grupo_3.md`.

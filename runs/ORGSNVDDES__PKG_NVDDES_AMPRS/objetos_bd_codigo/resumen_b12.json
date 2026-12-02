@@ -1,0 +1,164 @@
+[
+  {
+    "objeto": "TRIGGER:TRI_FCHA_NVDAD",
+    "descripcion": "Antes de insertar o actualizar una fila de RSGOS_VGNTES_NVDDES, valida que el año de RIVN_FCHA_NVDAD no supere el límite permitido según el mes de la fecha y el tipo de novedad RIVN_TPO_NVDAD. Si la fecha es de enero el límite es el año actual más uno; en los demás meses el límite es el año actual.",
+    "efecto_en_forma": "Rechaza el registro con el error -20002 o -20004 cuando la fecha de la novedad es posterior al año permitido.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Si la fecha de la novedad es de enero, el año de la novedad no puede ser mayor al año actual más uno, salvo para novedades de tipo 11.",
+        "condicion": "TO_CHAR(:NEW.RIVN_FCHA_NVDAD,'MM') = '01' AND TO_NUMBER(TO_CHAR(:NEW.RIVN_FCHA_NVDAD,'YYYY')) > TO_NUMBER(TO_CHAR(SYSDATE,'YYYY'))+1 AND :NEW.RIVN_TPO_NVDAD != '11'",
+        "tablas": ["RSGOS_VGNTES_NVDDES"],
+        "fuente": "L15-L22"
+      },
+      {
+        "descripcion": "Si la fecha de la novedad no es de enero, el año de la novedad no puede ser mayor al año actual, salvo para novedades de tipo 06 y 11, que no se validan.",
+        "condicion": "TO_CHAR(:NEW.RIVN_FCHA_NVDAD,'MM') != '01' AND :NEW.RIVN_TPO_NVDAD != '06' AND TO_NUMBER(TO_CHAR(:NEW.RIVN_FCHA_NVDAD,'YYYY')) > TO_NUMBER(TO_CHAR(SYSDATE,'YYYY')) AND :NEW.RIVN_TPO_NVDAD != '11'",
+        "tablas": ["RSGOS_VGNTES_NVDDES"],
+        "fuente": "L23-L32"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TR_CNV_INTEGRAL",
+    "descripcion": "Antes de insertar una fila de RSGOS_VGNTES_NVDDES con amparo '08' y tipo de novedad '11', busca en CNV_RADICACIONES, CNV_CONVENIO_PARTICULAR y CNV_TIPO_CONVENIO si la póliza tiene un convenio vigente, autorizado y con amparo integral a tasa integral 0. Si existe, pone RIVN_VLOR_DFRNCIA en 0.",
+    "efecto_en_forma": "Fija en 0 la diferencia (RIVN_VLOR_DFRNCIA) de la novedad cuando aplica un convenio integral, y rechaza la inserción con el error -20107 si la consulta falla.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Cuando la solicitud tiene un convenio particular vigente, autorizado técnica y comercialmente, con tipo de convenio activo, amparo integral y tasa integral 0, el valor de diferencia de la novedad se fija en 0.",
+        "condicion": ":NEW.RIVN_CDGO_AMPRO = '08' AND :NEW.RIVN_TPO_NVDAD = '11' AND existe al menos un convenio (Cp.Estado = 'V', Cp.Autorizado_Tec = 'S', Cp.Autorizado_Com = 'S', Tc.Estado = 'A', Tc.Amparo_Integral = 'S', Cp.Tasa_Integral = 0, vigente a la fecha de hoy) para la solicitud, póliza, clase y ramo de la novedad",
+        "tablas": ["CNV_RADICACIONES", "RSGOS_VGNTES_NVDDES"],
+        "fuente": "L21-L47"
+      },
+      {
+        "descripcion": "Cualquier error dentro del trigger se convierte en el error -20107 con el mensaje original de la base de datos.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["RSGOS_VGNTES_NVDDES"],
+        "fuente": "L49-L51"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:ACTUALIZA_PGO",
+    "descripcion": "Antes de insertar, actualizar o borrar una fila de SLCTDES_ESTDIOS, registra en AUDTRIAS_SLCTDES un movimiento de auditoría con el tipo de cambio, valores, usuario y fecha. En inserciones y actualizaciones también recalcula SES_DEUDA a partir de SES_VLR_ESTDIO, SES_VLOR_DESCTO y SES_PGO_PGDO.",
+    "efecto_en_forma": "Sobrescribe SES_DEUDA con 'S' o 'N' según el saldo y rechaza la operación con el error -20101 si falla alguna parte del trigger.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Toma el tipo de movimiento de los 4 primeros caracteres de SES_DEUDA (por defecto 'UP') y el motivo de los caracteres siguientes.",
+        "condicion": "Siempre; Tipo := NVL(RTRIM(substr(:NEW.SES_DEUDA,1,4)),'UP'); Motivo := RTRIM(substr(:NEW.SES_DEUDA,5,504))",
+        "tablas": ["SLCTDES_ESTDIOS"],
+        "fuente": "L17-L18"
+      },
+      {
+        "descripcion": "Al insertar un estudio nuevo con tipo 'NV', registra una auditoría con los valores del estudio, el descuento, el usuario y el motivo.",
+        "condicion": "INSERTING AND Tipo = 'NV'",
+        "tablas": ["AUDTRIAS_SLCTDES"],
+        "fuente": "L20-L24"
+      },
+      {
+        "descripcion": "Al insertar un estudio con cualquier otro tipo, registra una auditoría de tipo 'CI' con valor de estudio y descuento en 0.",
+        "condicion": "INSERTING AND Tipo <> 'NV'",
+        "tablas": ["AUDTRIAS_SLCTDES"],
+        "fuente": "L25-L29"
+      },
+      {
+        "descripcion": "Al actualizar, registra una auditoría con las diferencias (nuevo menos antiguo) de canon, valor de estudio y descuento cuando cambian el canon de arrendamiento, la cuota de administración, el valor del estudio, el descuento, la póliza, el UAR o la estrategia.",
+        "condicion": "UPDATING AND (cambia SES_CNON_ARRNDMNTO, SES_CTA_ADMNSTRCION, SES_VLR_ESTDIO o SES_VLOR_DESCTO) OR :OLD.SES_NMRO_PLZA <> :NEW.SES_NMRO_PLZA OR :OLD.SES_UAR <> :NEW.SES_UAR OR :OLD.SES_ESTRATEGIA <> :NEW.SES_ESTRATEGIA",
+        "tablas": ["AUDTRIAS_SLCTDES"],
+        "fuente": "L30-L41"
+      },
+      {
+        "descripcion": "Al borrar un estudio, registra una auditoría de tipo 'BR' con los valores antiguos de la fila.",
+        "condicion": "DELETING",
+        "tablas": ["AUDTRIAS_SLCTDES"],
+        "fuente": "L42-L46"
+      },
+      {
+        "descripcion": "Calcula el saldo como SES_VLR_ESTDIO menos SES_VLOR_DESCTO menos SES_PGO_PGDO y fija SES_DEUDA en 'N' si el saldo es 0 o negativo, y en 'S' si es positivo.",
+        "condicion": "NOT DELETING",
+        "tablas": ["SLCTDES_ESTDIOS"],
+        "fuente": "L47-L57"
+      },
+      {
+        "descripcion": "Cualquier error dentro del trigger se convierte en el error -20101 con el mensaje original de la base de datos.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["SLCTDES_ESTDIOS"],
+        "fuente": "L58-L60"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_AEW_SINC_NVDAD_SLCTDES_ESTDIOS_SAI",
+    "descripcion": "Después de insertar o actualizar una fila de SLCTDES_ESTDIOS, inserta en AEW_SINC_NVDDES_SAI un registro de novedad pendiente (ESTADO '01', INTENTOS_PROCESAMIENTO 0, FECHA_NOVEDAD con la fecha actual) para sincronizar la solicitud. El TIPO_NOVEDAD depende del tipo de solicitud y de lo que cambió.",
+    "efecto_en_forma": "Sin efecto visible para el usuario: cualquier error del trigger se ignora y la operación sobre SLCTDES_ESTDIOS continúa.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Al insertar una solicitud de tipo 'RI' (cambio de inquilino), crea una novedad de tipo 'RI' pendiente de procesar.",
+        "condicion": "INSERTING AND :NEW.SES_TPO_SLCTUD = 'RI'",
+        "tablas": ["AEW_SINC_NVDDES_SAI"],
+        "fuente": "L10-L24"
+      },
+      {
+        "descripcion": "Al insertar una solicitud que no es de tipo 'RI' y no fue creada por el usuario 'ANALISIS_WEB', crea una novedad de tipo 'GRL' pendiente de procesar.",
+        "condicion": "INSERTING AND :NEW.SES_USRIO <> 'ANALISIS_WEB' AND :NEW.SES_TPO_SLCTUD <> 'RI'",
+        "tablas": ["AEW_SINC_NVDDES_SAI"],
+        "fuente": "L27-L41"
+      },
+      {
+        "descripcion": "Al actualizar el destino o el tipo del inmueble, crea una novedad de tipo 'CTI' pendiente de procesar.",
+        "condicion": "UPDATING AND (NVL(:OLD.SES_DSTNO_INMBLE,'0') <> NVL(:NEW.SES_DSTNO_INMBLE,'0') OR NVL(:OLD.SES_TPO_INMBLE,'0') <> NVL(:NEW.SES_TPO_INMBLE,'0'))",
+        "tablas": ["AEW_SINC_NVDDES_SAI"],
+        "fuente": "L48-L63"
+      },
+      {
+        "descripcion": "Al actualizar una solicitud cuyo tipo es AC, AD, RC, RE, TS o AV, y sin cambio de destino o tipo de inmueble, crea una novedad cuyo tipo es el mismo tipo de solicitud.",
+        "condicion": "UPDATING AND NOT (cambio de SES_DSTNO_INMBLE o SES_TPO_INMBLE) AND :NEW.SES_TPO_SLCTUD IN ('AC','AD','RC','RE','TS','AV')",
+        "tablas": ["AEW_SINC_NVDDES_SAI"],
+        "fuente": "L66-L83"
+      },
+      {
+        "descripcion": "Los errores del trigger se descartan sin avisar, de modo que una novedad puede no registrarse sin que la operación falle.",
+        "condicion": "WHEN OTHERS THEN NULL",
+        "tablas": ["AEW_SINC_NVDDES_SAI"],
+        "fuente": "L85-L87"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_DESTINO_TIPO",
+    "descripcion": "Antes de actualizar una fila de SLCTDES_ESTDIOS, registra en AUDTRIAS_SLCTDES un movimiento de auditoría cuando cambia el destino del inmueble (SES_DSTNO_INMBLE) o el tipo del inmueble (SES_TPO_INMBLE). Guarda los valores antiguos de la fila y el nuevo valor en el motivo.",
+    "efecto_en_forma": "Rechaza la actualización con el error -20101 o -20102 si no puede insertar la auditoría.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Cuando cambia el destino del inmueble, registra una auditoría de tipo 'CD' con el motivo 'Cambio en el Destino del Inmueble..' seguido del nuevo destino.",
+        "condicion": ":OLD.SES_DSTNO_INMBLE != :NEW.SES_DSTNO_INMBLE",
+        "tablas": ["AUDTRIAS_SLCTDES"],
+        "fuente": "L13-L24"
+      },
+      {
+        "descripcion": "Cuando cambia el tipo del inmueble, registra una auditoría de tipo 'CT' con el motivo 'Cambio en el Tipo del Inmueble..' seguido del nuevo tipo.",
+        "condicion": ":OLD.SES_TPO_INMBLE != :NEW.SES_TPO_INMBLE",
+        "tablas": ["AUDTRIAS_SLCTDES"],
+        "fuente": "L26-L37"
+      }
+    ]
+  },
+  {
+    "objeto": "TRIGGER:TRG_HSTRCO_SSPNSNES",
+    "descripcion": "Después de actualizar o borrar una fila de SSPNSNES_SNSTROS, inserta en HSTRCO_SSPNSNES una copia de los valores antiguos de la fila, junto con el usuario, la fecha y la operación ('A' si fue actualización, 'D' si fue borrado).",
+    "efecto_en_forma": "Rechaza la actualización o el borrado con el error -20101 si no puede escribir el histórico.",
+    "reglas_implicitas": [
+      {
+        "descripcion": "Cada actualización o borrado de una suspensión de siniestro guarda en el histórico los valores previos, el usuario de base de datos, la fecha y el tipo de operación ('A' actualización, 'D' borrado).",
+        "condicion": "UPDATING (operación 'A') o DELETING (operación 'D')",
+        "tablas": ["HSTRCO_SSPNSNES", "SSPNSNES_SNSTROS"],
+        "fuente": "L16-L26"
+      },
+      {
+        "descripcion": "Cualquier error al insertar en el histórico se convierte en el error -20101 con el mensaje original de la base de datos.",
+        "condicion": "WHEN OTHERS",
+        "tablas": ["HSTRCO_SSPNSNES"],
+        "fuente": "L28-L31"
+      }
+    ]
+  }
+]

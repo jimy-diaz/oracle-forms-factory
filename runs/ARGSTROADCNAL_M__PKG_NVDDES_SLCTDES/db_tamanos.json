@@ -1,0 +1,4697 @@
+{
+ "generado": "2026-11-25T16:51:07+00:00",
+ "esquema": "ADMSISA",
+ "tablas": {
+  "RSLTDOS_ARRNDTRIOS": {
+   "REA_NMRO_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "REA_FCHA_RSLTDO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "REA_TPO_ESTDIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "REA_TPO_RSLTDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "REA_FCHA_ENTRGA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "REA_CDGO_ANLSTA": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "REA_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "REA_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "REA_CLFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 3,
+    "escala": 2
+   },
+   "REA_PUNTO_ATENCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "RSLTDO_ESTDIO": {
+   "RET_NMRO_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "RET_FCHA_RSLTDO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RET_CDGO_RSLTDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "RET_SUC_RSLTDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "RET_SUC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RET_OBSRVCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2100,
+    "precision": null,
+    "escala": null
+   },
+   "RET_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "RET_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "SLCTDES_ESTDIOS": {
+   "SES_NMRO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "SES_NMRO_PLZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "SES_CLSE_PLZA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "SES_RAM_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "SES_FCHA_INGRSO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SES_TPO_SLCTUD": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "SES_DSTNO_INMBLE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "SES_TPO_INMBLE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "SES_CNON_ARRNDMNTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 19,
+    "escala": 3
+   },
+   "SES_CTA_ADMNSTRCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 19,
+    "escala": 2
+   },
+   "SES_CDGO_ANLSTA": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "SES_VLR_ESTDIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "SES_NMRO_ESTDIOS_RLZDOS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 2,
+    "escala": 0
+   },
+   "SES_FCHA_LMTE_RSLTDO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SES_FCHA_ULTMO_RSLTDO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SES_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "SES_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SES_CLFCACCION_GLBAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 3,
+    "escala": 0
+   },
+   "SES_VLOR_DESCTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SES_PGO_PGDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "SES_USRIO_DESC": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "SES_VLOR_FCTRA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SES_DEUDA": {
+    "tipo": "VARCHAR2",
+    "longitud": 504,
+    "precision": null,
+    "escala": null
+   },
+   "SES_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "SES_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "SES_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SES_LMTE_CBRTRA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 0
+   },
+   "SES_LMTE_INDMNZCON": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 0
+   },
+   "SES_PUNTO_ATENCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "SES_UAR": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "SES_ESTRATEGIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "SES_SISTEMA_ORIGEN": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "SLCTDES_PRMTOR": {
+   "SLP_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "SLP_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "SLP_SES_NMRO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "SLP_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "SLP_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SLP_NMRO_VLE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "SLP_VLE_PGDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "SLP_FCHA_PGO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SLP_NMRO_PLZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   }
+  },
+  "ROLES_USRIOS": {
+   "RUS_CDGO_ROL": {
+    "tipo": "VARCHAR2",
+    "longitud": 6,
+    "precision": null,
+    "escala": null
+   },
+   "RUS_CDGO_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "RUS_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "RUS_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "RSGOS_VGNTES": {
+   "RVI_NMRO_ITEM": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "RVI_NMRO_PLZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "RVI_CLSE_PLZA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RVI_RAM_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RVI_PRS_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "RVI_PRS_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RVI_ZNA_RSGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 3,
+    "escala": 0
+   },
+   "RVI_NMRO_CRTFCDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "RVI_CDGO_RFRNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "RVI_NMRO_BNES": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 0
+   },
+   "RVI_VLOR_ASGRDO_BIEN": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "RVI_VLOR_ASGRDO_TTAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "RVI_VLOR_ASGRDO_FLTNTE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "RVI_PRCNTJE_CSGRO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 7,
+    "escala": 5
+   },
+   "RVI_VLOR_ASGRBLE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "RVI_VLOR_PRMA_NTA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "RVI_VLOR_PRMA_ANUAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "RVI_FCHA_DSDE_ACTUAL": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RVI_FCHA_HSTA_ACTUAL": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RVI_DIAS_VGNCIA_ACTUAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 8,
+    "escala": 0
+   },
+   "RVI_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "RVI_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RVI_PRCNTJE_DSCNTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 4,
+    "escala": 2
+   },
+   "RVI_PRCNTJE_RCRGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 4,
+    "escala": 2
+   }
+  },
+  "LOCALIDADES": {
+   "LOC_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "LOC_SCRSAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "LOC_NOM_PROV": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "LOC_COD_PROV": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 2,
+    "escala": 0
+   },
+   "LOC_COD_POSTAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 10,
+    "precision": null,
+    "escala": null
+   },
+   "LOC_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "LOC_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "AUDTRIAS_SLCTDES": {
+   "SLC_NMRO_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "SLC_NMRO_PLZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "SLC_NVDAD": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "SLC_VLOR_CNON": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 19,
+    "escala": 3
+   },
+   "SLC_VLOR_ESTDIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 19,
+    "escala": 3
+   },
+   "SLC_VLOR_DESCTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 19,
+    "escala": 3
+   },
+   "SLC_USER": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "SLC_FECHA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SLC_USER_DESC": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "SLC_MOTIVO": {
+    "tipo": "VARCHAR2",
+    "longitud": 500,
+    "precision": null,
+    "escala": null
+   },
+   "SLC_SOLICITUD_P": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "SLC_CTA_ADMNSTRCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 19,
+    "escala": 3
+   },
+   "SLC_UAR": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "SLC_ESTRATEGIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "PRMTROS": {
+   "PAR_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_MDLO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_VLOR1": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "PAR_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_SUC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_TPO_PRMTRO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_DSCRPCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_VLOR2": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "PAR_VLOR_RFRNCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "PAR_RFRNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "PAR_FCHA_CREACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "PRSNAS": {
+   "PRS_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "PRS_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "TPO_PRSNA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_TPO_PRSNA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_NMBRE_ANT": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_PAI_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_ESTDO_PRSNA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_NTRLZA_JRDCA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_CLFCCION_INVSA": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_DGTO_CHQUEO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 1,
+    "escala": 0
+   },
+   "PRS_FCHA_CNSTTCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_PRPBDA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "PRS_USRIO_PRPRBCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "PRS_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "DTLLES_RCBOS_CJA": {
+   "DRC_RFRNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 50,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "DRC_CDGO_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_TPO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_ORGEN_RCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_TPO_RFRNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_CDGO_RCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_VLOR_PGDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "DRC_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_CDGO_RCDO_SCNDRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "ESTADO_CTA_RCBOS": {
+   "EST_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "EST_FCHA_MRA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "EST_PLZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "EST_FCHA_MVTO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "EST_TPO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "EST_VLOR_AFNZDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "EST_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "EST_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "EST_TPO_RFRNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "EST_ORGEN_RCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "EST_ESTDO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "EST_CDGO_CNCPTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "EST_FCHA_DSDE": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "EST_FCHA_HSTA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "UNDDES": {
+   "UNI_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "UNI_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "UNI_SUC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "UNI_DSCRPCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 50,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "IMPSTOS": {
+   "IMP_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_REGION": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_BASE_IMPN": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "IMP_COBR_MINM": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "IMP_TASA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_CADA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 0
+   },
+   "IMP_ABREV": {
+    "tipo": "VARCHAR2",
+    "longitud": 15,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_CAL_COBRO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_DESCPSION": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_FCHA_VGNCIA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "RCBOS_CJA": {
+   "RCC_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RCC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_TPO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_OFI_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "RCC_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_ESTDO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_FCHA_RCBO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_VLOR_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 2
+   },
+   "RCC_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_TXTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1000,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_NMRO_LQDC": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RCC_CIA_CDGO_TES": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_NMRO_MNAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RCC_DIV_CDGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "RCC_FCHA_LMTE_PGO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_TXTO_CSION": {
+    "tipo": "VARCHAR2",
+    "longitud": 1000,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_TPO_LQDCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "RCBOS_CJA_NRCION": {
+   "RCN_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RCN_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RCN_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "RCN_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "RCN_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RCN_TPO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "RCN_FCHA_CREA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "RLCION_RCBOS_CJA": {
+   "RLR_CDGO_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RLR_NMRO_RCBO_INVESA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RLR_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RLR_FCHA_RCBOS": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RLR_VLOR_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 2
+   },
+   "RLR_VLOR_RCBO_INVESA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 2
+   },
+   "RLR_PRCTJE_HNRRIOS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "RLR_NMRO_FCTRA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RLR_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "RLR_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RLR_DDA_HON": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "RLR_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 12,
+    "escala": 0
+   },
+   "RLR_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "PLZAS": {
+   "POL_NMRO_PLZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "POL_CDGO_CLSE": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_RAM_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_SSTMA_PLZA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_PRDO_PLZA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_CLSE_CRTFCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_CLVE_AGNTE": {
+    "tipo": "VARCHAR2",
+    "longitud": 10,
+    "precision": null,
+    "escala": null
+   },
+   "POL_CDGO_CIASGRO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 4,
+    "escala": 0
+   },
+   "POL_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "POL_SUC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_CDGO_ZNARSLTDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_CDGO_MNDA": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "POL_CDGO_CRRSPNDNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "POL_TPOPLZA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_TPORSGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "POL_ESTADO_PLZA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHA_ESTDO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHA_EXPDCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHA_DSDE_INCIAL": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHA_HSTA_INCIAL": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_DIAS_VGNCIA_INCIAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 8,
+    "escala": 0
+   },
+   "POL_FCHA_DSDE_ACTUAL": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHA_HSTA_ACTUAL": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_DIAS_VGNCIA_ACTUAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 8,
+    "escala": 0
+   },
+   "POL_NMRO_CRTFCDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "POL_VLOR_ASGRDO_FLTNTE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_VLOR_ASGRDO_TTAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_VLO_ASEGRBLE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_PLZA_BSCA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "POL_TPO_PRDCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_NMRO_RSGOS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 6,
+    "escala": 0
+   },
+   "POL_TPO_PLZO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_NMRO_RSGOS_VGNTES": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 6,
+    "escala": 0
+   },
+   "POL_PRCNTJE_IVA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 2
+   },
+   "POL_VLOR_IVA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_PRCNTJE_CMSION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 2
+   },
+   "POL_VLOR_CMSION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_NMRO_APLCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 6,
+    "escala": 0
+   },
+   "POL_GSTOS_EXPDCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_VLOR_PRMA_TTAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_VLOR_PRMA_ANUAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_VLOR_PRMA_NTA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_CMBIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 8,
+    "escala": 2
+   },
+   "POL_TSA_PRMDIO_ANUAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 7,
+    "escala": 5
+   },
+   "POL_TSA_PRMDIO_FNAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 7,
+    "escala": 5
+   },
+   "POL_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FRMA_PGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_PRS_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "POL_PRS_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_NMRO_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "POL_PRCNTJE_DSCNTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 4,
+    "escala": 2
+   },
+   "POL_PRCNTJE_RCRGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 4,
+    "escala": 2
+   },
+   "POL_PARTCPCION_AGNTE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 2
+   },
+   "POL_PRTCPCION_CMPNIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "POL_PLZO_DIAS_PGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "POL_LMTE_INDMNZCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "POL_EMBRGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHAS_PGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCTRA_MNSUAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_SUC_TRCRO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_DIV_CDGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "POL_SUC_GIRO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 0
+   },
+   "IMPRIMIR": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_ASSTNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHA_ASSTNCIA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_SRVCIOS_FCTRBLES": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_CRREO_ELCTRNCO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_ENTDAD": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_PAGO_ANTICIPADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FRMA_GIRO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_CLNTE_VIP": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_FCHA_VIP": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_ENVIA_CARTA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_POLIZA_SIMON": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "POL_SEG_COM": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "POL_EMPAQUETADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "CDGOS_RSLTDS": {
+   "CRE_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_SUC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_DSCRPCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 240,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_ESTDO_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_TPO_RSLTDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_CNSLTBLE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_TPO_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CRE_LIMTE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "DESCRIPCION_COMERCIAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 1000,
+    "precision": null,
+    "escala": null
+   },
+   "SOLUCION_POSIBLE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1000,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "CG_REF_CODES": {
+   "RV_LOW_VALUE": {
+    "tipo": "VARCHAR2",
+    "longitud": 240,
+    "precision": null,
+    "escala": null
+   },
+   "RV_HIGH_VALUE": {
+    "tipo": "VARCHAR2",
+    "longitud": 240,
+    "precision": null,
+    "escala": null
+   },
+   "RV_ABBREVIATION": {
+    "tipo": "VARCHAR2",
+    "longitud": 240,
+    "precision": null,
+    "escala": null
+   },
+   "RV_DOMAIN": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "RV_MEANING": {
+    "tipo": "VARCHAR2",
+    "longitud": 240,
+    "precision": null,
+    "escala": null
+   },
+   "RV_TYPE": {
+    "tipo": "VARCHAR2",
+    "longitud": 10,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "ANLSTAS": {
+   "ANA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_SUC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_TPO_ANLSTA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "ANA_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_RNGO_RSLTDO_DSDE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "ANA_RNGO_RSLTDO_HSTA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "ANA_TPO_PRSONA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_CDGO_ROL": {
+    "tipo": "VARCHAR2",
+    "longitud": 6,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_CDGO_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_RSLTDO_APRBTRIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "ANA_RSLTDO_NGDOS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "ANA_RSLTDO_APLZDOS": {
+    "tipo": "VARCHAR2",
+    "longitud": 18,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_ESTDO_ANLSTA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_INDCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_CRDNDOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ANA_CDGO_UNDAD": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "ARCHVO_ARRNDTRIOS": {
+   "AAR_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "AAR_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "AAR_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "AAR_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "AAR_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "ARRNDTRIOS": {
+   "ARR_NMRO_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "ARR_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "ARR_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_SES_NMRO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "ARR_TPO_ARRNDTRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_CNFRMCION_EXTRCTOS": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_CNFRMCION_LBRAL_ACTVDAD": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_CNFRMCION_ARRNDDOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_CNFRMCION_PRSNA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_CNFRMCION_RFRNCIAS": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_CNFRMCION_BIEN_INMBLES": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_ESTBLDAD_SLDOS": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_ESTDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_PSO_ANXOS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 2
+   },
+   "ARR_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_OBSRVCNES": {
+    "tipo": "VARCHAR2",
+    "longitud": 2000,
+    "precision": null,
+    "escala": null
+   },
+   "ARR_ESTADO_BSEDTOS": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "ADTRIA_CMBIO_CDLAS": {
+   "ACC_NMRO_IDNTFCCION_NEW": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 12,
+    "escala": 0
+   },
+   "ACC_TPO_IDNTFCCION_NEW": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "ACC_NMRO_IDNTFCCION_OLD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 12,
+    "escala": 0
+   },
+   "ACC_TPO_IDNTFCCION_OLD": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "ACC_NMRO_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "ACC_TPO_NVDAD": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "ACC_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "ACC_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "ACC_SLCTUD_COA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   }
+  },
+  "AUDITORIA_RESTRING": {
+   "AUR_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "AUR_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "AUR_TPO_RESTRICCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "AUR_OPERACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "AUR_USUARIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "AUR_FECHA_REG": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "DIRECCIONES": {
+   "DI_SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "DI_TPO_DRCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "DI_DIRECCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "DI_DIVPOL_CODIGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "DI_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "DI_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "DI_TLFNO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "DI_EXTNSION": {
+    "tipo": "VARCHAR2",
+    "longitud": 10,
+    "precision": null,
+    "escala": null
+   },
+   "DI_ESTRTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "DI_AREA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "FCTRCION_SLCTDES": {
+   "FCS_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "FCS_PLZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "FCS_LQDCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "FCS_NMRO_FCTRA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "FCS_SUC_FCTRA": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "FCS_VLOR_FCTRDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "FCS_FCHA_FCTRCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FCS_PGDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "FCS_VLOR_PGDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "FCS_FCHA_PGO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FCS_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "FCS_VLOR_ESTDIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "FCS_VLOR_IVA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "FCS_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "FCS_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "VLRES_ESTDIO_INVSA": {
+   "VEI_CODIGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "VEI_SUC_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "VEI_SUC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "VEI_RNGO_DSDE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "VEI_RNGO_HSTA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "VEI_INDCDOR_VLOR_PRCNTJE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "VEI_VLOR_PRCNTJE_ESTDIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "VEI_PRCNTJE_IVA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 2
+   },
+   "VEI_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "VEI_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "CNCPTOS_DTLLE_RCBOS": {
+   "CDR_RFRNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 50,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "CDR_CDGO_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_TPO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_ORGEN_RCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_CDGO_RCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_CDGO_CNCPTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_TPO_RCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_VLOR": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 18,
+    "escala": 2
+   },
+   "CDR_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_FCHA_DSDE": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_FCHA_HSTA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_CDGO_RCDO_SCNDRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "CNCPTOS_IMPSTOS": {
+   "CNI_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "CNI_CDGO_IMP": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "CNI_CDGO_CNP": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "CNT_VIGNTE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "IMP_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "CNCPTOS_RCDOS": {
+   "CNR_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_DSCRPCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_CTA_CNTBLE": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_TPO_CNCPTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_CDGO_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_CDGO_TNT": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_RPO_SUMA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_ACTIVO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_BSE_CSTAS": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_BSE_CMSNES": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CNR_MRCA_AREA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "CNSCTVOS_SLCTUD": {
+   "CSL_NMRO_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "CSL_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "CSL_FCHA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "CNVRSION_TRNDOR": {
+   "CNT_CMPNIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CNT_SCRSAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "CNT_CLSE_ASNTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "CNT_CMPRBNTE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 8,
+    "escala": 0
+   },
+   "CNT_CMPNIA_TRNDOR": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 2,
+    "escala": 0
+   },
+   "CNT_AGNCIA_TRNDOR": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 4,
+    "escala": 0
+   },
+   "CNT_OFIC_CNTBLE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 0
+   }
+  },
+  "LQD_HNRRIOS": {
+   "LQD_NMRO_SLCTUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "LQD_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "LQD_CNON_ARRNDMNTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "LQD_IVA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 19,
+    "escala": 2
+   },
+   "LQD_HNRRIOS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 19,
+    "escala": 2
+   },
+   "LQD_VLOR_TTAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "LQD_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "LQD_FCHA_ACTLZCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "LQD_NRO_LQDCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "LQD_VLOR_PGDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "LQD_NMRO_FCTRA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "DIRECCIONES_HIS": {
+   "HDI_SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_TPO_DRCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_DIRECCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_DIVPOL_CODIGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_USRIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_FCHA_MDFCCION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_TLFNO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_EXTNSION": {
+    "tipo": "VARCHAR2",
+    "longitud": 10,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_ESTRTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_AREA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_USRIO_HSTRCO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_FCHA_HSTRCO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HDI_OPERACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "OBLIGACIONES_PAGAR": {
+   "SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "VALOR": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "NUMERO_IDENTIFICACION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "TIPO_IDENTIFICACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_LIMITE_PAGO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "NOMBRE_OBLIGADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 300,
+    "precision": null,
+    "escala": null
+   },
+   "DIRECCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "ARRENDADOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "CIUDAD": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_GENERACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "ESTADO_SOLICITUD": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "ESTADO_PAGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "MARCA_PROCESO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_PROCESO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "PAGADO_POR": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "TEXTO_CESION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2000,
+    "precision": null,
+    "escala": null
+   },
+   "CODIGO_TRANSACCION_PSE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "IMPRESO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "DESC_ERROR_PSE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1000,
+    "precision": null,
+    "escala": null
+   },
+   "POLIZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "COBRADOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "ORIGEN_RECAUDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "CNV_RADICACIONES": {
+   "POLIZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "CLASE": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RAMO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "FECHA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "TIPO_SOLICITUD": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CODIGO_CONVENIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 12,
+    "escala": 0
+   }
+  },
+  "PUNTOS_ATENCION_RADICACION": {
+   "CODIGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "CODIGO_SUCURSAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 5,
+    "precision": null,
+    "escala": null
+   },
+   "CODIGO_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "DESCRIPCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "ESTADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_CREACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "USUARIO_CREACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_MODIFICACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "USUARIO_MODIFICACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "RELACION_FACTURAS_RCBOS": {
+   "RFR_SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_NRO_FACTURA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_CODIGO_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_SUCURSAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 6,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_NRO_RECIBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_NRO_POLIZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_FECHA_COBRO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_VALOR_FACTURA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_USUARIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "RFR_FCHA_MODIFICACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "AEW_ESTUDIOS": {
+   "SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "COD_INMOBILIARIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "TIPO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "DESTINO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CIUDAD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "DIRECCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "VLR_ADMIN": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "VLR_CANON": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "EST_SOLICITUD": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "SUBEST_SOLICITUD": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "FEC_DILIGENCIA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FEC_MODIFICA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "PASO_AGENCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "VALOR_ESTUDIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "IVA_ESTUDIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "PASO_RECAUDO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FEC_RADICACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "USU_RADICA": {
+    "tipo": "VARCHAR2",
+    "longitud": 12,
+    "precision": null,
+    "escala": null
+   },
+   "CIUDAD_INMOBILIARIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "TIP_DOC_INMOBILIARIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "NUM_DOC_INMOBILIARIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "MENSAJE_CLIENTE": {
+    "tipo": "VARCHAR2",
+    "longitud": 500,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_MENSAJE": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "DEUDORES": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "EMISOR_MENSAJE": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "INFO_ADICIONAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 150,
+    "precision": null,
+    "escala": null
+   },
+   "USO_INMUEBLE": {
+    "tipo": "VARCHAR2",
+    "longitud": 150,
+    "precision": null,
+    "escala": null
+   },
+   "ES_JURIDICA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 1,
+    "escala": 0
+   },
+   "EXPERIMENTOS": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "NMRO_LIQUIDACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_LIQUIDACION": {
+    "tipo": "TIMESTAMP(6)",
+    "longitud": null,
+    "precision": null,
+    "escala": 6
+   },
+   "FECHA_PAGO": {
+    "tipo": "TIMESTAMP(6)",
+    "longitud": null,
+    "precision": null,
+    "escala": 6
+   },
+   "CODIGO_PROMOCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "CDGO_TRANSACC_PSE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CICLO_TRANSACCION_PSE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "PROMOTOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "NOMBRE_ASESOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "CORREO_ASESOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "METODO_PAGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "NMRO_RCBO_CAJA_TESO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "FECHA_RCBO_CAJA_TESO": {
+    "tipo": "TIMESTAMP(6)",
+    "longitud": null,
+    "precision": null,
+    "escala": 6
+   },
+   "TIPO_ORIGEN_SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 2,
+    "escala": 0
+   }
+  },
+  "MIG_PRSNAS": {
+   "SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "PRS_NMRO_IDNTFCCION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 12,
+    "escala": 0
+   },
+   "PRS_TPO_IDNTFCCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "COD_RIGHTNOW": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "FCREA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FMOD": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "MIG_RCBOS_CJA": {
+   "SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RCC_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "RCC_CIA_CDGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "RCC_TPO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "COD_RIGHTNOW": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "FCREA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FMOD": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "MIG_CNCPTOS_DTLLE_RCBOS": {
+   "SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "CDR_RFRNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 50,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "CDR_CDGO_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_TPO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_ORGEN_RCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_CDGO_RCDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "CDR_CDGO_CNCPTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "COD_RIGHTNOW": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "FCREA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FMOD": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "MIG_DTLLES_RCBOS_CJA": {
+   "SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "DRC_RFRNCIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 50,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_NMRO_RCBO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "DRC_CDGO_CIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "DRC_TPO_RCBO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "COD_RIGHTNOW": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 20,
+    "escala": 0
+   },
+   "FCREA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FMOD": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "HIST_LIMITES_COB_INDEM": {
+   "HST_SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "HST_NMRO_PLZA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "HST_TIPO_LIMITE": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "HST_LIMITE_MESES": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HST_FCHA_INICIAL": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HST_FCHA_FINAL": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "HST_FCHA_ACT": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "AEW_DEUDORES": {
+   "CODIGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "ACEPTERMS_CONDICIONES": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "FECTERMS_CONDICIONES": {
+    "tipo": "TIMESTAMP(6)",
+    "longitud": null,
+    "precision": null,
+    "escala": 6
+   },
+   "TIPO": {
+    "tipo": "VARCHAR2",
+    "longitud": 10,
+    "precision": null,
+    "escala": null
+   },
+   "TIP_DOCUMENTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 2,
+    "precision": null,
+    "escala": null
+   },
+   "NUM_DOCUMENTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CORREO": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "NUM_TELEFONO": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "PNOMBRE": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "SNOMBRE": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "PAPELLIDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "SAPELLIDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "FEC_NACIMIENTO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SEXO": {
+    "tipo": "VARCHAR2",
+    "longitud": 15,
+    "precision": null,
+    "escala": null
+   },
+   "PASOVAL_IDENTIDAD": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "DESCVAL_IDENTIDAD": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "FECVAL_IDENTIDAD": {
+    "tipo": "TIMESTAMP(6)",
+    "longitud": null,
+    "precision": null,
+    "escala": 6
+   },
+   "INGRESOS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SCORE": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "IPTERMS_CONDICIONES": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "OCUPACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "ACEPTCOMPAR_DATOS": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "DIRECCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "CIU_RESIDENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "EDAD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "ACEPT_CONSULT_CENTRALES": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "RESTRINGIDO": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "SLCTD_DEUDOR": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RAZON_SOCIAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 150,
+    "precision": null,
+    "escala": null
+   },
+   "ACTIVIDAD_ECONOMICA_CIIU": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "OFERTA_VENTA_CRUZADA": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "MODELO_USADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 500,
+    "precision": null,
+    "escala": null
+   },
+   "MOTIVOS_NEGACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 500,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_EXPEDICION": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "INGRESOS_FORMULARIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "PRMTRS_FCTRCN": {
+   "COD_TAB": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "CODIGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 0
+   },
+   "CODIGO1": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 3
+   },
+   "CODIGO2": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 3
+   },
+   "DAT_OBS": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "DAT_CAR": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "DAT_NUM": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 2
+   },
+   "COD_CAMPO": {
+    "tipo": "VARCHAR2",
+    "longitud": 25,
+    "precision": null,
+    "escala": null
+   },
+   "COD_RAMO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 3,
+    "escala": 0
+   },
+   "COD_SECC": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 3,
+    "escala": 0
+   },
+   "COD_CIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 2,
+    "escala": 0
+   },
+   "FECHA_ACT": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "RANGO1": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 0
+   },
+   "RANGO2": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 0
+   },
+   "RANGO3": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 0
+   },
+   "USUARIO": {
+    "tipo": "VARCHAR2",
+    "longitud": 20,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_BAJA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_ALTA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "DAT_OBS2": {
+    "tipo": "VARCHAR2",
+    "longitud": 500,
+    "precision": null,
+    "escala": null
+   },
+   "RANGO4": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 0
+   },
+   "COD_AGENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 4,
+    "escala": 0
+   },
+   "DAT_CAR2": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "DAT_CAR3": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "DAT_CAR4": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 0
+   },
+   "PROCESO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "NOTAS_CREDITO_CREAR": {
+   "SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SOLICITUD": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "LIQUIDACION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "VALOR_ESTUDIO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "MAYOR_VALOR_PAGADO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_RADICACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "USUARIO_CREACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_CREACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "ESTADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "DESCRIPCION_ESTADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 500,
+    "precision": null,
+    "escala": null
+   },
+   "FACTURA_DIAN": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FACTURA_SAI": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "SUCURSAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "ID_NOTA_CREDITO": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "NOTA_CREDITO_CREADA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_CREACION_NOTA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "MIG_MOVIMIENTOS_CRM": {
+   "ID_MOV": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 32,
+    "escala": 0
+   },
+   "ID_MIG": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 32,
+    "escala": 0
+   },
+   "NOMBRE_TABLA": {
+    "tipo": "VARCHAR2",
+    "longitud": 100,
+    "precision": null,
+    "escala": null
+   },
+   "OPERACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "COD_RIGHTNOW": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 32,
+    "escala": 0
+   },
+   "ESTADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_TRANSMISION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_INSERT": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "A5021113": {
+   "COD_USER": {
+    "tipo": "VARCHAR2",
+    "longitud": 8,
+    "precision": null,
+    "escala": null
+   },
+   "FEC_ASIENTO": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "COD_ACT_BENEF": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 2,
+    "escala": 0
+   },
+   "SUB_TIPO_ORD": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "IMPRESO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "MCA_ESTADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "DESCRIPCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 200,
+    "precision": null,
+    "escala": null
+   },
+   "VALOR_TOTAL_LIQUIDACION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 2
+   },
+   "TDOC_TERCERO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "NUM_LIQUIDACION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "COD_OFIC_CONTAB": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 4,
+    "escala": 0
+   },
+   "FECHA_CAPTURA": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "COD_BENEF": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "TEXTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 300,
+    "precision": null,
+    "escala": null
+   },
+   "DOCUMENTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "COBRADOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 10,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_SATELITE": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CPTO_TESORERIA": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "COD_CIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 2,
+    "escala": 0
+   },
+   "NUMERO_POLIZA": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "IND_PAGO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 1,
+    "escala": 0
+   },
+   "DOCUMENTO_MANUAL": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   }
+  },
+  "V_DIVISION_POLITICAS": {
+   "NIV_CIU": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "CODIGO_CIU": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "NIV_PAIS": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "CODAZZI_DPTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 13,
+    "escala": 0
+   },
+   "COD_CIU": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "NOM_DPTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "COD_PAIS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "NIV_DPTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "NOM_PAIS": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "NOM_CIU": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "COD_DPTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 10,
+    "escala": 0
+   },
+   "CODAZZI_PAIS": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 13,
+    "escala": 0
+   },
+   "CODAZZI_CIU": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 13,
+    "escala": 0
+   }
+  },
+  "V_JURIDICOS": {
+   "TIPO_DOCUMENTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "DESCRIPCION_DOCUMENTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "NUMERO_DOCUMENTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "RAZON_SOCIAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 120,
+    "precision": null,
+    "escala": null
+   },
+   "SECUENCIA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 13,
+    "escala": 0
+   }
+  },
+  "A5021115": {
+   "VALOR_TOTAL_CONCEPTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 2
+   },
+   "NUM_LIQUIDACION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   },
+   "COD_CPTO_COB_PAG": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "DESC_CPTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "MCA_ESTADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "V_TIPOS_DOCUMENTO": {
+   "TIPO_TERCERO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "USUARIO_CREACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 15,
+    "precision": null,
+    "escala": null
+   },
+   "DESCRIPCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_CREACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   },
+   "CODIGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "USUARIO_MODIFICACION": {
+    "tipo": "VARCHAR2",
+    "longitud": 15,
+    "precision": null,
+    "escala": null
+   },
+   "FECHA_MODIFICACION": {
+    "tipo": "DATE",
+    "longitud": null,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "A5021122": {
+   "CONCEPTO_IMPUESTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "DESC_IMPTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 60,
+    "precision": null,
+    "escala": null
+   },
+   "VALOR_MOVIMIENTO": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 17,
+    "escala": 2
+   },
+   "COD_CPTO_COB_PAG": {
+    "tipo": "VARCHAR2",
+    "longitud": 4,
+    "precision": null,
+    "escala": null
+   },
+   "MCA_ESTADO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "NUM_LIQUIDACION": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 16,
+    "escala": 0
+   }
+  },
+  "V_TIPO_INMUEBLE": {
+   "VALOR": {
+    "tipo": "VARCHAR2",
+    "longitud": 240,
+    "precision": null,
+    "escala": null
+   },
+   "CODIGO": {
+    "tipo": "VARCHAR2",
+    "longitud": 240,
+    "precision": null,
+    "escala": null
+   },
+   "DESCRIPCION": {
+    "tipo": "VARCHAR2",
+    "longitud": 240,
+    "precision": null,
+    "escala": null
+   }
+  },
+  "A1000100": {
+   "NOMB_PROV": {
+    "tipo": "VARCHAR2",
+    "longitud": 30,
+    "precision": null,
+    "escala": null
+   },
+   "ZONA_VIDA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 1,
+    "escala": 0
+   },
+   "COD_COBRADOR": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 0
+   },
+   "COD_USR": {
+    "tipo": "VARCHAR2",
+    "longitud": 8,
+    "precision": null,
+    "escala": null
+   },
+   "COD_FASECOLDA": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 5,
+    "escala": 0
+   },
+   "IND_DESCUENTO": {
+    "tipo": "VARCHAR2",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   },
+   "COD_POSTAL": {
+    "tipo": "VARCHAR2",
+    "longitud": 10,
+    "precision": null,
+    "escala": null
+   },
+   "ABREV_PROV_LOC": {
+    "tipo": "VARCHAR2",
+    "longitud": 3,
+    "precision": null,
+    "escala": null
+   },
+   "COD_PROV": {
+    "tipo": "NUMBER",
+    "longitud": null,
+    "precision": 2,
+    "escala": 0
+   }
+  },
+  "VALIDA_CONTRON": {
+   "SALIDA": {
+    "tipo": "CHAR",
+    "longitud": 1,
+    "precision": null,
+    "escala": null
+   }
+  }
+ },
+ "sin_columnas": [
+  "DIVISION_POLITICAS"
+ ]
+}
