@@ -2,9 +2,9 @@
  "binds": {
   "sol": "11520574",
   "mora": "2026-11-23 00:00:00",
-  "sin": "None",
+  "sin": "2026101491",
   "ram": "12",
-  "t0": "2026-12-03 10:13:58"
+  "t0": "2026-12-11 10:53:35"
  },
  "estado": {
   "DDAS_VGNTES_ARRNDMNTOS": {
@@ -23,7 +23,23 @@
     "DVA_FCHA_CRTA1",
     "DVA_FCHA_CRTA2"
    ],
-   "filas": []
+   "filas": [
+    [
+     "11520574",
+     "2026-11-23 00:00:00",
+     "0",
+     "0.0",
+     "",
+     "N",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50",
+     "",
+     "01",
+     "",
+     "",
+     ""
+    ]
+   ]
   },
   "AVSOS_SNSTROS": {
    "columnas": [
@@ -62,7 +78,44 @@
     "SNA_MARCA_OPERA_SNSTRO",
     "SNA_RPRTADO_CNTRLES_RSGOS"
    ],
-   "filas": []
+   "filas": [
+    [
+     "11520574",
+     "2026101491",
+     "01",
+     "14013",
+     "00",
+     "12",
+     "2026-12-03 00:00:00",
+     "2026-11-23 00:00:00",
+     "6324600.0",
+     "0.0",
+     "0.0",
+     "01",
+     "00",
+     "0.0",
+     "2026-12-03 00:00:00",
+     "0.0",
+     "2238790",
+     "ADMSISA",
+     "2026-12-03 10:58:11",
+     "",
+     "",
+     "C",
+     "***",
+     "***",
+     "1",
+     "2026-12-03 10:56:50",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "N",
+     "N"
+    ]
+   ]
   },
   "AMPROS_SNSTROS": {
    "columnas": [
@@ -80,13 +133,92 @@
     "AMS_USRIO",
     "AMS_FCHA_MDFCCION"
    ],
-   "filas": []
+   "filas": [
+    [
+     "2026101491",
+     "01",
+     "12",
+     "11520574",
+     "2026-11-23 00:00:00",
+     "2238790",
+     "01",
+     "6324600.0",
+     "0.0",
+     "0.0",
+     "02",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50"
+    ]
+   ]
   },
   "VLRES_SNSTROS": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "VSN_CNCPTO_VLOR",
+    "VSN_NMRO_SNSTRO",
+    "VSN_CDGO_AMPRO",
+    "VSN_RAM_CDGO",
+    "VSN_LQDCION",
+    "VSN_VLOR_AVSDO",
+    "VSN_VLOR_CNSTTDO",
+    "VSN_FCHA_RPRTE",
+    "VSN_ESTDO",
+    "VSN_USRIO",
+    "VSN_FCHA_MDFCCION",
+    "VSN_PRDOS",
+    "VSN_FCHA_DSDE",
+    "VSN_FCHA_HSTA"
+   ],
+   "filas": [
+    [
+     "RE01",
+     "2026101491",
+     "01",
+     "12",
+     "02",
+     "4834600.0",
+     "0.0",
+     "2026-12-03 00:00:00",
+     "02",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50",
+     "2",
+     "",
+     ""
+    ],
+    [
+     "RE02",
+     "2026101491",
+     "01",
+     "12",
+     "02",
+     "1490000.0",
+     "0.0",
+     "2026-12-03 00:00:00",
+     "02",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50",
+     "2",
+     "",
+     ""
+    ]
+   ]
   },
   "AMNTOS_SNSTROS": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "AMN_NMRO_SNSTRO",
+    "AMN_RAM_CDGO",
+    "AMN_CDGO_AMPRO",
+    "AMN_FCHA_AMNTO",
+    "AMN_CNCPTO",
+    "AMN_VLOR",
+    "AMN_VLOR_FRA",
+    "AMN_SLCTUD",
+    "AMN_FCHA_MRA",
+    "AMN_USRIO",
+    "AMN_FCHA_ACTLZCION",
+    "AMN_OBSRVCION"
+   ],
+   "filas": []
   },
   "VLRES_DDAS": {
    "columnas": [
@@ -104,7 +236,38 @@
     "VLD_ORGEN",
     "VLD_NMRO_PGOS"
    ],
-   "filas": []
+   "filas": [
+    [
+     "11520574",
+     "2026-11-23 00:00:00",
+     "12",
+     "RE01",
+     "2026101491",
+     "01",
+     "0.0",
+     "4834600.0",
+     "0.0",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50",
+     "G",
+     "1"
+    ],
+    [
+     "11520574",
+     "2026-11-23 00:00:00",
+     "12",
+     "RE02",
+     "2026101491",
+     "01",
+     "0.0",
+     "1490000.0",
+     "0.0",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50",
+     "G",
+     "1"
+    ]
+   ]
   },
   "DDAS_ARRNDTRIOS": {
    "columnas": [
@@ -117,7 +280,38 @@
     "DAR_CLSE_PLZA",
     "DAR_RAM_CDGO"
    ],
-   "filas": []
+   "filas": [
+    [
+     "11520574",
+     "2026-11-23 00:00:00",
+     "C",
+     "***",
+     "***",
+     "14013",
+     "00",
+     "12"
+    ],
+    [
+     "11520574",
+     "2026-11-23 00:00:00",
+     "C",
+     "***",
+     "***",
+     "14013",
+     "00",
+     "12"
+    ],
+    [
+     "11520574",
+     "2026-11-23 00:00:00",
+     "I",
+     "***",
+     "***",
+     "14013",
+     "00",
+     "12"
+    ]
+   ]
   },
   "DIRECCIONES": {
    "columnas": [
@@ -171,7 +365,20 @@
     "SNV_USRIO_CREACION",
     "SNV_FCHA_CREACION"
    ],
-   "filas": []
+   "filas": [
+    [
+     "2026-12-22 00:00:00",
+     "14013",
+     "11520574",
+     "2026-11-23 00:00:00",
+     "2026101491",
+     "12",
+     "01",
+     "R",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50"
+    ]
+   ]
   },
   "LQDCNES": {
    "columnas": [
@@ -340,7 +547,32 @@
    "filas": []
   },
   "INTRFAZ_CNTBLE": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "INC_CMPNIA",
+    "INC_AGNCIA",
+    "INC_ASNTO",
+    "INC_FCHA_CNTBLE",
+    "INC_CNTA_CNTBLE",
+    "INC_DCMNTO",
+    "INC_RMO",
+    "INC_BNFCRIO",
+    "INC_CMPRBNTE",
+    "INC_CNSCTVO",
+    "INC_INFLCION",
+    "INC_BNCOS",
+    "INC_AGRPCION",
+    "INC_DBTO",
+    "INC_CRDTO",
+    "INC_ORGEN",
+    "INC_NIT_BNFCRIO",
+    "INC_ACTVDAD_BNFCRIO",
+    "INC_PRDCTOR",
+    "INC_FCHA_MVMNTO",
+    "INC_FCHA_MDFCCION",
+    "INC_NMRO_CPON",
+    "INC_TPO_BNFCRIO"
+   ],
+   "filas": []
   },
   "NMRCION_SNSTROS": {
    "columnas": [
@@ -351,7 +583,7 @@
    ],
    "filas": [
     [
-     "2026101489",
+     "2026101508",
      "12",
      "52969591",
      "2026-10-07 12:15:25"
@@ -471,7 +703,24 @@
    "filas": []
   },
   "HSTRCO_VLRES_SNSTROS": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "HVS_CNCPTO_VLOR",
+    "HVS_NMRO_SNSTRO",
+    "HVS_CDGO_AMPRO",
+    "HVS_RAM_CDGO",
+    "HVS_LQDCION",
+    "HVS_VLOR_AVSDO",
+    "HVS_VLOR_CNSTTDO",
+    "HVS_FCHA_RPRTE",
+    "HVS_ESTDO",
+    "HVS_USRIO",
+    "HVS_FCHA_MDFCCION",
+    "HVS_PRDOS",
+    "HVS_USRIO_HSTRCO",
+    "HVS_FCHA_HSTRCO",
+    "HVS_OPRCION"
+   ],
+   "filas": []
   },
   "DDAS_PLZAS": {
    "columnas": [
@@ -496,16 +745,120 @@
    "filas": []
   },
   "MIG_AVSOS_SNSTROS": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "SECUENCIA",
+    "SNA_NMRO_SNSTRO",
+    "SNA_RAM_CDGO",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "filas": [
+    [
+     "445581427",
+     "2026101491",
+     "12",
+     "",
+     "2026-12-03 10:56:50",
+     ""
+    ]
+   ]
   },
   "MIG_AMPROS_SNSTROS": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "SECUENCIA",
+    "AMS_NMRO_SNSTRO",
+    "AMS_CDGO_AMPRO",
+    "AMS_RAM_CDGO",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "filas": [
+    [
+     "445581428",
+     "2026101491",
+     "01",
+     "12",
+     "",
+     "2026-12-03 10:56:50",
+     ""
+    ]
+   ]
   },
   "MIG_VLRES_SNSTROS": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "SECUENCIA",
+    "VSN_CNCPTO_VLOR",
+    "VSN_NMRO_SNSTRO",
+    "VSN_CDGO_AMPRO",
+    "VSN_RAM_CDGO",
+    "VSN_LQDCION",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "filas": [
+    [
+     "445581429",
+     "RE01",
+     "2026101491",
+     "01",
+     "12",
+     "02",
+     "",
+     "2026-12-03 10:56:50",
+     ""
+    ],
+    [
+     "445581430",
+     "RE02",
+     "2026101491",
+     "01",
+     "12",
+     "02",
+     "",
+     "2026-12-03 10:56:50",
+     ""
+    ]
+   ]
   },
   "MIG_VLRES_DDAS": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "SECUENCIA",
+    "VLD_NMRO_SLCTUD",
+    "VLD_RAM_CDGO",
+    "VLD_CNCPTO_VLOR",
+    "VLD_NMRO_SNSTRO",
+    "VLD_CDGO_AMPRO",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "filas": [
+    [
+     "445581432",
+     "11520574",
+     "12",
+     "RE01",
+     "2026101491",
+     "01",
+     "",
+     "2026-12-03 10:56:50",
+     ""
+    ],
+    [
+     "445581433",
+     "11520574",
+     "12",
+     "RE02",
+     "2026101491",
+     "01",
+     "",
+     "2026-12-03 10:56:50",
+     ""
+    ]
+   ]
   },
   "MIG_DDAS_ARRNDTRIOS": {
    "columnas": [
@@ -1666,7 +2019,19 @@
    "filas": []
   },
   "SSPNSNES_SNSTROS": {
-   "omitida": "falta el numero de siniestro"
+   "columnas": [
+    "SSN_NMRO_SNSTRO",
+    "SSN_RAM_CDGO",
+    "SSN_CDGO_AMPRO",
+    "SSN_CDGO_SSPNSION",
+    "SSN_FCHA_SSPNSION",
+    "SSN_TXTO",
+    "SSN_USRIO",
+    "SSN_FCHA_ACTLZCION",
+    "SSN_FCHA_LVNTE_SSPNSION",
+    "SSN_CDGO_MDLO"
+   ],
+   "filas": []
   },
   "CO532_AUD_DIST": {
    "columnas": [
@@ -1743,7 +2108,56 @@
     "FECHA_DESOCUPACION",
     "ULTIMA_MORA"
    ],
-   "filas": []
+   "filas": [
+    [
+     "1717323",
+     "01",
+     "1",
+     "2",
+     "12",
+     "3",
+     "11520574",
+     "2026101491",
+     "***",
+     "***",
+     "2026-11-23 00:00:00",
+     "2025-03-19 00:00:00",
+     "2026-11-23 00:00:00",
+     "12",
+     "1",
+     "100.0",
+     "2300000",
+     "0",
+     "0",
+     "544000",
+     "0",
+     "0",
+     "1",
+     "100.0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50",
+     "",
+     "",
+     "0814",
+     "40",
+     "14013",
+     "01",
+     "00",
+     "0",
+     "***",
+     "***",
+     "8729877",
+     "B",
+     "AMPARO BASICO",
+     "",
+     "",
+     "S"
+    ]
+   ]
   },
   "DEUDORES": {
    "columnas": [
@@ -1757,7 +2171,41 @@
     "USUARIO_MODIFICACION",
     "FECHA_MODIFICACION"
    ],
-   "filas": []
+   "filas": [
+    [
+     "1",
+     "1717323",
+     "14",
+     "***",
+     "***",
+     "C_COMUNES",
+     "2026-12-03 10:56:50",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "1717323",
+     "15",
+     "***",
+     "***",
+     "C_COMUNES",
+     "2026-12-03 10:56:50",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "1717323",
+     "15",
+     "***",
+     "***",
+     "C_COMUNES",
+     "2026-12-03 10:56:50",
+     "",
+     ""
+    ]
+   ]
   },
   "OBLIGACIONES_ALISTAMIENTO": {
    "columnas": [
@@ -1768,7 +2216,16 @@
     "USUARIO_MODIFICACION",
     "FECHA_MODIFICACION"
    ],
-   "filas": []
+   "filas": [
+    [
+     "1352360",
+     "1717323",
+     "QA_EXITO_CTRL",
+     "2026-12-03 10:56:50",
+     "",
+     ""
+    ]
+   ]
   },
   "CARPETA_UBICACION": {
    "columnas": [
@@ -1794,7 +2251,31 @@
     "EN_ARCHIVO",
     "CAUSAL_TERMINADO_PAGO"
    ],
-   "filas": []
+   "filas": [
+    [
+     "1412792",
+     "1352360",
+     "1",
+     "11520574",
+     "D",
+     "***",
+     "***",
+     "2026-12-03 10:56:50",
+     "QA_EXITO_CTRL",
+     "",
+     "",
+     "P",
+     "2026-12-03 10:58:11",
+     "ADMSISA",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "N",
+     ""
+    ]
+   ]
   },
   "MIG_MOVIMIENTOS_CRM (resumen desde t0, incluye otros usuarios del ambiente)": {
    "columnas": [
@@ -1803,20 +2284,7 @@
     "ESTADO",
     "N"
    ],
-   "filas": [
-    [
-     "PLZAS",
-     "U",
-     "I",
-     "4"
-    ],
-    [
-     "PLZAS",
-     "U",
-     "P",
-     "88852"
-    ]
-   ]
+   "filas": []
   }
  }
 }

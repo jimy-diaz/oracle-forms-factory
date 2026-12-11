@@ -79,6 +79,14 @@ Prueba las reglas de un paquete de la fábrica por su API pública, con datos re
 - En las pólizas individuales cuya póliza SIMON no está en `POLIZAS_SIMON`, `FUN_VALIDA_PAGO_PLZA` falla en dev (2001) y RN-017 y RN-029 quedan detrás. **Corrección del 2026-12-10:** con las 843 pólizas individuales que sí están en `POLIZAS_SIMON`, RN-017 (1006), RN-028-B (1009) y RN-029-B (1011) se prueban por la API (ver `factory-barrido-casos`).
 - Un rechazo del registro con los valores en cero (RN-032) corta antes que las fechas. Agregar valores para llegar a RN-022 habría dejado que el registro escribiera, por culpa del defecto de la mora.
 
+## Lecciones de los avisos y hallazgos del registro (2026-12-11)
+
+- **Las advertencias del registro solo salen con código 0.** `PRC_REGISTRAR_SINIESTRO` copia `ADVERTENCIAS` a la salida solo cuando termina bien. Un caso del escenario con barrera ZZ no puede esperar un aviso del registro: saldrá FALLA con 1022. Verifica el aviso con `trazar_caso.py` (línea `*** ADVERTENCIA`) o con un ensayo de éxito. Detalle en `factory-barrido-casos` y `factory-exito-controlado`.
+- **Un caso retirado del escenario no deja rastro.** Si armas un caso para ver una traza, retíralo con `agregar_casos_escenario.py --quitar ID` o borrándolo antes de ejecutar la suite; si no, sale en FALLA en `pruebas_ejecutadas.json` aunque no sea un defecto. Tras retirar un caso, vuelve a ejecutar `ejecutar_pruebas` para regenerar los resultados.
+- **`ejecutar_pruebas` tarda 1 a 2 minutos con 89 casos.** Redirige la salida a un archivo (`> run.log 2>&1`) y léelo al final; la tubería con `Out-String` o `Select -Last` a veces devuelve vacío. Compara la hora de `pruebas_ejecutadas.json` con la actual para saber si corrió.
+- **Hallazgos como casos.** Los casos de defecto (`TC-HALLAZGO-Dn`) se dejan en FALLA a propósito y no cuentan como reglas con prueba. La suite de `PKG_RGSTRO_SNSTROS` queda en 89 casos: 86 OK y 3 hallazgos (D-16, D-17 y D-18).
+- **Heredoc.** En PowerShell no sirve `python - <<EOF`: la herramienta rechaza el comando. Usa `python -X utf8 -c "..."`, un archivo `.py` o la herramienta de edición.
+
 ## Al terminar, informa
 
 - Casos ejecutados y conteo de OK, FALLA y ERROR.
@@ -174,6 +182,20 @@ Orden que funcionó, sin llamar al agente y sin perder el paquete compilado:
 - `aprobar-diseno` puede volver a marcar los mismos falsos positivos de la verificación previa. Reaprueba con `--aceptar-hallazgos` y el mismo motivo de la aprobación anterior, más la DA nueva.
 - Escribe la DA **antes** de `--registrar` en la caché: el texto de la decisión entra en el hash. Si las dos van en paralelo, registra de nuevo.
 - Una corrección puede dejar sin datos a un caso: `TC-RN-236-1` dependía de D-7 para exigir dirección. Cambia el dato (solicitud de la rama correcta), no el esperado.
+
+**Corrección sobre un paquete con traza (DA-36, 2026-12-11)**
+- Si el `.pkb` de `output/` tiene la traza `PRC_TRZ` (`tools/instrumentar_traza.py`), las partes no la tienen y un reemplazo exacto puede no coincidir. Orden que funcionó:
+  1. Respaldo del `.pkb` con traza en `respaldos_bd/<fecha>_antes_<DA>/`.
+  2. Copia a `output/` el `.pkb` sin traza del último `output/respaldo_manual_*` y comprueba que su SHA-256 sea igual al `pkb_sha256` de `generado.json`.
+  3. Reemplazos sobre partes, `.pkb` sin traza y `design.json`.
+  4. DA, caché, Gate 2 y `generate --sobrescribir-manual`, con el hash igual al del `.pkb` editado.
+  5. `instrumentar_traza.py --aplicar`.
+  6. `comparar_fuente_bd.py` contra el respaldo con traza, para confirmar que la base es el respaldo y ver solo tus líneas.
+  7. Compilar con `--reemplazar`.
+- **`verify` con traza da 3 hallazgos más** (`PRC_TRZ` fuera del diseño, `DBMS_OUTPUT` y su `WHEN OTHERS THEN NULL`). Para comparar con la línea base, corre `verify` con el `.pkb` sin traza, toma `baseline.py snapshot` si el diseño cambió y vuelve a dejar en `output/` el `.pkb` con traza, que es el compilado. Comprueba al final que disco y base coinciden.
+- **`design.json` es JSON compacto** (`"clave":"valor"` sin espacios): escribe los textos viejos de los reemplazos con ese formato.
+- **`aplicar_reemplazos.py --base`** recibe la ruta de la corrida (`runs/<corrida>`), no solo su nombre.
+- **En un diccionario literal de Python una clave repetida pisa a la anterior:** al actualizar motivos en `clasificar_no_ejecutables.py`, quita la entrada vieja.
 
 **Lecciones del paso 6 al 8**
 

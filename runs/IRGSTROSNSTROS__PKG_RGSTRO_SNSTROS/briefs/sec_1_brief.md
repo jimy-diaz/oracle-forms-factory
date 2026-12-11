@@ -190,6 +190,12 @@ a mano en `output/PKG_RGSTRO_SNSTROS.pkb`; el proximo `design` o `generate` debe
 - Antes: un `01` digitado (solicitud 969696963, nunca asegurada) rechazaba con 1305 RN-174-B porque liquidación exigía un periodo completo (1001).
 - La carga automática no cambia: sus conceptos 01 y 02 traen los periodos del riesgo.
 
+### DA-36: reglas evaluadas con los datos ya cargados en la modificación y en los conceptos (D-16, D-18 y D-20)
+- Aprobado por `jidiaz` el 2026-12-11 ("apruebo las correcciones D16-D20 con el usuario jidiaz"; `PROPUESTA_correcciones_pruebas_2026-12-11.md`). D-17 y D-19 tienen dos opciones abiertas y quedan para una decisión aparte.
+- **D-16 (RN-146):** en `PRC_ORQ_VALIDAR_MODIFICACION`, después de `PRC_CARGAR_AVISO_EXISTENTE`, se rechaza con 1017 si la fecha de aviso del aviso registrado es distinta de la recibida. Antes la comprobación corría en la coherencia de fechas de la cabecera, cuando el aviso aún no estaba cargado, y nunca se cumplía. En el alta no aplica (el aviso es nuevo).
+- **D-18 (RN-NEW-33 y RN-NEW-34):** `PRC_ORQ_VALIDAR_CONCEPTOS` llama a `PRC_VERIFICAR_MISMA_MORA` por cada concepto, después de validar el concepto en el producto, en el alta o con cambio de mora. Antes solo se llamaba en las fechas del alta, sin conceptos cargados, y salía sin evaluar. El aviso 5007 se agrega una sola vez aunque haya varios conceptos. La llamada de las fechas del alta se conserva (reinicia `SNSTRO_DOBLE` antes de las comprobaciones de doble reporte).
+- **D-20 (RN-NEW-94):** en `PRC_ORQ_VALIDAR_MODIFICACION`, con el aviso cargado, `P_CTX.AMS_CDGO_AMPRO := NVL(P_ENTRADA.P_CDGO_AMPRO, C_AMPARO_BASICO)`. Antes quedaba nulo en la modificación sin cambio de mora y el `UPDATE` de `PRC_ACTUALIZAR_CONCEPTO_VALOR` no encontraba el concepto (1022). Se limita a la modificación: anular, borrar concepto y amparo adicional no cambian.
+
 ## Convenciones del equipo
 
 # Convenciones de paquetes PL/SQL por funcionalidades (estándar del equipo)
@@ -432,7 +438,7 @@ Declara en T_CONTEXTO todos los campos que estos procedimientos necesitan leer o
 - [sección 3] PRC_VALIDAR_RANGO_FECHA_MORA: Mora no anterior a 180 dias, no posterior al aviso y no anterior al ingreso al seguro (FUN_FCHA_INGRSO, amparo 01).
 - [sección 3] PRC_VALIDAR_MORA_UNICA: Sin aviso previo con solicitud y mora; mora posterior a la del ultimo siniestro con amparo 01.
 - [sección 3] PRC_VALIDAR_PAGO_ANTERIOR: PR_VALIDA_PAGO_ANTERIOR: la mora no cae en un rango ya liquidado en estado 03 (cuenta la ultima coincidencia).
-- [sección 3] PRC_VERIFICAR_MISMA_MORA: VERIFICAR_SIN_ANTERIOR: reinicia SNSTRO_DOBLE, advierte misma mora y rechaza recuperacion en cero.
+- [sección 3] PRC_VERIFICAR_MISMA_MORA: VERIFICAR_SIN_ANTERIOR: reinicia SNSTRO_DOBLE, advierte misma mora (una sola vez) y rechaza recuperacion en cero. Se llama tambien por cada concepto en PRC_ORQ_VALIDAR_CONCEPTOS (DA-36, D-18).
 - [sección 3] PRC_VERIFICAR_DOBLE_REPORTE_MES_ANTERIOR: Marca SNSTRO_DOBLE si el aviso del mes anterior tiene mas de 1 periodo en el amparo 01 tipo S.
 - [sección 3] PRC_VERIFICAR_DOBLE_REPORTE_LIQUIDADO: Marca SNSTRO_DOBLE si hay liquidacion 03 de otra mora, concepto S, origen distinto de N y E, que cubre la mora.
 - [sección 3] PRC_RECHAZAR_DOBLE_REPORTE: Si SNSTRO_DOBLE = S rechaza antes de escribir deuda, aviso, amparos o valores.
@@ -537,8 +543,8 @@ Declara en T_CONTEXTO todos los campos que estos procedimientos necesitan leer o
 - [sección 6] PRC_ORQ_CARGAR_CONCEPTOS_ALTA: Decide carga automatica (amparo basico sin conceptos, no adicional) o manual (RN-NEW-88); alta ejecuta una sola vez la carga de riesgos; en la automatica: vigente, retiro solo si hay riesgo de recibos a la mora, y si no hay ninguno el estudio sin conceptos ni fecha de retiro (BUSCA_ESTUDIO, DA-31, D-11); cambio de mora usa la recarga; aplica recorte y vigencia SIMON. Con conceptos digitados fija y valida el amparo (PRC_VALIDAR_AMPARO_ENTRADA, DA-34, D-14).
 - [sección 6] PRC_ORQ_VALIDAR_CABECERA_ALTA: Alta: cabecera, poliza, causa, direccion y desocupacion, sin escribir.
 - [sección 6] PRC_ORQ_VALIDAR_FECHAS_ALTA: Alta: fechas y VERIFICAR_SIN_ANTERIOR (doble reporte) antes de escribir.
-- [sección 6] PRC_ORQ_VALIDAR_CONCEPTOS: Valida y calcula cada concepto del amparo, la edicion directa de registrados, el desfase y los acumulados; despues rechaza el alta con avisado y constituido en cero (RN-032).
-- [sección 6] PRC_ORQ_VALIDAR_MODIFICACION: Modificacion: carga el aviso, impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.
+- [sección 6] PRC_ORQ_VALIDAR_CONCEPTOS: Valida y calcula cada concepto del amparo, la edicion directa de registrados, el desfase y los acumulados; en el alta o con cambio de mora verifica misma mora y recuperacion en cero por concepto (DA-36); despues rechaza el alta con avisado y constituido en cero (RN-032).
+- [sección 6] PRC_ORQ_VALIDAR_MODIFICACION: Modificacion: carga el aviso, con el aviso cargado rechaza la fecha de aviso distinta (RN-146, DA-36) y fija el amparo de los conceptos (entrada o basico, DA-36), impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.
 - [sección 6] PRC_ORQ_VALIDAR_AMPARO_ADICIONAL: Amparo adicional 04 o 05: requisitos del aviso y la deuda, validacion del amparo y de sus conceptos manuales; no toca mora ni deuda.
 - [sección 6] PRC_ORQ_PERSISTIR_CABECERA_ALTA: Alta: arrendatarios, consecutivo, deuda, aviso, amparo y, si hay desfase activado, recuperacion tras el amparo.
 - [sección 6] PRC_ORQ_PERSISTIR_CONCEPTOS: Por concepto: inserta o actualiza, aumentos, recuperacion mensual y liquidacion 01 y 02; registra el siniestro nuevo.

@@ -2,7 +2,7 @@
 
 Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las operaciones que escriben se llaman con `P_CONFIRMAR => FALSE`. No se edita a mano.
 
-- Casos: 88. OK: 86. FALLA: 2. ERROR: 0.
+- Casos: 91. OK: 90. FALLA: 1. ERROR: 0.
 - Filas del usuario de prueba antes: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0}; después: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0}.
 
 | Caso | Regla | Operación | Esperado | Obtenido | Advertencias | Resultado | Mensaje |
@@ -93,8 +93,11 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-RN-031-1 | RN-031 | PRC_REGISTRAR_SINIESTRO | 1101 | 1101 |  | OK | El siniestro esta siendo doblemente reportado |
 | TC-RN-NEW-35-1 | RN-NEW-35 | PRC_REGISTRAR_SINIESTRO | 1101 | 1101 |  | OK | El siniestro esta siendo doblemente reportado |
 | TC-RN-024-1 | RN-024 | PRC_CONSULTAR_SOLICITUD | 1014 | 1014 |  | OK | La Fecha de Mora no Puede ser menor a la fecha de Ingreso al seguro |
-| TC-HALLAZGO-D16 | RN-146 | PRC_REGISTRAR_SINIESTRO | 1017 | 1022 |  | FALLA | El Concepto No Existe |
+| TC-HALLAZGO-D16 | RN-146 | PRC_REGISTRAR_SINIESTRO | 1017 | 1017 |  | OK | La fecha de aviso siniestro es diferente a la fecha de aviso |
 | TC-HALLAZGO-D17 | RN-NEW-52 | PRC_REGISTRAR_SINIESTRO | 1039 | 1022 |  | FALLA | El Concepto No Existe |
+| TC-HALLAZGO-D18 | RN-NEW-34 | PRC_REGISTRAR_SINIESTRO | 1026 | 1026 |  | OK | No puede ingresar la recuperacion en cero |
+| TC-RN-146-1 | RN-146 | PRC_REGISTRAR_SINIESTRO | 1017 | 1017 |  | OK | La fecha de aviso siniestro es diferente a la fecha de aviso |
+| TC-RN-NEW-34-1 | RN-NEW-34 | PRC_REGISTRAR_SINIESTRO | 1026 | 1026 |  | OK | No puede ingresar la recuperacion en cero |
 
 ## Comprobaciones de la salida
 

@@ -12,12 +12,12 @@
   },
   "PACKAGE BODY": {
    "estado": "VALID",
-   "ddl": "2026-12-03 15:19:07"
+   "ddl": "2026-12-09 09:18:27"
   }
  },
  "respaldo": [
-  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261209T141825Z\\PKG_RGSTRO_SNSTROS.pks",
-  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261209T141825Z\\PKG_RGSTRO_SNSTROS.pkb"
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261211T164031Z\\PKG_RGSTRO_SNSTROS.pks",
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261211T164031Z\\PKG_RGSTRO_SNSTROS.pkb"
  ],
  "ejecutado_especificacion": "PKG_RGSTRO_SNSTROS.pks",
  "ejecutado_cuerpo": "PKG_RGSTRO_SNSTROS.pkb",
@@ -29,9 +29,9 @@
   },
   "PACKAGE BODY": {
    "estado": "VALID",
-   "ddl": "2026-12-09 09:18:27"
+   "ddl": "2026-12-11 11:40:33"
   }
  },
  "compila": true,
- "fecha": "2026-12-09T14:18:30+00:00"
+ "fecha": "2026-12-11T16:40:35+00:00"
 }

@@ -995,6 +995,7 @@ IF :ANT_FCHA_MRA != :DVA_FCHA_MRA THEN MOSTRAR_MENSAJE('VA A ACTUALIZAR LA FECHA
 **Tablas:** `AVSOS_SNSTROS`, `VLRES_PRDCTO`
 **Se implementa en:** `PRC_VERIFICAR_MISMA_MORA`
 **Preguntas abiertas:** D-02: RN-021 y otros mensajes que la forma mostraba con E y FALSE (no bloqueaban): RN-021, RN-NE
+**Decisiones del aprobador:** DA-36: reglas evaluadas con los datos ya cargados en la modificación y en los conceptos (D-16, D-18 y D-20)
 
 ### RN-NEW-34 · Un concepto de recuperación no puede ingresarse con valor avisado en cero
 
@@ -1012,6 +1013,7 @@ IF :VSN_CNCPTO_VLOR IS NOT NULL AND NVL(EXISTE_RECUP,0) > 0 AND NVL(:DRV_VLOR_AV
 **Origen en la forma:** VERIFICAR_SIN_ANTERIOR · `fmt:L13622-L13765`
 **Tablas:** `VLRES_PRDCTO`
 **Se implementa en:** `PRC_VERIFICAR_MISMA_MORA`
+**Decisiones del aprobador:** DA-36: reglas evaluadas con los datos ya cargados en la modificación y en los conceptos (D-16, D-18 y D-20)
 
 ### RN-NEW-35 · Se marca doble reporte si el mes anterior tiene aviso vigente con más de un período
 
@@ -4364,6 +4366,7 @@ UPDATE VLRES_SNSTROS SET VSN_PRDOS, VSN_VLOR_AVSDO, VSN_VLOR_CNSTTDO, VSN_FCHA_M
 **Origen en la forma:** Commit implicito del bloque VSN · `doc:L4938`
 **Tablas:** `VLRES_SNSTROS`
 **Se implementa en:** `PRC_ACTUALIZAR_CONCEPTO_VALOR`
+**Decisiones del aprobador:** DA-36: reglas evaluadas con los datos ya cargados en la modificación y en los conceptos (D-16, D-18 y D-20)
 
 ### RN-NEW-95 · Al guardar, se borra la fila del concepto eliminado del siniestro
 
@@ -4755,7 +4758,8 @@ IF :SNA.SNA_FCHA_AVSO != :DVA.DRV_FCHA_AVISO
 **Mensaje al usuario:** La fecha de aviso siniestro es diferente a la fecha de aviso
 **Origen en la forma:** KEY-COMMIT · `fmt:L260-L262`
 **Tablas:** `AVSOS_SNSTROS`
-**Se implementa en:** `PRC_VALIDAR_COHERENCIA_FECHAS`
+**Se implementa en:** `PRC_VALIDAR_COHERENCIA_FECHAS`, `PRC_ORQ_VALIDAR_MODIFICACION`
+**Decisiones del aprobador:** DA-36: reglas evaluadas con los datos ya cargados en la modificación y en los conceptos (D-16, D-18 y D-20)
 
 ### RN-147 · En póliza individual la liquidación debe iniciar en la fecha de mora si hay conceptos de cuenta
 

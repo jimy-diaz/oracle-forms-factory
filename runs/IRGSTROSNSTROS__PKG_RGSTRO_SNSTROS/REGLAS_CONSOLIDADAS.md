@@ -4,7 +4,7 @@
 **Alcance:** F2, F3, F4, F5, F6, F8, F9, F10, F11, F12, F15, F16, F17  
 **Reglas:** 417 (307 aplican, 110 descartadas)  
 **Catálogo:** aprobado por jidiaz el 2026-11-18 (vigente)  
-**Generado por la fábrica de reglas:** 2026-12-03
+**Generado por la fábrica de reglas:** 2026-12-11
 
 > Resumen de las reglas extraídas del código y la documentación de la forma, con un título corto por regla (la primera frase de su descripción; se puede reemplazar en `reglas_titulos.json`). Cada RN enlaza a su ficha en [DETALLE_REGLAS.md](DETALLE_REGLAS.md), con la descripción completa, la condición, el origen en la forma y lo que la conecta con el diseño, las preguntas abiertas y las decisiones del aprobador.
 
@@ -837,3 +837,4 @@
 - DA-33: un concepto digitado en el alta llega a los totales del aviso (D-13)
 - DA-34: el alta con conceptos digitados fija y valida el amparo (D-14)
 - DA-35: un canon o cuota digitados sin periodos se registran sin liquidación (D-15)
+- DA-36: reglas evaluadas con los datos ya cargados en la modificación y en los conceptos (D-16, D-18 y D-20)

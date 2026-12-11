@@ -2,6 +2,29 @@
 
 Corte: 2026-12-11, tras el primer lote del grupo C (cortes anteriores: 2026-12-10 y la mañana del 2026-12-11). Este archivo es la lista de trabajo para continuar. El estado general de la corrida está en `ESTADO.md`; el método, en las skills `factory-barrido-casos`, `factory-rule-tests` y `factory-guia-qa`.
 
+## Actualización del 2026-12-11, 12:00 (DA-36 y semillas)
+
+- **DA-36 aplicada** (D-16, D-18 y D-20, aprobadas por `jidiaz`): cuerpo recompilado VALID a las 11:40:33. Suite: 91 casos, 90 OK y 1 FALLA (`TC-HALLAZGO-D17`). `TC-RN-146-1` y `TC-RN-NEW-34-1` entraron al escenario. Vigilancia en 0; `verify` sin traza con los 5 hallazgos de la línea base.
+- **Pendiente de decisión:** D-17 y D-19 (dos opciones cada uno) y **D-21** nuevo (cambio de un canon digitado sin periodos, 1305), todo en `PROPUESTA_correcciones_pruebas_2026-12-11.md`.
+- **Guía:** 332 casos, **129 con datos reales** (90 de la suite, 33 con COMMIT y 6 con ensayo), 1 en falla y 202 en plantilla. Reglas con prueba: 107 de 307. Por operación: consultar 49 de 143, registrar 98 de 277, anular 13 de 42, borrar 7 de 27.
+- **Semillas listas para ejecutar** (`EXITO_CONTROLADO/BORRADOR_semillas_datos_prueba_2026-12-11.sql`): 1, deuda 01 sin aviso para RN-013; 2, límite de cobertura de 12 meses para RN-160 y RN-162 (aviso 5016). Antes, la limpieza de la **sección 12** del borrador de limpieza (7 filas autónomas, reemplaza a la 11).
+- Verificados por ensayo, sin semilla: RN-092-A y RN-171 (RM01 como concepto base), RN-161 (sin límite no se objeta), RN-NEW-94 (modificación de RE01) y RN-NEW-20.
+
+## Actualización del 2026-12-11, 11:30 (comportamientos del registro)
+
+Guía: **332 casos, 120 con datos reales (86 de la suite, 33 con COMMIT en DEV y 1 con ensayo), 3 hallazgos y 209 en plantilla.** Reglas con una prueba ejecutada: 100 de 307. Por operación: consultar 49 de 143, registrar 91 de 277, anular 13 de 42, borrar concepto 7 de 27.
+- De los 63 comportamientos del registro, 26 quedaron verificados con las filas de los COMMIT y TC-RN-078-A-1 (antes "sin dato") con un ensayo. Detalle: `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/COBERTURA_COMPORTAMIENTOS_2026-12-11.md`.
+- **Hallazgo:** los 16 casos de desfase, reserva, límite y aumento exigen valor asegurado vigente. En solicitudes retiradas no existe (RN-078-A rechaza con 1037) y la rama de riesgo vigente rechaza con 1022 por **D-8**: resolver D-8 con negocio desbloquea esos 16.
+- Los 209 en plantilla: 77 falla de base, 64 cálculo, 44 sin dato (16 por D-8), 9 bloqueados por defecto (D-18, D-19, D-20), 7 inalcanzables o no observables, 4 avisos solo visibles en un registro exitoso y 4 rutina vacía.
+- **Usuario para RN-067:** script listo en `BORRADOR_usuario_prueba_IDSCPCION.sql` (usuario `QA_DESOCUPACION`, rol 78). Es el único caso "sin dato" que depende de un usuario.
+- **Limpieza antes del próximo alta real:** 2 filas autónomas de los ensayos de reserva (siniestro 2026101509), sección 11 del borrador de limpieza.
+
+## Actualización del 2026-12-11, tarde (guía regenerada)
+
+Guía: **332 casos, 93 con datos reales (86 de la suite y 7 con COMMIT en DEV, en `evidencias_exito.json`), 3 hallazgos en FALLA a propósito (D-16, D-17, D-18) y 236 en plantilla.** Reglas con una prueba ejecutada: 73 de 307. Por operación: consultar 49 de 143, registrar 69 de 277, anular 8 de 42 y borrar concepto 7 de 27.
+Los 236 en plantilla, por motivo: 77 falla de base, 64 cálculo (falta resultado de negocio), 63 éxito con escritura, 22 sin dato en DEV, 4 avisos que solo se ven en un registro exitoso, 3 bloqueados por defecto (D-18 y D-19), 2 rutina vacía y 1 inalcanzable.
+RN-086 (5014) quedó confirmada con COMMIT: la respuesta del alta del 2026-12-11 trae 5019, 5001, 5014 y 5020. Publicar en Apps Script `guia_qa/appsscript/Index.html` y `Datos.html` (lo publicado tiene 331 casos y no muestra motivos ni evidencias).
+
 ## Dónde quedó
 
 | Medida | Valor |
@@ -37,7 +60,7 @@ Segunda sesión (2026-12-11): con barridos dirigidos salieron RN-030 y RN-029-A.
 
 | Caso | Código esperado | Qué falta |
 |---|---|---|
-| TC-RN-067-1 | 5017 | Un usuario de prueba con permiso de desocupación. Con `QA_EXITO_CTRL` y `UTPLSQL` sale 5018 antes. Lo tienen 368 usuarios y todos parecen de personas. Pedir al DBA que cree uno de prueba con un rol que tenga el submódulo `IDSCPCION` (por ejemplo el 9 o el 18). Luego: `python -X utf8 tools/barrer_consulta.py --extra --reanudar --usuario <USUARIO> --grupos desocupada` y armar el caso. |
+| TC-RN-067-1 | 5017 | Un usuario de prueba con permiso de desocupación. Investigado el 2026-12-11: `FUN_PERMISO_USUARIO` devuelve `N` solo si el usuario no tiene fila de permiso sobre `IDSCPCION` (por `ROLES_USRIOS`); con `N` sale 5018 y no se llega a 5017. `QA_EXITO_CTRL` y `UTPLSQL` no existen en `USRIOS`. Los usuarios con permiso son cédulas de personas. Los roles 78, 102, 43, 45, 49, 59, 6, 60, 69 y 72 tienen el permiso y 0 usuarios. Borrador para el DBA: `BORRADOR_usuario_prueba_IDSCPCION.sql` (usuario `QA_DESOCUPACION` con el rol 78). Luego: `python -X utf8 tools/barrer_consulta.py --extra --reanudar --usuario QA_DESOCUPACION --grupos desocupada` y armar el caso. |
 | TC-RN-NEW-22-1, TC-RN-NEW-06-1 | 1015 | Ninguna póliza de `PLZAS` carece de forma de giro. Sin dato posible en DEV, salvo que el DBA provea una póliza de prueba. |
 | TC-RN-028-A-1 | 1008 | Póliza provisoria: la marca viene de Tronador y no apareció en las ~770 individuales barridas. |
 | TC-RN-118-1 | 1003 | Casi inalcanzable: exige arrendatario hallado y, a la vez, sin póliza ni estudio con arrendatario. |
@@ -74,7 +97,15 @@ Lo que se aprendió y cambia el plan:
 | TC-RN-NEW-34-1 | `PRC_VERIFICAR_MISMA_MORA` corre antes de cargar los conceptos: posible defecto, sin confirmar con traza |
 | Notificaciones del registro (5007, 5008, 5010, 5014, 5015, 5016, 5020) | Sin intentar: la mayoría se emiten después de validar los conceptos, así que la barrera ZZ corta antes. Revisar una por una con `tools/trazar_caso.py` |
 
-Siguiente paso posible: confirmar TC-RN-NEW-34-1 con la traza (si es defecto, D-18) y revisar las notificaciones que se emitan antes del ciclo de conceptos.
+TC-RN-NEW-34-1 quedó confirmado con la traza el 2026-12-11 como defecto D-18 (ver `PROPUESTA_correcciones_pruebas_2026-12-11.md`): `PRC_VERIFICAR_MISMA_MORA` sale antes de que se carguen los conceptos. `TC-HALLAZGO-D18` ya está en el escenario, en FALLA a propósito (suite: 89 casos, 86 OK y 3 hallazgos). También quedan bloqueados por D-18 `TC-RN-NEW-33-1` (5007) y `TC-RN-NEW-34-1`.
+
+Notificaciones del registro revisadas el 2026-12-11: 5010 (RN-NEW-03) es inalcanzable. Ensayos de éxito con ROLLBACK del 2026-12-11 (lote de avisos): 5014 (RN-086) confirmado en 3 de 3 altas retiradas y 5020 (RN-155-A) ya visto el 2026-12-03 y hoy; 5008 (RN-268) se emite pero el cambio de mora falla con ORA-02292 `SNA_DVA_FK` (candidato a D-19, ver la propuesta); 5015 y 5016 sin intentar. Cada ensayo dejó 1 fila autónoma en `CO532_AUD_DIST` (3 altas + 2 modificaciones rechazadas, ventana 09:28 a 09:36 del 2026-12-11) y las 2 rechazadas también 1 en `CO532_AUD_INTEGR_SINIESTRO_SAI`: van al borrador de limpieza del DBA. Al volver la VPN: consultar `SNA_DVA_FK` (diferible, regla de actualización), confirmar D-19 y contar las filas autónomas por `COD_AUD`.
+
+**Borrar concepto y anular con COMMIT (hecho y verificado 2026-12-11, 10:57):** O1 borró RE02 del siniestro 2026101491 (queda RE01) y O2 anuló el 2026101508 (aviso 06, deuda 04). Resultado en `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md`. Plan y colección en `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/PLAN_OPERACIONES_2026-12-11.md`. La modificación de valores queda fuera por el defecto D-20 (amparo nulo, 1022) y el cambio de mora por D-19.
+
+**COMMIT reales del 2026-12-11 (hecho):** 3 altas por Postman, siniestros 2026101506 (solicitud 5853004, canon en 3 periodos), 2026101507 (11647355) y 2026101508 (5063598), verificadas con Flashback y contra la línea base de las remotas. Resultado en `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md`. Pendiente: que la persona confirme que la respuesta de L1 trae el aviso 5014. Siguiente paso posible, sobre esos tres siniestros: modificación, borrado de concepto y anulación (grupo D), cada uno con ensayo ROLLBACK antes. D-19 confirmado en la base: `SNA_DVA_FK` es `NOT DEFERRABLE` y `NO ACTION` (el cambio de mora no puede terminar bien con el paquete actual).
+
+Los avisos 5008, 5014, 5015, 5016 y 5020 no se pueden comprobar con la barrera ZZ porque el registro solo devuelve advertencias cuando termina bien. El 5014 (RN-086) se verificó por traza. Estos casos pasan al frente D (éxito controlado) o requieren decidir si el rechazo devuelve las advertencias.
 
 ### D. Grupo D: éxitos de operaciones que escriben (65 casos)
 
@@ -82,7 +113,7 @@ No se ejecutan con `ejecutar_pruebas`. Van por el ensayo de éxito controlado (s
 
 ### E. Mejoras de la guía y de la herramienta
 
-- Mostrar en la guía el motivo de cada caso que no se puede ejecutar (estructural, rutina vacía, sin dato) en lugar de solo "Plantilla". Hoy ese dato solo está en las skills y en este archivo.
+- ~~Mostrar en la guía el motivo de cada caso que no se puede ejecutar.~~ Hecho el 2026-12-11: `tools/clasificar_no_ejecutables.py` escribe `motivos_no_ejecutables.json` (243 casos: 77 falla de base, 68 éxito con escritura, 64 cálculo, 32 sin dato, 2 rutina vacía) y la guía lo muestra en la ficha. Hay que volver a publicar `Index.html` y `Datos.html` (paso 1).
 - Guardar el resultado de cada ejecución (OK, falla, bloqueado) en una hoja de Google desde Apps Script. Se descartó por ahora; ver `factory-guia-qa`.
 - Leer `GUIA_QA.json` desde Drive para actualizar sin pegar `Datos.html` ni publicar versión.
 - Revisar con capturas lo que no se vio: ficha de una regla y ficha de procedimiento después de los últimos ajustes, y la guía dentro de Apps Script (iframe, botón Copiar).

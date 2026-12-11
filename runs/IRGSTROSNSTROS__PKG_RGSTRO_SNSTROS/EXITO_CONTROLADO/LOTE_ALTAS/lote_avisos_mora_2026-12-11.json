@@ -1,0 +1,6 @@
+[
+ {"rama": "AV4. Modificacion con cambio de mora a 2026-10-02 (RN-268, aviso 5008)", "solicitud": 6341511, "sucursal": 2501, "perfil": "modificacion del siniestro 2026101484",
+  "parametros": {"p_nmro_snstro": 2026101484, "p_ram_cdgo": "12", "p_fcha_mra": "2026-10-02", "p_conceptos": "01|1|1200000|1200000|2026-10-02|2026-10-31"}, "esperado": null},
+ {"rama": "AV5. Modificacion con cambio de mora a 2026-09-30 (RN-268, aviso 5008)", "solicitud": 6341511, "sucursal": 2501, "perfil": "modificacion del siniestro 2026101484",
+  "parametros": {"p_nmro_snstro": 2026101484, "p_ram_cdgo": "12", "p_fcha_mra": "2026-09-30", "p_conceptos": "01|1|1200000|1200000|2026-09-30|2026-10-29"}, "esperado": null}
+]

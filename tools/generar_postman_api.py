@@ -499,6 +499,54 @@ def build_lote_commit_collection(lote: dict | None = None) -> dict:
             "auth": base["auth"], "event": base["event"], "variable": variables, "item": items}
 
 
+OPERATION_MESSAGES = {"PRC_BORRAR_CONCEPTO_API": "Concepto borrado", "PRC_ANULAR_SINIESTRO_API": "El siniestro ha sido anulado"}
+
+
+def operation_request(position: int, step: dict) -> dict:
+    """Request con COMMIT de borrar concepto o anular sobre un siniestro existente, con guarda de escritura y salto anti-repeticion.
+
+    Args:
+        position: numero de la request (O1, O2...).
+        step: dict con operacion, solicitud, siniestro, mora, perfil y parametros extra.
+    Returns:
+        Item de Postman.
+    """
+    operation = step["operacion"]
+    if operation not in OPERATION_MESSAGES:
+        raise SystemExit(f"Operacion no admitida en el lote de operaciones: {operation}")
+    name = f"O{position} | {operation.replace('PRC_', '').replace('_API', '')} {step['siniestro']} (ESCRIBE, confirma)"
+    variable = f"hecho{operation.split('_')[1].title()}{step['siniestro']}"
+    params = {"p_usuario": "{{usuarioExito}}", "p_nmro_slctud": step["solicitud"], "p_fcha_mra": step["mora"],
+              "p_nmro_snstro": step["siniestro"], "p_ram_cdgo": "12", **step.get("parametros", {}), "p_confirmar": "S"}
+    skip = [f"if (pm.collectionVariables.get('{variable}')) {{",
+            f"  console.warn('Se omite {name}: ya se confirmo. Vacie {variable} solo si la operacion no se confirmo.');",
+            "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }", "}"]
+    tests = ["expectCase(0, 'OK');", "var salida = readOut().out;",
+             f"pm.collectionVariables.set('{variable}', 'S');",
+             f"console.log('{name}: ' + salida.P_MENSAJE + ', hora ' + (readOut().fecha_inicio || ''));"]
+    guard = [line.replace("{name}", name) for line in SUCCESS_GUARD]
+    body = {"owner": "{{owner}}", "package": "{{packageName}}", "procedure": operation, "parameters": params, "useCache": False}
+    return {"name": name, "event": [{"listen": "prerequest", "script": {"type": "text/javascript", "exec": guard + skip}},
+                                    {"listen": "test", "script": {"type": "text/javascript", "exec": ["eval(pm.collectionVariables.get('helpers'));"] + tests}}],
+            "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "url": "{{baseUrl}}{{adapterPathV3}}",
+                        "body": {"mode": "raw", "raw": json.dumps(body, indent=2, ensure_ascii=False), "options": {"raw": {"language": "json"}}},
+                        "description": f"{step.get('perfil', '')} p_confirmar S (COMMIT). Resultado esperado: codigo 0, '{OPERATION_MESSAGES[operation]}'."}}
+
+
+def build_operations_commit_collection(lote: dict) -> dict:
+    """Coleccion con COMMIT de borrados de concepto y anulaciones sobre siniestros existentes (JSON de --operaciones-commit-json).
+
+    El JSON trae archivo, nombre, descripcion y operaciones (lista de {operacion, solicitud, siniestro, mora, perfil, parametros})."""
+    base = build_success_collection()
+    description = lote["descripcion"] + ("\n\n**Cada request hace COMMIT.** Se omiten salvo en DEV y con `habilitarEscritura = SI` en el environment, "
+                                         "y una operacion ya confirmada no se repite. Corre una por una y en orden.")
+    variables = [v for v in base["variable"] if v["key"] in ("helpers", "accessToken", "tokenExp", "tokenScope", "usuarioExito")]
+    variables += [{"key": f"hecho{s['operacion'].split('_')[1].title()}{s['siniestro']}", "value": ""} for s in lote["operaciones"]]
+    items = [operation_request(index, step) for index, step in enumerate(lote["operaciones"], 1)]
+    return {"info": {"name": f"{PACKAGE} - {lote['nombre']}", "description": description, "schema": base["info"]["schema"]},
+            "auth": base["auth"], "event": base["event"], "variable": variables, "item": items}
+
+
 def main() -> None:
     """Escribe la coleccion y los dos environments en la carpeta de salida."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -507,9 +555,17 @@ def main() -> None:
     parser.add_argument("--exito-controlado", action="store_true", help="Genera solo la coleccion aparte del caso de exito controlado (escribe)")
     parser.add_argument("--lote-commit", action="store_true", help="Genera la coleccion del lote de 5 altas con COMMIT (escribe)")
     parser.add_argument("--lote-commit-json", type=Path, help="Genera la coleccion de altas con COMMIT descrita en este JSON (escribe)")
+    parser.add_argument("--operaciones-commit-json", type=Path,
+                        help="Genera la coleccion de borrados de concepto y anulaciones con COMMIT descrita en este JSON (escribe)")
     args = parser.parse_args()
     out = Path(args.salida)
     out.mkdir(parents=True, exist_ok=True)
+    if args.operaciones_commit_json:
+        lote = json.loads(args.operaciones_commit_json.read_text(encoding="utf-8"))
+        target = out / f"{PACKAGE}.{lote['archivo']}.postman_collection.json"
+        target.write_text(json.dumps(build_operations_commit_collection(lote), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"-> {target}")
+        return
     if args.lote_commit or args.lote_commit_json:
         lote = json.loads(args.lote_commit_json.read_text(encoding="utf-8")) if args.lote_commit_json else None
         suffix = lote["archivo"] if lote else "lote_commit"

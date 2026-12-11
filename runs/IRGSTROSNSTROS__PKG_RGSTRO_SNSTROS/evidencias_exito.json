@@ -1,0 +1,239 @@
+{
+ "descripcion": "Casos del catalogo verificados fuera de ejecutar_pruebas: con operaciones reales (via commit, COMMIT en DEV por el adapter) o con un ensayo con ROLLBACK y traza (via ensayo). La guia QA los muestra como ejecutados con su etiqueta. Sin numeros de solicitud ni de siniestro: el detalle esta en los archivos citados.",
+ "casos": {
+  "TC-OP-PRC_REGISTRAR_SINIESTRO": {
+   "fecha": "2026-12-11",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md",
+   "evidencia": "3 altas con COMMIT en DEV el 2026-12-11 (solicitudes retiradas sin estudio, una con conceptos digitados y dos con carga automatica): codigo 0, 'Siniestro registrado', aviso, deuda, amparo, valores, arrendatarios, colas CRM y 4 tablas remotas escritas. Antes: lotes del 2026-12-03.",
+   "via": "commit"
+  },
+  "TC-OP-PRC_BORRAR_CONCEPTO": {
+   "fecha": "2026-12-11",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md",
+   "evidencia": "Borrado del concepto RE02 con COMMIT en DEV el 2026-12-11 sobre un siniestro de prueba con RE01 y RE02: codigo 0, 'Concepto borrado'; queda RE01, se recalculan los totales del aviso y queda historia del valor borrado.",
+   "via": "commit"
+  },
+  "TC-OP-PRC_ANULAR_SINIESTRO": {
+   "fecha": "2026-12-11",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md",
+   "evidencia": "Anulacion con COMMIT en DEV el 2026-12-11 de un siniestro de prueba creado el mismo dia: codigo 0, 'El siniestro ha sido anulado'; aviso en estado 06, deuda en 04, cambios de estado registrados y deuda remota actualizada.",
+   "via": "commit"
+  },
+  "TC-RN-NEW-49-1": {
+   "fecha": "2026-12-11",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md",
+   "evidencia": "La anulacion confirma de inmediato y responde 'El siniestro ha sido anulado' (COMMIT en DEV el 2026-12-11; la segunda verificacion encontro el aviso en estado 06).",
+   "via": "commit"
+  },
+  "TC-RN-NEW-95-1": {
+   "fecha": "2026-12-11",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md",
+   "evidencia": "El borrado del concepto elimina su fila de VLRES_SNSTROS (2 a 1 filas) y de VLRES_DDAS, con COMMIT en DEV el 2026-12-11.",
+   "via": "commit"
+  },
+  "TC-RN-086-1": {
+   "fecha": "2026-12-11",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md",
+   "evidencia": "Alta con COMMIT en DEV el 2026-12-11 de una solicitud retirada con el canon 01 en 3 periodos: la respuesta del adapter trae el aviso 5014 'No puede cambiar los periodos. El sistema ha detectado un retiro del seguro.' (confirmado por la persona). Tambien en 3 de 3 ensayos con ROLLBACK.",
+   "via": "commit"
+  },
+  "TC-RN-155-A-1": {
+   "fecha": "2026-12-11",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md",
+   "evidencia": "La misma respuesta del alta con COMMIT trae el aviso 5020 'INFORMACION ACTUALIZADA' (responsable de cobro copiado). Sale en toda alta retirada exitosa (ensayos del 2026-12-03 y 2026-12-11).",
+   "via": "commit"
+  },
+  "TC-RN-034-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): sin causa en la entrada, el aviso queda con causa '01'."
+  },
+  "TC-RN-035-A-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el aviso nuevo queda en estado de siniestro '01', estado de pago '00' y tipo de cobranza 'C'."
+  },
+  "TC-RN-035-B-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): valor pagado, gastos y salvamento o recobro del aviso en 0."
+  },
+  "TC-RN-NEW-41-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el aviso hereda la solicitud, la fecha de siniestro igual a la mora y la fecha de estado igual a la fecha de aviso."
+  },
+  "TC-RN-NEW-42-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el aviso hereda numero, clase y ramo de la poliza de la deuda."
+  },
+  "TC-RN-NEW-43-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el aviso queda con numero de certificado, el mismo que hereda el amparo."
+  },
+  "TC-RN-NEW-51-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): se inserta el aviso en AVSOS_SNSTROS con las columnas de captura y de PRE-INSERT."
+  },
+  "TC-RN-NEW-59-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): se inserta el amparo 01 en AMPROS_SNSTROS con clave, herencia, valores y estado."
+  },
+  "TC-RN-100-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el amparo hereda del aviso ramo, item, fecha de mora, siniestro y certificado."
+  },
+  "TC-RN-101-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): sin causa digitada, el amparo toma la causa del aviso ('01')."
+  },
+  "TC-RN-102-A-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el amparo nuevo queda con valor pagado 0 y estado '02'."
+  },
+  "TC-RN-102-B-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el amparo queda con el usuario de la operacion y fecha de modificacion."
+  },
+  "TC-RN-NEW-92-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): cada concepto queda con liquidacion '02', fecha de reporte igual a la fecha de aviso, estado '02' y el usuario de la operacion."
+  },
+  "TC-RN-NEW-93-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): se inserta cada concepto en VLRES_SNSTROS con periodos, valores avisado y constituido y las claves del amparo."
+  },
+  "TC-RN-085-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_RAMAS/RESULTADO_COMMIT_RAMAS.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "Alta con COMMIT del 2026-12-03 con el concepto RE01 digitado en 2 periodos de 1.000.000 mensual: el valor avisado del concepto queda en 2.000.000 (mensual por periodos)."
+  },
+  "TC-RN-NEW-37-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): se inserta la deuda con la solicitud y la mora, estado '01', desfase 0, reportado a cobranza 'N', el usuario de la operacion, fecha de modificacion y las demas fechas nulas."
+  },
+  "TC-RN-269-A-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): la deuda nueva queda con fecha de desocupacion y de ultimo pago nulas y reportado a cobranza 'N'."
+  },
+  "TC-RN-269-B-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): la deuda nueva queda con el usuario de la operacion y la fecha del sistema."
+  },
+  "TC-RN-158-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "Con p_confirmar N (ensayos) una segunda sesion no ve ninguna fila y el ROLLBACK restaura todo; con p_confirmar S (3 altas del 2026-12-11) todas las tablas quedan escritas: un unico COMMIT al final."
+  },
+  "TC-RN-NEW-97-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_COMMIT_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el valor de la deuda por concepto en VLRES_DDAS es el constituido para el concepto 01 (tipo S, constituido distinto de 0) y el avisado para RE01 (tipo R, constituido 0), amparo 01."
+  },
+  "TC-RN-048-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "La anulacion con COMMIT del 2026-12-11 la hizo un usuario de prueba sin ningun rol asignado: la operacion no exige permiso de usuario."
+  },
+  "TC-RN-042-C-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "Despues de la anulacion con COMMIT del 2026-12-11 la deuda sigue existiendo (estado 04): no se borra."
+  },
+  "TC-RN-038-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "Despues de la anulacion con COMMIT del 2026-12-11 el aviso con amparo no se borra: queda en estado 06 con su amparo."
+  },
+  "TC-RN-039-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "Despues de la anulacion con COMMIT del 2026-12-11 el amparo con concepto no se borra: amparo y concepto siguen existiendo."
+  },
+  "TC-RN-040-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "Despues de la anulacion con COMMIT del 2026-12-11 la deuda con aviso no se borra."
+  },
+  "TC-RN-NEW-60-1": {
+   "fecha": "2026-12-11",
+   "via": "commit",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/RESULTADO_OPERACIONES_2026-12-11.md y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "El borrado del concepto RE02 con COMMIT del 2026-12-11 actualiza el amparo (valores avisado y constituido) sin borrarlo."
+  },
+  "TC-RN-078-A-1": {
+   "fecha": "2026-12-11",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/traza_desfase_10427617.txt y COBERTURA_COMPORTAMIENTOS_2026-12-11.md",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-11: alta con desfase de 30 dias de una solicitud retirada sin valor asegurado vigente del amparo basico (0 filas en RSGOS_VGNTES_AVLOR): rechaza con 1037 RN-078-A, confirmado con la traza."
+  },
+  "TC-RN-092-A-1": {
+   "fecha": "2026-12-11",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/traza_rm01_10427617.txt",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-11: alta con la recuperacion mensual RM01 digitada (tipo R, concepto base del canon 01). La traza muestra que RM01 se encuentra como concepto base y el constituido se recalcula como avisado entre periodos; con RE01 (que no es base) el constituido no se toca."
+  },
+  "TC-RN-171-1": {
+   "fecha": "2026-12-11",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/traza_rm01_10427617.txt",
+   "evidencia": "Mismo ensayo: para un concepto de recuperacion nuevo, el constituido es el avisado dividido por los periodos solo si el concepto existe como concepto base (rama de PRE-INSERT)."
+  },
+  "TC-RN-161-1": {
+   "fecha": "2026-12-11",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/traza_limite_10427617_sin_semilla.txt",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-11 de una solicitud sin limite de cobertura: el calculo del vencimiento sale por la excepcion, queda nulo y el alta no se objeta (codigo 0, sin aviso 5016)."
+  },
+  "TC-RN-NEW-94-1": {
+   "fecha": "2026-12-11",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/ensayo_modificar_2026101507_DA36.json",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-11, despues de DA-36 (D-20): la modificacion del valor del concepto RE01 de un siniestro de prueba actualiza VLRES_SNSTROS (periodos y totales), el amparo, el aviso y la deuda, con historia del valor (codigo 0)."
+  },
+  "TC-RN-NEW-20-1": {
+   "fecha": "2026-12-11",
+   "via": "ensayo",
+   "archivo": "PRUEBAS_EJECUTADAS.md (TC-RN-NEW-34-1)",
+   "evidencia": "Despues de DA-36 la verificacion de misma mora se ejecuta por cada concepto del alta: TC-RN-NEW-34-1 rechaza con 1026 desde esa rutina (suite del 2026-12-11)."
+  }
+ }
+}

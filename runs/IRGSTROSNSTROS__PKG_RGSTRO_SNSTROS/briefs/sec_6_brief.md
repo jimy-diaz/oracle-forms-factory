@@ -190,6 +190,12 @@ a mano en `output/PKG_RGSTRO_SNSTROS.pkb`; el proximo `design` o `generate` debe
 - Antes: un `01` digitado (solicitud 969696963, nunca asegurada) rechazaba con 1305 RN-174-B porque liquidación exigía un periodo completo (1001).
 - La carga automática no cambia: sus conceptos 01 y 02 traen los periodos del riesgo.
 
+### DA-36: reglas evaluadas con los datos ya cargados en la modificación y en los conceptos (D-16, D-18 y D-20)
+- Aprobado por `jidiaz` el 2026-12-11 ("apruebo las correcciones D16-D20 con el usuario jidiaz"; `PROPUESTA_correcciones_pruebas_2026-12-11.md`). D-17 y D-19 tienen dos opciones abiertas y quedan para una decisión aparte.
+- **D-16 (RN-146):** en `PRC_ORQ_VALIDAR_MODIFICACION`, después de `PRC_CARGAR_AVISO_EXISTENTE`, se rechaza con 1017 si la fecha de aviso del aviso registrado es distinta de la recibida. Antes la comprobación corría en la coherencia de fechas de la cabecera, cuando el aviso aún no estaba cargado, y nunca se cumplía. En el alta no aplica (el aviso es nuevo).
+- **D-18 (RN-NEW-33 y RN-NEW-34):** `PRC_ORQ_VALIDAR_CONCEPTOS` llama a `PRC_VERIFICAR_MISMA_MORA` por cada concepto, después de validar el concepto en el producto, en el alta o con cambio de mora. Antes solo se llamaba en las fechas del alta, sin conceptos cargados, y salía sin evaluar. El aviso 5007 se agrega una sola vez aunque haya varios conceptos. La llamada de las fechas del alta se conserva (reinicia `SNSTRO_DOBLE` antes de las comprobaciones de doble reporte).
+- **D-20 (RN-NEW-94):** en `PRC_ORQ_VALIDAR_MODIFICACION`, con el aviso cargado, `P_CTX.AMS_CDGO_AMPRO := NVL(P_ENTRADA.P_CDGO_AMPRO, C_AMPARO_BASICO)`. Antes quedaba nulo en la modificación sin cambio de mora y el `UPDATE` de `PRC_ACTUALIZAR_CONCEPTO_VALOR` no encontraba el concepto (1022). Se limita a la modificación: anular, borrar concepto y amparo adicional no cambian.
+
 ## Convenciones del equipo
 
 # Convenciones de paquetes PL/SQL por funcionalidades (estándar del equipo)
@@ -338,14 +344,14 @@ Un procedimiento solo puede llamar a otros de su misma sección o de secciones a
 
 ### PRC_ORQ_VALIDAR_CONCEPTOS(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO, P_RES IN OUT T_RESULTADO)
 - Tipo: PRC. Visibilidad: privado.
-- Descripción: Valida y calcula cada concepto del amparo, la edicion directa de registrados, el desfase y los acumulados; despues rechaza el alta con avisado y constituido en cero (RN-032).
+- Descripción: Valida y calcula cada concepto del amparo, la edicion directa de registrados, el desfase y los acumulados; en el alta o con cambio de mora verifica misma mora y recuperacion en cero por concepto (DA-36); despues rechaza el alta con avisado y constituido en cero (RN-032).
 - Reglas: -
-- Llama a: PRC_VALIDAR_CONCEPTO_PRODUCTO, PRC_VALIDAR_CONCEPTO_RECUPERACION_POLIZA, PRC_VALIDAR_CONCEPTO_NO_REGISTRADO, PRC_VALIDAR_FECHAS_CONCEPTO, PRC_VALIDAR_PERIODOS_CONCEPTO, PRC_VALIDAR_RECUPERACION_MENSUAL_BASE, PRC_CALCULAR_TOTALES_CONCEPTO, PRC_CALCULAR_ACUMULADOS_CONCEPTOS, PRC_MARCAR_AVISO_AUMENTO, PRC_VALIDAR_EDICION_CONCEPTO_REGISTRADO, PRC_VALIDAR_DESFASE_MANUAL, PRC_CALCULAR_ACUMULADOS_DESFASE, PRC_VALIDAR_VALORES_AVISO, PRC_VALIDAR_CONCEPTOS_MINIMOS
+- Llama a: PRC_VALIDAR_CONCEPTO_PRODUCTO, PRC_VERIFICAR_MISMA_MORA, PRC_VALIDAR_CONCEPTO_RECUPERACION_POLIZA, PRC_VALIDAR_CONCEPTO_NO_REGISTRADO, PRC_VALIDAR_FECHAS_CONCEPTO, PRC_VALIDAR_PERIODOS_CONCEPTO, PRC_VALIDAR_RECUPERACION_MENSUAL_BASE, PRC_CALCULAR_TOTALES_CONCEPTO, PRC_CALCULAR_ACUMULADOS_CONCEPTOS, PRC_MARCAR_AVISO_AUMENTO, PRC_VALIDAR_EDICION_CONCEPTO_REGISTRADO, PRC_VALIDAR_DESFASE_MANUAL, PRC_CALCULAR_ACUMULADOS_DESFASE, PRC_VALIDAR_VALORES_AVISO, PRC_VALIDAR_CONCEPTOS_MINIMOS
 
 ### PRC_ORQ_VALIDAR_MODIFICACION(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO, P_RES IN OUT T_RESULTADO)
 - Tipo: PRC. Visibilidad: privado.
-- Descripción: Modificacion: carga el aviso, impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.
-- Reglas: -
+- Descripción: Modificacion: carga el aviso, con el aviso cargado rechaza la fecha de aviso distinta (RN-146, DA-36) y fija el amparo de los conceptos (entrada o basico, DA-36), impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.
+- Reglas: RN-146
 - Llama a: PRC_CARGAR_AVISO_EXISTENTE, PRC_ORQ_VALIDAR_CABECERA_ALTA, PRC_ORQ_VALIDAR_FECHAS_ALTA, PRC_ORQ_VALIDAR_CONCEPTOS, PRC_SET_ERROR
 
 ### PRC_ORQ_VALIDAR_AMPARO_ADICIONAL(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO, P_RES IN OUT T_RESULTADO)
@@ -856,6 +862,14 @@ Un procedimiento solo puede llamar a otros de su misma sección o de secciones a
 - Origen: PR_BUSCAR_RSGOS_VGNTES (fmt:L10233)
 - Nota del clasificador: Depende de GLOBAL.ADICIONALES.
 
+### RN-146 (adaptada, validacion_campo, F15)
+- Descripción: La fecha de aviso del siniestro (SNA_FCHA_AVSO) debe coincidir con la fecha de aviso digitada (DRV_FCHA_AVISO). Si es válida se ejecuta POST.
+- Regla: La fecha de aviso del aviso (SNA_FCHA_AVSO) debe ser igual a la fecha de aviso recibida; si no, rechazar con 'La fecha de aviso siniestro es diferente a la fecha de aviso'.
+- Mensaje: La fecha de aviso siniestro es diferente a la fecha de aviso
+- Tablas: AVSOS_SNSTROS
+- Origen: KEY-COMMIT (fmt:L260-L262)
+- Nota del clasificador: DRV_FCHA_AVISO es campo derivado de pantalla; en la API es un solo parámetro.
+
 ### RN-NEW-19 (adaptada, validacion_campo, F3)
 - Descripción: Cualquier excepción no controlada en WHEN-VALIDATE-ITEM de DVA_NMRO_SLCTUD se informa con el texto de SQLERRM y se aborta (raise TRUE).
 - Regla: Cualquier excepción no controlada en la validación de la solicitud devuelve error con código de resultado; el detalle (SQLERRM) solo se registra internamente.
@@ -1066,6 +1080,487 @@ END IF;
 EXCEPTION
 	WHEN OTHERS THEN
 	  MOSTRAR_MENSAJE(' 2 '||SQLERRM,'E',TRUE);
+END;
+
+```
+
+```plsql
+-- fuente: IRGSTROSNSTROS_CLEAN.fmt L188-L666 | KEY-COMMIT
+DECLARE
+  CURSOR C_DEUDA IS
+	  SELECT *
+      FROM VLRES_SNSTROS
+     WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO;
+       
+                	    
+R_DEUDA         	    C_DEUDA%ROWTYPE;
+EXISTE_S              NUMBER;			
+NUMERO		            NUMBER;
+V_PERMITIDO	          VARCHAR2(1):= 'N';
+ESTA                  VARCHAR2(1);
+EXISTE                NUMBER;
+EXISTE_CASO           NUMBER;
+V_ID_RESPONSABLE      NUMBER;
+V_TIPO_ID_RESPONSABLE VARCHAR2(4);
+V_ALISTA              NUMBER;
+VR_SINIESTRO          NUMBER;
+VR_SEGURO             NUMBER;
+VR_DIF_CANON          NUMBER;
+VR_DIF_CUOTA          NUMBER;
+FECHA                 DATE;
+VR_SEGURO_ADMON       NUMBER;
+VR_SINIADMON          NUMBER;
+TIPO_SNSTRO           NUMBER;
+VALOR_C               NUMBER;
+V_TIPO                PLZAS.POL_TPOPLZA%TYPE;
+SUCURSAL              PLZAS.POL_SUC_CDGO%TYPE;
+INSERTA_CANON         VARCHAR2(1):='N';
+INSERTA_CUOTA         VARCHAR2(1):='N';
+V_FECHA               DATE;
+l_obsr                VARCHAR2(4000);
+EXISTE_SNSTRO         NUMBER;
+V_FECHA_DESDE         DATE;
+FCHA_VENC_LIM         DATE;
+VMENSAJE							VARCHAR2(500);
+V_DRV_VLOR_CNSTTDO NUMBER; --MABO
+V_POL_FCHA_HSTA_ACTUAL	DATE;
+
+BEGIN
+	IF :SNA_POLIZA_SIMON IS NOT NULL THEN
+	  BEGIN
+      SELECT POL_FCHA_DSDE_INCIAL, POL_FCHA_HSTA_ACTUAL
+        INTO V_FECHA, V_POL_FCHA_HSTA_ACTUAL
+        FROM PLZAS
+       WHERE POL_NMRO_PLZA = :SNA_NMRO_PLZA;
+      IF TO_CHAR(:DVA_FCHA_MRA,'DD') != TO_CHAR(V_FECHA,'DD') THEN
+      	MOSTRAR_MENSAJE('El día de la fecha mora es diferente al día de la fecha de vigencia de la póliza. '||V_FECHA||'  Verifique y cambie la fecha mora','E',TRUE);
+        CLEAR_FORM(no_commit, full_rollback);
+      END IF;
+    EXCEPTION
+  	  WHEN OTHERS THEN
+  	    MOSTRAR_MENSAJE('Error en la consulta de la Póliza','E',TRUE);
+    END;
+  END IF;
+    IF :TIPO_POLIZA = 'I' THEN
+        IF V_POL_FCHA_HSTA_ACTUAL <= :DVA.DVA_FCHA_MRA THEN
+          MOSTRAR_MENSAJE('La póliza Individual no se encuentra vigente. No se pueden registrar siniestros.','E',TRUE);     
+        END IF;
+    END IF;	
+  VERIFICAR_SIN_ANTERIOR(:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA);
+  ESTA := PR_VALIDA_PAGO_ANTERIOR(:DVA.DVA_NMRO_SLCTUD,:DVA_FCHA_MRA); 
+  IF ESTA = 'S' THEN
+    MOSTRAR_MENSAJE('El rango de la fecha ya ha sido pagado en otro siniestro','E',TRUE);
+    CLEAR_FORM(no_commit, full_rollback);
+  END IF;
+
+  IF (:ANT_FCHA_MRA != :DVA_FCHA_MRA) AND :GLOBAL.CAMBIO_FECHA = 'N' AND :ANT_FCHA_MRA IS NOT NULL THEN
+    MOSTRAR_MENSAJE('Ha cambiado la fecha de mora. Por favor después de cambiar la fecha digite enter.','E',TRUE);
+  ELSE
+    IF :SNA.SNA_FCHA_AVSO != :DVA.DRV_FCHA_AVISO THEN
+      MOSTRAR_MENSAJE('La fecha de aviso siniestro es diferente a la fecha de aviso','E',TRUE);
+    ELSE
+ 	    post;
+ 	    
+ 	    -- mantis 68851 GGM. 19/10/2018 se valida que la fecha desde de la liquidacion y la fecha de mora sean iguales
+ 	    SELECT COUNT(8)
+ 	      INTO EXISTE_SNSTRO
+        FROM VLRES_SNSTROS, VLRES_PRDCTO
+       WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO
+         AND VSN_CNCPTO_VLOR = VPR_CDGO
+         AND VPR_ESTDO_CNTA = 'S';
+ 	    IF NVL(EXISTE_SNSTRO,0) > 0 THEN 
+ 	    	IF :GLOBAL.VLDO = 'N' AND :TIPO_POLIZA = 'I' THEN
+		      BEGIN
+		        SELECT MIN(LQT_FCHA_DSDE)
+		          INTO V_FECHA_DESDE
+		          FROM LQDCNES_DTLLE
+		         WHERE LQT_NMRO_SLCTUD = :DVA_NMRO_SLCTUD
+		           AND LQT_FCHA_MRA = :DVA_FCHA_MRA;
+		        IF V_FECHA_DESDE != :DVA_FCHA_MRA THEN
+		      	  MOSTRAR_MENSAJE('La fecha desde de la liquidacion es : '||V_FECHA_DESDE||' y es diferente a la fecha de mora..Si cambió la fecha de mora dé enter para confirmarla','E',TRUE);
+		        END IF; 
+		      EXCEPTION
+		      	WHEN NO_DATA_FOUND THEN
+		      	  V_FECHA_DESDE := NULL;
+		      END;
+	      END IF;
+    END IF; 	    
+      -- Se valida que el valor del canon en el seguro y en indemnizaciones queden iguales
+      BEGIN
+        VALIDA_SEGURO_INDEMNIZA(:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,'01',VR_SEGURO,VR_SINIESTRO);
+        VALIDA_SEGURO_INDEMNIZA(:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,'02',VR_SEGURO_ADMON,VR_SINIADMON);
+                
+        FECHA  := TO_DATE(TO_CHAR(:DVA_FCHA_MRA,'DD/MM/YYYY')||' 09:08:06','DD/MM/YYYY HH:MI:SS');
+             
+        IF VR_SINIESTRO > 0 AND VR_SEGURO > 0 THEN        
+          IF VR_SINIESTRO != VR_SEGURO THEN            
+            VR_DIF_CANON  := VR_SEGURO - VR_SINIESTRO;
+
+            BEGIN
+     	        INSERT INTO AMNTOS_SNSTROS
+                 VALUES(:SNA_NMRO_SNSTRO,'12','01',FECHA,'01',VR_DIF_CANON,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,:PARAMETER.P_CODIGO_USUARIO,FECHA,
+                        'Se inserta este registro para que el valor indemnizado por canon quede igual al asegurado.'); 
+              INSERTA_CANON := 'S';
+            EXCEPTION
+              WHEN OTHERS THEN
+         	      MOSTRAR_MENSAJE('Error insertando el registro en amntos_snstros .'||sqlerrm,'E',FALSE);
+                CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                PRESENTACION;
+            END;  
+          END IF;
+        END IF;
+   
+        -- Se valida que el valor de la admon en el seguro y en indemnizaciones queden iguales
+     
+        IF VR_SINIADMON > 0 AND VR_SINIADMON != VR_SEGURO_ADMON THEN            
+          VR_DIF_CUOTA  := VR_SEGURO_ADMON - VR_SINIADMON;
+            
+          BEGIN
+     	      INSERT INTO AMNTOS_SNSTROS
+               VALUES(:SNA_NMRO_SNSTRO,'12','01',FECHA,'02',VR_DIF_CUOTA,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,:PARAMETER.P_CODIGO_USUARIO,FECHA,
+                      'Se inserta este registro para que el valor indemnizado de la cuota quede igual a la asegurada.'); 
+               INSERTA_CUOTA := 'S';
+          EXCEPTION
+            WHEN OTHERS THEN
+         	    MOSTRAR_MENSAJE('Error consultando los valores del seguro e indemnizaciones .'||sqlerrm,'E',FALSE);
+              CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+              PRESENTACION;
+          END;  
+        END IF;
+      EXCEPTION
+        WHEN OTHERS THEN
+          MOSTRAR_MENSAJE('Error consultando los valores del seguro e indemnizaciones .'||sqlerrm,'E',FALSE);
+          CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+          PRESENTACION;
+      END;  
+   
+      /* el desarrollo se deshabilita a petición de Gloria Rodriguez. Hasta nueva orden o
+         ajustes a la definición.Correo #27189136 del 1 de junio de 2006. SPPC.
+    
+      BEGIN
+ 	
+ 	      -- VERIFICA SI EL SUARIO TIENE DELEGACION PARA INGRESAR EL SINIESTRO POR EL VALOR 
+ 	      -- RECLAMADO
+        VALIDAR_INGRESO_SINIESTRO(:SNA_NMRO_SNSTRO,USER,V_PERMITIDO);
+        IF V_PERMITIDO = 'N' THEN
+     	    MOSTRAR_MENSAJE('El siniestro ha quedado pendiente de autorización. El usuario no tiene la delegación para este valor de siniestro','E',FALSE);
+     	    ENVIAR_CORREO_ELEC(:sna_nmro_snstro);
+     	    :SNA_ESTDO_SNSTRO := '09';
+     	    :SNA_ESTDO_PGO    := '02';
+        END IF;     
+      EXCEPTION
+   	    WHEN OTHERS THEN
+   	      MOSTRAR_MENSAJE(SQLERRM,'E',FALSE);
+   	      CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+      END;	   
+      */
+      --mostrar_mensaje('validar dva '||validar_dva,'e',false);
+      
+      IF VALIDAR_DVA = 'N' THEN
+        VALIDAR_CUOTA;
+        VALIDA_CNCPTO_SIN;
+        IF FU_ACTUALIZA_DEUDA(:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA) THEN
+          -- VERIFICA SI LA DEUDA FUE CREADA
+          ---mostrar_mensaje('despues validar dva '||validar_dva,'e',false);
+          IF VALIDAR_DEUDA = 'N' THEN
+       	    BEGIN
+              SELECT COUNT(9)
+                INTO NUMERO
+                FROM VLRES_DDAS
+               WHERE VLD_NMRO_SLCTUD = :DVA_NMRO_SLCTUD 
+                 AND VLD_FCHA_MRA    = :DVA_FCHA_MRA;
+              IF NVL(NUMERO,0) = 0 THEN
+                MOSTRAR_MENSAJE('No se creó la deuda del siniestro. Consulte al administrador del sistema. '||sqlerrm,'E',FALSE);
+                CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                PRESENTACION;
+              ELSE
+              	-- PAGOS ANTICIPADOS
+              	-- SE CREO LA TABLA DE SNSTROS_NUEVOS PARA EL MANEJO DE TELEGRAMAS Y CARTAS GGM. 03/08/2012
+              	BEGIN
+          	      INSERT INTO SNSTROS_NUEVOS
+          	        VALUES(:SNA_FCHA_PGO,:SNA_NMRO_PLZA,:SNA_NMRO_ITEM,:SNA_FCHA_SNSTRO,:SNA_NMRO_SNSTRO,:SNA_RAM_CDGO,'01','S',:PARAMETER.P_CODIGO_USUARIO, SYSDATE);
+          	        --COMMIT;  JRIO 26/06/2019
+              	EXCEPTION 
+              	 WHEN DUP_VAL_ON_INDEX THEN
+              	   NULL;	
+                 WHEN OTHERS THEN
+                   MOSTRAR_MENSAJE('Error insertando en snstros nuevos.'||sqlerrm,'E',FALSE);
+                   CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                   PRESENTACION;
+              	END;
+              	
+              	-- JRIO INICIO
+                /* PROYECTO LIMITES DE COBERTURA E INDEMNIZACION 11/12/2017 JRIO */
+                	  --validar los meses del limite
+                	   BEGIN
+                  	   SELECT TRUNC(ADD_MONTHS(FECHA_INGRESO_SEG(HL.HST_SOLICITUD,HL.HST_NMRO_PLZA,'00','12','01'),
+                  	          HL.HST_LIMITE_MESES)) FCHA_VENC
+									       INTO FCHA_VENC_LIM
+									       FROM HIST_LIMITES_COB_INDEM HL
+									      WHERE HL.HST_TIPO_LIMITE = 'C'
+									       AND HL.HST_FCHA_ACT = (SELECT MAX(HL1.HST_FCHA_ACT)
+									                              FROM HIST_LIMITES_COB_INDEM HL1
+									                              WHERE HL1.HST_TIPO_LIMITE = 'C'
+									                                AND NVL(HL1.HST_LIMITE_MESES,0) <> 0
+									                                AND HL1.HST_SOLICITUD = HL.HST_SOLICITUD
+									                                AND HL1.HST_NMRO_PLZA = HL.HST_NMRO_PLZA
+									                                AND HL1.HST_SOLICITUD = :DVA_NMRO_SLCTUD);
+                	   EXCEPTION WHEN OTHERS THEN
+                	   	  FCHA_VENC_LIM := NULL;
+                	   END;
+                	   IF TRUNC(FCHA_VENC_LIM) <= TRUNC(:DVA_FCHA_MRA) THEN
+                	   	MOSTRAR_MENSAJE('El siniestro quedara Objetado por Cobertura de Indemnización..  '||FCHA_VENC_LIM,'I',FALSE);
+                  	  -- llamar paquete pkg_objetar_subsanar.prc_objetar.
+                	   	PKG_OBJETAR_SUBSANAR.PRC_OBJETAR(
+                	   	                     :DVA_NMRO_SLCTUD,
+										                       :SNA_NMRO_SNSTRO,
+										                       :DVA_FCHA_MRA,
+										                       '01',
+										                       '12',
+										                       :SNA.SNA_ESTDO_SNSTRO,
+										                       0, --DEDUCCION
+										                       '03',
+										                       'S',
+										                       VMENSAJE);
+                	   IF VMENSAJE IS NOT NULL THEN
+                	   	  MOSTRAR_MENSAJE('Error al Objetar el Siniestro. '||sqlerrm,'E',FALSE);
+                        CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                        PRESENTACION;
+                	   END IF;
+                	 END IF;
+                --- JRIO FIN 	
+
+              
+                -- SE SUMA A LA DEUDA EL VALOR DE LA DIFERENCIA SI LA HUBO CUANDO ES FRACCIONADO, PORQUE ESTABA QUEDANDO LOS DOS MESES CON EL PRIMER VALOR  
+            	  IF INSERTA_CANON = 'S' THEN
+                  BEGIN
+            	      UPDATE VLRES_DDAS
+            	         SET VLD_VLOR_CNSTTDO = VLD_VLOR_CNSTTDO + (VR_DIF_CANON * :VSN_PRDOS)
+            	       WHERE VLD_NMRO_SLCTUD = :SNA_NMRO_ITEM
+            	         AND VLD_FCHA_MRA = :SNA_FCHA_SNSTRO
+            	         AND VLD_CNCPTO_VLOR = '01';
+            	    EXCEPTION
+                    WHEN OTHERS THEN
+         	            MOSTRAR_MENSAJE('Error actualizando la deuda .'||sqlerrm,'E',FALSE);
+                      CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                      PRESENTACION;
+            	    END;   
+            	  END IF;
+              
+                IF INSERTA_CUOTA = 'S' THEN
+                  BEGIN
+            	      UPDATE VLRES_DDAS
+            	         SET VLD_VLOR_CNSTTDO = VLD_VLOR_CNSTTDO + (VR_DIF_CUOTA * :VSN_PRDOS)
+            	       WHERE VLD_NMRO_SLCTUD = :SNA_NMRO_ITEM
+            	         AND VLD_FCHA_MRA = :SNA_FCHA_SNSTRO
+            	         AND VLD_CNCPTO_VLOR = '02';
+            	    EXCEPTION
+                    WHEN OTHERS THEN
+         	            MOSTRAR_MENSAJE('Error actualizando la deuda .'||sqlerrm,'E',FALSE);
+                      CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                      PRESENTACION;
+                  END;                    	           
+                END IF;
+            	
+              --  COMMIT;
+                -- Se incluye esta actualización para que actualice el responsable del caso en ubicación G.G.M. 23/06/2011
+                -- Porque si se deja en el paquete de ubicación exige un rollback requerido
+            
+                BEGIN
+                  SELECT SNA_NMROID_CBRDOR,SNA_TPOID_CBRDOR, NUMERO_ALISTAMIENTO
+                    INTO V_ID_RESPONSABLE, V_TIPO_ID_RESPONSABLE, V_ALISTA
+                    FROM AVSOS_SNSTROS, OBLIGACIONES_ALISTAMIENTO OA, DEUDAS_CLIENTES DE
+                   WHERE SNA_NMRO_ITEM   = :DVA_NMRO_SLCTUD 
+                     AND SNA_FCHA_SNSTRO = :DVA_FCHA_MRA
+                     AND DE.NUMERO_OBLIGACION = SNA_NMRO_ITEM
+                     AND DE.FECHA_INICIO_SINIESTRO = SNA_FCHA_SNSTRO
+                     AND DE.SECUENCIA_DEUDA = OA.SECUENCIA_DEUDA;
+                EXCEPTION
+                  WHEN NO_DATA_FOUND THEN
+                    MOSTRAR_MENSAJE('No existe el siniestro ','E',FALSE);
+                    CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                    PRESENTACION;
+                  WHEN OTHERS THEN
+                    MOSTRAR_MENSAJE('Error Trayendo los datos del cobrador en SAI.'||sqlerrm,'E',FALSE);
+                    CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                    PRESENTACION;
+                END;
+            
+                BEGIN
+          	      UPDATE CARPETA_UBICACION
+          	         SET TIPO_ID_RESPONSABLE = V_TIPO_ID_RESPONSABLE,
+                         ID_RESPONSABLE = V_ID_RESPONSABLE,
+                         USUARIO_MODIFICACION = :PARAMETER.P_CODIGO_USUARIO,
+                         FECHA_MODIFICACION	= SYSDATE
+                   WHERE NUMERO_ALISTAMIENTO = V_ALISTA;
+                  --COMMIT; JRIO 26/06/2019
+                  IF :V_ERROR = 'N' THEN
+                    mostrar_mensaje('INFORMACION ACTUALIZADA','I',FALSE);
+                  END IF;
+                EXCEPTION 
+                 WHEN OTHERS THEN
+                   MOSTRAR_MENSAJE('Error actualizando la ubicación del siniestro.'||sqlerrm,'E',FALSE);
+                   CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                   PRESENTACION;
+                END;
+                
+                -- Mantis # 11626 donde no genero los registros en vlres_ddas GGM. 26/11/2012
+                -- MANTIS 55286 GGM 13/06/2017 SI NO INSERTA LOS CONCEPTOS SE VALIDA Y SE INSERTAN
+                OPEN C_DEUDA;
+                LOOP
+                	FETCH C_DEUDA INTO R_DEUDA;
+                	IF C_DEUDA%NOTFOUND THEN
+                		EXIT;
+                	END IF;
+                 	
+                  SELECT COUNT(9)
+                    INTO NUMERO
+                    FROM VLRES_DDAS
+                   WHERE VLD_NMRO_SLCTUD = :DVA_NMRO_SLCTUD 
+                     AND VLD_FCHA_MRA    = :DVA_FCHA_MRA
+                     AND VLD_CNCPTO_VLOR = R_DEUDA.VSN_CNCPTO_VLOR;
+                  IF NVL(NUMERO,0) = 0 THEN
+                  	SELECT COUNT(8)
+                  	  INTO EXISTE_S
+                  	  FROM VLRES_PRDCTO
+                  	 WHERE VPR_CDGO = R_DEUDA.VSN_CNCPTO_VLOR
+                  	   AND VPR_ESTDO_CNTA = 'S';
+                  	   
+                  	IF NVL(EXISTE_S,0) > 0 THEN 
+                  		BEGIN
+	                	    INSERT INTO VLRES_DDAS
+	                	      SELECT :DVA_NMRO_SLCTUD,
+	                	             :DVA_FCHA_MRA,
+	                	             VSN_RAM_CDGO,
+	                	             VSN_CNCPTO_VLOR,
+	                	             VSN_NMRO_SNSTRO,
+	                	             VSN_CDGO_AMPRO,
+	                	             0,
+	                	             VSN_VLOR_CNSTTDO,
+	                	             0,
+	                	             VSN_USRIO,
+	                	             VSN_FCHA_MDFCCION,
+	                	             'G',2
+	                	        FROM VLRES_SNSTROS
+	                	       WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO
+	                	         AND VSN_CNCPTO_VLOR = R_DEUDA.VSN_CNCPTO_VLOR;
+	                	    --COMMIT;  JRIO 26/06/2019
+	                	  EXCEPTION
+	                		  WHEN OTHERS THEN
+	                        MOSTRAR_MENSAJE('Error insertando en vlres_ddas.   '||R_DEUDA.VSN_CNCPTO_VLOR||' '||sqlerrm,'E',FALSE);
+	                        CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+	                        PRESENTACION;
+	                    END;
+                  	ELSE
+	                	  BEGIN
+	                	    INSERT INTO VLRES_DDAS
+	                	      SELECT :DVA_NMRO_SLCTUD,
+	                	             :DVA_FCHA_MRA,
+	                	             VSN_RAM_CDGO,
+	                	             VSN_CNCPTO_VLOR,
+	                	             VSN_NMRO_SNSTRO,
+	                	             VSN_CDGO_AMPRO,
+	                	             0,
+	                	             VSN_VLOR_AVSDO,
+	                	             0,
+	                	             VSN_USRIO,
+	                	             VSN_FCHA_MDFCCION,
+	                	             'G',2
+	                	        FROM VLRES_SNSTROS
+	                	       WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO
+	                	         AND VSN_CNCPTO_VLOR = R_DEUDA.VSN_CNCPTO_VLOR;
+	                	    --COMMIT;  JRIO 26/06/2019
+	                	  EXCEPTION
+	                		  WHEN OTHERS THEN
+	                        MOSTRAR_MENSAJE('Error insertando en vlres_ddas.   '||R_DEUDA.VSN_CNCPTO_VLOR||' '||sqlerrm,'E',FALSE);
+	                        CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+	                        PRESENTACION;
+	                	  END;
+	                	END IF;
+                  END IF;
+                END LOOP;
+                CLOSE C_DEUDA;
+                                
+                SELECT COUNT(8)
+                  INTO TIPO_SNSTRO
+                  FROM VLRES_SNSTROS
+                 WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO
+                   AND VSN_CNCPTO_VLOR = '01';
+                IF NVL(TIPO_SNSTRO,0) = 0 THEN
+                	BEGIN
+                	  UPDATE SNSTROS_NUEVOS
+                	     SET SNV_TIPO_SNSTRO = 'R'
+                	   WHERE SNV_NMRO_SNSTRO = :SNA_NMRO_SNSTRO;
+                	  --COMMIT;  JRIO 26/06/2019
+                  EXCEPTION 
+                    WHEN OTHERS THEN
+                      MOSTRAR_MENSAJE('Error actualizando el tipo de siniestro.'||sqlerrm,'E',FALSE);
+                      CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                      PRESENTACION;
+                  END;
+               END IF;
+
+              END IF;    
+            EXCEPTION
+              WHEN OTHERS THEN
+                MOSTRAR_MENSAJE('error consultando valores deudas de la solicitud '||sqlerrm,'E',FALSE);
+                CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+                PRESENTACION;
+            END;
+          ELSE
+            MOSTRAR_MENSAJE('Error creando deuda.'||SQLERRM,'E',FALSE);
+            CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+            PRESENTACION;
+          END IF;
+        ELSE
+          MOSTRAR_MENSAJE ('La Deuda no se Genero, Intente Salvar Nuevamente','E',FALSE); 
+          CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+          PRESENTACION;
+        END IF;
+      ELSE
+        MOSTRAR_MENSAJE('Error creando el aviso del siniestro.'||SQLERRM,'E',FALSE);
+        CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+        PRESENTACION;
+      END IF;
+    END IF;
+  END IF;
+  --MABO RESERVAS INICIO
+    GO_BLOCK('VSN');
+    FIRST_RECORD;  
+    BEGIN
+    	SELECT POL_TPOPLZA
+    	  INTO V_TIPO
+    	  FROM PLZAS
+    	 WHERE POL_NMRO_PLZA = :SNA_NMRO_PLZA;
+      IF V_TIPO = 'C' THEN
+		    LOOP
+		      IF :VSN.VSN_CNCPTO_VLOR IN('01','02') THEN	
+			      V_DRV_VLOR_CNSTTDO := nvl(V_DRV_VLOR_CNSTTDO,0) + :VSN.DRV_ASGRDO;
+			    END IF;
+			    EXIT WHEN :SYSTEM.LAST_RECORD = 'TRUE';
+		      NEXT_RECORD;
+		    END LOOP;
+		    IF NVL(V_DRV_VLOR_CNSTTDO,0 ) <> 0 THEN
+		       pkg_cntrol_reserva.prc_ingreso_reserva(:SNA.SNA_NMRO_SNSTRO,
+		                          :SNA.SNA_RAM_CDGO,V_DRV_VLOR_CNSTTDO,VMENSAJE);
+		                          --commit;
+		       IF VMENSAJE IS NOT NULL THEN --  JRIO 26/06/2019 Manejo de Errores
+		    	 	  MOSTRAR_MENSAJE('Error al Ingresar Reserva del Siniestro. '||VMENSAJE||' No se Crea Siniestro.','E',FALSE);
+		          CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK);
+		          PRESENTACION;
+		    	 END IF;
+		
+		    END IF;
+	    END IF;
+    END; 
+     --MABO RESERVAS FINAL
+  
+  COMMIT;
+  
+  GO_BLOCK('DVA');
+  GO_ITEM('DVA_NMRO_SLCTUD');
+  
+  
 END;
 
 ```
@@ -1799,6 +2294,8 @@ Un nombre que no esté aquí no existe. No inventes columnas ni dejes `PENDIENTE
 - AVSOS_SNSTROS: SNA_NMRO_ITEM!, SNA_NMRO_SNSTRO!, SNA_CAUSA_SNSTRO!, SNA_NMRO_PLZA!, SNA_CLSE_PLZA!, SNA_RAM_CDGO!, SNA_FCHA_AVSO!, SNA_FCHA_SNSTRO!, SNA_VLOR_AVSDO!, SNA_VLOR_CNSTTDO!, SNA_VLOR_PGDO!, SNA_ESTDO_SNSTRO!, SNA_ESTDO_PGO!, SNA_VLOR_GSTOS!, SNA_FCHA_ESTDO!, SNA_VLOR_SLVMNTO_RCBRO!, SNA_NMRO_CRTFCDO!, SNA_USRIO!, SNA_FCHA_MDFCCION!, SNA_FCHA_ULTMO_PGO, SNA_DSCRPCION_ESTDO, SNA_TPO_CBRNZA, SNA_TPOID_CBRDOR, SNA_NMROID_CBRDOR, CLASIFICACION_CASO, FECHA_CLASIFICACION, SNA_SNSTRO_SIMON, SNA_ESTDO_ANTRIOR, SNA_NMRO_EXPDNTE, SNA_MCA_ESTDO, SNA_POLIZA_SIMON, SNA_MARCA_POLIZA, SNA_MARCA_OPERA_SNSTRO, SNA_RPRTADO_CNTRLES_RSGOS
 - DDAS_VGNTES_ARRNDMNTOS: DVA_NMRO_SLCTUD!, DVA_FCHA_MRA!, DVA_DIAS_DSFSE!, DVA_VLOR_DSFSE!, DVA_FCHA_DSCPCION, DVA_RPRTDO_CBRNZA!, DVA_USRIO!, DVA_FCHA_MDFCCION!, DVA_FCHA_ULTMO_PGO, DVA_ESTDO!, DVA_FCHA_DVLCION, DVA_FCHA_CRTA1, DVA_FCHA_CRTA2
 - DTLLE_DCMNTOS_SNSTRO: DDS_NMRO_ITEM!, DDS_CODIGO_DOCUMENTO!, DDS_NMRO_PLZA!, USUARIO_MODIFICACION, FECHA_MODIFICACION
+- HIST_LIMITES_COB_INDEM: HST_SOLICITUD!, HST_NMRO_PLZA!, HST_TIPO_LIMITE!, HST_LIMITE_MESES!, HST_FCHA_INICIAL, HST_FCHA_FINAL, HST_FCHA_ACT!
+- LQDCNES_DTLLE: LQT_NMRO_SLCTUD, LQT_TPO_LQDCION, LQT_PRDO, LQT_SERIE, LQT_FCHA_DSDE!, LQT_FCHA_HSTA!, LQT_NMRO_DIAS!, LQT_ESTDO_LQDCION!, LQT_USER!, LQT_FCHA_MDFCCION!, LQT_FCHA_MRA!, LQT_NMRO_SNSTRO!, LQT_RAM_CDGO!
 - PLZAS: POL_NMRO_PLZA!, POL_CDGO_CLSE!, POL_RAM_CDGO!, POL_SSTMA_PLZA!, POL_PRDO_PLZA!, POL_CLSE_CRTFCDO!, POL_CLVE_AGNTE!, POL_CDGO_CIASGRO!, POL_SUC_CDGO!, POL_SUC_CIA_CDGO!, POL_CDGO_ZNARSLTDO!, POL_CDGO_MNDA!, POL_CDGO_CRRSPNDNCIA!, POL_TPOPLZA!, POL_TPORSGO!, POL_ESTADO_PLZA!, POL_FCHA_ESTDO!, POL_FCHA_EXPDCION!, POL_FCHA_DSDE_INCIAL!, POL_FCHA_HSTA_INCIAL!, POL_DIAS_VGNCIA_INCIAL!, POL_FCHA_DSDE_ACTUAL!, POL_FCHA_HSTA_ACTUAL!, POL_DIAS_VGNCIA_ACTUAL!, POL_NMRO_CRTFCDO!, POL_VLOR_ASGRDO_FLTNTE!, POL_VLOR_ASGRDO_TTAL!, POL_VLO_ASEGRBLE!, POL_PLZA_BSCA!, POL_TPO_PRDCCION!, POL_NMRO_RSGOS!, POL_TPO_PLZO!, POL_NMRO_RSGOS_VGNTES!, POL_PRCNTJE_IVA!, POL_VLOR_IVA!, POL_PRCNTJE_CMSION!, POL_VLOR_CMSION!, POL_NMRO_APLCCION!, POL_GSTOS_EXPDCION!, POL_VLOR_PRMA_TTAL!, POL_VLOR_PRMA_ANUAL!, POL_VLOR_PRMA_NTA!, POL_CMBIO!, POL_TSA_PRMDIO_ANUAL!, POL_TSA_PRMDIO_FNAL!, POL_USRIO!, POL_FRMA_PGO!, POL_FCHA_MDFCCION!, POL_PRS_NMRO_IDNTFCCION!, POL_PRS_TPO_IDNTFCCION!, POL_NMRO_SLCTUD, POL_PRCNTJE_DSCNTO, POL_PRCNTJE_RCRGO, POL_PARTCPCION_AGNTE, POL_PRTCPCION_CMPNIA, POL_PLZO_DIAS_PGO, POL_LMTE_INDMNZCION!, POL_EMBRGO, POL_FCHAS_PGO!, POL_FCTRA_MNSUAL, POL_SUC_TRCRO, POL_DIV_CDGO!, POL_SUC_GIRO, IMPRIMIR, POL_ASSTNCIA, POL_FCHA_ASSTNCIA, POL_SRVCIOS_FCTRBLES, POL_CRREO_ELCTRNCO, POL_ENTDAD, POL_PAGO_ANTICIPADO!, POL_FRMA_GIRO!, POL_CLNTE_VIP, POL_FCHA_VIP, POL_ENVIA_CARTA, POL_POLIZA_SIMON, POL_SEG_COM, POL_EMPAQUETADO
 - RSGOS_RCBOS: RIR_NMRO_CRTFCDO!, RIR_NMRO_PLZA!, RIR_NMRO_ITEM!, RIR_CLSE_PLZA!, RIR_RAM_CDGO!, RIR_NMRO_IDNTFCCION!, RIR_TPO_IDNTFCCION!, RIR_CDGO_RFRNCIA!, RIR_NMRO_BNES!, RIR_VLOR_ASGRDO_BIEN!, RIR_VLOR_ASGRDO_TTAL!, RIR_VLOR_ASGRDO_FLTNTE!, RIR_PRCNTJE_CSGRO!, RIR_VLOR_ASGRBLE!, RIR_VLOR_PRMA_NTA!, RIR_VLOR_PRMA_ANUAL!, RIR_FCHA_DSDE_ACTUAL!, RIR_FCHA_HSTA_ACTUAL!, RIR_DIAS_VGNCIA_ACTUAL!, RIR_USRIO!, RIR_FCHA_MDFCCION!, RIR_PRCNTJE_DSCNTO, RIR_PRCNTJE_RCRGO
 - RSGOS_VGNTES: RVI_NMRO_ITEM!, RVI_NMRO_PLZA!, RVI_CLSE_PLZA!, RVI_RAM_CDGO!, RVI_PRS_NMRO_IDNTFCCION!, RVI_PRS_TPO_IDNTFCCION!, RVI_ZNA_RSGO!, RVI_NMRO_CRTFCDO!, RVI_CDGO_RFRNCIA!, RVI_NMRO_BNES!, RVI_VLOR_ASGRDO_BIEN!, RVI_VLOR_ASGRDO_TTAL!, RVI_VLOR_ASGRDO_FLTNTE!, RVI_PRCNTJE_CSGRO!, RVI_VLOR_ASGRBLE!, RVI_VLOR_PRMA_NTA!, RVI_VLOR_PRMA_ANUAL!, RVI_FCHA_DSDE_ACTUAL!, RVI_FCHA_HSTA_ACTUAL!, RVI_DIAS_VGNCIA_ACTUAL!, RVI_USRIO!, RVI_FCHA_MDFCCION!, RVI_PRCNTJE_DSCNTO, RVI_PRCNTJE_RCRGO
@@ -1806,6 +2303,10 @@ Un nombre que no esté aquí no existe. No inventes columnas ni dejes `PENDIENTE
 - VLRES_DDAS: VLD_NMRO_SLCTUD!, VLD_FCHA_MRA!, VLD_RAM_CDGO!, VLD_CNCPTO_VLOR!, VLD_NMRO_SNSTRO!, VLD_CDGO_AMPRO!, VLD_VLOR_PGDO_CIA!, VLD_VLOR_CNSTTDO!, VLD_VLOR_PGDO_AFNZDO!, VLD_USRIO!, VLD_FCHA_MDFCCION!, VLD_ORGEN!, VLD_NMRO_PGOS!
 - VLRES_PRDCTO: VPR_RAM_CDGO!, VPR_CDGO!, VPR_DSCRPCION!, VPR_TPO_VLOR!, VPR_SMTORIA_RSGO_SN!, VPR_SMTORIA_PLZA_SN!, VPR_VLOR_BASE!, VPR_USRIO!, VPR_FCHA_MDFCCION!, VPR_VLOR_BSE, VPR_VLOR_RCPRCION, VPR_ESTDO_CNTA, VPR_CNVRSION_TRNDOR, VPR_CODIGO_COBERTURA, VPR_MINMO_VALOR, VPR_MAXIMO_VALOR, VPR_CDGO_AMPRO, VPR_GRO_LIQUID
 - VLRES_SNSTROS: VSN_CNCPTO_VLOR!, VSN_NMRO_SNSTRO!, VSN_CDGO_AMPRO!, VSN_RAM_CDGO!, VSN_LQDCION!, VSN_VLOR_AVSDO!, VSN_VLOR_CNSTTDO!, VSN_FCHA_RPRTE!, VSN_ESTDO!, VSN_USRIO!, VSN_FCHA_MDFCCION!, VSN_PRDOS!, VSN_FCHA_DSDE, VSN_FCHA_HSTA
+- DEUDAS_CLIENTES: TABLA REMOTA (ADMSISA.DEUDAS_CLIENTES@PSAI_PSAIJ.WORLD); sus columnas no se conocen y no debes inventarlas. Una escritura en ella es parte de otra base de datos
+- CARPETA_UBICACION: TABLA REMOTA (ADMSISA.CARPETA_UBICACION@PSAI_PSAIJ.WORLD); sus columnas no se conocen y no debes inventarlas. Una escritura en ella es parte de otra base de datos
+- OBLIGACIONES_ALISTAMIENTO: TABLA REMOTA (ADMSISA.OBLIGACIONES_ALISTAMIENTO@PSAI_PSAIJ.WORLD); sus columnas no se conocen y no debes inventarlas. Una escritura en ella es parte de otra base de datos
+- PKG_CNTROL_RESERVA.PRC_INGRESO_RESERVA(IP_SNA_NMRO_SNSTRO IN NUMBER, IP_SNA_RAM_CDGO IN VARCHAR2, V_VLOR_CNON IN NUMBER, P_MENSAJE OUT VARCHAR2)
 - PKG_OBJETAR_SUBSANAR.PRC_OBJETAR(SOLICITUD IN NUMBER, SINIESTRO IN NUMBER, FECHA_MORA IN DATE, AMPARO IN VARCHAR2, RAMO IN VARCHAR2, ESTADO_SNSTRO IN VARCHAR2, DEDUCCION IN NUMBER, ESTDO_PGO IN VARCHAR2, OBJETA IN VARCHAR2, MENSAJE OUT VARCHAR2)
 - PKG_POLIZA_DESEMPLEO.PRC_DAT_PLZA_DSMPLEO(P_CMPNIA IN NUMBER, P_SCCION IN NUMBER, P_RMO IN NUMBER, P_TPO_IDTF_TMDOR IN VARCHAR2, P_IDTFCCION_TMDOR IN NUMBER, P_MNRO_SLCTUD IN NUMBER, P_MNRO_PLZA_SMON OUT NUMBER, P_FCHA_INCIO_VGNCIA OUT DATE, P_FCHA_FNAL_VGNCIA OUT DATE, P_ESTDO_PLZA_SMON OUT VARCHAR2, P_ESTDO_CRNCIA OUT VARCHAR2, P_ESTDO_VGNTE OUT VARCHAR2, P_MNSJE OUT VARCHAR2)
 - PKG_SINIESTROS.FUN_FCHA_PAGO(P_POLIZA IN NUMBER, P_CLASE IN VARCHAR2, P_RAMO IN VARCHAR2, P_PERIODO OUT VARCHAR2) RETURN DATE
@@ -1816,3 +2317,5 @@ Un nombre que no esté aquí no existe. No inventes columnas ni dejes `PENDIENTE
 - DEUDA(NUMERO_SOLICITUD IN NUMBER) RETURN PL/SQL BOOLEAN
 - FUN_FCHA_INGRSO(P_SOLICITUD IN NUMBER, P_POLIZA IN NUMBER, P_CLASE IN VARCHAR2, P_RAMO IN VARCHAR2, P_AMPARO IN VARCHAR2) RETURN DATE
 - FUN_PERMISO_USUARIO(P_USUARIO IN VARCHAR2, N_ARCHIVO IN VARCHAR2) RETURN VARCHAR2
+- FU_ACTUALIZA_DEUDA(NMRO_SLCTUD IN NUMBER, FCHA_MRA IN DATE) RETURN PL/SQL BOOLEAN
+- FECHA_INGRESO_SEG(P_SOLICITUD IN NUMBER, P_POLIZA IN NUMBER, P_CLASE IN VARCHAR2, P_RAMO IN VARCHAR2, P_AMPARO IN VARCHAR2) RETURN DATE

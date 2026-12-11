@@ -1632,6 +1632,77 @@
    ],
    "nota": "Defecto D-17: la comparacion de poliza de RN-NEW-52 siempre es falsa",
    "datos": "Modificacion del siniestro 2026064734 (poliza 12606) de la solicitud 11822886, cuyo riesgo vigente esta en la poliza 12267. Deberia rechazar con 1039, pero PRC_CARGAR_AVISO_EXISTENTE (linea 899 del .pkb) asigna P_CTX.NMRO_PLZA := P_CTX.SNA_NMRO_PLZA y P_CTX.RAM_CDGO := P_ENTRADA.P_RAM_CDGO antes de que PRC_ORQ_VALIDAR_MODIFICACION compare ambos valores, asi que nunca difieren y el caso llega a la barrera ZZ (1022). Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)"
+  },
+  {
+   "id": "TC-HALLAZGO-D18",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-NEW-34",
+   "tipo": "negativo",
+   "esperado": {
+    "codigo": 1026,
+    "constante": "C_ERR_RECUPERACION_EN_CERO",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-11-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "RCC",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 0,
+     "VLOR_CNSTTDO": 0
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "nota": "Defecto D-18: RN-NEW-34 nunca se evalua",
+   "datos": "Alta sobre la solicitud base con el concepto RCC (VLRES_PRDCTO con estado de cuenta distinto de S, recuperacion) y valor avisado en cero. Deberia rechazar con 1026 (RN-NEW-34), pero PRC_VERIFICAR_MISMA_MORA corre dentro de PRC_ORQ_VALIDAR_FECHAS_ALTA antes de cargar los conceptos y sale por NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO); el caso llega a la barrera ZZ (1022). Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)"
+  },
+  {
+   "id": "TC-RN-146-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (fecha de aviso en AVSOS_SNSTROS 2026-11-25) con fecha de aviso digitada hoy. Mismo dato que TC-HALLAZGO-D16; RN-146 tras DA-36 (D-16 corregido). Barrera: concepto ZZ (1022)"
+  },
+  {
+   "id": "TC-RN-NEW-34-1",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-11-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "RCC",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 0,
+     "VLOR_CNSTTDO": 0
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Alta sobre la solicitud base con el concepto RCC (VLRES_PRDCTO con estado de cuenta distinto de S, recuperacion) y valor avisado en cero. Mismo dato que TC-HALLAZGO-D18; RN-NEW-34 tras DA-36 (D-18 corregido). Barrera: concepto ZZ (1022)"
   }
  ],
  "datos": {

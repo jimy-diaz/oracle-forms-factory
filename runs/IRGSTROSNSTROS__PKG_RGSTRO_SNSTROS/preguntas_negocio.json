@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-03",
+ "generado": "2026-12-11",
  "corrida": "IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS",
  "preguntas": [
   {
@@ -353,7 +353,7 @@
   },
   {
    "id": "Q-22c38d903b",
-   "ref": "PRC_CARGAR_DATOS_POLIZA:633",
+   "ref": "PRC_CARGAR_DATOS_POLIZA:695",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_CARGAR_DATOS_POLIZA",
    "titulo": "PRC_CARGAR_DATOS_POLIZA: T_CONTEXTO no tiene campo para POL_FCHA_HSTA_ACTUAL (vigencia actual hasta de PLZAS)",
@@ -369,7 +369,7 @@
   },
   {
    "id": "Q-a453c44d75",
-   "ref": "PRC_VALIDAR_POLIZA_NO_PROVISORIA:1842",
+   "ref": "PRC_VALIDAR_POLIZA_NO_PROVISORIA:2011",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_POLIZA_NO_PROVISORIA",
    "titulo": "PRC_VALIDAR_POLIZA_NO_PROVISORIA: confirmar nombre y firma de SIM_PCK_NOVEDADES_LIBERTADOR (D-10) y mover 3/37/486 a la especificacion",
@@ -385,7 +385,7 @@
   },
   {
    "id": "Q-1a99f294bc",
-   "ref": "PRC_CALCULAR_RANGO_COBRO:1916",
+   "ref": "PRC_CALCULAR_RANGO_COBRO:2093",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_CALCULAR_RANGO_COBRO",
    "titulo": "PRC_CALCULAR_RANGO_COBRO: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)",
@@ -401,7 +401,7 @@
   },
   {
    "id": "Q-1bfde5fd43",
-   "ref": "PRC_VALIDAR_CONCEPTO_PRODUCTO:2453",
+   "ref": "PRC_VALIDAR_CONCEPTO_PRODUCTO:2689",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_CONCEPTO_PRODUCTO",
    "titulo": "PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)",
@@ -417,7 +417,7 @@
   },
   {
    "id": "Q-986e7e841e",
-   "ref": "PRC_CALCULAR_TOTALES_CONCEPTO:2669",
+   "ref": "PRC_CALCULAR_TOTALES_CONCEPTO:2929",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_CALCULAR_TOTALES_CONCEPTO",
    "titulo": "PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)",
@@ -433,7 +433,7 @@
   },
   {
    "id": "Q-f9874d0564",
-   "ref": "PRC_RESOLVER_CARGA_RETIRO:4235",
+   "ref": "PRC_RESOLVER_CARGA_RETIRO:4642",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_RESOLVER_CARGA_RETIRO",
    "titulo": "PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
@@ -449,7 +449,7 @@
   },
   {
    "id": "Q-5f4ae69e9d",
-   "ref": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4320",
+   "ref": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4741",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL",
    "titulo": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR",
@@ -465,7 +465,7 @@
   },
   {
    "id": "Q-08ae2b848a",
-   "ref": "PRC_RECARGAR_POR_CAMBIO_MORA:4558",
+   "ref": "PRC_RECARGAR_POR_CAMBIO_MORA:5006",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_RECARGAR_POR_CAMBIO_MORA",
    "titulo": "PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
@@ -481,7 +481,7 @@
   },
   {
    "id": "Q-1657c49ece",
-   "ref": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5045",
+   "ref": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5564",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE",
    "titulo": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes",
@@ -497,7 +497,7 @@
   },
   {
    "id": "Q-bcabdc5dcf",
-   "ref": "(cabecera):6231",
+   "ref": "(cabecera):6847",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / (cabecera)",
    "titulo": "(cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.",
@@ -513,7 +513,7 @@
   },
   {
    "id": "Q-005c410d6c",
-   "ref": "(cabecera):6491",
+   "ref": "(cabecera):7133",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / (cabecera)",
    "titulo": "(cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.",
@@ -529,7 +529,7 @@
   },
   {
    "id": "Q-20fa808e56",
-   "ref": "(cabecera):6538",
+   "ref": "(cabecera):7190",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / (cabecera)",
    "titulo": "(cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
@@ -545,7 +545,7 @@
   },
   {
    "id": "Q-0a5f4a5f93",
-   "ref": "(cabecera):6590",
+   "ref": "(cabecera):7258",
    "tipo": "pendiente_codigo",
    "origen": "PKG_RGSTRO_SNSTROS.pkb / (cabecera)",
    "titulo": "(cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",

@@ -1,0 +1,13 @@
+{
+ "archivo": "lote_commit_avisos",
+ "nombre": "Lote de altas con COMMIT del 2026-12-11 (ESCRIBE en DEV)",
+ "descripcion": "# Altas con COMMIT del 2026-12-11 (ESCRIBE en DEV)\n\nEvidencia en base del aviso 5014 (RN-086) y de la carga automatica de solicitudes retiradas sin estudio. Ensayadas antes con ROLLBACK (codigo 0). Plan: `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/PLAN_COMMIT_2026-12-11.md`.",
+ "aviso": "2026-12-11",
+ "mora": "2026-12-01",
+ "altas": [
+  {"solicitud": 5853004, "sucursal": 814, "perfil": "Retirada sin estudio: canon 01 digitado en 3 periodos (RN-086, aviso 5014)",
+   "parametros": {"p_conceptos": "01|3|1000000|1000000||"}},
+  {"solicitud": 11647355, "sucursal": 2501, "perfil": "Retirada sin estudio: carga automatica de conceptos"},
+  {"solicitud": 5063598, "sucursal": 6811, "perfil": "Retirada sin estudio: carga automatica de conceptos"}
+ ]
+}

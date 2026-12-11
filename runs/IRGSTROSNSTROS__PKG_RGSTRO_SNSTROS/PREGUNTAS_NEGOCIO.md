@@ -1,6 +1,6 @@
 # Preguntas abiertas: IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS
 
-**Generado por la fábrica de reglas:** 2026-12-03  
+**Generado por la fábrica de reglas:** 2026-12-11  
 **Preguntas abiertas:** 31. Reglas implícitas de triggers por confirmar: 0 (ver el tablero).
 
 > Responsable y prioridad son una sugerencia por palabras clave; se corrigen en el tablero.
@@ -27,15 +27,15 @@
   - Origen: design.json. Reglas: RN-NEW-38, RN-NEW-30.  
   - Respuesta: ______________________
 
-- **(cabecera):6491** [media] En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.
+- **(cabecera):7133** [media] En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.
   - Origen: PKG_RGSTRO_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
-- **(cabecera):6538** [media] En (cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.
+- **(cabecera):7190** [media] En (cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.
   - Origen: PKG_RGSTRO_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
-- **(cabecera):6590** [media] En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.
+- **(cabecera):7258** [media] En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.
   - Origen: PKG_RGSTRO_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
@@ -54,19 +54,19 @@
   - Origen: design.json. Reglas: RN-202, RN-078-B.  
   - Respuesta: ______________________
 
-- **PRC_CALCULAR_RANGO_COBRO:1916** [media] En PRC_CALCULAR_RANGO_COBRO: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)
+- **PRC_CALCULAR_RANGO_COBRO:2093** [media] En PRC_CALCULAR_RANGO_COBRO: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_CALCULAR_RANGO_COBRO.  
   - Respuesta: ______________________
 
-- **PRC_CALCULAR_TOTALES_CONCEPTO:2669** [media] En PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)
+- **PRC_CALCULAR_TOTALES_CONCEPTO:2929** [media] En PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_CALCULAR_TOTALES_CONCEPTO.  
   - Respuesta: ______________________
 
-- **PRC_CARGAR_DATOS_POLIZA:633** [media] En PRC_CARGAR_DATOS_POLIZA: T_CONTEXTO no tiene campo para POL_FCHA_HSTA_ACTUAL (vigencia actual hasta de PLZAS)
+- **PRC_CARGAR_DATOS_POLIZA:695** [media] En PRC_CARGAR_DATOS_POLIZA: T_CONTEXTO no tiene campo para POL_FCHA_HSTA_ACTUAL (vigencia actual hasta de PLZAS)
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_CARGAR_DATOS_POLIZA.  
   - Respuesta: ______________________
 
-- **PRC_VALIDAR_CONCEPTO_PRODUCTO:2453** [media] En PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)
+- **PRC_VALIDAR_CONCEPTO_PRODUCTO:2689** [media] En PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_CONCEPTO_PRODUCTO.  
   - Respuesta: ______________________
 
@@ -87,7 +87,7 @@
   - Origen: design.json. Reglas: RN-NEW-91.  
   - Respuesta: ______________________
 
-- **(cabecera):6231** [media] En (cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.
+- **(cabecera):6847** [media] En (cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.
   - Origen: PKG_RGSTRO_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
@@ -131,23 +131,23 @@
   - Origen: design.json. Reglas: RN-015, RN-NEW-53.  
   - Respuesta: ______________________
 
-- **PRC_RECARGAR_POR_CAMBIO_MORA:4558** [media] En PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base
+- **PRC_RECARGAR_POR_CAMBIO_MORA:5006** [media] En PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_RECARGAR_POR_CAMBIO_MORA.  
   - Respuesta: ______________________
 
-- **PRC_RESOLVER_CARGA_RETIRO:4235** [media] En PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base
+- **PRC_RESOLVER_CARGA_RETIRO:4642** [media] En PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_RESOLVER_CARGA_RETIRO.  
   - Respuesta: ______________________
 
-- **PRC_VALIDAR_POLIZA_NO_PROVISORIA:1842** [media] En PRC_VALIDAR_POLIZA_NO_PROVISORIA: confirmar nombre y firma de SIM_PCK_NOVEDADES_LIBERTADOR (D-10) y mover 3/37/486 a la especificacion
+- **PRC_VALIDAR_POLIZA_NO_PROVISORIA:2011** [media] En PRC_VALIDAR_POLIZA_NO_PROVISORIA: confirmar nombre y firma de SIM_PCK_NOVEDADES_LIBERTADOR (D-10) y mover 3/37/486 a la especificacion
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_POLIZA_NO_PROVISORIA.  
   - Respuesta: ______________________
 
-- **PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4320** [media] En PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR
+- **PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4741** [media] En PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL.  
   - Respuesta: ______________________
 
-- **PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5045** [media] En PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes
+- **PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5564** [media] En PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE.  
   - Respuesta: ______________________
 

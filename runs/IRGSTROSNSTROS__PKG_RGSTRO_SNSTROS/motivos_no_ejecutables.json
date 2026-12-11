@@ -1,0 +1,1024 @@
+{
+  "categorias": {
+    "falla_de_base": "No automatizable",
+    "rutina_vacia": "No ejecutable en DEV",
+    "calculo": "Falta resultado esperado",
+    "exito_escritura": "Ensayo controlado",
+    "sin_dato": "Sin dato en DEV",
+    "aviso_solo_en_exito": "Solo se ve en un registro exitoso",
+    "defecto": "Bloqueado por un defecto",
+    "inalcanzable": "Inalcanzable en el paquete"
+  },
+  "casos": {
+    "TC-RN-013-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Semilla 1 lista (deuda 01 sin aviso): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."
+    },
+    "TC-RN-018-1": {
+      "categoria": "rutina_vacia",
+      "etiqueta": "No ejecutable en DEV",
+      "motivo": "La rutina de la que depende está vacía en DEV, así que la regla no se puede disparar."
+    },
+    "TC-RN-019-1": {
+      "categoria": "rutina_vacia",
+      "etiqueta": "No ejecutable en DEV",
+      "motivo": "La rutina de la que depende está vacía en DEV, así que la regla no se puede disparar."
+    },
+    "TC-RN-020-A-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-020-B-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-027-B-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-033-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-036-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-037-A-1": {
+      "categoria": "rutina_vacia",
+      "etiqueta": "No ejecutable en DEV",
+      "motivo": "Póliza de desempleo: la rutina está vacía en DEV."
+    },
+    "TC-RN-037-B-1": {
+      "categoria": "rutina_vacia",
+      "etiqueta": "No ejecutable en DEV",
+      "motivo": "Póliza de desempleo: la rutina está vacía en DEV."
+    },
+    "TC-RN-041-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-053-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-076-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-078-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-079-A-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-079-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-080-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-087-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-092-B-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige un aviso de aumento (SNA_DSCRPCION_ESTDO = 'A'), que depende de dos valores asegurados distintos del riesgo vigente (D-8)."
+    },
+    "TC-RN-105-A-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-107-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-107-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-107-C-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-107-D-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-111-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-112-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-113-A-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-113-B-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-114-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-117-A-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-117-B-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-119-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-120-A-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-120-B-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-126-A-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-126-B-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-127-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-128-A-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-128-B-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-128-C-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-128-D-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-128-E-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-128-F-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-129-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-130-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-131-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-133-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-148-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-149-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-151-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-154-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-155-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-160-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Semilla 2 lista (límite de cobertura de 12 meses): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."
+    },
+    "TC-RN-163-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-165-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-167-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-173-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-173-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-174-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-174-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-175-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-176-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-176-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-177-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-178-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-179-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-180-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-183-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-200-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-201-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-202-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-204-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-229-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-234-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-234-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-234-C-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-234-D-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-235-A-1": {
+      "categoria": "aviso_solo_en_exito",
+      "etiqueta": "Solo se ve en un registro exitoso",
+      "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza."
+    },
+    "TC-RN-235-B-1": {
+      "categoria": "aviso_solo_en_exito",
+      "etiqueta": "Solo se ve en un registro exitoso",
+      "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza."
+    },
+    "TC-RN-235-C-1": {
+      "categoria": "aviso_solo_en_exito",
+      "etiqueta": "Solo se ve en un registro exitoso",
+      "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza."
+    },
+    "TC-RN-237-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-237-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-238-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-238-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-240-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-240-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-240-C-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-05-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-06-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Ninguna póliza de DEV carece de forma de giro."
+    },
+    "TC-RN-NEW-09-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-10-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-101-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-102-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-11-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-12-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-22-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Ninguna póliza de DEV carece de forma de giro."
+    },
+    "TC-RN-NEW-24-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-26-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-27-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-28-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-30-1": {
+      "categoria": "defecto",
+      "etiqueta": "Bloqueado por un defecto",
+      "motivo": "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio."
+    },
+    "TC-RN-NEW-31-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-32-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-38-1": {
+      "categoria": "defecto",
+      "etiqueta": "Bloqueado por un defecto",
+      "motivo": "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio."
+    },
+    "TC-RN-NEW-45-1": {
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "No observable en el estado final: el cobrador queda nulo en el alta y luego lo llena RN-155 (aviso 5020)."
+    },
+    "TC-RN-NEW-50-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-52-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está."
+    },
+    "TC-RN-NEW-55-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-57-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados."
+    },
+    "TC-RN-NEW-61-1": {
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica)."
+    },
+    "TC-RN-NEW-63-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-66-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-67-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-68-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-69-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-70-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-71-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-72-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-73-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-74-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-75-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-76-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-77-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-78-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-79-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-80-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-83-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-84-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-NEW-85-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-NEW-86-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-NEW-87-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-NEW-88-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-89-1": {
+      "categoria": "defecto",
+      "etiqueta": "Bloqueado por un defecto",
+      "motivo": "La modificación de valores ya encuentra el concepto (DA-36), pero en el canon digitado sin periodos el cambio de liquidación rechaza con 1305 (D-21, pendiente de aprobación). Falta verificar los acumulados con un concepto que no se liquide."
+    },
+    "TC-RN-NEW-91-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-96-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige una deuda con pagos previos para repartir lo ya pagado o afianzado."
+    },
+    "TC-RN-NEW-98-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige una deuda con pagos previos para repartir lo ya pagado o afianzado."
+    },
+    "TC-RN-NEW-99-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-028-A-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "La marca de póliza provisoria viene de Tronador y no apareció en las pólizas probadas."
+    },
+    "TC-RN-032-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está."
+    },
+    "TC-RN-047-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-067-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Falta un usuario de prueba con permiso de desocupación (submódulo IDSCPCION). Lo crea el DBA."
+    },
+    "TC-RN-081-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen."
+    },
+    "TC-RN-083-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV."
+    },
+    "TC-RN-084-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige póliza de desempleo; la rutina está vacía en DEV."
+    },
+    "TC-RN-105-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-116-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-118-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige un arrendatario hallado y a la vez sin póliza ni estudio con arrendatario. Casi inalcanzable."
+    },
+    "TC-RN-123-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "No hay dos avisos vigentes con la misma solicitud y mora."
+    },
+    "TC-RN-125-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige riesgo vigente reciente sin recibos y mora anterior al vigente, pero choca con RN-024."
+    },
+    "TC-RN-132-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Los períodos no pasan de 2 con ninguna mora probada."
+    },
+    "TC-RN-134-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-140-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV."
+    },
+    "TC-RN-141-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-147-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV."
+    },
+    "TC-RN-150-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-152-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-162-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Semilla 2 lista (límite de cobertura de 12 meses, aviso 5016): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."
+    },
+    "TC-RN-172-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Los conceptos S sin base mensual tienen la base igual a su código y RN-NEW-90 los rechaza antes."
+    },
+    "TC-RN-239-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-239-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-250-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-252-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-252-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-252-C-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-252-D-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-252-E-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-252-F-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-252-G-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-254-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-254-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-254-C-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-256-A-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-256-B-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-263-B-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen."
+    },
+    "TC-RN-268-1": {
+      "categoria": "defecto",
+      "etiqueta": "Bloqueado por un defecto",
+      "motivo": "Candidato a defecto D-19: el aviso 5008 se emite, pero el UPDATE de la mora de la deuda falla con ORA-02292 (SNA_DVA_FK, hay avisos hijos) y el resultado es 9999. Falta confirmar con la restricción y la forma."
+    },
+    "TC-RN-NEW-03-1": {
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "El aviso 5010 solo se emite con modo nulo (consulta), pero la validación de la causa corre solo en el registro, donde el modo siempre es A, D o M. En el alta una causa inexistente rechaza con 1032 (RN-262-B)."
+    },
+    "TC-RN-NEW-07-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen."
+    },
+    "TC-RN-NEW-100-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-19-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-33-1": {
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "El aviso 5007 exige un aviso con la misma mora en el alta, pero RN-012 rechaza antes con 1102. Con cambio de mora depende de D-19."
+    },
+    "TC-RN-NEW-36-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Las liquidaciones candidatas son de un solo día con hora; la mora sin hora no cae en el rango."
+    },
+    "TC-RN-NEW-46-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-47-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-48-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-54-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-81-1": {
+      "categoria": "falla_de_base",
+      "etiqueta": "No automatizable",
+      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
+    },
+    "TC-RN-NEW-90-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está."
+    },
+    "TC-RN-042-A-1": {
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica)."
+    },
+    "TC-RN-042-B-1": {
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica)."
+    },
+    "TC-RN-075-A-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-075-B-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-075-C-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-077-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-082-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-110-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-122-1": {
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "Propiedad de pantalla (ítems no editables) sin equivalente en la API."
+    },
+    "TC-RN-164-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-166-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+    },
+    "TC-RN-NEW-44-1": {
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "No observable en el estado final: la sincronización CO532 sobrescribe el usuario del aviso con ADMSISA."
+    },
+    "TC-RN-NEW-56-1": {
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados."
+    },
+    "TC-RN-NEW-62-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    },
+    "TC-RN-NEW-64-1": {
+      "categoria": "calculo",
+      "etiqueta": "Falta resultado esperado",
+      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+    }
+  }
+}

@@ -977,7 +977,8 @@
     "TC-RN-NEW-103-1-C01",
     "TC-RN-091-B-1-C01",
     "TC-HALLAZGO-D16",
-    "TC-HALLAZGO-D17"
+    "TC-HALLAZGO-D17",
+    "TC-HALLAZGO-D18"
    ]
   },
   {
@@ -2702,7 +2703,7 @@
    "nombre": "PRC_VERIFICAR_MISMA_MORA",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "VERIFICAR_SIN_ANTERIOR: reinicia SNSTRO_DOBLE, advierte misma mora y rechaza recuperacion en cero.",
+   "descripcion": "VERIFICAR_SIN_ANTERIOR: reinicia SNSTRO_DOBLE, advierte misma mora (una sola vez) y rechaza recuperacion en cero. Se llama tambien por cada concepto en PRC_ORQ_VALIDAR_CONCEPTOS (DA-36, D-18).",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -2717,12 +2718,14 @@
     "PRC_SET_ERROR"
    ],
    "llamado_por": [
+    "PRC_ORQ_VALIDAR_CONCEPTOS",
     "PRC_ORQ_VALIDAR_FECHAS_ALTA"
    ],
    "operaciones": [
     "PRC_REGISTRAR_SINIESTRO"
    ],
    "casos": [
+    "TC-HALLAZGO-D18",
     "TC-RN-NEW-33-1",
     "TC-RN-NEW-34-1"
    ]
@@ -5751,7 +5754,7 @@
    "nombre": "PRC_ORQ_VALIDAR_CONCEPTOS",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Valida y calcula cada concepto del amparo, la edicion directa de registrados, el desfase y los acumulados; despues rechaza el alta con avisado y constituido en cero (RN-032).",
+   "descripcion": "Valida y calcula cada concepto del amparo, la edicion directa de registrados, el desfase y los acumulados; en el alta o con cambio de mora verifica misma mora y recuperacion en cero por concepto (DA-36); despues rechaza el alta con avisado y constituido en cero (RN-032).",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -5760,6 +5763,7 @@
    "reglas": [],
    "llama_a": [
     "PRC_VALIDAR_CONCEPTO_PRODUCTO",
+    "PRC_VERIFICAR_MISMA_MORA",
     "PRC_VALIDAR_CONCEPTO_RECUPERACION_POLIZA",
     "PRC_VALIDAR_CONCEPTO_NO_REGISTRADO",
     "PRC_VALIDAR_FECHAS_CONCEPTO",
@@ -5788,13 +5792,15 @@
    "nombre": "PRC_ORQ_VALIDAR_MODIFICACION",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Modificacion: carga el aviso, impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.",
+   "descripcion": "Modificacion: carga el aviso, con el aviso cargado rechaza la fecha de aviso distinta (RN-146, DA-36) y fija el amparo de los conceptos (entrada o basico, DA-36), impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
     "P_RES IN OUT T_RESULTADO"
    ],
-   "reglas": [],
+   "reglas": [
+    "RN-146"
+   ],
    "llama_a": [
     "PRC_CARGAR_AVISO_EXISTENTE",
     "PRC_ORQ_VALIDAR_CABECERA_ALTA",
@@ -5808,7 +5814,10 @@
    "operaciones": [
     "PRC_REGISTRAR_SINIESTRO"
    ],
-   "casos": []
+   "casos": [
+    "TC-HALLAZGO-D16",
+    "TC-RN-146-1"
+   ]
   },
   {
    "nombre": "PRC_ORQ_VALIDAR_AMPARO_ADICIONAL",
@@ -7124,7 +7133,7 @@
    "casos": [
     "TC-RN-NEW-20-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-21",
@@ -7705,9 +7714,10 @@
     "PRC_VERIFICAR_MISMA_MORA"
    ],
    "casos": [
-    "TC-RN-NEW-34-1"
+    "TC-RN-NEW-34-1",
+    "TC-HALLAZGO-D18"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-35",
@@ -7778,7 +7788,7 @@
    "casos": [
     "TC-RN-NEW-37-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-38",
@@ -7887,7 +7897,7 @@
    "casos": [
     "TC-RN-034-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-035-A",
@@ -7909,7 +7919,7 @@
    "casos": [
     "TC-RN-035-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-035-B",
@@ -7931,7 +7941,7 @@
    "casos": [
     "TC-RN-035-B-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-036",
@@ -8019,7 +8029,7 @@
    "casos": [
     "TC-RN-NEW-41-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-42",
@@ -8041,7 +8051,7 @@
    "casos": [
     "TC-RN-NEW-42-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-43",
@@ -8063,7 +8073,7 @@
    "casos": [
     "TC-RN-NEW-43-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-44",
@@ -8151,7 +8161,7 @@
    "casos": [
     "TC-RN-038-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-039",
@@ -8173,7 +8183,7 @@
    "casos": [
     "TC-RN-039-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-040",
@@ -8195,7 +8205,7 @@
    "casos": [
     "TC-RN-040-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-041",
@@ -8283,7 +8293,7 @@
    "casos": [
     "TC-RN-042-C-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-043",
@@ -8458,7 +8468,7 @@
    "casos": [
     "TC-RN-NEW-49-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-234-A",
@@ -8591,7 +8601,7 @@
    "casos": [
     "TC-RN-048-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-250",
@@ -8939,7 +8949,7 @@
    "casos": [
     "TC-RN-269-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-269-B",
@@ -8961,7 +8971,7 @@
    "casos": [
     "TC-RN-269-B-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-50",
@@ -9005,7 +9015,7 @@
    "casos": [
     "TC-RN-NEW-51-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-52",
@@ -9691,7 +9701,7 @@
    "casos": [
     "TC-RN-100-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-101",
@@ -9713,7 +9723,7 @@
    "casos": [
     "TC-RN-101-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-102-A",
@@ -9735,7 +9745,7 @@
    "casos": [
     "TC-RN-102-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-102-B",
@@ -9757,7 +9767,7 @@
    "casos": [
     "TC-RN-102-B-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-105-A",
@@ -9913,7 +9923,7 @@
    "casos": [
     "TC-RN-NEW-59-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-60",
@@ -9935,7 +9945,7 @@
    "casos": [
     "TC-RN-NEW-60-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-61",
@@ -11267,7 +11277,7 @@
    "casos": [
     "TC-RN-078-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-078-B",
@@ -11655,7 +11665,7 @@
    "casos": [
     "TC-RN-085-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-086",
@@ -11675,7 +11685,7 @@
    "casos": [
     "TC-RN-086-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-087",
@@ -11826,7 +11836,7 @@
    "casos": [
     "TC-RN-092-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-092-B",
@@ -11866,7 +11876,7 @@
    "casos": [
     "TC-RN-171-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-172",
@@ -12277,7 +12287,7 @@
    "casos": [
     "TC-RN-NEW-92-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-93",
@@ -12299,7 +12309,7 @@
    "casos": [
     "TC-RN-NEW-93-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-94",
@@ -12321,7 +12331,7 @@
    "casos": [
     "TC-RN-NEW-94-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-95",
@@ -12343,7 +12353,7 @@
    "casos": [
     "TC-RN-NEW-95-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-103",
@@ -12425,13 +12435,14 @@
    "origen": "KEY-COMMIT",
    "condicion": "IF :SNA.SNA_FCHA_AVSO != :DVA.DRV_FCHA_AVISO",
    "procedimientos": [
-    "PRC_VALIDAR_COHERENCIA_FECHAS"
+    "PRC_VALIDAR_COHERENCIA_FECHAS",
+    "PRC_ORQ_VALIDAR_MODIFICACION"
    ],
    "casos": [
     "TC-RN-146-1",
     "TC-HALLAZGO-D16"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-147",
@@ -12612,7 +12623,7 @@
    "casos": [
     "TC-RN-155-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-155-B",
@@ -12654,7 +12665,7 @@
    "casos": [
     "TC-RN-158-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-160",
@@ -12698,7 +12709,7 @@
    "casos": [
     "TC-RN-161-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-162",
@@ -12913,7 +12924,7 @@
    "casos": [
     "TC-RN-NEW-97-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-98",
@@ -13023,8 +13034,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -13051,7 +13062,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Anulacion con COMMIT en DEV el 2026-12-11 de un siniestro de prueba creado el mismo dia: codigo 0, 'El siniestro ha sido anulado'; aviso en estado 06, deuda en 04, cambios de estado registrados y deuda remota actualizada.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-OP-PRC_BORRAR_CONCEPTO",
@@ -13069,8 +13084,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -13097,7 +13112,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Borrado del concepto RE02 con COMMIT en DEV el 2026-12-11 sobre un siniestro de prueba con RE01 y RE02: codigo 0, 'Concepto borrado'; queda RE01, se recalculan los totales del aviso y queda historia del valor borrado.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-OP-PRC_CONSULTAR_SOLICITUD",
@@ -13230,7 +13249,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-OP-PRC_REGISTRAR_SINIESTRO",
@@ -13248,8 +13271,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -13276,7 +13299,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "3 altas con COMMIT en DEV el 2026-12-11 (solicitudes retiradas sin estudio, una con conceptos digitados y dos con carga automatica): codigo 0, 'Siniestro registrado', aviso, deuda, amparo, valores, arrendatarios, colas CRM y 4 tablas remotas escritas. Antes: lotes del 2026-12-03.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-013-1",
@@ -13324,7 +13351,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Semilla 1 lista (deuda 01 sin aviso): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-015-1",
@@ -13376,7 +13407,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-018-1",
@@ -13423,7 +13458,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "La rutina de la que depende está vacía en DEV, así que la regla no se puede disparar.",
+   "categoria": "No ejecutable en DEV"
   },
   {
    "id": "TC-RN-019-1",
@@ -13470,7 +13509,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "La rutina de la que depende está vacía en DEV, así que la regla no se puede disparar.",
+   "categoria": "No ejecutable en DEV"
   },
   {
    "id": "TC-RN-020-A-1",
@@ -13519,7 +13562,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-020-B-1",
@@ -13566,7 +13613,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-027-B-1",
@@ -13621,7 +13672,11 @@
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-030-1",
@@ -13666,7 +13721,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 15591\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-033-1",
@@ -13712,7 +13771,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-034-1",
@@ -13730,8 +13793,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -13760,7 +13823,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): sin causa en la entrada, el aviso queda con causa '01'.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-035-B-1",
@@ -13778,8 +13845,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -13808,7 +13875,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): valor pagado, gastos y salvamento o recobro del aviso en 0.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-036-1",
@@ -13856,7 +13927,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-037-A-1",
@@ -13904,7 +13979,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Póliza de desempleo: la rutina está vacía en DEV.",
+   "categoria": "No ejecutable en DEV"
   },
   {
    "id": "TC-RN-037-B-1",
@@ -13952,7 +14031,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Póliza de desempleo: la rutina está vacía en DEV.",
+   "categoria": "No ejecutable en DEV"
   },
   {
    "id": "TC-RN-041-1",
@@ -14000,7 +14083,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-042-C-1",
@@ -14018,8 +14105,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -14048,7 +14135,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Despues de la anulacion con COMMIT del 2026-12-11 la deuda sigue existiendo (estado 04): no se borra.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-048-1",
@@ -14066,8 +14157,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -14094,7 +14185,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "La anulacion con COMMIT del 2026-12-11 la hizo un usuario de prueba sin ningun rol asignado: la operacion no exige permiso de usuario.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-053-1",
@@ -14143,7 +14238,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-068-1",
@@ -14192,7 +14291,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-074-1",
@@ -14244,7 +14347,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6971194\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-076-1",
@@ -14290,7 +14397,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-078-B-1",
@@ -14338,7 +14449,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-079-A-1",
@@ -14387,7 +14502,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-079-B-1",
@@ -14435,7 +14554,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-080-1",
@@ -14488,7 +14611,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-085-1",
@@ -14506,8 +14633,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -14534,7 +14661,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Alta con COMMIT del 2026-12-03 con el concepto RE01 digitado en 2 periodos de 1.000.000 mensual: el valor avisado del concepto queda en 2.000.000 (mensual por periodos).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-087-1",
@@ -14581,7 +14712,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-092-A-1",
@@ -14599,8 +14734,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -14629,7 +14764,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "ensayo",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-11: alta con la recuperacion mensual RM01 digitada (tipo R, concepto base del canon 01). La traza muestra que RM01 se encuentra como concepto base y el constituido se recalcula como avisado entre periodos; con RE01 (que no es base) el constituido no se toca.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-092-B-1",
@@ -14675,7 +14814,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige un aviso de aumento (SNA_DSCRPCION_ESTDO = 'A'), que depende de dos valores asegurados distintos del riesgo vigente (D-8).",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-101-1",
@@ -14693,8 +14836,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -14723,7 +14866,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): sin causa digitada, el amparo toma la causa del aviso ('01').",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-105-A-1",
@@ -14771,7 +14918,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-107-A-1",
@@ -14823,7 +14974,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-107-B-1",
@@ -14875,7 +15030,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-107-C-1",
@@ -14932,7 +15091,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-107-D-1",
@@ -14984,7 +15147,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-111-1",
@@ -15035,7 +15202,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-112-1",
@@ -15087,7 +15258,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-113-A-1",
@@ -15139,7 +15314,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-113-B-1",
@@ -15190,7 +15369,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-114-1",
@@ -15241,7 +15424,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-117-A-1",
@@ -15291,7 +15478,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-117-B-1",
@@ -15342,7 +15533,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-119-1",
@@ -15389,7 +15584,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-120-A-1",
@@ -15438,7 +15637,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-120-B-1",
@@ -15487,7 +15690,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-126-A-1",
@@ -15536,7 +15743,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-126-B-1",
@@ -15585,7 +15796,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-127-1",
@@ -15632,7 +15847,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-128-A-1",
@@ -15679,7 +15898,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-128-B-1",
@@ -15726,7 +15949,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-128-C-1",
@@ -15773,7 +16000,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-128-D-1",
@@ -15820,7 +16051,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-128-E-1",
@@ -15867,7 +16102,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-128-F-1",
@@ -15914,7 +16153,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-129-1",
@@ -15961,7 +16204,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-130-1",
@@ -16008,7 +16255,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-131-1",
@@ -16055,7 +16306,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-133-1",
@@ -16102,7 +16357,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-148-1",
@@ -16150,7 +16409,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-149-1",
@@ -16198,7 +16461,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-151-1",
@@ -16251,7 +16518,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-154-1",
@@ -16304,7 +16575,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-155-A-1",
@@ -16322,8 +16597,8 @@
     "categoria": "NOTIFICACION",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -16354,7 +16629,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "La misma respuesta del alta con COMMIT trae el aviso 5020 'INFORMACION ACTUALIZADA' (responsable de cobro copiado). Sale en toda alta retirada exitosa (ensayos del 2026-12-03 y 2026-12-11).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-155-B-1",
@@ -16402,7 +16681,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-158-1",
@@ -16420,8 +16703,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -16448,7 +16731,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Con p_confirmar N (ensayos) una segunda sesion no ve ninguna fila y el ROLLBACK restaura todo; con p_confirmar S (3 altas del 2026-12-11) todas las tablas quedan escritas: un unico COMMIT al final.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-160-1",
@@ -16496,7 +16783,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Semilla 2 lista (límite de cobertura de 12 meses): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-163-1",
@@ -16542,7 +16833,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-165-1",
@@ -16588,7 +16883,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-167-1",
@@ -16634,7 +16933,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-171-1",
@@ -16652,8 +16955,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -16680,7 +16983,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "ensayo",
+   "evidencia": "Mismo ensayo: para un concepto de recuperacion nuevo, el constituido es el avisado dividido por los periodos solo si el concepto existe como concepto base (rama de PRE-INSERT).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-173-A-1",
@@ -16729,7 +17036,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-173-B-1",
@@ -16778,7 +17089,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-174-A-1",
@@ -16826,7 +17141,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-174-B-1",
@@ -16881,7 +17200,11 @@
      "titulo": "Datos en ARRNDTRIOS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-175-1",
@@ -16929,7 +17252,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-176-A-1",
@@ -16977,7 +17304,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-176-B-1",
@@ -17025,7 +17356,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-177-1",
@@ -17073,7 +17408,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-178-1",
@@ -17128,7 +17467,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-179-1",
@@ -17176,7 +17519,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-180-1",
@@ -17225,7 +17572,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-183-A-1",
@@ -17283,7 +17634,11 @@
      "titulo": "Datos en LQDCNES",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.LQDCNES\n WHERE LQD_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-200-1",
@@ -17331,7 +17686,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-201-1",
@@ -17379,7 +17738,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-202-1",
@@ -17427,7 +17790,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-204-1",
@@ -17473,7 +17840,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-229-1",
@@ -17528,7 +17899,11 @@
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-234-A-1",
@@ -17576,7 +17951,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-234-B-1",
@@ -17624,7 +18003,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-234-C-1",
@@ -17677,7 +18060,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-234-D-1",
@@ -17730,7 +18117,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-235-A-1",
@@ -17778,7 +18169,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza.",
+   "categoria": "Solo se ve en un registro exitoso"
   },
   {
    "id": "TC-RN-235-B-1",
@@ -17826,7 +18221,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza.",
+   "categoria": "Solo se ve en un registro exitoso"
   },
   {
    "id": "TC-RN-235-C-1",
@@ -17874,7 +18273,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza.",
+   "categoria": "Solo se ve en un registro exitoso"
   },
   {
    "id": "TC-RN-237-A-1",
@@ -17922,7 +18325,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-237-B-1",
@@ -17970,7 +18377,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-238-A-1",
@@ -18018,7 +18429,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-238-B-1",
@@ -18066,7 +18481,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-240-A-1",
@@ -18119,7 +18538,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-240-B-1",
@@ -18172,7 +18595,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-240-C-1",
@@ -18225,7 +18652,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-270-1",
@@ -18276,7 +18707,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-01-1",
@@ -18344,7 +18779,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 12486229\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-02-1",
@@ -18421,7 +18860,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6470728\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-04-1",
@@ -18472,7 +18915,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-05-1",
@@ -18521,7 +18968,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-06-1",
@@ -18570,7 +19021,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Ninguna póliza de DEV carece de forma de giro.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-08-1",
@@ -18621,7 +19076,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 4848697\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-09-1",
@@ -18669,7 +19128,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-10-1",
@@ -18718,7 +19181,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-101-1",
@@ -18768,7 +19235,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-102-1",
@@ -18814,7 +19285,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-11-1",
@@ -18860,7 +19335,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-12-1",
@@ -18906,7 +19385,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-13-1",
@@ -18961,7 +19444,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-14-1",
@@ -19030,7 +19517,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 12500871\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-15-1",
@@ -19075,7 +19566,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11938298\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-16-1",
@@ -19144,7 +19639,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 12486229\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-17-1",
@@ -19192,7 +19691,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 1\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-18-1",
@@ -19244,7 +19747,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6470728\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-20-1",
@@ -19262,8 +19769,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -19290,7 +19797,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "ensayo",
+   "evidencia": "Despues de DA-36 la verificacion de misma mora se ejecuta por cada concepto del alta: TC-RN-NEW-34-1 rechaza con 1026 desde esa rutina (suite del 2026-12-11).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-22-1",
@@ -19337,7 +19848,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Ninguna póliza de DEV carece de forma de giro.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-23-1",
@@ -19389,7 +19904,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-24-1",
@@ -19438,7 +19957,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-25-1",
@@ -19490,7 +20013,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 640538\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-26-1",
@@ -19539,7 +20066,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-27-1",
@@ -19588,7 +20119,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-28-1",
@@ -19642,7 +20177,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-29-1",
@@ -19687,7 +20226,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6451518\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-30-1",
@@ -19735,7 +20278,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio.",
+   "categoria": "Bloqueado por un defecto"
   },
   {
    "id": "TC-RN-NEW-31-1",
@@ -19784,7 +20331,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-32-1",
@@ -19833,7 +20384,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-37-1",
@@ -19851,8 +20406,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -19881,7 +20436,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): se inserta la deuda con la solicitud y la mora, estado '01', desfase 0, reportado a cobranza 'N', el usuario de la operacion, fecha de modificacion y las demas fechas nulas.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-38-1",
@@ -19929,7 +20488,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio.",
+   "categoria": "Bloqueado por un defecto"
   },
   {
    "id": "TC-RN-NEW-41-1",
@@ -19947,8 +20510,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -19977,7 +20540,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el aviso hereda la solicitud, la fecha de siniestro igual a la mora y la fecha de estado igual a la fecha de aviso.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-42-1",
@@ -19995,8 +20562,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -20025,7 +20592,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el aviso hereda numero, clase y ramo de la poliza de la deuda.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-43-1",
@@ -20043,8 +20614,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -20073,7 +20644,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el aviso queda con numero de certificado, el mismo que hereda el amparo.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-45-1",
@@ -20121,7 +20696,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "No observable en el estado final: el cobrador queda nulo en el alta y luego lo llena RN-155 (aviso 5020).",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-NEW-49-1",
@@ -20139,8 +20718,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -20167,7 +20746,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "La anulacion confirma de inmediato y responde 'El siniestro ha sido anulado' (COMMIT en DEV el 2026-12-11; la segunda verificacion encontro el aviso en estado 06).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-50-1",
@@ -20220,7 +20803,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-51-1",
@@ -20238,8 +20825,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -20268,7 +20855,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): se inserta el aviso en AVSOS_SNSTROS con las columnas de captura y de PRE-INSERT.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-52-1",
@@ -20316,7 +20907,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-53-1",
@@ -20367,7 +20962,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 902594\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-55-1",
@@ -20420,7 +21019,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-57-1",
@@ -20468,7 +21071,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-59-1",
@@ -20486,8 +21093,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -20516,7 +21123,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): se inserta el amparo 01 en AMPROS_SNSTROS con clave, herencia, valores y estado.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-60-1",
@@ -20534,8 +21145,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -20564,7 +21175,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "El borrado del concepto RE02 con COMMIT del 2026-12-11 actualiza el amparo (valores avisado y constituido) sin borrarlo.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-61-1",
@@ -20612,7 +21227,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica).",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-NEW-63-1",
@@ -20663,7 +21282,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-66-1",
@@ -20710,7 +21333,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-67-1",
@@ -20760,7 +21387,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-68-1",
@@ -20807,7 +21438,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-69-1",
@@ -20856,7 +21491,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-70-1",
@@ -20907,7 +21546,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-71-1",
@@ -20959,7 +21602,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-72-1",
@@ -21009,7 +21656,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-73-1",
@@ -21061,7 +21712,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-74-1",
@@ -21113,7 +21768,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-75-1",
@@ -21163,7 +21822,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-76-1",
@@ -21215,7 +21878,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-77-1",
@@ -21266,7 +21933,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-78-1",
@@ -21318,7 +21989,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-79-1",
@@ -21371,7 +22046,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-80-1",
@@ -21418,7 +22097,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-82-1",
@@ -21465,7 +22148,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6491753\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-83-1",
@@ -21514,7 +22201,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-84-1",
@@ -21560,7 +22251,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-85-1",
@@ -21606,7 +22301,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-86-1",
@@ -21660,7 +22359,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-87-1",
@@ -21708,7 +22411,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-88-1",
@@ -21755,7 +22462,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-89-1",
@@ -21801,7 +22512,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "La modificación de valores ya encuentra el concepto (DA-36), pero en el canon digitado sin periodos el cambio de liquidación rechaza con 1305 (D-21, pendiente de aprobación). Falta verificar los acumulados con un concepto que no se liquide.",
+   "categoria": "Bloqueado por un defecto"
   },
   {
    "id": "TC-RN-NEW-91-1",
@@ -21847,7 +22562,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-92-1",
@@ -21865,8 +22584,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -21895,7 +22614,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): cada concepto queda con liquidacion '02', fecha de reporte igual a la fecha de aviso, estado '02' y el usuario de la operacion.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-93-1",
@@ -21913,8 +22636,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -21943,7 +22666,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): se inserta cada concepto en VLRES_SNSTROS con periodos, valores avisado y constituido y las claves del amparo.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-94-1",
@@ -21961,8 +22688,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -21991,7 +22718,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "ensayo",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-11, despues de DA-36 (D-20): la modificacion del valor del concepto RE01 de un siniestro de prueba actualiza VLRES_SNSTROS (periodos y totales), el amparo, el aviso y la deuda, con historia del valor (codigo 0).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-95-1",
@@ -22009,8 +22740,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -22039,7 +22770,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "El borrado del concepto elimina su fila de VLRES_SNSTROS (2 a 1 filas) y de VLRES_DDAS, con COMMIT en DEV el 2026-12-11.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-96-1",
@@ -22095,7 +22830,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige una deuda con pagos previos para repartir lo ya pagado o afianzado.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-97-1",
@@ -22113,8 +22852,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -22145,7 +22884,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el valor de la deuda por concepto en VLRES_DDAS es el constituido para el concepto 01 (tipo S, constituido distinto de 0) y el avisado para RE01 (tipo R, constituido 0), amparo 01.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-98-1",
@@ -22198,7 +22941,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige una deuda con pagos previos para repartir lo ya pagado o afianzado.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-99-1",
@@ -22251,7 +22998,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-011-1",
@@ -22296,7 +23047,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6763880\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-012-1",
@@ -22345,7 +23100,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-014-1",
@@ -22400,7 +23159,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 999999990\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-016-1",
@@ -22452,7 +23215,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6399867\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-017-1",
@@ -22504,7 +23271,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6240648\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-021-1",
@@ -22549,7 +23320,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-022-1",
@@ -22599,7 +23374,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-023-1",
@@ -22653,7 +23432,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-024-1",
@@ -22698,7 +23481,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7908302\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-025-1",
@@ -22754,7 +23541,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-026-1",
@@ -22807,7 +23598,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-027-A-1",
@@ -22852,7 +23647,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6143698\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-028-A-1",
@@ -22906,7 +23705,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "La marca de póliza provisoria viene de Tronador y no apareció en las pólizas probadas.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-028-B-1",
@@ -22958,7 +23761,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6111273\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-029-A-1",
@@ -23010,7 +23817,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 10831172\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-029-B-1",
@@ -23062,7 +23873,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 2288269\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-031-1",
@@ -23108,7 +23923,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11558256\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-032-1",
@@ -23156,7 +23975,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-043-1",
@@ -23203,7 +24026,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7675308\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-044-1",
@@ -23249,7 +24076,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7766047\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-045-1",
@@ -23295,7 +24126,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 10911828\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-046-1",
@@ -23339,7 +24174,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-047-1",
@@ -23395,7 +24234,11 @@
      "titulo": "Datos en ARRNDTRIOS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-067-1",
@@ -23443,7 +24286,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Falta un usuario de prueba con permiso de desocupación (submódulo IDSCPCION). Lo crea el DBA.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-069-1",
@@ -23489,7 +24336,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-069-2",
@@ -23535,7 +24386,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11532118\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-073-1",
@@ -23590,7 +24445,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 1670154\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-078-A-1",
@@ -23608,8 +24467,8 @@
     "categoria": "VALIDACION",
     "http": 400
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -23638,7 +24497,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "ensayo",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-11: alta con desfase de 30 dias de una solicitud retirada sin valor asegurado vigente del amparo basico (0 filas en RSGOS_VGNTES_AVLOR): rechaza con 1037 RN-078-A, confirmado con la traza.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-081-1",
@@ -23686,7 +24549,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-083-1",
@@ -23740,7 +24607,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-084-1",
@@ -23788,7 +24659,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige póliza de desempleo; la rutina está vacía en DEV.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-086-1",
@@ -23806,8 +24681,8 @@
     "categoria": "NOTIFICACION",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -23834,7 +24709,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Alta con COMMIT en DEV el 2026-12-11 de una solicitud retirada con el canon 01 en 3 periodos: la respuesta del adapter trae el aviso 5014 'No puede cambiar los periodos. El sistema ha detectado un retiro del seguro.' (confirmado por la persona). Tambien en 3 de 3 ensayos con ROLLBACK.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-088-1",
@@ -23880,7 +24759,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-089-1",
@@ -23926,7 +24809,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-090-1",
@@ -23972,7 +24859,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-091-A-1",
@@ -24018,7 +24909,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-091-B-1",
@@ -24062,7 +24957,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-105-B-1",
@@ -24108,7 +25007,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-115-1",
@@ -24161,7 +25064,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 640538\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-116-A-1",
@@ -24208,7 +25115,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 640538\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-116-B-1",
@@ -24257,7 +25168,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-118-1",
@@ -24307,7 +25222,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige un arrendatario hallado y a la vez sin póliza ni estudio con arrendatario. Casi inalcanzable.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-121-1",
@@ -24353,7 +25272,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-123-1",
@@ -24402,7 +25325,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "No hay dos avisos vigentes con la misma solicitud y mora.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-125-1",
@@ -24451,7 +25378,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige riesgo vigente reciente sin recibos y mora anterior al vigente, pero choca con RN-024.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-132-1",
@@ -24498,7 +25429,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Los períodos no pasan de 2 con ninguna mora probada.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-134-1",
@@ -24547,7 +25482,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-140-1",
@@ -24600,7 +25539,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-141-1",
@@ -24653,7 +25596,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-146-1",
@@ -24667,41 +25614,43 @@
    "prioridad": "media",
    "esperado": {
     "codigo": 1017,
-    "constante": "C_ERR_FECHA_AVISO_DIFERENTE",
-    "categoria": "VALIDACION",
-    "http": 400
+    "constante": "C_ERR_FECHA_AVISO_DIFERENTE"
    },
-   "estado": "plantilla",
-   "resultado": null,
-   "obtenido": null,
-   "regla_obtenida": null,
-   "datos": "",
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 1017,
+   "regla_obtenida": "RN-146",
+   "datos": "Modificacion del siniestro 2026101484 (fecha de aviso en AVSOS_SNSTROS 2026-11-25) con fecha de aviso digitada hoy. Mismo dato que TC-HALLAZGO-D16; RN-146 tras DA-36 (D-16 corregido). Barrera: concepto ZZ (1022)",
    "descripcion": "La fecha de aviso del siniestro (SNA_FCHA_AVSO) debe coincidir con la fecha de aviso digitada (DRV_FCHA_AVISO). Si es válida se ejecuta POST.",
    "tecnico": "IF :SNA.SNA_FCHA_AVSO != :DVA.DRV_FCHA_AVISO",
    "efecto_bd": [
     "AVSOS_SNSTROS"
    ],
-   "mensaje": "",
+   "mensaje": "La fecha de aviso siniestro es diferente a la fecha de aviso",
    "comprobar": [],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_SUCURSAL := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_COMPANIA := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_FCHA_AVISO := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_FCHA_MRA := NULL; -- COMPLETAR: ver la condicion del caso\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1017 (C_ERR_FECHA_AVISO_DIFERENTE)\n  ROLLBACK;\nEND;\n/",
-   "solicitud": null,
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  V_ENT.P_FCHA_MRA := DATE '2026-10-01';\n  V_ENT.P_NMRO_SNSTRO := 2026101484;\n  V_ENT.P_RAM_CDGO := '12';\n  V_ENT.P_CONCEPTOS(1).CNCPTO_VLOR := 'ZZ';\n  V_ENT.P_CONCEPTOS(1).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(1).VLOR_AVSDO := 1000000;\n  V_ENT.P_CONCEPTOS(1).VLOR_CNSTTDO := 1000000;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1017 (C_ERR_FECHA_AVISO_DIFERENTE)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "6341511",
    "consultas": [
     {
      "tabla": "ARRNDTRIOS",
      "titulo": "Datos en ARRNDTRIOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_VGNTES_ARRNDMNTOS",
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_PLZAS",
      "titulo": "Datos en DDAS_PLZAS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-147-1",
@@ -24756,7 +25705,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-150-1",
@@ -24805,7 +25758,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-152-1",
@@ -24858,7 +25815,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-162-1",
@@ -24904,7 +25865,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Semilla 2 lista (límite de cobertura de 12 meses, aviso 5016): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-172-1",
@@ -24950,7 +25915,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Los conceptos S sin base mensual tienen la base igual a su código y RN-NEW-90 los rechaza antes.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-181-1",
@@ -24999,7 +25968,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7909234\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-182-1",
@@ -25047,7 +26020,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 10156842\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-232-1",
@@ -25095,7 +26072,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-236-1",
@@ -25141,7 +26122,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 969696963\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-239-A-1",
@@ -25195,7 +26180,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-239-B-1",
@@ -25248,7 +26237,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-250-1",
@@ -25299,7 +26292,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-252-A-1",
@@ -25350,7 +26347,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-252-B-1",
@@ -25401,7 +26402,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-252-C-1",
@@ -25452,7 +26457,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-252-D-1",
@@ -25503,7 +26512,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-252-E-1",
@@ -25554,7 +26567,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-252-F-1",
@@ -25605,7 +26622,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-252-G-1",
@@ -25656,7 +26677,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-254-A-1",
@@ -25707,7 +26732,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-254-B-1",
@@ -25758,7 +26787,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-254-C-1",
@@ -25809,7 +26842,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-256-A-1",
@@ -25858,7 +26895,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-256-B-1",
@@ -25907,7 +26948,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-262-A-1",
@@ -25953,7 +26998,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-262-B-1",
@@ -25999,7 +27048,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-263-A-1",
@@ -26043,7 +27096,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-263-B-1",
@@ -26091,7 +27148,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-268-1",
@@ -26139,7 +27200,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Candidato a defecto D-19: el aviso 5008 se emite, pero el UPDATE de la mora de la deuda falla con ORA-02292 (SNA_DVA_FK, hay avisos hijos) y el resultado es 9999. Falta confirmar con la restricción y la forma.",
+   "categoria": "Bloqueado por un defecto"
   },
   {
    "id": "TC-RN-NEW-03-1",
@@ -26187,7 +27252,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "El aviso 5010 solo se emite con modo nulo (consulta), pero la validación de la causa corre solo en el registro, donde el modo siempre es A, D o M. En el alta una causa inexistente rechaza con 1032 (RN-262-B).",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-NEW-07-1",
@@ -26235,7 +27304,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-100-1",
@@ -26288,7 +27361,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-103-1",
@@ -26332,7 +27409,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-104-1",
@@ -26386,7 +27467,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 10335240\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-19-1",
@@ -26433,7 +27518,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-21-1",
@@ -26485,7 +27574,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 4885574\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-33-1",
@@ -26534,7 +27627,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "El aviso 5007 exige un aviso con la misma mora en el alta, pero RN-012 rechaza antes con 1102. Con cambio de mora depende de D-19.",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-NEW-34-1",
@@ -26548,41 +27645,43 @@
    "prioridad": "media",
    "esperado": {
     "codigo": 1026,
-    "constante": "C_ERR_RECUPERACION_EN_CERO",
-    "categoria": "VALIDACION",
-    "http": 400
+    "constante": "C_ERR_RECUPERACION_EN_CERO"
    },
-   "estado": "plantilla",
-   "resultado": null,
-   "obtenido": null,
-   "regla_obtenida": null,
-   "datos": "",
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 1026,
+   "regla_obtenida": "RN-NEW-34",
+   "datos": "Alta sobre la solicitud base con el concepto RCC (VLRES_PRDCTO con estado de cuenta distinto de S, recuperacion) y valor avisado en cero. Mismo dato que TC-HALLAZGO-D18; RN-NEW-34 tras DA-36 (D-18 corregido). Barrera: concepto ZZ (1022)",
    "descripcion": "Un concepto distinto de siniestro (VPR_ESTDO_CNTA != 'S', recuperación) no puede ingresarse con valor avisado en cero (raise TRUE).",
    "tecnico": "IF :VSN_CNCPTO_VLOR IS NOT NULL AND NVL(EXISTE_RECUP,0) > 0 AND NVL(:DRV_VLOR_AVSDO,0) = 0 THEN MOSTRAR_MENSAJE(...,'E',TRUE)",
    "efecto_bd": [
     "VLRES_PRDCTO"
    ],
-   "mensaje": "",
+   "mensaje": "No puede ingresar la recuperacion en cero",
    "comprobar": [],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_SUCURSAL := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_COMPANIA := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_FCHA_AVISO := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_FCHA_MRA := NULL; -- COMPLETAR: ver la condicion del caso\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1026 (C_ERR_RECUPERACION_EN_CERO)\n  ROLLBACK;\nEND;\n/",
-   "solicitud": null,
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  V_ENT.P_FCHA_MRA := DATE '2026-11-01';\n  V_ENT.P_CONCEPTOS(1).CNCPTO_VLOR := 'RCC';\n  V_ENT.P_CONCEPTOS(1).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(1).VLOR_AVSDO := 0;\n  V_ENT.P_CONCEPTOS(1).VLOR_CNSTTDO := 0;\n  V_ENT.P_CONCEPTOS(2).CNCPTO_VLOR := 'ZZ';\n  V_ENT.P_CONCEPTOS(2).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(2).VLOR_AVSDO := 1000000;\n  V_ENT.P_CONCEPTOS(2).VLOR_CNSTTDO := 1000000;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1026 (C_ERR_RECUPERACION_EN_CERO)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "6341511",
    "consultas": [
     {
      "tabla": "ARRNDTRIOS",
      "titulo": "Datos en ARRNDTRIOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_VGNTES_ARRNDMNTOS",
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_PLZAS",
      "titulo": "Datos en DDAS_PLZAS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-35-1",
@@ -26630,7 +27729,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7088418\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-36-1",
@@ -26686,7 +27789,11 @@
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Las liquidaciones candidatas son de un solo día con hora; la mora sin hora no cae en el rango.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-46-1",
@@ -26734,7 +27841,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-47-1",
@@ -26783,7 +27894,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-48-1",
@@ -26831,7 +27946,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-54-1",
@@ -26879,7 +27998,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-65-1",
@@ -26931,7 +28054,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7899186\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-81-1",
@@ -26978,7 +28105,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
+   "categoria": "No automatizable"
   },
   {
    "id": "TC-RN-NEW-90-1",
@@ -27027,7 +28158,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-035-A-1",
@@ -27045,8 +28180,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -27075,7 +28210,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el aviso nuevo queda en estado de siniestro '01', estado de pago '00' y tipo de cobranza 'C'.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-038-1",
@@ -27093,8 +28232,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -27123,7 +28262,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Despues de la anulacion con COMMIT del 2026-12-11 el aviso con amparo no se borra: queda en estado 06 con su amparo.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-039-1",
@@ -27141,8 +28284,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -27171,7 +28314,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Despues de la anulacion con COMMIT del 2026-12-11 el amparo con concepto no se borra: amparo y concepto siguen existiendo.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-040-1",
@@ -27189,8 +28336,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -27219,7 +28366,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "Despues de la anulacion con COMMIT del 2026-12-11 la deuda con aviso no se borra.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-042-A-1",
@@ -27267,7 +28418,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica).",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-042-B-1",
@@ -27315,7 +28470,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica).",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-051-A-1",
@@ -27371,7 +28530,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 12500871\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-051-B-1",
@@ -27426,7 +28589,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7309894\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-052-1",
@@ -27481,7 +28648,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7309894\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-071-1",
@@ -27532,7 +28703,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-072-1",
@@ -27583,7 +28758,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-075-A-1",
@@ -27631,7 +28810,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-075-B-1",
@@ -27679,7 +28862,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-075-C-1",
@@ -27727,7 +28914,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-077-1",
@@ -27781,7 +28972,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-082-1",
@@ -27828,7 +29023,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-100-1",
@@ -27846,8 +29045,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -27877,7 +29076,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el amparo hereda del aviso ramo, item, fecha de mora, siniestro y certificado.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-102-A-1",
@@ -27895,8 +29098,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -27925,7 +29128,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el amparo nuevo queda con valor pagado 0 y estado '02'.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-102-B-1",
@@ -27943,8 +29150,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -27973,7 +29180,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): el amparo queda con el usuario de la operacion y fecha de modificacion.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-110-1",
@@ -28020,7 +29231,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-122-1",
@@ -28068,7 +29283,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Propiedad de pantalla (ítems no editables) sin equivalente en la API.",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-161-1",
@@ -28086,8 +29305,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -28116,7 +29335,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "ensayo",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-11 de una solicitud sin limite de cobertura: el calculo del vencimiento sale por la excepcion, queda nulo y el alta no se objeta (codigo 0, sin aviso 5016).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-164-1",
@@ -28169,7 +29392,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-166-1",
@@ -28215,7 +29442,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-269-A-1",
@@ -28233,8 +29464,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -28263,7 +29494,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): la deuda nueva queda con fecha de desocupacion y de ultimo pago nulas y reportado a cobranza 'N'.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-269-B-1",
@@ -28281,8 +29516,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -28311,7 +29546,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "commit",
+   "evidencia": "En las 3 altas con COMMIT del 2026-12-11 (leidas despues con SELECT): la deuda nueva queda con el usuario de la operacion y la fecha del sistema.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-44-1",
@@ -28359,7 +29598,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "No observable en el estado final: la sincronización CO532 sobrescribe el usuario del aviso con ADMSISA.",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-NEW-56-1",
@@ -28411,7 +29654,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-62-1",
@@ -28458,7 +29705,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-RN-NEW-64-1",
@@ -28509,7 +29760,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
+   "categoria": "Falta resultado esperado"
   },
   {
    "id": "TC-HALLAZGO-D11",
@@ -28566,7 +29821,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 969696963\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-CONSULTA-01",
@@ -28610,7 +29869,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-REGISTRO-01",
@@ -28654,7 +29917,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-REGISTRO-02",
@@ -28698,7 +29965,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-REG-RN-025",
@@ -28742,7 +30013,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-HALLAZGO-D3",
@@ -28791,7 +30066,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 7496371\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-BORRAR-01",
@@ -28835,7 +30114,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-ANULAR-01",
@@ -28879,7 +30162,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-232-2",
@@ -28923,7 +30210,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-REGISTRO-03",
@@ -28967,7 +30258,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-REGISTRO-04",
@@ -29011,7 +30306,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-REGISTRO-05",
@@ -29055,7 +30354,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-ENT-REGISTRO-06",
@@ -29099,7 +30402,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-HALLAZGO-D4",
@@ -29143,7 +30450,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-HALLAZGO-D5",
@@ -29187,7 +30498,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-103-1-C01",
@@ -29231,7 +30546,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-091-B-1-C01",
@@ -29275,7 +30594,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-HALLAZGO-D16",
@@ -29291,15 +30614,15 @@
     "codigo": 1017,
     "constante": "C_ERR_FECHA_AVISO_DIFERENTE"
    },
-   "estado": "falla",
-   "resultado": "FALLA",
-   "obtenido": 1022,
-   "regla_obtenida": "RN-121",
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 1017,
+   "regla_obtenida": "RN-146",
    "datos": "Modificacion del siniestro 2026101484 (fecha de aviso en AVSOS_SNSTROS 2026-11-25) con fecha de aviso digitada hoy. Deberia rechazar con 1017 (RN-146), pero PRC_VALIDAR_COHERENCIA_FECHAS corre dentro de PRC_ORQ_VALIDAR_CABECERA_ALTA, antes de que PRC_CARGAR_AVISO_EXISTENTE cargue SNA_FCHA_AVSO; con el campo nulo la regla no se evalua y el caso llega a la barrera ZZ (1022). En el alta SNA_FCHA_AVSO siempre es nulo. Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)",
    "descripcion": "",
    "tecnico": "",
    "efecto_bd": [],
-   "mensaje": "El Concepto No Existe",
+   "mensaje": "La fecha de aviso siniestro es diferente a la fecha de aviso",
    "comprobar": [],
    "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  V_ENT.P_FCHA_MRA := DATE '2026-10-01';\n  V_ENT.P_NMRO_SNSTRO := 2026101484;\n  V_ENT.P_RAM_CDGO := '12';\n  V_ENT.P_CONCEPTOS(1).CNCPTO_VLOR := 'ZZ';\n  V_ENT.P_CONCEPTOS(1).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(1).VLOR_AVSDO := 1000000;\n  V_ENT.P_CONCEPTOS(1).VLOR_CNSTTDO := 1000000;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1017 (C_ERR_FECHA_AVISO_DIFERENTE)\n  ROLLBACK;\nEND;\n/",
    "solicitud": "6341511",
@@ -29319,7 +30642,11 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-HALLAZGO-D17",
@@ -29363,7 +30690,59 @@
      "titulo": "Datos en DDAS_PLZAS",
      "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11822886\n   AND ROWNUM <= 50;"
     }
-   ]
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
+  },
+  {
+   "id": "TC-HALLAZGO-D18",
+   "regla": "RN-NEW-34",
+   "titulo": "Un concepto de recuperación no puede ingresarse con valor avisado en cero",
+   "tipo": "negativo",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "prioridad": null,
+   "esperado": {
+    "codigo": 1026,
+    "constante": "C_ERR_RECUPERACION_EN_CERO"
+   },
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 1026,
+   "regla_obtenida": "RN-NEW-34",
+   "datos": "Alta sobre la solicitud base con el concepto RCC (VLRES_PRDCTO con estado de cuenta distinto de S, recuperacion) y valor avisado en cero. Deberia rechazar con 1026 (RN-NEW-34), pero PRC_VERIFICAR_MISMA_MORA corre dentro de PRC_ORQ_VALIDAR_FECHAS_ALTA antes de cargar los conceptos y sale por NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO); el caso llega a la barrera ZZ (1022). Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)",
+   "descripcion": "",
+   "tecnico": "",
+   "efecto_bd": [],
+   "mensaje": "No puede ingresar la recuperacion en cero",
+   "comprobar": [],
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  V_ENT.P_FCHA_MRA := DATE '2026-11-01';\n  V_ENT.P_CONCEPTOS(1).CNCPTO_VLOR := 'RCC';\n  V_ENT.P_CONCEPTOS(1).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(1).VLOR_AVSDO := 0;\n  V_ENT.P_CONCEPTOS(1).VLOR_CNSTTDO := 0;\n  V_ENT.P_CONCEPTOS(2).CNCPTO_VLOR := 'ZZ';\n  V_ENT.P_CONCEPTOS(2).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(2).VLOR_AVSDO := 1000000;\n  V_ENT.P_CONCEPTOS(2).VLOR_CNSTTDO := 1000000;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1026 (C_ERR_RECUPERACION_EN_CERO)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "6341511",
+   "consultas": [
+    {
+     "tabla": "ARRNDTRIOS",
+     "titulo": "Datos en ARRNDTRIOS",
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
+    },
+    {
+     "tabla": "DDAS_VGNTES_ARRNDMNTOS",
+     "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
+    },
+    {
+     "tabla": "DDAS_PLZAS",
+     "titulo": "Datos en DDAS_PLZAS",
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
+    }
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
   }
  ],
  "codigos": [
@@ -29892,7 +31271,8 @@
     "RN-NEW-34"
    ],
    "casos": [
-    "TC-RN-NEW-34-1"
+    "TC-RN-NEW-34-1",
+    "TC-HALLAZGO-D18"
    ]
   },
   {
@@ -31388,7 +32768,7 @@
   },
   {
    "id": "Q-22c38d903b",
-   "ref": "PRC_CARGAR_DATOS_POLIZA:633",
+   "ref": "PRC_CARGAR_DATOS_POLIZA:695",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_CARGAR_DATOS_POLIZA: T_CONTEXTO no tiene campo para POL_FCHA_HSTA_ACTUAL (vigencia actual hasta de PLZAS)",
    "pregunta": "En PRC_CARGAR_DATOS_POLIZA: T_CONTEXTO no tiene campo para POL_FCHA_HSTA_ACTUAL (vigencia actual hasta de PLZAS)",
@@ -31401,7 +32781,7 @@
   },
   {
    "id": "Q-a453c44d75",
-   "ref": "PRC_VALIDAR_POLIZA_NO_PROVISORIA:1842",
+   "ref": "PRC_VALIDAR_POLIZA_NO_PROVISORIA:2011",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_VALIDAR_POLIZA_NO_PROVISORIA: confirmar nombre y firma de SIM_PCK_NOVEDADES_LIBERTADOR (D-10) y mover 3/37/486 a la especificacion",
    "pregunta": "En PRC_VALIDAR_POLIZA_NO_PROVISORIA: confirmar nombre y firma de SIM_PCK_NOVEDADES_LIBERTADOR (D-10) y mover 3/37/486 a la especificacion",
@@ -31414,7 +32794,7 @@
   },
   {
    "id": "Q-1a99f294bc",
-   "ref": "PRC_CALCULAR_RANGO_COBRO:1916",
+   "ref": "PRC_CALCULAR_RANGO_COBRO:2093",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_CALCULAR_RANGO_COBRO: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)",
    "pregunta": "En PRC_CALCULAR_RANGO_COBRO: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)",
@@ -31427,7 +32807,7 @@
   },
   {
    "id": "Q-1bfde5fd43",
-   "ref": "PRC_VALIDAR_CONCEPTO_PRODUCTO:2453",
+   "ref": "PRC_VALIDAR_CONCEPTO_PRODUCTO:2689",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)",
    "pregunta": "En PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)",
@@ -31440,7 +32820,7 @@
   },
   {
    "id": "Q-986e7e841e",
-   "ref": "PRC_CALCULAR_TOTALES_CONCEPTO:2669",
+   "ref": "PRC_CALCULAR_TOTALES_CONCEPTO:2929",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)",
    "pregunta": "En PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)",
@@ -31453,7 +32833,7 @@
   },
   {
    "id": "Q-f9874d0564",
-   "ref": "PRC_RESOLVER_CARGA_RETIRO:4235",
+   "ref": "PRC_RESOLVER_CARGA_RETIRO:4642",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
    "pregunta": "En PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
@@ -31466,7 +32846,7 @@
   },
   {
    "id": "Q-5f4ae69e9d",
-   "ref": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4320",
+   "ref": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4741",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR",
    "pregunta": "En PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR",
@@ -31479,7 +32859,7 @@
   },
   {
    "id": "Q-08ae2b848a",
-   "ref": "PRC_RECARGAR_POR_CAMBIO_MORA:4558",
+   "ref": "PRC_RECARGAR_POR_CAMBIO_MORA:5006",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
    "pregunta": "En PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
@@ -31492,7 +32872,7 @@
   },
   {
    "id": "Q-1657c49ece",
-   "ref": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5045",
+   "ref": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5564",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes",
    "pregunta": "En PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes",
@@ -31505,7 +32885,7 @@
   },
   {
    "id": "Q-bcabdc5dcf",
-   "ref": "(cabecera):6231",
+   "ref": "(cabecera):6847",
    "tipo": "pendiente_codigo",
    "titulo": "(cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.",
    "pregunta": "En (cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.",
@@ -31518,7 +32898,7 @@
   },
   {
    "id": "Q-005c410d6c",
-   "ref": "(cabecera):6491",
+   "ref": "(cabecera):7133",
    "tipo": "pendiente_codigo",
    "titulo": "(cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.",
    "pregunta": "En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.",
@@ -31531,7 +32911,7 @@
   },
   {
    "id": "Q-20fa808e56",
-   "ref": "(cabecera):6538",
+   "ref": "(cabecera):7190",
    "tipo": "pendiente_codigo",
    "titulo": "(cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
    "pregunta": "En (cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
@@ -31544,7 +32924,7 @@
   },
   {
    "id": "Q-0a5f4a5f93",
-   "ref": "(cabecera):6590",
+   "ref": "(cabecera):7258",
    "tipo": "pendiente_codigo",
    "titulo": "(cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
    "pregunta": "En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
@@ -34250,17 +35630,17 @@
    },
    "PACKAGE BODY": {
     "estado": "VALID",
-    "ddl": "2026-12-03 15:19:07"
+    "ddl": "2026-12-09 09:18:27"
    }
   },
   "gates": {
    "gate1": true,
    "gate2": true
   },
-  "huella_casos": "68d889f6ecb7",
-  "casos_total": 331,
-  "casos_ejecutados": 88,
-  "casos_con_falla": 2,
+  "huella_casos": "28d1004f3ac5",
+  "casos_total": 332,
+  "casos_ejecutados": 130,
+  "casos_con_falla": 1,
   "esquemas": {
    "guia": 2
   }

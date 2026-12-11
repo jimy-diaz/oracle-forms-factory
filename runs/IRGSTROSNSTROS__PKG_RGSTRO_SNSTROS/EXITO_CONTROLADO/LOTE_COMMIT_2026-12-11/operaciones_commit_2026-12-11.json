@@ -1,0 +1,12 @@
+{
+ "archivo": "operaciones_commit_2026-12-11",
+ "nombre": "Borrar concepto y anular con COMMIT del 2026-12-11 (ESCRIBE)",
+ "descripcion": "# Borrar concepto y anular con COMMIT (ESCRIBE en DEV, 2026-12-11)\n\nSiniestros propios de QA_EXITO_CTRL. Ensayados con ROLLBACK el 2026-12-11 con codigo 0. Plan: `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/PLAN_OPERACIONES_2026-12-11.md`.",
+ "operaciones": [
+  {"operacion": "PRC_BORRAR_CONCEPTO_API", "solicitud": 11520574, "siniestro": 2026101491, "mora": "2026-11-23",
+   "perfil": "Borra el concepto RE02 del amparo 01 del siniestro 2026101491 (alta del 2026-12-03, conceptos RE01 y RE02).",
+   "parametros": {"p_cdgo_ampro": "01", "p_cncpto_vlor": "RE02"}},
+  {"operacion": "PRC_ANULAR_SINIESTRO_API", "solicitud": 5063598, "siniestro": 2026101508, "mora": "2026-12-01",
+   "perfil": "Anula el siniestro 2026101508 (alta L3 de hoy, carga automatica)."}
+ ]
+}

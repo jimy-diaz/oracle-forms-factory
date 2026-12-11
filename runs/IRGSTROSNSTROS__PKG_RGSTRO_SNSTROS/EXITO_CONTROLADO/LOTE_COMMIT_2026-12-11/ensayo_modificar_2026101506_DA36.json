@@ -1,0 +1,37 @@
+{
+ "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+ "solicitud": 5853004,
+ "siniestro": 2026101506,
+ "codigo": 1305,
+ "regla": "RN-NEW-91",
+ "mensaje": "Error en el cambio de la liquidacion",
+ "advertencias": null,
+ "client_info": "LIQ_CAMBIO: rechazo 1001",
+ "crud": {
+  "AVSOS_SNSTROS": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 1
+  },
+  "VLRES_SNSTROS": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 1
+  },
+  "HSTRCO_VLRES_SNSTROS": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 0
+  },
+  "CO532_AUD_DIST": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 0
+  },
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 0
+  }
+ },
+ "segunda_sesion_vio_filas": [],
+ "no_restauradas_tras_rollback": [],
+ "bitacoras_autonomas": {
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": 1
+ }
+}

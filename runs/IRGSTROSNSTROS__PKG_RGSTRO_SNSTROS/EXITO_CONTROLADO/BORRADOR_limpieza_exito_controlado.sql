@@ -134,3 +134,67 @@
 --    AND FECHA >= TO_DATE('2026-12-03 15:07:00', 'YYYY-MM-DD HH24:MI:SS')
 --    AND FECHA <  TO_DATE('2026-12-03 15:21:00', 'YYYY-MM-DD HH24:MI:SS');
 -- COMMIT;
+-- 10. ENSAYOS DEL 2026-12-11 (LOTE_ALTAS/INFORME_LOTE_20261211T092856.md, log_pruebas_altas.jsonl y ensayos previos al COMMIT). Todo con ROLLBACK.
+--    Dejaron 6 filas autonomas en CO532_AUD_DIST: COD_AUD 223539485 (09:28:36), 223539486 (09:29:05), 223539487 (09:29:35), 223539488 (09:30:07),
+--    223539492 (10:10:53) y 223539493 (10:11:23), SINIESTRO_COD_SIN 2026101506 (no existe: el consecutivo se deshizo; el ultimo real es 2026101505,
+--    de otro usuario), FUNCION 'DATOS ALISTAMIENTO', PASO 99, HIST_DISTR_COD_HIS_DIS -1.
+--    Los COD_AUD 223539489 a 223539491 NO son nuestros (no los toques). El proximo siniestro real del ramo 12 recibira el 2026101506
+--    y heredaria estas filas: limpiar ANTES de las altas con COMMIT. La ejecuta la persona o el DBA, nunca la fabrica.
+--    Los 2 rechazos de modificacion (ORA-02292, 09:35) tambien dejaron 1 fila cada uno en CO532_AUD_INTEGR_SINIESTRO_SAI: el DBA decide si las limpia.
+-- Paso 1: debe devolver 6.
+-- SELECT COUNT(*)
+--   FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101506
+--    AND COD_AUD IN (223539485, 223539486, 223539487, 223539488, 223539492, 223539493)
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-11 09:28:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-11 10:12:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "6 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101506
+--    AND COD_AUD IN (223539485, 223539486, 223539487, 223539488, 223539492, 223539493)
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-11 09:28:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-11 10:12:00', 'YYYY-MM-DD HH24:MI:SS');
+-- COMMIT;
+-- 11. ENSAYOS DE RESERVA DEL 2026-12-11 (LOTE_ALTAS/lote_reserva_2026-12-11.json, log_pruebas_altas.jsonl). Todo con ROLLBACK.
+--    Dejaron 2 filas autonomas en CO532_AUD_DIST: COD_AUD 223539588 (11:20:55) y 223539589 (11:21:28), SINIESTRO_COD_SIN 2026101509
+--    (no existe: el consecutivo se deshizo; el ultimo real es 2026101508), FUNCION 'DATOS ALISTAMIENTO', PASO 99, HIST_DISTR_COD_HIS_DIS -1.
+--    El ensayo de desfase de las 11:18 rechazo antes de escribir y no dejo filas. El proximo siniestro real del ramo 12 recibira el
+--    2026101509 y heredaria estas 2 filas: limpiar ANTES de la proxima alta. La ejecuta la persona o el DBA, nunca la fabrica.
+-- Paso 1: debe devolver 2.
+-- SELECT COUNT(*)
+--   FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101509 AND COD_AUD IN (223539588, 223539589)
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-11 11:20:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-11 11:22:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "2 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101509 AND COD_AUD IN (223539588, 223539589)
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-11 11:20:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-11 11:22:00', 'YYYY-MM-DD HH24:MI:SS');
+-- COMMIT;
+-- 12. ENSAYOS POSTERIORES A DA-36 DEL 2026-12-11 (RM01, bases de las semillas y sus trazas). Todo con ROLLBACK.
+--    REEMPLAZA a la seccion 11 (incluye sus 2 filas): usa esta y no la 11.
+--    Filas autonomas en CO532_AUD_DIST, todas con SINIESTRO_COD_SIN 2026101509 (no existe; el ultimo real es 2026101508),
+--    FUNCION 'DATOS ALISTAMIENTO', PASO 99, HIST_DISTR_COD_HIS_DIS -1: COD_AUD 223539588 (11:20:55), 223539589 (11:21:28),
+--    223539593 (11:52:15), 223539594 (11:52:53), 223539595 (11:54:05), 223539596 (11:54:33) y 223539597 (11:54:55).
+--    Los COD_AUD 223539590 a 223539592 NO son de la fabrica: no los toques. Limpiar ANTES de la proxima alta real y antes de las semillas.
+-- Paso 1: debe devolver 7.
+-- SELECT COUNT(*)
+--   FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101509
+--    AND COD_AUD IN (223539588, 223539589, 223539593, 223539594, 223539595, 223539596, 223539597)
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-11 11:20:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-11 11:56:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "7 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101509
+--    AND COD_AUD IN (223539588, 223539589, 223539593, 223539594, 223539595, 223539596, 223539597)
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-11 11:20:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-11 11:56:00', 'YYYY-MM-DD HH24:MI:SS');
+-- COMMIT;

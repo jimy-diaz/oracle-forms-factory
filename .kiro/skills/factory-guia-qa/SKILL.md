@@ -62,6 +62,21 @@ Problemas que aparecieron y cómo se resolvieron:
 - Apps Script: un `<?` dentro de los datos se toma como scriptlet; el generador lo escapa como `\u003c?` en `Datos.html`, y falla si la plantilla lo trae.
 - Un HTML no debe usar `innerHTML` con datos: todo se arma con `createElement` y `textContent`.
 
+## Casos verificados con COMMIT (2026-12-11)
+
+Los éxitos de las operaciones que escriben no pasan por `ejecutar_pruebas`. Para que la guía los cuente, regístralos en `runs/<corrida>/evidencias_exito.json` (`casos: {ID: {fecha, archivo, evidencia}}`): el generador los marca como ejecutados, con la etiqueta "Con COMMIT en DEV" y el texto de evidencia en la ficha, y `clasificar_no_ejecutables.py` deja de contarlos como plantilla.
+- Escribe la evidencia **sin números de solicitud ni de siniestro**: cita el archivo del resultado (`EXITO_CONTROLADO/.../RESULTADO_*.md`).
+- Agrega un caso solo si el COMMIT prueba exactamente lo que describe (por ejemplo, el aviso en la respuesta del adapter, confirmado por la persona). Los casos de falla de persistencia (1301, 1305...) no se cubren con un éxito.
+- Primer registro (2026-12-11): 7 casos (los 3 caminos felices, RN-NEW-49, RN-NEW-95, RN-086 y RN-155-A). La guía queda en 332 casos: 93 con datos reales, 3 hallazgos y 236 en plantilla.
+- Cada caso lleva `via`: `commit` (etiqueta "Con COMMIT en DEV") o `ensayo` (etiqueta "Ensayo con ROLLBACK en DEV", para un rechazo confirmado con traza que no se puede llevar al escenario por la barrera ZZ).
+- **Comportamientos del registro:** muchos se verifican leyendo con SELECT las filas que dejó un COMMIT (valores por defecto, herencia de claves, estados iniciales). Compara cada caso columna por columna y anota en `COBERTURA_*.md` lo comprobado; no lo cuentes si la columna la sobrescribe otro proceso (CO532 pisa `SNA_USRIO`) o si el valor es intermedio (el cobrador nulo que luego llena RN-155). Segundo registro (2026-12-11): 27 casos más; la guía queda en 120 con datos reales y 209 en plantilla.
+
+## Motivos de los casos en plantilla (2026-12-11)
+
+Antes de generar la guía, ejecuta `python -X utf8 tools/clasificar_no_ejecutables.py --run runs/<corrida>`. Escribe `motivos_no_ejecutables.json` con la categoría y el motivo de cada caso sin escenario, y `generar_guia_qa.py` lo lee y lo muestra en la ficha del caso (`motivo` y `categoria` en `GUIA_QA.json`). Categorías: falla de base, rutina vacía, cálculo sin resultado esperado, éxito con escritura, sin dato en DEV, aviso solo visible en registro exitoso, bloqueado por defecto e inalcanzable.
+- Los motivos concretos están en el diccionario `SPECIFIC` de la herramienta (por id de caso); el resto se clasifica por código esperado y operación. Cuando un caso cambie de estado (se ejecuta, aparece un defecto o se descubre que no se puede), actualiza `SPECIFIC` y vuelve a correr la herramienta y el generador.
+- Sin el archivo, la guía sale igual, con los casos en plantilla sin motivo.
+
 ## Antes de entregar
 
 - [ ] `python -X utf8 tests/docs_check.py check` sin problemas, y `update` si cambió el número de pruebas.

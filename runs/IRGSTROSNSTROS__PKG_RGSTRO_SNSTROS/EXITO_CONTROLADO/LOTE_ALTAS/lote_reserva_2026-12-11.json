@@ -1,0 +1,1 @@
+[{"rama":"RS1. Retirada sin estudio, carga automatica (reserva)","solicitud":10427617,"sucursal":7610,"perfil":"retirada sin estudio, colectiva","esperado":0},{"rama":"RS2. Retirada sin estudio, canon 01 digitado (reserva)","solicitud":10427617,"sucursal":7610,"perfil":"retirada sin estudio, colectiva","parametros":{"p_conceptos":"01|2|1000000|1000000||"},"esperado":0}]

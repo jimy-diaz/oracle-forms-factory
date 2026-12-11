@@ -1,0 +1,45 @@
+{
+ "descripcion": "Grupo C, lote 6 (2026-12-11): casos del catalogo que destraba DA-36 (D-16 y D-18), con el dato de sus casos de hallazgo.",
+ "casos": [
+  {
+   "id": "TC-RN-146-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (fecha de aviso en AVSOS_SNSTROS 2026-11-25) con fecha de aviso digitada hoy. Mismo dato que TC-HALLAZGO-D16; RN-146 tras DA-36 (D-16 corregido). Barrera: concepto ZZ (1022)"
+  },
+  {
+   "id": "TC-RN-NEW-34-1",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-11-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "RCC",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 0,
+     "VLOR_CNSTTDO": 0
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Alta sobre la solicitud base con el concepto RCC (VLRES_PRDCTO con estado de cuenta distinto de S, recuperacion) y valor avisado en cero. Mismo dato que TC-HALLAZGO-D18; RN-NEW-34 tras DA-36 (D-18 corregido). Barrera: concepto ZZ (1022)"
+  }
+ ]
+}

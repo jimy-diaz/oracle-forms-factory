@@ -228,6 +228,19 @@ def build_cases(run: Path, design: dict, titles: dict, rules_by_id: dict) -> lis
     for case_id in list(derived) + [i for i in scenario_cases if i not in derived]:
         cases.append(_build_case(case_id, derived.get(case_id), scenario_cases.get(case_id), executed.get(case_id),
                                  scenario["entrada"], types, order, titles, rules_by_id, derived))
+    evidence_file = run / "evidencias_exito.json"
+    evidence = load_json(evidence_file)["casos"] if evidence_file.exists() else {}
+    for case in cases:
+        proof = evidence.get(case["id"]) if case["estado"] == "plantilla" else None
+        case["via"], case["evidencia"] = (proof.get("via", "commit"), proof["evidencia"]) if proof else ("", "")
+        if proof:
+            case["estado"], case["resultado"] = "ejecutado", "OK"
+    reasons_file = run / "motivos_no_ejecutables.json"
+    reasons = load_json(reasons_file)["casos"] if reasons_file.exists() else {}
+    for case in cases:
+        reason = reasons.get(case["id"]) if case["estado"] == "plantilla" else None
+        case["motivo"] = reason["motivo"] if reason else ""
+        case["categoria"] = reason["etiqueta"] if reason else ""
     return cases
 
 

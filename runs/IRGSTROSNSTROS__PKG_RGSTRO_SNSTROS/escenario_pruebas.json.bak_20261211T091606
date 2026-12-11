@@ -1,0 +1,1657 @@
+{
+ "descripcion": "Escenario de pruebas por regla de la consulta y de los rechazos del registro, la anulacion y el borrado de concepto, sobre datos reales del ambiente de desarrollo (10.1.2.76). Cada caso termina con ROLLBACK; las operaciones que escriben se llaman con P_CONFIRMAR => FALSE y solo en casos que esperan un rechazo.",
+ "entrada": {
+  "P_USUARIO": "UTPLSQL",
+  "P_NMRO_SLCTUD": 6341511,
+  "P_CDGO_SUCURSAL": 2501,
+  "P_CDGO_COMPANIA": 40
+ },
+ "operaciones_solo_lectura": [
+  "PRC_CONSULTAR_SOLICITUD"
+ ],
+ "operaciones_con_rollback": [
+  "PRC_REGISTRAR_SINIESTRO",
+  "PRC_ANULAR_SINIESTRO",
+  "PRC_BORRAR_CONCEPTO"
+ ],
+ "vigilancia_escritura": [
+  {
+   "tabla": "AVSOS_SNSTROS",
+   "columna": "SNA_USRIO"
+  },
+  {
+   "tabla": "AMPROS_SNSTROS",
+   "columna": "AMS_USRIO"
+  },
+  {
+   "tabla": "DDAS_VGNTES_ARRNDMNTOS",
+   "columna": "DVA_USRIO"
+  },
+  {
+   "tabla": "VLRES_SNSTROS",
+   "columna": "VSN_USRIO"
+  }
+ ],
+ "casos": [
+  {
+   "id": "TC-OP-PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 6341511: poliza colectiva 1836/00/12 de la sucursal 2501; riesgo vigente en RSGOS_VGNTES con asegurado 2.553.711 (amparo 01); titular con tipo NT; dos arrendatarios",
+   "comprobar": [
+    {
+     "campo": "NMRO_PLZA",
+     "igual": 1836
+    },
+    {
+     "campo": "CLSE_PLZA",
+     "igual": "00"
+    },
+    {
+     "campo": "RAM_CDGO",
+     "igual": "12"
+    },
+    {
+     "campo": "TIPO_POLIZA",
+     "igual": "C"
+    },
+    {
+     "campo": "PRS_TPO_IDNTFCCION",
+     "igual": "NT"
+    },
+    {
+     "campo": "PRS_NMRO_IDNTFCCION",
+     "no_nulo": true
+    },
+    {
+     "campo": "FCHA_AVISO",
+     "igual": "HOY"
+    },
+    {
+     "campo": "FCHA_MRA",
+     "no_nulo": true
+    },
+    {
+     "campo": "FCHA_DSDE_COBRO",
+     "no_nulo": true
+    },
+    {
+     "campo": "FCHA_HSTA_COBRO",
+     "no_nulo": true
+    },
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    },
+    {
+     "campo": "PRDO_PGO",
+     "no_nulo": true
+    },
+    {
+     "campo": "PERIODOS",
+     "minimo": 1
+    },
+    {
+     "campo": "REQUIERE_DIRECCION",
+     "no_nulo": true
+    },
+    {
+     "campo": "RIESGOS",
+     "igual": 1
+    },
+    {
+     "campo": "RIESGOS(1).ORIGEN",
+     "igual": "V"
+    },
+    {
+     "campo": "RIESGOS(1).VLOR_ASGRDO_FLTNTE",
+     "igual": 2553711
+    },
+    {
+     "campo": "CONCEPTOS",
+     "minimo": 1
+    },
+    {
+     "campo": "CONCEPTOS(1).ORIGEN",
+     "igual": "S"
+    },
+    {
+     "campo": "CONCEPTOS(1).CNCPTO_VLOR",
+     "igual": "01"
+    },
+    {
+     "campo": "CONCEPTOS(1).VLOR_AVSDO_MENSUAL",
+     "minimo": 1
+    },
+    {
+     "campo": "ARRENDATARIOS",
+     "minimo": 1
+    }
+   ]
+  },
+  {
+   "id": "TC-HALLAZGO-D11",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "regla": "RN-NEW-65",
+   "esperado": {
+    "codigo": 0
+   },
+   "entrada": {
+    "P_NMRO_SLCTUD": 969696963,
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-10"
+   },
+   "datos": "Solicitud 969696963 (poliza 135, sucursal 2501): estudiada y nunca asegurada, sin RSGOS_VGNTES ni RSGOS_RCBOS. Como BUSCA_ESTUDIO: no busca fecha de retiro (antes 1035 RN-116-A, D-11), no carga conceptos y exige direccion (DA-31)",
+   "comprobar": [
+    {
+     "campo": "NMRO_PLZA",
+     "igual": 135
+    },
+    {
+     "campo": "REQUIERE_DIRECCION",
+     "igual": "S"
+    },
+    {
+     "campo": "CONCEPTOS",
+     "igual": 0
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-015-1",
+   "entrada": {
+    "P_CDGO_SUCURSAL": 513
+   },
+   "datos": "Solicitud 6341511, poliza 1836 de la sucursal 2501; se consulta con la sucursal 513"
+  },
+  {
+   "id": "TC-RN-012-1",
+   "entrada": {
+    "P_FCHA_AVISO": "2026-11-26",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "datos": "Ya existe el siniestro 2026101484 de la solicitud 6341511 con mora 2026-10-01"
+  },
+  {
+   "id": "TC-RN-025-1",
+   "entrada": {
+    "P_FCHA_AVISO": "2026-11-26",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "datos": "Ya existe el siniestro 2026101484 de la solicitud 6341511 con mora 2026-10-01",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "igual": "2026-10-01"
+    },
+    {
+     "campo": "NMRO_PLZA",
+     "igual": 1836
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-021-1",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY+5"
+   },
+   "datos": "Fecha de aviso cinco dias en el futuro"
+  },
+  {
+   "id": "TC-RN-022-1",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-200"
+   },
+   "datos": "Mora de hace 200 dias (limite 180)",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "igual": "HOY-200"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-023-1",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY-10",
+    "P_FCHA_MRA": "HOY-5"
+   },
+   "datos": "Mora posterior a la fecha de aviso",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "igual": "HOY-5"
+    },
+    {
+     "campo": "FCHA_AVISO",
+     "igual": "HOY-10"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-026-1",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-09-01"
+   },
+   "datos": "El ultimo siniestro basico de la solicitud 6341511 tiene mora 2026-10-01; se pide una mora anterior",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "igual": "2026-09-01"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-014-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 999999990
+   },
+   "datos": "La solicitud 999999990 no existe en SLCTDES_ESTDIOS ni en AVSOS_SNSTROS"
+  },
+  {
+   "id": "TC-RN-NEW-15-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11938298,
+    "P_FCHA_AVISO": "2026-11-06",
+    "P_FCHA_MRA": "2026-11-01"
+   },
+   "datos": "Poliza individual 153651 (solicitud 11938298). En dev PKG_OPERACION.FUN_VALIDA_PAGO_PLZA falla con ORA-20502 para las 10 individuales de la muestra"
+  },
+  {
+   "id": "TC-ENT-CONSULTA-01",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_USUARIO": null
+   },
+   "nota": "La consulta exige usuario, solicitud, sucursal y compania"
+  },
+  {
+   "id": "TC-ENT-REGISTRO-01",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_FCHA_AVISO": "HOY"
+   },
+   "nota": "El registro exige fecha de mora"
+  },
+  {
+   "id": "TC-ENT-REGISTRO-02",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-11-01",
+    "P_CDGO_AMPRO": "99"
+   },
+   "nota": "Solo se aceptan el amparo basico 01 o los adicionales"
+  },
+  {
+   "id": "TC-RN-262-A-1",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-11-01",
+    "P_CDGO_CAUSA": "ZZ"
+   },
+   "datos": "La causa ZZ no existe en CAUSAS_SNSTRO; la cabecera de la solicitud 6341511 es valida"
+  },
+  {
+   "id": "TC-REG-RN-025",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-025",
+   "tipo": "negativo",
+   "esperado": {
+    "codigo": 1102,
+    "constante": "C_ERR_SINIESTRO_YA_EXISTE",
+    "categoria": "CONFLICTO"
+   },
+   "entrada": {
+    "P_FCHA_AVISO": "2026-11-26",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "datos": "Mismo rechazo de TC-RN-025-1 por la operacion de registro: el siniestro 2026101484 ya existe"
+  },
+  {
+   "id": "TC-RN-046-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12"
+   },
+   "datos": "Anulacion sin fecha de mora"
+  },
+  {
+   "id": "TC-RN-232-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 999999990,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "datos": "El siniestro 999999990 no existe"
+  },
+  {
+   "id": "TC-RN-044-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7766047,
+    "P_NMRO_SNSTRO": 2026067061,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-06-02"
+   },
+   "datos": "Siniestro 2026067061 con 5.190.375 pagados a la inmobiliaria (V_ABRESTDCUENTASTT) y sin abonos del inquilino"
+  },
+  {
+   "id": "TC-RN-181-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7909234,
+    "P_NMRO_SNSTRO": 2026098130,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-11-01",
+    "P_CDGO_AMPRO": "01",
+    "P_CNCPTO_VLOR": "01"
+   },
+   "datos": "Siniestro 2026098130 con estado de pago 03 (objetado) y concepto 01"
+  },
+  {
+   "id": "TC-RN-074-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6971194,
+    "P_CDGO_SUCURSAL": 6811,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 6971194 (poliza colectiva 11360, sucursal 6811, riesgo vigente desde 2025-05-01): RSGOS_SGMNTO tiene 3 filas para RSG_SLCTD = 6971194",
+   "comprobar": [
+    {
+     "campo": "CONCEPTOS",
+     "minimo": 2
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-18-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6470728,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 6470728 (poliza colectiva 1545, sucursal 2501, riesgo vigente desde 2025-03-01): DTLLE_DCMNTOS_SNSTRO tiene 1 fila para DDS_NMRO_ITEM = 6470728 y RSGOS_SGMNTO no tiene filas",
+   "comprobar": [
+    {
+     "campo": "CONCEPTOS",
+     "minimo": 1
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-068-1",
+   "entrada": {
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "El usuario UTPLSQL no tiene rol con permiso sobre IDSCPCION: FUN_PERMISO_USUARIO devuelve N",
+   "comprobar": [
+    {
+     "campo": "PUEDE_DESOCUPAR",
+     "igual": "N"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-04-1",
+   "entrada": {
+    "P_FCHA_AVISO": "2026-11-26"
+   },
+   "datos": "Solicitud 6341511 con la fecha de aviso informada 2026-11-26: la salida debe conservarla",
+   "comprobar": [
+    {
+     "campo": "FCHA_AVISO",
+     "igual": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-23-1",
+   "entrada": {
+    "P_FCHA_AVISO": "2026-11-26"
+   },
+   "datos": "Con aviso 2026-11-26, el rango de cobro termina en el ultimo dia de ese mes: LAST_DAY(2026-11-26) = 2026-11-30",
+   "comprobar": [
+    {
+     "campo": "FCHA_HSTA_COBRO",
+     "igual": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-02-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6470728,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 6470728: SLCTDES_ESTDIOS dice poliza 1545, clase 00, ramo 12; RSGOS_VGNTES.RVI_VLOR_ASGRDO_FLTNTE = 17542357 (consulta del 2026-12-02)",
+   "comprobar": [
+    {
+     "campo": "NMRO_PLZA",
+     "igual": 1545
+    },
+    {
+     "campo": "CLSE_PLZA",
+     "igual": "00"
+    },
+    {
+     "campo": "RAM_CDGO",
+     "igual": "12"
+    },
+    {
+     "campo": "RIESGOS",
+     "igual": 1
+    },
+    {
+     "campo": "RIESGOS(1).VLOR_ASGRDO_FLTNTE",
+     "igual": 17542357
+    },
+    {
+     "campo": "CONCEPTOS",
+     "minimo": 1
+    }
+   ]
+  },
+  {
+   "id": "TC-HALLAZGO-D3",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "regla": "RN-NEW-72",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK",
+    "categoria": "OK"
+   },
+   "entrada": {
+    "P_NMRO_SLCTUD": 7496371,
+    "P_CDGO_SUCURSAL": 513,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 7496371 (poliza colectiva 13327, sucursal 0513, riesgo vigente desde 2025-07-01, un solo concepto cargado). Debe devolver 0; devuelve 1022 porque PRC_ORQ_CARGAR_CONCEPTOS_ALTA llama a PRC_RECALCULAR_CONCEPTO_UNICO con IDX_CONCEPTO = 0 (valor por defecto)",
+   "comprobar": [
+    {
+     "campo": "CONCEPTOS",
+     "minimo": 1
+    }
+   ]
+  },
+  {
+   "id": "TC-ENT-BORRAR-01",
+   "operacion": "PRC_BORRAR_CONCEPTO",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026028690,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-02-04",
+    "P_CDGO_AMPRO": "05"
+   },
+   "nota": "El borrado exige el concepto; aqui no se informa"
+  },
+  {
+   "id": "TC-RN-NEW-104-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10335240,
+    "P_NMRO_SNSTRO": 2026028690,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-02-04",
+    "P_CDGO_AMPRO": "05",
+    "P_CNCPTO_VLOR": "05"
+   },
+   "datos": "Siniestro 2026028690 (solicitud 10335240, ramo 12, mora 2026-02-04): VLRES_SNSTROS tiene una sola fila (amparo 05, concepto 05); estado de pago 01 (no objetado) y sin recibo de caja para ese concepto (conteo de ESTADO_CTA_RCBOS = 0)"
+  },
+  {
+   "id": "TC-RN-182-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10156842,
+    "P_NMRO_SNSTRO": 2025045081,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2025-06-03",
+    "P_CDGO_AMPRO": "08",
+    "P_CNCPTO_VLOR": "16"
+   },
+   "datos": "Siniestro 2025045081 (solicitud 10156842, ramo 12, mora 2025-06-03): estado de pago 01 (no objetado) y un recibo de caja en estado I, M o T para el concepto 16 (conteo de ESTADO_CTA_RCBOS = 1)"
+  },
+  {
+   "id": "TC-RN-043-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7675308,
+    "P_NMRO_SNSTRO": 2025074431,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2025-09-08"
+   },
+   "datos": "Siniestro 2025074431 (solicitud 7675308, ramo 12, mora 2025-09-08): la suma de EST_VLOR_AFNZDO en ESTADO_CTA_RCBOS (recibos no anulados de conceptos con VPR_ESTDO_CNTA S o R) es 46923. Ademas su estado de siniestro es 02, que tambien rechaza (RN-045): si RN-043 fallara, el caso no llega a escribir"
+  },
+  {
+   "id": "TC-RN-045-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10911828,
+    "P_NMRO_SNSTRO": 2026027154,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2025-09-02"
+   },
+   "datos": "Siniestro 2026027154 (solicitud 10911828, ramo 12, mora 2025-09-02): estado de siniestro 02, sin abonos del inquilino (suma 0) y sin pagos a la inmobiliaria (V_ABRESTDCUENTASTT, suma 0). Solo RN-045 lo rechaza"
+  },
+  {
+   "id": "TC-ENT-ANULAR-01",
+   "operacion": "PRC_ANULAR_SINIESTRO",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026027154,
+    "P_FCHA_MRA": "2025-09-02"
+   },
+   "nota": "La anulacion exige el ramo; aqui no se informa"
+  },
+  {
+   "id": "TC-RN-263-A-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-10-01",
+    "P_CDGO_AMPRO": "02"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Amparo 02: AMPROS_PRDCTO lo tiene en estado R (retirado) para el ramo 12. Siniestro 2026101484 de la solicitud 6341511, mora 2026-10-01. Segunda barrera: el concepto ZZ no existe en VLRES_PRDCTO y lo rechaza con 1022 (RN-121) antes de cualquier escritura"
+  },
+  {
+   "id": "TC-RN-069-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-10-01",
+    "P_CDGO_AMPRO": "04"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Amparo adicional 04 sobre el siniestro 2026101484 (solicitud 6341511): DDAS_VGNTES_ARRNDMNTOS.DVA_FCHA_DSCPCION es nula (inmueble no desocupado). Segunda barrera: el concepto ZZ no existe en VLRES_PRDCTO y lo rechaza con 1022 (RN-121) antes de cualquier escritura"
+  },
+  {
+   "id": "TC-RN-232-2",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-232",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1201,
+    "constante": "C_ERR_SINIESTRO_NO_EXISTE",
+    "categoria": "NO_ENCONTRADO"
+   },
+   "entrada": {
+    "P_NMRO_SNSTRO": 999999999,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-10-01",
+    "P_CDGO_AMPRO": "04"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Siniestro 999999999 no existe en AVSOS_SNSTROS (conteo 0). Segunda barrera: el concepto ZZ no existe en VLRES_PRDCTO y lo rechaza con 1022 (RN-121) antes de cualquier escritura"
+  },
+  {
+   "id": "TC-RN-121-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Concepto ZZ, que no existe en VLRES_PRDCTO"
+  },
+  {
+   "id": "TC-RN-NEW-103-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "RE03",
+     "PRDOS": 0,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Primer concepto RE03 con 0 periodos. Segunda barrera: el concepto ZZ (1022, RN-121) rechaza antes de escribir si la regla probada pasara. Se usa RE03 (recuperacion del amparo 01, VPR_VLOR_BSE nulo) porque el concepto 01 falla antes con 9999 (hallazgo D-5)"
+  },
+  {
+   "id": "TC-RN-089-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "RE03",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000,
+     "FCHA_DSDE": "HOY+5"
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Concepto RE03 con fecha desde cinco dias en el futuro. Segunda barrera: el concepto ZZ (1022, RN-121) rechaza antes de escribir si la regla probada pasara. Se usa RE03 (recuperacion del amparo 01, VPR_VLOR_BSE nulo) porque el concepto 01 falla antes con 9999 (hallazgo D-5)"
+  },
+  {
+   "id": "TC-RN-091-B-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "RE03",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000,
+     "FCHA_DSDE": "HOY-20",
+     "FCHA_HSTA": "HOY-30"
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Concepto RE03 con fecha hasta anterior a la fecha desde. Segunda barrera: el concepto ZZ (1022, RN-121) rechaza antes de escribir si la regla probada pasara. Se usa RE03 (recuperacion del amparo 01, VPR_VLOR_BSE nulo) porque el concepto 01 falla antes con 9999 (hallazgo D-5)"
+  },
+  {
+   "id": "TC-ENT-REGISTRO-03",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-10",
+    "P_DIAS_DSFSE": -1
+   },
+   "nota": "Los dias de desfase no pueden ser negativos"
+  },
+  {
+   "id": "TC-ENT-REGISTRO-04",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-10",
+    "P_CDGO_AMPRO": "04"
+   },
+   "nota": "Un amparo adicional sin numero de siniestro no es un alta valida"
+  },
+  {
+   "id": "TC-ENT-REGISTRO-05",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-10-01",
+    "P_CDGO_AMPRO": "04"
+   },
+   "nota": "Un amparo adicional exige los conceptos del amparo; aqui no se informan"
+  },
+  {
+   "id": "TC-ENT-REGISTRO-06",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "ENTRADA",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1001,
+    "constante": "C_ERR_ENTRADA_INVALIDA",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-10"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "01",
+     "PRDOS": 1,
+     "VLOR_AVSDO": -5
+    }
+   ],
+   "nota": "Un concepto no admite valores negativos"
+  },
+  {
+   "id": "TC-HALLAZGO-D4",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-032",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1022,
+    "constante": "C_ERR_CONCEPTO_NO_EXISTE",
+    "categoria": "NO_ENCONTRADO"
+   },
+   "entrada": {
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-10",
+    "P_DIRECCION_INMUEBLE": "CALLE 1 NUMERO 2 3 PRUEBA"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Alta sobre la solicitud 6341511 (estudiada y sin seguro, por eso exige direccion) con mora HOY-10 y un concepto con valores distintos de cero. Con DA-29 llega a la validacion de conceptos y rechaza el ZZ con 1022 (antes devolvia 1031 porque RN-032 corria antes de calcular los totales)"
+  },
+  {
+   "id": "TC-HALLAZGO-D5",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-121",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1022,
+    "constante": "C_ERR_CONCEPTO_NO_EXISTE",
+    "categoria": "NO_ENCONTRADO"
+   },
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "01",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 con el concepto 01 (valido) y un segundo concepto ZZ inexistente. Debe llegar al ZZ y rechazar con 1022; devuelve 9999 con ORA-06502 porque PRC_VALIDAR_CONCEPTO_PRODUCTO lee VPR_VLOR_BSE (que vale RM01 para el concepto 01) en T_CONCEPTO_CTX.VLOR_BSE, declarado NUMBER"
+  },
+  {
+   "id": "TC-RN-NEW-103-1-C01",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "01",
+     "PRDOS": 0,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Primer concepto 01 con 0 periodos. Segunda barrera: el concepto ZZ (1022, RN-121) rechaza antes de escribir si la regla probada pasara. Variante con el concepto 01, posible desde que D-5 esta corregido (DA-29)",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-NEW-103",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1030,
+    "constante": "C_ERR_PERIODOS_INVALIDOS",
+    "categoria": "VALIDACION"
+   }
+  },
+  {
+   "id": "TC-RN-088-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "01",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000,
+     "FCHA_DSDE": "HOY+5"
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (mora 2026-10-01) con el concepto 01 y fecha desde HOY+5, distinta de la fecha de mora (RN-088). Segunda barrera: el concepto ZZ (1022) rechaza antes de escribir si la regla probada pasara"
+  },
+  {
+   "id": "TC-RN-091-B-1-C01",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "01",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000,
+     "FCHA_DSDE": "2026-10-01",
+     "FCHA_HSTA": "2026-09-15"
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 (mora 2026-10-01) con el concepto 01 desde la mora (2026-10-01) y fecha hasta anterior (2026-09-15). Segunda barrera: el concepto ZZ (1022) rechaza antes de escribir si la regla probada pasara",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-091-B",
+   "tipo": "caracterizacion",
+   "esperado": {
+    "codigo": 1028,
+    "constante": "C_ERR_FECHA_HASTA_CONCEPTO",
+    "categoria": "VALIDACION"
+   }
+  },
+  {
+   "id": "TC-RN-236-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 969696963,
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-10"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Alta sobre la solicitud 969696963 (poliza 135, sucursal 2501): estudiada y sin riesgo vigente ni de recibos, por eso exige la direccion del inmueble (RN-236), que no se envia. Segunda barrera: el concepto ZZ (1022) rechaza antes de escribir si la regla probada pasara. Hasta DA-30 el caso usaba 6341511, que esta en el seguro: solo exigia direccion por el defecto D-7"
+  },
+  {
+   "id": "TC-RN-NEW-17-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 1,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 1, grupo inexistente, sucursal 2501, variante base; devolvió código 1007 regla RN-NEW-17"
+  },
+  {
+   "id": "TC-RN-NEW-25-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 640538,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 640538, grupo retirada_sin_estudio, sucursal 2501, variante base; devolvió código 0 y advertencias [5019, 5001, 5018]",
+   "comprobar": [
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-29-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6451518,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 6451518, grupo poliza_no_normal, sucursal 2501, variante base; devolvió código 2002 regla RN-NEW-29"
+  },
+  {
+   "id": "TC-RN-NEW-53-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 902594,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 902594, grupo retirada_sin_estudio, sucursal 2501, variante base; devolvió código 0 y advertencias [5019, 5001, 5011, 5018]",
+   "comprobar": [
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-82-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6491753,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 6491753, grupo poliza_simon, sucursal 2501, variante base; devolvió código 1004 regla RN-NEW-82"
+  },
+  {
+   "id": "TC-RN-011-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6763880,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 6763880, grupo vigente_sin_arrendatario, sucursal 2501, variante base; devolvió código 1002 regla RN-011"
+  },
+  {
+   "id": "TC-RN-016-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6399867,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-10"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 6399867, grupo retirada, sucursal 2501, variante mora_10; devolvió código 1005 regla RN-016"
+  },
+  {
+   "id": "TC-RN-027-A-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6143698,
+    "P_CDGO_SUCURSAL": 513,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "HOY-60"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 6143698, grupo pagado_anterior, sucursal 513, variante mora_60; devolvió código 1104 regla RN-027-A y advertencias [5003]"
+  },
+  {
+   "id": "TC-RN-115-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 640538,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 640538, grupo retirada_sin_estudio, sucursal 2501, variante base; devolvió código 0 y advertencias [5019, 5001, 5018]",
+   "comprobar": [
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-116-A-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 640538,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 640538, grupo retirada_sin_estudio, sucursal 2501, variante sin_aviso; devolvió código 1035 regla RN-116-A y advertencias [5019, 5001]"
+  },
+  {
+   "id": "TC-RN-NEW-21-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 4885574,
+    "P_CDGO_SUCURSAL": 513,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 4885574, grupo aviso_objetado, sucursal 513, variante base; devolvió código 0 y advertencias [5003, 5006, 5018]",
+   "comprobar": [
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-65-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7899186,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 7899186, grupo estudiada_fuera, sucursal 2501, variante base; devolvió código 0 y advertencias [5001, 5012, 5018]",
+   "comprobar": [
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-08-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 4848697,
+    "P_CDGO_SUCURSAL": 5178,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY",
+    "P_CDGO_AMPRO": "10"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 4848697, grupo vigente_sin_tarifa_amparo, sucursal 5178, variante amparo_10; devolvió código 0 y advertencias [5003, 5009, 5018]",
+   "comprobar": [
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-017-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6240648,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 6240648, grupo individual_con_simon, sucursal 2501, variante base; devolvió código 1006 regla RN-017"
+  },
+  {
+   "id": "TC-RN-028-B-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 6111273,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 6111273, grupo individual_con_simon, sucursal 2501, variante base; devolvió código 1009 regla RN-028-B"
+  },
+  {
+   "id": "TC-RN-029-B-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 2288269,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 2288269, grupo retirada, sucursal 2501, variante base; devolvió código 1011 regla RN-029-B"
+  },
+  {
+   "id": "TC-RN-073-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 1670154,
+    "P_CDGO_SUCURSAL": 6811,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 1670154, grupo arrendatario_sesion_ajena, sucursal 6811, variante base; devolvió código 1003 regla RN-073"
+  },
+  {
+   "id": "TC-RN-NEW-14-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12500871,
+    "P_CDGO_SUCURSAL": 814,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12500871 (sucursal 814): el valor esperado sale de un SELECT a las tablas, póliza, clase y ramo del riesgo vigente (RSGOS_VGNTES) y tipo de PLZAS; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "NMRO_PLZA",
+     "igual": 14008
+    },
+    {
+     "campo": "CLSE_PLZA",
+     "igual": "00"
+    },
+    {
+     "campo": "RAM_CDGO",
+     "igual": "12"
+    },
+    {
+     "campo": "TIPO_POLIZA",
+     "igual": "C"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-16-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12486229,
+    "P_CDGO_SUCURSAL": 6612,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12486229 (sucursal 6612): el valor esperado sale de un SELECT a las tablas, persona, clase y ramo del riesgo vigente; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "PRS_TPO_IDNTFCCION",
+     "igual": "CC"
+    },
+    {
+     "campo": "PRS_NMRO_IDNTFCCION",
+     "no_nulo": true
+    },
+    {
+     "campo": "CLSE_PLZA",
+     "igual": "00"
+    },
+    {
+     "campo": "RAM_CDGO",
+     "igual": "12"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-01-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12486229,
+    "P_CDGO_SUCURSAL": 6612,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12486229 (sucursal 6612): el valor esperado sale de un SELECT a las tablas, tipo de documento del arrendatario principal; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "PRS_TPO_IDNTFCCION",
+     "igual": "CC"
+    },
+    {
+     "campo": "PRS_NMRO_IDNTFCCION",
+     "no_nulo": true
+    },
+    {
+     "campo": "PRS_NMBRE",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-051-A-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12500871,
+    "P_CDGO_SUCURSAL": 814,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12500871 (sucursal 814): el valor esperado sale de un SELECT a las tablas, arrendatarios de RSGOS_VGNTES_NITS del riesgo vigente; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "ARRENDATARIOS",
+     "igual": 2
+    },
+    {
+     "campo": "ARRENDATARIOS(1).ORIGEN",
+     "igual": "V"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-051-B-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7309894,
+    "P_CDGO_SUCURSAL": 513,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 7309894 (sucursal 513): el valor esperado sale de un SELECT a las tablas, arrendatarios de RSGOS_RCBOS_NITS sin riesgo vigente; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "ARRENDATARIOS",
+     "igual": 2
+    },
+    {
+     "campo": "ARRENDATARIOS(1).ORIGEN",
+     "igual": "R"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-052-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7309894,
+    "P_CDGO_SUCURSAL": 513,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 7309894 (sucursal 513): el valor esperado sale de un SELECT a las tablas, arrendatarios de la última modificación de RSGOS_RCBOS_NITS; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "ARRENDATARIOS",
+     "igual": 2
+    },
+    {
+     "campo": "ARRENDATARIOS(1).ORIGEN",
+     "igual": "R"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-072-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11821664,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, avisos de la mora con estado de pago 00 o 03; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "AVISOS",
+     "igual": 1
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-13-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11821664,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, suma de SNA_VLOR_AVSDO de los avisos de la mora; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "AVISOS",
+     "igual": 1
+    },
+    {
+     "campo": "SUM_VLOR_AVSDO",
+     "igual": 1600000
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-071-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11821664,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, mora de la deuda vigente más reciente (estado 01); no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "igual": "2026-11-01"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-270-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11821664,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, mora de la deuda vigente que se carga sin mora informada; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "igual": "2026-11-01"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-030-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 15591,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 15591, grupo giro_sin_fecha_poliza, sucursal 2501, variante base; devolvió código 1015 regla RN-030"
+  },
+  {
+   "id": "TC-RN-029-A-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10831172,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 10831172, grupo individual_fin_cercano, sucursal 2501, variante base; devolvió código 1011 regla RN-029-A"
+  },
+  {
+   "id": "TC-RN-090-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "01",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000,
+     "FCHA_DSDE": "2026-10-01",
+     "FCHA_HSTA": "2026-11-15"
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484. Concepto 01 (VLRES_PRDCTO: estado de cuenta S) con 1 periodo y fecha hasta 2026-11-15, posterior a mora + 1 mes - 1 dia (2026-10-31). Barrera: concepto ZZ (1022)"
+  },
+  {
+   "id": "TC-RN-091-A-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "RE03",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1200000,
+     "VLOR_CNSTTDO": 1200000,
+     "FCHA_DSDE": "HOY-20",
+     "FCHA_HSTA": "HOY+5"
+    },
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484. Concepto RE03 (estado de cuenta R, distinto de S) con fecha hasta cinco dias en el futuro. Barrera: concepto ZZ (1022)"
+  },
+  {
+   "id": "TC-RN-262-B-1",
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-11-25",
+    "P_FCHA_MRA": "2026-10-01",
+    "P_CDGO_CAUSA": "ZZ"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Modificacion del siniestro 2026101484 con la causa ZZ, que no existe en CAUSAS_SNSTRO para el ramo 12 (modo distinto de consulta: rechaza en vez de avisar). Barrera: concepto ZZ (1022)"
+  },
+  {
+   "id": "TC-RN-069-2",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11532118,
+    "P_NMRO_SNSTRO": 2026056112,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-07-01",
+    "P_CDGO_AMPRO": "04"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Amparo adicional 04 sobre el siniestro 2026056112 (solicitud 11532118, mora 2026-07-01, estado 02), que no tiene el amparo 01 en AMPROS_SNSTROS. Barrera: concepto ZZ (1022)"
+  },
+  {
+   "id": "TC-RN-031-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11558256,
+    "P_CDGO_SUCURSAL": 814,
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-11-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Alta sobre la solicitud 11558256 (colectiva, sucursal 814, riesgo vigente) con mora 2026-11-01. Tiene el siniestro 2026099804 con mora 2026-10-01 (un mes antes), estado distinto de 04 y 06 y 2 periodos del amparo 01 en VLRES_SNSTROS (tipo de valor S): doble reporte. Barrera: concepto ZZ (1022)"
+  },
+  {
+   "id": "TC-RN-NEW-35-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7088418,
+    "P_CDGO_SUCURSAL": 6811,
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-11-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "datos": "Alta sobre la solicitud 7088418 (colectiva, sucursal 6811) con mora 2026-11-01. Tiene el siniestro 2026098621 con mora 2026-10-01 y 2 periodos del amparo 01 (tipo de valor S): se marca doble reporte y rechaza RN-031. Barrera: concepto ZZ (1022)"
+  },
+  {
+   "id": "TC-RN-024-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7908302,
+    "P_CDGO_SUCURSAL": 513,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-11-15"
+   },
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "datos": "Solicitud 7908302 (colectiva, sucursal 513): RVI_FCHA_DSDE_ACTUAL (ingreso al seguro) es 2026-12-01. La mora 2026-11-15 es anterior al ingreso. Hasta el 2026-12-10 usaba mora HOY-10, que dejo de ser anterior al ingreso al pasar los dias"
+  },
+  {
+   "id": "TC-HALLAZGO-D16",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-146",
+   "tipo": "negativo",
+   "esperado": {
+    "codigo": 1017,
+    "constante": "C_ERR_FECHA_AVISO_DIFERENTE",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_NMRO_SNSTRO": 2026101484,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "HOY",
+    "P_FCHA_MRA": "2026-10-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "nota": "Defecto D-16: RN-146 nunca se evalua",
+   "datos": "Modificacion del siniestro 2026101484 (fecha de aviso en AVSOS_SNSTROS 2026-11-25) con fecha de aviso digitada hoy. Deberia rechazar con 1017 (RN-146), pero PRC_VALIDAR_COHERENCIA_FECHAS corre dentro de PRC_ORQ_VALIDAR_CABECERA_ALTA, antes de que PRC_CARGAR_AVISO_EXISTENTE cargue SNA_FCHA_AVSO; con el campo nulo la regla no se evalua y el caso llega a la barrera ZZ (1022). En el alta SNA_FCHA_AVSO siempre es nulo. Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)"
+  },
+  {
+   "id": "TC-HALLAZGO-D17",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "regla": "RN-NEW-52",
+   "tipo": "negativo",
+   "esperado": {
+    "codigo": 1039,
+    "constante": "C_ERR_CAMPOS_NO_MODIFICABLES",
+    "categoria": "VALIDACION"
+   },
+   "entrada": {
+    "P_NMRO_SLCTUD": 11822886,
+    "P_CDGO_SUCURSAL": 6612,
+    "P_NMRO_SNSTRO": 2026064734,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_AVISO": "2026-07-10",
+    "P_FCHA_MRA": "2026-07-01"
+   },
+   "conceptos": [
+    {
+     "CNCPTO_VLOR": "ZZ",
+     "PRDOS": 1,
+     "VLOR_AVSDO": 1000000,
+     "VLOR_CNSTTDO": 1000000
+    }
+   ],
+   "nota": "Defecto D-17: la comparacion de poliza de RN-NEW-52 siempre es falsa",
+   "datos": "Modificacion del siniestro 2026064734 (poliza 12606) de la solicitud 11822886, cuyo riesgo vigente esta en la poliza 12267. Deberia rechazar con 1039, pero PRC_CARGAR_AVISO_EXISTENTE (linea 899 del .pkb) asigna P_CTX.NMRO_PLZA := P_CTX.SNA_NMRO_PLZA y P_CTX.RAM_CDGO := P_ENTRADA.P_RAM_CDGO antes de que PRC_ORQ_VALIDAR_MODIFICACION compare ambos valores, asi que nunca difieren y el caso llega a la barrera ZZ (1022). Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)"
+  }
+ ],
+ "datos": {
+  "fuente": "Consultas de solo lectura con oracle-sai el 2026-11-26 y el 2026-12-01",
+  "poliza": 1836,
+  "sucursal": "2501",
+  "compania": "40",
+  "alternativas": [
+   [
+    10667880,
+    2501,
+    40
+   ],
+   [
+    78824973,
+    513,
+    40
+   ]
+  ],
+  "hallazgo_rn_029_b": "RN-029-B no se puede probar por la API en dev: en las polizas individuales RN-017 (FUN_VALIDA_PAGO_PLZA) falla antes con ORA-20502"
+ },
+ "transacciones": "La consulta invoca PK_TERCEROS.F_NOMBRES (PKG_API por DB link) y SIM_PCK_NOVEDADES_LIBERTADOR.PRC_MARCAS_POLIZA (DB link), que escriben dentro de la transaccion de la sesion: en una transaccion READ ONLY fallan con ORA-01456, por eso no son autonomas y el ROLLBACK de cada caso las deshace. El registro, la anulacion y el borrado solo se ejecutan en casos que esperan un rechazo de validacion, con P_CONFIRMAR => FALSE. Para el borrado de concepto se revisaron los triggers de AVSOS_SNSTROS, AMPROS_SNSTROS, VLRES_SNSTROS, DDAS_VGNTES_ARRNDMNTOS, LQDCNES, LQDCNES_DTLLE y VLRES_LIQDCION (ninguno es autonomo) y FU_BORRA_CONCEPTO_DEUDA (solo un DELETE de VLRES_DDAS, sin COMMIT ni transaccion autonoma). Para la anulacion se revisaron los triggers de CASOS_CBRNZA y LQDCNES_DTLLE (ninguno es autonomo); la operacion solo hace UPDATE sobre AVSOS_SNSTROS, DDAS_VGNTES_ARRNDMNTOS, CASOS_CBRNZA y LQDCNES_DTLLE y no llama rutinas externas. Registro: PKG_CNTROL_RESERVA.PRC_INGRESO_RESERVA y PKG_OPERACION.PRC_NOVEDADES confirman por su cuenta (D-07), asi que solo se ejecutan casos que rechazan en la validacion, cada uno con una segunda barrera (concepto ZZ inexistente) cuando la regla probada se valida antes que los conceptos. RN-032 (1031) ya no se prueba: tras DA-29 se valida al final de la validacion de conceptos y un alta con valores en cero que no rechazara llegaria a escribir y confirmar; un alta con mora vieja rechaza antes (1012) sin probar la regla."
+}

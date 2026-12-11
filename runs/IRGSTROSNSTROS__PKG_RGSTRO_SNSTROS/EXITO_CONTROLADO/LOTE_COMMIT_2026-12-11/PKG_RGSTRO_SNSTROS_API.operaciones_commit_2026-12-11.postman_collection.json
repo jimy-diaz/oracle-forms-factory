@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "PKG_RGSTRO_SNSTROS_API - Borrar concepto y anular con COMMIT del 2026-12-11 (ESCRIBE)",
+    "description": "# Borrar concepto y anular con COMMIT (ESCRIBE en DEV, 2026-12-11)\n\nSiniestros propios de QA_EXITO_CTRL. Ensayados con ROLLBACK el 2026-12-11 con codigo 0. Plan: `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-11/PLAN_OPERACIONES_2026-12-11.md`.\n\n**Cada request hace COMMIT.** Se omiten salvo en DEV y con `habilitarEscritura = SI` en el environment, y una operacion ya confirmada no se repite. Corre una por una y en orden.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Fechas relativas de los casos (HOY, HOY+5, HOY-10): se calculan con la fecha local.",
+          "function fechaTexto(dias) { var d = new Date(); d.setDate(d.getDate() + dias);",
+          "  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }",
+          "pm.variables.set('hoyMenos10', fechaTexto(-10));",
+          "pm.variables.set('hoy', fechaTexto(0));",
+          "",
+          "// Contrato del adapter: Authorization = token SIN prefijo Bearer, mas headers channel y channel_operation.",
+          "// Las requests estan escritas en v3 (ruta {{adapterPathV3}}). Con adapterVersion = v2 se convierten a v2 antes de enviarse.",
+          "// Las requests 'Plantilla consulta ...' son ejemplos de formato fijo y nunca se convierten.",
+          "",
+          "function applyHeaders(token) {",
+          "  pm.request.headers.upsert({ key: 'Authorization', value: token });",
+          "  pm.request.headers.upsert({ key: 'channel', value: pm.environment.get('channel') || 'SAI' });",
+          "  pm.request.headers.upsert({ key: 'channel_operation', value: pm.environment.get('channelOperation') || 'DEVELOP' });",
+          "}",
+          "",
+          "// Un numero escrito como {{variable}} (sin comillas) deja el JSON invalido si la variable esta vacia: en ese caso se envia null.",
+          "function fillEmptyNumbers(raw) {",
+          "  return raw.replace(/(:\\s*)\\{\\{(\\w+)\\}\\}(?=\\s*[,}])/g, function (match, colon, name) {",
+          "    var value = pm.variables.get(name);",
+          "    if (value === undefined || value === null || String(value).trim() === '') { return colon + 'null'; }",
+          "    return colon + (isNaN(Number(value)) ? JSON.stringify(String(value)) : String(value).trim());",
+          "  });",
+          "}",
+          "",
+          "// v3 -> v2: pParameters es un texto con JSON y todos los valores viajan como texto (los null se mantienen).",
+          "function toV2Body(v3) {",
+          "  var parameters = {};",
+          "  Object.keys(v3.parameters || {}).forEach(function (key) {",
+          "    var value = v3.parameters[key];",
+          "    parameters[key] = (value === null || value === undefined) ? null : String(value);",
+          "  });",
+          "  return { pOwner: v3.owner, pPackage: v3.package, pProcedure: v3.procedure, pParameters: JSON.stringify({ Parameters: parameters }) };",
+          "}",
+          "",
+          "function prepareBody() {",
+          "  // Cada request decide su ruta: se descarta la ruta v2 que haya dejado la request anterior de la misma corrida.",
+          "  pm.variables.unset('adapterPathV3');",
+          "  var body = pm.request.body;",
+          "  if (!body || !body.raw) { return; }",
+          "  var raw = fillEmptyNumbers(body.raw);",
+          "  body.raw = raw;",
+          "  var keepFormat = /^Plantilla consulta/.test(pm.info.requestName);",
+          "  if ((pm.environment.get('adapterVersion') || 'v3') !== 'v2' || keepFormat) { return; }",
+          "  var v3;",
+          "  try { v3 = JSON.parse(pm.variables.replaceIn(raw)); } catch (e) { return; }",
+          "  if (!v3.procedure) { return; }",
+          "  pm.variables.set('adapterPathV3', pm.environment.get('adapterPath') || '/ejecutor_sai/api/v2/database/adapter');",
+          "  body.raw = JSON.stringify(toV2Body(v3), null, 2);",
+          "}",
+          "",
+          "function prepareRequest(token) {",
+          "  applyHeaders(token);",
+          "  prepareBody();",
+          "}",
+          "",
+          "// El token se guarda junto con el ambiente que lo emitio (baseUrl + clientId): al cambiar de DEV a STAGE se pide uno nuevo.",
+          "var tokenScope = pm.environment.get('baseUrl') + '|' + pm.environment.get('clientId');",
+          "var exp = Number(pm.collectionVariables.get('tokenExp') || 0);",
+          "var cached = pm.collectionVariables.get('accessToken');",
+          "if (cached && pm.collectionVariables.get('tokenScope') === tokenScope && Date.now() < exp - 30000) { prepareRequest(cached); return; }",
+          "var tokenUrl = pm.environment.get('tokenUrl') || (pm.environment.get('baseUrl') + '/oauth2/token');",
+          "var secret = pm.environment.get('clientSecret');",
+          "if (!pm.environment.get('clientId')) { throw new Error('Defina clientId en el environment seleccionado.'); }",
+          "if (!secret) { throw new Error('Defina clientSecret en el environment (no versionar).'); }",
+          "pm.sendRequest({",
+          "  url: tokenUrl,",
+          "  method: 'POST',",
+          "  header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "  body: { mode: 'urlencoded', urlencoded: [",
+          "    { key: 'scope', value: pm.environment.get('scope') || 'ServerTechnicalCognito/TechnicalApiScope' },",
+          "    { key: 'grant_type', value: 'client_credentials' },",
+          "    { key: 'client_id', value: pm.environment.get('clientId') },",
+          "    { key: 'client_secret', value: secret }",
+          "  ] }",
+          "}, function (err, res) {",
+          "  if (err) { throw new Error('Error llamando al token endpoint: ' + (err.message || err)); }",
+          "  if (res.code !== 200) { throw new Error('Token endpoint respondio HTTP ' + res.code + ': ' + res.text()); }",
+          "  var j = res.json();",
+          "  pm.collectionVariables.set('accessToken', j.access_token);",
+          "  pm.collectionVariables.set('tokenExp', String(Date.now() + j.expires_in * 1000));",
+          "  pm.collectionVariables.set('tokenScope', tokenScope);",
+          "  prepareRequest(j.access_token);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "helpers",
+      "value": "function flat(o, m) {\n  if (Array.isArray(o)) { o.forEach(function (x) { flat(x, m); }); }\n  else if (o && typeof o === 'object') {\n    Object.keys(o).forEach(function (k) {\n      var v = o[k];\n      if (v && typeof v === 'object') { flat(v, m); } else { m[k.toUpperCase()] = v; }\n    });\n  }\n  return m;\n}\nfunction isV3() { return (pm.environment.get('adapterVersion') || 'v3') === 'v3'; }\nfunction readOut() {\n  var body = {};\n  try { body = pm.response.json(); } catch (e) { body = {}; }\n  return { body: body, out: flat(isV3() ? body : body.respuesta, {}) };\n}\nfunction expectCase(codigo, estado) {\n  var r = readOut();\n  pm.test('HTTP 200 del adapter', function () { pm.response.to.have.status(200); });\n  if (!isV3()) { pm.test('resultado del ejecutor = 0', function () { pm.expect(r.body.resultado).to.eql(0); }); }\n  pm.test('P_CODIGO = ' + codigo, function () { pm.expect(Number(r.out.P_CODIGO)).to.eql(codigo); });\n  if (estado) { pm.test('P_ESTADO = ' + estado, function () { pm.expect(r.out.P_ESTADO).to.eql(estado); }); }\n  console.log('P_CODIGO=' + r.out.P_CODIGO + ' P_ESTADO=' + r.out.P_ESTADO + ' P_REGLA=' + r.out.P_REGLA + ' P_MENSAJE=' + r.out.P_MENSAJE);\n}\nfunction isEmpty(v) { return v === null || v === undefined || v === ''; }\n\nfunction fechaRelativa(dias) {\n  var d = new Date();\n  d.setDate(d.getDate() + dias);\n  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);\n}\nfunction registros(texto) { return isEmpty(texto) ? [] : String(texto).split(';'); }\nfunction campoRegistro(texto, registro, posicion) {\n  var r = registros(texto)[registro - 1];\n  return r === undefined ? undefined : String(r).split('|')[posicion - 1];\n}\nfunction comparar(descripcion, valor, operador, esperado) {\n  pm.test(descripcion, function () {\n    if (operador === 'igual') { pm.expect(String(valor)).to.eql(String(esperado)); }\n    else if (operador === 'minimo') { pm.expect(Number(valor)).to.be.at.least(Number(esperado)); }\n    else if (operador === 'maximo') { pm.expect(Number(valor)).to.be.at.most(Number(esperado)); }\n    else if (operador === 'no_nulo') { pm.expect(isEmpty(valor)).to.eql(false); }\n    else if (operador === 'nulo') { pm.expect(isEmpty(valor)).to.eql(true); }\n  });\n}\nfunction expectCampo(salida, operador, esperado) {\n  comparar(salida + ' ' + operador + (esperado === undefined ? '' : ' ' + esperado), readOut().out[salida], operador, esperado);\n}\nfunction expectConteo(salida, operador, esperado) {\n  comparar('registros de ' + salida + ' ' + operador + ' ' + esperado, registros(readOut().out[salida]).length, operador, esperado);\n}\nfunction expectCampoLista(salida, registro, posicion, nombre, operador, esperado) {\n  comparar(salida + '(' + registro + ').' + nombre + ' ' + operador + (esperado === undefined ? '' : ' ' + esperado),\n    campoRegistro(readOut().out[salida], registro, posicion), operador, esperado);\n}\nfunction expectAdvertencia(codigo) {\n  var codigos = registros(readOut().out.P_ADVERTENCIAS).map(function (r) { return String(r).split('|')[0]; });\n  pm.test('advertencia ' + codigo + ' informada', function () { pm.expect(codigos).to.include(String(codigo)); });\n}\nfunction expectRegla(regla) {\n  pm.test('P_REGLA = ' + regla, function () { pm.expect(readOut().out.P_REGLA).to.eql(regla); });\n}\n"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "tokenExp",
+      "value": "0"
+    },
+    {
+      "key": "tokenScope",
+      "value": ""
+    },
+    {
+      "key": "usuarioExito",
+      "value": "QA_EXITO_CTRL"
+    },
+    {
+      "key": "hechoBorrar2026101491",
+      "value": ""
+    },
+    {
+      "key": "hechoAnular2026101508",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "O1 | BORRAR_CONCEPTO 2026101491 (ESCRIBE, confirma)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+              "  console.warn('Se omite O1 | BORRAR_CONCEPTO 2026101491 (ESCRIBE, confirma): escribe en la base. Solo en DEV y con habilitarEscritura = SI en el environment.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}",
+              "if (pm.collectionVariables.get('hechoBorrar2026101491')) {",
+              "  console.warn('Se omite O1 | BORRAR_CONCEPTO 2026101491 (ESCRIBE, confirma): ya se confirmo. Vacie hechoBorrar2026101491 solo si la operacion no se confirmo.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('helpers'));",
+              "expectCase(0, 'OK');",
+              "var salida = readOut().out;",
+              "pm.collectionVariables.set('hechoBorrar2026101491', 'S');",
+              "console.log('O1 | BORRAR_CONCEPTO 2026101491 (ESCRIBE, confirma): ' + salida.P_MENSAJE + ', hora ' + (readOut().fecha_inicio || ''));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}{{adapterPathV3}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_BORRAR_CONCEPTO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuarioExito}}\",\n    \"p_nmro_slctud\": 11520574,\n    \"p_fcha_mra\": \"2026-11-23\",\n    \"p_nmro_snstro\": 2026101491,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"01\",\n    \"p_cncpto_vlor\": \"RE02\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Borra el concepto RE02 del amparo 01 del siniestro 2026101491 (alta del 2026-12-03, conceptos RE01 y RE02). p_confirmar S (COMMIT). Resultado esperado: codigo 0, 'Concepto borrado'."
+      }
+    },
+    {
+      "name": "O2 | ANULAR_SINIESTRO 2026101508 (ESCRIBE, confirma)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+              "  console.warn('Se omite O2 | ANULAR_SINIESTRO 2026101508 (ESCRIBE, confirma): escribe en la base. Solo en DEV y con habilitarEscritura = SI en el environment.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}",
+              "if (pm.collectionVariables.get('hechoAnular2026101508')) {",
+              "  console.warn('Se omite O2 | ANULAR_SINIESTRO 2026101508 (ESCRIBE, confirma): ya se confirmo. Vacie hechoAnular2026101508 solo si la operacion no se confirmo.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('helpers'));",
+              "expectCase(0, 'OK');",
+              "var salida = readOut().out;",
+              "pm.collectionVariables.set('hechoAnular2026101508', 'S');",
+              "console.log('O2 | ANULAR_SINIESTRO 2026101508 (ESCRIBE, confirma): ' + salida.P_MENSAJE + ', hora ' + (readOut().fecha_inicio || ''));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}{{adapterPathV3}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuarioExito}}\",\n    \"p_nmro_slctud\": 5063598,\n    \"p_fcha_mra\": \"2026-12-01\",\n    \"p_nmro_snstro\": 2026101508,\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Anula el siniestro 2026101508 (alta L3 de hoy, carga automatica). p_confirmar S (COMMIT). Resultado esperado: codigo 0, 'El siniestro ha sido anulado'."
+      }
+    }
+  ]
+}

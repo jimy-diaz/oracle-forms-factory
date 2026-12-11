@@ -531,6 +531,7 @@
     V_CONCEPTO    T_CONCEPTO_CTX;
     V_EXISTE_SIN  NUMBER := 0;
     V_EXISTE_RECUP NUMBER := 0;
+    V_YA_AVISADO  BOOLEAN := FALSE;
   BEGIN
     P_CTX.SNSTRO_DOBLE := 'N';
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_MORA IS NULL OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -548,7 +549,15 @@
      WHERE VPR_CDGO = V_CONCEPTO.CNCPTO_VLOR
        AND VPR_ESTDO_CNTA <> 'S';
     IF P_CTX.MODO = 'A' AND V_EXISTE_SIN > 0 AND V_EXISTE_RECUP = 0 THEN
-      PRC_AGREGAR_ADVERTENCIA(C_NTF_MISMA_MORA, '1.Existe un siniestro con la misma fecha de mora.', P_CTX);
+      -- Se evalua una vez por concepto (DA-36): el aviso se agrega una sola vez.
+      FOR V_I IN 1 .. P_CTX.ADVERTENCIAS.COUNT LOOP
+        IF P_CTX.ADVERTENCIAS(V_I).CODIGO = C_NTF_MISMA_MORA THEN
+          V_YA_AVISADO := TRUE;
+        END IF;
+      END LOOP;
+      IF NOT V_YA_AVISADO THEN
+        PRC_AGREGAR_ADVERTENCIA(C_NTF_MISMA_MORA, '1.Existe un siniestro con la misma fecha de mora.', P_CTX);
+      END IF;
     END IF;
     IF V_EXISTE_RECUP > 0 AND NVL(V_CONCEPTO.DRV_VLOR_AVSDO, 0) = 0 THEN
       PRC_SET_ERROR(C_ERR_RECUPERACION_EN_CERO, 'No puede ingresar la recuperacion en cero',

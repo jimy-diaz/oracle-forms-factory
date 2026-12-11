@@ -80,7 +80,12 @@ Medido en el lote 1 (2026-12-11, PKG_RGSTRO_SNSTROS): 10 casos armados, 6 OK, 2 
 **Cómo leer un 1022 en un caso con barrera:** la regla probada no rechazó. Puede ser un dato mal elegido o que la regla nunca se evalúa (defecto). Mira la traza: si la rutina salió por una condición previa con el dato correcto, es defecto y va como `TC-HALLAZGO-Dn` en FALLA. Defectos encontrados así:
 - **D-16 (RN-146):** la comprobación lee un campo (`SNA_FCHA_AVSO`) que otra rutina carga después.
 - **D-17 (RN-NEW-52):** la comparación se hace después de que una rutina igualó los dos valores comparados.
+- **D-18 (RN-NEW-34 y RN-NEW-33):** `PRC_VERIFICAR_MISMA_MORA` corre antes de cargar los conceptos y sale por `NOT P_CTX.CONCEPTOS.EXISTS(...)`. Es el mismo patrón que D-16: una rutina que lee un dato que una etapa posterior carga.
 Busca este patrón en otras reglas: "la validación usa un campo del contexto que se asigna más tarde" o "compara dos campos que una carga previa igualó".
+**Cómo se arma un hallazgo.** Arma el caso con una solicitud que pase las validaciones previas (la solicitud base 6341511 o la de otros casos OK) y trázalo con `trazar_caso.py --filtro <PROCEDIMIENTO>`: la salida temprana confirma el defecto. Si el caso termina en 1101 u otro rechazo previo, la solicitud es la equivocada, no la regla. No dejes un caso como hallazgo si no tienes la traza de la salida temprana.
+**Las advertencias solo salen en un registro exitoso (2026-12-11).** `PRC_REGISTRAR_SINIESTRO` copia `ADVERTENCIAS` a la salida solo con código 0. Un caso con la barrera ZZ termina en 1022 y no devuelve avisos, aunque la traza (`*** ADVERTENCIA`) muestre que se emitieron. Por eso los avisos 5008, 5014, 5015, 5016 y 5020 **no se pueden probar con casos de rechazo**: se verifican con la traza, o en un ensayo de éxito (skill `factory-exito-controlado`, lote de avisos). No agregues al escenario un caso de aviso del registro con barrera: saldrá en FALLA por esa limitación y no por una regla.
+**Avisos que dependen del modo.** Mira con qué `MODO` corre la rutina antes de armar el caso: RN-NEW-03 (5010) solo avisa con modo nulo (consulta), pero `PRC_VALIDAR_CAUSA` solo corre en el registro, con modo A, D o M. Es inalcanzable; en el alta una causa inexistente rechaza con 1032.
+**Reglas de fechas que tapan el caso.** Con un concepto del registro, RN-088 exige que la fecha desde sea igual a la mora (1027). Usa fechas relativas en el concepto (`FCHA_DSDE: HOY-10`, `FCHA_HSTA: HOY+17`) igual que en la entrada.
 
 | Regla (código) | Resultado | Dato o motivo |
 |---|---|---|

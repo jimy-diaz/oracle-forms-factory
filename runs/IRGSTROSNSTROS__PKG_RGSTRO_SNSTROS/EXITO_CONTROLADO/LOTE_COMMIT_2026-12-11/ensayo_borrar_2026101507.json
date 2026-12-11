@@ -1,0 +1,14 @@
+{
+ "operacion": "PRC_BORRAR_CONCEPTO_API",
+ "solicitud": 11647355,
+ "siniestro": 2026101507,
+ "codigo": 1036,
+ "regla": "RN-NEW-104",
+ "mensaje": "No puede borrar todos los conceptos del siniestro. Verifique",
+ "advertencias": null,
+ "client_info": "",
+ "crud": {},
+ "segunda_sesion_vio_filas": [],
+ "no_restauradas_tras_rollback": [],
+ "bitacoras_autonomas": {}
+}

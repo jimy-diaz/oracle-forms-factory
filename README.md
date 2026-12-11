@@ -132,6 +132,8 @@ Todos los artefactos quedan en `runs/<FORMA>__<PAQUETE>/`. Desde el 2026-12-01 s
 
 ### Guía QA de una corrida (`tools/generar_guia_qa.py`)
 
+Antes de generarla, `python -X utf8 tools/clasificar_no_ejecutables.py --run runs/<corrida>` escribe `motivos_no_ejecutables.json`; la guía lo lee para mostrar por qué cada caso en plantilla no se ejecuta (opcional: sin el archivo, el caso sale sin motivo). Los casos verificados con COMMIT en DEV se registran a mano en `runs/<corrida>/evidencias_exito.json` (id del caso, fecha, archivo de resultado y evidencia sin números de solicitud ni siniestro): la guía los cuenta como ejecutados con la etiqueta "Con COMMIT en DEV".
+
 No usa agentes ni toca la base. `python -X utf8 tools/generar_guia_qa.py --corrida IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS` lee `design.json`, `rules.json`, `reglas_titulos.json`, `casos_prueba.json`, `escenario_pruebas.json`, `pruebas_ejecutadas.json` y los dos `PRUEBAS_SQL_*.sql`, y escribe en `runs/<corrida>/guia_qa/`:
 
 - `GUIA_QA.html` (autónomo, se abre con doble clic) y `GUIA_QA.json` (los mismos datos).

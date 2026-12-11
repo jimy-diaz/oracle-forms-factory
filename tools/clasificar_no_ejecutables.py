@@ -1,0 +1,141 @@
+"""Clasifica los casos en plantilla de una corrida y escribe `motivos_no_ejecutables.json`.
+
+Cada caso que aun no tiene datos reales recibe una categoria y un motivo en lenguaje de negocio.
+La guia QA lo muestra en la ficha del caso. No toca la base: solo lee `casos_prueba.json`
+y `escenario_pruebas.json` de la corrida.
+
+Uso:
+    python -X utf8 tools/clasificar_no_ejecutables.py --run runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+DB_FAILURE_CODES = {1035, 1110, 1113, 1203, 1204, *range(1301, 1310), *range(3001, 3006)}
+DB_FAILURE_RULES = ("TC-RN-107-", "TC-RN-252-", "TC-RN-254-", "TC-RN-256-", "TC-RN-NEW-19-", "TC-RN-NEW-81-", "TC-RN-134-")
+EMPTY_ROUTINE_CODES = {5004, 5005}
+
+CATEGORIES = {
+    "falla_de_base": ("No automatizable", "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."),
+    "rutina_vacia": ("No ejecutable en DEV", "La rutina de la que depende está vacía en DEV, así que la regla no se puede disparar."),
+    "calculo": ("Falta resultado esperado", "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."),
+    "exito_escritura": ("Ensayo controlado", "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."),
+    "sin_dato": ("Sin dato en DEV", "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está."),
+    "aviso_solo_en_exito": ("Solo se ve en un registro exitoso", "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza."),
+    "defecto": ("Bloqueado por un defecto", "Una regla anterior no se evalúa por un defecto confirmado; el caso queda pendiente de la decisión de la persona aprobadora."),
+    "inalcanzable": ("Inalcanzable en el paquete", "La condición no se puede dar en el código del paquete; hay que decidir si se ajusta la regla o se retira."),
+}
+NOTICE_CODES = {5008, 5014, 5015, 5016, 5020}
+
+SPECIFIC = {
+    "TC-RN-067-1": ("sin_dato", "Falta un usuario de prueba con permiso de desocupación (submódulo IDSCPCION). Lo crea el DBA."),
+    "TC-RN-NEW-22-1": ("sin_dato", "Ninguna póliza de DEV carece de forma de giro."),
+    "TC-RN-NEW-06-1": ("sin_dato", "Ninguna póliza de DEV carece de forma de giro."),
+    "TC-RN-028-A-1": ("sin_dato", "La marca de póliza provisoria viene de Tronador y no apareció en las pólizas probadas."),
+    "TC-RN-118-1": ("sin_dato", "Exige un arrendatario hallado y a la vez sin póliza ni estudio con arrendatario. Casi inalcanzable."),
+    "TC-RN-125-1": ("sin_dato", "Exige riesgo vigente reciente sin recibos y mora anterior al vigente, pero choca con RN-024."),
+    "TC-RN-132-1": ("sin_dato", "Los períodos no pasan de 2 con ninguna mora probada."),
+    "TC-RN-172-1": ("sin_dato", "Los conceptos S sin base mensual tienen la base igual a su código y RN-NEW-90 los rechaza antes."),
+    "TC-RN-NEW-36-1": ("sin_dato", "Las liquidaciones candidatas son de un solo día con hora; la mora sin hora no cae en el rango."),
+    "TC-RN-123-1": ("sin_dato", "No hay dos avisos vigentes con la misma solicitud y mora."),
+    "TC-RN-078-A-1": ("sin_dato", "Corre después del ciclo de conceptos; una validación anterior corta primero."),
+    "TC-RN-140-1": ("sin_dato", "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV."),
+    "TC-RN-147-1": ("sin_dato", "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV."),
+    "TC-RN-083-1": ("sin_dato", "Exige póliza individual con SIMON, que nunca pasa la cabecera en DEV."),
+    "TC-RN-084-1": ("sin_dato", "Exige póliza de desempleo; la rutina está vacía en DEV."),
+    "TC-RN-263-B-1": ("sin_dato", "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen."),
+    "TC-RN-081-1": ("sin_dato", "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen."),
+    "TC-RN-NEW-07-1": ("sin_dato", "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen."),
+    "TC-RN-NEW-34-1": ("defecto", "Defecto D-18 confirmado con traza: PRC_VERIFICAR_MISMA_MORA sale antes de cargar los conceptos y nunca rechaza con 1026. Evidencia en TC-HALLAZGO-D18."),
+    "TC-RN-NEW-33-1": ("defecto", "Defecto D-18: PRC_VERIFICAR_MISMA_MORA, donde está RN-NEW-33, sale antes de cargar los conceptos y nunca informa 5007."),
+    "TC-RN-086-1": ("aviso_solo_en_exito", "Verificado en ensayo de éxito con ROLLBACK (2026-12-11): 3 de 3 altas de solicitudes retiradas con el canon 01 en 3 periodos devolvieron el aviso 5014. Con COMMIT real quedó el siniestro 2026101506 (valor avisado 3.000.000 = 3 periodos); falta confirmar el 5014 en la respuesta de Postman. No se puede probar con la barrera ZZ."),
+    "TC-RN-155-A-1": ("aviso_solo_en_exito", "Verificado en ensayos de éxito con ROLLBACK (2026-12-03 y 2026-12-11): el aviso 5020 sale en toda alta retirada exitosa. No se puede probar con la barrera ZZ."),
+    **{case_id: ("defecto", "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio.")
+       for case_id in ("TC-RN-NEW-38-1", "TC-RN-NEW-30-1")},
+    "TC-RN-NEW-89-1": ("defecto", "La modificación de valores ya encuentra el concepto (DA-36), pero en el canon digitado sin periodos el cambio de liquidación rechaza con 1305 (D-21, pendiente de aprobación). Falta verificar los acumulados con un concepto que no se liquide."),
+    "TC-RN-092-B-1": ("sin_dato", "Exige un aviso de aumento (SNA_DSCRPCION_ESTDO = 'A'), que depende de dos valores asegurados distintos del riesgo vigente (D-8)."),
+    "TC-RN-NEW-33-1": ("inalcanzable", "El aviso 5007 exige un aviso con la misma mora en el alta, pero RN-012 rechaza antes con 1102. Con cambio de mora depende de D-19."),
+    "TC-RN-160-1": ("sin_dato", "Semilla 2 lista (límite de cobertura de 12 meses): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."),
+    "TC-RN-162-1": ("sin_dato", "Semilla 2 lista (límite de cobertura de 12 meses, aviso 5016): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."),
+    "TC-RN-013-1": ("sin_dato", "Semilla 1 lista (deuda 01 sin aviso): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."),
+    **{case_id: ("sin_dato", "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.")
+       for case_id in ("TC-RN-076-1", "TC-RN-077-1", "TC-RN-079-A-1", "TC-RN-105-A-1", "TC-RN-200-1", "TC-RN-201-1", "TC-RN-NEW-84-1",
+                       "TC-RN-NEW-85-1", "TC-RN-NEW-86-1", "TC-RN-NEW-87-1", "TC-RN-164-1", "TC-RN-165-1", "TC-RN-166-1",
+                       "TC-RN-036-1")},
+    "TC-RN-037-A-1": ("rutina_vacia", "Póliza de desempleo: la rutina está vacía en DEV."),
+    "TC-RN-037-B-1": ("rutina_vacia", "Póliza de desempleo: la rutina está vacía en DEV."),
+    "TC-RN-092-A-1": ("sin_dato", "Solo se vio la rama sin concepto base (RE01 no es base de ningún concepto); falta un concepto de recuperación que sea base."),
+    "TC-RN-171-1": ("sin_dato", "Solo se vio la rama sin concepto base (RE01 no es base de ningún concepto); falta un concepto de recuperación que sea base."),
+    "TC-RN-NEW-96-1": ("sin_dato", "Exige una deuda con pagos previos para repartir lo ya pagado o afianzado."),
+    "TC-RN-NEW-98-1": ("sin_dato", "Exige una deuda con pagos previos para repartir lo ya pagado o afianzado."),
+    "TC-RN-NEW-20-1": ("defecto", "La verificación de misma mora se invoca, pero sale antes de evaluar por el defecto D-18."),
+    "TC-RN-NEW-56-1": ("sin_dato", "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados."),
+    "TC-RN-NEW-57-1": ("sin_dato", "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados."),
+    "TC-RN-NEW-44-1": ("inalcanzable", "No observable en el estado final: la sincronización CO532 sobrescribe el usuario del aviso con ADMSISA."),
+    "TC-RN-NEW-45-1": ("inalcanzable", "No observable en el estado final: el cobrador queda nulo en el alta y luego lo llena RN-155 (aviso 5020)."),
+    "TC-RN-122-1": ("inalcanzable", "Propiedad de pantalla (ítems no editables) sin equivalente en la API."),
+    **{case_id: ("inalcanzable", "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica).")
+       for case_id in ("TC-RN-NEW-61-1", "TC-RN-042-A-1", "TC-RN-042-B-1")},
+    "TC-RN-268-1": ("defecto", "Candidato a defecto D-19: el aviso 5008 se emite, pero el UPDATE de la mora de la deuda falla con ORA-02292 (SNA_DVA_FK, hay avisos hijos) y el resultado es 9999. Falta confirmar con la restricción y la forma."),
+    "TC-RN-NEW-03-1": ("inalcanzable", "El aviso 5010 solo se emite con modo nulo (consulta), pero la validación de la causa corre solo en el registro, donde el modo siempre es A, D o M. En el alta una causa inexistente rechaza con 1032 (RN-262-B)."),
+}
+
+
+def classify(case: dict) -> tuple[str, str]:
+    """Categoria y motivo de un caso en plantilla.
+
+    Args:
+        case: caso derivado de `casos_prueba.json`.
+    Returns:
+        Tupla (categoria, motivo); el motivo es el especifico si existe, si no el de la categoria.
+    """
+    case_id = case["id"]
+    if case_id in SPECIFIC:
+        return SPECIFIC[case_id]
+    code = case["esperado"].get("codigo")
+    if case["tipo_caso"] == "negativo":
+        if code in EMPTY_ROUTINE_CODES:
+            return "rutina_vacia", CATEGORIES["rutina_vacia"][1]
+        if code in NOTICE_CODES:
+            return "aviso_solo_en_exito", CATEGORIES["aviso_solo_en_exito"][1]
+        if code in DB_FAILURE_CODES or case_id.startswith(DB_FAILURE_RULES):
+            return "falla_de_base", CATEGORIES["falla_de_base"][1]
+        return "sin_dato", CATEGORIES["sin_dato"][1]
+    if "PRC_CONSULTAR_SOLICITUD" in case["operaciones"] and "PRC_REGISTRAR_SINIESTRO" not in case["operaciones"]:
+        return "calculo", CATEGORIES["calculo"][1]
+    if case["tipo_caso"] == "comportamiento" and "PRC_CONSULTAR_SOLICITUD" in case["operaciones"]:
+        return "calculo", CATEGORIES["calculo"][1]
+    return "exito_escritura", CATEGORIES["exito_escritura"][1]
+
+
+def build(run: Path) -> dict:
+    """Arma el contenido de `motivos_no_ejecutables.json` para los casos sin escenario."""
+    derived = json.loads((run / "casos_prueba.json").read_text(encoding="utf-8"))["casos"]
+    scenario = {c["id"] for c in json.loads((run / "escenario_pruebas.json").read_text(encoding="utf-8"))["casos"]}
+    evidence_file = run / "evidencias_exito.json"
+    if evidence_file.exists():
+        scenario |= set(json.loads(evidence_file.read_text(encoding="utf-8"))["casos"])
+    cases = {}
+    for case in (c for c in derived if c["id"] not in scenario):
+        category, reason = classify(case)
+        cases[case["id"]] = {"categoria": category, "etiqueta": CATEGORIES[category][0], "motivo": reason}
+    return {"categorias": {k: v[0] for k, v in CATEGORIES.items()}, "casos": cases}
+
+
+def main() -> None:
+    """Escribe el archivo de motivos y muestra el conteo por categoria."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", required=True, type=Path)
+    args = parser.parse_args()
+    result = build(args.run)
+    (args.run / "motivos_no_ejecutables.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    counts: dict[str, int] = {}
+    for item in result["casos"].values():
+        counts[item["categoria"]] = counts.get(item["categoria"], 0) + 1
+    print(f"{len(result['casos'])} casos clasificados: {counts}")
+
+
+if __name__ == "__main__":
+    main()

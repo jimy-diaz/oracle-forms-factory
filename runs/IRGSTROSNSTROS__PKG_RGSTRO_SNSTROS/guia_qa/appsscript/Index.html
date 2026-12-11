@@ -652,6 +652,7 @@ function opWarnings(op) {
 function caseCard(c) {
   const level = c.operacion ? LEVEL[OPS[c.operacion].nivel] : null, exp = c.esperado || {};
   const head = el('div', { class: 'case__head' }, el('span', { class: 'case__id' }, c.id), badge(CASE_STATE[c.estado][0], CASE_STATE[c.estado][1]),
+    c.via === 'commit' ? badge('success', 'Con COMMIT en DEV') : c.via === 'ensayo' ? badge('info', 'Ensayo con ROLLBACK en DEV') : null,
     c.tipo ? badge('info', KIND[c.tipo] || c.tipo) : null, level ? badge(level[0], level[1]) : null);
   const kv = el('dl', { class: 'kv' },
     c.regla ? [el('dt', {}, 'Regla'), el('dd', {}, ruleChip(c.regla))] : null,
@@ -660,13 +661,16 @@ function caseCard(c) {
     c.estado === 'falla' ? [el('dt', {}, 'Resultado obtenido'), el('dd', {}, 'código ' + c.obtenido + (c.regla_obtenida ? ' · ' + c.regla_obtenida : ''))] : null,
     c.mensaje ? [el('dt', {}, 'Mensaje obtenido'), el('dd', {}, c.mensaje)] : null,
     c.datos ? [el('dt', {}, 'Datos de prueba'), el('dd', {}, c.datos)] : null,
+    c.evidencia ? [el('dt', {}, 'Evidencia'), el('dd', {}, c.evidencia)] : null,
     c.prioridad ? [el('dt', {}, 'Prioridad'), el('dd', {}, c.prioridad)] : null,
     c.efecto_bd.length ? [el('dt', {}, 'Tablas implicadas'), el('dd', {}, c.efecto_bd.join(', '))] : null);
   const checks = c.comprobar.length ? el('details', {}, el('summary', {}, 'Qué comprobar en la salida (' + c.comprobar.length + ')'), el('ul', {}, c.comprobar.map((x) => el('li', {}, x.campo + ' ' + x.esperado)))) : null;
   const tech = c.tecnico ? el('details', {}, el('summary', {}, 'Origen técnico en la forma'), el('pre', { class: 'plain' }, c.tecnico)) : null;
   const queries = c.consultas.length ? el('details', {}, el('summary', {}, 'Consultas para analizar los datos por tu cuenta (' + c.consultas.length + ', solo lectura)'),
     c.consultas.map((q) => codeBlock(q.sql, q.titulo)), el('p', { class: 'note' }, 'Para otras tablas o columnas usa el ', chip('Explorador de consultas', () => go('consultas', null)), '.')) : null;
-  const note = c.estado === 'plantilla' ? alertBox('info', el('p', {}, 'Este caso aún no tiene datos reales. Reemplaza cada COMPLETAR con una solicitud que cumpla la condición; las consultas de abajo te ayudan a encontrarla.')) : null;
+  const note = c.estado === 'plantilla' ? alertBox('info',
+    c.motivo ? el('p', {}, el('strong', {}, (c.categoria || 'Sin datos') + ': '), c.motivo) : null,
+    el('p', {}, 'Este caso aún no tiene datos reales. Reemplaza cada COMPLETAR con una solicitud que cumpla la condición; las consultas de abajo te ayudan a encontrarla.')) : null;
   return el('article', { class: 'sb-card case', id: 'caso-' + c.id }, head, el('p', { class: 'case__title' }, c.titulo), kv,
     c.descripcion && c.descripcion !== c.titulo ? el('p', { class: 'note' }, c.descripcion) : null, note,
     c.sql ? codeBlock(c.sql, c.operacion + ' · ' + exp.codigo) : null, queries, checks, tech, markBox('caso', c.id));

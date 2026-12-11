@@ -1919,13 +1919,13 @@
   "esperado": 1017,
   "constante": "C_ERR_FECHA_AVISO_DIFERENTE",
   "datos": "Modificacion del siniestro 2026101484 (fecha de aviso en AVSOS_SNSTROS 2026-11-25) con fecha de aviso digitada hoy. Deberia rechazar con 1017 (RN-146), pero PRC_VALIDAR_COHERENCIA_FECHAS corre dentro de PRC_ORQ_VALIDAR_CABECERA_ALTA, antes de que PRC_CARGAR_AVISO_EXISTENTE cargue SNA_FCHA_AVSO; con el campo nulo la regla no se evalua y el caso llega a la barrera ZZ (1022). En el alta SNA_FCHA_AVSO siempre es nulo. Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)",
-  "obtenido": 1022,
-  "regla_obtenida": "RN-121",
+  "obtenido": 1017,
+  "regla_obtenida": "RN-146",
   "advertencias": [],
-  "mensaje": "El Concepto No Existe",
+  "mensaje": "La fecha de aviso siniestro es diferente a la fecha de aviso",
   "traza": null,
   "comprobaciones": [],
-  "resultado": "FALLA"
+  "resultado": "OK"
  },
  {
   "caso": "TC-HALLAZGO-D17",
@@ -1942,5 +1942,53 @@
   "traza": null,
   "comprobaciones": [],
   "resultado": "FALLA"
+ },
+ {
+  "caso": "TC-HALLAZGO-D18",
+  "regla": "RN-NEW-34",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1026,
+  "constante": "C_ERR_RECUPERACION_EN_CERO",
+  "datos": "Alta sobre la solicitud base con el concepto RCC (VLRES_PRDCTO con estado de cuenta distinto de S, recuperacion) y valor avisado en cero. Deberia rechazar con 1026 (RN-NEW-34), pero PRC_VERIFICAR_MISMA_MORA corre dentro de PRC_ORQ_VALIDAR_FECHAS_ALTA antes de cargar los conceptos y sale por NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO); el caso llega a la barrera ZZ (1022). Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)",
+  "obtenido": 1026,
+  "regla_obtenida": "RN-NEW-34",
+  "advertencias": [],
+  "mensaje": "No puede ingresar la recuperacion en cero",
+  "traza": "FCHA_INGRESO: 20180601",
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-146-1",
+  "regla": "RN-146",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1017,
+  "constante": "C_ERR_FECHA_AVISO_DIFERENTE",
+  "datos": "Modificacion del siniestro 2026101484 (fecha de aviso en AVSOS_SNSTROS 2026-11-25) con fecha de aviso digitada hoy. Mismo dato que TC-HALLAZGO-D16; RN-146 tras DA-36 (D-16 corregido). Barrera: concepto ZZ (1022)",
+  "obtenido": 1017,
+  "regla_obtenida": "RN-146",
+  "advertencias": [],
+  "mensaje": "La fecha de aviso siniestro es diferente a la fecha de aviso",
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-NEW-34-1",
+  "regla": "RN-NEW-34",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1026,
+  "constante": "C_ERR_RECUPERACION_EN_CERO",
+  "datos": "Alta sobre la solicitud base con el concepto RCC (VLRES_PRDCTO con estado de cuenta distinto de S, recuperacion) y valor avisado en cero. Mismo dato que TC-HALLAZGO-D18; RN-NEW-34 tras DA-36 (D-18 corregido). Barrera: concepto ZZ (1022)",
+  "obtenido": 1026,
+  "regla_obtenida": "RN-NEW-34",
+  "advertencias": [],
+  "mensaje": "No puede ingresar la recuperacion en cero",
+  "traza": "FCHA_INGRESO: 20180601",
+  "comprobaciones": [],
+  "resultado": "OK"
  }
 ]

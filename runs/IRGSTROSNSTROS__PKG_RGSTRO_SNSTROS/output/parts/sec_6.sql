@@ -264,6 +264,11 @@
       P_CTX.IDX_CONCEPTO := V_IDX;
       PRC_VALIDAR_CONCEPTO_PRODUCTO(P_ENTRADA, P_CTX, P_RES);
       IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
+      -- RN-NEW-33 y RN-NEW-34 con el concepto en curso: en las fechas del alta aun no hay conceptos (DA-36, D-18).
+      IF NVL(P_CTX.MODO, 'A') = 'A' OR P_CTX.CAMBIO_MORA = 'S' THEN
+        PRC_VERIFICAR_MISMA_MORA(P_ENTRADA, P_CTX, P_RES);
+        IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
+      END IF;
       PRC_VALIDAR_CONCEPTO_RECUPERACION_POLIZA(P_ENTRADA, P_CTX, P_RES);
       IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
       PRC_VALIDAR_CONCEPTO_NO_REGISTRADO(P_ENTRADA, P_CTX, P_RES);
@@ -317,6 +322,15 @@
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     PRC_CARGAR_AVISO_EXISTENTE(P_ENTRADA, P_CTX, P_RES);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
+    -- RN-146 con el aviso ya cargado: la coherencia de fechas de la cabecera corre antes y no lo ve (DA-36, D-16).
+    IF P_CTX.SNA_FCHA_AVSO IS NOT NULL AND P_ENTRADA.P_FCHA_AVISO IS NOT NULL
+       AND TRUNC(P_CTX.SNA_FCHA_AVSO) <> TRUNC(P_ENTRADA.P_FCHA_AVISO) THEN
+      PRC_SET_ERROR(C_ERR_FECHA_AVISO_DIFERENTE,
+                    'La fecha de aviso siniestro es diferente a la fecha de aviso', 'RN-146', P_RES);
+      RETURN;
+    END IF;
+    -- Amparo cuyos conceptos se editan; sin amparo en la entrada, el basico (DA-36, D-20).
+    P_CTX.AMS_CDGO_AMPRO := NVL(P_ENTRADA.P_CDGO_AMPRO, C_AMPARO_BASICO);
     IF (P_CTX.NMRO_PLZA IS NOT NULL AND P_CTX.SNA_NMRO_PLZA IS NOT NULL
         AND P_CTX.NMRO_PLZA <> P_CTX.SNA_NMRO_PLZA)
        OR (P_CTX.RAM_CDGO IS NOT NULL AND P_CTX.SNA_RAM_CDGO IS NOT NULL

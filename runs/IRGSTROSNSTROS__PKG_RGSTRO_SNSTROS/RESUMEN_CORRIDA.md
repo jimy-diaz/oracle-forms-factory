@@ -2,10 +2,10 @@
 
 **Forma:** `IRGSTROSNSTROS`  
 **Corrida:** `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS`  
-**Generado por la fábrica de reglas:** 2026-12-03
+**Generado por la fábrica de reglas:** 2026-12-11
 
 - **Gate 1:** vigente (jidiaz, 2026-11-18)
-- **Gate 2:** vigente (jidiaz, 2026-12-03)
+- **Gate 2:** vigente (jidiaz, 2026-12-11)
 
 ## Flujo
 
@@ -168,7 +168,7 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 | Operaciones públicas | 4 |
 | Códigos de resultado | 97 |
 | Decisiones abiertas del diseño | 18 |
-| Cuerpo del paquete | 345 KB |
+| Cuerpo del paquete | 484 KB |
 | Hallazgos de verify | 5 |
 | Comentarios PENDIENTE en el código | 14 |
 

@@ -211,7 +211,9 @@ Preparación anterior (2026-11-20, histórica). En `runs/IRGSTROSNSTROS__PKG_RGS
 
 La guía para QA (`runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS/guia_qa/`, generada con `tools/generar_guia_qa.py`) y la suite completada con barridos en DEV (`tools/barrer_consulta.py`, `tools/armar_escenario_consulta.py`, `tools/armar_comportamiento_consulta.py`) dejan **86 casos ejecutados con datos reales y resultado OK**, más 2 casos de hallazgo en FALLA a propósito (88 en el escenario, vigilancia de escritura sin cambios, ninguna fila nueva en `CO532_AUD_DIST`) y **69 de 307 reglas con una prueba ejecutada**. El 2026-12-11 se probó el primer lote de rechazos del registro con la barrera `ZZ` (6 OK) y se encontraron **D-16** (RN-146 nunca se evalúa) y **D-17** (la comparación de RN-NEW-52 siempre es falsa), pendientes de decisión en `runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS/PROPUESTA_correcciones_pruebas_2026-12-11.md`. Los 243 casos restantes son plantilla: unos 50 de cálculo que necesitan un resultado esperado independiente, 30 del grupo de consulta sin dato o estructurales, unos 70 rechazos de escritura que solo ocurren si la base falla, unos 10 rechazos de validación sin dato y 65 éxitos de operaciones que escriben. La versión publicada en Apps Script es anterior a los últimos 23 casos.
 
-Pendiente, con el motivo, los datos que faltan y los comandos para retomar: `runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS/PENDIENTES_SUITE_QA.md`. Lo primero que depende de otra persona es un usuario de prueba con permiso `IDSCPCION` (DBA) para RN-067.
+**Actualización 2026-12-11 (tarde).** Se hicieron COMMIT reales en DEV ejecutados por la persona por el adapter: 3 altas (siniestros 2026101506 a 2026101508), un borrado de concepto (2026101491) y una anulación (2026101508). Se aplicó **DA-36** (D-16, D-18 y D-20, aprobada por `jidiaz`; cuerpo recompilado VALID a las 11:40:33): la suite queda en **91 casos, 90 OK y 1 FALLA** (`TC-HALLAZGO-D17`), con vigilancia en 0 y `verify` sin traza con los 5 hallazgos de la línea base. La guía QA cuenta **129 de 332 casos con datos reales** (90 de la suite, 33 con COMMIT y 6 con ensayo, registrados en `evidencias_exito.json`) y **107 de 307 reglas con prueba**. Quedan para decidir D-17, D-19 y D-21 (nuevo: cambio de un canon digitado sin periodos). D-8 bloquea 16 casos de desfase, reserva, límite y aumento.
+
+Pendiente, con el motivo, los datos que faltan y los comandos para retomar: `runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS/PENDIENTES_SUITE_QA.md`. Están listos para que la persona los ejecute el script del usuario de prueba `QA_DESOCUPACION` (RN-067), las semillas de datos (`EXITO_CONTROLADO/BORRADOR_semillas_datos_prueba_2026-12-11.sql`) y la limpieza de la sección 12.
 
 ## Corrida 4 (forma objetivo): `ORGSNVDDES` → `PKG_NVDDES_AMPRS` (novedades de amparos)
 
@@ -313,7 +315,7 @@ Pruebas descubiertas por `unittest`: **441**. Fuente: artefactos de cada corrida
 |---|---|---|---|---|---|---|---|
 | `ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES` | 112 / 142 | aprobador-poc 2026-11-13 | aprobador-poc 2026-11-13 | 69 / 4 / 17 | 0 | 3 | 59 / 2 / 60 |
 | `IRGSTROSNSTROS__PKG_LQDCN_SNSTROS` | 67 / 74 | jidiaz 2026-11-18 | jidiaz 2026-12-02 | 82 / 6 / 17 | 1 | 4 | 134 / 4 / 170 |
-| `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS` | 307 / 417 | jidiaz 2026-11-18 | jidiaz 2026-12-03 | 170 / 4 / 18 | 5 | 14 | 134 / 5 / 170 |
+| `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS` | 307 / 417 | jidiaz 2026-11-18 | jidiaz 2026-12-11 | 170 / 4 / 18 | 5 | 14 | 134 / 5 / 170 |
 | `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS_API` | 0 / 0 | sin aprobar | sin aprobar | - | - | - | - |
 | `ORGSNVDDES__PKG_NVDDES_AMPRS` | 154 / 175 | jidiaz 2026-11-18 | jidiaz 2026-11-19 | 202 / 14 / 27 | 1 | 13 | 117 / 2 / 149 |
 <!-- END:cifras-medidas -->

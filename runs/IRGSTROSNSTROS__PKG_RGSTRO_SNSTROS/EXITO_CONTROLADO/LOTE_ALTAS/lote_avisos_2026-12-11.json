@@ -1,0 +1,8 @@
+[
+ {"rama": "AV1. Retirada sin estudio, canon en 3 periodos (RN-086, aviso 5014)", "solicitud": 11209572, "sucursal": 513, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "01|3|1000000|1000000||"}, "esperado": null},
+ {"rama": "AV2. Retirada con estudio, canon en 3 periodos (RN-086, aviso 5014)", "solicitud": 11178721, "sucursal": 2501, "perfil": "retirada con estudio",
+  "parametros": {"p_conceptos": "01|3|1000000|1000000||"}, "esperado": null},
+ {"rama": "AV3. Retirada sin estudio, canon en 3 periodos (RN-086, aviso 5014)", "solicitud": 5853004, "sucursal": 814, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "01|3|1000000|1000000||"}, "esperado": null}
+]

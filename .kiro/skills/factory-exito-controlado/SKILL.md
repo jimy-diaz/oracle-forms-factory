@@ -87,6 +87,37 @@ Carpeta de trabajo: `runs/<corrida>/EXITO_CONTROLADO/` (plan, candidatos, `base_
 
 Una solicitud estudiada y nunca asegurada no tiene fecha de retiro. La forma (`BUSCA_ESTUDIO`) no carga conceptos y pide la dirección. Después de DA-31 la consulta responde 0, sin conceptos y con `REQUIERE_DIRECCION = S`. Para un alta de esta rama envía los conceptos digitados y la dirección del inmueble.
 
+## Ensayos de avisos y de modificación (lección del 2026-12-11)
+
+- **Los avisos del registro se comprueban aquí.** El alta con barrera ZZ no devuelve advertencias (solo un registro exitoso las devuelve). Un lote de ensayo con ROLLBACK (`probar_altas_lote.py`) sí las lista en `Advertencias:` del informe. Resultado medido: 5014 (RN-086) apareció en 3 de 3 altas retiradas con el canon `01` en 3 periodos (`"p_conceptos": "01|3|1000000|1000000||"`, sin fechas para que cargue la mora), junto con 5001, 5019 y 5020. 5020 (RN-155-A) sale en toda alta retirada exitosa.
+- **Un lote por aviso.** Escribe el lote con los parámetros que activan la rama (`lote_avisos_<fecha>.json`) y compara las advertencias del informe con el código esperado.
+- **Modificación con cambio de mora (5008, RN-268):** el aviso se emite, pero el UPDATE de `DVA_FCHA_MRA` en `PRC_ACTUALIZAR_DEUDA_MORA` falla con `ORA-02292` (`ADMSISA.SNA_DVA_FK`, hay avisos hijos) y el resultado es 9999. Los dos ensayos (mora 2026-10-02 y 2026-09-30 sobre el siniestro 2026101484) dieron lo mismo. Es candidato a defecto D-19: el paquete cambia la llave de la deuda sin mover los avisos que la referencian. Falta confirmar con la restricción (¿diferible?, ¿regla de borrado?) y con el orden de `POST` de la forma antes de proponer la corrección. Toda modificación parte de un siniestro existente, que ya tiene aviso hijo, así que el 5008 exitoso no es alcanzable con el paquete tal como está.
+- **Traza de un ensayo:** `tools/trazar_ensayo_api.py --lote <json> --indice N --confirmar-ensayo [--ultimas 14]` corre un ítem del lote con ROLLBACK, muestra código, advertencias, `CLIENT_INFO` y las líneas `[TRZ]` que importan. Sirve para ubicar la excepción (`*** EXCEPCION sqlcode=...`) sin abrir un cliente SQL.
+- **Un rechazo 9999 no es opaco:** la traza dice qué rutina falló y `CLIENT_INFO` trae el `SQLCODE`. El 9999 viene de `PRC_MAPEAR_EXCEPCION` con un error no mapeado.
+- **Cada ensayo suma filas autónomas.** En esta sesión: 3 altas y 2 modificaciones rechazadas dejaron 1 fila cada una en `CO532_AUD_DIST`, y las rechazadas también 1 en `CO532_AUD_INTEGR_SINIESTRO_SAI`. Anótalas con la ventana de tiempo para el borrador de limpieza del DBA.
+- **Espera a que termine el lote.** Un lote de 3 altas tarda más de un minuto: no mates el proceso por verlo "colgado" (se mata solo un proceso propio, y comprobando antes cuánto lleva). Si la salida llega vacía, espera y revisa el informe más reciente de `LOTE_ALTAS/`.
+- **VPN.** Si aparece `ORA-12170` en medio de la sesión, la VPN cayó: reconecta y repite la consulta pendiente; los ensayos anteriores ya hicieron ROLLBACK por sí solos (la sesión se cierra).
+
+## Lote de COMMIT del 2026-12-11: receta que funcionó
+
+1. **Elige solicitudes libres** (0 avisos y 0 deudas) con una consulta acotada; otros usuarios registran en el ramo, así que no uses una solicitud de un lote anterior con otra mora (RN-031 y RN-NEW-35 rechazan por doble reporte).
+2. **Ensaya antes con ROLLBACK** (`probar_altas_lote.py`) y toma las filas autónomas: cada ensayo con alta suma 1 fila en `CO532_AUD_DIST` con el siniestro que se deshizo.
+3. **Limpieza por la persona o el DBA antes de las altas**, con una sección nueva del borrador acotada por `COD_AUD`, `FUNCION`, `PASO`, `HIST_DISTR_COD_HIS_DIS` y ventana de fecha. Verifica en solo lectura: filas del rango en 0, filas del siniestro en 0, consecutivo sin cambio.
+4. **Línea base** (`base --mora ...`) y colección (`generar_postman_api.py --lote-commit-json`), validada con `node tools/validar_coleccion_lote.js`.
+5. **La persona corre la colección.** Luego `verificar --solicitud N --sucursal S --mora M --siniestro X --desde 'AAAA-MM-DD HH:MM:SS' --etiqueta ...` por siniestro, dentro de la primera hora.
+6. **Cuenta `CO532_AUD_DIST` por siniestro**, no por fecha (el informe suma otros). Las filas de un siniestro real no se limpian.
+7. **Dos cosas no las ve la fábrica:** las advertencias de la respuesta de Postman (pídele a la persona que confirme el aviso que buscabas) y las bitácoras nuevas que otros procesos agregan después.
+- **Borrar concepto, anular y modificar (2026-12-11):** `tools/ensayar_operacion_api.py --operacion <PRC_..._API> --solicitud N --siniestro X --mora M [--parametros '{...}'] --salida <json> --confirmar-ensayo` ensaya con ROLLBACK, segunda sesión y CRUD por tabla. La colección con COMMIT sale de `generar_postman_api.py --operaciones-commit-json <json>` (borrar concepto y anular; cada request se marca `hecho<Operacion><siniestro>` y no se repite).
+  - Borrar el único concepto rechaza con 1036 (RN-NEW-104): elige un siniestro con dos conceptos (por ejemplo los de RE01 y RE02).
+  - Una modificación de valores (`PRC_REGISTRAR_SINIESTRO_API` con `p_nmro_snstro`) rechaza siempre con 1022 por D-20 (amparo nulo en el contexto). No la incluyas en un lote de COMMIT hasta que se corrija.
+  - Anular y borrar dejan 1 fila autónoma en `CO532_AUD_INTEGR_SINIESTRO_SAI` por el UPDATE del aviso (error ORA-04092 del trigger CO532). Lleva el número de un siniestro real, así que no se hereda.
+  - Antes de tomar una línea base nueva de una solicitud que ya tiene `base_<sol>.json`, copia la anterior (`base_<sol>_<fecha>.json`): `base` la sobrescribe.
+  - Resultado con COMMIT (2026-12-11): borrar RE02 de 2026101491 y anular 2026101508 cambiaron exactamente las tablas del ensayo. La anulación suma unas 7 filas legítimas de distribución en `CO532_AUD_DIST`; el borrado, 1.
+  - `verificar` con `--desde "AAAA-MM-DD HH:MM:SS"`: pásalo como un solo argumento. Con `Start-Process -ArgumentList` la fecha se parte en dos y la herramienta falla; córrelo directo con redirección a archivo.
+- **Desfase, reserva y límite (2026-12-11):** exigen valor asegurado vigente (`RSGOS_VGNTES_AVLOR`). En una solicitud retirada, un alta con `p_dias_dsfse` rechaza con 1037 RN-078-A (regla correcta) y ninguna alta escribe reserva. La rama vigente rechaza con 1022 RN-NEW-90 (D-8): hasta resolver D-8 no hay éxito controlado posible para esas reglas. Comprueba antes `SELECT COUNT(*) FROM RSGOS_VGNTES_AVLOR WHERE RVL_NMRO_ITEM = :sol`.
+- **Salida de la terminal poco fiable:** con procesos que tardan, la salida puede llegar vacía o cortada. Usa `Start-Process -Wait -RedirectStandardOutput` o la opción `--salida` de las herramientas y lee el archivo.
+- **PowerShell:** un `foreach` sobre un arreglo de arreglos (`@(@(a,b),@(c,d))`) no ejecutó los comandos y no dio error; lanza cada comando por separado y comprueba que el archivo de salida exista.
+
 ## Al terminar, informa
 
 - Las solicitudes ensayadas con su resultado y la regla o el defecto, y los candidatos válidos.
