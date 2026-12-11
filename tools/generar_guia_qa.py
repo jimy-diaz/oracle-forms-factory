@@ -361,11 +361,17 @@ def build_payload(run: Path) -> dict:
     commit_prelude, commit_blocks = split_sql_blocks(run / "PRUEBAS_SQL_COMMIT.sql")
     tables = table_columns(run)
     add_queries(cases, tables)
+    classification_file = run / "classification.json"
+    discarded = 0
+    if classification_file.exists():
+        classification = load_json(classification_file)
+        discarded = sum(not item.get("aplica_a_paquete", True) for item in classification)
     payload = {
         "generado": date.today().isoformat(), "corrida": run.name, "forma": "IRGSTROSNSTROS", "paquete": "PKG_RGSTRO_SNSTROS",
         "perfil": "interno", "logo": load_logo(), "propietario": OWNER, "limite_filas": ROWLIMIT,
         "entrada": design["entrada"], "operaciones": build_operations(design, procs, rules, cases), "procedimientos": procs,
         "reglas": rules, "casos": cases, "codigos": build_codes(design, cases),
+        "migracion": {"reglas_descartadas": discarded},
         "salidas": build_output_types(design), "preguntas": build_questions(run),
         "diccionario": [{"tabla": t, "columnas": cols, "clave": key_column(cols)} for t, cols in sorted(tables.items())],
         "referencia": {"traza": {"intro": prelude, "bloques": trace_blocks}, "commit": {"intro": commit_prelude, "bloques": commit_blocks}},

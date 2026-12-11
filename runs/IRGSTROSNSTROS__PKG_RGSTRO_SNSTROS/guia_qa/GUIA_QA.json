@@ -32309,6 +32309,9 @@
    ]
   }
  ],
+ "migracion": {
+  "reglas_descartadas": 109
+ },
  "salidas": {
   "T_RESULTADO": {
    "descripcion": "Resultado de toda operacion publica.",

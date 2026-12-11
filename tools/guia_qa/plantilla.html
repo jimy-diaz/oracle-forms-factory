@@ -94,6 +94,14 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
 .opts { display: grid; gap: var(--sb-space-2); margin: var(--sb-space-3) 0; }
 .opts label { display: flex; gap: var(--sb-space-2); align-items: center; }
 .row-actions { display: flex; flex-wrap: wrap; gap: var(--sb-space-2); margin: var(--sb-space-3) 0; }
+.dash-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sb-space-4); margin: var(--sb-space-4) 0; }
+.dash-card { padding: var(--sb-space-4); min-width: 0; }
+.dash-card h3 { margin-top: 0; }
+.dash-row { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(5rem, 1.4fr) auto; align-items: center; gap: var(--sb-space-3); width: 100%; border: 0; border-radius: var(--sb-radius-sm); background: transparent; color: inherit; text-align: left; font: inherit; padding: var(--sb-space-2); cursor: pointer; }
+.dash-row:hover, .dash-row:focus-visible { background: var(--sb-primary-l400); }
+.dash-row svg { width: 100%; height: .65rem; }
+.dash-row__value { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: var(--qa-small); }
+@media (max-width: 48rem) { .dash-grid { grid-template-columns: 1fr; } .dash-row { grid-template-columns: minmax(6rem, 1fr) minmax(3rem, 1fr) auto; } }
 @media (max-width: 48rem) { .sb-header .sb-header__badge, .hbtn kbd { display: none; } .app-content { padding: var(--sb-space-4); } .kv, .qa-box { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 /* ===== Documento imprimible (PDF) ===== */
@@ -261,6 +269,22 @@ function bar(label, value, total, kind) {
   return el('div', { class: 'bar' }, el('div', { class: 'lbl' }, el('span', {}, label), el('span', {}, value + ' de ' + total + ' (' + pct + ' %)')),
     el('span', { class: 'track' }, el('span', { class: 'fill ' + kind, style: 'width:' + pct + '%' })));
 }
+function countBy(rows, key) {
+  return rows.reduce((out, row) => { const value = row[key] || 'sin_clasificar'; out[value] = (out[value] || 0) + 1; return out; }, {});
+}
+function dashCard(title, entries, onSelect) {
+  const max = Math.max(1, ...entries.map((x) => x.value));
+  return el('section', { class: 'sb-card dash-card' }, el('h3', {}, title), entries.length ? entries.map((item) => {
+    const pct = Math.round(item.value * 100 / max), svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 8'); svg.setAttribute('aria-hidden', 'true');
+    const track = document.createElementNS(SVG_NS, 'rect'), fill = document.createElementNS(SVG_NS, 'rect');
+    [['x', 0], ['y', 0], ['width', 100], ['height', 8], ['rx', 4], ['fill', 'var(--sb-gray-l300)']].forEach(([k, v]) => track.setAttribute(k, v));
+    [['x', 0], ['y', 0], ['width', pct], ['height', 8], ['rx', 4], ['fill', 'var(--sb-primary)']].forEach(([k, v]) => fill.setAttribute(k, v));
+    svg.append(track, fill);
+    return el('button', { type: 'button', class: 'dash-row', onclick: () => onSelect(item) }, el('span', {}, item.label), svg,
+      el('span', { class: 'dash-row__value' }, item.value + (item.total ? ' / ' + item.total : '')));
+  }) : el('p', { class: 'note' }, 'Sin datos para clasificar.'));
+}
 function field(label, control) { return el('label', {}, label, control); }
 function selectBox(options, value, onchange) {
   return el('select', { onchange: (e) => onchange(e.target.value) }, options.map(([val, text]) => el('option', { value: val, selected: val === value }, text)));
@@ -406,8 +430,33 @@ function viewInicio() {
   const exec = DATA.casos.filter((c) => c.estado === 'ejecutado').length;
   const rv = DATA.reglas.filter((r) => r.estado === 'verificada').length, rc = DATA.reglas.filter((r) => r.estado === 'con_caso').length;
   const pub = DATA.procedimientos.filter((p) => p.visibilidad === 'publico').length, m = marksSummary(), done = m.paso + m.fallo + m.bloq;
-  const open = DATA.preguntas.filter((q) => q.estado === 'abierta').length;
+  const open = DATA.preguntas.filter((q) => q.estado === 'abierta' && !answerOf(q)).length;
   const failed = DATA.casos.find((c) => c.estado === 'falla');
+  const stateNames = { ejecutado: 'Con datos reales', falla: 'Con falla', plantilla: 'Plantilla' };
+  const questionNames = { arquitectura: 'Arquitectura', negocio: 'Negocio' };
+  const caseStates = countBy(DATA.casos, 'estado'), caseTypes = countBy(DATA.casos, 'tipo'), casesByOperation = countBy(DATA.casos, 'operacion');
+  const ruleTypes = countBy(DATA.reglas, 'tipo'), ruleModes = countBy(DATA.reglas, 'modo');
+  const codeCategories = countBy(DATA.codigos, 'categoria'), questionMatrix = {};
+  DATA.preguntas.filter((q) => q.estado === 'abierta' && !answerOf(q)).forEach((q) => {
+    const key = q.responsable + '|' + q.prioridad; questionMatrix[key] = (questionMatrix[key] || 0) + 1;
+  });
+  const distributions = [
+    dashCard('Casos por estado', Object.entries(caseStates).map(([key, value]) => ({ key, value, label: stateNames[key] || key, total: DATA.casos.length })),
+      (x) => go('casos', null, { cst: x.key })),
+    dashCard('Casos por tipo', Object.entries(caseTypes).map(([key, value]) => ({ key, value, label: KIND[key] || 'Sin clasificar', total: DATA.casos.length })),
+      (x) => go('casos', null, { ckind: x.key })),
+    dashCard('Casos por operación principal', DATA.operaciones.map((op) => ({ key: op.nombre, value: casesByOperation[op.nombre] || 0, label: OP_SHORT[op.nombre] || op.nombre, total: DATA.casos.length })),
+      (x) => go('casos', null, { cop: x.key })),
+    dashCard('Reglas por tipo', Object.entries(ruleTypes).map(([key, value]) => ({ key, value, label: key, total: DATA.reglas.length })),
+      (x) => go('reglas', null, { rtp: x.key })),
+    dashCard('Estrategia de migración', Object.entries(ruleModes).map(([key, value]) => ({ key, value, label: key === 'adaptada' ? 'Adaptada a la API' : 'Directa', total: DATA.reglas.length })),
+      (x) => go('reglas', null, { rmode: x.key })),
+    dashCard('Códigos por categoría', Object.entries(codeCategories).map(([key, value]) => ({ key, value, label: key, total: DATA.codigos.length })),
+      (x) => go('codigos', null, { kcat: x.key })),
+    dashCard('Preguntas abiertas · responsable y prioridad', Object.entries(questionMatrix).map(([key, value]) => {
+      const [owner, priority] = key.split('|'); return { key, value, label: (questionNames[owner] || owner) + ' · ' + priority, total: open, owner, priority };
+    }), (x) => go('preguntas', null, { qr: x.owner, qp: x.priority, qs: 'no' }))
+  ];
   const action = (iconName, title, description, view, id) => el('button', { type: 'button', class: 'home-action', onclick: () => go(view, id || null) },
     el('span', { class: 'home-action__icon' }, icon(iconName)), el('strong', {}, title), el('small', {}, description));
   return el('div', {},
@@ -429,6 +478,10 @@ function viewInicio() {
         chip('Revisar el caso', () => go('casos', failed.id))))) : null,
       open ? el('section', { class: 'home__section' }, alertBox('warning', el('p', {}, el('strong', {}, open + ' preguntas abiertas para negocio y arquitectura. '),
         'Pueden afectar la interpretación de algunos resultados. ', chip('Revisar preguntas', () => go('preguntas', null))))) : null,
+      el('section', { class: 'home__section' }, el('h2', { class: 'group__title' }, 'Clasificación de la migración'),
+        el('p', { class: 'note' }, 'Selecciona una barra para abrir la lista con ese filtro aplicado. Este conteo usa la operación principal asignada a cada caso; en la ficha de una operación también aparecen casos relacionados que se ejercitan indirectamente.'),
+        DATA.migracion && DATA.migracion.reglas_descartadas ? alertBox('info', el('p', {}, el('strong', {}, DATA.migracion.reglas_descartadas + ' reglas descartadas en la clasificación de Forms. '), 'No forman parte de las reglas aplicables al paquete.')) : null,
+        el('div', { class: 'dash-grid' }, distributions)),
       el('section', { class: 'home__section' }, el('h2', { class: 'group__title' }, 'Cobertura de la guía'),
         el('div', { class: 'home__coverage' },
           el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos'), bar('Con datos reales', exec, DATA.casos.length, 'ok'), bar('Plantilla por completar', DATA.casos.length - exec - DATA.casos.filter((c) => c.estado === 'falla').length, DATA.casos.length, 'warn'),
@@ -476,7 +529,7 @@ function opCases(op) {
   return el('div', {}, el('p', { class: 'note' }, 'Empieza por un caso con datos reales. Abre el escenario para revisar el resultado esperado y copiar el bloque de prueba; las consultas complementarias son de solo lectura.'),
     el('div', { class: 'filters' }, field('Buscar', search),
     field('Tipo', selectBox([['', 'Todos'], ...Object.entries(KIND)], f.kind || '', (v) => { f.kind = v; f.more = 0; render(); })),
-    field('Estado', selectBox([['', 'Todos'], ['ejecutado', 'Con datos reales'], ['plantilla', 'Plantilla']], f.cstate || '', (v) => { f.cstate = v; f.more = 0; render(); }))),
+    field('Estado', selectBox([['', 'Todos'], ['ejecutado', 'Con datos reales'], ['falla', 'Con falla'], ['plantilla', 'Plantilla']], f.cstate || '', (v) => { f.cstate = v; f.more = 0; render(); }))),
     el('p', { class: 'count' }, 'Se muestran ' + shown.length + ' de ' + list.length + ' casos. Los que tienen datos reales van primero.'), shown.map((c) => caseCard(c)),
     list.length > shown.length ? el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: () => { f.more = shownMax + 20; render(); } }, 'Ver ' + Math.min(20, list.length - shown.length) + ' más (faltan ' + (list.length - shown.length) + ')') : null);
 }
@@ -564,7 +617,7 @@ function rulesCsv() {
 function viewReglas() {
   if (state.id) return fichaRegla(RULES[state.id]);
   const f = state.f, types = [...new Set(DATA.reglas.map((r) => r.tipo))].sort();
-  const list = DATA.reglas.filter((r) => (!f.rst || r.estado === f.rst) && (!f.rtp || r.tipo === f.rtp));
+  const list = DATA.reglas.filter((r) => (!f.rst || r.estado === f.rst) && (!f.rtp || r.tipo === f.rtp) && (!f.rmode || r.modo === f.rmode));
   const extra = el('span', { class: 'row-actions' },
     el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: () => downloadFile('reglas_de_negocio.json', rulesJson(), 'application/json') }, icon('download'), ' Reglas completas (JSON)'),
     el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: () => downloadFile('reglas_de_negocio.csv', rulesCsv(), 'text/csv') }, icon('download'), ' Reglas completas (CSV)'));
@@ -572,7 +625,8 @@ function viewReglas() {
     el('p', { class: 'note' }, 'Extracción de las reglas que el paquete migró de la forma. «Exportar CSV» baja lo que ves en la tabla; los botones «Reglas completas» incluyen descripción, tablas, origen y casos.'),
     el('div', { class: 'filters' },
       field('Estado de prueba', selectBox([['', 'Todos'], ...Object.entries(RULE_STATE).map(([k, v]) => [k, v[1]])], f.rst || '', (v) => { f.rst = v; render(); })),
-      field('Tipo', selectBox([['', 'Todos'], ...types.map((t) => [t, t])], f.rtp || '', (v) => { f.rtp = v; render(); }))),
+      field('Tipo', selectBox([['', 'Todos'], ...types.map((t) => [t, t])], f.rtp || '', (v) => { f.rtp = v; render(); })),
+      field('Modo', selectBox([['', 'Todos'], ['directa', 'Directa'], ['adaptada', 'Adaptada a la API']], f.rmode || '', (v) => { f.rmode = v; render(); }))),
     dtable('reglas', ruleColumns(), list, { onRow: (r) => go('reglas', r.rn), csv: 'reglas', placeholder: 'RN, título o texto…', extra }));
 }
 function fichaRegla(r) {
@@ -590,11 +644,12 @@ function fichaRegla(r) {
 function viewCasos() {
   if (state.id) return el('div', {}, crumbs('casos', 'Casos'), caseCard(CASES[state.id]));
   const f = state.f;
-  const list = DATA.casos.filter((c) => (!f.cop || c.operacion === f.cop) && (!f.cst || c.estado === f.cst));
+  const list = DATA.casos.filter((c) => (!f.cop || c.operacion === f.cop) && (!f.cst || c.estado === f.cst) && (!f.ckind || (c.tipo || 'sin_clasificar') === f.ckind));
   return el('div', {}, el('h2', { class: 'group__title' }, 'Todos los casos de prueba'),
     el('div', { class: 'filters' },
       field('Operación', selectBox([['', 'Todas'], ...DATA.operaciones.map((o) => [o.nombre, OP_SHORT[o.nombre]])], f.cop || '', (v) => { f.cop = v; render(); })),
-      field('Estado', selectBox([['', 'Todos'], ['ejecutado', 'Con datos reales'], ['plantilla', 'Plantilla']], f.cst || '', (v) => { f.cst = v; render(); }))),
+      field('Estado', selectBox([['', 'Todos'], ['ejecutado', 'Con datos reales'], ['falla', 'Con falla'], ['plantilla', 'Plantilla']], f.cst || '', (v) => { f.cst = v; render(); })),
+      field('Tipo', selectBox([['', 'Todos'], ...Object.entries(KIND).map(([k, v]) => [k, v]), ['sin_clasificar', 'Sin clasificar']], f.ckind || '', (v) => { f.ckind = v; render(); }))),
     dtable('casos', caseColumns(), list, { onRow: (c) => go('casos', c.id), csv: 'casos', placeholder: 'Caso, regla o dato…' }));
 }
 
@@ -829,8 +884,8 @@ const NAV = [['Panel', ['inicio']], ['Probar', ['operaciones', 'casos', 'consult
   ['Referencia', ['ensayos', 'commit', 'guia']], ['Proyecto', ['tecnico', 'despliegue']]];
 const layout = document.getElementById('layout'), menuToggle = document.getElementById('menuToggle'), narrow = window.matchMedia('(max-width: 62rem)');
 function setMenu(open) { layout.classList.toggle('layout--collapsed', !open); menuToggle.setAttribute('aria-expanded', String(open)); }
-function go(view, id) {
-  state.view = view; state.id = id || null; if (view === 'operaciones') state.tab = 'casos'; state.f = {}; state.t = {};
+function go(view, id, filters) {
+  state.view = view; state.id = id || null; if (view === 'operaciones') state.tab = 'casos'; state.f = filters || {}; state.t = {};
   try { history.replaceState(null, '', '#' + view + (id ? '/' + encodeURIComponent(id) : '')); } catch (error) { /* iframe de Apps Script */ }
   render(); window.scrollTo(0, 0); if (narrow.matches) setMenu(false);
 }
