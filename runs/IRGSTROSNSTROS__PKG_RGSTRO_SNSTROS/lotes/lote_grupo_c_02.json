@@ -1,0 +1,25 @@
+{
+ "descripcion": "Grupo C, lote 2 (2026-12-11): correcciones del lote 1. Se retiran TC-RN-172-1 (sin dato), TC-RN-146-1 y TC-RN-NEW-52-1 (pasan a casos de hallazgo D-16 y D-17). Se cambia el dato de TC-RN-NEW-36-1 y se fija la mora de TC-RN-024-1, que envejeció.",
+ "casos": [
+  {"id": "TC-RN-NEW-36-1",
+   "entrada": {"P_NMRO_SLCTUD": 7824446, "P_CDGO_SUCURSAL": 6612, "P_FCHA_AVISO": "HOY", "P_FCHA_MRA": "2026-10-14"},
+   "conceptos": [{"CNCPTO_VLOR": "ZZ", "PRDOS": 1, "VLOR_AVSDO": 1000000, "VLOR_CNSTTDO": 1000000}],
+   "datos": "Alta sobre la solicitud 7824446 (colectiva, sucursal 6612) con mora 2026-10-14. LQDCNES_DTLLE tiene una liquidacion pagada (estado 03) de la mora 2026-07-01 del amparo 01 que cubre el 2026-10-14, y todas las liquidaciones pagadas que la cubren tienen origen V, A o R en VLRES_LQDCION: RN-027-A no las cuenta y el doble reporte si. Sin avisos posteriores a 2026-07-01. Barrera: concepto ZZ (1022)"},
+  {"id": "TC-RN-024-1",
+   "entrada": {"P_NMRO_SLCTUD": 7908302, "P_CDGO_SUCURSAL": 513, "P_CDGO_COMPANIA": 40, "P_FCHA_AVISO": "HOY", "P_FCHA_MRA": "2026-11-15"},
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "datos": "Solicitud 7908302 (colectiva, sucursal 513): RVI_FCHA_DSDE_ACTUAL (ingreso al seguro) es 2026-12-01. La mora 2026-11-15 es anterior al ingreso. Hasta el 2026-12-10 usaba mora HOY-10, que dejo de ser anterior al ingreso al pasar los dias"},
+  {"id": "TC-HALLAZGO-D16", "operacion": "PRC_REGISTRAR_SINIESTRO", "regla": "RN-146", "tipo": "negativo",
+   "esperado": {"codigo": 1017, "constante": "C_ERR_FECHA_AVISO_DIFERENTE", "categoria": "VALIDACION"},
+   "entrada": {"P_NMRO_SNSTRO": 2026101484, "P_RAM_CDGO": "12", "P_FCHA_AVISO": "HOY", "P_FCHA_MRA": "2026-10-01"},
+   "conceptos": [{"CNCPTO_VLOR": "ZZ", "PRDOS": 1, "VLOR_AVSDO": 1000000, "VLOR_CNSTTDO": 1000000}],
+   "nota": "Defecto D-16: RN-146 nunca se evalua",
+   "datos": "Modificacion del siniestro 2026101484 (fecha de aviso en AVSOS_SNSTROS 2026-11-25) con fecha de aviso digitada hoy. Deberia rechazar con 1017 (RN-146), pero PRC_VALIDAR_COHERENCIA_FECHAS corre dentro de PRC_ORQ_VALIDAR_CABECERA_ALTA, antes de que PRC_CARGAR_AVISO_EXISTENTE cargue SNA_FCHA_AVSO; con el campo nulo la regla no se evalua y el caso llega a la barrera ZZ (1022). En el alta SNA_FCHA_AVSO siempre es nulo. Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)"},
+  {"id": "TC-HALLAZGO-D17", "operacion": "PRC_REGISTRAR_SINIESTRO", "regla": "RN-NEW-52", "tipo": "negativo",
+   "esperado": {"codigo": 1039, "constante": "C_ERR_CAMPOS_NO_MODIFICABLES", "categoria": "VALIDACION"},
+   "entrada": {"P_NMRO_SLCTUD": 11822886, "P_CDGO_SUCURSAL": 6612, "P_NMRO_SNSTRO": 2026064734, "P_RAM_CDGO": "12", "P_FCHA_AVISO": "2026-07-10", "P_FCHA_MRA": "2026-07-01"},
+   "conceptos": [{"CNCPTO_VLOR": "ZZ", "PRDOS": 1, "VLOR_AVSDO": 1000000, "VLOR_CNSTTDO": 1000000}],
+   "nota": "Defecto D-17: la comparacion de poliza de RN-NEW-52 siempre es falsa",
+   "datos": "Modificacion del siniestro 2026064734 (poliza 12606) de la solicitud 11822886, cuyo riesgo vigente esta en la poliza 12267. Deberia rechazar con 1039, pero PRC_CARGAR_AVISO_EXISTENTE (linea 899 del .pkb) asigna P_CTX.NMRO_PLZA := P_CTX.SNA_NMRO_PLZA y P_CTX.RAM_CDGO := P_ENTRADA.P_RAM_CDGO antes de que PRC_ORQ_VALIDAR_MODIFICACION compare ambos valores, asi que nunca difieren y el caso llega a la barrera ZZ (1022). Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)"}
+ ]
+}

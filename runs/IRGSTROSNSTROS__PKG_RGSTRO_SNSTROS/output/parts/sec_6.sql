@@ -38,7 +38,7 @@
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     PRC_CARGAR_CAMBIOS_ARRENDATARIOS(P_ENTRADA, P_CTX, P_RES);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
-    PRC_CARGAR_ESTUDIO_SOLICITUD(P_ENTRADA, P_CTX, P_RES);
+    PRC_VERIFICAR_ESTUDIO_CABECERA(P_ENTRADA, P_CTX, P_RES);
   EXCEPTION
     WHEN OTHERS THEN
       PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
@@ -144,12 +144,19 @@
       IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
       P_CTX.YA_GENERO := 'S';
       IF NOT V_AUTOMATICA THEN
+        -- Conceptos digitados: el amparo no lo fija la carga automatica; se fija y valida como en el
+        -- amparo adicional (01 por defecto, vigente en AMPROS_PRDCTO) (DA-34, D-14)
+        PRC_VALIDAR_AMPARO_ENTRADA(P_ENTRADA, P_CTX, P_RES);
         RETURN;
       END IF;
       IF P_CTX.HAY_RIESGO_VIGENTE = 'S' THEN
         PRC_RESOLVER_CARGA_VIGENTE(P_ENTRADA, P_CTX, P_RES);
-      ELSE
+      ELSIF P_CTX.HAY_RIESGO_RECIBOS = 'S' OR P_CTX.FCHA_MRA IS NULL THEN
         PRC_RESOLVER_CARGA_RETIRO(P_ENTRADA, P_CTX, P_RES);
+      ELSIF NVL(P_CTX.ESTUDIADA, 'N') <> 'S' THEN
+        -- Sin riesgo vigente ni de recibos a la mora: como BUSCA_ESTUDIO, no se busca fecha de retiro ni se
+        -- cargan conceptos (se digitan); la solicitud estudiada exige direccion (DA-31, D-11)
+        PRC_CARGAR_ESTUDIO_SOLICITUD(P_ENTRADA, P_CTX, P_RES);
       END IF;
       IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     END IF;
@@ -166,12 +173,13 @@
       IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     END IF;
     IF P_CTX.CONCEPTOS.COUNT = 1 THEN
+      P_CTX.IDX_CONCEPTO := P_CTX.CONCEPTOS.FIRST;
       PRC_RECALCULAR_CONCEPTO_UNICO(P_ENTRADA, P_CTX, P_RES);
     END IF;
   END PRC_ORQ_CARGAR_CONCEPTOS_ALTA;
 
   /*
-   * Alta, validacion de cabecera sin escribir: solicitud, poliza, causa, valores del aviso,
+   * Alta, validacion de cabecera sin escribir: solicitud, poliza, causa,
    * direccion del inmueble, coherencia de fechas y marcas de desempleo.
    * Origen: orquestacion del registro (sin origen propio en la forma)
    * @param P_ENTRADA entrada de la operacion
@@ -184,8 +192,6 @@
     PRC_ORQ_CONSULTAR_CABECERA(P_ENTRADA, P_CTX, P_RES);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     PRC_VALIDAR_CAUSA(P_ENTRADA, P_CTX, P_RES);
-    IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
-    PRC_VALIDAR_VALORES_AVISO(P_ENTRADA, P_CTX, P_RES);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     PRC_VALIDAR_DIRECCION_INMUEBLE(P_ENTRADA, P_CTX, P_RES);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
@@ -290,6 +296,8 @@
         IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
       END IF;
     END IF;
+    PRC_VALIDAR_VALORES_AVISO(P_ENTRADA, P_CTX, P_RES);
+    IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     PRC_VALIDAR_CONCEPTOS_MINIMOS(P_ENTRADA, P_CTX, P_RES);
   END PRC_ORQ_VALIDAR_CONCEPTOS;
 

@@ -1,0 +1,148 @@
+{
+ "casos": [
+  {
+   "id": "TC-RN-030-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 15591,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 15591, grupo giro_sin_fecha_poliza, sucursal 2501, variante base; devolvió código 1015 regla RN-030"
+  },
+  {
+   "id": "TC-RN-029-A-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10831172,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 10831172, grupo individual_fin_cercano, sucursal 2501, variante base; devolvió código 1011 regla RN-029-A"
+  }
+ ],
+ "sin_dato": [
+  {
+   "id": "TC-RN-018-1",
+   "motivo": "PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_POLDES_VIGENTE es un esqueleto en dev: siempre devuelve N"
+  },
+  {
+   "id": "TC-RN-019-1",
+   "motivo": "FUN_TIENE_PERI_CARENCIA solo da S con filas en PD_DETALLE_POLIZAS y PD_COTIZACIONES, vacías en dev"
+  },
+  {
+   "id": "TC-RN-107-A-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-107-B-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-107-C-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-107-D-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-NEW-06-1",
+   "motivo": "el barrido no encontró una solicitud que dé 1015 con la regla RN-NEW-06"
+  },
+  {
+   "id": "TC-RN-NEW-22-1",
+   "motivo": "el barrido no encontró una solicitud que dé 1015 con la regla RN-NEW-22"
+  },
+  {
+   "id": "TC-RN-028-A-1",
+   "motivo": "el barrido no encontró una solicitud que dé 1008 con la regla RN-028-A"
+  },
+  {
+   "id": "TC-RN-067-1",
+   "motivo": "el barrido no encontró una solicitud que dé 5017 con la regla RN-067"
+  },
+  {
+   "id": "TC-RN-116-B-1",
+   "motivo": "el barrido no encontró una solicitud que dé 1035 con la regla RN-116-B"
+  },
+  {
+   "id": "TC-RN-118-1",
+   "motivo": "el barrido no encontró una solicitud que dé 1003 con la regla RN-118"
+  },
+  {
+   "id": "TC-RN-125-1",
+   "motivo": "el barrido no encontró una solicitud que dé 5013 con la regla RN-125"
+  },
+  {
+   "id": "TC-RN-132-1",
+   "motivo": "el barrido no encontró una solicitud que dé 1034 con la regla RN-132"
+  },
+  {
+   "id": "TC-RN-134-1",
+   "motivo": "el código 1202 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-250-1",
+   "motivo": "el barrido no encontró una solicitud que dé 1113 con la regla RN-250"
+  },
+  {
+   "id": "TC-RN-252-A-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-252-B-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-252-C-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-252-D-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-252-E-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-252-F-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-252-G-1",
+   "motivo": "el código 1112 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-254-A-1",
+   "motivo": "el código 1111 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-254-B-1",
+   "motivo": "el código 1111 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-254-C-1",
+   "motivo": "el código 1111 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-256-A-1",
+   "motivo": "el código 1111 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-256-B-1",
+   "motivo": "el código 1114 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-NEW-19-1",
+   "motivo": "el código 3005 exige que falle la base o una operación que escribe"
+  },
+  {
+   "id": "TC-RN-NEW-81-1",
+   "motivo": "el código 1205 exige que falle la base o una operación que escribe"
+  }
+ ]
+}

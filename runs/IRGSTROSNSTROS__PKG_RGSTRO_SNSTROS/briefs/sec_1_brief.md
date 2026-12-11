@@ -137,6 +137,58 @@ a mano en `output/PKG_RGSTRO_SNSTROS.pkb` y compiladas en dev (`VALID`); el pró
   - los conceptos sugeridos de `P_CTX.CONCEPTOS` con origen `S`, después de los conceptos existentes (origen `E`).
 - El hallazgo "Estructura" de `verify` sobre `PRC_ARMAR_SALIDA_CONSULTA` queda aceptado por esta decisión hasta que el diseño
   incluya la rutina.
+### DA-29: correcciones de las pruebas por regla del registro (D-3, D-4 y D-5)
+Aprobado por `jidiaz` el 2026-12-02. Origen: `PROPUESTA_correcciones_pruebas_2026-12-02.md` y `PRUEBAS_EJECUTADAS.md`. Ya estan aplicadas
+a mano en `output/PKG_RGSTRO_SNSTROS.pkb`; el proximo `design` o `generate` debe conservarlas.
+- **D-3, el concepto unico de la carga automatica.** `PRC_ORQ_CARGAR_CONCEPTOS_ALTA` asigna `P_CTX.IDX_CONCEPTO := P_CTX.CONCEPTOS.FIRST` antes de
+  llamar a `PRC_RECALCULAR_CONCEPTO_UNICO` cuando la carga deja un solo concepto. Antes llegaba con 0 y rechazaba con 1022.
+  Pendiente de confirmar con negocio que la forma recalcula el concepto unico en la carga automatica; si no lo hace, la correccion
+  sera no llamar a esa rutina, no fijar el indice.
+- **D-4, RN-032 se valida con los totales ya calculados.** `PRC_VALIDAR_VALORES_AVISO` sale de `PRC_ORQ_VALIDAR_CABECERA_ALTA` y se invoca al final de
+  `PRC_ORQ_VALIDAR_CONCEPTOS`, despues de los acumulados y del desfase y antes de `PRC_VALIDAR_CONCEPTOS_MINIMOS`. Sigue rechazando solo en el
+  alta (modo `A`) con avisado y constituido en cero (codigo 1031). En la validacion de cabecera `SNA_VLOR_AVSDO` y `SNA_VLOR_CNSTTDO` valian siempre cero,
+  asi que el alta nunca podia completarse.
+- **D-5, `T_CONCEPTO_CTX.VLOR_BSE` es `VARCHAR2(4)`.** La columna `VPR_VLOR_BSE` guarda el codigo del concepto de recuperacion mensual (`RM01`, `RM02`...).
+  Con `NUMBER`, la captura manual de los conceptos con base de recuperacion fallaba con ORA-06502 (9999).
+- No se decide D-6 (amparos 06 a 13): queda abierto para negocio.
+
+### DA-30: correcciones del caso de éxito controlado (D-7 y D-9)
+- Aprobado por `jidiaz` el 2026-12-02 (`PROPUESTA_correcciones_exito_controlado_2026-12-02.md`). Va junto con DA-25 de `PKG_LQDCN_SNSTROS` (D-10, `P_CNCPTO_VLOR VARCHAR2(4)`).
+- **D-7.** La cabecera de la consulta llama `PRC_VERIFICAR_ESTUDIO_CABECERA` (nuevo, sección 2) en vez de `PRC_CARGAR_ESTUDIO_SOLICITUD`.
+  - Con la póliza ya resuelta, el nuevo procedimiento solo advierte 5019 si no hay estudio. No marca `ESTUDIADA`/`SIN_SEGURO`/`REQUIERE_DIRECCION`, no agrega 5012 y no reemplaza la póliza con la del estudio.
+  - Esas banderas quedan solo en las ramas sin riesgo vigente ni de recibos, como `BUSCA_ESTUDIO` en la forma. El nuevo procedimiento toma esa misma decisión en la cabecera (sin póliza, o con mora y sin `RSGOS_VGNTES` ni `RSGOS_RCBOS` a la mora → carga completa del estudio). Así RN-236 sigue aplicando en el alta con conceptos digitados, que no pasa por la carga automática.
+  - Efecto: las solicitudes estudiadas que están en el seguro ya no exigen dirección ni agregan los aprobados encima de los arrendatarios de vigentes o recibos (antes: 1111 por `DAR_PK`).
+- **D-9.** Las cuatro llamadas a liquidación (generar, cambiar, validar cuota, borrar) envían `G_ENTRADA_LIQUIDACION`, la entrada armada. Antes enviaban una variable local vacía. `PRC_ARMAR_ENTRADA_LIQUIDACION` cambia así:
+  - Se limpia al empezar.
+  - Llena siempre los datos del aviso y las banderas `P_GENERA`, `P_ADICIONALES`, `P_RETIRO` (`S` si `RETIRADA` es `S` o `R`; la `R` es el retiro con recuperación y en la forma ambas ramas ponen `GLOBAL.RETIRO = 'S'`. Liquidación solo acepta S/N y con `R` rechazaba 1001), `P_CAMBIO_FECHA` (← `CAMBIO_MORA`) y `P_VLDO`.
+  - Con concepto en curso llena además el concepto, `P_VLOR_AVSDO` con el avisado **mensual** `DRV_VLOR_AVSDO` (contrato de `T_ENTRADA`; antes iba el total `VSN_VLOR_AVSDO`), el avisado previo y los periodos 1 y 2.
+
+### DA-31: carga automática de una solicitud sin riesgo vigente ni de recibos (D-11)
+- Aprobado por `jidiaz` el 2026-12-02 ("realizar la corrección del defecto nuevo"; `PROPUESTA_correcciones_exito_controlado_2026-12-02.md`, D-11).
+- En `PRC_ORQ_CARGAR_CONCEPTOS_ALTA`, la carga automática sin riesgo vigente:
+  - llama `PRC_RESOLVER_CARGA_RETIRO` (fecha de retiro) solo si hay riesgo de recibos a la mora (`HAY_RIESGO_RECIBOS = 'S'`), o si no se informó la mora, para conservar el comportamiento anterior;
+  - si no hay recibos, hace lo que `BUSCA_ESTUDIO` en `PR_BUSCAR_RSGOS_VGNTES`: no busca fecha de retiro ni carga conceptos (se digitan) y marca la solicitud como estudiada y fuera del seguro, con dirección requerida. Llama `PRC_CARGAR_ESTUDIO_SOLICITUD` solo si la cabecera no lo hizo ya (`ESTUDIADA`), para no repetir la advertencia 5012.
+- Antes: 1035 RN-116-A "No se encontro la fecha de retiro del riesgo" en solicitudes estudiadas que nunca estuvieron aseguradas (969696963, 2342797101, 949494948).
+
+### DA-32: el borrado de concepto envía el concepto a liquidación (D-12)
+- Aprobado por `jidiaz` el 2026-12-02 (`PROPUESTA_correcciones_exito_controlado_2026-12-02.md`, D-12).
+- En `PRC_ARMAR_ENTRADA_LIQUIDACION`, cuando no hay concepto en curso, `P_CNCPTO_VLOR` toma `P_CTX.CONCEPTO_BORRADO`. Ese campo es nulo fuera del borrado, y validar cuota no usa el concepto.
+- Antes, `PRC_BORRAR_CONCEPTO` rechazaba siempre con 1305 RN-229, porque liquidación devolvía 1001 "El concepto de valor es obligatorio" (E3 real sobre el siniestro 2026101488, sin escritura).
+### DA-33: un concepto digitado en el alta llega a los totales del aviso (D-13)
+- Aprobado por `jidiaz` el 2026-12-03 ("aplica la corrección propuesta"; `PROPUESTA_D13_conceptos_digitados_2026-12-03.md`).
+- En `PRC_CALCULAR_TOTALES_CONCEPTO`, un concepto digitado (trae valor mensual `DRV_*` y sus totales `VSN_*` siguen en 0, que es el valor inicial del registro de contexto; la primera versión de la condición miraba `VSN_VLOR_AVSDO IS NULL` y nunca se cumplía) recibe `VSN_VLOR_AVSDO = DRV_VLOR_AVSDO × PRDOS` y `VSN_VLOR_CNSTTDO = DRV_VLOR_CNSTTDO × PRDOS`, también para `01`, `RE01` y `RE02`, que antes salían sin calcular. Los conceptos que carga el paquete ya traen `VSN_*` y no cambian.
+- Interpretación aplicada (**pendiente de confirmar con negocio**): el valor avisado que se digita es el **valor mensual (por periodo)**, igual que el resto de los conceptos y que el contrato de `PKG_LQDCN_SNSTROS.T_ENTRADA` (`P_VLOR_AVSDO` mensual, DA-32). Si negocio dice que es el total, se cambia a `VSN = DRV`.
+- Antes: un `01`, `RE01` o `RE02` digitado dejaba los totales del aviso en cero y el alta rechazaba siempre con 1031 RN-032 (solicitudes 969696963 y 11209572 del lote de ramas del 2026-12-03).
+- Validación de la interpretación (2026-12-03, solo lectura): **el valor digitado es mensual.** En la forma, el operador digita `DRV_VLOR_AVSDO` (ítem que no es de base) y `WHEN-VALIDATE-ITEM` calcula `VSN_VLOR_AVSDO := DRV_VLOR_AVSDO * VSN_PRDOS` (`IRGSTROSNSTROS_CLEAN.fmt`, línea ~7485); la documentación de la forma define `DRV_VLOR_AVSDO` como "valor mensual = valor total / períodos". En DEV, de los conceptos 01 de 2026 con más de un periodo y valor de recibo, 37.027 guardan avisado = valor mensual del recibo × periodos y solo 7 guardan el valor mensual sin multiplicar (02: 10.213 contra 3). DA-33 queda como está.
+### DA-34: el alta con conceptos digitados fija y valida el amparo (D-14)
+- Aprobado por `jidiaz` el 2026-12-03 ("apruebo la corrección D-14"; `PROPUESTA_D14_amparo_alta_digitada_2026-12-03.md`).
+- En `PRC_ORQ_CARGAR_CONCEPTOS_ALTA`, cuando el alta no usa la carga automática (conceptos digitados), llama `PRC_VALIDAR_AMPARO_ENTRADA` antes de salir: fija `AMS_CDGO_AMPRO` (01 si no se informa) y lo valida contra `AMPROS_PRDCTO` (RN-263-A, RN-263-B), como en el amparo adicional.
+- Antes: el amparo quedaba nulo y el INSERT de `AMPROS_SNSTROS` fallaba con ORA-01400; la operación devolvía 9999. Estaba tapado por D-13 hasta DA-33.
+### DA-35: un canon o cuota digitados sin periodos se registran sin liquidación (D-15)
+- Aprobado por `jidiaz` el 2026-12-03 ("aprueba el D-15, registremos el canon digitado sin liquidación como indica la forma"; `PROPUESTA_D15_liquidacion_sin_periodos_2026-12-03.md`).
+- En `PRC_INVOCAR_LIQUIDACION_ALTA`, un concepto `01` o `02` solo se envía a `PKG_LQDCN_SNSTROS.PRC_GENERAR_LIQUIDACION` si tiene un periodo con fecha desde y valor positivo (periodo 1 o 2), como el `POST-INSERT` de `VSN` de la forma (`IF :VSN.DRV_FCHA_DSDE1 IS NOT NULL AND :VSN.DRV_VLOR1 > 0`). Sin periodo, deja traza en `CLIENT_INFO` (`LIQ_ALTA: sin periodos`) y el alta sigue.
+- Antes: un `01` digitado (solicitud 969696963, nunca asegurada) rechazaba con 1305 RN-174-B porque liquidación exigía un periodo completo (1001).
+- La carga automática no cambia: sus conceptos 01 y 02 traen los periodos del riesgo.
 
 ## Convenciones del equipo
 
@@ -357,6 +409,7 @@ Declara en T_CONTEXTO todos los campos que estos procedimientos necesitan leer o
 - [sección 2] PRC_CARGAR_FECHA_AUMENTO_RIESGO: Fecha de aumento del valor asegurado del amparo 01 en RSGOS_VGNTES_AMPRO; cualquier error aborta.
 - [sección 2] PRC_CARGAR_FECHA_RETIRO: Fecha de retiro: REN_FCHA_NVDAD de la novedad 02 del amparo 01 del certificado del recibo.
 - [sección 2] PRC_CARGAR_ESTUDIO_SOLICITUD: BUSCA_ESTUDIO: SLCTDES_ESTDIOS con ARRNDTRIOS; sin fila rechaza; sin seguro toma poliza del estudio y marca direccion requerida.
+- [sección 2] PRC_VERIFICAR_ESTUDIO_CABECERA: Cabecera (WHEN-VALIDATE-ITEM SNA_FCHA_AVSO y decision de PR_BUSCAR_RSGOS_VGNTES): sin poliza, o con mora y sin riesgo vigente ni de recibos a la mora, usa PRC_CARGAR_ESTUDIO_SOLICITUD (fuera del seguro, exige direccion); en otro caso solo advierte si no hay estudio y no marca fuera del seguro (DA-30, D-7).
 - [sección 2] PRC_CARGAR_TIPO_TARIFA_AMPARO: TAP_TPO_TSA del amparo, ramo, sucursal y compania de entrada; sin fila asume U y advierte.
 - [sección 2] PRC_CARGAR_SIGNIFICADOS_ESTADO: Significado de estado de siniestro, de pago y de amparo en CG_REF_CODES; inexistente queda NULL.
 - [sección 2] PRC_CARGAR_DEUDA_CONSULTA: Deudas de la solicitud recibida con DVA_ESTDO = 01 (la anulada no aparece).
@@ -395,7 +448,7 @@ Declara en T_CONTEXTO todos los campos que estos procedimientos necesitan leer o
 - [sección 3] PRC_VALIDAR_FECHAS_CONCEPTO: Fechas desde y hasta del concepto segun estado de cuenta S u otro.
 - [sección 3] PRC_VALIDAR_PERIODOS_CONCEPTO: VSN_PRDOS mayor que 0 antes de cualquier division; advierte cambio de periodos del canon en retiro.
 - [sección 3] PRC_VALIDAR_RECUPERACION_MENSUAL_BASE: Concepto S con avisado mensual > constituido en aviso normal exige VPR_VLOR_BSE.
-- [sección 3] PRC_CALCULAR_TOTALES_CONCEPTO: Totales = mensual x periodos; constituido de R = avisado / periodos; con aviso A solo queda el valor inicial.
+- [sección 3] PRC_CALCULAR_TOTALES_CONCEPTO: Totales = mensual x periodos; constituido de R = avisado / periodos; con aviso A solo queda el valor inicial. Un concepto digitado en la entrada (sin VSN) recibe sus totales aqui, tambien 01, RE01 y RE02 (DA-33, D-13).
 - [sección 3] PRC_CALCULAR_ACUMULADOS_CONCEPTOS: Acumulados de amparo, aviso y deuda desde los conceptos recibidos (sin valores previos de pantalla).
 - [sección 3] PRC_VALIDAR_BORRADO_CONCEPTO: No se borra el concepto de un siniestro objetado ni si existe en recibo de caja I, M o T.
 - [sección 3] PRC_VALIDAR_PAGOS_ANULACION: No se anula con abonos del inquilino, pagos a inmobiliaria o estado de siniestro 02.
@@ -413,7 +466,7 @@ Declara en T_CONTEXTO todos los campos que estos procedimientos necesitan leer o
 - [sección 3] PRC_PREPARAR_DATOS_AMPARO: El amparo hereda la clave del aviso; causa del aviso por defecto; pagado 0 y estado 02; auditoria con usuario de entrada.
 - [sección 3] PRC_PREPARAR_DATOS_CONCEPTO: Defaults de VLRES_SNSTROS: claves del amparo, liquidacion 02, fecha de reporte = aviso, estado 02, usuario de entrada.
 - [sección 3] PRC_RESOLVER_NUMERO_SOLICITUD_ARRENDATARIO: NRO_SOL: solicitud del arrendatario en ARRNDTRIOS con estado A o V segun principal; error es bloqueante.
-- [sección 3] PRC_ARMAR_ENTRADA_LIQUIDACION: Arma PKG_LQDCN_SNSTROS.T_ENTRADA con usuario, solicitud, siniestro, ramo, mora, amparo, concepto, avisado, avisado previo y banderas.
+- [sección 3] PRC_ARMAR_ENTRADA_LIQUIDACION: Arma PKG_LQDCN_SNSTROS.T_ENTRADA en G_ENTRADA_LIQUIDACION: usuario, solicitud, siniestro, ramo, mora, amparo y banderas (genera, adicionales, retiro = S si RETIRADA es S o R, cambio de fecha, vldo) siempre; concepto, avisado mensual (DRV), avisado previo y periodos 1 y 2 si hay concepto; sin concepto en curso envia CONCEPTO_BORRADO (borrado, DA-32, D-12). Se limpia al empezar. Quien invoca liquidacion envia esta variable (DA-30, D-9).
 - [sección 3] PRC_VALIDAR_EDICION_CONCEPTO_REGISTRADO: Si el concepto existe con avisado distinto, invoca PKG_LQDCN_SNSTROS.PRC_VALIDAR_EDICION_CONCEPTO (solo lectura) y rechaza si rechaza.
 - [sección 3] PRC_CALCULAR_VENCIMIENTO_LIMITE: Vencimiento del limite de cobertura (HIST_LIMITES_COB_INDEM tipo C, ultimo); error o ausencia dejan NULL y se registra en el log.
 - [sección 3] PRC_CALCULAR_AJUSTE_CANON_CUOTA: VALIDA_SEGURO_INDEMNIZA: SUM(AMN_VLOR) contra RVL_VLOR para canon y cuota; decide si hay ajuste.
@@ -474,17 +527,17 @@ Declara en T_CONTEXTO todos los campos que estos procedimientos necesitan leer o
 - [sección 5] PRC_SOLICITAR_ARCHIVO_SOLICITUD: INSERT SLCTDES_ENVIAR_AREAS area 14 por solicitud de arrendatario; duplicado se ignora; en aprobados sin verificar NMRO_SOL nulo.
 - [sección 5] PRC_OBJETAR_POR_LIMITE: Si vencimiento del limite <= mora advierte e invoca PKG_OBJETAR_SUBSANAR.PRC_OBJETAR; mensaje de salida rechaza.
 - [sección 5] PRC_INGRESAR_RESERVA: PKG_CNTROL_RESERVA.PRC_INGRESO_RESERVA; con mensaje rechaza (esa rutina hace ROLLBACK propio: va al final, ver D-07).
-- [sección 5] PRC_INVOCAR_LIQUIDACION_ALTA: Tras insertar un concepto 01 o 02 invoca PKG_LQDCN_SNSTROS.PRC_GENERAR_LIQUIDACION con P_CONFIRMAR FALSE; rechazo se devuelve generico.
+- [sección 5] PRC_INVOCAR_LIQUIDACION_ALTA: Tras insertar un concepto 01 o 02 invoca PKG_LQDCN_SNSTROS.PRC_GENERAR_LIQUIDACION con P_CONFIRMAR FALSE; rechazo se devuelve generico. Como la forma, sin un periodo con fecha desde y valor positivo no liquida y el siniestro se registra (DA-35, D-15).
 - [sección 5] PRC_INVOCAR_LIQUIDACION_CAMBIO: Cambio de avisado de 01 o 02: aviso A invoca PRC_CAMBIAR_LIQUIDACION y PRC_CAMBIAR_SEGURO; otro caso PRC_GENERAR_LIQUIDACION (P_CONFIRMAR FALSE).
 - [sección 5] PRC_INVOCAR_VALIDAR_CUOTA: Antes de generar la deuda invoca PKG_LQDCN_SNSTROS.PRC_VALIDAR_CUOTA (VALIDA_CNCPTO_SIN no se invoca: DA-06).
 - [sección 5] PRC_INVOCAR_BORRADO_LIQUIDACION: Despues de borrar la fila del concepto invoca PKG_LQDCN_SNSTROS.PRC_BORRAR_LIQUIDACION_CONCEPTO (aumentos, liquidaciones y PR_BORRA_VALOR).
 - [sección 6] PRC_ORQ_CONSULTAR_CABECERA: Consulta: arrendatario, poliza, vigencia, desempleo y carencia, validaciones de solicitud y poliza; excepcion no controlada devuelve error generico. No reinicia el contexto: lo inicia la operacion publica antes de validar la entrada, asi se conservan la fecha de aviso y la mora informadas (DA-28, D-1).
 - [sección 6] PRC_ORQ_CONSULTAR_FECHAS: Consulta: fecha de aviso, rango de cobro, mora propuesta, fecha de pago, periodos y avisos objetados.
 - [sección 6] PRC_ORQ_CONSULTAR_LISTADOS: Consulta: deuda, avisos con significados, conceptos, arrendatarios, direccion de estudio y bandera de desocupacion.
-- [sección 6] PRC_ORQ_CARGAR_CONCEPTOS_ALTA: Decide carga automatica (amparo basico sin conceptos, no adicional) o manual (RN-NEW-88); alta ejecuta una sola vez la carga de riesgos; cambio de mora usa la recarga; aplica recorte y vigencia SIMON.
-- [sección 6] PRC_ORQ_VALIDAR_CABECERA_ALTA: Alta: cabecera, poliza, causa, valores del aviso, direccion y desocupacion, sin escribir.
+- [sección 6] PRC_ORQ_CARGAR_CONCEPTOS_ALTA: Decide carga automatica (amparo basico sin conceptos, no adicional) o manual (RN-NEW-88); alta ejecuta una sola vez la carga de riesgos; en la automatica: vigente, retiro solo si hay riesgo de recibos a la mora, y si no hay ninguno el estudio sin conceptos ni fecha de retiro (BUSCA_ESTUDIO, DA-31, D-11); cambio de mora usa la recarga; aplica recorte y vigencia SIMON. Con conceptos digitados fija y valida el amparo (PRC_VALIDAR_AMPARO_ENTRADA, DA-34, D-14).
+- [sección 6] PRC_ORQ_VALIDAR_CABECERA_ALTA: Alta: cabecera, poliza, causa, direccion y desocupacion, sin escribir.
 - [sección 6] PRC_ORQ_VALIDAR_FECHAS_ALTA: Alta: fechas y VERIFICAR_SIN_ANTERIOR (doble reporte) antes de escribir.
-- [sección 6] PRC_ORQ_VALIDAR_CONCEPTOS: Valida y calcula cada concepto del amparo, la edicion directa de registrados, el desfase y los acumulados.
+- [sección 6] PRC_ORQ_VALIDAR_CONCEPTOS: Valida y calcula cada concepto del amparo, la edicion directa de registrados, el desfase y los acumulados; despues rechaza el alta con avisado y constituido en cero (RN-032).
 - [sección 6] PRC_ORQ_VALIDAR_MODIFICACION: Modificacion: carga el aviso, impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.
 - [sección 6] PRC_ORQ_VALIDAR_AMPARO_ADICIONAL: Amparo adicional 04 o 05: requisitos del aviso y la deuda, validacion del amparo y de sus conceptos manuales; no toca mora ni deuda.
 - [sección 6] PRC_ORQ_PERSISTIR_CABECERA_ALTA: Alta: arrendatarios, consecutivo, deuda, aviso, amparo y, si hay desfase activado, recuperacion tras el amparo.

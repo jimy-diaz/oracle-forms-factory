@@ -557,6 +557,54 @@
   END PRC_CARGAR_ESTUDIO_SOLICITUD;
 
   /*
+   * RN-NEW-25
+   * Cabecera: la poliza ya viene de IBUSCA_POLIZA o del estudio. Como WHEN-VALIDATE-ITEM (SNA.SNA_FCHA_AVSO), no
+   * marca la solicitud como fuera del seguro ni exige direccion: eso lo hace BUSCA_ESTUDIO solo cuando no hay
+   * riesgo vigente ni de recibos a la mora (DA-30, D-7). Esa misma decision se toma aqui (como PR_BUSCAR_RSGOS_VGNTES):
+   * sin poliza, o con mora informada y sin riesgo vigente ni de recibos a la mora, usa la carga completa del estudio.
+   * En otro caso, sin estudio solo advierte.
+   * Origen: WHEN-VALIDATE-ITEM (SNA.SNA_FCHA_AVSO), PR_BUSCAR_RSGOS_VGNTES (decision de BUSCA_ESTUDIO)
+   * @param P_ENTRADA entrada de la operacion
+   * @param P_CTX     contexto con la poliza resuelta; recibe la advertencia si no hay estudio
+   * @param P_RES     resultado que se actualiza si no hay poliza ni estudio
+   */
+  PROCEDURE PRC_VERIFICAR_ESTUDIO_CABECERA(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO,
+                                           P_RES IN OUT T_RESULTADO) IS
+    V_MRA DATE := TRUNC(NVL(P_CTX.FCHA_MRA, P_ENTRADA.P_FCHA_MRA));
+    V_HAY NUMBER;
+  BEGIN
+    IF P_CTX.NMRO_PLZA IS NULL THEN
+      PRC_CARGAR_ESTUDIO_SOLICITUD(P_ENTRADA, P_CTX, P_RES);
+      RETURN;
+    END IF;
+    IF V_MRA IS NOT NULL THEN
+      SELECT COUNT(*)
+        INTO V_HAY
+        FROM DUAL
+       WHERE EXISTS (SELECT 1 FROM RSGOS_VGNTES V WHERE V.RVI_NMRO_ITEM = P_ENTRADA.P_NMRO_SLCTUD)
+          OR EXISTS (SELECT 1
+                       FROM RSGOS_RCBOS R
+                      WHERE R.RIR_NMRO_ITEM = P_ENTRADA.P_NMRO_SLCTUD
+                        AND R.RIR_FCHA_DSDE_ACTUAL < V_MRA + 1);
+      IF V_HAY = 0 THEN
+        PRC_CARGAR_ESTUDIO_SOLICITUD(P_ENTRADA, P_CTX, P_RES);
+        RETURN;
+      END IF;
+    END IF;
+    SELECT COUNT(*)
+      INTO V_HAY
+      FROM SLCTDES_ESTDIOS E
+     WHERE E.SES_NMRO = P_ENTRADA.P_NMRO_SLCTUD
+       AND EXISTS (SELECT 1
+                     FROM ARRNDTRIOS A
+                    WHERE A.ARR_NMRO_SLCTUD = E.SES_NMRO)
+       AND ROWNUM = 1;
+    IF V_HAY = 0 THEN
+      PRC_AGREGAR_ADVERTENCIA(C_NTF_SOLICITUD_SIN_ESTUDIO, 'La solicitud digitada no existe.', P_CTX);
+    END IF;
+  END PRC_VERIFICAR_ESTUDIO_CABECERA;
+
+  /*
    * RN-NEW-08
    * Tipo de tarifa (TAP_TPO_TSA) del amparo, ramo, sucursal y compania de la entrada. Sin fila asume U y advierte.
    * Origen: PR_TIPO_DE_PRIMA

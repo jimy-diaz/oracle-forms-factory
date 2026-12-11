@@ -1,0 +1,2622 @@
+{
+  "info": {
+    "name": "PKG_RGSTRO_SNSTROS_API - Registro de siniestros",
+    "description": "# PKG_RGSTRO_SNSTROS_API - Registro de siniestros\n\nPruebas del paquete `ADMSISA.PKG_RGSTRO_SNSTROS_API`, capa escalar de `PKG_RGSTRO_SNSTROS`, a traves del adapter SAI (`comunes-adapter-sai-ms`).\n\n**Si es la primera vez que usa el adapter, abra la carpeta `0. Guía`.**\n\n| Carpeta | Casos | Escribe en BD |\n|---|---:|---|\n| 0. Guía | 3 | No |\n| 1. PRC_CONSULTAR_SOLICITUD_API (solo lectura) | 18 | No |\n| 2. PRC_REGISTRAR_SINIESTRO_API (rechazos, sin escritura) | 21 | No (solo rechazos) |\n| 3. PRC_ANULAR_SINIESTRO_API (rechazos, sin escritura) | 6 | No (solo rechazos) |\n| 4. PRC_BORRAR_CONCEPTO_API (rechazos, sin escritura) | 4 | No (solo rechazos) |\n\nLos datos son de DEV: fuera de DEV las requests se omiten solas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Fechas relativas de los casos (HOY, HOY+5, HOY-10): se calculan con la fecha local.",
+          "function fechaTexto(dias) { var d = new Date(); d.setDate(d.getDate() + dias);",
+          "  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }",
+          "pm.variables.set('hoyMenos200', fechaTexto(-200));",
+          "pm.variables.set('hoyMenos30', fechaTexto(-30));",
+          "pm.variables.set('hoyMenos20', fechaTexto(-20));",
+          "pm.variables.set('hoyMenos10', fechaTexto(-10));",
+          "pm.variables.set('hoyMenos5', fechaTexto(-5));",
+          "pm.variables.set('hoy', fechaTexto(0));",
+          "pm.variables.set('hoyMas5', fechaTexto(5));",
+          "",
+          "// Contrato del adapter: Authorization = token SIN prefijo Bearer, mas headers channel y channel_operation.",
+          "// Las requests estan escritas en v3 (ruta {{adapterPathV3}}). Con adapterVersion = v2 se convierten a v2 antes de enviarse.",
+          "// Las requests 'Plantilla consulta ...' son ejemplos de formato fijo y nunca se convierten.",
+          "",
+          "function applyHeaders(token) {",
+          "  pm.request.headers.upsert({ key: 'Authorization', value: token });",
+          "  pm.request.headers.upsert({ key: 'channel', value: pm.environment.get('channel') || 'SAI' });",
+          "  pm.request.headers.upsert({ key: 'channel_operation', value: pm.environment.get('channelOperation') || 'DEVELOP' });",
+          "}",
+          "",
+          "// Un numero escrito como {{variable}} (sin comillas) deja el JSON invalido si la variable esta vacia: en ese caso se envia null.",
+          "function fillEmptyNumbers(raw) {",
+          "  return raw.replace(/(:\\s*)\\{\\{(\\w+)\\}\\}(?=\\s*[,}])/g, function (match, colon, name) {",
+          "    var value = pm.variables.get(name);",
+          "    if (value === undefined || value === null || String(value).trim() === '') { return colon + 'null'; }",
+          "    return colon + (isNaN(Number(value)) ? JSON.stringify(String(value)) : String(value).trim());",
+          "  });",
+          "}",
+          "",
+          "// v3 -> v2: pParameters es un texto con JSON y todos los valores viajan como texto (los null se mantienen).",
+          "function toV2Body(v3) {",
+          "  var parameters = {};",
+          "  Object.keys(v3.parameters || {}).forEach(function (key) {",
+          "    var value = v3.parameters[key];",
+          "    parameters[key] = (value === null || value === undefined) ? null : String(value);",
+          "  });",
+          "  return { pOwner: v3.owner, pPackage: v3.package, pProcedure: v3.procedure, pParameters: JSON.stringify({ Parameters: parameters }) };",
+          "}",
+          "",
+          "function prepareBody() {",
+          "  // Cada request decide su ruta: se descarta la ruta v2 que haya dejado la request anterior de la misma corrida.",
+          "  pm.variables.unset('adapterPathV3');",
+          "  var body = pm.request.body;",
+          "  if (!body || !body.raw) { return; }",
+          "  var raw = fillEmptyNumbers(body.raw);",
+          "  body.raw = raw;",
+          "  var keepFormat = /^Plantilla consulta/.test(pm.info.requestName);",
+          "  if ((pm.environment.get('adapterVersion') || 'v3') !== 'v2' || keepFormat) { return; }",
+          "  var v3;",
+          "  try { v3 = JSON.parse(pm.variables.replaceIn(raw)); } catch (e) { return; }",
+          "  if (!v3.procedure) { return; }",
+          "  pm.variables.set('adapterPathV3', pm.environment.get('adapterPath') || '/ejecutor_sai/api/v2/database/adapter');",
+          "  body.raw = JSON.stringify(toV2Body(v3), null, 2);",
+          "}",
+          "",
+          "function prepareRequest(token) {",
+          "  applyHeaders(token);",
+          "  prepareBody();",
+          "}",
+          "",
+          "// El token se guarda junto con el ambiente que lo emitio (baseUrl + clientId): al cambiar de DEV a STAGE se pide uno nuevo.",
+          "var tokenScope = pm.environment.get('baseUrl') + '|' + pm.environment.get('clientId');",
+          "var exp = Number(pm.collectionVariables.get('tokenExp') || 0);",
+          "var cached = pm.collectionVariables.get('accessToken');",
+          "if (cached && pm.collectionVariables.get('tokenScope') === tokenScope && Date.now() < exp - 30000) { prepareRequest(cached); return; }",
+          "var tokenUrl = pm.environment.get('tokenUrl') || (pm.environment.get('baseUrl') + '/oauth2/token');",
+          "var secret = pm.environment.get('clientSecret');",
+          "if (!pm.environment.get('clientId')) { throw new Error('Defina clientId en el environment seleccionado.'); }",
+          "if (!secret) { throw new Error('Defina clientSecret en el environment (no versionar).'); }",
+          "pm.sendRequest({",
+          "  url: tokenUrl,",
+          "  method: 'POST',",
+          "  header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "  body: { mode: 'urlencoded', urlencoded: [",
+          "    { key: 'scope', value: pm.environment.get('scope') || 'ServerTechnicalCognito/TechnicalApiScope' },",
+          "    { key: 'grant_type', value: 'client_credentials' },",
+          "    { key: 'client_id', value: pm.environment.get('clientId') },",
+          "    { key: 'client_secret', value: secret }",
+          "  ] }",
+          "}, function (err, res) {",
+          "  if (err) { throw new Error('Error llamando al token endpoint: ' + (err.message || err)); }",
+          "  if (res.code !== 200) { throw new Error('Token endpoint respondio HTTP ' + res.code + ': ' + res.text()); }",
+          "  var j = res.json();",
+          "  pm.collectionVariables.set('accessToken', j.access_token);",
+          "  pm.collectionVariables.set('tokenExp', String(Date.now() + j.expires_in * 1000));",
+          "  pm.collectionVariables.set('tokenScope', tokenScope);",
+          "  prepareRequest(j.access_token);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "helpers",
+      "value": "function flat(o, m) {\n  if (Array.isArray(o)) { o.forEach(function (x) { flat(x, m); }); }\n  else if (o && typeof o === 'object') {\n    Object.keys(o).forEach(function (k) {\n      var v = o[k];\n      if (v && typeof v === 'object') { flat(v, m); } else { m[k.toUpperCase()] = v; }\n    });\n  }\n  return m;\n}\nfunction isV3() { return (pm.environment.get('adapterVersion') || 'v3') === 'v3'; }\nfunction readOut() {\n  var body = {};\n  try { body = pm.response.json(); } catch (e) { body = {}; }\n  return { body: body, out: flat(isV3() ? body : body.respuesta, {}) };\n}\nfunction expectCase(codigo, estado) {\n  var r = readOut();\n  pm.test('HTTP 200 del adapter', function () { pm.response.to.have.status(200); });\n  if (!isV3()) { pm.test('resultado del ejecutor = 0', function () { pm.expect(r.body.resultado).to.eql(0); }); }\n  pm.test('P_CODIGO = ' + codigo, function () { pm.expect(Number(r.out.P_CODIGO)).to.eql(codigo); });\n  if (estado) { pm.test('P_ESTADO = ' + estado, function () { pm.expect(r.out.P_ESTADO).to.eql(estado); }); }\n  console.log('P_CODIGO=' + r.out.P_CODIGO + ' P_ESTADO=' + r.out.P_ESTADO + ' P_REGLA=' + r.out.P_REGLA + ' P_MENSAJE=' + r.out.P_MENSAJE);\n}\nfunction isEmpty(v) { return v === null || v === undefined || v === ''; }\n\nfunction fechaRelativa(dias) {\n  var d = new Date();\n  d.setDate(d.getDate() + dias);\n  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);\n}\nfunction registros(texto) { return isEmpty(texto) ? [] : String(texto).split(';'); }\nfunction campoRegistro(texto, registro, posicion) {\n  var r = registros(texto)[registro - 1];\n  return r === undefined ? undefined : String(r).split('|')[posicion - 1];\n}\nfunction comparar(descripcion, valor, operador, esperado) {\n  pm.test(descripcion, function () {\n    if (operador === 'igual') { pm.expect(String(valor)).to.eql(String(esperado)); }\n    else if (operador === 'minimo') { pm.expect(Number(valor)).to.be.at.least(Number(esperado)); }\n    else if (operador === 'maximo') { pm.expect(Number(valor)).to.be.at.most(Number(esperado)); }\n    else if (operador === 'no_nulo') { pm.expect(isEmpty(valor)).to.eql(false); }\n    else if (operador === 'nulo') { pm.expect(isEmpty(valor)).to.eql(true); }\n  });\n}\nfunction expectCampo(salida, operador, esperado) {\n  comparar(salida + ' ' + operador + (esperado === undefined ? '' : ' ' + esperado), readOut().out[salida], operador, esperado);\n}\nfunction expectConteo(salida, operador, esperado) {\n  comparar('registros de ' + salida + ' ' + operador + ' ' + esperado, registros(readOut().out[salida]).length, operador, esperado);\n}\nfunction expectCampoLista(salida, registro, posicion, nombre, operador, esperado) {\n  comparar(salida + '(' + registro + ').' + nombre + ' ' + operador + (esperado === undefined ? '' : ' ' + esperado),\n    campoRegistro(readOut().out[salida], registro, posicion), operador, esperado);\n}\nfunction expectAdvertencia(codigo) {\n  var codigos = registros(readOut().out.P_ADVERTENCIAS).map(function (r) { return String(r).split('|')[0]; });\n  pm.test('advertencia ' + codigo + ' informada', function () { pm.expect(codigos).to.include(String(codigo)); });\n}\nfunction expectRegla(regla) {\n  pm.test('P_REGLA = ' + regla, function () { pm.expect(readOut().out.P_REGLA).to.eql(regla); });\n}\n"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "tokenExp",
+      "value": "0"
+    },
+    {
+      "key": "tokenScope",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Guía",
+      "description": "# Guía de uso: Adapter SAI (PKG_RGSTRO_SNSTROS_API)\n\nEsta colección prueba el paquete `ADMSISA.PKG_RGSTRO_SNSTROS_API` a través del **adapter SAI** (`comunes-adapter-sai-ms`). `PKG_RGSTRO_SNSTROS_API` es una capa delgada con parámetros escalares sobre `PKG_RGSTRO_SNSTROS` (registro de siniestros de arrendamientos): traduce los parámetros y delega, sin reglas de negocio. La guía está pensada para quien nunca ha usado el adapter.\n\n## 1. Qué es el adapter\n\nEl adapter es un servicio REST que **ejecuta procedimientos almacenados Oracle** y devuelve el resultado en JSON.\n\n- Solo ejecuta **procedimientos de un paquete** (`owner` + `package` + `procedure` + parámetros). **No acepta SQL libre**.\n- El ejecutor solo maneja `NUMBER` y `VARCHAR2`. Por eso existe `PKG_RGSTRO_SNSTROS_API`: el paquete original usa RECORD, colecciones, `BOOLEAN` y `DATE`, que el adapter no acepta.\n- Hay dos versiones del contrato, **v2** y **v3**. La colección funciona con las dos: se elige con la variable `adapterVersion` del environment (por defecto `v3`).\n\n## 2. Requisitos previos\n\n1. Postman Desktop o Web con acceso a la red de los endpoints. STAGE usa un endpoint privado: requiere VPN o red corporativa.\n2. `client_id` y `client_secret` del cliente técnico Cognito de cada ambiente. **Nunca los escribas en la colección ni los subas a git.**\n3. Los paquetes `PKG_RGSTRO_SNSTROS` y `PKG_RGSTRO_SNSTROS_API` compilados en el ambiente, con especificación y cuerpo en `VALID`.\n4. Para v3: `GRANT EXECUTE ON ADMSISA.PKG_RGSTRO_SNSTROS_API TO C_COMUNES;` (lo concede el DBA). Con v2 no hace falta.\n\n## 3. Configuración paso a paso\n\n1. **Importar** en Postman la colección `PKG_RGSTRO_SNSTROS_API.postman_collection.json` y los environments DEV y STAGE.\n2. Seleccionar el **environment** (arriba a la derecha).\n3. Completar **solo en tu copia local** `clientSecret` (variable *secret*, en *Current value*) y, en STAGE, `clientId`.\n4. Ejecutar *Prueba de humo (token + conectividad)* de esta carpeta. Si responde HTTP 200 y pasa, la configuración es correcta. Si responde `ADAP0001` y el paquete existe, falta el permiso `EXECUTE` (sección 2).\n\nEl script *pre-request* de la colección pide el token solo, lo guarda y lo renueva 30 segundos antes de que expire.\n\n### Variables del environment\n\n| Variable | Qué es | DEV | STAGE |\n|---|---|---|---|\n| `baseUrl` | URL del API Gateway | `https://4tldca0v35.execute-api.us-east-1.amazonaws.com/dev` | `https://oyfs497h3h-vpce-0744be6dd75daec35.execute-api.us-east-1.amazonaws.com/stage` |\n| `adapterPath` / `adapterPathV3` | Rutas del adapter v2 y v3 | `/ejecutor_sai/api/v2/...` y `/v3/...` | igual |\n| `adapterVersion` | `v3` o `v2` | `v3` | `v3` |\n| `channelOperation` | Header `channel_operation` | `DEVELOP` | `STAGE` |\n| `clientId` / `clientSecret` | Credenciales Cognito | las de DEV | las de STAGE |\n| `owner` / `packageName` | Dueño y paquete Oracle | `ADMSISA` / `PKG_RGSTRO_SNSTROS_API` | igual |\n| `usuario` | Usuario de auditoría que se envía en `p_usuario` | `POSTMAN_QA` | `POSTMAN_QA` |\n\n**Los datos de los casos (solicitudes, siniestros, pólizas) son de DEV.** Fuera de DEV las requests se omiten solas: si `channelOperation` no es `DEVELOP`, aparece un aviso en la consola de Postman y no se envía nada.\n\nLas fechas relativas de los casos (hoy, hoy+5, hoy-10) se calculan con la fecha del equipo y se envían en las variables `hoy`, `hoyMas5`, `hoyMenos10`, etc. La base compara con su propia fecha: cerca de la medianoche pueden diferir.\n\n## 4. Cómo funciona la autenticación\n\n1. Token: `POST {{baseUrl}}/oauth2/token` (`application/x-www-form-urlencoded`) con `scope`, `grant_type=client_credentials`, `client_id` y `client_secret`.\n2. Consumo: `POST {{baseUrl}}{{adapterPathV3}}` con los headers `Authorization: <access_token>` (**sin** `Bearer`), `channel: SAI`, `channel_operation: DEVELOP` o `STAGE` y `Content-Type: application/json`.\n\n## 5. Cómo hacer una consulta\n\nEl cuerpo v3 lleva `owner`, `package`, `procedure`, `parameters` y `useCache: false`. **Todos los parámetros de entrada van siempre**, con `null` los que no apliquen. Los `NUMBER` van sin comillas.\n\n```json\n{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"POSTMAN_QA\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"2026-12-02\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}\n```\n\n### Convenciones de los parámetros\n\n| Tipo | Formato |\n|---|---|\n| Fechas | Texto `AAAA-MM-DD` (entrada y salida) |\n| `p_confirmar` | `\"S\"` hace COMMIT o ROLLBACK dentro de la operación. `\"N\"` o `null` deja la decisión al llamador y **no confirma**. Cualquier otro valor: 1001. **La colección siempre envía `\"N\"`** |\n| `p_conceptos` (registrar) | Conceptos separados por `;` y campos por `\\|`, en este orden: `concepto\\|periodos\\|valor_avisado\\|valor_constituido\\|fecha_desde\\|fecha_hasta`. Ejemplo: `01\\|2\\|1500000\\|1500000\\|2026-10-01\\|2026-11-30;02\\|2\\|200000\\|200000\\|2026-10-01\\|2026-11-30` |\n| Listas de salida | Mismo formato: registros por `;` y campos por `\\|`. Si una lista pasa de 3.900 caracteres se corta en un registro completo y `p_listas_truncadas` = `S` |\n| Entrada mal formada | Fecha, número, concepto, `p_confirmar` o texto más largo que el campo: `p_codigo` = 1001 sin llamar al paquete original |\n\n### Salida común\n\nTodas las operaciones devuelven `p_codigo` (0 = correcto), `p_estado` (`OK`, `ERROR` o `NOTIFICACION`), `p_categoria`, `p_mensaje` y `p_regla` (la regla RN-xx que originó el resultado).\n\n### PRC_CONSULTAR_SOLICITUD_API (solo lectura)\n\n| Entrada | Tipo | Descripción |\n|---|---|---|\n| `p_usuario`, `p_nmro_slctud`, `p_cdgo_sucursal`, `p_cdgo_compania` | texto, número | Obligatorios |\n| `p_fcha_aviso`, `p_fcha_mra` | fecha | Opcionales. Si falta la mora, se propone a partir del aviso |\n\nSalidas escalares: `p_prs_tpo_idntfccion`, `p_prs_nmro_idntfccion`, `p_prs_nmbre`, `p_nmro_plza`, `p_clse_plza`, `p_ram_cdgo`, `p_poliza_simon`, `p_tipo_poliza`, `p_marca_poliza`, `p_prdo_carencia`, `p_fcha_aviso_out`, `p_fcha_mra_out`, `p_fcha_dsde_cobro`, `p_fcha_hsta_cobro`, `p_fcha_pgo`, `p_prdo_pgo`, `p_periodos`, `p_fcha_dscpcion`, `p_puede_desocupar`, `p_requiere_direccion`, `p_sum_vlor_avsdo`, `p_sum_vlor_cnsttdo`.\n\nListas de salida (campos en orden):\n\n| Salida | Campos |\n|---|---|\n| `p_avisos` | nmro_snstro, ram, nmro_plza, clse_plza, fcha_snstro, fcha_avso, fcha_pgo, prdo, causa, estdo_snstro, estdo_pgo, vlor_avsdo, vlor_cnsttdo |\n| `p_riesgos` | nmro_plza, clse_plza, ram, cdgo_ampro, vlor_asgrdo_fltnte, fcha_dsde_actual, fcha_hsta_actual, origen |\n| `p_conceptos_out` | cncpto_vlor, dscrpcion, tpo_vlor, cdgo_ampro, prdos, vlor_avsdo, vlor_cnsttdo, vlor_avsdo_mensual, vlor_cnsttdo_mensual, asgrdo, fcha_dsde1, fcha_hsta1, dias1, vlor1, fcha_dsde2, fcha_hsta2, dias2, vlor2, origen |\n| `p_arrendatarios` | tpo_idntfccion, nmro_idntfccion, nmbre, tpo_nit, origen |\n| `p_advertencias` | codigo, mensaje, regla |\n\n### PRC_REGISTRAR_SINIESTRO_API\n\nEntradas, en el orden de la firma: `p_usuario`, `p_nmro_slctud`, `p_cdgo_sucursal`, `p_cdgo_compania`, `p_rol_usuario`, `p_fcha_aviso`, `p_fcha_mra`, `p_nmro_snstro`, `p_ram_cdgo`, `p_cdgo_ampro`, `p_cdgo_causa`, `p_vlor_slvmnto_rcbro`, `p_direccion_inmueble`, `p_dias_dsfse`, `p_vlor_dsfse`, `p_conceptos`, `p_confirmar`.\n\n- **Alta:** sin `p_nmro_snstro`. Exige fecha de aviso y de mora.\n- **Modificación:** con `p_nmro_snstro` y `p_ram_cdgo`, amparo nulo o `01`.\n- **Amparo adicional:** `p_cdgo_ampro` 04 o 05 (02 y 03 se rechazan con 1019), con siniestro, ramo, fecha de aviso y conceptos.\n\nSalidas: `p_nmro_snstro_out`, `p_ram_cdgo_out`, `p_fcha_mra_out`, `p_advertencias`, `p_listas_truncadas`.\n\n### PRC_ANULAR_SINIESTRO_API\n\nEntradas: `p_usuario`, `p_nmro_slctud`, `p_fcha_mra`, `p_nmro_snstro`, `p_ram_cdgo`, `p_confirmar`. Solo la salida común.\n\n### PRC_BORRAR_CONCEPTO_API\n\nEntradas: `p_usuario`, `p_nmro_slctud`, `p_fcha_mra`, `p_nmro_snstro`, `p_ram_cdgo`, `p_cdgo_ampro`, `p_cncpto_vlor`, `p_confirmar`. Solo la salida común. Un siniestro no puede quedar sin conceptos (1036).\n\n### Códigos de resultado\n\nEl rango indica el tipo: `0` correcto, `1xxx` rechazo de validación o conflicto, `2xxx` falla de un sistema externo, `3xxx` y `9999` error interno, `5xxx` advertencia que no bloquea (viaja en `p_advertencias`, el resultado sigue siendo 0).\n\n| Código | Constante | Categoría | HTTP | Significado |\n|---:|---|---|---:|---|\n| 0 | `C_OK` | OK | 200 | Operacion exitosa. |\n| 1001 | `C_ERR_ENTRADA_INVALIDA` | VALIDACION | 400 | Campo obligatorio ausente o fuera de rango. |\n| 1002 | `C_ERR_SOLICITUD_INVALIDA` | VALIDACION | 400 | La solicitud es invalida. |\n| 1003 | `C_ERR_SOLICITUD_NO_ESTUDIADA` | VALIDACION | 400 | Solicitud sin arrendatario o nunca estudiada. |\n| 1004 | `C_ERR_POLIZA_OTRA_SUCURSAL` | VALIDACION | 400 | Poliza de otra sucursal o sin vigencia en SIMON. |\n| 1005 | `C_ERR_POLIZA_INDIVIDUAL_NO_VIGENTE` | VALIDACION | 400 | Poliza individual no vigente. |\n| 1006 | `C_ERR_POLIZA_INDIVIDUAL_SIN_PAGO` | VALIDACION | 400 | Poliza individual sin primas canceladas. |\n| 1007 | `C_ERR_ARRENDATARIO_NO_EXISTE` | NO_ENCONTRADO | 404 | El arrendatario no existe. |\n| 1008 | `C_ERR_POLIZA_PROVISORIA` | VALIDACION | 400 | Poliza provisoria. |\n| 1009 | `C_ERR_POLIZA_ANULADA` | VALIDACION | 400 | Poliza anulada. |\n| 1010 | `C_ERR_FECHA_AVISO_FUTURA` | VALIDACION | 400 | Fecha de aviso mayor a la actual. |\n| 1011 | `C_ERR_FECHA_VIGENCIA_INDIVIDUAL` | VALIDACION | 400 | Rango de cobro incompatible con fin de vigencia. |\n| 1012 | `C_ERR_MORA_MUY_ANTIGUA` | VALIDACION | 400 | Mora anterior a 180 dias. |\n| 1013 | `C_ERR_MORA_MAYOR_AVISO` | VALIDACION | 400 | Mora posterior a la fecha de aviso. |\n| 1014 | `C_ERR_MORA_ANTERIOR_INGRESO` | VALIDACION | 400 | Mora anterior al ingreso al seguro. |\n| 1015 | `C_ERR_FECHA_PAGO_NO_ENCONTRADA` | VALIDACION | 400 | Fecha de pago no encontrada. |\n| 1016 | `C_ERR_DIA_MORA_DIFERENTE_VIGENCIA` | VALIDACION | 400 | Dia de mora distinto al de vigencia SIMON. |\n| 1017 | `C_ERR_FECHA_AVISO_DIFERENTE` | VALIDACION | 400 | Fecha de aviso del siniestro distinta a la digitada. |\n| 1018 | `C_ERR_FECHA_DESDE_LIQUIDACION` | VALIDACION | 400 | Fecha desde de liquidacion distinta a la mora. |\n| 1019 | `C_ERR_AMPARO_NO_VIGENTE` | VALIDACION | 400 | Amparo 02 o 03 no vigente para siniestro. |\n| 1020 | `C_ERR_AMPARO_NO_EXISTE` | NO_ENCONTRADO | 404 | Amparo inexistente o no vigente en producto. |\n| 1021 | `C_ERR_INMUEBLE_NO_DESOCUPADO` | VALIDACION | 400 | Amparo adicional exige inmueble desocupado. |\n| 1022 | `C_ERR_CONCEPTO_NO_EXISTE` | NO_ENCONTRADO | 404 | Concepto inexistente o no permitido para el amparo. |\n| 1023 | `C_ERR_CONCEPTO_YA_REGISTRADO` | CONFLICTO | 409 | Concepto registrado en otro aviso de la misma mora. |\n| 1024 | `C_ERR_RECUPERACION_POLIZA_NO_SIMON` | VALIDACION | 400 | Poliza no SIMON no admite recuperacion. |\n| 1025 | `C_ERR_RECUPERACION_DESEMPLEO` | VALIDACION | 400 | Poliza de desempleo no admite recuperacion. |\n| 1026 | `C_ERR_RECUPERACION_EN_CERO` | VALIDACION | 400 | Recuperacion con avisado en cero. |\n| 1027 | `C_ERR_FECHA_DESDE_CONCEPTO` | VALIDACION | 400 | Fecha desde del concepto invalida. |\n| 1028 | `C_ERR_FECHA_HASTA_CONCEPTO` | VALIDACION | 400 | Fecha hasta del concepto invalida. |\n| 1029 | `C_ERR_SIN_RECUPERACION_MENSUAL` | VALIDACION | 400 | Concepto sin recuperacion mensual base. |\n| 1030 | `C_ERR_PERIODOS_INVALIDOS` | VALIDACION | 400 | Periodos deben ser mayores que cero. |\n| 1031 | `C_ERR_VALORES_EN_CERO` | VALIDACION | 400 | Aviso con avisado y constituido en cero. |\n| 1032 | `C_ERR_CAUSA_NO_EXISTE` | NO_ENCONTRADO | 404 | Causa inexistente para el ramo. |\n| 1033 | `C_ERR_DIRECCION_INMUEBLE` | VALIDACION | 400 | Direccion del inmueble requerida. |\n| 1034 | `C_ERR_PERIODOS_FRACCIONADO` | VALIDACION | 422 | Periodos no recortables en siniestro fraccionado. |\n| 1035 | `C_ERR_FECHA_RETIRO_NO_ENCONTRADA` | NO_ENCONTRADO | 404 | Sin fecha de retiro del riesgo. |\n| 1036 | `C_ERR_SIN_CONCEPTOS` | VALIDACION | 400 | El siniestro no puede quedar sin conceptos. |\n| 1037 | `C_ERR_SIN_VALOR_AVISADO_BASICO` | VALIDACION | 400 | Sin valor avisado del amparo basico. |\n| 1038 | `C_ERR_AVISO_SIN_AMPARO_BASICO` | VALIDACION | 400 | El aviso no tiene el amparo 01 o la deuda no tiene fecha de desocupacion. |\n| 1039 | `C_ERR_CAMPOS_NO_MODIFICABLES` | VALIDACION | 400 | Poliza o ramo de un aviso no se modifican. |\n| 1101 | `C_ERR_SINIESTRO_DOBLE` | CONFLICTO | 409 | Siniestro doblemente reportado. |\n| 1102 | `C_ERR_SINIESTRO_YA_EXISTE` | CONFLICTO | 409 | Ya existe siniestro con la solicitud y mora. |\n| 1103 | `C_ERR_MORA_MAS_RECIENTE` | CONFLICTO | 409 | Existe siniestro con mora mas reciente. |\n| 1104 | `C_ERR_RANGO_YA_PAGADO` | CONFLICTO | 409 | Rango de mora pagado en otro siniestro. |\n| 1105 | `C_ERR_ABONOS_INQUILINO` | CONFLICTO | 409 | Inquilino con abonos, no se anula. |\n| 1106 | `C_ERR_PAGOS_INMOBILIARIA` | CONFLICTO | 409 | Pagos a la inmobiliaria, no se anula. |\n| 1107 | `C_ERR_PAGOS_EFECTUADOS` | CONFLICTO | 409 | Siniestro con pagos efectuados. |\n| 1108 | `C_ERR_SINIESTRO_OBJETADO` | CONFLICTO | 409 | Siniestro objetado, no se borra el concepto. |\n| 1109 | `C_ERR_CONCEPTO_EN_RECIBO` | CONFLICTO | 409 | Concepto en recibo de caja. |\n| 1110 | `C_ERR_SIN_ARRENDATARIOS_DEUDA` | CONFLICTO | 409 | Sin arrendatarios asociados a la deuda. |\n| 1111 | `C_ERR_REGISTRO_DUPLICADO` | CONFLICTO | 409 | Violacion de llave primaria. |\n| 1112 | `C_ERR_BORRADO_CON_HIJOS` | CONFLICTO | 409 | Registro con dependientes. |\n| 1113 | `C_ERR_RAMO_NO_EXISTE` | NO_ENCONTRADO | 404 | El ramo no existe. |\n| 1114 | `C_ERR_ERROR_BD_USUARIO` | CONFLICTO | 409 | Error de negocio lanzado por un trigger o rutina (ORA-20000 a 20999). |\n| 1201 | `C_ERR_SINIESTRO_NO_EXISTE` | NO_ENCONTRADO | 404 | El siniestro no existe. |\n| 1202 | `C_ERR_FECHA_AUMENTO_RIESGO` | NO_ENCONTRADO | 404 | Sin fecha de aumento del riesgo. |\n| 1203 | `C_ERR_PARAMETRO_CIUDAD` | NO_ENCONTRADO | 404 | Sin parametro de ciudad principal. |\n| 1204 | `C_ERR_DEUDA_NO_GENERADA` | NO_ENCONTRADO | 404 | La deuda no se genero. |\n| 1205 | `C_ERR_CONSULTA_PERIODO` | NO_ENCONTRADO | 404 | Error consultando el periodo contable. |\n| 1301 | `C_ERR_ANULACION_FALLIDA` | VALIDACION | 422 | Fallo un paso de la anulacion. |\n| 1302 | `C_ERR_CONSECUTIVO_SINIESTRO` | VALIDACION | 422 | Error en el consecutivo del siniestro. |\n| 1303 | `C_ERR_RESERVA` | VALIDACION | 422 | Error al ingresar la reserva. |\n| 1304 | `C_ERR_OBJECION` | VALIDACION | 422 | Error al objetar el siniestro. |\n| 1305 | `C_ERR_LIQUIDACION` | VALIDACION | 422 | Rechazo del paquete de liquidacion. |\n| 1306 | `C_ERR_BORRAR_DEUDA_CONCEPTO` | VALIDACION | 422 | No se pudo borrar la deuda del concepto. |\n| 1307 | `C_ERR_PERSISTENCIA_DESFASE` | VALIDACION | 422 | Error guardando recuperacion por desfase. |\n| 1308 | `C_ERR_PERSISTENCIA_ARRENDATARIOS` | VALIDACION | 422 | Error asociando arrendatarios o direccion. |\n| 1309 | `C_ERR_PERSISTENCIA_VALORES` | VALIDACION | 422 | Error guardando valores, aumentos o deuda. |\n| 2001 | `C_ERR_DEP_PAGO_POLIZA` | DEPENDENCIA | 503 | Error consultando el pago de la poliza individual. |\n| 2002 | `C_ERR_DEP_POLIZA_PROVISORIA` | DEPENDENCIA | 503 | Error consultando si la poliza es provisoria. |\n| 2003 | `C_ERR_DEP_CONEXION` | DEPENDENCIA | 503 | Conexion perdida (ORA-03114). |\n| 3001 | `C_ERR_CONSULTA_PAGOS_INQUILINO` | INTERNO | 500 | Error consultando pagos del inquilino. |\n| 3002 | `C_ERR_CONSULTA_PAGOS_INMOBILIARIA` | INTERNO | 500 | Error consultando pagos a la inmobiliaria. |\n| 3003 | `C_ERR_CONSULTA_POLIZA` | INTERNO | 500 | Error en la consulta de la poliza. |\n| 3004 | `C_ERR_CONSULTA_VALORES_SEGURO` | INTERNO | 500 | Error consultando valores del seguro e indemnizaciones. |\n| 3005 | `C_ERR_PERSISTENCIA_GENERICA` | INTERNO | 500 | Error no esperado al validar o guardar. |\n| 5001 | `C_NTF_SOLICITUD_RETIRADA` | NOTIFICACION | 200 | La solicitud se encuentra retirada. |\n| 5002 | `C_NTF_CAMBIO_ARRENDATARIOS` | NOTIFICACION | 200 | Cambios de arrendatarios en operacion. |\n| 5003 | `C_NTF_CONTRATO_REVISADO` | NOTIFICACION | 200 | Contrato ya revisado y aprobado. |\n| 5004 | `C_NTF_POLIZA_DESEMPLEO` | NOTIFICACION | 200 | Solicitud con poliza de desempleo. |\n| 5005 | `C_NTF_PERIODO_CARENCIA` | NOTIFICACION | 200 | Solicitud en periodo de carencia. |\n| 5006 | `C_NTF_OBJETADO_EXISTENTE` | NOTIFICACION | 200 | Existe siniestro objetado. |\n| 5007 | `C_NTF_MISMA_MORA` | NOTIFICACION | 200 | Existe siniestro con la misma mora. |\n| 5008 | `C_NTF_ACTUALIZA_MORA` | NOTIFICACION | 200 | Se actualizara la fecha de mora. |\n| 5009 | `C_NTF_TARIFA_NO_EXISTE` | NOTIFICACION | 200 | La tarifa no existe; se asume U. |\n| 5010 | `C_NTF_CAUSA_NO_EXISTE` | NOTIFICACION | 200 | Causa sin descripcion para el ramo. |\n| 5011 | `C_NTF_DIRECCION_ESTUDIO_NO_ENCONTRADA` | NOTIFICACION | 200 | Sin direccion de estudio. |\n| 5012 | `C_NTF_SOLICITUD_NO_EN_SEGURO` | NOTIFICACION | 200 | Solicitud estudiada, no esta en el seguro. |\n| 5013 | `C_NTF_SEGURO_NO_VIGENTE_MORA` | NOTIFICACION | 200 | Seguro no vigente en la mora. |\n| 5014 | `C_NTF_CAMBIO_PERIODOS_RETIRO` | NOTIFICACION | 200 | No puede cambiar periodos por retiro. |\n| 5015 | `C_NTF_CLIENTE_RESTRINGIDO` | NOTIFICACION | 200 | Arrendatario restringido. |\n| 5016 | `C_NTF_OBJETACION_COBERTURA` | NOTIFICACION | 200 | Siniestro objetado por cobertura de indemnizacion. |\n| 5017 | `C_NTF_INMUEBLE_DESOCUPADO` | NOTIFICACION | 200 | El inmueble ya fue desocupado. |\n| 5018 | `C_NTF_SIN_PERMISO_DESOCUPAR` | NOTIFICACION | 200 | Sin permiso para desocupar. |\n| 5019 | `C_NTF_SOLICITUD_SIN_ESTUDIO` | NOTIFICACION | 200 | La solicitud digitada no existe en estudios. |\n| 5020 | `C_NTF_RESPONSABLE_COBRO_ACTUALIZADO` | NOTIFICACION | 200 | Informacion de ubicacion actualizada. |\n| 9999 | `C_ERR_INTERNO` | INTERNO | 500 | Error interno no clasificado. |\n\n**HTTP 200 no significa que la regla de negocio haya sido exitosa.** Revise siempre `p_codigo` y `p_estado`.\n\n### Errores del adapter\n\n| Respuesta | Causa |\n|---|---|\n| 400 | Cuerpo mal formado o faltan parámetros |\n| 401, 403 | Token o headers incorrectos, o credenciales de otro ambiente |\n| 422 `NO existe` (v2) o `ADAP0001` (v3) | El paquete o el procedimiento no existe, o falta `EXECUTE` en v3 |\n| 500 | Error del adapter: guarde `id_transaccion` y avise a plataforma |\n\n## 6. Contenido de la colección\n\n| Carpeta | Casos | Escribe en BD |\n|---|---:|---|\n| 0. Guía | 3 | No |\n| 1. PRC_CONSULTAR_SOLICITUD_API (solo lectura) | 18 | No |\n| 2. PRC_REGISTRAR_SINIESTRO_API (rechazos, sin escritura) | 21 | No: solo casos de rechazo, con `p_confirmar = \"N\"` |\n| 3. PRC_ANULAR_SINIESTRO_API (rechazos, sin escritura) | 6 | No: solo casos de rechazo, con `p_confirmar = \"N\"` |\n| 4. PRC_BORRAR_CONCEPTO_API (rechazos, sin escritura) | 4 | No: solo casos de rechazo, con `p_confirmar = \"N\"` |\n\n## 7. Cómo agregar un caso nuevo\n\n1. Duplica una request de la carpeta del procedimiento.\n2. Cambia los valores de `parameters`. Envía todos los parámetros de entrada, con `null` los que no apliquen.\n3. En la pestaña *Tests* deja `eval(pm.collectionVariables.get('helpers'));` y llama `expectCase(<p_codigo esperado>, '<p_estado esperado>');`. Opcionales: `expectRegla('RN-xxx')`, `expectAdvertencia(<codigo>)`, `expectCampo('P_NMRO_PLZA', 'igual', 1836)`, `expectConteo('P_CONCEPTOS_OUT', 'minimo', 1)` y `expectCampoLista('P_RIESGOS', 1, 5, 'VLOR_ASGRDO_FLTNTE', 'igual', 2041417)`.\n4. Los datos salen de consultas de solo lectura: guarda en la descripción de qué tabla y filtro sale cada valor.\n5. Escríbelo siempre en v3: con `adapterVersion = v2` la colección lo convierte sola.\n\n## 8. Problemas frecuentes\n\n| Síntoma | Causa probable | Solución |\n|---|---|---|\n| `Defina clientSecret en el environment` | Falta el secreto | Complétalo en *Current value* |\n| `Token endpoint respondio HTTP 400/401` | Credenciales o scope incorrectos o de otro ambiente | Verifica las del ambiente seleccionado |\n| Timeout o `ECONNREFUSED` en STAGE | Sin VPN o red corporativa | Conéctate a la red |\n| La request se omite | El environment no es DEV | Selecciona DEV: los datos son de desarrollo |\n| HTTP 200 pero falla el test con otro `p_codigo` | El dato de prueba cambió (por ejemplo, se registró un siniestro más reciente) | Mira `p_mensaje` y `p_regla` en la consola y actualiza el caso |\n| `p_codigo` 1001 con \"debe tener formato AAAA-MM-DD\" | Fecha mal escrita | Usa `AAAA-MM-DD` |\n| `p_codigo` 9999 | Error no clasificado dentro del paquete | Revisa la consola y avisa al equipo de la fábrica |\n| v3 responde `ADAP0001` y el paquete sí existe | El usuario de BD del adapter (`C_COMUNES`) no tiene `EXECUTE` | Pedir el `GRANT` al DBA o usar `adapterVersion = v2` |\n| v3 devuelve el mismo resultado aunque cambie los datos | Caché de v3 (30 s) | Enviar `\"useCache\": false` (la colección ya lo envía) |\n\n## 9. Seguridad y escrituras\n\n- No guardes secretos en *Initial value*, en la colección ni en git.\n- Los datos de prueba son datos reales de desarrollo: no compartas capturas de respuestas con datos personales.\n- No uses credenciales de un ambiente en otro.\n- **Las carpetas 2, 3 y 4 solo contienen casos de rechazo y se envían con `p_confirmar = \"N\"`.** Aun así, no agregue casos que puedan terminar en éxito:\n  - Un alta que pase todas las validaciones escribe de verdad (aviso, deuda, valores, liquidaciones, reserva y asientos contables). Con `\"N\"` el paquete no hace COMMIT, pero no se sabe si el adapter confirma al terminar la llamada. La rutina de reserva no hace COMMIT: solo deshace lo pendiente si falla.\n  - Por eso cada alta de la colección lleva un concepto inexistente (`ZZ`) como segunda barrera: si la regla probada fallara, el rechazo del `ZZ` impide que llegue a escribir.\n- Con `p_confirmar = \"S\"` las operaciones hacen COMMIT o ROLLBACK dentro del paquete. No reintente automáticamente ante un timeout o un error 5xx sin comprobar antes el estado del siniestro.\n\n## 10. Consumo directo desde un desarrollo (backend)\n\n- **Backend:** es el lugar correcto. Guarde `client_id` y `client_secret` en un gestor de secretos, nunca en el código.\n- **Frontend:** no consuma el adapter directamente: el `client_secret` quedaría visible en el navegador. El frontend llama a su backend y este al adapter.\n- Reutilice el token hasta 30 segundos antes de que venza. Envíe siempre `\"useCache\": false` y todos los parámetros de entrada. Defina timeout y circuit breaker. Guarde `id_transaccion` en sus logs y no registre el token ni datos personales.\n\nEjemplo (bash, DEV, consulta de solo lectura):\n\n```bash\ncurl --location 'https://4tldca0v35.execute-api.us-east-1.amazonaws.com/dev/ejecutor_sai/api/v3/database/adapter' \\\n--header 'Authorization: <access_token>' \\\n--header 'channel: SAI' \\\n--header 'channel_operation: DEVELOP' \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"USUARIO_QA\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"2026-12-02\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}'\n```\n\n| | DEV | STAGE |\n|---|---|---|\n| URL base | `https://4tldca0v35.execute-api.us-east-1.amazonaws.com/dev` | `https://oyfs497h3h-vpce-0744be6dd75daec35.execute-api.us-east-1.amazonaws.com/stage` |\n| Token | `<URL base>/oauth2/token` | igual |\n| Header `channel_operation` | `DEVELOP` | `STAGE` |\n| Red | Endpoint público | Endpoint privado: red corporativa o VPN |\n",
+      "item": [
+        {
+          "name": "Prueba de humo (token + conectividad)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Consulta de solo lectura con la solicitud de prueba de DEV. Pasa si HTTP 200 y la respuesta trae P_CODIGO, sea 0 u otro codigo de negocio. ADAP0001: falta el permiso EXECUTE del usuario del adapter sobre el paquete (v3).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "var r = readOut();",
+                  "pm.test('HTTP 200 del adapter', function () { pm.response.to.have.status(200); });",
+                  "if (!isV3()) { pm.test('resultado del ejecutor = 0', function () { pm.expect(r.body.resultado).to.eql(0); }); }",
+                  "pm.test('la respuesta trae P_CODIGO', function () { pm.expect(r.out).to.have.property('P_CODIGO'); });",
+                  "console.log('adapter=' + (pm.environment.get('adapterVersion') || 'v3') + ' P_CODIGO=' + r.out.P_CODIGO + ' P_MENSAJE=' + r.out.P_MENSAJE);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Plantilla consulta v2 (pParameters como string)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{adapterPath}}",
+            "description": "Formato v2: pParameters es un STRING con JSON escapado. Siempre se envia en v2.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pOwner\": \"{{owner}}\",\n  \"pPackage\": \"{{packageName}}\",\n  \"pProcedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"pParameters\": \"{\\\"Parameters\\\": {\\\"p_usuario\\\": \\\"{{usuario}}\\\", \\\"p_nmro_slctud\\\": \\\"6341511\\\", \\\"p_cdgo_sucursal\\\": \\\"2501\\\", \\\"p_cdgo_compania\\\": \\\"40\\\", \\\"p_fcha_aviso\\\": \\\"{{hoy}}\\\", \\\"p_fcha_mra\\\": null}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Plantilla consulta v3 (parameters como objeto)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Contrato v3: parameters es un objeto JSON. Siempre se envia en v3.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. PRC_CONSULTAR_SOLICITUD_API (solo lectura)",
+      "description": "1. PRC_CONSULTAR_SOLICITUD_API (solo lectura). Solo lectura: no escribe ni confirma. Los casos salen de `escenario_pruebas.json` y usan datos de DEV.",
+      "item": [
+        {
+          "name": "TC-OP-PRC_CONSULTAR_SOLICITUD | - | 0 | Consulta realizada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-OP-PRC_CONSULTAR_SOLICITUD | - | 0 | Consulta realizada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(0, \"OK\");",
+                  "expectCampo(\"P_NMRO_PLZA\", \"igual\", 1836);",
+                  "expectCampo(\"P_CLSE_PLZA\", \"igual\", \"00\");",
+                  "expectCampo(\"P_RAM_CDGO\", \"igual\", \"12\");",
+                  "expectCampo(\"P_TIPO_POLIZA\", \"igual\", \"C\");",
+                  "expectCampo(\"P_PRS_TPO_IDNTFCCION\", \"igual\", \"NT\");",
+                  "expectCampo(\"P_PRS_NMRO_IDNTFCCION\", \"no_nulo\", undefined);",
+                  "expectCampo(\"P_FCHA_AVISO_OUT\", \"igual\", fechaRelativa(0));",
+                  "expectCampo(\"P_FCHA_MRA_OUT\", \"no_nulo\", undefined);",
+                  "expectCampo(\"P_FCHA_DSDE_COBRO\", \"no_nulo\", undefined);",
+                  "expectCampo(\"P_FCHA_HSTA_COBRO\", \"no_nulo\", undefined);",
+                  "expectCampo(\"P_FCHA_PGO\", \"no_nulo\", undefined);",
+                  "expectCampo(\"P_PRDO_PGO\", \"no_nulo\", undefined);",
+                  "expectCampo(\"P_PERIODOS\", \"minimo\", 1);",
+                  "expectCampo(\"P_REQUIERE_DIRECCION\", \"no_nulo\", undefined);",
+                  "expectConteo(\"P_RIESGOS\", \"igual\", 1);",
+                  "expectCampoLista(\"P_RIESGOS\", 1, 8, \"ORIGEN\", \"igual\", \"V\");",
+                  "expectCampoLista(\"P_RIESGOS\", 1, 5, \"VLOR_ASGRDO_FLTNTE\", \"igual\", 2553711);",
+                  "expectConteo(\"P_CONCEPTOS_OUT\", \"minimo\", 1);",
+                  "expectCampoLista(\"P_CONCEPTOS_OUT\", 1, 19, \"ORIGEN\", \"igual\", \"S\");",
+                  "expectCampoLista(\"P_CONCEPTOS_OUT\", 1, 1, \"CNCPTO_VLOR\", \"igual\", \"01\");",
+                  "expectCampoLista(\"P_CONCEPTOS_OUT\", 1, 8, \"VLOR_AVSDO_MENSUAL\", \"minimo\", 1);",
+                  "expectConteo(\"P_ARRENDATARIOS\", \"minimo\", 1);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Solicitud 6341511: poliza colectiva 1836/00/12 de la sucursal 2501; riesgo vigente en RSGOS_VGNTES con asegurado 2.553.711 (amparo 01); titular con tipo NT; dos arrendatarios"
+          }
+        },
+        {
+          "name": "TC-RN-015-1 | RN-015 | 1004 | No puede ingresar el siniestro. La poliza de la solicitud pe",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-015-1 | RN-015 | 1004 | No puede ingresar el siniestro. La poliza de la solicitud pe: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1004, \"ERROR\");",
+                  "expectRegla(\"RN-015\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 513,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": null,\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Solicitud 6341511, poliza 1836 de la sucursal 2501; se consulta con la sucursal 513"
+          }
+        },
+        {
+          "name": "TC-RN-012-1 | RN-012 | 1102 | El siniestro ya ha sido ingresado. Existe el numero de la so",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-012-1 | RN-012 | 1102 | El siniestro ya ha sido ingresado. Existe el numero de la so: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1102, \"ERROR\");",
+                  "expectRegla(\"RN-025\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"2026-11-26\",\n    \"p_fcha_mra\": \"2026-10-01\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Ya existe el siniestro 2026101484 de la solicitud 6341511 con mora 2026-10-01"
+          }
+        },
+        {
+          "name": "TC-RN-025-1 | RN-025 | 1102 | El siniestro ya ha sido ingresado. Existe el numero de la so",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-025-1 | RN-025 | 1102 | El siniestro ya ha sido ingresado. Existe el numero de la so: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1102, \"ERROR\");",
+                  "expectRegla(\"RN-025\");",
+                  "expectCampo(\"P_FCHA_MRA_OUT\", \"igual\", \"2026-10-01\");",
+                  "expectCampo(\"P_NMRO_PLZA\", \"igual\", 1836);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"2026-11-26\",\n    \"p_fcha_mra\": \"2026-10-01\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Ya existe el siniestro 2026101484 de la solicitud 6341511 con mora 2026-10-01"
+          }
+        },
+        {
+          "name": "TC-RN-021-1 | RN-021 | 1010 | La Fecha de Aviso no Puede ser Mayor a la Fecha Actual",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-021-1 | RN-021 | 1010 | La Fecha de Aviso no Puede ser Mayor a la Fecha Actual: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1010, \"ERROR\");",
+                  "expectRegla(\"RN-021\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoyMas5}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Fecha de aviso cinco dias en el futuro"
+          }
+        },
+        {
+          "name": "TC-RN-022-1 | RN-022 | 1012 | La Fecha de Mora no Puede ser menor a 6 meses",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-022-1 | RN-022 | 1012 | La Fecha de Mora no Puede ser menor a 6 meses: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1012, \"ERROR\");",
+                  "expectRegla(\"RN-022\");",
+                  "expectCampo(\"P_FCHA_MRA_OUT\", \"igual\", fechaRelativa(-200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"{{hoyMenos200}}\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Mora de hace 200 dias (limite 180)"
+          }
+        },
+        {
+          "name": "TC-RN-023-1 | RN-023 | 1013 | La Fecha de Mora no Puede ser Mayor a la Fecha de Aviso",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-023-1 | RN-023 | 1013 | La Fecha de Mora no Puede ser Mayor a la Fecha de Aviso: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1013, \"ERROR\");",
+                  "expectRegla(\"RN-023\");",
+                  "expectCampo(\"P_FCHA_MRA_OUT\", \"igual\", fechaRelativa(-5));",
+                  "expectCampo(\"P_FCHA_AVISO_OUT\", \"igual\", fechaRelativa(-10));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoyMenos10}}\",\n    \"p_fcha_mra\": \"{{hoyMenos5}}\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Mora posterior a la fecha de aviso"
+          }
+        },
+        {
+          "name": "TC-RN-026-1 | RN-026 | 1103 | Existe un siniestro con fecha de mora mas reciente 01/10/202",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-026-1 | RN-026 | 1103 | Existe un siniestro con fecha de mora mas reciente 01/10/202: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1103, \"ERROR\");",
+                  "expectRegla(\"RN-026\");",
+                  "expectCampo(\"P_FCHA_MRA_OUT\", \"igual\", \"2026-09-01\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"2026-09-01\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "El ultimo siniestro basico de la solicitud 6341511 tiene mora 2026-10-01; se pide una mora anterior"
+          }
+        },
+        {
+          "name": "TC-RN-014-1 | RN-014 | 1003 | La Solicitud no ha sido Estudiada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-014-1 | RN-014 | 1003 | La Solicitud no ha sido Estudiada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1003, \"ERROR\");",
+                  "expectRegla(\"RN-014\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 999999990,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": null,\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "La solicitud 999999990 no existe en SLCTDES_ESTDIOS ni en AVSOS_SNSTROS"
+          }
+        },
+        {
+          "name": "TC-RN-NEW-15-1 | RN-NEW-15 | 2001 | Error consultando el saldo de la poliza Individual.",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-NEW-15-1 | RN-NEW-15 | 2001 | Error consultando el saldo de la poliza Individual.: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(2001, \"ERROR\");",
+                  "expectRegla(\"RN-NEW-15\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 11938298,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"2026-11-06\",\n    \"p_fcha_mra\": \"2026-11-01\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Poliza individual 153651 (solicitud 11938298). En dev PKG_OPERACION.FUN_VALIDA_PAGO_PLZA falla con ORA-20502 para las 10 individuales de la muestra"
+          }
+        },
+        {
+          "name": "TC-ENT-CONSULTA-01 | ENTRADA | 1001 | Debe informar usuario, solicitud, sucursal y compania",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-CONSULTA-01 | ENTRADA | 1001 | Debe informar usuario, solicitud, sucursal y compania: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": null,\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": null,\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "La consulta exige usuario, solicitud, sucursal y compania"
+          }
+        },
+        {
+          "name": "TC-RN-074-1 | RN-074 | 0 | Consulta realizada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-074-1 | RN-074 | 0 | Consulta realizada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(0, \"OK\");",
+                  "expectAdvertencia(5002);",
+                  "expectConteo(\"P_CONCEPTOS_OUT\", \"minimo\", 2);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6971194,\n    \"p_cdgo_sucursal\": 6811,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Solicitud 6971194 (poliza colectiva 11360, sucursal 6811, riesgo vigente desde 2025-05-01): RSGOS_SGMNTO tiene 3 filas para RSG_SLCTD = 6971194"
+          }
+        },
+        {
+          "name": "TC-RN-NEW-18-1 | RN-NEW-18 | 0 | Consulta realizada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-NEW-18-1 | RN-NEW-18 | 0 | Consulta realizada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(0, \"OK\");",
+                  "expectAdvertencia(5003);",
+                  "expectConteo(\"P_CONCEPTOS_OUT\", \"minimo\", 1);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6470728,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Solicitud 6470728 (poliza colectiva 1545, sucursal 2501, riesgo vigente desde 2025-03-01): DTLLE_DCMNTOS_SNSTRO tiene 1 fila para DDS_NMRO_ITEM = 6470728 y RSGOS_SGMNTO no tiene filas"
+          }
+        },
+        {
+          "name": "TC-RN-068-1 | RN-068 | 0 | Consulta realizada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-068-1 | RN-068 | 0 | Consulta realizada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(0, \"OK\");",
+                  "expectAdvertencia(5018);",
+                  "expectCampo(\"P_PUEDE_DESOCUPAR\", \"igual\", \"N\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "El usuario UTPLSQL no tiene rol con permiso sobre IDSCPCION: FUN_PERMISO_USUARIO devuelve N"
+          }
+        },
+        {
+          "name": "TC-RN-NEW-04-1 | RN-NEW-04 | 0 | Consulta realizada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-NEW-04-1 | RN-NEW-04 | 0 | Consulta realizada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(0, \"OK\");",
+                  "expectCampo(\"P_FCHA_AVISO_OUT\", \"igual\", \"2026-11-26\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"2026-11-26\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Solicitud 6341511 con la fecha de aviso informada 2026-11-26: la salida debe conservarla"
+          }
+        },
+        {
+          "name": "TC-RN-NEW-23-1 | RN-NEW-23 | 0 | Consulta realizada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-NEW-23-1 | RN-NEW-23 | 0 | Consulta realizada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(0, \"OK\");",
+                  "expectCampo(\"P_FCHA_HSTA_COBRO\", \"igual\", \"2026-11-30\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"2026-11-26\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Con aviso 2026-11-26, el rango de cobro termina en el ultimo dia de ese mes: LAST_DAY(2026-11-26) = 2026-11-30"
+          }
+        },
+        {
+          "name": "TC-RN-NEW-02-1 | RN-NEW-02 | 0 | Consulta realizada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-NEW-02-1 | RN-NEW-02 | 0 | Consulta realizada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(0, \"OK\");",
+                  "expectCampo(\"P_NMRO_PLZA\", \"igual\", 1545);",
+                  "expectCampo(\"P_CLSE_PLZA\", \"igual\", \"00\");",
+                  "expectCampo(\"P_RAM_CDGO\", \"igual\", \"12\");",
+                  "expectConteo(\"P_RIESGOS\", \"igual\", 1);",
+                  "expectCampoLista(\"P_RIESGOS\", 1, 5, \"VLOR_ASGRDO_FLTNTE\", \"igual\", 17542357);",
+                  "expectConteo(\"P_CONCEPTOS_OUT\", \"minimo\", 1);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6470728,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Solicitud 6470728: SLCTDES_ESTDIOS dice poliza 1545, clase 00, ramo 12; RSGOS_VGNTES.RVI_VLOR_ASGRDO_FLTNTE = 17542357 (consulta del 2026-12-02)"
+          }
+        },
+        {
+          "name": "TC-HALLAZGO-D3 | RN-NEW-72 | 0 | Consulta realizada",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-HALLAZGO-D3 | RN-NEW-72 | 0 | Consulta realizada: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(0, \"OK\");",
+                  "expectConteo(\"P_CONCEPTOS_OUT\", \"minimo\", 1);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_CONSULTAR_SOLICITUD_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 7496371,\n    \"p_cdgo_sucursal\": 513,\n    \"p_cdgo_compania\": 40,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Solicitud 7496371 (poliza colectiva 13327, sucursal 0513, riesgo vigente desde 2025-07-01, un solo concepto cargado). Debe devolver 0; devuelve 1022 porque PRC_ORQ_CARGAR_CONCEPTOS_ALTA llama a PRC_RECALCULAR_CONCEPTO_UNICO con IDX_CONCEPTO = 0 (valor por defecto)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. PRC_REGISTRAR_SINIESTRO_API (rechazos, sin escritura)",
+      "description": "2. PRC_REGISTRAR_SINIESTRO_API (rechazos, sin escritura). Todos los casos esperan un **rechazo** de validacion y se envian con `p_confirmar = \"N\"`. Cada alta lleva un concepto inexistente (`ZZ`) como segunda barrera para que ninguna regla defectuosa llegue a escribir. No agregue casos de exito sin leer la seccion 9 de la guia.",
+      "item": [
+        {
+          "name": "TC-ENT-REGISTRO-01 | ENTRADA | 1001 | Debe informar usuario, solicitud, sucursal, compania y fecha",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-REGISTRO-01 | ENTRADA | 1001 | Debe informar usuario, solicitud, sucursal, compania y fecha: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": null,\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "El registro exige fecha de mora"
+          }
+        },
+        {
+          "name": "TC-ENT-REGISTRO-02 | ENTRADA | 1001 | El codigo de amparo informado no es valido",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-REGISTRO-02 | ENTRADA | 1001 | El codigo de amparo informado no es valido: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"2026-11-01\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": \"99\",\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Solo se aceptan el amparo basico 01 o los adicionales"
+          }
+        },
+        {
+          "name": "TC-RN-262-A-1 | RN-262-A | 1032 | La Causa No Existe para el Ramo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-262-A-1 | RN-262-A | 1032 | La Causa No Existe para el Ramo: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1032, \"ERROR\");",
+                  "expectRegla(\"RN-262-B\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"2026-11-01\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": \"ZZ\",\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "La causa ZZ no existe en CAUSAS_SNSTRO; la cabecera de la solicitud 6341511 es valida"
+          }
+        },
+        {
+          "name": "TC-REG-RN-025 | RN-025 | 1102 | Ya existe un Siniestro Vigente para la Solicitud FECHA MORA:",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-REG-RN-025 | RN-025 | 1102 | Ya existe un Siniestro Vigente para la Solicitud FECHA MORA:: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1102, \"ERROR\");",
+                  "expectRegla(\"RN-012\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-26\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Mismo rechazo de TC-RN-025-1 por la operacion de registro: el siniestro 2026101484 ya existe"
+          }
+        },
+        {
+          "name": "TC-RN-263-A-1 | RN-263-A | 1019 | Este amparo no se encuentra vigente para generar siniestro",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-263-A-1 | RN-263-A | 1019 | Este amparo no se encuentra vigente para generar siniestro: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1019, \"ERROR\");",
+                  "expectRegla(\"RN-263-A\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"02\",\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Amparo 02: AMPROS_PRDCTO lo tiene en estado R (retirado) para el ramo 12. Siniestro 2026101484 de la solicitud 6341511, mora 2026-10-01. Segunda barrera: el concepto ZZ no existe en VLRES_PRDCTO y lo rechaza con 1022 (RN-121) antes de cualquier escritura"
+          }
+        },
+        {
+          "name": "TC-RN-069-1 | RN-069 | 1021 | El Inmueble debe estar Desocupado para Recibir este Amparo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-069-1 | RN-069 | 1021 | El Inmueble debe estar Desocupado para Recibir este Amparo: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1021, \"ERROR\");",
+                  "expectRegla(\"RN-069\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"04\",\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Amparo adicional 04 sobre el siniestro 2026101484 (solicitud 6341511): DDAS_VGNTES_ARRNDMNTOS.DVA_FCHA_DSCPCION es nula (inmueble no desocupado). Segunda barrera: el concepto ZZ no existe en VLRES_PRDCTO y lo rechaza con 1022 (RN-121) antes de cualquier escritura"
+          }
+        },
+        {
+          "name": "TC-RN-232-2 | RN-232 | 1201 | El siniestro no existe.",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-232-2 | RN-232 | 1201 | El siniestro no existe.: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1201, \"ERROR\");",
+                  "expectRegla(\"RN-232\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 999999999,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"04\",\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Siniestro 999999999 no existe en AVSOS_SNSTROS (conteo 0). Segunda barrera: el concepto ZZ no existe en VLRES_PRDCTO y lo rechaza con 1022 (RN-121) antes de cualquier escritura"
+          }
+        },
+        {
+          "name": "TC-RN-121-1 | RN-121 | 1022 | El Concepto No Existe",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-121-1 | RN-121 | 1022 | El Concepto No Existe: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1022, \"ERROR\");",
+                  "expectRegla(\"RN-121\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-25\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Concepto ZZ, que no existe en VLRES_PRDCTO"
+          }
+        },
+        {
+          "name": "TC-RN-NEW-103-1 | RN-NEW-103 | 1030 | El numero de periodos debe ser mayor que cero",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-NEW-103-1 | RN-NEW-103 | 1030 | El numero de periodos debe ser mayor que cero: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1030, \"ERROR\");",
+                  "expectRegla(\"RN-NEW-103\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-25\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"RE03|0|1200000|1200000||;ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Primer concepto RE03 con 0 periodos. Segunda barrera: el concepto ZZ (1022, RN-121) rechaza antes de escribir si la regla probada pasara. Se usa RE03 (recuperacion del amparo 01, VPR_VLOR_BSE nulo) porque el concepto 01 falla antes con 9999 (hallazgo D-5)"
+          }
+        },
+        {
+          "name": "TC-RN-089-1 | RN-089 | 1027 | La fecha desde no puede ser mayor a la fecha actual",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-089-1 | RN-089 | 1027 | La fecha desde no puede ser mayor a la fecha actual: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1027, \"ERROR\");",
+                  "expectRegla(\"RN-089\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-25\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"RE03|1|1200000|1200000|{{hoyMas5}}|;ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Concepto RE03 con fecha desde cinco dias en el futuro. Segunda barrera: el concepto ZZ (1022, RN-121) rechaza antes de escribir si la regla probada pasara. Se usa RE03 (recuperacion del amparo 01, VPR_VLOR_BSE nulo) porque el concepto 01 falla antes con 9999 (hallazgo D-5)"
+          }
+        },
+        {
+          "name": "TC-RN-091-B-1 | RN-091-B | 1028 | La fecha hasta no puede ser menor a la fecha desde",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-091-B-1 | RN-091-B | 1028 | La fecha hasta no puede ser menor a la fecha desde: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1028, \"ERROR\");",
+                  "expectRegla(\"RN-091-B\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-25\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"RE03|1|1200000|1200000|{{hoyMenos20}}|{{hoyMenos30}};ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Concepto RE03 con fecha hasta anterior a la fecha desde. Segunda barrera: el concepto ZZ (1022, RN-121) rechaza antes de escribir si la regla probada pasara. Se usa RE03 (recuperacion del amparo 01, VPR_VLOR_BSE nulo) porque el concepto 01 falla antes con 9999 (hallazgo D-5)"
+          }
+        },
+        {
+          "name": "TC-ENT-REGISTRO-03 | ENTRADA | 1001 | Los valores y dias informados no pueden ser negativos",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-REGISTRO-03 | ENTRADA | 1001 | Los valores y dias informados no pueden ser negativos: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"{{hoyMenos10}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": -1,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Los dias de desfase no pueden ser negativos"
+          }
+        },
+        {
+          "name": "TC-ENT-REGISTRO-04 | ENTRADA | 1001 | Faltan datos del aviso: fecha de aviso, siniestro, ramo o co",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-REGISTRO-04 | ENTRADA | 1001 | Faltan datos del aviso: fecha de aviso, siniestro, ramo o co: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"{{hoyMenos10}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": \"04\",\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Un amparo adicional sin numero de siniestro no es un alta valida"
+          }
+        },
+        {
+          "name": "TC-ENT-REGISTRO-05 | ENTRADA | 1001 | Faltan datos del aviso: fecha de aviso, siniestro, ramo o co",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-REGISTRO-05 | ENTRADA | 1001 | Faltan datos del aviso: fecha de aviso, siniestro, ramo o co: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"04\",\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Un amparo adicional exige los conceptos del amparo; aqui no se informan"
+          }
+        },
+        {
+          "name": "TC-ENT-REGISTRO-06 | ENTRADA | 1001 | Cada concepto debe tener codigo y valores no negativos",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-REGISTRO-06 | ENTRADA | 1001 | Cada concepto debe tener codigo y valores no negativos: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"{{hoyMenos10}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"01|1|-5|||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Un concepto no admite valores negativos"
+          }
+        },
+        {
+          "name": "TC-HALLAZGO-D4 | RN-032 | 1022 | El Concepto No Existe",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-HALLAZGO-D4 | RN-032 | 1022 | El Concepto No Existe: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1022, \"ERROR\");",
+                  "expectRegla(\"RN-121\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"{{hoyMenos10}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"CALLE 1 NUMERO 2 3 PRUEBA\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Alta sobre la solicitud 6341511 (estudiada y sin seguro, por eso exige direccion) con mora HOY-10 y un concepto con valores distintos de cero. Con DA-29 llega a la validacion de conceptos y rechaza el ZZ con 1022 (antes devolvia 1031 porque RN-032 corria antes de calcular los totales)"
+          }
+        },
+        {
+          "name": "TC-HALLAZGO-D5 | RN-121 | 1022 | El Concepto No Existe",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-HALLAZGO-D5 | RN-121 | 1022 | El Concepto No Existe: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1022, \"ERROR\");",
+                  "expectRegla(\"RN-121\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-25\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"01|1|1200000|1200000||;ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Modificacion del siniestro 2026101484 con el concepto 01 (valido) y un segundo concepto ZZ inexistente. Debe llegar al ZZ y rechazar con 1022; devuelve 9999 con ORA-06502 porque PRC_VALIDAR_CONCEPTO_PRODUCTO lee VPR_VLOR_BSE (que vale RM01 para el concepto 01) en T_CONCEPTO_CTX.VLOR_BSE, declarado NUMBER"
+          }
+        },
+        {
+          "name": "TC-RN-NEW-103-1-C01 | RN-NEW-103 | 1030 | El numero de periodos debe ser mayor que cero",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-NEW-103-1-C01 | RN-NEW-103 | 1030 | El numero de periodos debe ser mayor que cero: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1030, \"ERROR\");",
+                  "expectRegla(\"RN-NEW-103\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-25\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"01|0|1200000|1200000||;ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25, conceptos 01 y 02 de un periodo cada uno). Primer concepto 01 con 0 periodos. Segunda barrera: el concepto ZZ (1022, RN-121) rechaza antes de escribir si la regla probada pasara. Variante con el concepto 01, posible desde que D-5 esta corregido (DA-29)"
+          }
+        },
+        {
+          "name": "TC-RN-088-1 | RN-088 | 1027 | La fecha desde no puede ser diferente a la fecha mora",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-088-1 | RN-088 | 1027 | La fecha desde no puede ser diferente a la fecha mora: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1027, \"ERROR\");",
+                  "expectRegla(\"RN-088\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-25\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"01|1|1200000|1200000|{{hoyMas5}}|;ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Modificacion del siniestro 2026101484 (mora 2026-10-01) con el concepto 01 y fecha desde HOY+5, distinta de la fecha de mora (RN-088). Segunda barrera: el concepto ZZ (1022) rechaza antes de escribir si la regla probada pasara"
+          }
+        },
+        {
+          "name": "TC-RN-091-B-1-C01 | RN-091-B | 1028 | La fecha hasta no puede ser menor a la fecha desde",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-091-B-1-C01 | RN-091-B | 1028 | La fecha hasta no puede ser menor a la fecha desde: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1028, \"ERROR\");",
+                  "expectRegla(\"RN-091-B\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"2026-11-25\",\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"01|1|1200000|1200000|2026-10-01|2026-09-15;ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Modificacion del siniestro 2026101484 (mora 2026-10-01) con el concepto 01 desde la mora (2026-10-01) y fecha hasta anterior (2026-09-15). Segunda barrera: el concepto ZZ (1022) rechaza antes de escribir si la regla probada pasara"
+          }
+        },
+        {
+          "name": "TC-RN-236-1 | RN-236 | 1033 | La direccion del inmueble no ha sido ingresada.",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-236-1 | RN-236 | 1033 | La direccion del inmueble no ha sido ingresada.: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1033, \"ERROR\");",
+                  "expectRegla(\"RN-236\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{hoy}}\",\n    \"p_fcha_mra\": \"{{hoyMenos10}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": null,\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"ZZ|1|1000000|1000000||\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Alta sobre la solicitud 6341511, que esta estudiada y sin seguro (REQUIERE_DIRECCION), sin direccion del inmueble. Segunda barrera: el concepto ZZ (1022) rechaza antes de escribir si la regla probada pasara. Antes de DA-29 la regla no se alcanzaba (1031 la tapaba)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. PRC_ANULAR_SINIESTRO_API (rechazos, sin escritura)",
+      "description": "3. PRC_ANULAR_SINIESTRO_API (rechazos, sin escritura). Todos los casos esperan un **rechazo** de validacion y se envian con `p_confirmar = \"N\"`. Cada alta lleva un concepto inexistente (`ZZ`) como segunda barrera para que ninguna regla defectuosa llegue a escribir. No agregue casos de exito sin leer la seccion 9 de la guia.",
+      "item": [
+        {
+          "name": "TC-RN-046-1 | RN-046 | 1001 | Debe escoger primero el siniestro que desea anular.",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-046-1 | RN-046 | 1001 | Debe escoger primero el siniestro que desea anular.: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");",
+                  "expectRegla(\"RN-046\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_fcha_mra\": null,\n    \"p_nmro_snstro\": 2026101484,\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Anulacion sin fecha de mora"
+          }
+        },
+        {
+          "name": "TC-RN-232-1 | RN-232 | 1201 | El siniestro no existe.",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-232-1 | RN-232 | 1201 | El siniestro no existe.: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1201, \"ERROR\");",
+                  "expectRegla(\"RN-232\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_fcha_mra\": \"2026-10-01\",\n    \"p_nmro_snstro\": 999999990,\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "El siniestro 999999990 no existe"
+          }
+        },
+        {
+          "name": "TC-RN-044-1 | RN-044 | 1106 | Ya se han efectuado pagos a la inmobiliaria. Por lo tanto no",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-044-1 | RN-044 | 1106 | Ya se han efectuado pagos a la inmobiliaria. Por lo tanto no: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1106, \"ERROR\");",
+                  "expectRegla(\"RN-044\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 7766047,\n    \"p_fcha_mra\": \"2026-06-02\",\n    \"p_nmro_snstro\": 2026067061,\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Siniestro 2026067061 con 5.190.375 pagados a la inmobiliaria (V_ABRESTDCUENTASTT) y sin abonos del inquilino"
+          }
+        },
+        {
+          "name": "TC-RN-043-1 | RN-043 | 1105 | El inquilino ha efectuado el pago a abonos al siniestro. Por",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-043-1 | RN-043 | 1105 | El inquilino ha efectuado el pago a abonos al siniestro. Por: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1105, \"ERROR\");",
+                  "expectRegla(\"RN-043\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 7675308,\n    \"p_fcha_mra\": \"2025-09-08\",\n    \"p_nmro_snstro\": 2025074431,\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Siniestro 2025074431 (solicitud 7675308, ramo 12, mora 2025-09-08): la suma de EST_VLOR_AFNZDO en ESTADO_CTA_RCBOS (recibos no anulados de conceptos con VPR_ESTDO_CNTA S o R) es 46923. Ademas su estado de siniestro es 02, que tambien rechaza (RN-045): si RN-043 fallara, el caso no llega a escribir"
+          }
+        },
+        {
+          "name": "TC-RN-045-1 | RN-045 | 1107 | Ya se efectuaron pagos para el siniestro. El siniestro no se",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-045-1 | RN-045 | 1107 | Ya se efectuaron pagos para el siniestro. El siniestro no se: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1107, \"ERROR\");",
+                  "expectRegla(\"RN-045\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 10911828,\n    \"p_fcha_mra\": \"2025-09-02\",\n    \"p_nmro_snstro\": 2026027154,\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Siniestro 2026027154 (solicitud 10911828, ramo 12, mora 2025-09-02): estado de siniestro 02, sin abonos del inquilino (suma 0) y sin pagos a la inmobiliaria (V_ABRESTDCUENTASTT, suma 0). Solo RN-045 lo rechaza"
+          }
+        },
+        {
+          "name": "TC-ENT-ANULAR-01 | ENTRADA | 1001 | Debe informar usuario y ramo",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-ANULAR-01 | ENTRADA | 1001 | Debe informar usuario y ramo: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_fcha_mra\": \"2025-09-02\",\n    \"p_nmro_snstro\": 2026027154,\n    \"p_ram_cdgo\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "La anulacion exige el ramo; aqui no se informa"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. PRC_BORRAR_CONCEPTO_API (rechazos, sin escritura)",
+      "description": "4. PRC_BORRAR_CONCEPTO_API (rechazos, sin escritura). Todos los casos esperan un **rechazo** de validacion y se envian con `p_confirmar = \"N\"`. Cada alta lleva un concepto inexistente (`ZZ`) como segunda barrera para que ninguna regla defectuosa llegue a escribir. No agregue casos de exito sin leer la seccion 9 de la guia.",
+      "item": [
+        {
+          "name": "TC-RN-181-1 | RN-181 | 1108 | El siniestro se encuentra Objetado, no puede borrar el conce",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-181-1 | RN-181 | 1108 | El siniestro se encuentra Objetado, no puede borrar el conce: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1108, \"ERROR\");",
+                  "expectRegla(\"RN-181\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_BORRAR_CONCEPTO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 7909234,\n    \"p_fcha_mra\": \"2026-11-01\",\n    \"p_nmro_snstro\": 2026098130,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"01\",\n    \"p_cncpto_vlor\": \"01\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Siniestro 2026098130 con estado de pago 03 (objetado) y concepto 01"
+          }
+        },
+        {
+          "name": "TC-ENT-BORRAR-01 | ENTRADA | 1001 | Debe informar usuario, solicitud, mora, siniestro, ramo, amp",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-ENT-BORRAR-01 | ENTRADA | 1001 | Debe informar usuario, solicitud, mora, siniestro, ramo, amp: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1001, \"ERROR\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_BORRAR_CONCEPTO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 6341511,\n    \"p_fcha_mra\": \"2026-02-04\",\n    \"p_nmro_snstro\": 2026028690,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"05\",\n    \"p_cncpto_vlor\": null,\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "El borrado exige el concepto; aqui no se informa"
+          }
+        },
+        {
+          "name": "TC-RN-NEW-104-1 | RN-NEW-104 | 1036 | No puede borrar todos los conceptos del siniestro. Verifique",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-NEW-104-1 | RN-NEW-104 | 1036 | No puede borrar todos los conceptos del siniestro. Verifique: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1036, \"ERROR\");",
+                  "expectRegla(\"RN-NEW-104\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_BORRAR_CONCEPTO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 10335240,\n    \"p_fcha_mra\": \"2026-02-04\",\n    \"p_nmro_snstro\": 2026028690,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"05\",\n    \"p_cncpto_vlor\": \"05\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Siniestro 2026028690 (solicitud 10335240, ramo 12, mora 2026-02-04): VLRES_SNSTROS tiene una sola fila (amparo 05, concepto 05); estado de pago 01 (no objetado) y sin recibo de caja para ese concepto (conteo de ESTADO_CTA_RCBOS = 0)"
+          }
+        },
+        {
+          "name": "TC-RN-182-1 | RN-182 | 1109 | Existe un recibo de Caja o liquidacion para este concepto..",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.environment.get('channelOperation') !== 'DEVELOP') {",
+                  "  console.warn('Se omite TC-RN-182-1 | RN-182 | 1109 | Existe un recibo de Caja o liquidacion para este concepto..: usa datos de DEV.');",
+                  "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "eval(pm.collectionVariables.get('helpers'));",
+                  "expectCase(1109, \"ERROR\");",
+                  "expectRegla(\"RN-182\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_BORRAR_CONCEPTO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuario}}\",\n    \"p_nmro_slctud\": 10156842,\n    \"p_fcha_mra\": \"2025-06-03\",\n    \"p_nmro_snstro\": 2025045081,\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"08\",\n    \"p_cncpto_vlor\": \"16\",\n    \"p_confirmar\": \"N\"\n  },\n  \"useCache\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}{{adapterPathV3}}",
+            "description": "Siniestro 2025045081 (solicitud 10156842, ramo 12, mora 2025-06-03): estado de pago 01 (no objetado) y un recibo de caja en estado I, M o T para el concepto 16 (conteo de ESTADO_CTA_RCBOS = 1)"
+          }
+        }
+      ]
+    }
+  ]
+}

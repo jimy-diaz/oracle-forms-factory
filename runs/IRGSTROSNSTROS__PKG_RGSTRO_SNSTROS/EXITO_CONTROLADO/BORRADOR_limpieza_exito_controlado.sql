@@ -1,0 +1,136 @@
+-- BORRADOR para el DBA. NO lo ejecuta la fábrica.
+-- Limpieza del caso de éxito controlado (solicitud 11673381, usuario QA_EXITO_CTRL).
+-- Reemplace :SINIESTRO por el número generado en F3 y revise cada DELETE contra
+-- las filas que reportó `verificar` (JSON por etiqueta) antes de ejecutar.
+-- Orden: hijos primero, padres después. Un solo COMMIT al final, tras revisar conteos.
+--
+-- ADVERTENCIAS (no se resuelven con DELETE):
+--  * INTRFAZ_CNTBLE: los asientos pudieron viajar a contabilidad/Tronador; coordinar reverso.
+--  * Cola MIG_* y MIG_MOVIMIENTOS_CRM: puede haber sido consumida por CRM.
+--  * Remotas (DEUDAS_CLIENTES, DEUDORES, OBLIGACIONES_ALISTAMIENTO, CARPETA_UBICACION):
+--    la fila de CARPETA_UBICACION se actualizó, no se creó; restaurar valor previo de base_11673381.json.
+--  * Tablas de auditoría/respaldo: decidir si se conservan como evidencia.
+
+-- 1. Movimientos de reserva
+-- DELETE FROM dtlle_mvntos_rsrva WHERE <llave del movimiento de :SINIESTRO>;
+-- DELETE FROM mvntos_rsrva       WHERE <siniestro = :SINIESTRO>;
+
+-- 2. Liquidación (tablas generadas por PKG_LQDCN_SNSTROS)
+-- DELETE FROM vlres_lqdcion  WHERE <liquidación de :SINIESTRO>;
+-- DELETE FROM dtlle_lqdcnes  WHERE <liquidación de :SINIESTRO>;
+-- DELETE FROM lqdcnes        WHERE <siniestro = :SINIESTRO>;
+
+-- 3. Detalle del siniestro
+-- DELETE FROM vlres_ddas         WHERE <siniestro = :SINIESTRO>;
+-- DELETE FROM vlres_snstros      WHERE <siniestro = :SINIESTRO>;
+-- DELETE FROM ddas_arrndtrios    WHERE <siniestro = :SINIESTRO>;
+-- DELETE FROM ampros_snstros     WHERE <siniestro = :SINIESTRO>;
+-- DELETE FROM avsos_snstros      WHERE <siniestro = :SINIESTRO>;
+-- DELETE FROM slctdes_enviar_areas WHERE <solicitud 11673381 y siniestro :SINIESTRO>;
+-- DELETE FROM snstros_nuevos     WHERE <siniestro = :SINIESTRO>;
+-- DELETE FROM direcciones        WHERE <texto 'DIRECCION DE PRUEBA QA EXITO CONTROLADO'>;
+
+-- 4. Padre
+-- DELETE FROM ddas_vgntes_arrndmntos WHERE <siniestro = :SINIESTRO>;
+
+-- 5. Contador NMRCION_SNSTROS: NO decrementar sin acuerdo; dejar huecos es lo normal.
+
+-- 6. YA PENDIENTE HOY (2026-12-02), aunque no se haya hecho ningun alta real:
+--    los ensayos con ROLLBACK dejaron filas de BITACORA en CO532_AUD_DIST. Las escribe
+--    CO532_PK_INTEGRACION_SAI en transaccion autonoma (PRAGMA AUTONOMOUS_TRANSACTION + COMMIT),
+--    disparado por el trigger CO532_TR_SINCRONIZA_SINIESTRO en el UPDATE del aviso. Son mensajes
+--    "No se encuentra informacion de alistamiento ni de ubicacion" (PASO 99, FUNCION 'DATOS ALISTAMIENTO')
+--    del siniestro 2026101487, que NO existe: el consecutivo se deshizo y el proximo siniestro real
+--    del ramo 12 recibira ese numero y heredaria estas filas.
+--    ATENCION: a las 15:25:35 otro usuario de DEV creo un siniestro REAL con ese numero (2026101487,
+--    solicitud 11907653) y su distribucion escribio 22 filas legitimas en CO532_AUD_DIST. NO se borran.
+--    Las nuestras son exactamente 19: COD_AUD 223538966 a 223538984, FUNCION 'DATOS ALISTAMIENTO',
+--    PASO 99, HIST_DISTR_COD_HIS_DIS -1, FECHA entre 14:16 y 15:24:04 del 2026-12-02.
+--    La tabla es de ADMSISA, no tiene triggers ni FK hijas (verificado 2026-12-02).
+--
+-- Paso 1: debe devolver 19.
+-- SELECT COUNT(*)
+--   FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101487
+--    AND COD_AUD BETWEEN 223538966 AND 223538984
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA < TO_DATE('2026-12-02 15:25:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "19 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101487
+--    AND COD_AUD BETWEEN 223538966 AND 223538984
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA < TO_DATE('2026-12-02 15:25:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 3: deben quedar 22 filas del siniestro (las de la distribucion real).
+-- SELECT COUNT(*) FROM CO532_AUD_DIST WHERE SINIESTRO_COD_SIN = 2026101487;
+-- COMMIT;
+--    Cada ensayo nuevo que llegue al UPDATE del aviso agrega 1 fila (el informe del ensayo la cuenta).
+--    CO532_AUD_INTEGR_SINIESTRO_SAI (la otra bitacora autonoma) no tiene filas de estos ensayos.
+
+-- Verificar conteos contra base_11673381.json y recién entonces:
+-- COMMIT;
+
+-- 7. LOTE DE 10 ENSAYOS DEL 2026-12-03 (LOTE_ALTAS/INFORME_LOTE_20261203T095414.md). Todos con ROLLBACK.
+--    Dejaron 10 filas autonomas en CO532_AUD_DIST: COD_AUD 223539069 a 223539078, SINIESTRO_COD_SIN 2026101490
+--    (numero que no existe: el consecutivo se deshizo; el ultimo asignado real era 2026101489, de otro usuario),
+--    FUNCION 'DATOS ALISTAMIENTO', PASO 99, HIST_DISTR_COD_HIS_DIS -1, FECHA entre 09:54:31 y 09:59:35.
+--    Si otro usuario toma el 2026101490 antes de la limpieza, NO borres por siniestro: usa el rango de COD_AUD y la FECHA.
+--    La ejecuta la persona o el DBA, nunca la fabrica. Vuelve a contar justo antes de borrar.
+-- Paso 1: debe devolver 10.
+-- SELECT COUNT(*)
+--   FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101490
+--    AND COD_AUD BETWEEN 223539069 AND 223539078
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-03 09:50:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-03 10:05:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "10 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101490
+--    AND COD_AUD BETWEEN 223539069 AND 223539078
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-03 09:50:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-03 10:05:00', 'YYYY-MM-DD HH24:MI:SS');
+-- COMMIT;
+
+-- 8. LOTE DE RAMAS DEL 2026-12-03 (LOTE_RAMAS/PLAN_LOTE_RAMAS.md, INFORME_LOTE_20261203T142031.md). Todo con ROLLBACK.
+--    Solo 1 caso llego al UPDATE del aviso (solicitud 11178721) y dejo 1 fila autonoma en CO532_AUD_DIST:
+--    COD_AUD 223539216, SINIESTRO_COD_SIN 2026101495 (numero que no existe: el consecutivo se deshizo; el ultimo real es 2026101494),
+--    FUNCION 'DATOS ALISTAMIENTO', PASO 99, HIST_DISTR_COD_HIS_DIS -1, FECHA 14:21:47 del 2026-12-03.
+--    El proximo siniestro real del ramo 12 recibira el 2026101495 y heredaria esta fila: limpiar ANTES de la proxima alta.
+--    Los otros 8 casos rechazaron antes de escribir y no dejaron filas. La ejecuta la persona o el DBA, nunca la fabrica.
+-- Paso 1: debe devolver 1.
+-- SELECT COUNT(*)
+--   FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101495 AND COD_AUD = 223539216
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-03 14:15:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-03 14:30:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "1 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101495 AND COD_AUD = 223539216
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-03 14:15:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-03 14:30:00', 'YYYY-MM-DD HH24:MI:SS');
+-- COMMIT;
+
+-- 9. REENSAYOS TRAS DA-34 (15:07) Y DA-35 (15:19) DEL 2026-12-03 (LOTE_ALTAS/INFORME_LOTE_20261203T150721.md y _151945.md). Todo con ROLLBACK.
+--    Dejaron 4 filas autonomas en CO532_AUD_DIST: COD_AUD 223539240 (15:07:31), 223539241 (15:08:01), 223539242 (15:19:54) y
+--    223539243 (15:20:26), SINIESTRO_COD_SIN 2026101496 (no existe: el consecutivo se deshizo; el ultimo real es 2026101495, de otro
+--    usuario), FUNCION 'DATOS ALISTAMIENTO', PASO 99, HIST_DISTR_COD_HIS_DIS -1. El proximo siniestro real del ramo 12 recibira el
+--    2026101496: limpiar ANTES de la proxima alta. La ejecuta la persona o el DBA, nunca la fabrica.
+--    Si otro usuario ya tomo el 2026101496, NO borres por siniestro solamente: el rango de COD_AUD y la fecha acotan las nuestras.
+-- Paso 1: debe devolver 4.
+-- SELECT COUNT(*)
+--   FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101496 AND COD_AUD BETWEEN 223539240 AND 223539243
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-03 15:07:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-03 15:21:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "4 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101496 AND COD_AUD BETWEEN 223539240 AND 223539243
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-03 15:07:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-03 15:21:00', 'YYYY-MM-DD HH24:MI:SS');
+-- COMMIT;

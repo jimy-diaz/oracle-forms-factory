@@ -1,0 +1,222 @@
+{
+ "DELETE DDAS_VGNTES_ARRNDMNTOS": {
+  "procedimientos": [
+   "PRC_ELIMINAR_DEUDA_HUERFANA"
+  ],
+  "reglas": [
+   "RN-013"
+  ]
+ },
+ "INSERT DDAS_VGNTES_ARRNDMNTOS": {
+  "procedimientos": [
+   "PRC_INSERTAR_DEUDA"
+  ],
+  "reglas": [
+   "RN-NEW-37"
+  ]
+ },
+ "INSERT AVSOS_SNSTROS": {
+  "procedimientos": [
+   "PRC_INSERTAR_AVISO"
+  ],
+  "reglas": [
+   "RN-NEW-46",
+   "RN-NEW-51"
+  ]
+ },
+ "INSERT AMPROS_SNSTROS": {
+  "procedimientos": [
+   "PRC_INSERTAR_AMPARO"
+  ],
+  "reglas": [
+   "RN-NEW-59"
+  ]
+ },
+ "INSERT VLRES_SNSTROS": {
+  "procedimientos": [
+   "PRC_INSERTAR_CONCEPTO_VALOR",
+   "PRC_UPSERT_RE01_DESDE_DESFASE",
+   "PRC_UPSERT_RECUPERACION_CONCEPTOS",
+   "PRC_UPSERT_RECUPERACION_MENSUAL"
+  ],
+  "reglas": [
+   "RN-078-B",
+   "RN-079-B",
+   "RN-173-A",
+   "RN-173-B",
+   "RN-202",
+   "RN-NEW-93"
+  ]
+ },
+ "UPDATE VLRES_SNSTROS": {
+  "procedimientos": [
+   "PRC_ACTUALIZAR_CONCEPTO_VALOR",
+   "PRC_UPSERT_RE01_DESDE_DESFASE",
+   "PRC_UPSERT_RECUPERACION_CONCEPTOS",
+   "PRC_UPSERT_RECUPERACION_MENSUAL"
+  ],
+  "reglas": [
+   "RN-078-B",
+   "RN-079-B",
+   "RN-173-A",
+   "RN-173-B",
+   "RN-202",
+   "RN-NEW-94"
+  ]
+ },
+ "UPDATE AVSOS_SNSTROS": {
+  "procedimientos": [
+   "PRC_ACTUALIZAR_AVISO"
+  ],
+  "reglas": [
+   "RN-NEW-52"
+  ]
+ },
+ "UPDATE DDAS_VGNTES_ARRNDMNTOS": {
+  "procedimientos": [
+   "PRC_ACTUALIZAR_DESFASE_DEUDA",
+   "PRC_ACTUALIZAR_DEUDA_MORA"
+  ],
+  "reglas": [
+   "RN-268",
+   "RN-NEW-38",
+   "RN-NEW-87"
+  ]
+ },
+ "INSERT AMNTOS_SNSTROS": {
+  "procedimientos": [
+   "PRC_INSERTAR_AJUSTE_CANON_CUOTA",
+   "PRC_INSERTAR_AUMENTOS_CONCEPTO"
+  ],
+  "reglas": [
+   "RN-148",
+   "RN-149",
+   "RN-174-A",
+   "RN-175"
+  ]
+ },
+ "UPDATE AMNTOS_SNSTROS": {
+  "procedimientos": [
+   "PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO",
+   "PRC_ACTUALIZAR_RECUPERACION_RM",
+   "PRC_UPSERT_RECUPERACION_MENSUAL"
+  ],
+  "reglas": [
+   "RN-173-A",
+   "RN-173-B",
+   "RN-176-A",
+   "RN-176-B",
+   "RN-177"
+  ]
+ },
+ "DELETE AMNTOS_SNSTROS": {
+  "procedimientos": [
+   "PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO"
+  ],
+  "reglas": [
+   "RN-176-A",
+   "RN-176-B"
+  ]
+ },
+ "INSERT SNSTROS_NUEVOS": {
+  "procedimientos": [
+   "PRC_REGISTRAR_SINIESTRO_NUEVO"
+  ],
+  "reglas": [
+   "RN-179",
+   "RN-180"
+  ]
+ },
+ "UPDATE SNSTROS_NUEVOS": {
+  "procedimientos": [
+   "PRC_REGISTRAR_SINIESTRO_NUEVO"
+  ],
+  "reglas": [
+   "RN-179",
+   "RN-180"
+  ]
+ },
+ "UPDATE AMPROS_SNSTROS": {
+  "procedimientos": [
+   "PRC_ACTUALIZAR_AMPARO"
+  ],
+  "reglas": [
+   "RN-NEW-60"
+  ]
+ },
+ "INSERT VLRES_DDAS": {
+  "procedimientos": [
+   "PRC_INSERTAR_VALORES_DEUDA_FALTANTES",
+   "PRC_RECONSTRUIR_DEUDA_VALORES",
+   "PRC_REFLEJAR_RECUPERACION_EN_DEUDA"
+  ],
+  "reglas": [
+   "RN-080",
+   "RN-178",
+   "RN-NEW-96",
+   "RN-NEW-99"
+  ]
+ },
+ "UPDATE VLRES_DDAS": {
+  "procedimientos": [
+   "PRC_AJUSTAR_DEUDA_CANON_CUOTA",
+   "PRC_RECONSTRUIR_DEUDA_VALORES",
+   "PRC_REFLEJAR_RECUPERACION_EN_DEUDA"
+  ],
+  "reglas": [
+   "RN-080",
+   "RN-154",
+   "RN-NEW-96",
+   "RN-NEW-99"
+  ]
+ },
+ "INSERT DIRECCIONES": {
+  "procedimientos": [
+   "PRC_INSERTAR_DIRECCION_RIESGO"
+  ],
+  "reglas": [
+   "RN-237-A",
+   "RN-237-B",
+   "RN-238-A",
+   "RN-238-B"
+  ]
+ },
+ "INSERT DDAS_ARRNDTRIOS": {
+  "procedimientos": [
+   "PRC_ASOCIAR_ARRENDATARIOS_DEUDA"
+  ],
+  "reglas": [
+   "RN-239-B",
+   "RN-NEW-50",
+   "RN-NEW-55"
+  ]
+ },
+ "INSERT SLCTDES_ENVIAR_AREAS": {
+  "procedimientos": [
+   "PRC_SOLICITAR_ARCHIVO_SOLICITUD"
+  ],
+  "reglas": [
+   "RN-240-A",
+   "RN-240-B",
+   "RN-240-C"
+  ]
+ },
+ "DELETE VLRES_DDAS": {
+  "procedimientos": [
+   "PRC_RECONSTRUIR_DEUDA_VALORES"
+  ],
+  "reglas": [
+   "RN-NEW-96",
+   "RN-NEW-99"
+  ]
+ },
+ "UPDATE ADMSISA.CARPETA_UBICACION@PSAI_PSAIJ.WORLD": {
+  "procedimientos": [
+   "PRC_COPIAR_RESPONSABLE_COBRO"
+  ],
+  "reglas": [
+   "RN-155-A",
+   "RN-155-B"
+  ]
+ }
+}

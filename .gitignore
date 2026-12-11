@@ -11,3 +11,6 @@ runs/**/output/respaldo_manual_*/
 .obsidian/
 validacion_*/
 respaldos/
+
+# claves y mapa de tokens de la guia QA compartible
+runs/**/guia_qa/privado/

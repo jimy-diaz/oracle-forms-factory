@@ -12,12 +12,12 @@
   },
   "PACKAGE BODY": {
    "estado": "VALID",
-   "ddl": "2026-11-25 11:41:50"
+   "ddl": "2026-11-25 11:54:58"
   }
  },
  "respaldo": [
-  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261125T165457Z\\PKG_LQDCN_SNSTROS.pks",
-  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261125T165457Z\\PKG_LQDCN_SNSTROS.pkb"
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261202T194642Z\\PKG_LQDCN_SNSTROS.pks",
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261202T194642Z\\PKG_LQDCN_SNSTROS.pkb"
  ],
  "ejecutado_especificacion": "PKG_LQDCN_SNSTROS.pks",
  "ejecutado_cuerpo": "PKG_LQDCN_SNSTROS.pkb",
@@ -25,13 +25,13 @@
  "estado_final": {
   "PACKAGE": {
    "estado": "VALID",
-   "ddl": "2026-11-25 11:37:03"
+   "ddl": "2026-12-02 14:46:42"
   },
   "PACKAGE BODY": {
    "estado": "VALID",
-   "ddl": "2026-11-25 11:54:58"
+   "ddl": "2026-12-02 14:46:42"
   }
  },
  "compila": true,
- "fecha": "2026-11-25T16:54:58+00:00"
+ "fecha": "2026-12-02T19:46:43+00:00"
 }

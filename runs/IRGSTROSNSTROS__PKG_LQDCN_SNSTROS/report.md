@@ -18,7 +18,7 @@ Procedimientos en el diseño: 82. Hallazgos: 1.
 | Estilo y seguridad | 0 | OK |
 | Llamadas a paquetes hermanos | 0 | OK |
 | Existencia en base de datos | 0 | OK |
-| Compilación en Oracle | - | VALID (2026-11-25, host 10.1.2.76) |
+| Compilación en Oracle | - | VALID (2026-12-02, host 10.1.2.76) |
 
 ## Advertencias (no bloquean)
 
@@ -33,4 +33,10 @@ Procedimientos en el diseño: 82. Hallazgos: 1.
 ## Transacción
 
 - PRC_FINALIZAR_TRANSACCION: hace COMMIT fuera de las secciones 6 y 7
+
+## Ediciones manuales (no bloquean)
+
+- PKG_LQDCN_SNSTROS.pks tiene correcciones hechas a mano
+- PKG_LQDCN_SNSTROS.pkb tiene correcciones hechas a mano: 3 líneas agregadas y 3 quitadas respecto de lo generado
+- Esas correcciones no están en el diseño ni en las partes de output/parts: `generate` las perdería. El diff está en C:\Proyectos\Bolivar-SAI-apis\PoC_Factory\runs\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\output\correcciones_manuales.diff. Llévalas al diseño o a decisiones_aprobador.md, o confirma con --sobrescribir-manual (se respalda antes)
 

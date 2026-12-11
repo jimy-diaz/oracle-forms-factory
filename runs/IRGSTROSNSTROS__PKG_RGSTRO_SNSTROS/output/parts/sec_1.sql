@@ -27,7 +27,7 @@
     VLOR_AVSDO_PREVIO      NUMBER,
     VLOR_CNSTTDO_PREVIO    NUMBER,
     PRDOS_PREVIO           NUMBER,
-    VLOR_BSE               NUMBER,
+    VLOR_BSE               VARCHAR2(4),
     VLOR_DEUDA             NUMBER        := 0,
     VLOR_PGDO_AFIANZADO    NUMBER        := 0,
     EXISTE                 VARCHAR2(1)   := 'N',

@@ -1,0 +1,8 @@
+[
+ {"rama": "Diagnóstico D-14: amparo 01 explícito", "solicitud": 11209572, "sucursal": 513, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "RE01|2|1000000|0||", "p_cdgo_ampro": "01"}, "esperado": 0, "nota": "¿El NULL viene del amparo?"},
+ {"rama": "Diagnóstico D-14: amparo 01 y causa explícita", "solicitud": 5853004, "sucursal": 814, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "RE01|2|1000000|0||", "p_cdgo_ampro": "01", "p_cdgo_causa": "01"}, "esperado": 0, "nota": "¿El NULL viene de la causa?"},
+ {"rama": "Diagnóstico D-14: concepto 03 digitado, sin amparo", "solicitud": 5063598, "sucursal": 6811, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "03|1|1000000|1000000||"}, "esperado": null, "nota": "Un concepto distinto de 01 y RE: ¿también falla?"}
+]

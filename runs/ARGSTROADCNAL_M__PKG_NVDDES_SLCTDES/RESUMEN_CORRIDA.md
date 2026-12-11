@@ -2,7 +2,7 @@
 
 **Forma:** `ARGSTROADCNAL_M`  
 **Corrida:** `ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES`  
-**Generado por la fábrica de reglas:** 2026-12-01
+**Generado por la fábrica de reglas:** 2026-12-03
 
 - **Gate 1:** vigente (aprobador-poc, 2026-11-13)
 - **Gate 2:** vigente (aprobador-poc, 2026-11-13)

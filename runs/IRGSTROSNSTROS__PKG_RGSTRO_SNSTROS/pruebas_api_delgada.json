@@ -1,0 +1,520 @@
+{
+ "vigilancia_antes": {
+  "AVSOS_SNSTROS": 0,
+  "AMPROS_SNSTROS": 0,
+  "DDAS_VGNTES_ARRNDMNTOS": 0,
+  "VLRES_SNSTROS": 0
+ },
+ "vigilancia_despues": {
+  "AVSOS_SNSTROS": 0,
+  "AMPROS_SNSTROS": 0,
+  "DDAS_VGNTES_ARRNDMNTOS": 0,
+  "VLRES_SNSTROS": 0
+ },
+ "casos": [
+  {
+   "caso": "TC-OP-PRC_CONSULTAR_SOLICITUD",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-HALLAZGO-D11",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-015-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1004,
+   "codigo_esperado": 1004,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-012-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1102,
+   "codigo_esperado": 1102,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-025-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1102,
+   "codigo_esperado": 1102,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-021-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1010,
+   "codigo_esperado": 1010,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-022-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1012,
+   "codigo_esperado": 1012,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-023-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1013,
+   "codigo_esperado": 1013,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-026-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1103,
+   "codigo_esperado": 1103,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-014-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1003,
+   "codigo_esperado": 1003,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-NEW-15-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 2001,
+   "codigo_esperado": 2001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-ENT-CONSULTA-01",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-ENT-REGISTRO-01",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-ENT-REGISTRO-02",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-262-A-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1032,
+   "codigo_esperado": 1032,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-REG-RN-025",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1102,
+   "codigo_esperado": 1102,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-046-1",
+   "operacion": "PRC_ANULAR_SINIESTRO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-232-1",
+   "operacion": "PRC_ANULAR_SINIESTRO",
+   "codigo_obtenido": 1201,
+   "codigo_esperado": 1201,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-044-1",
+   "operacion": "PRC_ANULAR_SINIESTRO",
+   "codigo_obtenido": 1106,
+   "codigo_esperado": 1106,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-181-1",
+   "operacion": "PRC_BORRAR_CONCEPTO",
+   "codigo_obtenido": 1108,
+   "codigo_esperado": 1108,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-074-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-NEW-18-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-068-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-NEW-04-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-NEW-23-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-NEW-02-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-HALLAZGO-D3",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "codigo_obtenido": 0,
+   "codigo_esperado": 0,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-ENT-BORRAR-01",
+   "operacion": "PRC_BORRAR_CONCEPTO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-NEW-104-1",
+   "operacion": "PRC_BORRAR_CONCEPTO",
+   "codigo_obtenido": 1036,
+   "codigo_esperado": 1036,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-182-1",
+   "operacion": "PRC_BORRAR_CONCEPTO",
+   "codigo_obtenido": 1109,
+   "codigo_esperado": 1109,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-043-1",
+   "operacion": "PRC_ANULAR_SINIESTRO",
+   "codigo_obtenido": 1105,
+   "codigo_esperado": 1105,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-045-1",
+   "operacion": "PRC_ANULAR_SINIESTRO",
+   "codigo_obtenido": 1107,
+   "codigo_esperado": 1107,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-ENT-ANULAR-01",
+   "operacion": "PRC_ANULAR_SINIESTRO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": null
+  },
+  {
+   "caso": "TC-RN-263-A-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1019,
+   "codigo_esperado": 1019,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-069-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1021,
+   "codigo_esperado": 1021,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-232-2",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1201,
+   "codigo_esperado": 1201,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-121-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1022,
+   "codigo_esperado": 1022,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-NEW-103-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1030,
+   "codigo_esperado": 1030,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-089-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1027,
+   "codigo_esperado": 1027,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-091-B-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1028,
+   "codigo_esperado": 1028,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-ENT-REGISTRO-03",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-ENT-REGISTRO-04",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-ENT-REGISTRO-05",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-ENT-REGISTRO-06",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-HALLAZGO-D4",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1022,
+   "codigo_esperado": 1022,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-HALLAZGO-D5",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1022,
+   "codigo_esperado": 1022,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-NEW-103-1-C01",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1030,
+   "codigo_esperado": 1030,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-088-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1027,
+   "codigo_esperado": 1027,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-091-B-1-C01",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1028,
+   "codigo_esperado": 1028,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "TC-RN-236-1",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "codigo_obtenido": 1033,
+   "codigo_esperado": 1033,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "CAPA-FECHA",
+   "operacion": "PRC_CONSULTAR_SOLICITUD_API",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "CAPA-USUARIO-LARGO",
+   "operacion": "PRC_CONSULTAR_SOLICITUD_API",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "CAPA-CONFIRMAR",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "CAPA-CONCEPTO-NUMERO",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "CAPA-CONCEPTO-CODIGO-LARGO",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  },
+  {
+   "caso": "CAPA-CONCEPTO-FECHA",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "codigo_obtenido": 1001,
+   "codigo_esperado": 1001,
+   "resultado": "OK",
+   "fallas": [],
+   "listas_truncadas": "N"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 **Forma:** `ORGSNVDDES`  
 **Corrida:** `ORGSNVDDES__PKG_NVDDES_AMPRS`  
-**Generado por la fábrica de reglas:** 2026-12-01
+**Generado por la fábrica de reglas:** 2026-12-03
 
 - **Gate 1:** vigente (jidiaz, 2026-11-18)
 - **Gate 2:** vigente (jidiaz, 2026-11-19)

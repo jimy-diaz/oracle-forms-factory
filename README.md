@@ -130,6 +130,19 @@ Todos los artefactos quedan en `runs/<FORMA>__<PAQUETE>/`. Desde el 2026-12-01 s
 
 `preguntas` y `tablero` no usan agentes. `--fase tablero` se puede ejecutar sin `--forma`, `--alcance` ni `--paquete` (`python orchestrator.py --fase tablero`): usa todas las corridas de `runs/`, funciona aunque `runs/` no exista o esté vacía, y una corrida que no se pueda leer (JSON dañado) se lista en el Resumen como "Corridas que no se pudieron leer" sin impedir el resto. El tablero es un HTML sin dependencias: se abre con doble clic. Tiene barra lateral de navegación (se pliega con el botón del encabezado), un bloque de bienvenida en el Resumen con las cifras globales e iconos SVG incrustados. Reúne las decisiones abiertas del diseño, los `-- PENDIENTE` del código y las reglas implícitas de triggers, con responsable (negocio, arquitectura, dba u otros) y prioridad sugeridos por palabras clave. Los cambios se guardan en el navegador; la pestaña Exportar descarga `preguntas_respuestas.json`, que se copia a la carpeta de la corrida y se reaplica en la siguiente ejecución. En el detalle de una corrida, cada tarjeta de indicadores abre en la vista previa el documento que lo respalda, ya en la sección correspondiente (o la pestaña Objetos de BD filtrada). Las medidas se calculan de los artefactos, y la estimación usa minutos por tipo de pregunta que son un supuesto editable.
 
+### Guía QA de una corrida (`tools/generar_guia_qa.py`)
+
+No usa agentes ni toca la base. `python -X utf8 tools/generar_guia_qa.py --corrida IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS` lee `design.json`, `rules.json`, `reglas_titulos.json`, `casos_prueba.json`, `escenario_pruebas.json`, `pruebas_ejecutadas.json` y los dos `PRUEBAS_SQL_*.sql`, y escribe en `runs/<corrida>/guia_qa/`:
+
+- `GUIA_QA.html` (autónomo, se abre con doble clic) y `GUIA_QA.json` (los mismos datos).
+- `appsscript/` con `Code.gs`, `Index.html`, `Datos.html` y `appsscript.json`. Para publicarla: crea un proyecto en script.google.com, copia los 4 archivos, y en *Implementar → Nueva implementación → Aplicación web* deja el acceso en el dominio de Bolívar. Antes confirma con seguridad de la información que puedes subir números de solicitud y siniestro de DEV a Google.
+
+Para agregar a mano un lote de casos (por ejemplo rechazos del registro con la barrera `ZZ`): `python -X utf8 tools/agregar_casos_escenario.py runs/<corrida>/lotes/<lote>.json --aplicar` (valida, guarda copia; `--reemplazar` y `--quitar` para cambiar o retirar casos). Para diagnosticar un caso en FALLA con la traza del paquete: `python -X utf8 tools/trazar_caso.py <ID_CASO>`. En la guía, un caso solo cuenta como "Con datos reales" si dio lo esperado; los demás salen como "Ejecutado con falla".
+
+Para convertir plantillas en casos con datos reales de la consulta: `python -X utf8 tools/barrer_consulta.py` (barre DEV en solo lectura y escribe `barrido_consulta.jsonl`), `python -X utf8 tools/armar_escenario_consulta.py --aplicar` (agrega los casos con dato a `escenario_pruebas.json`, con copia previa) y luego la fase `ejecutar_pruebas`. Un caso pasa a "Con datos y ejecutada" solo si se ejecutó y dio lo esperado.
+
+Cada caso trae un bloque PL/SQL con `P_CONFIRMAR => FALSE` y `ROLLBACK`. Los 50 casos ejecutados llevan datos reales; los demás son plantillas con `COMPLETAR`. Los procedimientos privados se prueban a través de la operación pública que los alcanza y se observan en la traza `[TRZ]`. Regenera la guía cada vez que cambien el diseño, las reglas o las pruebas ejecutadas.
+
 ### Compartir las reglas en Google Sheets (`hojas`)
 
 La fase `hojas` no usa agentes ni invalida gates. Lee `rules.json` y los títulos de `reglas_titulos.json` y arma dos pestañas: **Resumen** (solo las reglas que aplican: RN, título, funcionalidades, tipo, modo, confianza, origen y tablas) y **Completo** (todas, con descripción, condición, regla API, motivo de descarte, vigencia, fuente y si está en el catálogo). Las celdas que empiezan con `=`, `+`, `-` o `@` se escapan con una comilla simple para que ninguna se interprete como fórmula.
@@ -264,6 +277,27 @@ factory/
                             Utilidades de markdown para los documentos generados
   plsql_scan.py             Escaneo de PL/SQL usado por los controles de verify
 agents/                      Prompts de cada agente y convenciones de paquete
+tools/                       Utilidades fuera de las fases. Las de corregir y probar un paquete compilado:
+  cache_generate_estado.py   Estado de la caché de design/generate; --registrar anota pasos ya corregidos a mano
+  aplicar_reemplazos.py      Aplica una corrección aprobada (DA-xx) como reemplazos exactos en partes, .pkb/.pks y
+                             design.json; no escribe nada si un texto no aparece exactamente una vez
+  probar_api_delgada.py      Casos del paquete delgado del adapter (ROLLBACK por caso, solo desarrollo)
+  generar_postman_api.py     Colección Postman del paquete delgado (y las de éxito controlado; --lote-commit genera
+                             una alta parametrizada por solicitud del lote con COMMIT; --lote-commit-json <archivo>
+                             hace lo mismo desde un JSON con parámetros propios por alta)
+  validar_coleccion_lote.js  Valida una colección sin llamar a la base: JSON, sintaxis de scripts y tipos NUMBER
+                             (node tools/validar_coleccion_lote.js <ruta absoluta>)
+  simulador_adapter.py       Simulador local del adapter para validar la colección con newman
+  trazar_exito_controlado.py Caso de éxito controlado: base, ensayo con ROLLBACK y sesión observadora, verificar con
+                             Flashback y trazabilidad.sql; informa aparte las bitácoras autónomas (CO532_AUD_DIST)
+  probar_altas_lote.py       Ensayo de altas en lote con ROLLBACK: parámetros y código esperado por caso, CRUD por
+                             tabla, segunda sesión, CLIENT_INFO y log JSONL (EXITO_CONTROLADO/LOTE_ALTAS/)
+  trazabilidad_reglas_alta.py Reglas, códigos de rechazo y DML del paquete por paso del alta (TRAZABILIDAD_REGLAS_ALTA.md)
+  cobertura_reglas_alta.py   Reglas aplicables, alcanzadas por el alta y con caso OK (COBERTURA_REGLAS_ALTA.json)
+  comparar_fuente_bd.py      Antes de --reemplazar: el cuerpo en la base coincide con el respaldo y qué líneas cambia
+                             el archivo nuevo
+  ejecutar_consultas_sql.py  Ejecuta un .sql de solo lectura (solo SELECT o WITH) contra DEV y guarda el resultado
+                             en Markdown, con datos personales enmascarados
 tests/                       Pruebas unitarias (unittest) y medición sobre el repositorio de la base
 .kiro/agents/                Definición de los agentes de Kiro CLI
 docs/                        Guía del aprobador, diseño de fases nuevas, documentación de referencia

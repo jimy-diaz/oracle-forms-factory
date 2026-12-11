@@ -4,7 +4,7 @@
 **Alcance:** F13, F14  
 **Reglas:** 74 (67 aplican, 7 descartadas)  
 **Catálogo:** aprobado por jidiaz el 2026-11-18 (vigente)  
-**Generado por la fábrica de reglas:** 2026-11-25
+**Generado por la fábrica de reglas:** 2026-12-02
 
 > Resumen de las reglas extraídas del código y la documentación de la forma, con un título corto por regla (la primera frase de su descripción; se puede reemplazar en `reglas_titulos.json`). Cada RN enlaza a su ficha en [DETALLE_REGLAS.md](DETALLE_REGLAS.md), con la descripción completa, la condición, el origen en la forma y lo que la conecta con el diseño, las preguntas abiertas y las decisiones del aprobador.
 
@@ -203,3 +203,4 @@
 - DA-22: columnas que antes eran `-- PENDIENTE`
 - DA-23: cerrar D-02 (`SNA_NMRO_ITEM` es el número de solicitud)
 - DA-24: cerrar D-08 (borrado por concepto de deuda)
+- DA-25: largo del concepto de valor en la entrada (D-10)

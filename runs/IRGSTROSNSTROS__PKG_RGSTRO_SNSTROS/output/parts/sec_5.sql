@@ -1430,10 +1430,18 @@
     ELSIF P_CTX.CONCEPTOS(V_IDX).CNCPTO_VLOR NOT IN (C_CONCEPTO_CANON, C_CONCEPTO_CUOTA) THEN
       RETURN;
     END IF;
+    -- Como el POST-INSERT de VSN de la forma: solo se liquida un periodo con fecha desde y valor positivo.
+    -- Un canon o cuota digitados sin periodos se registran sin liquidacion (DA-35, D-15).
+    IF NOT ((P_CTX.CONCEPTOS(V_IDX).FCHA_DSDE1 IS NOT NULL AND NVL(P_CTX.CONCEPTOS(V_IDX).VLOR1, 0) > 0)
+            OR (P_CTX.CONCEPTOS(V_IDX).FCHA_DSDE2 IS NOT NULL AND NVL(P_CTX.CONCEPTOS(V_IDX).VLOR2, 0) > 0)) THEN
+      PRC_LOG('LIQ_ALTA', 'sin periodos: no se liquida ' || P_CTX.CONCEPTOS(V_IDX).CNCPTO_VLOR);
+      RETURN;
+    END IF;
     PRC_ARMAR_ENTRADA_LIQUIDACION(P_ENTRADA, P_CTX, P_RES);
     IF P_RES.CODIGO <> C_OK THEN
       RETURN;
     END IF;
+    V_ENT_LQ := G_ENTRADA_LIQUIDACION; -- entrada armada (DA-30, D-9)
     PKG_LQDCN_SNSTROS.PRC_GENERAR_LIQUIDACION(P_ENTRADA => V_ENT_LQ, P_CONFIRMAR => FALSE,
                                               P_RESULTADO => V_RES_LQ);
     IF V_RES_LQ.CODIGO <> C_OK THEN
@@ -1476,6 +1484,7 @@
     IF P_RES.CODIGO <> C_OK THEN
       RETURN;
     END IF;
+    V_ENT_LQ := G_ENTRADA_LIQUIDACION; -- entrada armada (DA-30, D-9)
     V_ENT_LQ.P_VLOR_AVSDO_PREVIO := V_CON.VLOR_AVSDO_PREVIO;
     IF P_CTX.AVISO_AUMENTO = 'S' OR P_CTX.SNA_DSCRPCION_ESTDO = C_DSCRPCION_AUMENTO THEN
       PKG_LQDCN_SNSTROS.PRC_CAMBIAR_LIQUIDACION(P_ENTRADA => V_ENT_LQ, P_CONFIRMAR => FALSE,
@@ -1517,6 +1526,7 @@
     IF P_RES.CODIGO <> C_OK THEN
       RETURN;
     END IF;
+    V_ENT_LQ := G_ENTRADA_LIQUIDACION; -- entrada armada (DA-30, D-9)
     PKG_LQDCN_SNSTROS.PRC_VALIDAR_CUOTA(P_ENTRADA => V_ENT_LQ, P_CONFIRMAR => FALSE,
                                         P_RESULTADO => V_RES_LQ);
     IF V_RES_LQ.CODIGO <> C_OK THEN
@@ -1548,6 +1558,7 @@
     IF P_RES.CODIGO <> C_OK THEN
       RETURN;
     END IF;
+    V_ENT_LQ := G_ENTRADA_LIQUIDACION; -- entrada armada (DA-30, D-9)
     PKG_LQDCN_SNSTROS.PRC_BORRAR_LIQUIDACION_CONCEPTO(P_ENTRADA => V_ENT_LQ, P_CONFIRMAR => FALSE,
                                                       P_RESULTADO => V_RES_LQ);
     IF V_RES_LQ.CODIGO <> C_OK THEN

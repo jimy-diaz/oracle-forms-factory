@@ -1,0 +1,833 @@
+[
+{
+"id": "TC-RN-018-1",
+"regla": "RN-018",
+"titulo": "Con póliza de desempleo vigente se marca la solicitud como de desempleo y se informa",
+"esp": {
+"codigo": 5004,
+"constante": "C_NTF_POLIZA_DESEMPLEO",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_POLDES_VIGENTE(:DVA_NMRO_SLCTUD) = 'S' THEN :POLIZA_DESEMPLEO := 'SI'; :MARCA_POLIZA := 'D'; MOSTRAR_MENSAJE(...,'I',FALSE)"
+},
+{
+"id": "TC-RN-019-1",
+"regla": "RN-019",
+"titulo": "Con período de carencia en la solicitud se marca la carencia y se informa",
+"esp": {
+"codigo": 5005,
+"constante": "C_NTF_PERIODO_CARENCIA",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_PERI_CARENCIA(:DVA_NMRO_SLCTUD) = 'S' THEN :PRDO_CARENCIA := 'SI'; MOSTRAR_MENSAJE(...,'I',FALSE)"
+},
+{
+"id": "TC-RN-030-1",
+"regla": "RN-030",
+"titulo": "Sin fecha de pago calculada se limpian las fechas del aviso y se aborta",
+"esp": {
+"codigo": 1015,
+"constante": "C_ERR_FECHA_PAGO_NO_ENCONTRADA",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF :SNA_FCHA_PGO IS NULL THEN :DRV_FCHA_AVISO := NULL; :DVA_FCHA_MRA := NULL; :SNA_FCHA_PGO := NULL; :SNA_PRDO := NULL; MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-107-A-1",
+"regla": "RN-107-A",
+"titulo": "No se borra un amparo que tenga valores de siniestro asociados",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'VSN_AMS_FK'"
+},
+{
+"id": "TC-RN-107-B-1",
+"regla": "RN-107-B",
+"titulo": "No se borra un amparo que tenga pagos efectuados asociados",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'VPE_AMS_FK'"
+},
+{
+"id": "TC-RN-107-C-1",
+"regla": "RN-107-C",
+"titulo": "No se borra un amparo que tenga deudas asociadas",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'VLD_AMS_FK'"
+},
+{
+"id": "TC-RN-107-D-1",
+"regla": "RN-107-D",
+"titulo": "No se borra un amparo que tenga valores ajustados asociados",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'VAJ_AMS_FK'"
+},
+{
+"id": "TC-RN-NEW-06-1",
+"regla": "RN-NEW-06",
+"titulo": "La fecha y el periodo de pago del siniestro se recalculan y se aborta si falla o queda vacía",
+"esp": {
+"codigo": 1015,
+"constante": "C_ERR_FECHA_PAGO_NO_ENCONTRADA",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": ":SNA_FCHA_PGO := PKG_SINIESTROS.FUN_FCHA_PAGO(:SNA_NMRO_PLZA,:SNA_CLSE_PLZA,:SNA_RAM_CDGO,PRDO); :SNA_PRDO := PRDO; IF :SNA_FCHA_PGO IS NULL THEN MOSTRAR_MENSAJE(...,'e',true)"
+},
+{
+"id": "TC-RN-NEW-08-1",
+"regla": "RN-NEW-08",
+"titulo": "El tipo de tarifa del amparo se consulta y, si no existe, se asume único con aviso",
+"esp": {
+"codigo": 5009,
+"constante": "C_NTF_TARIFA_NO_EXISTE",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD"
+],
+"tec": "SELECT TAP_TPO_TSA FROM trfa_ampros_prdcto WHERE TAP_CDGO_AMPRO=:AMS_CDGO_AMPRO AND TAP_RAM_CDGO=:AMS_RAM_CDGO AND TAP_SUC_CDGO=:parameter.p_codigo_sucursal AND TAP_CIA_CDGO=:parameter.p_codigo_compañia; IF NOTFOUND THEN :AMS.TAP_TPO_TSA := 'U'"
+},
+{
+"id": "TC-RN-NEW-17-1",
+"regla": "RN-NEW-17",
+"titulo": "Sin póliza hallada, se obtiene de la solicitud con clase y ramo de configuración",
+"esp": {
+"codigo": 1007,
+"constante": "C_ERR_ARRENDATARIO_NO_EXISTE",
+"categoria": "NO_ENCONTRADO",
+"http": 404
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "SELECT ARR_NMRO_IDNTFCCION, ARR_TPO_IDNTFCCION, PK_TERCEROS.F_NOMBRES(...), SES_NMRO_PLZA, CNF_CLASE_POLIZA, CNF_RAMO INTO ... FROM ARRNDTRIOS, SLCTDES_ESTDIOS WHERE ARR_NMRO_SLCTUD = :DVA_NMRO_SLCTUD AND ARR_NMRO_SLCTUD = SES_NMRO"
+},
+{
+"id": "TC-RN-NEW-22-1",
+"regla": "RN-NEW-22",
+"titulo": "La fecha de pago y el período se calculan según la póliza; si falla, se aborta",
+"esp": {
+"codigo": 1015,
+"constante": "C_ERR_FECHA_PAGO_NO_ENCONTRADA",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": ":SNA_FCHA_PGO := PKG_SINIESTROS.FUN_FCHA_PAGO(:SNA_NMRO_PLZA,:SNA_CLSE_PLZA,:SNA_RAM_CDGO,PRDO); :SNA_PRDO := PRDO; EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE(...,'e',true)"
+},
+{
+"id": "TC-RN-NEW-25-1",
+"regla": "RN-NEW-25",
+"titulo": "Sin póliza en el siniestro, se toma de la solicitud y se avisa si no existe",
+"esp": {
+"codigo": 5019,
+"constante": "C_NTF_SOLICITUD_SIN_ESTUDIO",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF :SNA_NMRO_PLZA IS NULL THEN SELECT SES_NMRO_PLZA, SES_CLSE_PLZA, SES_RAM_CDGO INTO :SNA_NMRO_PLZA, :SNA_CLSE_PLZA, :SNA_RAM_CDGO FROM SLCTDES_ESTDIOS WHERE SES_NMRO = :DVA_NMRO_SLCTUD; WHEN NO_DATA_FOUND"
+},
+{
+"id": "TC-RN-NEW-29-1",
+"regla": "RN-NEW-29",
+"titulo": "Un error al consultar si la póliza es provisoria bloquea el aviso",
+"esp": {
+"codigo": 2002,
+"constante": "C_ERR_DEP_POLIZA_PROVISORIA",
+"categoria": "DEPENDENCIA",
+"http": 503
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE('Error consultando si la póliza es Provisoria','E',TRUE)"
+},
+{
+"id": "TC-RN-NEW-53-1",
+"regla": "RN-NEW-53",
+"titulo": "Al entrar a la dirección se carga la dirección de estudio de la solicitud",
+"esp": {
+"codigo": 5011,
+"constante": "C_NTF_DIRECCION_ESTUDIO_NO_ENCONTRADA",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD"
+],
+"tec": "SELECT DI_DIRECCION INTO :DRC.DIRECCION FROM DIRECCIONES WHERE DI_SOLICITUD = :DVA_NMRO_SLCTUD AND DI_TPO_DRCCION = 'E'; WHEN NO_DATA_FOUND"
+},
+{
+"id": "TC-RN-NEW-82-1",
+"regla": "RN-NEW-82",
+"titulo": "En pólizas individuales la vigencia se consulta en SIMON a la fecha de mora",
+"esp": {
+"codigo": 1004,
+"constante": "C_ERR_POLIZA_OTRA_SUCURSAL",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF :TIPO_POLIZA = 'I' THEN V_PLZA_SMON := SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR(IP_NUM_POL1 => :SNA.SNA_POLIZA_SIMON, IP_FECSINI => :DVA.DVA_FCHA_MRA); SELECT FECHA_INICIO_VIGENCIA, FECHA_FINAL_VIGENCIA INTO :DVA.VIGENCIA_INICIAL, :DVA.FCHA_HSTA"
+},
+{
+"id": "TC-RN-011-1",
+"regla": "RN-011",
+"titulo": "Al salir del campo solicitud, esta debe ser válida o se informa y se aborta",
+"esp": {
+"codigo": 1002,
+"constante": "C_ERR_SOLICITUD_INVALIDA",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF NOT FU_VALIDA_SOLICITUD THEN MOSTRAR_MENSAJE('La Solicitud Es Invalida ','E',TRUE)"
+},
+{
+"id": "TC-RN-016-1",
+"regla": "RN-016",
+"titulo": "Una póliza individual con vigencia vencida a la fecha de mora no admite siniestros",
+"esp": {
+"codigo": 1005,
+"constante": "C_ERR_POLIZA_INDIVIDUAL_NO_VIGENTE",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF :TIPO_POLIZA = 'I' THEN IF ESTADO NOT IN ('V','P') THEN null; ELSIF V_POL_FCHA_HSTA_ACTUAL <= :DVA.DVA_FCHA_MRA THEN MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-017-1",
+"regla": "RN-017",
+"titulo": "Una póliza individual con primas sin pagar según el paquete de operación se bloquea",
+"esp": {
+"codigo": 1006,
+"constante": "C_ERR_POLIZA_INDIVIDUAL_SIN_PAGO",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF :SNA_POLIZA_SIMON IS NOT NULL THEN V_PAGO := PKG_OPERACION.FUN_VALIDA_PAGO_PLZA(:SNA_POLIZA_SIMON); IF V_PAGO = 'N' THEN MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-024-1",
+"regla": "RN-024",
+"titulo": "La fecha de mora no puede ser anterior a la fecha de ingreso al seguro",
+"esp": {
+"codigo": 1014,
+"constante": "C_ERR_MORA_ANTERIOR_INGRESO",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "FECHA_INGRESO := TRUNC(FUN_FCHA_INGRSO(:DVA.DVA_NMRO_SLCTUD,:SNA.SNA_NMRO_PLZA,:DVA_CLSE_PLZA,:PARAMETER.P_CODIGO_RAMO,'01')); IF TRUNC(:DVA_FCHA_MRA) < FECHA_INGRESO THEN MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-027-A-1",
+"regla": "RN-027-A",
+"titulo": "El rango de mora no puede estar ya pagado por un siniestro anterior",
+"esp": {
+"codigo": 1104,
+"constante": "C_ERR_RANGO_YA_PAGADO",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "ESTA := PR_VALIDA_PAGO_ANTERIOR(:DVA.DVA_NMRO_SLCTUD,:DVA_FCHA_MRA); IF ESTA = 'S' THEN MOSTRAR_MENSAJE(...,'E',TRUE); CLEAR_FORM(no_commit, full_rollback)"
+},
+{
+"id": "TC-RN-028-A-1",
+"regla": "RN-028-A",
+"titulo": "Una póliza provisoria no admite siniestro",
+"esp": {
+"codigo": 1008,
+"constante": "C_ERR_POLIZA_PROVISORIA",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "V_PROVISORIA := F_POLIZA_PROVISORIA(3,37,486,:SNA_POLIZA_SIMON,V_TERMOK,V_ANUPOL); IF V_PROVISORIA = 'S' THEN MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-028-B-1",
+"regla": "RN-028-B",
+"titulo": "Una póliza anulada no admite siniestro",
+"esp": {
+"codigo": 1009,
+"constante": "C_ERR_POLIZA_ANULADA",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF V_ANUPOL = 'S' THEN MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-029-A-1",
+"regla": "RN-029-A",
+"titulo": "En póliza individual, el mes de cobro no puede ser el de fin de vigencia",
+"esp": {
+"codigo": 1011,
+"constante": "C_ERR_FECHA_VIGENCIA_INDIVIDUAL",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF :TIPO_POLIZA = 'I' AND TO_CHAR(:DVA_FCHA_HSTA,'MMYYYY') = TO_CHAR(:VIGENCIA_FINAL,'MMYYYY') THEN MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-029-B-1",
+"regla": "RN-029-B",
+"titulo": "En póliza individual, el cobro no puede terminar antes del fin de vigencia",
+"esp": {
+"codigo": 1011,
+"constante": "C_ERR_FECHA_VIGENCIA_INDIVIDUAL",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF :TIPO_POLIZA = 'I' AND TO_CHAR(:DVA_FCHA_HSTA,'MMYYYY') != TO_CHAR(:VIGENCIA_FINAL,'MMYYYY') AND TRUNC(:DVA_FCHA_HSTA) < TRUNC(:VIGENCIA_FINAL) THEN MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-067-1",
+"regla": "RN-067",
+"titulo": "No se puede desocupar un inmueble que ya está desocupado",
+"esp": {
+"codigo": 5017,
+"constante": "C_NTF_INMUEBLE_DESOCUPADO",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD"
+],
+"tec": ":DVA_FCHA_DSCPCION IS NOT NULL"
+},
+{
+"id": "TC-RN-073-1",
+"regla": "RN-073",
+"titulo": "Sin arrendatario para la solicitud se informa que no fue estudiada y se aborta la carga",
+"esp": {
+"codigo": 1003,
+"constante": "C_ERR_SOLICITUD_NO_ESTUDIADA",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IBUSCA_ARRENDATARIO(:DVA_NMRO_SLCTUD, ..., P_RESUL); IF NOT P_RESUL THEN MOSTRAR_MENSAJE(...,'E',TRUE)"
+},
+{
+"id": "TC-RN-115-1",
+"regla": "RN-115",
+"titulo": "Una solicitud sin riesgo vigente se informa como retirada y se busca su riesgo de recibos",
+"esp": {
+"codigo": 5001,
+"constante": "C_NTF_SOLICITUD_RETIRADA",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF C_SRSGOS_VGNTES%FOUND THEN ... ELSE mostrar_mensaje('La solicitud se encuentra retirada.','I',FALSE); OPEN C_SRSGOS_RCBOS(:DVA.DVA_FCHA_MRA)"
+},
+{
+"id": "TC-RN-116-A-1",
+"regla": "RN-116-A",
+"titulo": "La fecha de retiro sale de la novedad 02 del amparo 01 y, si falta, se aborta con error",
+"esp": {
+"codigo": 1035,
+"constante": "C_ERR_FECHA_RETIRO_NO_ENCONTRADA",
+"categoria": "NO_ENCONTRADO",
+"http": 404
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "SELECT REN_FCHA_NVDAD INTO FECHA_RETIRO FROM RSGOS_RCBOS_NVDAD WHERE REN_CDGO_AMPRO = '01' AND REN_NMRO_ITEM = :DVA_NMRO_SLCTUD AND REN_NMRO_PLZA = :DVA_NMRO_PLZA AND REN_CLSE_PLZA = :DVA_CLSE_PLZA AND REN_RAM_CDGO = :DVA_RAM_CDGO AND REN_TPO_NVDAD = '02' AND "
+},
+{
+"id": "TC-RN-116-B-1",
+"regla": "RN-116-B",
+"titulo": "Un error inesperado al consultar la fecha de retiro se informa de forma genérica y aborta",
+"esp": {
+"codigo": 1035,
+"constante": "C_ERR_FECHA_RETIRO_NO_ENCONTRADA",
+"categoria": "NO_ENCONTRADO",
+"http": 404
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE('Error al consultar la fecha de retiro del riesgo','e',TRUE)"
+},
+{
+"id": "TC-RN-118-1",
+"regla": "RN-118",
+"titulo": "Una solicitud fuera del seguro debe existir en los estudios de solicitudes o se aborta",
+"esp": {
+"codigo": 1003,
+"constante": "C_ERR_SOLICITUD_NO_ESTUDIADA",
+"categoria": "VALIDACION",
+"http": 400
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "SELECT a.*,b.ARR_NMRO_IDNTFCCION,b.ARR_TPO_IDNTFCCION FROM SLCTDES_ESTDIOS a, ARRNDTRIOS b WHERE SES_NMRO = ARR_NMRO_SLCTUD AND SES_NMRO = :DVA.DVA_NMRO_SLCTUD; IF C_SSLCTDES_ESTDIOS%NOTFOUND THEN"
+},
+{
+"id": "TC-RN-125-1",
+"regla": "RN-125",
+"titulo": "Sin vigente ni recibos en la mora ni en el mes siguiente, se avisa que el seguro no estaba vigente",
+"esp": {
+"codigo": 5013,
+"constante": "C_NTF_SEGURO_NO_VIGENTE_MORA",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "ELSE MOSTRAR_MENSAJE('El seguro no esta Vigente en la Fecha de Mora','I',FALSE)"
+},
+{
+"id": "TC-RN-132-1",
+"regla": "RN-132",
+"titulo": "Siniestro fraccionado con más de 2 períodos se recorta solo si el período contable es posterior",
+"esp": {
+"codigo": 1034,
+"constante": "C_ERR_PERIODOS_FRACCIONADO",
+"categoria": "VALIDACION",
+"http": 422
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "IF TO_NUMBER(SUBSTR(V_PRDO,3,6)||SUBSTR(V_PRDO,1,2)) > TO_NUMBER(TO_CHAR(SYSDATE,'YYYYMM')) THEN ... ELSE MOSTRAR_MENSAJE('Consulte al administrador del sistema # Periodos: '||periodos||' '||:VSN.DRV_FCHA_DSDE1,'E',TRUE)"
+},
+{
+"id": "TC-RN-134-1",
+"regla": "RN-134",
+"titulo": "La fecha de aumento del valor asegurado se toma del amparo 01 y cualquier error aborta",
+"esp": {
+"codigo": 1202,
+"constante": "C_ERR_FECHA_AUMENTO_RIESGO",
+"categoria": "NO_ENCONTRADO",
+"http": 404
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "SELECT RVA_FCHA_DSDE_ACTUAL INTO FCHA_SIGUIENTE FROM RSGOS_VGNTES_AMPRO WHERE RVA_NMRO_PLZA = ... AND RVA_CDGO_AMPRO = '01'; EXCEPTION WHEN OTHERS"
+},
+{
+"id": "TC-RN-250-1",
+"regla": "RN-250",
+"titulo": "Un aviso con un ramo inexistente se rechaza",
+"esp": {
+"codigo": 1113,
+"constante": "C_ERR_RAMO_NO_EXISTE",
+"categoria": "NO_ENCONTRADO",
+"http": 404
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2291 AND constraint_name = 'SNA_RMO_FK'"
+},
+{
+"id": "TC-RN-252-A-1",
+"regla": "RN-252-A",
+"titulo": "No se borra el aviso si tiene siniestros Altra asociados",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'SAL_SNA_FK'"
+},
+{
+"id": "TC-RN-252-B-1",
+"regla": "RN-252-B",
+"titulo": "No se borra el aviso si tiene pagos efectuados",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'PES_SNA_FK'"
+},
+{
+"id": "TC-RN-252-C-1",
+"regla": "RN-252-C",
+"titulo": "No se borra el aviso si tiene objeciones",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'OBS_SNA_FK'"
+},
+{
+"id": "TC-RN-252-D-1",
+"regla": "RN-252-D",
+"titulo": "No se borra el aviso si tiene liquidaciones",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'LQS_SNA_FK'"
+},
+{
+"id": "TC-RN-252-E-1",
+"regla": "RN-252-E",
+"titulo": "No se borra el aviso si tiene contratos por devolver",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'CND_SNA_FK'"
+},
+{
+"id": "TC-RN-252-F-1",
+"regla": "RN-252-F",
+"titulo": "No se puede borrar un aviso de siniestro que tiene amparos asociados",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'AMS_SNA_FK'"
+},
+{
+"id": "TC-RN-252-G-1",
+"regla": "RN-252-G",
+"titulo": "No se puede borrar un aviso de siniestro que tiene ajustes asociados",
+"esp": {
+"codigo": 1112,
+"constante": "C_ERR_BORRADO_CON_HIJOS",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "server_err = 2292 AND err_code = 40510 AND constraint_name = 'AJS_SNA_FK'"
+},
+{
+"id": "TC-RN-254-A-1",
+"regla": "RN-254-A",
+"titulo": "No se admite un aviso duplicado para el mismo siniestro y ramo",
+"esp": {
+"codigo": 1111,
+"constante": "C_ERR_REGISTRO_DUPLICADO",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "P_SERVER_ERR = 1 AND constraint_name = 'SNA_PK'"
+},
+{
+"id": "TC-RN-254-B-1",
+"regla": "RN-254-B",
+"titulo": "No se admite un amparo duplicado dentro del aviso",
+"esp": {
+"codigo": 1111,
+"constante": "C_ERR_REGISTRO_DUPLICADO",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "P_SERVER_ERR = 1 AND constraint_name = 'AMS_PK'"
+},
+{
+"id": "TC-RN-254-C-1",
+"regla": "RN-254-C",
+"titulo": "Un concepto de valor duplicado en el siniestro marca error en la operación",
+"esp": {
+"codigo": 1111,
+"constante": "C_ERR_REGISTRO_DUPLICADO",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "P_SERVER_ERR = 1 AND constraint_name = 'VSN_PK' -> :V_ERROR := 'S'"
+},
+{
+"id": "TC-RN-256-A-1",
+"regla": "RN-256-A",
+"titulo": "Una llave duplicada no prevista o una validación de datos muestra el texto del servidor",
+"esp": {
+"codigo": 1111,
+"constante": "C_ERR_REGISTRO_DUPLICADO",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "P_SERVER_ERR = 1 AND constraint_name NOT IN ('DVA_PK','SNA_PK','AMS_PK','VSN_PK') OR P_SERVER_ERR = 2290"
+},
+{
+"id": "TC-RN-256-B-1",
+"regla": "RN-256-B",
+"titulo": "Los errores definidos por el usuario se muestran con el texto del servidor",
+"esp": {
+"codigo": 1114,
+"constante": "C_ERR_ERROR_BD_USUARIO",
+"categoria": "CONFLICTO",
+"http": 409
+},
+"ops": [
+"PRC_ANULAR_SINIESTRO",
+"PRC_BORRAR_CONCEPTO",
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "P_SERVER_ERR >= 20000 AND P_SERVER_ERR <= 20999"
+},
+{
+"id": "TC-RN-NEW-19-1",
+"regla": "RN-NEW-19",
+"titulo": "Un error inesperado al validar la solicitud se informa con su detalle y aborta",
+"esp": {
+"codigo": 3005,
+"constante": "C_ERR_PERSISTENCIA_GENERICA",
+"categoria": "INTERNO",
+"http": 500
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "exception when others then mostrar_mensaje('Error en dva_nmro_slctud  '||sqlerrm,'e',true)"
+},
+{
+"id": "TC-RN-NEW-21-1",
+"regla": "RN-NEW-21",
+"titulo": "Si hay un siniestro objetado con pago objetado, se informa la fecha de aviso máxima",
+"esp": {
+"codigo": 5006,
+"constante": "C_NTF_OBJETADO_EXISTENTE",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "SELECT MAX(SNA_FCHA_AVSO) INTO FECHA FROM AVSOS_SNSTROS WHERE SNA_NMRO_ITEM = :DVA_NMRO_SLCTUD AND SNA_ESTDO_SNSTRO = '09' AND SNA_ESTDO_PGO = '03'; IF FECHA IS NOT NULL THEN MOSTRAR_MENSAJE(...,'I',FALSE)"
+},
+{
+"id": "TC-RN-NEW-65-1",
+"regla": "RN-NEW-65",
+"titulo": "Solicitud estudiada fuera del seguro: exige la dirección del inmueble y toma póliza del estudio",
+"esp": {
+"codigo": 5012,
+"constante": "C_NTF_SOLICITUD_NO_EN_SEGURO",
+"categoria": "NOTIFICACION",
+"http": 200
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "ELSE :GLOBAL.DIRECCION := 'S'; MOSTRAR_MENSAJE('La Solicitud No esta en el Seguro, pero fue Estudiada','I',FALSE); :DVA_NMRO_PLZA := SES_NMRO_PLZA; :DVA_CLSE_PLZA := SES_CLSE_PLZA; :DVA.DVA_RAM_CDGO := SES_RAM_CDGO; SHOW_WINDOW('PAGE_2'); SHOW_VIEW('cg$page_5'"
+},
+{
+"id": "TC-RN-NEW-81-1",
+"regla": "RN-NEW-81",
+"titulo": "Un error al consultar el período contable se informa y aborta el cálculo de períodos",
+"esp": {
+"codigo": 1205,
+"constante": "C_ERR_CONSULTA_PERIODO",
+"categoria": "NO_ENCONTRADO",
+"http": 404
+},
+"ops": [
+"PRC_CONSULTAR_SOLICITUD",
+"PRC_REGISTRAR_SINIESTRO"
+],
+"tec": "EXCEPTION WHEN OTHERS THEN PERIODO_ACTUAL := NULL; MOSTRAR_MENSAJE('Error en la consulta del periodo..'||sqlerrm,'E',TRUE)"
+}
+]

@@ -1,6 +1,6 @@
 # Reporte de verificación: PKG_RGSTRO_SNSTROS
 
-Procedimientos en el diseño: 169. Hallazgos: 5.
+Procedimientos en el diseño: 170. Hallazgos: 5.
 
 | Comprobación | Hallazgos | Estado |
 |---|---|---|
@@ -19,7 +19,7 @@ Procedimientos en el diseño: 169. Hallazgos: 5.
 | Llamadas a paquetes hermanos | 0 | OK |
 | Existencia en base de datos | 0 | OK |
 | No verificable | 4 | NO VERIFICADO (ver sección al final) |
-| Compilación en Oracle | - | VALID (2026-12-01, host 10.1.2.76) |
+| Compilación en Oracle | - | VALID (2026-12-03, host 10.1.2.76) |
 
 ## Advertencias (no bloquean)
 
@@ -37,6 +37,7 @@ Procedimientos en el diseño: 169. Hallazgos: 5.
 - PRC_RECORTAR_FRACCIONADO_ANTERIOR: 62 líneas (orientativo: máximo 60)
 - PRC_CARGAR_ARRENDATARIOS_FUENTES: 66 líneas (orientativo: máximo 60)
 - PRC_RECONSTRUIR_DEUDA_VALORES: 78 líneas (orientativo: máximo 60)
+- PRC_ORQ_VALIDAR_CONCEPTOS: 61 líneas (orientativo: máximo 60)
 - PRC_ORQ_REGISTRAR: 68 líneas (orientativo: máximo 60)
 - PRC_ARMAR_SALIDA_CONSULTA: 70 líneas (orientativo: máximo 60)
 - AVISO CARPETA_UBICACION: tabla remota (ADMSISA.CARPETA_UBICACION@PSAI_PSAIJ.WORLD); no se pueden verificar sus columnas

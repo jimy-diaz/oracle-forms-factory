@@ -126,7 +126,7 @@ CREATE OR REPLACE PACKAGE ADMSISA.PKG_LQDCN_SNSTROS AS
     P_RAM_CDGO          VARCHAR2(2),         -- Ramo del siniestro. Todas, obligatorio.
     P_FCHA_MRA          DATE,                -- Fecha de mora (DVA_FCHA_MRA). Todas, obligatorio.
     P_CDGO_AMPRO        VARCHAR2(2),         -- Codigo de amparo. Obligatorio en generar, cambiar, borrar, cambiar seguro y validar edicion. No se usa en validar cuota.
-    P_CNCPTO_VLOR       VARCHAR2(2),         -- Concepto de valor. Obligatorio en generar, cambiar (solo 01 y 02; otro concepto termina OK sin hacer nada), borrar, cambiar seguro y validar edicion. No se usa en validar cuota.
+    P_CNCPTO_VLOR       VARCHAR2(4),         -- Concepto de valor (largo de VLRES_SNSTROS.VSN_CNCPTO_VLOR, DA-25). Obligatorio en generar, cambiar (solo 01 y 02; otro concepto termina OK sin hacer nada), borrar, cambiar seguro y validar edicion. No se usa en validar cuota.
     P_VLOR_AVSDO        NUMBER,              -- Valor avisado mensual digitado (DRV_VLOR_AVSDO). Obligatorio en generar, cambiar, cambiar seguro y validar edicion.
     P_VLOR_AVSDO_PREVIO NUMBER,              -- Valor avisado total previo del concepto (SVE_VSN_VLOR_AVSDO), lo envia registro (DA-19). Obligatorio en cambiar y cambiar seguro.
     P_GENERA            VARCHAR2(1) := 'N',  -- GLOBAL.GENERA: S si es carga automatica. Solo cambiar seguro: con S se omiten el cambio de seguro y los acumulados (RN-NEW-02).

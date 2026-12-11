@@ -2,10 +2,10 @@
 
 **Forma:** `IRGSTROSNSTROS`  
 **Corrida:** `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS`  
-**Generado por la fábrica de reglas:** 2026-12-01
+**Generado por la fábrica de reglas:** 2026-12-03
 
 - **Gate 1:** vigente (jidiaz, 2026-11-18)
-- **Gate 2:** vigente (jidiaz, 2026-12-01)
+- **Gate 2:** vigente (jidiaz, 2026-12-03)
 
 ## Flujo
 
@@ -164,13 +164,13 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 
 | Medida | Valor |
 |---|---|
-| Procedimientos | 169 |
+| Procedimientos | 170 |
 | Operaciones públicas | 4 |
 | Códigos de resultado | 97 |
 | Decisiones abiertas del diseño | 18 |
-| Cuerpo del paquete | 339 KB |
+| Cuerpo del paquete | 345 KB |
 | Hallazgos de verify | 5 |
-| Comentarios PENDIENTE en el código | 15 |
+| Comentarios PENDIENTE en el código | 14 |
 
 ### Operaciones públicas
 
@@ -181,15 +181,15 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 
 ## Preguntas abiertas
 
-32 abiertas de 32 (sin contar las reglas implícitas). Responsable y prioridad son una sugerencia por palabras clave.
+31 abiertas de 31 (sin contar las reglas implícitas). Responsable y prioridad son una sugerencia por palabras clave.
 
 | Responsable | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | negocio | 4 | 10 | 0 | 14 |
-| arquitectura | 3 | 15 | 0 | 18 |
+| arquitectura | 3 | 14 | 0 | 17 |
 | dba | 0 | 0 | 0 | 0 |
 | otros | 0 | 0 | 0 | 0 |
-| Total | 7 | 25 | 0 | 32 |
+| Total | 7 | 24 | 0 | 31 |
 
 ### Prioridad alta
 

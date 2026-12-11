@@ -1,0 +1,229 @@
+{
+ "casos": [
+  {
+   "id": "TC-RN-NEW-14-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12500871,
+    "P_CDGO_SUCURSAL": 814,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12500871 (sucursal 814): el valor esperado sale de un SELECT a las tablas, póliza, clase y ramo del riesgo vigente (RSGOS_VGNTES) y tipo de PLZAS; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "NMRO_PLZA",
+     "igual": 14008
+    },
+    {
+     "campo": "CLSE_PLZA",
+     "igual": "00"
+    },
+    {
+     "campo": "RAM_CDGO",
+     "igual": "12"
+    },
+    {
+     "campo": "TIPO_POLIZA",
+     "igual": "C"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-16-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12486229,
+    "P_CDGO_SUCURSAL": 6612,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12486229 (sucursal 6612): el valor esperado sale de un SELECT a las tablas, persona, clase y ramo del riesgo vigente; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "PRS_TPO_IDNTFCCION",
+     "igual": "CC"
+    },
+    {
+     "campo": "PRS_NMRO_IDNTFCCION",
+     "no_nulo": true
+    },
+    {
+     "campo": "CLSE_PLZA",
+     "igual": "00"
+    },
+    {
+     "campo": "RAM_CDGO",
+     "igual": "12"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-01-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12486229,
+    "P_CDGO_SUCURSAL": 6612,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12486229 (sucursal 6612): el valor esperado sale de un SELECT a las tablas, tipo de documento del arrendatario principal; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "PRS_TPO_IDNTFCCION",
+     "igual": "CC"
+    },
+    {
+     "campo": "PRS_NMRO_IDNTFCCION",
+     "no_nulo": true
+    },
+    {
+     "campo": "PRS_NMBRE",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-051-A-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12500871,
+    "P_CDGO_SUCURSAL": 814,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12500871 (sucursal 814): el valor esperado sale de un SELECT a las tablas, arrendatarios de RSGOS_VGNTES_NITS del riesgo vigente; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "ARRENDATARIOS",
+     "igual": 2
+    },
+    {
+     "campo": "ARRENDATARIOS(1).ORIGEN",
+     "igual": "V"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-051-B-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7309894,
+    "P_CDGO_SUCURSAL": 513,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 7309894 (sucursal 513): el valor esperado sale de un SELECT a las tablas, arrendatarios de RSGOS_RCBOS_NITS sin riesgo vigente; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "ARRENDATARIOS",
+     "igual": 2
+    },
+    {
+     "campo": "ARRENDATARIOS(1).ORIGEN",
+     "igual": "R"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-052-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7309894,
+    "P_CDGO_SUCURSAL": 513,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 7309894 (sucursal 513): el valor esperado sale de un SELECT a las tablas, arrendatarios de la última modificación de RSGOS_RCBOS_NITS; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "ARRENDATARIOS",
+     "igual": 2
+    },
+    {
+     "campo": "ARRENDATARIOS(1).ORIGEN",
+     "igual": "R"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-072-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11821664,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, avisos de la mora con estado de pago 00 o 03; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "AVISOS",
+     "igual": 1
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-13-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11821664,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, suma de SNA_VLOR_AVSDO de los avisos de la mora; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "AVISOS",
+     "igual": 1
+    },
+    {
+     "campo": "SUM_VLOR_AVSDO",
+     "igual": 1600000
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-071-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11821664,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, mora de la deuda vigente más reciente (estado 01); no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "igual": "2026-11-01"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-270-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11821664,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, mora de la deuda vigente que se carga sin mora informada; no de la salida del paquete (barrido del 2026-12-10)",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "igual": "2026-11-01"
+    }
+   ]
+  }
+ ],
+ "pendientes": [
+  {
+   "id": "TC-RN-NEW-28-1",
+   "candidatos_con_oraculo": 0,
+   "discrepancias": 0
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Preguntas abiertas: IRGSTROSNSTROS__PKG_LQDCN_SNSTROS
 
-**Generado por la fábrica de reglas:** 2026-12-01  
+**Generado por la fábrica de reglas:** 2026-12-03  
 **Preguntas abiertas:** 21. Reglas implícitas de triggers por confirmar: 0 (ver el tablero).
 
 > Responsable y prioridad son una sugerencia por palabras clave; se corrigen en el tablero.

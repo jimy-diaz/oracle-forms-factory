@@ -784,7 +784,7 @@ IF :SNA_NMRO_PLZA IS NULL THEN SELECT SES_NMRO_PLZA, SES_CLSE_PLZA, SES_RAM_CDGO
 **Mensaje al usuario:** La solicitud digitada no existe.
 **Origen en la forma:** WHEN-VALIDATE-ITEM (SNA.SNA_FCHA_AVSO) · `fmt:L4578-L4614`
 **Tablas:** `SLCTDES_ESTDIOS`
-**Se implementa en:** `PRC_CARGAR_ESTUDIO_SOLICITUD`
+**Se implementa en:** `PRC_CARGAR_ESTUDIO_SOLICITUD`, `PRC_VERIFICAR_ESTUDIO_CABECERA`
 **Preguntas abiertas:** D-02: RN-021 y otros mensajes que la forma mostraba con E y FALSE (no bloqueaban): RN-021, RN-NE
 
 ### RN-029-A · En póliza individual, el mes de cobro no puede ser el de fin de vigencia
@@ -1390,6 +1390,7 @@ NOT :System.Form_Status = 'QUERY' AND :SNSTRO_DOBLE = 'S'
 **Origen en la forma:** PRE-INSERT (SNA) · `fmt:L3912-L3991`
 **Tablas:** `AVSOS_SNSTROS`
 **Se implementa en:** `PRC_VALIDAR_VALORES_AVISO`
+**Decisiones del aprobador:** DA-29: correcciones de las pruebas por regla del registro (D-3, D-4 y D-5); DA-33: un concepto digitado en el alta llega a los totales del aviso (D-13)
 
 ### RN-038 · Un aviso de siniestro no se borra si tiene amparos asociados
 
@@ -2282,6 +2283,7 @@ SELECT DI_DIRECCION INTO :DRC.DIRECCION FROM DIRECCIONES WHERE DI_SOLICITUD = :D
 **Origen en la forma:** GUARDAR_ARRENDATARIOS · `fmt:L13097-L13527`
 **Tablas:** `DIRECCIONES`
 **Se implementa en:** `PRC_VALIDAR_DIRECCION_INMUEBLE`
+**Decisiones del aprobador:** DA-30: correcciones del caso de éxito controlado (D-7 y D-9)
 
 ### RN-235-A · Se verifica si el arrendatario del riesgo de recibos es cliente restringido
 
@@ -2647,6 +2649,7 @@ IF :AMS.AMS_CDGO_AMPRO IN ('02','03') THEN MOSTRAR_MENSAJE('Este amparo no se en
 **Mensaje al usuario:** Este amparo no se encuentra vigente para generar siniestro
 **Origen en la forma:** CGFK$CHK_AMS_AMS_APR_FK · `fmt:L9360-L9396`
 **Se implementa en:** `PRC_VALIDAR_AMPARO_ENTRADA`
+**Decisiones del aprobador:** DA-34: el alta con conceptos digitados fija y valida el amparo (D-14)
 
 ### RN-263-B · Un amparo distinto de 02 y 03 debe existir vigente en el producto o se limpia y se rechaza
 
@@ -2664,6 +2667,7 @@ SELECT APR_TPO_AMPRO, APR_DSCRPCION, APR_TPO_AMPRO FROM AMPROS_PRDCTO WHERE APR_
 **Origen en la forma:** CGFK$CHK_AMS_AMS_APR_FK · `fmt:L9360-L9396`
 **Tablas:** `AMPROS_PRDCTO`
 **Se implementa en:** `PRC_VALIDAR_AMPARO_ENTRADA`
+**Decisiones del aprobador:** DA-34: el alta con conceptos digitados fija y valida el amparo (D-14)
 
 ### RN-082 · Los amparos adicionales 02 a 05 marcan la sesión con adicionales y cambian el cálculo de fechas
 
@@ -3184,6 +3188,7 @@ SELECT REN_FCHA_NVDAD INTO FECHA_RETIRO FROM RSGOS_RCBOS_NVDAD WHERE REN_CDGO_AM
 **Origen en la forma:** PR_BUSCAR_RSGOS_VGNTES · `fmt:L10314-L10328`
 **Tablas:** `RSGOS_RCBOS_NVDAD`
 **Se implementa en:** `PRC_CARGAR_FECHA_RETIRO`
+**Decisiones del aprobador:** DA-31: carga automática de una solicitud sin riesgo vigente ni de recibos (D-11)
 
 ### RN-116-B · Un error inesperado al consultar la fecha de retiro se informa de forma genérica y aborta
 
@@ -4325,6 +4330,7 @@ DELETE VLRES_SNSTROS WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND VSN_CNCPTO_VLO
 **Origen en la forma:** POST-DELETE (VSN) | PR_BORRA_VALOR · `fmt:L6389-L6390, fmt:L10834-L10859`
 **Tablas:** `VLRES_SNSTROS`, `VLRES_LQDCION`, `LQDCNES_DTLLE`
 **Se implementa en:** `PRC_INVOCAR_BORRADO_LIQUIDACION`
+**Decisiones del aprobador:** DA-32: el borrado de concepto envía el concepto a liquidación (D-12)
 
 ### RN-NEW-93 · Al guardar, el concepto de valor del siniestro se inserta, actualiza o borra en su tabla
 
@@ -4410,6 +4416,7 @@ IF :VSN.VSN_CNCPTO_VLOR IN ('01','02') THEN PR_ENVIA_LIQUIDACION
 **Origen en la forma:** POST-INSERT (VSN) · `fmt:L6592-L6820`
 **Tablas:** `VLRES_LQDCION`, `LQDCNES_DTLLE`, `LQDCNES`
 **Se implementa en:** `PRC_INVOCAR_LIQUIDACION_ALTA`
+**Decisiones del aprobador:** DA-35: un canon o cuota digitados sin periodos se registran sin liquidación (D-15)
 
 ### RN-NEW-91 · Un cambio de valor avisado envía a liquidación según sea aviso de aumento o no
 

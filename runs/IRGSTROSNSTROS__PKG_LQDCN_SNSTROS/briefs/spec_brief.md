@@ -100,6 +100,11 @@ Origen: `PROPUESTA_DECISIONES_REDISENO.md`. DA-L4 (congelar la API pública) no 
 - `FU_BORRA_CONCEPTO_DEUDA(RAM_CDGO, CDGO_AMPRO, NMRO_SNSTRO, NMRO_SLCTUD, CNCPTO_VLOR) RETURN BOOLEAN` existe en la base; registro la evalúa y solo invoca `PRC_BORRAR_LIQUIDACION_CONCEPTO` si devuelve TRUE (propuesta del diseño actual, sin cambio).
 - `FU_BORRA_AMNTOS` y `FU_BORRA_LIQ` no existen en la base: se reimplementan en este paquete (ya cubierto por DA-01).
 
+### DA-25: largo del concepto de valor en la entrada (D-10)
+- Aprobado por `jidiaz` el 2026-12-02 en la conversación del caso de éxito controlado de `PKG_RGSTRO_SNSTROS`.
+- `T_ENTRADA.P_CNCPTO_VLOR` pasa de `VARCHAR2(2)` a `VARCHAR2(4)`, el largo de `VLRES_SNSTROS.VSN_CNCPTO_VLOR` y `VLRES_PRDCTO.VPR_CDGO`. Con 2 caracteres, registro fallaba con `ORA-06502` al enviar conceptos de recuperación (`RE01`, `RE02`) en el alta de solicitudes retiradas (1305 RN-NEW-102 en 11648823, 7309894 y 10427617).
+- Solo cambia la especificación. El cuerpo no declara variables de concepto de 2 caracteres. Los dependientes (`PKG_RGSTRO_SNSTROS`, `PKG_RGSTRO_SNSTROS_API`) quedan inválidos hasta recompilarse.
+
 ## Convenciones del equipo
 
 # Convenciones de paquetes PL/SQL por funcionalidades (estándar del equipo)
@@ -189,7 +194,7 @@ Un procedimiento solo puede llamar a otros de su misma sección o de secciones a
 - P_RAM_CDGO VARCHAR2(2) obligatorio=True default=None: Ramo del siniestro. Todas las operaciones, obligatorio. Se usa junto a solicitud y siniestro para ubicar el aviso.
 - P_FCHA_MRA DATE obligatorio=True default=None: Fecha de mora (DVA_FCHA_MRA). Todas las operaciones, obligatorio.
 - P_CDGO_AMPRO VARCHAR2(2) obligatorio=True default=None: Codigo de amparo. Obligatorio en generar liquidacion, cambiar liquidacion, borrar liquidacion de concepto, cambiar seguro y validar edicion de concepto. No se usa en validar cuota.
-- P_CNCPTO_VLOR VARCHAR2(2) obligatorio=True default=None: Concepto de valor. Obligatorio en generar liquidacion, cambiar liquidacion (solo se liquidan los conceptos 01 y 02, con otro concepto la operacion termina OK sin hacer nada), borrar liquidacion de concepto, cambiar seguro y validar edicion de concepto. No se usa en validar cuota.
+- P_CNCPTO_VLOR VARCHAR2(4) obligatorio=True default=None: Concepto de valor. Obligatorio en generar liquidacion, cambiar liquidacion (solo se liquidan los conceptos 01 y 02, con otro concepto la operacion termina OK sin hacer nada), borrar liquidacion de concepto, cambiar seguro y validar edicion de concepto. No se usa en validar cuota.
 - P_VLOR_AVSDO NUMBER obligatorio=True default=None: Valor avisado mensual digitado (DRV_VLOR_AVSDO). Obligatorio en generar liquidacion, cambiar liquidacion, cambiar seguro y validar edicion de concepto.
 - P_VLOR_AVSDO_PREVIO NUMBER obligatorio=True default=None: Valor avisado total previo del concepto antes del cambio (SVE_VSN_VLOR_AVSDO, mensual por periodos). Lo envia el paquete de registro (DA-19). Obligatorio en cambiar liquidacion y cambiar seguro; no se usa en las demas.
 - P_GENERA VARCHAR2(1) obligatorio=False default='N': GLOBAL.GENERA: S si es carga automatica. Solo cambiar seguro: con S se omiten el cambio de seguro y los acumulados (RN-NEW-02).

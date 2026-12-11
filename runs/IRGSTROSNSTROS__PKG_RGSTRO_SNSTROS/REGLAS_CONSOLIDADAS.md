@@ -4,7 +4,7 @@
 **Alcance:** F2, F3, F4, F5, F6, F8, F9, F10, F11, F12, F15, F16, F17  
 **Reglas:** 417 (307 aplican, 110 descartadas)  
 **Catálogo:** aprobado por jidiaz el 2026-11-18 (vigente)  
-**Generado por la fábrica de reglas:** 2026-12-01
+**Generado por la fábrica de reglas:** 2026-12-03
 
 > Resumen de las reglas extraídas del código y la documentación de la forma, con un título corto por regla (la primera frase de su descripción; se puede reemplazar en `reglas_titulos.json`). Cada RN enlaza a su ficha en [DETALLE_REGLAS.md](DETALLE_REGLAS.md), con la descripción completa, la condición, el origen en la forma y lo que la conecta con el diseño, las preguntas abiertas y las decisiones del aprobador.
 
@@ -830,3 +830,10 @@
 - DA-18: operaciones públicas de este paquete (sección 7)
 - DA-19: decisiones del Gate 2 (revisión del diseño 1)
 - DA-28: correcciones de las pruebas por regla (D-1 y D-2)
+- DA-29: correcciones de las pruebas por regla del registro (D-3, D-4 y D-5)
+- DA-30: correcciones del caso de éxito controlado (D-7 y D-9)
+- DA-31: carga automática de una solicitud sin riesgo vigente ni de recibos (D-11)
+- DA-32: el borrado de concepto envía el concepto a liquidación (D-12)
+- DA-33: un concepto digitado en el alta llega a los totales del aviso (D-13)
+- DA-34: el alta con conceptos digitados fija y valida el amparo (D-14)
+- DA-35: un canon o cuota digitados sin periodos se registran sin liquidación (D-15)

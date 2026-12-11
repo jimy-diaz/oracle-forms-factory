@@ -1,0 +1,14 @@
+{
+ "archivo": "lote_ramas_commit",
+ "nombre": "Lote ramas corregidas con COMMIT (ESCRIBE)",
+ "descripcion": "# Altas con COMMIT de las ramas corregidas el 2026-12-03 (ESCRIBE en DEV)\n\nEvidencia en base de las ramas que llegaron al final en el ensayo con ROLLBACK despues de DA-30 y DA-33 a DA-35. Linea base tomada el 2026-12-03 15:37:32. Plan: `EXITO_CONTROLADO/LOTE_RAMAS/PLAN_COMMIT_RAMAS.md`.",
+ "aviso": "2026-12-03",
+ "mora": "2026-11-23",
+ "altas": [
+  {"solicitud": 969696963, "sucursal": 2501, "perfil": "Nunca asegurada (estudiada, sin vigente ni recibos): canon 01 digitado, 1 periodo de 1.000.000, con direccion; se registra sin liquidacion (DA-33 a DA-35)",
+   "parametros": {"p_conceptos": "01|1|1000000|1000000||"}},
+  {"solicitud": 11209572, "sucursal": 513, "perfil": "Retirada sin estudio: RE01 digitado, 2 periodos de 1.000.000 mensual (DA-33, DA-34)",
+   "parametros": {"p_conceptos": "RE01|2|1000000|0||"}},
+  {"solicitud": 11178721, "sucursal": 2501, "perfil": "Retirada con estudio: carga automatica, 2 arrendatarios sin duplicar (DA-30, D-7)"}
+ ]
+}

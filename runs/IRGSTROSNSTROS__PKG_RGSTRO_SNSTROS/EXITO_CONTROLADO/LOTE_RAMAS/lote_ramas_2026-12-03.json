@@ -1,0 +1,21 @@
+[
+ {"rama": "A. Riesgo vigente, carga automática", "solicitud": 6341511, "sucursal": 2501, "perfil": "colectiva 1836, riesgo vigente, estudiada", "esperado": 1022,
+  "nota": "Hipótesis: RN-NEW-90 rechaza los conceptos 01 y 02 (estado de cuenta S) de una solicitud no retirada. Pendiente D-8 con negocio."},
+ {"rama": "A. Riesgo vigente, carga automática", "solicitud": 7496371, "sucursal": 513, "perfil": "colectiva 13327, riesgo vigente, un solo concepto", "esperado": 1022,
+  "nota": "Hipótesis: igual que la anterior; confirma que DA-29 (D-3) ya no la detiene antes."},
+ {"rama": "B. Retirada con estudio", "solicitud": 11178721, "sucursal": 2501, "perfil": "retirada, estudiada, 2 arrendatarios", "esperado": 0,
+  "nota": "Hipótesis: tras DA-30 (D-7) ya no duplica arrendatarios ni exige dirección. Antes dio 1111 por DAR_PK."},
+ {"rama": "C. Nunca asegurada, conceptos digitados y dirección", "solicitud": 969696963, "sucursal": 2501, "perfil": "estudiada, sin vigente ni recibos",
+  "parametros": {"p_conceptos": "01|1|1000000|1000000||"}, "esperado": 0,
+  "nota": "Hipótesis: con conceptos digitados y dirección (RN-236) la rama BUSCA_ESTUDIO llega al final (DA-31)."},
+ {"rama": "D. Retirada sin estudio, concepto digitado válido", "solicitud": 11209572, "sucursal": 513, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "RE01|2|1000000|0||"}, "esperado": 0, "nota": "Hipótesis: un RE01 digitado equivale a la carga automática."},
+ {"rama": "D. Concepto inexistente", "solicitud": 5853004, "sucursal": 814, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "ZZ|1|1000000|1000000||"}, "esperado": 1022, "nota": "RN-121: el concepto ZZ no existe en VLRES_PRDCTO."},
+ {"rama": "D. Periodos en cero", "solicitud": 5063598, "sucursal": 6811, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "RE01|0|1000000|0||"}, "esperado": 1030, "nota": "RN-NEW-103: cero periodos."},
+ {"rama": "D. Valores en cero", "solicitud": 4706164, "sucursal": 7610, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "RE01|1|0|0||"}, "esperado": 1031, "nota": "Un siniestro no se acepta con avisado y constituido en cero."},
+ {"rama": "D. Aviso anterior a la mora", "solicitud": 11647355, "sucursal": 2501, "perfil": "retirada sin estudio",
+  "parametros": {"p_fcha_aviso": "2026-11-01"}, "esperado": null, "nota": "Sin hipótesis: descubrir qué regla de fechas responde."}
+]

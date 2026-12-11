@@ -8,6 +8,8 @@ triggers: pruebas por regla, ejecutar_pruebas, escenario_pruebas, casos de prueb
 
 Prueba las reglas de un paquete de la fábrica por su API pública, con datos reales de desarrollo, desde la fase `ejecutar_pruebas` (`factory/test_scenario.py`). Sirve mientras utPLSQL no esté instalado. La suite `output/pruebas/*_TEST.*` queda para cuando el DBA lo instale en un esquema propio. **No instales utPLSQL en `ADMSISA`.**
 
+> **Para completar muchos casos a la vez** (convertir plantillas en casos con datos) usa la skill `factory-barrido-casos`; para mostrarlos a QA, `factory-guia-qa`.
+
 ## Salvaguardas (no se negocian)
 
 - Solo el host de desarrollo `10.1.2.76`. Nunca STAGE ni producción.
@@ -53,6 +55,12 @@ Prueba las reglas de un paquete de la fábrica por su API pública, con datos re
 | FALLA solo en una comprobación | La operación decide bien pero devuelve mal | Lee qué asigna la salida (`P_CONSULTA := V_CTX.CONSULTA`) y si alguien copia el campo del contexto a la salida |
 | ERROR ORA-06550 al agregar `comprobar` en registro | Nombre de variable que choca con una salida (`P_SALIDA` genera `l_salida`) | Revisa el bloque con `build_block` desde Python antes de ejecutar |
 
+## Herramientas para el día a día (2026-12-11)
+
+- `tools/trazar_caso.py <ID>`: ejecuta un caso del escenario con DBMS_OUTPUT y muestra las ramas `[TRZ]`, rechazos y advertencias, con ROLLBACK. Úsala antes de concluir sobre cualquier FALLA (`--filtro NOMBRE_RUTINA` para acotar).
+- `tools/agregar_casos_escenario.py <lote.json>`: agrega o retira casos del escenario con copia previa y controles (barrera ZZ en el registro, sin esperado 0 en operaciones que escriben, `datos` obligatorio).
+- Un caso que pasó ayer puede fallar hoy porque su dato envejece (fecha relativa que cruza una fecha fija de la base, como el ingreso al seguro). Antes de buscar un defecto, revisa si el dato sigue cumpliendo la condición; si la condición depende de una fecha fija, usa una fecha fija en el caso.
+
 ## Lecciones de la primera corrida (PKG_RGSTRO_SNSTROS, 2026-12-01)
 
 - Fueron 20 casos: 17 OK y 3 FALLA, y las 3 eran defectos reales. Corregidos y recompilados, quedaron 20 de 20 OK y 28 de 28 comprobaciones OK. La vigilancia dio 0 filas en todas las corridas.
@@ -68,7 +76,7 @@ Prueba las reglas de un paquete de la fábrica por su API pública, con datos re
   8. Recompila, repite las pruebas y ejecuta `verify`.
 - `PRC_ORQ_CONSULTAR_CABECERA` vuelve a llamar a `PRC_INICIALIZAR_CONTEXTO` y borra la mora que guardó `PRC_VALIDAR_ENTRADA_*`. Después `PRC_CALCULAR_RANGO_COBRO` propone la mora a partir del aviso. Por eso RN-022, RN-023 y RN-026 nunca evalúan la mora del usuario.
 - La consulta devuelve 0 pero solo llena arrendatarios, sumas y advertencias. Póliza, fechas, períodos, avisos y conceptos vuelven vacíos. Revisar solo el código no lo detecta.
-- En las pólizas individuales, `FUN_VALIDA_PAGO_PLZA` falla en dev (2001). RN-029-B queda detrás y no se puede probar por la API.
+- En las pólizas individuales cuya póliza SIMON no está en `POLIZAS_SIMON`, `FUN_VALIDA_PAGO_PLZA` falla en dev (2001) y RN-017 y RN-029 quedan detrás. **Corrección del 2026-12-10:** con las 843 pólizas individuales que sí están en `POLIZAS_SIMON`, RN-017 (1006), RN-028-B (1009) y RN-029-B (1011) se prueban por la API (ver `factory-barrido-casos`).
 - Un rechazo del registro con los valores en cero (RN-032) corta antes que las fechas. Agregar valores para llegar a RN-022 habría dejado que el registro escribiera, por culpa del defecto de la mora.
 
 ## Al terminar, informa
@@ -80,3 +88,117 @@ Prueba las reglas de un paquete de la fábrica por su API pública, con datos re
 - Qué queda pendiente de decisión.
 
 No hagas commit ni push.
+
+## Lecciones de la segunda sesión (PKG_RGSTRO_SNSTROS, consulta, 2026-12-02)
+
+**Comandos en PowerShell**
+- Entrecomilla el alcance: `--alcance "F2,F3,F4"`. Sin comillas la coma arma un arreglo y la corrida se queda esperando entrada.
+- No uses `<<EOF` ni `< $null`: el analizador de comandos los rechaza. Para unir casos al escenario escribe los casos en un JSON aparte y mézclalos con `python -c`, o edita el JSON con `str_replace`.
+- Haz copia de `escenario_pruebas.json` antes de modificarlo (`escenario_pruebas.json.bak_<fecha>`).
+
+**Buscar datos**
+- `oracle-sai::query` acepta funciones de paquete dentro del `SELECT` (por ejemplo `PKG_X.FUN_Y(sol)`) y filtros `EXISTS`/`NOT EXISTS` sobre varias tablas. Una sola consulta con subconsultas `COUNT(*)` por escenario da el mapa de solicitudes (`seg`, `docs`, `dir_e`, `rv`).
+- Pide pocas columnas y `ROWNUM <= n`: cada fila ocupa mucho en la respuesta.
+- Las solicitudes muy antiguas (riesgo vigente desde los años 90) llegan a rechazos de cálculo de conceptos (1022). Para el camino feliz y las notificaciones elige solicitudes con riesgo vigente reciente (`RVI_FCHA_HSTA_ACTUAL` de los dos últimos años).
+- Una solicitud tiene tantos casos como notificaciones: 6971194 da 5002 y 5003 a la vez, 6470728 solo 5003, 7496371 solo 5002.
+- Los permisos de usuario salen de `ROLES_USRIOS`, `PRMSOS_X_SUBMDLOS` y `SBMDLOS` (`FUN_PERMISO_USUARIO` devuelve `N`, `1` o `2`). No pongas el código de una persona real en el escenario sin avisar a la persona: pide un usuario de prueba.
+
+**Notificaciones: la regla de aceptación es laxa**
+- Para un caso que espera 5xxx, el ejecutor da OK si el código está entre las advertencias, aunque la operación termine con otro rechazo (1022, 1035...). Así un caso de 5002 quedó OK con la operación fallando.
+- Añade siempre `comprobar` con un campo que solo se llena si la operación llegó al final (por ejemplo `CONCEPTOS` con `minimo`) y revisa que el código obtenido sea 0.
+- Si el código obtenido no es 0 y los datos son correctos, es un defecto: crea un caso `TC-HALLAZGO-nn` con `esperado` 0 y déjalo en FALLA como evidencia.
+
+**Estructura de defectos que se repite**
+- Un contexto (`T_CONTEXTO`) con un índice o bandera que vale 0 o `NULL` por defecto y que solo asigna la captura manual. La carga automática la deja sin asignar. Revisa `IDX_*` y las banderas antes de llamar rutinas "de un solo elemento".
+
+**Reglas que no se pueden probar en dev (comprobado)**
+- `PKG_SINIESTRO_DESEMPLEO.FUN_TIENE_POLDES_VIGENTE` es un esqueleto (la consulta del estado está comentada): siempre `N`, así que 5004 es inalcanzable.
+- `FUN_TIENE_PERI_CARENCIA` solo da `S` si hay filas en `PD_DETALLE_POLIZAS` y `PD_COTIZACIONES`; en dev están vacías.
+- Antes de armar un caso de notificación, lee la función que la dispara con `oracle-sai::get_source`: puede ser un esqueleto o depender de tablas vacías.
+
+**Sandbox propio: descartado**
+- Las reglas del proyecto (`compilacion-solo-objetos-nuevos`) prohíben a la fábrica crear tablas o insertar datos. El plan es dev con ROLLBACK y datos elegidos con SELECT. Un sandbox lo crea y lo aprueba el DBA y exige enmascarar datos personales.
+- Un sandbox "mínimo" no existe: la corrida de registro toca 134 tablas, 71 triggers, 31 rutinas ajenas y 5 tablas remotas.
+
+## Lecciones del borrado de concepto (PKG_RGSTRO_SNSTROS, 2026-12-02)
+
+- **Orden de validaciones de `PRC_BORRAR_CONCEPTO`:** entrada (1001) → siniestro existe (1201) → objetado o concepto en recibo (1108, 1109) → último concepto (1036) → escrituras. Solo los cuatro primeros rechazos cortan antes de escribir. El caso 1036 puede llegar a escribir si el concepto informado no es el único que tiene el siniestro: el conteo de restantes excluye solo la pareja amparo + concepto informada. Usa el amparo y el concepto exactos de la única fila de `VLRES_SNSTROS`.
+- **Datos:** un siniestro con una sola fila en `VLRES_SNSTROS`, estado de pago distinto de 03 y sin recibo (`ESTADO_CTA_RCBOS` unida a `PRDCTO_RCDO` y `VLRES_PRDCTO` da 0) sirve para 1036. Uno con recibo en estado `I`, `M` o `T` para el concepto sirve para 1109. La solicitud del escenario es `SNA_NMRO_ITEM`, la mora es `SNA_FCHA_SNSTRO`.
+- **Antes del primer caso que escribe**, revisa las transacciones con consultas de solo lectura:
+  - Triggers de las tablas que toca la operación: `all_triggers` unida a `all_source` con `LIKE '%AUTONOMOUS%'` (en `AVSOS_SNSTROS`, `AMPROS_SNSTROS`, `VLRES_SNSTROS`, `DDAS_VGNTES_ARRNDMNTOS`, `LQDCNES`, `LQDCNES_DTLLE` y `VLRES_LQDCION` dio 0). Un trigger no puede hacer `COMMIT` si no es autónomo.
+  - Rutinas externas que llama el borrado: `FU_BORRA_CONCEPTO_DEUDA` es solo un `DELETE` de `VLRES_DDAS`.
+  - La herramienta `oracle-sai::query` rechaza consultas que contienen la palabra `COMMIT` ("Operación prohibida detectada"). No la esquives con concatenaciones: busca `AUTONOMOUS` o lee la fuente con `get_source`.
+- **Camino feliz de una operación que escribe:** no se puede ejecutar con esta fase (solo corre casos que esperan rechazo). Queda sin cubrir y se dice así en el informe.
+- **Python:** usa `python -X utf8` al imprimir texto con tildes o símbolos; sin eso la consola de Windows falla con `UnicodeEncodeError`.
+- **`oracle-sai::query`:** los alias de columna `SIN`, `COUNT`... pueden chocar; usa alias con otro nombre (`sin_`). Una columna no agrupada junto a un agregado da ORA-00937: separa en subconsultas escalares.
+
+## Lecciones de la anulación (PKG_RGSTRO_SNSTROS, 2026-12-02)
+
+- **Orden de validaciones de `PRC_ANULAR_SINIESTRO`:** entrada (1001: sin solicitud, mora o siniestro; sin usuario o ramo) → siniestro existe (1201) → abonos del inquilino (1105) → pagos a la inmobiliaria (1106) → estado 02 (1107) → escrituras. Los cinco rechazos cortan antes de escribir.
+- **Datos:** 1105 sale de sumar `EST_VLOR_AFNZDO` en `ESTADO_CTA_RCBOS` (recibos no anulados, unidos a `VLRES_PRDCTO` con `VPR_ESTDO_CNTA` en `S` o `R`). 1106 sale de `V_ABRESTDCUENTASTT` (`EST_CRTRIO_CNSLTA = 'S'`, `EST_ESTADO LIKE 'PAGADO%'`, suma de `EST_VLOR_CIA`). 1107 pide estado de siniestro 02 con ambas sumas en 0.
+- **Doble protección:** para 1105 y 1106 escoge un siniestro que además tenga estado 02. Si la regla probada fallara, la 1107 corta antes de escribir. Para 1107 no hay segunda barrera: aun así solo hace UPDATE y se deshace con el ROLLBACK.
+- **Códigos de estado:** el estado de siniestro 02 no es raro, es el de 11.691 avisos que ya pagan. Elegir "cualquier siniestro" para probar otra cosa puede toparse con 1107. Antes de elegir datos, mira la distribución real: `SELECT sna_estdo_snstro, sna_estdo_pgo, COUNT(*) ... GROUP BY ...`.
+- **Reglas que no se pueden probar:** 1301 (un `UPDATE` que no encuentra la fila, lo detecta `SQL%NOTFOUND`) y 3001 y 3002 (error al consultar los pagos) exigen que falle la base. No se simulan.
+
+## Lecciones del registro (PKG_RGSTRO_SNSTROS, 2026-12-02)
+
+- **Riesgo propio del registro:** Corrección del 2026-12-02: `PKG_CNTROL_RESERVA.PRC_INGRESO_RESERVA` no hace COMMIT (se leyo su codigo el 2026-12-02): inserta en `MVNTOS_RSRVA` y `DTLLE_MVNTOS_RSRVA`, contabiliza con `INTERFAZ_CONTABLE` y solo hace ROLLBACK de todo lo pendiente cuando falla; `PKG_OPERACION.PRC_NOVEDADES` solo tiene ROLLBACK y el registro no la invoca. Lo que no se pudo descartar es que otra rutina o trigger no analizado confirme, ni que el adapter confirme al terminar la llamada. Si un caso de rechazo del alta pasara todas las validaciones, dejaría datos reales en dev (confirmados o no). Cada caso del registro necesita una **segunda barrera**.
+- **Segunda barrera:** agrega a `P_CONCEPTOS` un concepto `ZZ` inexistente. `PRC_VALIDAR_CONCEPTO_PRODUCTO` lo rechaza con 1022 antes de cualquier escritura. Úsalo cuando la regla probada se valida antes que los conceptos, y como segundo concepto de la lista cuando la regla probada es del primero. Si la regla probada fallara, el caso devuelve 1022 en lugar del código esperado y queda en FALLA sin escribir. Primero verifica la barrera con un caso propio (`TC-RN-121-1`).
+- **Modos del registro:** alta `A` (sin `P_NMRO_SNSTRO`), modificación `M` (siniestro y amparo básico) y adicional `D` (amparo 02 a 05 con siniestro, fecha de aviso y conceptos obligatorios). Para probar reglas de conceptos sin que el alta lo impida, usa la modificación `M` con un siniestro existente: toma la fecha de aviso y la mora guardadas en `AVSOS_SNSTROS` y `DDAS_VGNTES_ARRNDMNTOS`, de modo que no hay cambio de mora.
+- **Validaciones de entrada de bajo riesgo:** un caso de entrada (`regla` = `ENTRADA`, `tipo` = `caracterizacion`) rechaza antes de tocar la base: días negativos, amparo adicional sin siniestro, amparo adicional sin conceptos, concepto con valor negativo.
+- **Cuándo un resultado inesperado es un defecto y no un dato mal elegido:**
+  - El mismo código en casos con datos distintos, con valores válidos: orden de validaciones (D-4: 1031 siempre en el alta, porque la regla corre antes de calcular los totales).
+  - `9999` con traza `ORA-06502`: tamaño o tipo de una variable. Compara la columna (`all_tab_columns`) con la declaración del registro. Caso real: `VLOR_BSE NUMBER` contra una columna `VARCHAR2(4)` que guarda `RM01` (D-5).
+- **Datos que no son obvios:** `VLRES_PRDCTO.VPR_VLOR_BSE` guarda el código del concepto de recuperación mensual (`RM01`, `RM02`...), no un número. Los conceptos permitidos por amparo salen de `VLRES_AMPRO_PRDCTO`. `AMPROS_PRDCTO` marca 02 y 03 como retirados (R) y 04 a 13 como vigentes (V).
+- **Caso de hallazgo:** crea un caso `TC-HALLAZGO-Dn` con el resultado correcto en `esperado` y déjalo en FALLA como evidencia; el defecto va a `PROPUESTA_*` con causa, línea, corrección y regresión.
+- **PowerShell:** el comando largo con `python -c` y `cd ..\..` a veces se queda colgado en el orquestador. Si pasa, ejecuta el orquestador en una llamada aparte.
+
+## Aplicar una corrección aprobada (DA-29, 2026-12-02): receta probada
+
+Orden que funcionó, sin llamar al agente y sin perder el paquete compilado:
+
+1. **Respaldo local** en `runs/<corrida>/respaldos_bd/<fecha>_antes_<DA>/`: `design.json`, `gate2.approved.json`, `.cache.json`, `decisiones_aprobador.md`, `escenario_pruebas.json`, `output/parts`, `.pkb`, `.pks` y `generado.json`.
+2. **Una sola secuencia de edición** con `tools/aplicar_reemplazos.py <reemplazos.json> [--base <corrida>] [--revisar]`. Aplica el mismo reemplazo exacto a `output/parts/sec_N.sql`, al `.pkb`/`.pks` y a `design.json`. Si un texto viejo no aparece exactamente una vez no escribe nada, y adapta `\n` a CRLF. Guarda el JSON de reemplazos en el respaldo, y si son bloques largos arma el JSON con un script que lea el texto actual (ejemplo en `respaldos_bd/20261202_antes_DA-30/armar_reemplazos_DA-30.py`). En `design.json` edita la lista `llama_a` y la descripción de las rutinas que cambian (un procedimiento privado no va en la sección 7). Un procedimiento nuevo es una línea más en `procedimientos`, con la sección donde vive.
+3. **Decisión** `DA-xx` al final de `decisiones_aprobador.md` (la persona la aprobó en la conversación). Cambia el hash de todos los briefs.
+4. **Caché:** `python tools/cache_generate_estado.py ... --registrar design spec sec_1 ... sec_7` (todos los pasos). Después debe informar `reutiliza` en todos.
+5. **Gate 2:** `--fase aprobar-diseno --aprobador <usuario>`.
+6. **Reensamblar:** `--fase generate --sobrescribir-manual`. No llama al agente. El hash SHA-256 del `.pkb` debe quedar igual al de antes (si no, las partes y el `.pkb` no coinciden).
+7. **Compilar:** primero `--fase compilar` (verifica, no escribe) y comprueba que las fechas DDL coinciden con `objetos_creados_bd.json`; luego `--fase compilar --confirmar-compilar <HOST> --reemplazar`. La fase respalda lo que hay en la base.
+8. **Probar y verificar:** `ejecutar_pruebas`, `--fase verify` (mismos hallazgos que la línea base) y `python tests/baseline.py snapshot --run <corrida>` si el diseño cambió a propósito.
+9. **Documentar:** propuesta con el estado, `ESTADO.md`, `CHANGELOG.md`, `docs_check update` y `check`.
+
+**Corrección que toca a dos corridas (DA-25 + DA-30, 2026-12-02)**
+
+- Si cambia la **especificación** de un paquete del que otro depende (`PKG_LQDCN_SNSTROS.T_ENTRADA`), aplica la receta en las dos corridas, cada una con su DA, su caché y su Gate 2. Compila primero la dependencia y después quien la usa (`PACKAGE BODY` de registro queda `INVALID` en medio; `--reemplazar` lo recompila). Revisa el estado del paquete delgado del adapter, que no es de la fábrica: si queda inválido, su recompilación la hace la persona.
+- Antes de recompilar, compara el fuente de la base con el de disco (`ALL_SOURCE` contra `.pks`/`.pkb`, sin la primera línea). Así sabes que el `--reemplazar` solo lleva tu cambio.
+- `aprobar-diseno` puede volver a marcar los mismos falsos positivos de la verificación previa. Reaprueba con `--aceptar-hallazgos` y el mismo motivo de la aprobación anterior, más la DA nueva.
+- Escribe la DA **antes** de `--registrar` en la caché: el texto de la decisión entra en el hash. Si las dos van en paralelo, registra de nuevo.
+- Una corrección puede dejar sin datos a un caso: `TC-RN-236-1` dependía de D-7 para exigir dirección. Cambia el dato (solicitud de la rama correcta), no el esperado.
+
+**Lecciones del paso 6 al 8**
+
+- **Una corrección destapa reglas que estaban tapadas.** Al corregir D-4 el alta llegó a RN-236 (dirección del inmueble) y el caso de hallazgo pasó de 1031 a 1033. Antes de recompilar, revisa qué casos del escenario dependían del defecto como barrera y qué códigos darán ahora.
+- **Un caso que usaba el defecto como protección deja de proteger.** `TC-RN-032-1` rechazaba con 1031 porque la regla corría antes de los totales. Tras la corrección, un alta con valores en cero que pasara llegaría a escribir y confirmar. Se retiró del escenario y se dejó anotado. Revisa siempre los casos de rechazo del alta cuando cambie el orden de validaciones.
+- **Dos llamadas en paralelo no son una secuencia:** crear un archivo con `fs_write` y leerlo con un comando del shell en la misma ronda puede fallar con "archivo no encontrado". Espera a que el archivo exista.
+- **Datos del escenario envejecen o se destapan:** al cambiar un caso a otro concepto (`RE03` a `01`) la regla probada puede ser otra (RN-088 en vez de RN-089). Renombra el caso con el id del catálogo que corresponde.
+
+## Lecciones del caso de éxito controlado (PKG_RGSTRO_SNSTROS, 2026-12-02)
+
+El método completo (candidatos, ensayo, diagnóstico, bitácoras autónomas, limpieza) está en la skill **`factory-exito-controlado`**. Aquí queda lo que afecta a las pruebas por regla:
+
+- **49 de 49 en verde no prueba que el alta termine.** Los casos de rechazo cortan antes del tramo final. Con todos en verde había cuatro defectos que solo salieron en el ensayo de éxito (D-7, D-9, D-10, D-11). Después de cada corrección, repite un ensayo de éxito además de `ejecutar_pruebas`.
+- **Bitácoras autónomas:** un caso que llega al UPDATE del aviso deja una fila en `CO532_AUD_DIST` aunque haya ROLLBACK. La vigilancia de escritura de `ejecutar_pruebas` no mira esa tabla. Si un caso nuevo pasa ese punto, cuéntalo para la limpieza.
+
+- **Ensayo antes de escribir de verdad.** `tools/trazar_exito_controlado.py ensayo --solicitud N --sucursal S --confirmar-ensayo` corre el alta con `p_confirmar N` y una segunda sesión que vigila, hace ROLLBACK y compara con la línea base. Guarda `ensayo_alta_<solicitud>.json/.md`. Si el alta falla, el ensayo igual demuestra que no quedó nada escrito.
+- **Un rechazo del ensayo es una regla que aplica, no un fracaso.** Anota cada solicitud con la regla que la detuvo en `EXITO_CONTROLADO/CANDIDATOS_EXITO_CONTROLADO.md`.
+- **Error genérico 1111 / RN-256-A:** el paquete solo guarda el texto Oracle en `CLIENT_INFO` (64 bytes, vía `PRC_LOG`). Léelo en la misma sesión antes del ROLLBACK con `SELECT SYS_CONTEXT('USERENV','CLIENT_INFO') FROM DUAL`. Luego busca la PK por prefijo en `ALL_CONSTRAINTS`.
+- **Elegir candidatos por la rama del flujo, no solo por "tiene conceptos":**
+  - Con riesgo vigente (`RETIRADA = N`), RN-NEW-90 solo admite conceptos con estado de cuenta `R`, así que 01/02 se rechazan (pregunta D-8).
+  - Las retiradas cargan RE01/RE02 (`R`) y pasan RN-NEW-90.
+  - Las retiradas **estudiadas** (advertencia 5012) caen en D-7 si los aprobados repiten a los arrendatarios de recibos. Prefiere retiradas **sin estudio** (advertencia 5019, dirección N).
+- **Comprueba duplicados sin mostrar datos personales:** cuenta filas y coincidencias de la PK, nunca listes identificaciones.
+- **Si la VPN cae a mitad del ensayo**, mira en el traceback si el corte fue después de `session.rollback()`. Oracle deshace igual la transacción de una sesión muerta. Al volver la conexión, confirma con una lectura que no quedaron filas.
+- **El guardián de comandos** trata `numero:numero` en los argumentos como un puerto. Usa `-` como separador.
+- **Error 1305 / RN-NEW-102 (y otros "Error en ... liquidacion")**: el `CLIENT_INFO` trae `SQLCODE` y el mensaje. Un `ORA-06502` ahí no viene de `PKG_LQDCN_SNSTROS`, que atrapa todo error, sino del armado de su `T_ENTRADA`: compara la longitud de cada campo con la de la columna (`ALL_TAB_COLUMNS`) y con el valor real (D-10: `RE01` en `VARCHAR2(2)`).
+- **Cada operación que llama a otro paquete necesita su propio ensayo de éxito.** El alta llegó a 0 y el borrado seguía roto (D-12): el armado común de la entrada tomaba el concepto de la lista, y el borrado lo guarda en otro campo. Después de corregir un armado compartido, ensaya cada operación que lo usa (alta, borrar, anular) con `p_confirmar N` y ROLLBACK.
+- **Revisa que la entrada armada sea la que se envía.** D-9: `PRC_ARMAR_ENTRADA_LIQUIDACION` llena una variable global y quien llama envía una local vacía. Ninguna prueba de rechazo lo detecta: solo aparece en un camino de éxito.

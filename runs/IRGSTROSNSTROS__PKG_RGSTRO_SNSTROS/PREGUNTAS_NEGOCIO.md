@@ -1,7 +1,7 @@
 # Preguntas abiertas: IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS
 
-**Generado por la fábrica de reglas:** 2026-12-01  
-**Preguntas abiertas:** 32. Reglas implícitas de triggers por confirmar: 0 (ver el tablero).
+**Generado por la fábrica de reglas:** 2026-12-03  
+**Preguntas abiertas:** 31. Reglas implícitas de triggers por confirmar: 0 (ver el tablero).
 
 > Responsable y prioridad son una sugerencia por palabras clave; se corrigen en el tablero.
 
@@ -27,15 +27,15 @@
   - Origen: design.json. Reglas: RN-NEW-38, RN-NEW-30.  
   - Respuesta: ______________________
 
-- **(cabecera):6413** [media] En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.
+- **(cabecera):6491** [media] En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.
   - Origen: PKG_RGSTRO_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
-- **(cabecera):6452** [media] En (cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.
+- **(cabecera):6538** [media] En (cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.
   - Origen: PKG_RGSTRO_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
-- **(cabecera):6503** [media] En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.
+- **(cabecera):6590** [media] En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.
   - Origen: PKG_RGSTRO_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
@@ -54,11 +54,11 @@
   - Origen: design.json. Reglas: RN-202, RN-078-B.  
   - Respuesta: ______________________
 
-- **PRC_CALCULAR_RANGO_COBRO:1868** [media] En PRC_CALCULAR_RANGO_COBRO: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)
+- **PRC_CALCULAR_RANGO_COBRO:1916** [media] En PRC_CALCULAR_RANGO_COBRO: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_CALCULAR_RANGO_COBRO.  
   - Respuesta: ______________________
 
-- **PRC_CALCULAR_TOTALES_CONCEPTO:2611** [media] En PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)
+- **PRC_CALCULAR_TOTALES_CONCEPTO:2669** [media] En PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_CALCULAR_TOTALES_CONCEPTO.  
   - Respuesta: ______________________
 
@@ -66,11 +66,11 @@
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_CARGAR_DATOS_POLIZA.  
   - Respuesta: ______________________
 
-- **PRC_VALIDAR_CONCEPTO_PRODUCTO:2405** [media] En PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)
+- **PRC_VALIDAR_CONCEPTO_PRODUCTO:2453** [media] En PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_CONCEPTO_PRODUCTO.  
   - Respuesta: ______________________
 
-## Arquitectura (18)
+## Arquitectura (17)
 
 - **D-06** [alta] RN-155-A y RN-155-B leen y escriben tablas remotas (DEUDAS_CLIENTES, OBLIGACIONES_ALISTAMIENTO, CARPETA_UBICACION por enlace PSAI_PSAIJ.WORLD) dentro de la misma transaccion.
   - Propuesta: Un DBA debe confirmar que la escritura remota en CARPETA_UBICACION es aceptable y como queda el COMMIT distribuido. Tambien POLIZAS_SIMON se lee por otro enlace (RN-NEW-82).
@@ -87,7 +87,7 @@
   - Origen: design.json. Reglas: RN-NEW-91.  
   - Respuesta: ______________________
 
-- **(cabecera):6153** [media] En (cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.
+- **(cabecera):6231** [media] En (cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.
   - Origen: PKG_RGSTRO_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
@@ -131,27 +131,23 @@
   - Origen: design.json. Reglas: RN-015, RN-NEW-53.  
   - Respuesta: ______________________
 
-- **PRC_ARMAR_ENTRADA_LIQUIDACION:3294** [media] En PRC_ARMAR_ENTRADA_LIQUIDACION: nombres de campos de PKG_LQDCN_SNSTROS.T_ENTRADA y banderas (aviso con aumento) por confirmar
-  - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_ARMAR_ENTRADA_LIQUIDACION.  
-  - Respuesta: ______________________
-
-- **PRC_RECARGAR_POR_CAMBIO_MORA:4480** [media] En PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base
+- **PRC_RECARGAR_POR_CAMBIO_MORA:4558** [media] En PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_RECARGAR_POR_CAMBIO_MORA.  
   - Respuesta: ______________________
 
-- **PRC_RESOLVER_CARGA_RETIRO:4157** [media] En PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base
+- **PRC_RESOLVER_CARGA_RETIRO:4235** [media] En PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_RESOLVER_CARGA_RETIRO.  
   - Respuesta: ______________________
 
-- **PRC_VALIDAR_POLIZA_NO_PROVISORIA:1794** [media] En PRC_VALIDAR_POLIZA_NO_PROVISORIA: confirmar nombre y firma de SIM_PCK_NOVEDADES_LIBERTADOR (D-10) y mover 3/37/486 a la especificacion
+- **PRC_VALIDAR_POLIZA_NO_PROVISORIA:1842** [media] En PRC_VALIDAR_POLIZA_NO_PROVISORIA: confirmar nombre y firma de SIM_PCK_NOVEDADES_LIBERTADOR (D-10) y mover 3/37/486 a la especificacion
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_POLIZA_NO_PROVISORIA.  
   - Respuesta: ______________________
 
-- **PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4242** [media] En PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR
+- **PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4320** [media] En PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL.  
   - Respuesta: ______________________
 
-- **PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:4967** [media] En PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes
+- **PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5045** [media] En PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes
   - Origen: PKG_RGSTRO_SNSTROS.pkb / PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE.  
   - Respuesta: ______________________
 

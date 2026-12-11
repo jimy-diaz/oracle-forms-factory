@@ -1,0 +1,8 @@
+[
+ {"rama": "C. Nunca asegurada, 01 digitado y dirección (D-13)", "solicitud": 969696963, "sucursal": 2501, "perfil": "estudiada, sin vigente ni recibos",
+  "parametros": {"p_conceptos": "01|1|1000000|1000000||"}, "esperado": 0, "nota": "Antes 1031 RN-032; con DA-33 debe llegar al final."},
+ {"rama": "D. Retirada sin estudio, RE01 digitado (D-13)", "solicitud": 11209572, "sucursal": 513, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "RE01|2|1000000|0||"}, "esperado": 0, "nota": "Antes 1031 RN-032; con DA-33 debe llegar al final."},
+ {"rama": "D. Valores en cero (D-13)", "solicitud": 4706164, "sucursal": 7610, "perfil": "retirada sin estudio",
+  "parametros": {"p_conceptos": "RE01|1|0|0||"}, "esperado": 1031, "nota": "Ahora el 1031 sí es la regla RN-032, no el defecto."}
+]
