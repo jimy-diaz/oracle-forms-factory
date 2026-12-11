@@ -446,6 +446,53 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
 .pd pre { white-space: pre-wrap; background: #f5f5f5; padding: 2mm; font-size: 8pt; border-radius: 1mm; }
 .pd .sec { break-before: page; } .pd thead { display: table-header-group; } .pd tr, .pd pre { break-inside: avoid; }
 .pd-foot { font-size: 8pt; color: #757575; margin-top: 6mm; }
+/* Panel de QA: jerarquía visual y recorrido de trabajo */
+.app-content { background: #f7f9f8; }
+.home { max-width: 76rem; margin: 0 auto; }
+.home .hero { position: relative; overflow: hidden; align-items: stretch; min-height: 13rem; padding: 2rem; margin-bottom: 1.5rem; border-radius: 18px; background: linear-gradient(120deg, #075b3c 0%, #008b55 65%, #16a56c 100%); }
+.home .hero::after { content: ''; position: absolute; width: 19rem; height: 19rem; right: -6rem; top: -9rem; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; box-shadow: 0 0 0 2rem rgba(255,255,255,.035), 0 0 0 4rem rgba(255,255,255,.025); pointer-events: none; }
+.home .hero__text { position: relative; z-index: 1; flex-basis: 26rem; }
+.home .hero__text .eyebrow { display: block; margin-bottom: .65rem; color: #d6f3e5; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.home .hero__text h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); }
+.home .hero__text p { max-width: 54ch; font-size: .9rem; }
+.home .hero__stats { position: relative; z-index: 1; align-content: center; justify-content: flex-end; flex: 1 1 28rem; gap: .65rem; }
+.home .hero__stat { min-width: 7.7rem; padding: .8rem .9rem; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: rgba(255,255,255,.12); }
+.home .hero__stat-num { font-size: 1.45rem; }
+.home .hero__stat-label { max-width: 9rem; text-align: center; }
+.home__intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 1rem; margin: 1.4rem 0 .8rem; }
+.home__intro h2 { margin: 0; font-size: 1.18rem; }
+.home__intro p { margin: 0; color: var(--sb-gray-d100); font-size: var(--qa-small); }
+.home__actions { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .8rem; }
+.home-action { display: flex; min-height: 8.4rem; flex-direction: column; align-items: flex-start; gap: .45rem; padding: 1rem; border: 1px solid var(--sb-gray-l200); border-radius: 12px; background: #fff; color: var(--sb-black); text-align: left; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease; }
+.home-action:hover { transform: translateY(-2px); border-color: var(--sb-primary-l100); box-shadow: var(--sb-shadow-s); }
+.home-action:focus-visible { outline: 3px solid var(--sb-primary-l100); outline-offset: 2px; }
+.home-action__icon { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 9px; background: var(--sb-primary-l300); color: var(--sb-primary-d300); }
+.home-action strong { font-size: .9rem; }
+.home-action small { color: var(--sb-gray-d100); line-height: 1.4; }
+.home__section { margin-top: 1.5rem; }
+.home__section > .group__title { margin: 0 0 .75rem; font-size: 1.15rem; }
+.home__coverage { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
+.home__coverage .card { padding: 1rem 1.1rem; }
+.home__coverage .card h3 { margin-bottom: .7rem; font-size: .95rem; }
+.home__meta { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 0; }
+.home__meta span { padding: .3rem .6rem; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(0,0,0,.12); color: #fff; font-size: .72rem; }
+.home__risk { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; }
+.home__risk > div { padding: .9rem 1rem; border: 1px solid var(--sb-gray-l200); border-radius: 11px; background: #fff; }
+.home__risk p { margin: .45rem 0 0; color: var(--sb-gray-d200); font-size: var(--qa-small); }
+.home__personal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem; padding: .9rem 1rem; border: 1px solid var(--sb-primary-l200); border-radius: 12px; background: var(--sb-primary-l400); }
+.home__personal p { margin: 0; }
+.home__personal strong { color: var(--sb-primary-d300); }
+.op-overview { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin: .8rem 0 1rem; padding: .75rem 1rem; border: 1px solid var(--sb-gray-l200); border-radius: 10px; background: #fff; }
+.op-overview span { color: var(--sb-gray-d200); font-size: var(--qa-small); }
+.op-overview .icon { color: var(--sb-primary); }
+.case { border-left: 3px solid var(--sb-primary-l100); }
+.case--failed { border-left-color: var(--sb-error); }
+.case__title { font-size: .96rem; line-height: 1.5; }
+.section__title { font-size: 1rem; }
+.dt__bar, .filters { padding: .75rem; border: 1px solid var(--sb-gray-l200); border-radius: 10px; background: #fff; }
+.sb-table-wrap { box-shadow: none; }
+@media (max-width: 66rem) { .home__actions { grid-template-columns: repeat(2,minmax(0,1fr)); } .home .hero__stats { justify-content: flex-start; } }
+@media (max-width: 48rem) { .home .hero { padding: 1.25rem; } .home__coverage, .home__risk { grid-template-columns: 1fr; } .home-action { min-height: 7rem; } }
 @media print {
   @page { size: A4; margin: 14mm 12mm; }
   body { background: #fff; } #layout, .toast, dialog { display: none !important; } #printdoc { display: block; }
@@ -671,7 +718,7 @@ function caseCard(c) {
   const note = c.estado === 'plantilla' ? alertBox('info',
     c.motivo ? el('p', {}, el('strong', {}, (c.categoria || 'Sin datos') + ': '), c.motivo) : null,
     el('p', {}, 'Este caso aún no tiene datos reales. Reemplaza cada COMPLETAR con una solicitud que cumpla la condición; las consultas de abajo te ayudan a encontrarla.')) : null;
-  return el('article', { class: 'sb-card case', id: 'caso-' + c.id }, head, el('p', { class: 'case__title' }, c.titulo), kv,
+  return el('article', { class: 'sb-card case' + (c.estado === 'falla' ? ' case--failed' : ''), id: 'caso-' + c.id }, head, el('p', { class: 'case__title' }, c.titulo), kv,
     c.descripcion && c.descripcion !== c.titulo ? el('p', { class: 'note' }, c.descripcion) : null, note,
     c.sql ? codeBlock(c.sql, c.operacion + ' · ' + exp.codigo) : null, queries, checks, tech, markBox('caso', c.id));
 }
@@ -693,31 +740,41 @@ function viewInicio() {
   const rv = DATA.reglas.filter((r) => r.estado === 'verificada').length, rc = DATA.reglas.filter((r) => r.estado === 'con_caso').length;
   const pub = DATA.procedimientos.filter((p) => p.visibilidad === 'publico').length, m = marksSummary(), done = m.paso + m.fallo + m.bloq;
   const open = DATA.preguntas.filter((q) => q.estado === 'abierta').length;
+  const failed = DATA.casos.find((c) => c.estado === 'falla');
+  const action = (iconName, title, description, view, id) => el('button', { type: 'button', class: 'home-action', onclick: () => go(view, id || null) },
+    el('span', { class: 'home-action__icon' }, icon(iconName)), el('strong', {}, title), el('small', {}, description));
   return el('div', {},
     DATA.perfil === 'compartible' ? alertBox('info', el('p', {}, el('strong', {}, 'Versión compartible. '), 'Los números de solicitud y siniestro están reemplazados por tokens (SOL-xxxxxx) y los nombres internos por alias. Sirve para revisar la guía, no para ejecutar los bloques.')) : null,
-    el('section', { class: 'hero sb-card' }, el('div', { class: 'hero__text' }, el('h2', {}, 'Cómo probar ' + DATA.paquete),
-      el('p', {}, 'Guía para QA del paquete que reemplaza la forma ' + DATA.forma + ' (registro de siniestros de arrendamientos). Encuentras bloques PL/SQL con datos reales de DEV, las reglas que valida cada operación, las consultas para analizar los datos y el resultado esperado. Esta página no ejecuta nada: copias el bloque y lo corres en tu cliente SQL.')),
-      el('div', { class: 'hero__stats' }, stat('package', pub, 'operaciones públicas'), stat('layers', DATA.procedimientos.length, 'procedimientos'), stat('shield', DATA.reglas.length, 'reglas aplicables'), stat('table', DATA.casos.length, 'casos de prueba'))),
-    el('h2', { class: 'group__title' }, 'Empieza aquí'),
-    el('ol', { class: 'steps' },
-      el('li', {}, el('div', {}, el('strong', {}, 'Elige la operación. '), 'En ', chip('Operaciones', () => go('operaciones', null)), ' ves qué parámetros recibe, qué devuelve y sus casos.')),
-      el('li', {}, el('div', {}, el('strong', {}, 'Copia el bloque y ejecútalo en DEV. '), 'Activa SET SERVEROUTPUT ON. La línea RESULTADO muestra código, regla y mensaje.')),
-      el('li', {}, el('div', {}, el('strong', {}, 'Analiza los datos. '), 'Cada caso trae consultas SELECT; con el ', chip('Explorador', () => go('consultas', null)), ' armas otras para buscar solicitudes que cumplan lo que necesitas.')),
-      el('li', {}, el('div', {}, el('strong', {}, 'Anota tu resultado. '), 'Marca Pasó, Falló o Bloqueado en cada caso y exporta tu avance en CSV.'))),
-    el('h2', { class: 'group__title' }, 'Cobertura y avance'),
-    el('div', { class: 'cols' }, el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos'),
-        bar('Con datos reales', exec, DATA.casos.length, 'ok'), bar('Plantilla: falta elegir datos', DATA.casos.length - exec, DATA.casos.length, 'warn')),
-      el('div', { class: 'sb-card card' }, el('h3', {}, 'Reglas aplicables'), bar('Con caso ejecutado', rv, DATA.reglas.length, 'ok'),
-        bar('Con caso sin datos', rc, DATA.reglas.length, 'warn'), bar('Sin caso', DATA.reglas.length - rv - rc, DATA.reglas.length, 'bad')),
-      el('div', { class: 'sb-card card' }, el('h3', {}, 'Mi avance (este navegador)'), bar('Casos revisados', done, DATA.casos.length, 'ok'),
-        el('p', { class: 'count' }, m.paso + ' pasaron · ' + m.fallo + ' fallaron · ' + m.bloq + ' bloqueados'),
-        el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: exportMarks }, icon('download'), ' Exportar mis resultados'))),
-    open ? alertBox('warning', el('p', {}, el('strong', {}, open + ' preguntas abiertas para negocio y arquitectura. '), 'Algunas condicionan el resultado esperado de ciertos casos. ', chip('Ver preguntas', () => go('preguntas', null)))) : null,
-    el('h2', { class: 'group__title' }, 'Qué tan seguro es cada bloque'),
-    table(['Nivel', 'Qué hace', 'Dónde ejecutarlo'], [
-      el('tr', {}, el('td', {}, badge('success', 'Solo lectura')), el('td', {}, 'Consulta; no escribe.'), el('td', {}, 'DEV')),
-      el('tr', {}, el('td', {}, badge('warning', 'Ensayo con ROLLBACK')), el('td', {}, 'Escribe y deshace. El alta deja bitácora autónoma CO532_AUD_DIST.'), el('td', {}, 'DEV')),
-      el('tr', {}, el('td', {}, badge('error', 'Escribe con COMMIT')), el('td', {}, 'Crea o cambia datos reales de DEV. Pide autorización con V_AUTORIZO := TRUE.'), el('td', {}, 'DEV, con acuerdo del equipo'))], true));
+    el('div', { class: 'home' },
+      el('section', { class: 'hero sb-card' }, el('div', { class: 'hero__text' }, el('span', { class: 'eyebrow' }, 'Centro de pruebas · Ambiente ' + (DATA.tecnico.ambiente || 'DEV')),
+        el('h2', {}, 'Prueba ' + DATA.paquete),
+        el('p', {}, 'Encuentra un escenario, ejecuta el bloque indicado en tu cliente SQL y compara el resultado. Esta guía es una instantánea de QA; no se conecta a Oracle ni ejecuta cambios.')),
+        el('div', { class: 'hero__stats' }, stat('package', pub, 'operaciones públicas'), stat('shield', DATA.reglas.length, 'reglas'), stat('pencil', DATA.casos.length, 'casos'),
+          el('div', { class: 'home__meta' }, el('span', {}, 'Datos generados: ' + DATA.generado), el('span', {}, 'Versión estática')))),
+      el('section', {}, el('div', { class: 'home__intro' }, el('h2', {}, '¿Qué necesitas hacer?'), el('p', {}, 'Accesos directos al trabajo habitual de QA')),
+        el('div', { class: 'home__actions' },
+          action('package', 'Probar una operación', 'Parámetros, escenarios y resultado esperado.', 'operaciones'),
+          action('pencil', 'Revisar casos', 'Filtra escenarios por operación y estado.', 'casos'),
+          action('shield', 'Consultar una regla', 'Busca reglas y abre su cobertura de pruebas.', 'reglas'),
+          action('search', 'Explorar datos', 'Prepara consultas SELECT para DEV.', 'consultas'))),
+      failed ? el('section', { class: 'home__section' }, alertBox('error', el('p', {}, el('strong', {}, 'Caso ejecutado con diferencia: '), caseChip(failed.id), ' · ', failed.titulo,
+        failed.obtenido !== undefined ? ' (obtenido: ' + failed.obtenido + ', esperado: ' + (failed.esperado || {}).codigo + '). ' : '. ',
+        chip('Revisar el caso', () => go('casos', failed.id))))) : null,
+      open ? el('section', { class: 'home__section' }, alertBox('warning', el('p', {}, el('strong', {}, open + ' preguntas abiertas para negocio y arquitectura. '),
+        'Pueden afectar la interpretación de algunos resultados. ', chip('Revisar preguntas', () => go('preguntas', null))))) : null,
+      el('section', { class: 'home__section' }, el('h2', { class: 'group__title' }, 'Cobertura de la guía'),
+        el('div', { class: 'home__coverage' },
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos'), bar('Con datos reales', exec, DATA.casos.length, 'ok'), bar('Plantilla por completar', DATA.casos.length - exec - DATA.casos.filter((c) => c.estado === 'falla').length, DATA.casos.length, 'warn'),
+            DATA.tecnico.casos_con_falla ? el('p', { class: 'count' }, DATA.tecnico.casos_con_falla + ' ejecutado(s) con falla') : null),
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Reglas'), bar('Con caso ejecutado', rv, DATA.reglas.length, 'ok'), bar('Con caso pendiente', rc, DATA.reglas.length, 'warn'), bar('Sin caso asignado', Math.max(0, DATA.reglas.length - rv - rc), DATA.reglas.length, 'bad')),
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Tu avance en este navegador'), bar('Casos revisados', done, DATA.casos.length, 'ok'),
+            el('p', { class: 'count' }, m.paso + ' pasaron · ' + m.fallo + ' fallaron · ' + m.bloq + ' bloqueados'),
+            el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: exportMarks }, icon('download'), ' Exportar mi avance')))),
+      el('section', { class: 'home__section' }, el('h2', { class: 'group__title' }, 'Antes de ejecutar'),
+        el('div', { class: 'home__risk' },
+          el('div', {}, badge('success', 'Solo lectura'), el('p', {}, 'Consultas SELECT. No escriben información.')),
+          el('div', {}, badge('warning', 'Ensayo · ROLLBACK'), el('p', {}, 'Ejecutar solo en DEV; deshace los cambios transaccionales.')),
+          el('div', {}, badge('error', 'COMMIT'), el('p', {}, 'Confirma cambios en DEV. Requiere autorización del equipo.'))))));
 }
 
 function viewOperaciones() {
@@ -733,12 +790,14 @@ function viewOperaciones() {
 }
 function kpi(value, label) { return el('div', { class: 'kpi' }, el('div', { class: 'v' }, value), el('div', { class: 'l' }, label)); }
 function viewOperacion(op) {
-  const tabs = [['casos', 'Casos y bloques (' + op.casos.length + ')'], ['consumo', 'Entrada y salida'], ['reglas', 'Reglas (' + op.reglas.length + ')'], ['procs', 'Procedimientos (' + op.procedimientos + ')']];
+  const tabs = [['casos', '1 · Escenarios'], ['consumo', '2 · Preparar'], ['reglas', '3 · Reglas'], ['procs', '4 · Trazabilidad']];
   const body = { casos: () => opCases(op), consumo: () => opConsumo(op), reglas: () => opRules(op), procs: () => opProcs(op) }[state.tab]();
   const lv = LEVEL[op.nivel];
   return el('div', {}, crumbs('operaciones', 'Operaciones'), el('h2', { class: 'group__title' }, op.nombre), el('div', { class: 'badges' }, badge(lv[0], lv[1])),
     el('p', {}, op.descripcion), opWarnings(op.nombre),
-    el('div', { class: 'tabs', role: 'tablist' }, tabs.map(([id, text]) => el('button', { type: 'button', role: 'tab', class: 'tab' + (state.tab === id ? ' on' : ''), 'aria-selected': String(state.tab === id), onclick: () => { state.tab = id; render(); } }, text))), body);
+    el('div', { class: 'op-overview' }, icon('info'), el('span', {}, 'Recorrido sugerido: revisa un escenario, prepara sus parámetros, compara reglas y consulta la trazabilidad.'),
+      badge('neutral', op.casos.length + ' casos'), badge('neutral', op.reglas.length + ' reglas')),
+    el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Etapas para probar esta operación' }, tabs.map(([id, text]) => el('button', { type: 'button', role: 'tab', class: 'tab' + (state.tab === id ? ' on' : ''), 'aria-selected': String(state.tab === id), onclick: () => { state.tab = id; render(); } }, text))), body);
 }
 function opCases(op) {
   const f = state.f, shownMax = f.more || 20;
@@ -747,7 +806,8 @@ function opCases(op) {
   const shown = list.slice(0, shownMax);
   const search = el('input', { type: 'search', placeholder: 'caso, regla o dato', value: f.q || '', 'aria-label': 'Buscar caso' });
   search.addEventListener('input', () => { clearTimeout(state.timer); state.timer = setTimeout(() => { f.q = search.value; f.more = 0; render(true); }, 250); });
-  return el('div', {}, el('div', { class: 'filters' }, field('Buscar', search),
+  return el('div', {}, el('p', { class: 'note' }, 'Empieza por un caso con datos reales. Abre el escenario para revisar el resultado esperado y copiar el bloque de prueba; las consultas complementarias son de solo lectura.'),
+    el('div', { class: 'filters' }, field('Buscar', search),
     field('Tipo', selectBox([['', 'Todos'], ...Object.entries(KIND)], f.kind || '', (v) => { f.kind = v; f.more = 0; render(); })),
     field('Estado', selectBox([['', 'Todos'], ['ejecutado', 'Con datos reales'], ['plantilla', 'Plantilla']], f.cstate || '', (v) => { f.cstate = v; f.more = 0; render(); }))),
     el('p', { class: 'count' }, 'Se muestran ' + shown.length + ' de ' + list.length + ' casos. Los que tienen datos reales van primero.'), shown.map((c) => caseCard(c)),
