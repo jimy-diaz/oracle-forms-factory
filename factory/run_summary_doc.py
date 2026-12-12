@@ -138,21 +138,23 @@ def _quality(run: dict) -> str:
     correction, cost, tests = (quality.get(key) or {} for key in ("correccion_manual", "costo_agentes", "pruebas"))
     rows: list[list] = []
     if correction.get("existe"):
-        classes = correction["por_clase"]
+        origin = correction["origen_agente"] if correction["completo"] else "sin copia de la salida del agente: solo se mide el .pkb"
         rows += [
-            ["Cuerpo escrito a mano (sin traza)", f"{correction['pct_cuerpo_manual']} % de {correction['lineas_cuerpo']} líneas"],
-            ["Líneas agregadas a mano: lógica / guarda de error / traza", f"{classes['logica']} / {classes['guarda_error']} / {classes['traza']}"],
+            ["Código corregido a mano (sin traza ni formato)", f"{correction['pct_cuerpo_manual']} % ({correction['lineas_corregidas']} de {correction['lineas_cuerpo']} líneas)"],
+            ["En las partes / solo en el .pkb", f"{correction['lineas_partes']} / {correction['lineas_cuerpo_editado']}"],
+            ["Base de comparación", origin],
             ["Procedimientos corregidos a mano", f"{correction['unidades_tocadas']} de {correction['unidades_cuerpo']}"],
+            ["Líneas de traza agregadas (no cuentan)", correction["lineas_traza"]],
         ]
     else:
-        rows.append(["Cuerpo escrito a mano", "sin correcciones registradas (verify escribe output/correcciones_manuales.diff)"])
+        rows.append(["Código corregido a mano", "sin datos (generate guarda output/agente/; verify escribe output/correcciones_manuales.diff)"])
     if cost.get("existe"):
         rows.append(["Invocaciones a agentes (fallidas)", f"{cost['llamadas']} ({cost['fallidas']}, {_pct(cost['pct_fallidas'])})"])
         rows.append(["Minutos de agente", cost["minutos"]])
     if tests.get("existe"):
         rows.append(["Pruebas ejecutadas en DEV (OK)", f"{tests['casos']} ({tests['ok']}, {_pct(tests['pct_ok'])})"])
     top = [[name, lines] for name, lines in list(correction.get("por_unidad", {}).items())[:10]]
-    detail = "\n\n### Procedimientos con más corrección manual\n\n" + table(("Unidad", "Líneas agregadas"), top) if top else ""
+    detail = "\n\n### Procedimientos con más corrección manual\n\n" + table(("Unidad", "Líneas corregidas"), top) if top else ""
     return "## Calidad y costo\n\n" + table(("Medida", "Valor"), rows) + detail
 
 

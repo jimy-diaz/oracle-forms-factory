@@ -9,8 +9,8 @@ jobs:
     # La fábrica se usa en Windows (rutas, hook de Kiro): se prueba en el mismo sistema.
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Dependencias de prueba

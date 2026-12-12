@@ -163,7 +163,7 @@ def tools() -> list[dict]:
         rows.append({
             "script": path.name, "uso": _first_sentence(doc.split("\n\n")[0]) or "(sin docstring)",
             "argumentos": "argparse" in source, "base": bool(DB_RE.search(source)),
-            "prueba": path.stem in test_text, "corrida_fija": sorted(set(RUN_NAME_RE.findall(source)))[:2],
+            "prueba": path.stem in test_text, "corrida_fija": sorted(set(RUN_NAME_RE.findall(source.replace(doc, "") if doc else source)))[:2],
         })
     return rows
 

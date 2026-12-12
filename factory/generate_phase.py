@@ -4,6 +4,7 @@ Al ensamblar, los campos de texto de los records privados del cuerpo (`T_CONTEXT
 se declaran con `TABLA.COLUMNA%TYPE` (`factory/field_sizes.py`). Los cambios quedan en `output/ajustes_tamano.json`.
 """
 import json
+import shutil
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -22,6 +23,7 @@ AGENT = "factory-generate"
 AGENT_PROMPT = FACTORY_ROOT / "agents" / "generate.md"
 FIRST_SECTION = 1
 SIZE_ADJUSTMENTS_FILE = "ajustes_tamano.json"
+AGENT_COPY_DIR = "agente"  # copia intacta de lo que escribió el agente: base de la métrica de corrección manual
 
 
 def output_dir(params: RunParams) -> Path:
@@ -108,6 +110,7 @@ def _generate_spec(params: RunParams, design: dict, cache: StepCache) -> None:
         f"Genera la ESPECIFICACION (.pks) y escríbela en {target}."
     )
     run_with_validation(AgentCall(AGENT, prompt, params.run_dir / "logs" / "generate_spec.log", target), validate)
+    keep_agent_output(params, target)
     cache.record("spec", digest)
 
 
@@ -136,7 +139,20 @@ def _generate_section(params: RunParams, design: dict, rules: list[dict], sectio
 
     log = params.run_dir / "logs" / f"generate_sec_{section}.log"
     run_with_validation(AgentCall(AGENT, _section_prompt(params, section, brief, target), log, target), validate)
+    keep_agent_output(params, target)
     cache.record(step, digest)
+
+
+def keep_agent_output(params: RunParams, target: Path) -> Path:
+    """Copia a output/agente/ el archivo que el agente acaba de escribir y validar.
+
+    Esa copia no se edita: `factory/quality_metrics.py` la compara con las partes y el cuerpo actuales para medir cuánto
+    código se corrigió a mano (incluidas las correcciones aprobadas que se aplican a las partes).
+    """
+    copy = output_dir(params) / AGENT_COPY_DIR / target.name
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(target, copy)
+    return copy
 
 
 def _dependencies(params: RunParams, section: int) -> list[Path]:

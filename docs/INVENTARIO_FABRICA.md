@@ -2,7 +2,7 @@
 
 > Generado por `python -X utf8 tools/inventario_fabrica.py`. No se edita a mano: la prueba `tests/test_inventario_fabrica.py` falla si queda desactualizado.
 
-Fases: 26 · Agentes: 9 · Skills: 10 · Steering: 3 · Hooks: 1 · Scripts en tools/: 38 (4 con prueba, 23 con una corrida o paquete escrito en el código).
+Fases: 26 · Agentes: 9 · Skills: 10 · Steering: 3 · Hooks: 1 · Scripts en tools/: 39 (4 con prueba, 19 con una corrida o paquete escrito en el código).
 
 ## Fases (`python orchestrator.py --fase <fase>`)
 
@@ -100,28 +100,29 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `barrer_consulta.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Barrido de PRC_CONSULTAR_SOLICITUD en desarrollo para encontrar datos de prueba por código de resultado. |
 | `buscar_escenario.py` | no | no | no | - | Busca en desarrollo una entrada que dé el resultado esperado en una operación de solo lectura. |
 | `cache_generate_estado.py` | no | no | no | - | Dice qué pasos de `generate` (spec y sec_N) y `design` reutilizarían la caché y cuáles llamarían al agente. |
-| `clasificar_no_ejecutables.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS | Clasifica los casos en plantilla de una corrida y escribe `motivos_no_ejecutables.json`. |
-| `cobertura_reglas_alta.py` | no | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Cobertura de reglas de PKG_RGSTRO_SNSTROS: que reglas alcanza el alta y cuales tienen caso de prueba. |
+| `clasificar_no_ejecutables.py` | sí | no | no | - | Clasifica los casos en plantilla de una corrida y escribe `motivos_no_ejecutables.json`. |
+| `cobertura_reglas_alta.py` | no | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS | Cobertura de reglas de PKG_RGSTRO_SNSTROS: que reglas alcanza el alta y cuales tienen caso de prueba. |
 | `comparar_fuente_bd.py` | no | no | no | - | Compara el cuerpo de un paquete en la base con una copia en disco (solo lectura), y la copia con otra. |
-| `consistencia_consulta_rgstro.py` | sí | no | no | PKG_RGSTRO_SNSTROS | Prueba de consistencia sin riesgo de la consulta de PKG_RGSTRO_SNSTROS (opción 3). |
+| `consistencia_consulta_rgstro.py` | sí | no | no | - | Prueba de consistencia sin riesgo de la consulta de PKG_RGSTRO_SNSTROS (opción 3). |
 | `dependencias_forma.py` | no | no | no | - | Dependencias de una forma Oracle Forms con otras formas y con el proceso de novedades (sin LLM, solo lectura). |
 | `diagnostico_manuales.py` | no | no | no | ORGSNVDDES__PKG_NVDDES_AMPRS, PKG_NVDDES_AMPRS | Diagnóstico puntual: qué dice el diseño de AMPRS sobre CLIENTE_RESTRINGIDO y AMPROS_SNSTROS, y qué detecta verify sobre el cuerpo original generado (ensamblado de output/parts) frente al cuerpo corregido a mano. |
-| `ejecutar_bloque_traza.py` | sí | no | no | IRGSTROSNSTROS__PKG_LQDCN_SNSTROS, IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS | Ejecuta un bloque de PRUEBAS_SQL_TRAZA.sql contra DEV y muestra la salida de DBMS_OUTPUT. |
+| `ejecutar_bloque_traza.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS | Ejecuta un bloque de PRUEBAS_SQL_TRAZA.sql contra DEV y muestra la salida de DBMS_OUTPUT. |
 | `ejecutar_consultas_sql.py` | sí | no | no | - | Ejecuta un archivo de consultas de SOLO LECTURA contra desarrollo y muestra o guarda los resultados. |
 | `ensayar_operacion_api.py` | sí | no | no | - | Ensaya con ROLLBACK una operación de la API delgada sobre un siniestro existente (solo desarrollo). |
 | `generar_guia_qa.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Genera la guia QA de una corrida: un HTML autonomo y los archivos para publicarla en Google Apps Script. |
 | `generar_postman_api.py` | sí | no | sí | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_NVDDES_SLCTDES | Genera la coleccion de Postman de `PKG_RGSTRO_SNSTROS_API` (capa escalar para el adapter SAI) a partir de las pruebas. |
-| `instrumentar_traza.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_LQDCN_SNSTROS | Instrumenta el cuerpo de un paquete de la fabrica con trazas DBMS_OUTPUT para depurar reglas en DEV. |
+| `instrumentar_traza.py` | sí | no | no | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Instrumenta el cuerpo de un paquete de la fabrica con trazas DBMS_OUTPUT para depurar reglas en DEV. |
 | `inventario_fabrica.py` | sí | sí | sí | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Inventario de la fábrica: fases, agentes de Kiro, skills, steering, hooks y herramientas de tools/. |
 | `medir_briefs.py` | no | no | no | - | Compara, sin escribir nada ni llamar agentes, el código de la forma en los briefs de sección completos y compactos. |
 | `medir_logica.py` | no | no | no | - | Mide cuánta lógica tiene cada procedimiento de un .pkb, sin comentarios ni líneas vacías. |
 | `perfilar_consulta.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Perfila la salida de PRC_CONSULTAR_SOLICITUD para solicitudes que ya dieron código 0 en el barrido. |
 | `probar_ajuste_tamanos.py` | no | no | no | - | Ensaya, sin escribir nada, el ajuste de tamaños que hace `generate` sobre las partes ya generadas de cada corrida. |
-| `probar_altas_lote.py` | sí | no | no | PKG_RGSTRO_SNSTROS | Ensayo en lote de altas de PKG_RGSTRO_SNSTROS_API (solo desarrollo, siempre con ROLLBACK). |
+| `probar_altas_lote.py` | sí | no | no | - | Ensayo en lote de altas de PKG_RGSTRO_SNSTROS_API (solo desarrollo, siempre con ROLLBACK). |
 | `probar_api_delgada.py` | sí | sí | sí | PKG_RGSTRO_SNSTROS | Prueba en desarrollo la capa delgada `PKG_RGSTRO_SNSTROS_API` con los mismos casos de las pruebas por regla. |
-| `probar_consulta.py` | no | no | no | PKG_NVDDES_AMPRS | Prueba de solo lectura de PRC_CONSULTAR_SOLICITUD sobre solicitudes reales de desarrollo. |
+| `probar_consulta.py` | no | no | no | - | Prueba de solo lectura de PRC_CONSULTAR_SOLICITUD sobre solicitudes reales de desarrollo. |
 | `probar_consulta_rgstro.py` | no | no | no | PKG_RGSTRO_SNSTROS | Prueba de solo lectura de PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD sobre solicitudes reales de desarrollo. |
 | `resumen_tamanos.py` | no | no | no | - | Imprime, por corrida, el control "Tamaño de campos" del último report.md y cuántos avisos numéricos tiene. |
+| `sembrar_salida_agente.py` | sí | no | no | - | Siembra output/agente/ de una corrida vieja con una versión de git de sus partes, para medir la corrección manual. |
 | `simulador_adapter.py` | sí | no | sí | - | Simulador local del adapter SAI para validar la coleccion de Postman con newman, sin tocar la base. |
 | `trazabilidad_reglas_alta.py` | no | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Trazabilidad de reglas del alta de PKG_RGSTRO_SNSTROS: de la entrada al siniestro generado. |
 | `trazar_caso.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Ejecuta un caso de escenario_pruebas.json con la traza [TRZ] del paquete y muestra las líneas que importan. |

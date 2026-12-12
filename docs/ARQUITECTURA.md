@@ -84,9 +84,10 @@ debería volverse una comprobación de `verify` o una regla de `validate()`.
 
 `RESUMEN_CORRIDA.md` (fase `resumen`) y el tablero muestran por corrida, en "Calidad y costo":
 
-- **Corrección manual**: % del cuerpo final escrito a mano, sin contar la traza; líneas agregadas por clase (lógica,
-  guarda de error, traza) y procedimientos más corregidos. Sale de `output/correcciones_manuales.diff`, que escribe
-  `verify`.
+- **Corrección manual**: % del cuerpo final con código que no escribió el agente, comparado por tokens (no cuentan la
+  traza `PRC_TRZ`, los comentarios ni el formato) y procedimientos más corregidos. Suma la salida original del agente
+  (`output/agente/`, que guarda `generate`) contra las partes, donde caen las correcciones aprobadas DA-xx, y las partes
+  contra el `.pkb` (`output/correcciones_manuales.diff`, que escribe `verify`).
 - **Costo de agentes**: invocaciones por agente, fallidas (transitorias o error) y minutos, de `logs/calls.jsonl`.
 - **Pruebas en DEV**: casos ejecutados y % OK, de `pruebas_ejecutadas.json`.
 
