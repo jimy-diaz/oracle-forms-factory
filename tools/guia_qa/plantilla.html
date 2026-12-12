@@ -69,6 +69,7 @@ details { margin: var(--sb-space-2) 0; } summary { cursor: pointer; color: var(-
 .dt th.num, .dt td.num { text-align: center; width: 1%; white-space: nowrap; }
 .dt td.nowrap { white-space: nowrap; }
 .dt td.wide { min-width: 18rem; }
+.dt td.clampcol { min-width: 12rem; }
 .th-btn { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: var(--sb-space-1); width: 100%; padding: var(--sb-space-3) var(--sb-space-4); cursor: pointer; font-weight: 700; }
 th.num .th-btn { justify-content: center; }
 .th-btn:hover { background: rgba(255,255,255,.12); } .th-btn:focus-visible { outline: 2px solid var(--sb-white); outline-offset: -2px; }
@@ -166,8 +167,55 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
 .section__title { font-size: 1rem; }
 .dt__bar, .filters { padding: .75rem; border: 1px solid var(--sb-gray-l200); border-radius: 10px; background: #fff; }
 .sb-table-wrap { box-shadow: none; }
+/* Portada: avance arriba (lo que falta por probar), inventario como dato secundario */
+.home .hero__progress { position: relative; z-index: 1; flex: 1 1 30rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.kpi-prog { all: unset; box-sizing: border-box; display: grid; gap: .35rem; padding: .8rem .9rem; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
+.kpi-prog:hover, .kpi-prog:focus-visible { background: rgba(255,255,255,.22); }
+.kpi-prog:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.kpi-prog__top { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.kpi-prog__num { font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--sb-secondary); font-variant-numeric: tabular-nums; }
+.kpi-prog__pct { font-size: var(--qa-small); opacity: .92; }
+.kpi-prog__label { font-size: var(--qa-small); line-height: 1.35; }
+.kpi-prog__track { display: block; height: .4rem; border-radius: 999px; background: rgba(255,255,255,.22); overflow: hidden; }
+.kpi-prog__fill { display: block; height: 100%; border-radius: 999px; background: var(--sb-secondary); }
+.kpi-prog--alert { border-color: rgba(255,200,190,.7); background: rgba(160,20,0,.22); }
+.kpi-prog--alert .kpi-prog__num { color: #ffd9d2; }
+.home .hero__text .home__meta { margin-top: 1rem; }
+.home__personal-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.home__analysis { margin-top: 1.5rem; border: 1px solid var(--sb-gray-l200); border-radius: 12px; background: #fff; padding: .4rem 1rem; }
+.home__analysis > summary { padding: .6rem 0; font-size: 1rem; font-weight: 500; color: var(--sb-primary-d300); }
+.home__analysis[open] > summary { border-bottom: 1px solid var(--sb-gray-l200); margin-bottom: .8rem; }
+/* Leyenda única de estados */
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: .5rem 0 .75rem; font-size: var(--qa-small); color: var(--sb-gray-d200); }
+.legend > span { display: inline-flex; align-items: center; gap: .4rem; }
+/* Ficha de caso: primero la acción */
+.case__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: .75rem 0; padding: .6rem .75rem; border: 1px solid var(--sb-gray-l200); border-radius: 10px; background: var(--sb-gray-l400); }
+.case__actions-label { font-size: var(--qa-small); color: var(--sb-gray-d200); }
+.case__actions .spacer { flex: 1 1 auto; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--sb-gray-l200); border-radius: 999px; overflow: hidden; background: #fff; }
+.seg button { all: unset; box-sizing: border-box; cursor: pointer; padding: .3rem .8rem; font-size: var(--qa-small); border-right: 1px solid var(--sb-gray-l200); }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { background: var(--sb-primary-l400); }
+.seg button:focus-visible { outline: 2px solid var(--sb-primary); outline-offset: -2px; }
+.seg button[aria-pressed="true"] { background: var(--sb-gray-d200); color: #fff; font-weight: 500; }
+.seg button[aria-pressed="true"].paso { background: var(--sb-success); }
+.seg button[aria-pressed="true"].fallo { background: var(--sb-error); }
+.seg button[aria-pressed="true"].bloq { background: var(--sb-warning); color: var(--sb-black); }
+.case-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; margin-bottom: var(--sb-space-4); }
+.case-nav .grp { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.id-cell span { white-space: nowrap; }
+.clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.brand { min-width: 0; }
+.brand h1 { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 66rem) { .home__actions { grid-template-columns: repeat(2,minmax(0,1fr)); } .home .hero__stats { justify-content: flex-start; } }
-@media (max-width: 48rem) { .home .hero { padding: 1.25rem; } .home__coverage, .home__risk { grid-template-columns: 1fr; } .home-action { min-height: 7rem; } }
+@media (max-width: 48rem) { .home .hero { padding: 1.25rem; } .home__coverage, .home__risk { grid-template-columns: 1fr; } .home-action { min-height: 7rem; }
+  .home .hero__progress { grid-template-columns: 1fr 1fr; flex-basis: 100%; }
+  .sb-header { gap: .5rem; padding: 0 .75rem; }
+  .brand__logo { height: 1.6rem; padding: 2px 6px; }
+  .brand h1 { font-size: .85rem; }
+  .hbtn { padding: .4rem .55rem; }
+  .hbtn__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (max-width: 26rem) { .home .hero__progress, .home__actions { grid-template-columns: 1fr; } }
 @media print {
   @page { size: A4; margin: 14mm 12mm; }
   body { background: #fff; } #layout, .toast, dialog { display: none !important; } #printdoc { display: block; }
@@ -180,8 +228,8 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
   <button class="hamburger" id="menuToggle" type="button" aria-label="Alternar menú" aria-controls="menu" aria-expanded="true"></button>
   <span class="brand" id="brand"></span><span class="sb-header__spacer"></span>
   <span class="sb-header__badge" id="generado"></span>
-  <button type="button" class="hbtn" id="btnSearch" aria-label="Buscar en la guía"><span id="icoSearch"></span>Buscar <kbd>Ctrl K</kbd></button>
-  <button type="button" class="hbtn" id="btnPdf" aria-label="Generar guía para descargar"><span id="icoPdf"></span>Descargar guía</button>
+  <button type="button" class="hbtn" id="btnSearch" aria-label="Buscar en la guía"><span id="icoSearch"></span><span class="hbtn__txt">Buscar</span> <kbd>Ctrl K</kbd></button>
+  <button type="button" class="hbtn" id="btnPdf" aria-label="Generar guía para descargar"><span id="icoPdf"></span><span class="hbtn__txt">Descargar guía</span></button>
 </header>
 <aside class="app-sidebar" id="menu"><nav class="sidenav" id="nav" aria-label="Secciones de la guía"></nav></aside>
 <main class="app-content" id="main"></main>
@@ -226,9 +274,31 @@ const PROCS = byId(DATA.procedimientos, 'nombre'), CASES = byId(DATA.casos, 'id'
 const RULES = {}; DATA.reglas.forEach((rule) => { RULES[rule.rn] = RULES[rule.rn] || rule; });
 const LEVEL = { lectura: ['success', 'Solo lectura'], ensayo: ['warning', 'Ensayo con ROLLBACK'], commit: ['error', 'Escribe con COMMIT'] };
 const KIND = { camino_feliz: 'Camino feliz', negativo: 'Rechazo esperado', comportamiento: 'Comportamiento', caracterizacion: 'Validación de entrada' };
-const RULE_STATE = { verificada: ['success', 'Con datos y ejecutada'], con_caso: ['warning', 'Caso sin datos'], sin_caso: ['neutral', 'Sin caso'] };
-const CASE_STATE = { ejecutado: ['success', 'Con datos reales'], falla: ['error', 'Ejecutado con falla'], plantilla: ['warning', 'Plantilla: completar datos'] };
+/* Un solo vocabulario de estados en toda la guía: [color, nombre corto, qué significa] */
+const CASE_STATE = {
+  ejecutado: ['success', 'Ejecutado', 'Corrió en DEV con datos reales y dio lo esperado.'],
+  falla: ['error', 'Con falla', 'Corrió en DEV y no dio lo esperado: es un hallazgo.'],
+  plantilla: ['warning', 'Sin datos', 'Plantilla: falta elegir una solicitud que cumpla la condición.']
+};
+const RULE_STATE = {
+  verificada: ['success', 'Probada', 'Tiene al menos un caso ejecutado en DEV.'],
+  con_caso: ['warning', 'Por probar', 'Tiene casos, pero ninguno ejecutado todavía.'],
+  sin_caso: ['neutral', 'Sin caso', 'No tiene caso de prueba.']
+};
 const MARKS = [['', 'Sin revisar'], ['paso', 'Pasó'], ['fallo', 'Falló'], ['bloq', 'Bloqueado']];
+const MARK_KIND = { '': 'neutral', paso: 'success', fallo: 'error', bloq: 'warning' };
+const RULE_TYPE = { calculo: 'Cálculo', precondicion: 'Precondición', estado: 'Estado', integracion: 'Integración', validacion_campo: 'Validación de campo',
+  persistencia: 'Persistencia', seguridad: 'Seguridad', auditoria: 'Auditoría' };
+const CODE_CAT = { OK: 'Éxito', VALIDACION: 'Validación', NO_ENCONTRADO: 'No encontrado', CONFLICTO: 'Conflicto', DEPENDENCIA: 'Dependencia',
+  INTERNO: 'Error interno', NOTIFICACION: 'Aviso' };
+/* Nombre legible de un código interno: el del mapa, o el código sin guiones bajos y con mayúscula inicial */
+function humanize(map, key) {
+  if (!key) return 'Sin clasificar';
+  return map[key] || String(key).replace(/_/g, ' ').toLowerCase().replace(/^./, (c) => c.toUpperCase());
+}
+const ruleType = (key) => humanize(RULE_TYPE, key), codeCat = (key) => humanize(CODE_CAT, key);
+const markOf = (id) => (store.get('caso:' + id) || {}).res || '';
+const markLabel = (res) => (MARKS.find((x) => x[0] === res) || MARKS[0])[1];
 const OP_SHORT = { PRC_CONSULTAR_SOLICITUD: 'Consultar', PRC_REGISTRAR_SINIESTRO: 'Registrar', PRC_ANULAR_SINIESTRO: 'Anular', PRC_BORRAR_CONCEPTO: 'Borrar concepto' };
 const OP_OUT = { PRC_CONSULTAR_SOLICITUD: ['T_CONSULTA_SOLICITUD', 'T_RESULTADO'], PRC_REGISTRAR_SINIESTRO: ['T_SALIDA_REGISTRO', 'T_RESULTADO'], PRC_ANULAR_SINIESTRO: ['T_RESULTADO'], PRC_BORRAR_CONCEPTO: ['T_RESULTADO'] };
 const OP_NEEDS = {
@@ -237,13 +307,19 @@ const OP_NEEDS = {
   PRC_ANULAR_SINIESTRO: ['P_USUARIO', 'P_NMRO_SLCTUD', 'P_FCHA_MRA', 'P_NMRO_SNSTRO', 'P_RAM_CDGO'],
   PRC_BORRAR_CONCEPTO: ['P_USUARIO', 'P_NMRO_SLCTUD', 'P_FCHA_MRA', 'P_NMRO_SNSTRO', 'P_RAM_CDGO', 'P_CNCPTO_VLOR']
 };
-const state = { view: 'inicio', id: null, tab: 'casos', f: {}, t: {} };
+const state = { view: 'inicio', id: null, tab: 'casos', f: {}, t: {}, nav: null, back: {} };
 
 /* ---------- almacenamiento local (anotaciones del probador) ---------- */
 const MEM = {};
+/* La clave es por paquete, no por fecha de generación: al publicar una versión nueva de la guía, las marcas siguen.
+   Las guías anteriores guardaban con la fecha (guiaqa:<fecha>:<clave>); si no hay valor nuevo se toma el más reciente de esas. */
 const store = {
-  key: (k) => 'guiaqa:' + DATA.generado + ':' + k,
-  get(k) { try { const v = localStorage.getItem(this.key(k)); return v ? JSON.parse(v) : null; } catch (e) { return MEM[k] || null; } },
+  key: (k) => 'guiaqa:' + DATA.paquete + ':' + k,
+  legacy(k) {
+    const old = Object.keys(localStorage).filter((name) => /^guiaqa:\d{4}-\d{2}-\d{2}:/.test(name) && name.endsWith(':' + k)).sort();
+    return old.length ? localStorage.getItem(old[old.length - 1]) : null;
+  },
+  get(k) { try { const v = localStorage.getItem(this.key(k)) || this.legacy(k); return v ? JSON.parse(v) : null; } catch (e) { return MEM[k] || null; } },
   set(k, v) { try { localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) { MEM[k] = v; } }
 };
 
@@ -261,6 +337,10 @@ function opChip(name) { return chip(OP_SHORT[name] || name, () => go('operacione
 function table(headers, rows, dense) {
   return el('div', { class: 'sb-table-wrap' }, el('table', { class: 'sb-table' + (dense ? ' sb-table--dense' : '') },
     el('thead', {}, el('tr', {}, headers.map((h) => el('th', {}, h)))), el('tbody', {}, rows)));
+}
+function stateBadge(map, key) { const s = map[key] || ['neutral', key]; return badge(s[0], s[1]); }
+function legend(map) {
+  return el('div', { class: 'legend', role: 'note', 'aria-label': 'Qué significa cada estado' }, Object.values(map).map(([kind, label, desc]) => el('span', {}, badge(kind, label), desc)));
 }
 function titleBlock(iconName, text) { return el('h3', { class: 'section__title' }, icon(iconName), text); }
 function stat(iconName, num, label) { return el('div', { class: 'hero__stat' }, el('span', { class: 'hero__stat-icon' }, icon(iconName)), el('span', { class: 'hero__stat-num' }, num), el('span', { class: 'hero__stat-label' }, label)); }
@@ -342,8 +422,8 @@ function dtable(id, cols, rows, opts) {
     const slice = list.slice(st.page * st.size, (st.page + 1) * st.size);
     const head = cols.map((c, i) => el('th', { scope: 'col', class: c.num ? 'num' : '', 'aria-sort': st.sort === i ? (st.dir === 1 ? 'ascending' : 'descending') : false },
       el('button', { type: 'button', class: 'th-btn', title: 'Ordenar por ' + c.label, onclick: () => { st.dir = st.sort === i ? -st.dir : 1; st.sort = i; draw(); } }, c.label, icon(st.sort === i ? (st.dir === 1 ? 'up' : 'down') : 'sort'))));
-    const trs = slice.length ? slice.map((r) => el('tr', o.onRow ? { class: 'row-link', tabindex: '0', onclick: () => o.onRow(r), onkeydown: (e) => { if (e.key === 'Enter') o.onRow(r); } } : {},
-      cols.map((c) => el('td', { class: (c.num ? 'num ' : '') + (c.wide ? 'wide ' : '') + (c.nowrap ? 'nowrap' : '') }, c.cell ? c.cell(r) : c.get(r)))))
+    const trs = slice.length ? slice.map((r) => el('tr', o.onRow ? { class: 'row-link', tabindex: '0', onclick: () => o.onRow(r, list), onkeydown: (e) => { if (e.key === 'Enter') o.onRow(r, list); } } : {},
+      cols.map((c) => el('td', { class: (c.num ? 'num ' : '') + (c.wide ? 'wide ' : '') + (c.clamp ? 'clampcol ' : '') + (c.nowrap ? 'nowrap' : '') }, c.cell ? c.cell(r) : c.clamp ? el('span', { class: 'clamp2', title: c.get(r) }, c.get(r)) : c.get(r)))))
       : [el('tr', {}, el('td', { class: 'dt__empty', colspan: cols.length }, 'Ningún registro coincide con el filtro.'))];
     body.replaceChildren(el('div', { class: 'sb-table-wrap' }, el('table', { class: 'sb-table' }, el('thead', {}, el('tr', {}, head)), el('tbody', {}, trs))));
     count.textContent = list.length === rows.length ? rows.length + ' registros' : list.length + ' de ' + rows.length + ' registros';
@@ -363,12 +443,48 @@ function dtable(id, cols, rows, opts) {
 }
 
 /* ---------- anotaciones del probador ---------- */
-function markBox(kind, id) {
-  const key = kind + ':' + id, cur = store.get(key) || { res: '', nota: '' };
-  const save = () => store.set(key, { res: sel.value, nota: note.value });
-  const sel = selectBox(MARKS, cur.res, () => { save(); toast('Anotación guardada en este navegador'); });
-  const note = el('textarea', { placeholder: 'Qué obtuviste, solicitud usada, observaciones…', onchange: save }); note.value = cur.nota;
-  return el('div', { class: 'qa-box' }, field('Mi resultado', sel), field('Mis notas (solo en este navegador)', note));
+/* Barra de acciones de un caso: marcar el resultado, buscar el dato que falta y copiar el bloque */
+function explorerFilters(c) {
+  const tables = new Set(DATA.diccionario.map((d) => d.tabla));
+  const tabla = (c.efecto_bd || []).find((t) => tables.has(t));
+  return tabla ? { tabla, desde: c.id } : { desde: c.id };
+}
+function caseActions(c) {
+  const key = 'caso:' + c.id;
+  const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Mi resultado para ' + c.id });
+  const paint = () => seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.res === markOf(c.id))));
+  MARKS.forEach(([res, label]) => seg.append(el('button', { type: 'button', class: res, 'data-res': res, onclick: () => {
+    store.set(key, { ...(store.get(key) || {}), res }); paint(); toast(res ? 'Marcado como «' + label + '» en este navegador' : 'Marca quitada');
+  } }, label)));
+  paint();
+  return el('div', { class: 'case__actions' }, el('span', { class: 'case__actions-label' }, 'Mi resultado'), seg, el('span', { class: 'spacer' }),
+    c.estado === 'plantilla' ? el('button', { type: 'button', class: 'sb-btn sb-btn--primary', title: 'Abre el explorador con una tabla de este caso para encontrar una solicitud',
+      onclick: () => go('consultas', null, explorerFilters(c)) }, icon('search'), ' Buscar dato') : null,
+    c.sql ? el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: (e) => copyText(c.sql, e.currentTarget) }, icon('code'), ' Copiar bloque') : null);
+}
+function caseNotes(c) {
+  const key = 'caso:' + c.id, note = el('textarea', { placeholder: 'Qué obtuviste, solicitud usada, observaciones…',
+    onchange: () => { store.set(key, { ...(store.get(key) || {}), nota: note.value }); toast('Nota guardada en este navegador'); } });
+  note.value = (store.get(key) || {}).nota || '';
+  return el('details', { open: Boolean(note.value) }, el('summary', {}, 'Mis notas (solo en este navegador)'), note);
+}
+/* Siguiente caso sin marcar, recorriendo la lista desde el caso actual */
+function nextPending(ids, from) {
+  for (let step = 1; step <= ids.length; step += 1) { const id = ids[(from + step) % ids.length]; if (!markOf(id)) return id; }
+  return null;
+}
+function caseNav(c) {
+  const ids = state.nav && state.nav.includes(c.id) ? state.nav : DATA.casos.map((x) => x.id), i = ids.indexOf(c.id);
+  const pending = nextPending(ids, i);
+  const move = (id) => { state.id = id; try { history.replaceState(null, '', '#casos/' + encodeURIComponent(id)); } catch (error) { /* iframe */ } render(); window.scrollTo(0, 0); };
+  return el('div', { class: 'case-nav' },
+    el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: () => go('casos', null) }, icon('back'), ' Casos'),
+    el('span', { class: 'count' }, 'Caso ' + (i + 1) + ' de ' + ids.length + (state.nav ? ' de tu lista filtrada' : '')),
+    el('div', { class: 'grp' },
+      el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', disabled: i <= 0, onclick: () => move(ids[i - 1]) }, '← Anterior'),
+      el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', disabled: i >= ids.length - 1, onclick: () => move(ids[i + 1]) }, 'Siguiente →'),
+      el('button', { type: 'button', class: 'sb-btn sb-btn--primary', disabled: !pending, title: 'El próximo caso que no has marcado', onclick: () => move(pending) },
+        pending ? 'Siguiente pendiente' : 'Todo marcado')));
 }
 function marksSummary() {
   const out = { paso: 0, fallo: 0, bloq: 0 };
@@ -376,7 +492,7 @@ function marksSummary() {
   return out;
 }
 function exportMarks() {
-  const rows = DATA.casos.map((c) => { const m = store.get('caso:' + c.id) || {}; return [c.id, c.regla, c.operacion, c.esperado.codigo, (MARKS.find((x) => x[0] === (m.res || '')) || [])[1], m.nota || '']; });
+  const rows = DATA.casos.map((c) => { const m = store.get('caso:' + c.id) || {}; return [c.id, c.regla, c.operacion, c.esperado.codigo, markLabel(m.res || ''), m.nota || '']; });
   downloadFile('mis_resultados_qa.csv', csvText(['Caso', 'Regla', 'Operación', 'Código esperado', 'Mi resultado', 'Notas'], rows), 'text/csv');
 }
 
@@ -389,7 +505,7 @@ function opWarnings(op) {
 }
 function caseCard(c) {
   const level = c.operacion ? LEVEL[OPS[c.operacion].nivel] : null, exp = c.esperado || {};
-  const head = el('div', { class: 'case__head' }, el('span', { class: 'case__id' }, c.id), badge(CASE_STATE[c.estado][0], CASE_STATE[c.estado][1]),
+  const head = el('div', { class: 'case__head' }, el('span', { class: 'case__id' }, c.id), stateBadge(CASE_STATE, c.estado),
     c.via === 'commit' ? badge('success', 'Con COMMIT en DEV') : c.via === 'ensayo' ? badge('info', 'Ensayo con ROLLBACK en DEV') : null,
     c.tipo ? badge('info', KIND[c.tipo] || c.tipo) : null, level ? badge(level[0], level[1]) : null);
   const kv = el('dl', { class: 'kv' },
@@ -408,31 +524,41 @@ function caseCard(c) {
     c.consultas.map((q) => codeBlock(q.sql, q.titulo)), el('p', { class: 'note' }, 'Para otras tablas o columnas usa el ', chip('Explorador de consultas', () => go('consultas', null)), '.')) : null;
   const note = c.estado === 'plantilla' ? alertBox('info',
     c.motivo ? el('p', {}, el('strong', {}, (c.categoria || 'Sin datos') + ': '), c.motivo) : null,
-    el('p', {}, 'Este caso aún no tiene datos reales. Reemplaza cada COMPLETAR con una solicitud que cumpla la condición; las consultas de abajo te ayudan a encontrarla.')) : null;
-  return el('article', { class: 'sb-card case' + (c.estado === 'falla' ? ' case--failed' : ''), id: 'caso-' + c.id }, head, el('p', { class: 'case__title' }, c.titulo), kv,
-    c.descripcion && c.descripcion !== c.titulo ? el('p', { class: 'note' }, c.descripcion) : null, note,
-    c.sql ? codeBlock(c.sql, c.operacion + ' · ' + exp.codigo) : null, queries, checks, tech, markBox('caso', c.id));
+    el('p', {}, 'Este caso aún no tiene datos reales. Reemplaza cada COMPLETAR con una solicitud que cumpla la condición: «Buscar dato» abre el explorador con una tabla del caso, y las consultas de abajo también ayudan.')) : null;
+  return el('article', { class: 'sb-card case' + (c.estado === 'falla' ? ' case--failed' : ''), id: 'caso-' + c.id }, head, el('p', { class: 'case__title' }, c.titulo),
+    caseActions(c), kv, c.descripcion && c.descripcion !== c.titulo ? el('p', { class: 'note' }, c.descripcion) : null, note,
+    c.sql ? codeBlock(c.sql, c.operacion + ' · ' + exp.codigo) : null, queries, checks, tech, caseNotes(c));
+}
+/* Identificador que solo se parte en los guiones bajos: TC-RN-013-1 queda entero, TC-OP-PRC_CONSULTAR_SOLICITUD puede bajar de línea */
+function idCell(id) {
+  const parts = String(id).split('_');
+  return el('strong', { class: 'id-cell' }, parts.flatMap((part, i) => [el('span', {}, (i ? '_' : '') + part), i < parts.length - 1 ? el('wbr') : null]));
 }
 function caseColumns() {
   return [
-    { label: 'Caso', get: (c) => c.id, cell: (c) => el('strong', {}, c.id), nowrap: true },
-    { label: 'Qué prueba', get: (c) => c.titulo, wide: true },
+    { label: 'Caso', get: (c) => c.id, cell: (c) => idCell(c.id) },
+    { label: 'Qué prueba', get: (c) => c.titulo, clamp: true },
     { label: 'Regla', get: (c) => c.regla || '', nowrap: true },
     { label: 'Operación', get: (c) => OP_SHORT[c.operacion] || '', nowrap: true },
     { label: 'Esperado', get: (c) => Number(c.esperado.codigo), num: true },
-    { label: 'Estado', get: (c) => CASE_STATE[c.estado][1], cell: (c) => badge(CASE_STATE[c.estado][0], CASE_STATE[c.estado][1]), nowrap: true },
-    { label: 'Mi resultado', get: (c) => (MARKS.find((x) => x[0] === ((store.get('caso:' + c.id) || {}).res || '')) || [])[1], nowrap: true }
+    { label: 'Estado', get: (c) => CASE_STATE[c.estado][1], cell: (c) => stateBadge(CASE_STATE, c.estado), nowrap: true },
+    { label: 'Mi resultado', get: (c) => markLabel(markOf(c.id)), cell: (c) => badge(MARK_KIND[markOf(c.id)], markLabel(markOf(c.id))), nowrap: true }
   ];
 }
 
 /* ---------- vistas ---------- */
+function progressCard(num, total, label, onclick, alert) {
+  const pct = total ? Math.round(100 * num / total) : 0;
+  return el('button', { type: 'button', class: 'kpi-prog' + (alert ? ' kpi-prog--alert' : ''), onclick, title: 'Ver la lista' },
+    el('span', { class: 'kpi-prog__top' }, el('span', { class: 'kpi-prog__num' }, num), total ? el('span', { class: 'kpi-prog__pct' }, pct + ' % de ' + total) : null),
+    el('span', { class: 'kpi-prog__label' }, label),
+    total ? el('span', { class: 'kpi-prog__track', 'aria-hidden': 'true' }, el('span', { class: 'kpi-prog__fill', style: 'width:' + pct + '%' })) : null);
+}
 function viewInicio() {
-  const exec = DATA.casos.filter((c) => c.estado === 'ejecutado').length;
+  const exec = DATA.casos.filter((c) => c.estado === 'ejecutado').length, fails = DATA.casos.filter((c) => c.estado === 'falla');
   const rv = DATA.reglas.filter((r) => r.estado === 'verificada').length, rc = DATA.reglas.filter((r) => r.estado === 'con_caso').length;
   const pub = DATA.procedimientos.filter((p) => p.visibilidad === 'publico').length, m = marksSummary(), done = m.paso + m.fallo + m.bloq;
   const open = DATA.preguntas.filter((q) => q.estado === 'abierta' && !answerOf(q)).length;
-  const failed = DATA.casos.find((c) => c.estado === 'falla');
-  const stateNames = { ejecutado: 'Con datos reales', falla: 'Con falla', plantilla: 'Plantilla' };
   const questionNames = { arquitectura: 'Arquitectura', negocio: 'Negocio' };
   const caseStates = countBy(DATA.casos, 'estado'), caseTypes = countBy(DATA.casos, 'tipo'), casesByOperation = countBy(DATA.casos, 'operacion');
   const ruleTypes = countBy(DATA.reglas, 'tipo'), ruleModes = countBy(DATA.reglas, 'modo');
@@ -441,60 +567,70 @@ function viewInicio() {
     const key = q.responsable + '|' + q.prioridad; questionMatrix[key] = (questionMatrix[key] || 0) + 1;
   });
   const distributions = [
-    dashCard('Casos por estado', Object.entries(caseStates).map(([key, value]) => ({ key, value, label: stateNames[key] || key, total: DATA.casos.length })),
+    dashCard('Casos por estado', Object.entries(caseStates).map(([key, value]) => ({ key, value, label: (CASE_STATE[key] || [0, key])[1], total: DATA.casos.length })),
       (x) => go('casos', null, { cst: x.key })),
     dashCard('Casos por tipo', Object.entries(caseTypes).map(([key, value]) => ({ key, value, label: KIND[key] || 'Sin clasificar', total: DATA.casos.length })),
       (x) => go('casos', null, { ckind: x.key })),
     dashCard('Casos por operación principal', DATA.operaciones.map((op) => ({ key: op.nombre, value: casesByOperation[op.nombre] || 0, label: OP_SHORT[op.nombre] || op.nombre, total: DATA.casos.length })),
       (x) => go('casos', null, { cop: x.key })),
-    dashCard('Reglas por tipo', Object.entries(ruleTypes).map(([key, value]) => ({ key, value, label: key, total: DATA.reglas.length })),
+    dashCard('Reglas por tipo', Object.entries(ruleTypes).map(([key, value]) => ({ key, value, label: ruleType(key), total: DATA.reglas.length })),
       (x) => go('reglas', null, { rtp: x.key })),
     dashCard('Estrategia de migración', Object.entries(ruleModes).map(([key, value]) => ({ key, value, label: key === 'adaptada' ? 'Adaptada a la API' : 'Directa', total: DATA.reglas.length })),
       (x) => go('reglas', null, { rmode: x.key })),
-    dashCard('Códigos por categoría', Object.entries(codeCategories).map(([key, value]) => ({ key, value, label: key, total: DATA.codigos.length })),
+    dashCard('Códigos por categoría', Object.entries(codeCategories).map(([key, value]) => ({ key, value, label: codeCat(key), total: DATA.codigos.length })),
       (x) => go('codigos', null, { kcat: x.key })),
     dashCard('Preguntas abiertas · responsable y prioridad', Object.entries(questionMatrix).map(([key, value]) => {
-      const [owner, priority] = key.split('|'); return { key, value, label: (questionNames[owner] || owner) + ' · ' + priority, total: open, owner, priority };
+      const [owner, priority] = key.split('|'); return { key, value, label: (questionNames[owner] || owner) + ' · prioridad ' + priority, total: open, owner, priority };
     }), (x) => go('preguntas', null, { qr: x.owner, qp: x.priority, qs: 'no' }))
   ];
   const action = (iconName, title, description, view, id) => el('button', { type: 'button', class: 'home-action', onclick: () => go(view, id || null) },
     el('span', { class: 'home-action__icon' }, icon(iconName)), el('strong', {}, title), el('small', {}, description));
+  const ids = DATA.casos.map((c) => c.id), pending = nextPending(ids, -1);
   return el('div', {},
     DATA.perfil === 'compartible' ? alertBox('info', el('p', {}, el('strong', {}, 'Versión compartible. '), 'Los números de solicitud y siniestro están reemplazados por tokens (SOL-xxxxxx) y los nombres internos por alias. Sirve para revisar la guía, no para ejecutar los bloques.')) : null,
     el('div', { class: 'home' },
-      el('section', { class: 'hero sb-card' }, el('div', { class: 'hero__text' }, el('span', { class: 'eyebrow' }, 'Centro de pruebas · Ambiente ' + (DATA.tecnico.ambiente || 'DEV')),
-        el('h2', {}, 'Prueba ' + DATA.paquete),
-        el('p', {}, 'Encuentra un escenario, ejecuta el bloque indicado en tu cliente SQL y compara el resultado. Esta guía es una instantánea de QA; no se conecta a Oracle ni ejecuta cambios.')),
-        el('div', { class: 'hero__stats' }, stat('package', pub, 'operaciones públicas'), stat('shield', DATA.reglas.length, 'reglas'), stat('pencil', DATA.casos.length, 'casos'),
-          el('div', { class: 'home__meta' }, el('span', {}, 'Datos generados: ' + DATA.generado), el('span', {}, 'Versión estática')))),
+      el('section', { class: 'hero sb-card' },
+        el('div', { class: 'hero__text' }, el('span', { class: 'eyebrow' }, 'Centro de pruebas · Ambiente ' + (DATA.tecnico.ambiente || 'DEV')),
+          el('h2', {}, 'Prueba ' + DATA.paquete),
+          el('p', {}, 'Encuentra un escenario, ejecuta el bloque indicado en tu cliente SQL y compara el resultado. Esta guía es una instantánea de QA; no se conecta a Oracle ni ejecuta cambios.'),
+          el('div', { class: 'home__meta' }, el('span', {}, pub + ' operaciones públicas'), el('span', {}, DATA.reglas.length + ' reglas'), el('span', {}, DATA.casos.length + ' casos'),
+            el('span', {}, 'Datos del ' + DATA.generado), el('span', {}, 'Versión estática'))),
+        el('div', { class: 'hero__progress', role: 'group', 'aria-label': 'Avance de las pruebas' },
+          progressCard(exec, DATA.casos.length, 'casos ejecutados en DEV', () => go('casos', null, { cst: 'ejecutado' })),
+          progressCard(rv, DATA.reglas.length, 'reglas probadas', () => go('reglas', null, { rst: 'verificada' })),
+          progressCard(fails.length, null, fails.length === 1 ? 'caso con falla por revisar' : 'casos con falla por revisar', () => go('casos', null, { cst: 'falla' }), fails.length > 0),
+          progressCard(open, null, open === 1 ? 'pregunta abierta para negocio' : 'preguntas abiertas para negocio', () => go('preguntas', null, { qs: 'no' })))),
       el('section', {}, el('div', { class: 'home__intro' }, el('h2', {}, '¿Qué necesitas hacer?'), el('p', {}, 'Accesos directos al trabajo habitual de QA')),
         el('div', { class: 'home__actions' },
           action('package', 'Probar una operación', 'Parámetros, escenarios y resultado esperado.', 'operaciones'),
           action('pencil', 'Revisar casos', 'Filtra escenarios por operación y estado.', 'casos'),
           action('shield', 'Consultar una regla', 'Busca reglas y abre su cobertura de pruebas.', 'reglas'),
           action('search', 'Explorar datos', 'Prepara consultas SELECT para DEV.', 'consultas'))),
-      failed ? el('section', { class: 'home__section' }, alertBox('error', el('p', {}, el('strong', {}, 'Caso ejecutado con diferencia: '), caseChip(failed.id), ' · ', failed.titulo,
-        failed.obtenido !== undefined ? ' (obtenido: ' + failed.obtenido + ', esperado: ' + (failed.esperado || {}).codigo + '). ' : '. ',
-        chip('Revisar el caso', () => go('casos', failed.id))))) : null,
-      open ? el('section', { class: 'home__section' }, alertBox('warning', el('p', {}, el('strong', {}, open + ' preguntas abiertas para negocio y arquitectura. '),
-        'Pueden afectar la interpretación de algunos resultados. ', chip('Revisar preguntas', () => go('preguntas', null))))) : null,
-      el('section', { class: 'home__section' }, el('h2', { class: 'group__title' }, 'Clasificación de la migración'),
-        el('p', { class: 'note' }, 'Selecciona una barra para abrir la lista con ese filtro aplicado. Este conteo usa la operación principal asignada a cada caso; en la ficha de una operación también aparecen casos relacionados que se ejercitan indirectamente.'),
-        DATA.migracion && DATA.migracion.reglas_descartadas ? alertBox('info', el('p', {}, el('strong', {}, DATA.migracion.reglas_descartadas + ' reglas descartadas en la clasificación de Forms. '), 'No forman parte de las reglas aplicables al paquete.')) : null,
-        el('div', { class: 'dash-grid' }, distributions)),
-      el('section', { class: 'home__section' }, el('h2', { class: 'group__title' }, 'Cobertura de la guía'),
-        el('div', { class: 'home__coverage' },
-          el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos'), bar('Con datos reales', exec, DATA.casos.length, 'ok'), bar('Plantilla por completar', DATA.casos.length - exec - DATA.casos.filter((c) => c.estado === 'falla').length, DATA.casos.length, 'warn'),
-            DATA.tecnico.casos_con_falla ? el('p', { class: 'count' }, DATA.tecnico.casos_con_falla + ' ejecutado(s) con falla') : null),
-          el('div', { class: 'sb-card card' }, el('h3', {}, 'Reglas'), bar('Con caso ejecutado', rv, DATA.reglas.length, 'ok'), bar('Con caso pendiente', rc, DATA.reglas.length, 'warn'), bar('Sin caso asignado', Math.max(0, DATA.reglas.length - rv - rc), DATA.reglas.length, 'bad')),
-          el('div', { class: 'sb-card card' }, el('h3', {}, 'Tu avance en este navegador'), bar('Casos revisados', done, DATA.casos.length, 'ok'),
-            el('p', { class: 'count' }, m.paso + ' pasaron · ' + m.fallo + ' fallaron · ' + m.bloq + ' bloqueados'),
+      fails.length ? el('section', { class: 'home__section' }, alertBox('error', el('p', {}, el('strong', {}, 'Caso ejecutado con diferencia: '), caseChip(fails[0].id), ' · ', fails[0].titulo,
+        fails[0].obtenido !== undefined ? ' (obtenido: ' + fails[0].obtenido + ', esperado: ' + (fails[0].esperado || {}).codigo + '). ' : '. ',
+        chip('Revisar el caso', () => go('casos', fails[0].id))))) : null,
+      el('section', { class: 'home__section' }, el('h2', { class: 'group__title' }, 'Tu avance'),
+        el('div', { class: 'home__personal' },
+          el('div', {}, el('p', {}, el('strong', {}, done + ' de ' + DATA.casos.length), ' casos marcados en este navegador'),
+            el('p', { class: 'count' }, m.paso + ' pasaron · ' + m.fallo + ' fallaron · ' + m.bloq + ' bloqueados. Las marcas no se comparten: exporta tu avance para enviarlo.')),
+          el('div', { class: 'home__personal-actions' },
+            pending ? el('button', { type: 'button', class: 'sb-btn sb-btn--primary', onclick: () => go('casos', pending, null, ids) }, 'Siguiente caso pendiente') : null,
             el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: exportMarks }, icon('download'), ' Exportar mi avance')))),
       el('section', { class: 'home__section' }, el('h2', { class: 'group__title' }, 'Antes de ejecutar'),
         el('div', { class: 'home__risk' },
           el('div', {}, badge('success', 'Solo lectura'), el('p', {}, 'Consultas SELECT. No escriben información.')),
           el('div', {}, badge('warning', 'Ensayo · ROLLBACK'), el('p', {}, 'Ejecutar solo en DEV; deshace los cambios transaccionales.')),
-          el('div', {}, badge('error', 'COMMIT'), el('p', {}, 'Confirma cambios en DEV. Requiere autorización del equipo.'))))));
+          el('div', {}, badge('error', 'COMMIT'), el('p', {}, 'Confirma cambios en DEV. Requiere autorización del equipo.')))),
+      el('details', { class: 'home__analysis' }, el('summary', {}, 'Análisis de la migración: cobertura y distribución de casos, reglas y códigos'),
+        el('div', { class: 'home__coverage' },
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos'), bar(CASE_STATE.ejecutado[1], exec, DATA.casos.length, 'ok'),
+            bar(CASE_STATE.plantilla[1], caseStates.plantilla || 0, DATA.casos.length, 'warn'), bar(CASE_STATE.falla[1], fails.length, DATA.casos.length, 'bad')),
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Reglas'), bar(RULE_STATE.verificada[1], rv, DATA.reglas.length, 'ok'), bar(RULE_STATE.con_caso[1], rc, DATA.reglas.length, 'warn'),
+            bar(RULE_STATE.sin_caso[1], Math.max(0, DATA.reglas.length - rv - rc), DATA.reglas.length, 'bad')),
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Preguntas'), bar('Abiertas', open, DATA.preguntas.length, 'warn'), bar('Con respuesta', DATA.preguntas.length - open, DATA.preguntas.length, 'ok'))),
+        el('p', { class: 'note' }, 'Selecciona una barra para abrir la lista con ese filtro aplicado. Este conteo usa la operación principal asignada a cada caso; en la ficha de una operación también aparecen casos relacionados que se ejercitan indirectamente.'),
+        DATA.migracion && DATA.migracion.reglas_descartadas ? alertBox('info', el('p', {}, el('strong', {}, DATA.migracion.reglas_descartadas + ' reglas descartadas en la clasificación de Forms. '), 'No forman parte de las reglas aplicables al paquete.')) : null,
+        el('div', { class: 'dash-grid' }, distributions))));
 }
 
 function viewOperaciones() {
@@ -526,11 +662,11 @@ function opCases(op) {
   const shown = list.slice(0, shownMax);
   const search = el('input', { type: 'search', placeholder: 'caso, regla o dato', value: f.q || '', 'aria-label': 'Buscar caso' });
   search.addEventListener('input', () => { clearTimeout(state.timer); state.timer = setTimeout(() => { f.q = search.value; f.more = 0; render(true); }, 250); });
-  return el('div', {}, el('p', { class: 'note' }, 'Empieza por un caso con datos reales. Abre el escenario para revisar el resultado esperado y copiar el bloque de prueba; las consultas complementarias son de solo lectura.'),
+  return el('div', {}, el('p', { class: 'note' }, 'Empieza por un caso ejecutado. Abre el escenario para revisar el resultado esperado y copiar el bloque de prueba; las consultas complementarias son de solo lectura.'),
     el('div', { class: 'filters' }, field('Buscar', search),
     field('Tipo', selectBox([['', 'Todos'], ...Object.entries(KIND)], f.kind || '', (v) => { f.kind = v; f.more = 0; render(); })),
-    field('Estado', selectBox([['', 'Todos'], ['ejecutado', 'Con datos reales'], ['falla', 'Con falla'], ['plantilla', 'Plantilla']], f.cstate || '', (v) => { f.cstate = v; f.more = 0; render(); }))),
-    el('p', { class: 'count' }, 'Se muestran ' + shown.length + ' de ' + list.length + ' casos. Los que tienen datos reales van primero.'), shown.map((c) => caseCard(c)),
+    field('Estado', selectBox([['', 'Todos'], ...Object.entries(CASE_STATE).map(([k, v]) => [k, v[1]])], f.cstate || '', (v) => { f.cstate = v; f.more = 0; render(); }))),
+    legend(CASE_STATE), el('p', { class: 'count' }, 'Se muestran ' + shown.length + ' de ' + list.length + ' casos. Los ejecutados van primero.'), shown.map((c) => caseCard(c)),
     list.length > shown.length ? el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: () => { f.more = shownMax + 20; render(); } }, 'Ver ' + Math.min(20, list.length - shown.length) + ' más (faltan ' + (list.length - shown.length) + ')') : null);
 }
 function typeTable(name) {
@@ -559,9 +695,9 @@ function ruleRows(rns) { return rns.filter((rn) => RULES[rn]).map((rn) => RULES[
 function ruleColumns() {
   return [
     { label: 'Regla', get: (r) => r.rn, cell: (r) => el('strong', {}, r.rn), nowrap: true },
-    { label: 'Qué valida', get: (r) => r.titulo, wide: true },
-    { label: 'Tipo', get: (r) => r.tipo || '', nowrap: true },
-    { label: 'Estado de prueba', get: (r) => RULE_STATE[r.estado][1], cell: (r) => badge(RULE_STATE[r.estado][0], RULE_STATE[r.estado][1]), nowrap: true },
+    { label: 'Qué valida', get: (r) => r.titulo, clamp: true },
+    { label: 'Tipo', get: (r) => ruleType(r.tipo), nowrap: true },
+    { label: 'Estado de prueba', get: (r) => RULE_STATE[r.estado][1], cell: (r) => stateBadge(RULE_STATE, r.estado), nowrap: true },
     { label: 'Casos', get: (r) => r.casos.length, num: true }
   ];
 }
@@ -625,14 +761,14 @@ function viewReglas() {
     el('p', { class: 'note' }, 'Extracción de las reglas que el paquete migró de la forma. «Exportar CSV» baja lo que ves en la tabla; los botones «Reglas completas» incluyen descripción, tablas, origen y casos.'),
     el('div', { class: 'filters' },
       field('Estado de prueba', selectBox([['', 'Todos'], ...Object.entries(RULE_STATE).map(([k, v]) => [k, v[1]])], f.rst || '', (v) => { f.rst = v; render(); })),
-      field('Tipo', selectBox([['', 'Todos'], ...types.map((t) => [t, t])], f.rtp || '', (v) => { f.rtp = v; render(); })),
+      field('Tipo', selectBox([['', 'Todos'], ...types.map((t) => [t, ruleType(t)])], f.rtp || '', (v) => { f.rtp = v; render(); })),
       field('Modo', selectBox([['', 'Todos'], ['directa', 'Directa'], ['adaptada', 'Adaptada a la API']], f.rmode || '', (v) => { f.rmode = v; render(); }))),
-    dtable('reglas', ruleColumns(), list, { onRow: (r) => go('reglas', r.rn), csv: 'reglas', placeholder: 'RN, título o texto…', extra }));
+    legend(RULE_STATE), dtable('reglas', ruleColumns(), list, { onRow: (r) => go('reglas', r.rn), csv: 'reglas', placeholder: 'RN, título o texto…', extra }));
 }
 function fichaRegla(r) {
   const ops = DATA.operaciones.filter((o) => o.reglas.includes(r.rn)), cases = r.casos.map((id) => CASES[id]);
   return el('div', {}, crumbs('reglas', 'Reglas'), el('h2', { class: 'group__title' }, r.rn + ' · ' + r.titulo),
-    el('div', { class: 'badges' }, badge(RULE_STATE[r.estado][0], RULE_STATE[r.estado][1]), badge('info', r.tipo), badge('neutral', r.modo === 'adaptada' ? 'Adaptada a la API' : 'Directa')),
+    el('div', { class: 'badges' }, stateBadge(RULE_STATE, r.estado), badge('info', ruleType(r.tipo)), badge('neutral', r.modo === 'adaptada' ? 'Adaptada a la API' : 'Directa')),
     el('p', {}, r.descripcion), r.regla_api ? alertBox('info', el('p', {}, el('strong', {}, 'Cómo queda en el paquete. '), r.regla_api)) : null,
     el('dl', { class: 'kv' }, r.mensaje ? [el('dt', {}, 'Mensaje original'), el('dd', {}, r.mensaje)] : null, r.tablas.length ? [el('dt', {}, 'Tablas'), el('dd', {}, r.tablas.join(', '))] : null, r.origen ? [el('dt', {}, 'Origen en la forma'), el('dd', {}, r.origen)] : null),
     el('section', { class: 'sb-card section' }, titleBlock('bolt', 'Dónde se prueba'), el('h4', {}, 'Operaciones que la aplican'), el('div', { class: 'chips' }, ops.map((o) => opChip(o.nombre))),
@@ -642,15 +778,18 @@ function fichaRegla(r) {
 }
 
 function viewCasos() {
-  if (state.id) return el('div', {}, crumbs('casos', 'Casos'), caseCard(CASES[state.id]));
+  if (state.id) return el('div', {}, caseNav(CASES[state.id]), caseCard(CASES[state.id]));
   const f = state.f;
-  const list = DATA.casos.filter((c) => (!f.cop || c.operacion === f.cop) && (!f.cst || c.estado === f.cst) && (!f.ckind || (c.tipo || 'sin_clasificar') === f.ckind));
+  const list = DATA.casos.filter((c) => (!f.cop || c.operacion === f.cop) && (!f.cst || c.estado === f.cst) && (!f.ckind || (c.tipo || 'sin_clasificar') === f.ckind)
+    && (f.cmark === undefined || markOf(c.id) === f.cmark));
   return el('div', {}, el('h2', { class: 'group__title' }, 'Todos los casos de prueba'),
     el('div', { class: 'filters' },
       field('Operación', selectBox([['', 'Todas'], ...DATA.operaciones.map((o) => [o.nombre, OP_SHORT[o.nombre]])], f.cop || '', (v) => { f.cop = v; render(); })),
-      field('Estado', selectBox([['', 'Todos'], ['ejecutado', 'Con datos reales'], ['falla', 'Con falla'], ['plantilla', 'Plantilla']], f.cst || '', (v) => { f.cst = v; render(); })),
-      field('Tipo', selectBox([['', 'Todos'], ...Object.entries(KIND).map(([k, v]) => [k, v]), ['sin_clasificar', 'Sin clasificar']], f.ckind || '', (v) => { f.ckind = v; render(); }))),
-    dtable('casos', caseColumns(), list, { onRow: (c) => go('casos', c.id), csv: 'casos', placeholder: 'Caso, regla o dato…' }));
+      field('Estado', selectBox([['', 'Todos'], ...Object.entries(CASE_STATE).map(([k, v]) => [k, v[1]])], f.cst || '', (v) => { f.cst = v; render(); })),
+      field('Tipo', selectBox([['', 'Todos'], ...Object.entries(KIND).map(([k, v]) => [k, v]), ['sin_clasificar', 'Sin clasificar']], f.ckind || '', (v) => { f.ckind = v; render(); })),
+      field('Mi resultado', selectBox([['*', 'Todos'], ...MARKS], f.cmark === undefined ? '*' : f.cmark, (v) => { f.cmark = v === '*' ? undefined : v; render(); }))),
+    legend(CASE_STATE),
+    dtable('casos', caseColumns(), list, { onRow: (c, visible) => go('casos', c.id, null, visible.map((x) => x.id)), csv: 'casos', placeholder: 'Caso, regla o dato…' }));
 }
 
 function viewCodigos() {
@@ -658,11 +797,11 @@ function viewCodigos() {
   const list = DATA.codigos.filter((c) => !f.kcat || c.categoria === f.kcat);
   return el('div', {}, el('h2', { class: 'group__title' }, 'Códigos de resultado'),
     el('p', { class: 'note' }, 'Toda operación devuelve T_RESULTADO con un código. 0 es éxito; los demás indican qué regla rechazó o avisó.'),
-    el('div', { class: 'filters' }, field('Categoría', selectBox([['', 'Todas'], ...cats.map((c) => [c, c])], f.kcat || '', (v) => { f.kcat = v; render(); }))),
+    el('div', { class: 'filters' }, field('Categoría', selectBox([['', 'Todas'], ...cats.map((c) => [c, codeCat(c)])], f.kcat || '', (v) => { f.kcat = v; render(); }))),
     dtable('codigos', [
       { label: 'Código', get: (c) => c.codigo, cell: (c) => el('strong', {}, c.codigo), num: true },
       { label: 'Constante', get: (c) => c.constante, nowrap: true },
-      { label: 'Categoría', get: (c) => c.categoria, nowrap: true },
+      { label: 'Categoría', get: (c) => codeCat(c.categoria), nowrap: true },
       { label: 'HTTP', get: (c) => c.http, num: true },
       { label: 'Qué significa', get: (c) => c.descripcion, wide: true },
       { label: 'Reglas', get: (c) => c.reglas.join(', '), cell: (c) => el('div', { class: 'chips' }, c.reglas.map(ruleChip)) },
@@ -683,6 +822,8 @@ function viewConsultas() {
   const redo = () => render();
   return el('div', {}, el('h2', { class: 'group__title' }, 'Explorador de consultas'),
     el('p', { class: 'note' }, 'Arma una consulta de solo lectura para analizar los datos de una prueba o buscar solicitudes que cumplan una condición. Siempre limita a ' + DATA.limite_filas + ' filas. Cópiala y ejecútala en tu cliente SQL en DEV.'),
+    f.desde && CASES[f.desde] ? alertBox('info', el('p', {}, el('strong', {}, 'Buscando dato para ' + f.desde + '. '), CASES[f.desde].titulo, ' ',
+      chip('Volver al caso', () => go('casos', f.desde)))) : null,
     el('section', { class: 'sb-card section' },
       el('div', { class: 'filters' },
         field('Tabla', selectBox(dict.map((d) => [d.tabla, d.tabla + (d.clave ? '  ★' : '')]), tabla.tabla, (v) => { f.tabla = v; f.col = undefined; redo(); })),
@@ -751,7 +892,7 @@ function viewGuia() {
         ['[TRZ] ANTES / DESPUES', 'Llamada a un procedimiento, con las reglas RN que declara y el código con que quedó.'], ['[TRZ] [PRC_X RN-..] rama …', 'Rama tomada dentro de ese procedimiento (IF, ELSIF, ELSE, EXCEPTION).'],
         ['[TRZ] *** RECHAZO código regla', 'Validación que rechazó: la regla de negocio que falló.'], ['[TRZ] *** ADVERTENCIA', 'Aviso que no detiene la operación (códigos 5xxx).']].map((r) => el('tr', {}, el('td', {}, r[0]), el('td', {}, r[1]))), true)),
     el('section', { class: 'sb-card section' }, titleBlock('database', 'Datos de prueba'),
-      el('ul', {}, el('li', {}, 'Un caso con datos reales usa solicitudes y siniestros de DEV que existían al generar la guía (' + DATA.generado + ').'),
+      el('ul', {}, el('li', {}, 'Un caso ejecutado usa solicitudes y siniestros de DEV que existían al generar la guía (' + DATA.generado + ').'),
         el('li', {}, 'Los datos envejecen: una solicitud con alta confirmada ya no sirve para otra alta con la misma mora (da 1102, RN-025). Valida antes con las consultas del caso.'),
         el('li', {}, 'Si un caso no devuelve lo esperado, revisa primero que el dato siga cumpliendo la condición descrita en el caso.'),
         el('li', {}, 'Para devolver un siniestro de prueba no se borran filas: se anula con PRC_ANULAR_SINIESTRO.'))),
@@ -777,9 +918,9 @@ function viewTecnico() {
         el('dt', {}, 'Gate 2 (diseño)'), el('dd', {}, t.gates.gate2 ? badge('success', 'Aprobado') : badge('warning', 'Pendiente')),
         el('dt', {}, 'Procedimientos'), el('dd', {}, DATA.procedimientos.length), el('dt', {}, 'Reglas aplicables'), el('dd', {}, DATA.reglas.length),
         el('dt', {}, 'Preguntas abiertas'), el('dd', {}, DATA.preguntas.filter((q) => !answerOf(q)).length + ' de ' + DATA.preguntas.length)),
-      bar('Casos con datos reales y ejecutados', t.casos_ejecutados, DATA.casos.length, 'ok'),
+      bar('Casos ejecutados', t.casos_ejecutados, DATA.casos.length, 'ok'),
       bar('Casos ejecutados con falla', t.casos_con_falla, DATA.casos.length, t.casos_con_falla ? 'bad' : 'ok'),
-      el('p', { class: 'count' }, pctExec + ' % de los casos ya tiene datos reales.')));
+      el('p', { class: 'count' }, pctExec + ' % de los casos ya está ejecutado.')));
 }
 function step(title, ...body) { return el('li', {}, el('div', {}, el('strong', {}, title), body)); }
 function viewDespliegue() {
@@ -824,16 +965,16 @@ function buildDocument(parts) {
     const exec = DATA.casos.filter((c) => c.estado === 'ejecutado').length;
     doc.push(sec('Resumen y cobertura', el('p', {}, 'Esta guía describe cómo probar el paquete: qué recibe y devuelve cada operación, qué reglas valida y qué casos las cubren. Los bloques PL/SQL están en la guía interactiva.'),
       pdTable(['Indicador', 'Valor'], [['Operaciones públicas', DATA.operaciones.length], ['Procedimientos', DATA.procedimientos.length], ['Reglas aplicables', DATA.reglas.length], ['Casos de prueba', DATA.casos.length],
-        ['Casos con datos reales', exec + ' (' + Math.round(100 * exec / DATA.casos.length) + ' %)'], ['Preguntas abiertas', DATA.preguntas.length]])));
+        ['Casos ejecutados', exec + ' (' + Math.round(100 * exec / DATA.casos.length) + ' %)'], ['Preguntas abiertas', DATA.preguntas.length]])));
   }
   if (parts.ops) {
     doc.push(sec('Operaciones: entrada y salida', DATA.operaciones.map((op) => el('div', {}, el('h3', {}, op.nombre), el('p', {}, op.descripcion), el('pre', {}, op.nombre + '(' + op.parametros.join(', ') + ')'),
       pdTable(['Entrada', 'Tipo', 'Obligatorio'], DATA.entrada.map((e) => [e.nombre, e.tipo, OP_NEEDS[op.nombre].includes(e.nombre) ? 'Sí' : 'Según el caso'])),
       OP_OUT[op.nombre].map((n) => DATA.salidas[n] ? pdTable(['Salida ' + n, 'Tipo'], DATA.salidas[n].campos.map((c) => [c.nombre, c.tipo])) : null)))));
   }
-  if (parts.reglas) doc.push(sec('Reglas de negocio', pdTable(['Regla', 'Qué valida', 'Tipo', 'Estado de prueba', 'Casos'], DATA.reglas.map((r) => [r.rn, r.titulo, r.tipo || '', RULE_STATE[r.estado][1], r.casos.length]))));
+  if (parts.reglas) doc.push(sec('Reglas de negocio', pdTable(['Regla', 'Qué valida', 'Tipo', 'Estado de prueba', 'Casos'], DATA.reglas.map((r) => [r.rn, r.titulo, ruleType(r.tipo), RULE_STATE[r.estado][1], r.casos.length]))));
   if (parts.casos) doc.push(sec('Casos de prueba', pdTable(['Caso', 'Qué prueba', 'Regla', 'Esperado', 'Estado'], DATA.casos.map((c) => [c.id, c.titulo, c.regla || '', c.esperado.codigo, CASE_STATE[c.estado][1]]))));
-  if (parts.codigos) doc.push(sec('Códigos de resultado', pdTable(['Código', 'Constante', 'Categoría', 'HTTP', 'Significado'], DATA.codigos.map((c) => [c.codigo, c.constante, c.categoria, c.http, c.descripcion]))));
+  if (parts.codigos) doc.push(sec('Códigos de resultado', pdTable(['Código', 'Constante', 'Categoría', 'HTTP', 'Significado'], DATA.codigos.map((c) => [c.codigo, c.constante, codeCat(c.categoria), c.http, c.descripcion]))));
   if (parts.preguntas) doc.push(sec('Preguntas abiertas para negocio', pdTable(['Ref.', 'Pregunta', 'Propuesta actual', 'Responsable', 'Prioridad'], DATA.preguntas.map((q) => [q.ref, q.titulo, q.propuesta, q.responsable, q.prioridad]))));
   if (parts.tecnico) doc.push(sec('Información técnica', pdTable(['Dato', 'Valor'], [['Ambiente de pruebas', t.ambiente], ['Gate 1 (reglas)', t.gates.gate1 ? 'Aprobado' : 'Pendiente'], ['Gate 2 (diseño)', t.gates.gate2 ? 'Aprobado' : 'Pendiente'],
     ...Object.entries(t.compilacion || {}).map(([k, v]) => [k, (v.estado || '—') + ' · ' + (v.ddl || '')]), ['Casos ejecutados', t.casos_ejecutados + ' de ' + DATA.casos.length], ['Casos con falla', t.casos_con_falla]]),
@@ -884,8 +1025,13 @@ const NAV = [['Panel', ['inicio']], ['Probar', ['operaciones', 'casos', 'consult
   ['Referencia', ['ensayos', 'commit', 'guia']], ['Proyecto', ['tecnico', 'despliegue']]];
 const layout = document.getElementById('layout'), menuToggle = document.getElementById('menuToggle'), narrow = window.matchMedia('(max-width: 62rem)');
 function setMenu(open) { layout.classList.toggle('layout--collapsed', !open); menuToggle.setAttribute('aria-expanded', String(open)); }
-function go(view, id, filters) {
-  state.view = view; state.id = id || null; if (view === 'operaciones') state.tab = 'casos'; state.f = filters || {}; state.t = {};
+/* Ir a una vista. Al abrir una ficha desde su lista se guardan los filtros de la lista, y al volver sin filtros nuevos se
+   recuperan. `nav` es el orden de ids de la lista de donde vino la ficha (anterior, siguiente y siguiente pendiente). */
+function go(view, id, filters, nav) {
+  if (id && view === state.view && !state.id) state.back[view] = { f: state.f, t: state.t };
+  const back = !id && !filters ? state.back[view] : null;
+  state.view = view; state.id = id || null; if (view === 'operaciones') state.tab = 'casos';
+  state.f = back ? back.f : (filters || {}); state.t = back ? back.t : {}; state.nav = nav || null;
   try { history.replaceState(null, '', '#' + view + (id ? '/' + encodeURIComponent(id) : '')); } catch (error) { /* iframe de Apps Script */ }
   render(); window.scrollTo(0, 0); if (narrow.matches) setMenu(false);
 }

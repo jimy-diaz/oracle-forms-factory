@@ -1,6 +1,6 @@
 ---
 name: factory-barrido-casos
-description: Completa de forma masiva los casos de prueba de un paquete de la fábrica Oracle Forms a PL/SQL que están como plantilla, para que pasen a "Con datos y ejecutada" en la guía QA. Barre la consulta de solo lectura en DEV con solicitudes reales (tools/barrer_consulta.py), arma los casos del escenario con el dato que da el código y la regla esperados (tools/armar_escenario_consulta.py) y los ejecuta con ejecutar_pruebas. Clasifica los casos en automatizables y no automatizables, y dice cómo buscar datos dirigidos para los que el barrido no alcanza. Úsalo cuando pidan completar la suite, buscar datos de prueba masivos, subir la cobertura de pruebas ejecutadas o convertir plantillas en casos con datos.
+description: Completa de forma masiva los casos de prueba de un paquete de la fábrica Oracle Forms a PL/SQL que están como plantilla, para que pasen a "Ejecutado" en la guía QA. Barre la consulta de solo lectura en DEV con solicitudes reales (tools/barrer_consulta.py), arma los casos del escenario con el dato que da el código y la regla esperados (tools/armar_escenario_consulta.py) y los ejecuta con ejecutar_pruebas. Clasifica los casos en automatizables y no automatizables, y dice cómo buscar datos dirigidos para los que el barrido no alcanza. Úsalo cuando pidan completar la suite, buscar datos de prueba masivos, subir la cobertura de pruebas ejecutadas o convertir plantillas en casos con datos.
 always: false
 triggers: completar la suite, casos de prueba masivos, automatizar casos, barrido, plantilla, con datos y ejecutada, barrer_consulta, armar_escenario_consulta, cobertura de pruebas
 ---
@@ -11,7 +11,7 @@ Complementa a `factory-rule-tests` (que define cómo se ejecuta un caso y cómo 
 
 ## Principio que no se negocia
 
-Un caso solo pasa a "Con datos y ejecutada" si **se ejecutó en DEV y dio el resultado esperado**. El estado sale de `pruebas_ejecutadas.json`. No se cambia a mano ni se fuerza en la guía: si no hay dato, el caso se queda como plantilla y se dice por qué.
+Un caso solo pasa a "Ejecutado" si **se ejecutó en DEV y dio el resultado esperado**. El estado sale de `pruebas_ejecutadas.json`. No se cambia a mano ni se fuerza en la guía: si no hay dato, el caso se queda como plantilla y se dice por qué.
 
 El esperado sale del catálogo (`casos_prueba.json`), nunca de lo que devolvió el paquete. El barrido solo **propone datos**.
 
