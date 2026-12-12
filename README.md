@@ -145,6 +145,10 @@ Para convertir plantillas en casos con datos reales de la consulta: `python -X u
 
 Cada caso trae un bloque PL/SQL con `P_CONFIRMAR => FALSE` y `ROLLBACK`. Los 50 casos ejecutados llevan datos reales; los demás son plantillas con `COMPLETAR`. Los procedimientos privados se prueban a través de la operación pública que los alcanza y se observan en la traza `[TRZ]`. Regenera la guía cada vez que cambien el diseño, las reglas o las pruebas ejecutadas.
 
+### Campaña de pruebas con COMMIT (`tools/campana.py`)
+
+Prueba diferencial en desarrollo, con al menos 10 casos de al menos 3 ramas, encadenados (alta, borrar concepto y anular sobre el mismo siniestro). El ensayo con ROLLBACK predice qué escribe cada cadena por tabla. La persona confirma con newman (`correr-campana.ps1 -Escribir`). `verificar` compara lo confirmado con el ensayo y con invariantes de datos, y escribe `HALLAZGOS.md`. La definición es un JSON por corrida (`runs/<corrida>/campanas/<nombre>/campana.json`); la de registro es `ciclo_siniestro` y solo le faltan las solicitudes y las fechas. Etapas: `validar`, `ensayo --confirmar-ensayo`, `coleccion`, `linea-base`, `verificar --reporte`. El script no confirma ni borra nada, solo conecta al host de desarrollo de la campaña y limpia de secretos los reportes de newman. Procedimiento y salvaguardas: skill `factory-campana-commit`.
+
 ### Compartir las reglas en Google Sheets (`hojas`)
 
 La fase `hojas` no usa agentes ni invalida gates. Lee `rules.json` y los títulos de `reglas_titulos.json` y arma dos pestañas: **Resumen** (solo las reglas que aplican: RN, título, funcionalidades, tipo, modo, confianza, origen y tablas) y **Completo** (todas, con descripción, condición, regla API, motivo de descarte, vigencia, fuente y si está en el catálogo). Las celdas que empiezan con `=`, `+`, `-` o `@` se escapan con una comilla simple para que ninguna se interprete como fórmula.
@@ -302,6 +306,9 @@ tools/                       Utilidades fuera de las fases. Inventario de todas:
   cobertura_reglas_alta.py   Reglas aplicables, alcanzadas por el alta y con caso OK (COBERTURA_REGLAS_ALTA.json)
   comparar_fuente_bd.py      Antes de --reemplazar: el cuerpo en la base coincide con el respaldo y qué líneas cambia
                              el archivo nuevo
+  campana.py                 Campaña con COMMIT: ensayo con ROLLBACK, colección newman, línea base y verificación
+                             contra el ensayo y las invariantes (lógica en factory/campaign.py)
+  sembrar_salida_agente.py   Siembra output/agente/ de una corrida vieja desde git, para medir la corrección manual
   ejecutar_consultas_sql.py  Ejecuta un .sql de solo lectura (solo SELECT o WITH) contra DEV y guarda el resultado
                              en Markdown, con datos personales enmascarados
 tests/                       Pruebas unitarias (unittest) y medición sobre el repositorio de la base

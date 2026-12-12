@@ -1,0 +1,711 @@
+{
+  "nombre": "ciclo_siniestro",
+  "descripcion": "Alta, borrado de concepto y anulación sobre el mismo siniestro, en 4 ramas (retirada con dos conceptos, retirada con uno, retirada con conceptos digitados y avisos, estudiada nunca asegurada). Fuera de alcance: la rama vigente (D-8, rechaza 1022) y la modificación (D-20, rechaza 1022). Elige solicitudes libres (0 avisos y 0 deudas para la mora) con EXITO_CONTROLADO/consultas_candidatas_alta.sql; los pasos siguientes de cada cadena usan la solicitud, la sucursal y la mora de su cadena (variables sol_X, suc_X y mora_X, fechas AAAA-MM-DD).",
+  "esquema": "ADMSISA",
+  "paquete_api": "PKG_RGSTRO_SNSTROS_API",
+  "host_desarrollo": "10.1.2.76",
+  "parametro_confirmar": {
+    "nombre": "p_confirmar",
+    "ensayo": "N",
+    "commit": "S"
+  },
+  "plantilla_coleccion": "EXITO_CONTROLADO/PKG_RGSTRO_SNSTROS_API.lote_commit.postman_collection.json",
+  "environment": "postman/PKG_RGSTRO_SNSTROS_API.DEV.postman_environment.json",
+  "minimo_casos": 10,
+  "minimo_ramas": 3,
+  "variables": {
+    "usuario": "QA_EXITO_CTRL",
+    "aviso": "POR_DEFINIR",
+    "sol_A": "POR_DEFINIR",
+    "suc_A": "POR_DEFINIR",
+    "mora_A": "POR_DEFINIR",
+    "sol_B": "POR_DEFINIR",
+    "suc_B": "POR_DEFINIR",
+    "mora_B": "POR_DEFINIR",
+    "sol_C": "POR_DEFINIR",
+    "suc_C": "POR_DEFINIR",
+    "mora_C": "POR_DEFINIR",
+    "sol_D": "POR_DEFINIR",
+    "suc_D": "POR_DEFINIR",
+    "mora_D": "POR_DEFINIR",
+    "sol_E": "POR_DEFINIR",
+    "suc_E": "POR_DEFINIR",
+    "mora_E": "POR_DEFINIR"
+  },
+  "casos": [
+    {
+      "id": "A1",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+      "descripcion": "Solicitud retirada (novedad 02 del amparo 01, sin vigente): carga automática de RE01 y RE02.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_A}}",
+        "p_cdgo_sucursal": "#{{suc_A}}",
+        "p_cdgo_compania": 40,
+        "p_rol_usuario": null,
+        "p_fcha_aviso": "{{aviso}}",
+        "p_fcha_mra": "{{mora_A}}",
+        "p_nmro_snstro": null,
+        "p_ram_cdgo": null,
+        "p_cdgo_ampro": null,
+        "p_cdgo_causa": null,
+        "p_vlor_slvmnto_rcbro": null,
+        "p_direccion_inmueble": "DIRECCION DE PRUEBA QA CAMPANA",
+        "p_dias_dsfse": null,
+        "p_vlor_dsfse": null,
+        "p_conceptos": null
+      },
+      "binds": {
+        "sol": "#{{sol_A}}",
+        "mora": "@{{mora_A}}",
+        "ram": "12"
+      },
+      "binds_salida": {
+        "sin": "P_NMRO_SNSTRO_OUT"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Siniestro registrado",
+        "advertencias": [
+          "5001",
+          "5020"
+        ]
+      }
+    },
+    {
+      "id": "A2",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_BORRAR_CONCEPTO_API",
+      "depende_de": "A1",
+      "descripcion": "Borra el concepto RE02 del siniestro de A1 (debe quedar otro concepto: RN-NEW-104).",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_A}}",
+        "p_fcha_mra": "{{mora_A}}",
+        "p_nmro_snstro": "#{{caso:A1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12",
+        "p_cdgo_ampro": "01",
+        "p_cncpto_vlor": "RE02"
+      },
+      "binds": {
+        "cncpto": "RE02"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Concepto borrado"
+      }
+    },
+    {
+      "id": "A3",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "A2",
+      "descripcion": "Anula el siniestro de A1.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_A}}",
+        "p_fcha_mra": "{{mora_A}}",
+        "p_nmro_snstro": "#{{caso:A1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      }
+    },
+    {
+      "id": "B1",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+      "descripcion": "Otra solicitud retirada con RE01 y RE02 (otra sucursal o póliza que A1).",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_B}}",
+        "p_cdgo_sucursal": "#{{suc_B}}",
+        "p_cdgo_compania": 40,
+        "p_rol_usuario": null,
+        "p_fcha_aviso": "{{aviso}}",
+        "p_fcha_mra": "{{mora_B}}",
+        "p_nmro_snstro": null,
+        "p_ram_cdgo": null,
+        "p_cdgo_ampro": null,
+        "p_cdgo_causa": null,
+        "p_vlor_slvmnto_rcbro": null,
+        "p_direccion_inmueble": "DIRECCION DE PRUEBA QA CAMPANA",
+        "p_dias_dsfse": null,
+        "p_vlor_dsfse": null,
+        "p_conceptos": null
+      },
+      "binds": {
+        "sol": "#{{sol_B}}",
+        "mora": "@{{mora_B}}",
+        "ram": "12"
+      },
+      "binds_salida": {
+        "sin": "P_NMRO_SNSTRO_OUT"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Siniestro registrado",
+        "advertencias": [
+          "5001",
+          "5020"
+        ]
+      }
+    },
+    {
+      "id": "B2",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_BORRAR_CONCEPTO_API",
+      "depende_de": "B1",
+      "descripcion": "Borra el concepto RE02 del siniestro de B1 (debe quedar otro concepto: RN-NEW-104).",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_B}}",
+        "p_fcha_mra": "{{mora_B}}",
+        "p_nmro_snstro": "#{{caso:B1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12",
+        "p_cdgo_ampro": "01",
+        "p_cncpto_vlor": "RE02"
+      },
+      "binds": {
+        "cncpto": "RE02"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Concepto borrado"
+      }
+    },
+    {
+      "id": "B3",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "B2",
+      "descripcion": "Anula el siniestro de B1.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_B}}",
+        "p_fcha_mra": "{{mora_B}}",
+        "p_nmro_snstro": "#{{caso:B1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      }
+    },
+    {
+      "id": "C1",
+      "rama": "retirada_anulacion",
+      "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+      "descripcion": "Solicitud retirada con un solo concepto: se anula sin borrar.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_C}}",
+        "p_cdgo_sucursal": "#{{suc_C}}",
+        "p_cdgo_compania": 40,
+        "p_rol_usuario": null,
+        "p_fcha_aviso": "{{aviso}}",
+        "p_fcha_mra": "{{mora_C}}",
+        "p_nmro_snstro": null,
+        "p_ram_cdgo": null,
+        "p_cdgo_ampro": null,
+        "p_cdgo_causa": null,
+        "p_vlor_slvmnto_rcbro": null,
+        "p_direccion_inmueble": "DIRECCION DE PRUEBA QA CAMPANA",
+        "p_dias_dsfse": null,
+        "p_vlor_dsfse": null,
+        "p_conceptos": null
+      },
+      "binds": {
+        "sol": "#{{sol_C}}",
+        "mora": "@{{mora_C}}",
+        "ram": "12"
+      },
+      "binds_salida": {
+        "sin": "P_NMRO_SNSTRO_OUT"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Siniestro registrado",
+        "advertencias": [
+          "5001",
+          "5020"
+        ]
+      }
+    },
+    {
+      "id": "C2",
+      "rama": "retirada_anulacion",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "C1",
+      "descripcion": "Anula el siniestro de C1.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_C}}",
+        "p_fcha_mra": "{{mora_C}}",
+        "p_nmro_snstro": "#{{caso:C1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      }
+    },
+    {
+      "id": "D1",
+      "rama": "retirada_digitada_avisos",
+      "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+      "descripcion": "Retirada con el canon 01 digitado en 3 periodos y sin fechas: debe avisar 5014 (RN-086).",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_D}}",
+        "p_cdgo_sucursal": "#{{suc_D}}",
+        "p_cdgo_compania": 40,
+        "p_rol_usuario": null,
+        "p_fcha_aviso": "{{aviso}}",
+        "p_fcha_mra": "{{mora_D}}",
+        "p_nmro_snstro": null,
+        "p_ram_cdgo": null,
+        "p_cdgo_ampro": null,
+        "p_cdgo_causa": null,
+        "p_vlor_slvmnto_rcbro": null,
+        "p_direccion_inmueble": "DIRECCION DE PRUEBA QA CAMPANA",
+        "p_dias_dsfse": null,
+        "p_vlor_dsfse": null,
+        "p_conceptos": "01|3|1000000|1000000||"
+      },
+      "binds": {
+        "sol": "#{{sol_D}}",
+        "mora": "@{{mora_D}}",
+        "ram": "12"
+      },
+      "binds_salida": {
+        "sin": "P_NMRO_SNSTRO_OUT"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Siniestro registrado",
+        "advertencias": [
+          "5014",
+          "5020"
+        ]
+      }
+    },
+    {
+      "id": "D2",
+      "rama": "retirada_digitada_avisos",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "D1",
+      "descripcion": "Anula el siniestro de D1.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_D}}",
+        "p_fcha_mra": "{{mora_D}}",
+        "p_nmro_snstro": "#{{caso:D1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      }
+    },
+    {
+      "id": "E1",
+      "rama": "estudiada_digitada",
+      "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+      "descripcion": "Estudiada y nunca asegurada (DA-31): conceptos digitados y dirección. Confirma con el ensayo qué avisos da y ajústalos en esperado.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_E}}",
+        "p_cdgo_sucursal": "#{{suc_E}}",
+        "p_cdgo_compania": 40,
+        "p_rol_usuario": null,
+        "p_fcha_aviso": "{{aviso}}",
+        "p_fcha_mra": "{{mora_E}}",
+        "p_nmro_snstro": null,
+        "p_ram_cdgo": null,
+        "p_cdgo_ampro": null,
+        "p_cdgo_causa": null,
+        "p_vlor_slvmnto_rcbro": null,
+        "p_direccion_inmueble": "DIRECCION DE PRUEBA QA CAMPANA",
+        "p_dias_dsfse": null,
+        "p_vlor_dsfse": null,
+        "p_conceptos": "RE01|2|1000000|0||"
+      },
+      "binds": {
+        "sol": "#{{sol_E}}",
+        "mora": "@{{mora_E}}",
+        "ram": "12"
+      },
+      "binds_salida": {
+        "sin": "P_NMRO_SNSTRO_OUT"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Siniestro registrado",
+        "advertencias": []
+      }
+    },
+    {
+      "id": "E2",
+      "rama": "estudiada_digitada",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "E1",
+      "descripcion": "Anula el siniestro de E1.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_E}}",
+        "p_fcha_mra": "{{mora_E}}",
+        "p_nmro_snstro": "#{{caso:E1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      }
+    }
+  ],
+  "tablas": [
+    {
+      "tabla": "DDAS_VGNTES_ARRNDMNTOS",
+      "where": "DVA_NMRO_SLCTUD = :sol AND DVA_FCHA_MRA = :mora",
+      "nota": "Deuda vigente del arrendamiento (insert)"
+    },
+    {
+      "tabla": "AVSOS_SNSTROS",
+      "where": "SNA_NMRO_ITEM = :sol AND SNA_FCHA_SNSTRO = :mora",
+      "nota": "Aviso de siniestro (insert)"
+    },
+    {
+      "tabla": "AMPROS_SNSTROS",
+      "where": "AMS_NMRO_ITEM = :sol AND AMS_FCHA_MRA = :mora",
+      "nota": "Amparo afectado (insert)"
+    },
+    {
+      "tabla": "VLRES_SNSTROS",
+      "where": "VSN_NMRO_SNSTRO = :sin AND VSN_RAM_CDGO = :ram",
+      "nota": "Valores por concepto (insert)"
+    },
+    {
+      "tabla": "AMNTOS_SNSTROS",
+      "where": "AMN_NMRO_SNSTRO = :sin AND AMN_RAM_CDGO = :ram",
+      "nota": "Aumentos (solo si hay cambio de valor)"
+    },
+    {
+      "tabla": "VLRES_DDAS",
+      "where": "VLD_NMRO_SLCTUD = :sol AND VLD_FCHA_MRA = :mora",
+      "nota": "Valores de la deuda (insert)"
+    },
+    {
+      "tabla": "DDAS_ARRNDTRIOS",
+      "where": "DAR_NMRO_SLCTUD = :sol AND DAR_FCHA_MRA = :mora",
+      "nota": "Arrendatarios de la deuda (insert)"
+    },
+    {
+      "tabla": "DIRECCIONES",
+      "where": "DI_SOLICITUD = :sol",
+      "nota": "Direcciones de la solicitud (insert de la direccion de riesgo)"
+    },
+    {
+      "tabla": "SLCTDES_ENVIAR_AREAS",
+      "where": "SEA_NMRO_SLCTUD = :sol",
+      "nota": "Solicitud de archivo al area 14 (insert)"
+    },
+    {
+      "tabla": "SNSTROS_NUEVOS",
+      "where": "SNV_NMRO_ITEM = :sol AND SNV_FCHA_MRA = :mora",
+      "nota": "Cola de siniestros nuevos (insert)"
+    },
+    {
+      "tabla": "LQDCNES",
+      "where": "LQD_NMRO_SLCTUD = :sol",
+      "nota": "Liquidaciones de indemnizacion (PKG_LQDCN_SNSTROS)"
+    },
+    {
+      "tabla": "LQDCNES_DTLLE",
+      "where": "LQT_NMRO_SLCTUD = :sol AND LQT_FCHA_MRA = :mora",
+      "nota": "Detalle de liquidaciones (PKG_LQDCN_SNSTROS)"
+    },
+    {
+      "tabla": "VLRES_LQDCION",
+      "where": "VLQ_NMRO_SLCTUD = :sol",
+      "nota": "Valores de liquidacion (PKG_LQDCN_SNSTROS)"
+    },
+    {
+      "tabla": "MVNTOS_RSRVA",
+      "where": "MRE_NMRO_ITEM = :sol AND MRE_FCHA_MRA = :mora",
+      "nota": "Reserva del siniestro (PKG_CNTROL_RESERVA, polizas tipo C)"
+    },
+    {
+      "tabla": "DTLLE_MVNTOS_RSRVA",
+      "where": "DMR_COD_RSRVA IN (SELECT MRE_CDGO_RSRVA FROM MVNTOS_RSRVA WHERE MRE_NMRO_ITEM = :sol AND MRE_FCHA_MRA = :mora)",
+      "nota": "Detalle de la reserva"
+    },
+    {
+      "tabla": "INTRFAZ_CNTBLE",
+      "where": "INC_DCMNTO = TO_CHAR(:sin) AND INC_FCHA_MDFCCION >= TRUNC(:t0)",
+      "nota": "Asientos contables de la reserva (RSV y RSP)"
+    },
+    {
+      "tabla": "NMRCION_SNSTROS",
+      "where": "NMS_RAM_CDGO = :ram",
+      "nota": "Consecutivo de siniestros del ramo (update) (no se compara: consecutivo del ramo: otros usuarios de DEV lo mueven)",
+      "comparar": false
+    },
+    {
+      "tabla": "LMTES_IND_RSGOS",
+      "where": "LIR_NMRO_ITEM = :sol",
+      "nota": "Control de limites de indemnizacion (trigger TRG_LIMITE_SNSTRO)"
+    },
+    {
+      "tabla": "ESTDOS_SNSTROS",
+      "where": "ESN_NMRO_SLCTUD = :sol AND ESN_FCHA_SNSTRO = :mora",
+      "nota": "Historia de estados del siniestro (trigger AUT_ESTDOS)"
+    },
+    {
+      "tabla": "ESTDOS_DDAS_VGNTES",
+      "where": "EDV_NMRO_SLCTUD = :sol AND EDV_FCHA_MRA = :mora",
+      "nota": "Historia de estados de la deuda (trigger AUT_ESTDOS_DVA)"
+    },
+    {
+      "tabla": "HSTRCO_VLRES_SNSTROS",
+      "where": "HVS_NMRO_SNSTRO = :sin",
+      "nota": "Historico de valores (trigger TRG_HSTRCO_VLRES)"
+    },
+    {
+      "tabla": "DDAS_PLZAS",
+      "where": "DDP_NMRO_SLCTUD = :sol AND DDP_FCHA_MRA = :mora",
+      "nota": "Deuda a nivel de poliza (trigger TRI_ACT_DDAS)"
+    },
+    {
+      "tabla": "MIG_AVSOS_SNSTROS",
+      "where": "SNA_NMRO_SNSTRO = :sin",
+      "nota": "Cola de migracion al CRM: aviso"
+    },
+    {
+      "tabla": "MIG_AMPROS_SNSTROS",
+      "where": "AMS_NMRO_SNSTRO = :sin",
+      "nota": "Cola de migracion al CRM: amparo"
+    },
+    {
+      "tabla": "MIG_VLRES_SNSTROS",
+      "where": "VSN_NMRO_SNSTRO = :sin",
+      "nota": "Cola de migracion al CRM: valores"
+    },
+    {
+      "tabla": "MIG_VLRES_DDAS",
+      "where": "VLD_NMRO_SLCTUD = :sol AND VLD_NMRO_SNSTRO = :sin",
+      "nota": "Cola de migracion al CRM: valores de deuda"
+    },
+    {
+      "tabla": "MIG_DDAS_ARRNDTRIOS",
+      "where": "DAR_NMRO_SLCTUD = :sol AND DAR_FCHA_MRA = :mora",
+      "nota": "Cola de migracion al CRM: arrendatarios"
+    },
+    {
+      "tabla": "MIG_LQDCNES",
+      "where": "LQD_NMRO_SLCTUD = :sol",
+      "nota": "Cola de migracion al CRM: liquidaciones"
+    },
+    {
+      "tabla": "MIG_LQDCNES_DTLLE",
+      "where": "LQT_NMRO_SLCTUD = :sol",
+      "nota": "Cola de migracion al CRM: detalle de liquidaciones"
+    },
+    {
+      "tabla": "MIG_VLRES_LQDCION",
+      "where": "VLQ_NMRO_SLCTUD = :sol",
+      "nota": "Cola de migracion al CRM: valores de liquidacion"
+    },
+    {
+      "tabla": "AMNTOS_SNSTROS_BK",
+      "where": "AMN_SLCTUD = :sol AND AMN_FCHA_MRA = :mora",
+      "nota": "Respaldo de aumentos (trigger AUD_AMNTOS_SNSTROS)"
+    },
+    {
+      "tabla": "LQDCNES_BK",
+      "where": "LQD_NMRO_SLCTUD = :sol",
+      "nota": "Respaldo de liquidaciones (trigger TR_LQD_FCHA)"
+    },
+    {
+      "tabla": "LQDCNES_DTLLE_BK",
+      "where": "LQT_NMRO_SLCTUD = :sol AND LQT_FCHA_MRA = :mora",
+      "nota": "Respaldo del detalle de liquidaciones"
+    },
+    {
+      "tabla": "LQDCNES_DTLLE_IMG",
+      "where": "LQT_NMRO_SLCTUD = :sol AND LQT_FCHA_MRA = :mora",
+      "nota": "Imagen del detalle (trigger TR_AUD_ACTLZCION)"
+    },
+    {
+      "tabla": "VLRES_DDAS_IMG",
+      "where": "VLD_NMRO_SLCTUD = :sol AND VLD_FCHA_MRA = :mora",
+      "nota": "Imagen de valores de deuda (trigger B_VLRES_DDAS)"
+    },
+    {
+      "tabla": "VLRES_LQDCION_BK",
+      "where": "VLQ_NMRO_SLCTUD = :sol",
+      "nota": "Respaldo de valores de liquidacion"
+    },
+    {
+      "tabla": "VLRES_LQDCION_IMG",
+      "where": "VLQ_NMRO_SLCTUD = :sol",
+      "nota": "Imagen de valores de liquidacion (borrados)"
+    },
+    {
+      "tabla": "DIRECCIONES_HIS",
+      "where": "HDI_SOLICITUD = :sol",
+      "nota": "Historia de direcciones (trigger TRG_DIRECCIONES)"
+    },
+    {
+      "tabla": "INCONSISTENCIAS_DEUDAS",
+      "where": "SOLICITUD = :sol AND FECHA_MORA = :mora",
+      "nota": "Inconsistencias de deuda que registran los triggers"
+    },
+    {
+      "tabla": "SSPNSNES_SNSTROS",
+      "where": "SSN_NMRO_SNSTRO = :sin",
+      "nota": "Suspensiones del siniestro (trigger TR_AUD_ACTLZCION)"
+    },
+    {
+      "tabla": "CO532_AUD_DIST",
+      "where": "FECHA >= :t0",
+      "nota": "AUTONOMA: bitacora de CO532_PK_INTEGRACION_SAI (trigger CO532_TR_SINCRONIZA_SINIESTRO en el UPDATE del aviso); incluye otros usuarios del ambiente",
+      "autonoma": true
+    },
+    {
+      "tabla": "CO532_AUD_INTEGR_SINIESTRO_SAI",
+      "where": "FECHA_REPLICA >= :t0",
+      "nota": "AUTONOMA: bitacora de errores de replicacion (CO532_PK_INTEGRACION_SAI.PR_REGISTRAR_AUD_SINIESTRO); incluye otros usuarios",
+      "autonoma": true
+    },
+    {
+      "tabla": "DEUDAS_CLIENTES",
+      "where": "NUMERO_OBLIGACION = :sol AND FECHA_INICIO_SINIESTRO = :mora",
+      "nota": "REMOTA (PSAI_PSAIJ): deuda del cliente (trigger TR_DEUDAS_CLIENTES)"
+    },
+    {
+      "tabla": "DEUDORES",
+      "where": "SECUENCIA_DEUDA IN (SELECT SECUENCIA_DEUDA FROM DEUDAS_CLIENTES WHERE NUMERO_OBLIGACION = :sol AND FECHA_INICIO_SINIESTRO = :mora)",
+      "nota": "REMOTA (PSAI_PSAIJ): deudores (trigger TRG_DEUDOR_DEUDAS)"
+    },
+    {
+      "tabla": "OBLIGACIONES_ALISTAMIENTO",
+      "where": "SECUENCIA_DEUDA IN (SELECT SECUENCIA_DEUDA FROM DEUDAS_CLIENTES WHERE NUMERO_OBLIGACION = :sol AND FECHA_INICIO_SINIESTRO = :mora)",
+      "nota": "REMOTA (PSAI_PSAIJ): alistamiento juridico"
+    },
+    {
+      "tabla": "CARPETA_UBICACION",
+      "where": "NUMERO_ALISTAMIENTO IN (SELECT NUMERO_ALISTAMIENTO FROM OBLIGACIONES_ALISTAMIENTO WHERE SECUENCIA_DEUDA IN (SELECT SECUENCIA_DEUDA FROM DEUDAS_CLIENTES WHERE NUMERO_OBLIGACION = :sol AND FECHA_INICIO_SINIESTRO = :mora))",
+      "nota": "REMOTA (PSAI_PSAIJ): carpeta de ubicacion (update de RN-155)"
+    }
+  ],
+  "invariantes": [
+    {
+      "nombre": "aviso_unico",
+      "requiere_exito": [
+        "PRC_REGISTRAR_SINIESTRO_API"
+      ],
+      "severidad": "defecto",
+      "descripcion": "El alta deja exactamente un aviso del siniestro en el ramo.",
+      "sql": "SELECT COUNT(*) FROM AVSOS_SNSTROS WHERE SNA_NMRO_SNSTRO = :sin AND SNA_RAM_CDGO = :ram",
+      "esperado": {
+        "op": "=",
+        "valor": 1
+      }
+    },
+    {
+      "nombre": "aviso_de_la_solicitud",
+      "requiere_exito": [
+        "PRC_REGISTRAR_SINIESTRO_API"
+      ],
+      "severidad": "defecto",
+      "descripcion": "El aviso pertenece a la solicitud y a la mora del alta.",
+      "sql": "SELECT COUNT(*) FROM AVSOS_SNSTROS WHERE SNA_NMRO_SNSTRO = :sin AND SNA_RAM_CDGO = :ram AND (SNA_NMRO_ITEM <> :sol OR SNA_FCHA_SNSTRO <> :mora)",
+      "esperado": {
+        "op": "=",
+        "valor": 0
+      }
+    },
+    {
+      "nombre": "valores_con_amparo",
+      "requiere_exito": [
+        "PRC_REGISTRAR_SINIESTRO_API"
+      ],
+      "severidad": "defecto",
+      "descripcion": "Todo valor del siniestro tiene su amparo (D-14 dejó amparos nulos).",
+      "sql": "SELECT COUNT(*) FROM VLRES_SNSTROS v WHERE v.VSN_NMRO_SNSTRO = :sin AND v.VSN_RAM_CDGO = :ram AND NOT EXISTS (SELECT 1 FROM AMPROS_SNSTROS a WHERE a.AMS_NMRO_SNSTRO = v.VSN_NMRO_SNSTRO AND a.AMS_RAM_CDGO = v.VSN_RAM_CDGO AND a.AMS_CDGO_AMPRO = v.VSN_CDGO_AMPRO)",
+      "esperado": {
+        "op": "=",
+        "valor": 0
+      }
+    },
+    {
+      "nombre": "amparo_con_aviso",
+      "requiere_exito": [
+        "PRC_REGISTRAR_SINIESTRO_API"
+      ],
+      "severidad": "defecto",
+      "descripcion": "Todo amparo del siniestro tiene su aviso.",
+      "sql": "SELECT COUNT(*) FROM AMPROS_SNSTROS a WHERE a.AMS_NMRO_SNSTRO = :sin AND a.AMS_RAM_CDGO = :ram AND NOT EXISTS (SELECT 1 FROM AVSOS_SNSTROS s WHERE s.SNA_NMRO_SNSTRO = a.AMS_NMRO_SNSTRO AND s.SNA_RAM_CDGO = a.AMS_RAM_CDGO)",
+      "esperado": {
+        "op": "=",
+        "valor": 0
+      }
+    },
+    {
+      "nombre": "deuda_unica_de_la_mora",
+      "requiere_exito": [
+        "PRC_REGISTRAR_SINIESTRO_API"
+      ],
+      "severidad": "defecto",
+      "descripcion": "Una sola deuda vigente por solicitud y mora (RN-031 y RN-NEW-35 rechazan el doble reporte).",
+      "sql": "SELECT COUNT(*) FROM DDAS_VGNTES_ARRNDMNTOS WHERE DVA_NMRO_SLCTUD = :sol AND DVA_FCHA_MRA = :mora",
+      "esperado": {
+        "op": "=",
+        "valor": 1
+      }
+    },
+    {
+      "nombre": "cola_crm_del_aviso",
+      "requiere_exito": [
+        "PRC_REGISTRAR_SINIESTRO_API"
+      ],
+      "severidad": "revisar",
+      "descripcion": "El alta deja el aviso en la cola de migración al CRM.",
+      "sql": "SELECT COUNT(*) FROM MIG_AVSOS_SNSTROS WHERE SNA_NMRO_SNSTRO = :sin AND SNA_RAM_CDGO = :ram",
+      "esperado": {
+        "op": ">=",
+        "valor": 1
+      }
+    },
+    {
+      "nombre": "totales_del_aviso_cuadran",
+      "requiere_exito": [
+        "PRC_REGISTRAR_SINIESTRO_API"
+      ],
+      "severidad": "revisar",
+      "descripcion": "Hipótesis (D-13): el valor avisado del aviso es la suma de sus valores por concepto. Confírmala con el negocio antes de llamarla defecto.",
+      "sql": "SELECT COUNT(*) FROM AVSOS_SNSTROS s WHERE s.SNA_NMRO_SNSTRO = :sin AND s.SNA_RAM_CDGO = :ram AND s.SNA_VLOR_AVSDO <> (SELECT NVL(SUM(v.VSN_VLOR_AVSDO), 0) FROM VLRES_SNSTROS v WHERE v.VSN_NMRO_SNSTRO = s.SNA_NMRO_SNSTRO AND v.VSN_RAM_CDGO = s.SNA_RAM_CDGO)",
+      "esperado": {
+        "op": "=",
+        "valor": 0
+      }
+    },
+    {
+      "nombre": "concepto_borrado",
+      "requiere_exito": [
+        "PRC_BORRAR_CONCEPTO_API"
+      ],
+      "severidad": "defecto",
+      "descripcion": "Después de borrar el concepto no quedan valores de ese concepto en el siniestro.",
+      "sql": "SELECT COUNT(*) FROM VLRES_SNSTROS WHERE VSN_NMRO_SNSTRO = :sin AND VSN_RAM_CDGO = :ram AND VSN_CNCPTO_VLOR = :cncpto",
+      "esperado": {
+        "op": "=",
+        "valor": 0
+      }
+    }
+  ]
+}

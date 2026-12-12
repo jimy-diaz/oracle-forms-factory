@@ -29,7 +29,8 @@ flowchart TD
     V -->|"0 hallazgos o --aceptar-hallazgos"| CMP["compilar · código<br/>solo objetos nuevos en DEV"]
     CMP --> PR["pruebas · código (casos por regla)"]
     PR --> EP["ejecutar_pruebas · código<br/>ROLLBACK por caso"]
-    EP --> EX["éxito controlado · tools/ + skills<br/>(manual, con persona)"]
+    EP --> CAMP["campaña con COMMIT · tools/campana.py<br/>ensayo ROLLBACK → newman COMMIT (persona) → verificar"]
+    CAMP --> EX["éxito controlado · tools/ + skills<br/>(diagnóstico manual, con persona)"]
     EX -->|"correcciones a mano"| FIX["output/*.pkb editado"]
     FIX --> V
     V -. "correcciones_manuales.diff" .-> M["métricas de calidad<br/>RESUMEN_CORRIDA.md / tablero"]
@@ -64,7 +65,7 @@ puede "convencer" a otro de saltarse una regla. Los briefs existen para que un a
 | Agentes | `.kiro/agents/*.json` + prompts en `agents/*.md` | `agent_runner.py` (no interactivo) | Razonar dentro de una fase: extraer, clasificar, diseñar, generar, titular, resumir |
 | Hook `proteger-codigo-ajeno` | `.kiro/hooks/proteger_codigo_ajeno.py`, registrado en cada agente (`hooks`) y en `.kiro/hooks/proteger-codigo-ajeno.json` | Kiro, antes de cada herramienta (`PreToolUse`) | Bloquear escritura sobre proyectos protegidos o sobre el paquete de una corrida no registrada |
 | Steering | `.kiro/steering/*.md` | Kiro, en todas las sesiones (`inclusion: always`) | Reglas de seguridad y de documentación que el agente debe seguir |
-| Skills | `.kiro/skills/*/SKILL.md` | Una persona en una sesión interactiva de Kiro | Procedimientos guiados: revisar un gate, diagnosticar una corrida, armar pruebas, éxito controlado, guía QA |
+| Skills | `.kiro/skills/*/SKILL.md` | Una persona en una sesión interactiva de Kiro | Procedimientos guiados: revisar un gate, diagnosticar una corrida, armar pruebas, campaña con COMMIT, éxito controlado, guía QA |
 | Scripts | `tools/*.py` | Persona o skill | Pasos fuera de las fases (pruebas dirigidas, trazas, colecciones Postman) |
 
 Los agentes de la fábrica heredan por defecto las skills y el steering del espacio de trabajo (comportamiento de Kiro
