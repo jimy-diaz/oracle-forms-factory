@@ -7,7 +7,7 @@ triggers: negocio, qué hace la compañía, amparo, siniestro, ciclo de vida, gl
 
 # sai-negocio-contexto
 
-Los documentos para una persona sin contexto están en `docs/negocio/` del proyecto `PoC_Factory`:
+Los documentos para una persona sin contexto están en `docs/negocio/` del proyecto `oracle-forms-factory`:
 
 | Documento | Úsalo para |
 |---|---|

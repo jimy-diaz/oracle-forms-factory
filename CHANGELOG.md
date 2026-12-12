@@ -11,6 +11,14 @@ y este proyecto adhiere a [Versionamiento Semántico](https://semver.org/lang/es
 ## [No publicado]
 
 ### Agregado
+- Se agregó `factory/quality_metrics.py` y la sección "Calidad y costo" de `RESUMEN_CORRIDA.md` (y la clave `calidad` del tablero): porcentaje del cuerpo escrito a mano sin contar la traza, líneas agregadas por clase (lógica, guarda de error, traza), procedimientos más corregidos, invocaciones fallidas y minutos por agente, y pruebas ejecutadas con su % OK. En `PKG_RGSTRO_SNSTROS`: 4,6 % del cuerpo a mano (398 líneas de guarda de error y 18 de lógica; las 1.185 de traza no cuentan) y 63 de 145 invocaciones fallidas.
+- `verify` escribe `verify.json` (hallazgos por comprobación y hash del `.pks` y el `.pkb`). La fase `compilar` con `--confirmar-compilar` lo exige: sin él, con archivos cambiados después de verificar o con hallazgos se niega antes de conectar, salvo `--aceptar-hallazgos "motivo"`, que queda en `compilacion.json`.
+- Se agregó `tools/inventario_fabrica.py`, que genera `docs/INVENTARIO_FABRICA.md` (fases con sus agentes, agentes de Kiro, skills, steering, hooks y scripts de `tools/` con argumentos, prueba y corrida fija) y `docs/ARQUITECTURA.md` (flujo completo, comunicación por archivos, piezas de Kiro y métricas).
+- Se agregaron `tests/test_kiro_config.py` (cada agente tiene prompt y el hook registrado sin matcher y sin shell; el comando registrado bloquea una escritura protegida; frontmatter y referencias de las skills), `tests/test_quality_metrics.py`, `tests/test_inventario_fabrica.py` y `.github/workflows/checks.yml` (pytest, línea base e inventario en cada push).
+
+### Corregido
+- El hook `PreToolUse` `proteger-codigo-ajeno` no estaba registrado: `.kiro/hooks/proteger-codigo-ajeno.json` no existía y ningún agente lo declaraba. Se registró en formato V3 de Kiro CLI en los 9 agentes (campo `hooks`) y en `.kiro/hooks/proteger-codigo-ajeno.json`. Corre sin matcher para no depender de los nombres internos de herramientas; el script deja pasar las de solo lectura y revisa cualquier otra.
+- `.gitignore` ignora `*.bak_*`; se sacaron de git las 12 copias `escenario_pruebas.json.bak_*` de `PKG_RGSTRO_SNSTROS` (siguen en disco).
 - Se dejaron las semillas de datos de prueba para DEV (`EXITO_CONTROLADO/BORRADOR_semillas_datos_prueba_2026-12-11.sql`): una deuda 01 sin aviso (RN-013) y un límite de cobertura de 12 meses (RN-160 y RN-162), con comprobación previa, INSERT acotado, comprobación posterior y reversa. Se verificaron por ensayo RN-092-A, RN-171, RN-161, RN-NEW-94 y RN-NEW-20; la guía QA queda en 129 casos con datos reales y 107 reglas con prueba.
 
 ### Corregido

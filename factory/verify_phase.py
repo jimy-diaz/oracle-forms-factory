@@ -1,6 +1,7 @@
 """Fase 5 (Verificar): comprobaciones determinísticas sobre el código generado (sin LLM)."""
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 from factory.body_assembly import late_declarations
@@ -13,6 +14,7 @@ from factory.db_probe import probe_findings
 from factory.design_schema import load_json_object
 from factory.doc_tables import editable_database_columns
 from factory.form_indexer import KIND_PROGRAM_UNIT, index_fmt
+from factory.gates import file_sha256
 from factory.generate_guard import manual_edit_report
 from factory.generate_phase import body_path, spec_path
 from factory.objects_checks import check_objects
@@ -24,6 +26,7 @@ WHEN_OTHERS_NULL_RE = re.compile(r"(?is)WHEN\s+OTHERS\s+THEN\s+NULL\s*;")
 DYNAMIC_SQL_CONCAT_RE = re.compile(r"(?is)EXECUTE\s+IMMEDIATE\s+[^;]*\|\|")
 COMMIT_RE = re.compile(r"(?i)\bCOMMIT\s*;")
 FILE_REPORT = "report.md"
+FILE_VERIFY = "verify.json"
 DICTIONARY_FILE = "db_dictionary.json"
 MAX_PROCEDURE_LINES = 60
 SQL_STATEMENT_TOLERANCE = 1
@@ -87,9 +90,27 @@ def run_verify(params: RunParams) -> Path:
         _render_report(params, design, findings, _length_warnings(body) + database_warnings, unverifiable, manual_notes), encoding="utf-8"
     )
     blocking = sum(len(items) for items in findings.values())
+    write_verify_record(params, findings)
     if blocking:
         raise ValueError(f"Verificación con {blocking} hallazgos; ver {report}")
     return report
+
+
+def write_verify_record(params: RunParams, findings: dict[str, list[str]]) -> Path:
+    """Escribe verify.json: hallazgos por comprobación atados al hash del .pks y el .pkb verificados.
+
+    La fase compilar lo lee para negarse a escribir en la base un paquete sin verificar, con hallazgos o cambiado
+    después de verificarlo.
+    """
+    record = {
+        "fecha_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "pks_sha256": file_sha256(spec_path(params)), "pkb_sha256": file_sha256(body_path(params)),
+        "hallazgos": sum(len(items) for items in findings.values()),
+        "por_comprobacion": {name: len(items) for name, items in findings.items() if items},
+    }
+    target = params.run_dir / FILE_VERIFY
+    target.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+    return target
 
 
 def _read_outputs(params: RunParams) -> tuple[str, str]:

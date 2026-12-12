@@ -109,7 +109,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--confirmar-compilar", default="", metavar="HOST", help="Fase compilar: escribe en la base; debe coincidir con SAI_ORACLE_HOST. Sin esto solo verifica")
     parser.add_argument("--reemplazar", action="store_true", help="Fase compilar: reemplaza un paquete que ya existe (se respalda antes)")
     parser.add_argument("--publicar-sheets", action="store_true", help="Fase hojas: además del .xlsx, crea una hoja nueva en Google Sheets con tu usuario (OAuth; ver README)")
-    parser.add_argument("--aceptar-hallazgos", default="", metavar="MOTIVO", help="Aprueba el Gate 2 pese a columnas inexistentes en el diseño; el motivo queda en el registro")
+    parser.add_argument("--aceptar-hallazgos", default="", metavar="MOTIVO", help="Aprueba el Gate 2 pese a columnas inexistentes en el diseño, o compila (--confirmar-compilar) pese a hallazgos de verify; el motivo queda en el registro")
     args = parser.parse_args(argv)
     missing = [f"--{name}" for name in ("forma", "alcance", "paquete") if not getattr(args, name)]
     if missing and not (args.fase == "tablero" and len(missing) == 3):  # el tablero es de todas las corridas: no necesita ninguna
@@ -133,6 +133,7 @@ def build_params(args: argparse.Namespace) -> RunParams:
         compilar_en=args.confirmar_compilar,
         reemplazar=args.reemplazar,
         publicar_sheets=args.publicar_sheets,
+        aceptar_hallazgos=args.aceptar_hallazgos,
     )
     if args.publicar_sheets and args.fase != "hojas":
         raise SystemExit("--publicar-sheets solo se usa con --fase hojas")

@@ -34,5 +34,17 @@
     "revision": 2,
     "fingerprint": "sha256:87cf9a7653c09eb93a496ed8cc52997d0beac0b2828148756424d0421a8520bc",
     "source": "sha256:9ddad2bbaf74111162aacc11f851e5eba1cf27e479d6b5f03747431ceeca654c"
-  }
+  },
+  "hooks": [
+    {
+      "name": "proteger-codigo-ajeno",
+      "description": "Bloquea escribir o borrar código que la fábrica no puede compilar (ver .kiro/steering/modificar-solo-lo-que-se-compila.md). Sin matcher: el script deja pasar las herramientas de solo lectura.",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "python -X utf8 .kiro/hooks/proteger_codigo_ajeno.py"
+      },
+      "timeout": 15
+    }
+  ]
 }

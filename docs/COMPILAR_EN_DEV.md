@@ -56,7 +56,7 @@ Está cubierto con pruebas unitarias (`tests/test_compile_phase.py`). Lo que no 
 
 ## Control técnico de lo que se puede modificar
 
-Además de las reglas de steering, el hook `PreToolUse` `proteger-codigo-ajeno` (`.kiro/hooks/proteger-codigo-ajeno.json`, que ejecuta `PoC_Factory/.kiro/hooks/proteger_codigo_ajeno.py`) impide que el agente escriba, borre o mueva archivos de los proyectos protegidos (`psai-admsisa-oracle-db`, los microservicios, `DocumentacionSAI`, `power-sai-kiro`, `dev-flows-share`) o el paquete generado de una corrida no registrada en la base. Pide confirmación para tocar sus propios controles y para comandos con un cliente SQL. Las excepciones las autoriza la persona en `.kiro/hooks/excepciones.txt`. Pruebas: `tests/test_hook_proteger_codigo_ajeno.py`.
+Además de las reglas de steering, el hook `PreToolUse` `proteger-codigo-ajeno` (`.kiro/hooks/proteger-codigo-ajeno.json`, que ejecuta `.kiro/hooks/proteger_codigo_ajeno.py`) impide que el agente escriba, borre o mueva archivos de los proyectos protegidos (`psai-admsisa-oracle-db`, los microservicios, `DocumentacionSAI`, `power-sai-kiro`, `dev-flows-share`) o el paquete generado de una corrida no registrada en la base. Pide confirmación para tocar sus propios controles y para comandos con un cliente SQL. Las excepciones las autoriza la persona en `.kiro/hooks/excepciones.txt`. Pruebas: `tests/test_hook_proteger_codigo_ajeno.py`.
 
 El hook revisa los argumentos de las herramientas; no entiende scripts que arman rutas por dentro. El control de fondo sigue siendo una cuenta de base de datos con permisos mínimos.
 

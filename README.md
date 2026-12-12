@@ -12,7 +12,7 @@ El código Python decide el orden de las fases. Los agentes de Kiro CLI trabajan
 
 ## Contenido
 
-- [Cómo funciona](#cómo-funciona)
+- [Cómo funciona](#cómo-funciona) (flujo completo, piezas de Kiro y métricas: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md); inventario generado: [docs/INVENTARIO_FABRICA.md](docs/INVENTARIO_FABRICA.md))
 - [Requisitos](#requisitos)
 - [Receta: forma nueva de principio a fin](#receta-forma-nueva-de-principio-a-fin)
 - [Fases y artefactos](#fases-y-artefactos)
@@ -113,7 +113,7 @@ Todos los artefactos quedan en `runs/<FORMA>__<PAQUETE>/`. Desde el 2026-12-01 s
 | `design` | Agentes `factory-design`, `factory-design-func` | `rules.json`, `decisiones_aprobador.md`, `db_dictionary.json`, `objetos_bd.json` | `design.json`, `design.md` | Gate 1 vigente, `db_dictionary.json` y `objetos_bd.json` (salvo `--sin-bd`) |
 | **Gate 2** | Persona | `design.json` | `gate2.approved.json` | `design`, y sin columnas inexistentes en el diseño (salvo `--aceptar-hallazgos`) |
 | `generate` | Agente `factory-generate` | `design.json`, `briefs/`, `db_tamanos.json` (si existe) | `output/*.pks`, `output/*.pkb`, `output/parts/`, `output/ajustes_tamano.json`. Al ensamblar, los campos de texto de records privados del cuerpo (`T_CONTEXTO`) más cortos que la columna que reciben se declaran con `TABLA.COLUMNA%TYPE`; los tipos públicos de la especificación no se tocan. Sin `db_tamanos.json` avisa y no ajusta. `SAI_MAX_PARALELO` baja las llamadas simultáneas. Con `SAI_BRIEF_CODIGO=compacto`, de las unidades largas de la forma (más de 80 líneas) el brief lleva la cabecera y las líneas citadas por las reglas con 15 de contexto, o las líneas con los identificadores y el mensaje de la regla si la cita abarca la unidad entera; ante cualquier duda, la unidad va completa. Por defecto `completo` (sin cambios). Medición sin agentes: `tools/medir_briefs.py` | Gates 1 y 2 vigentes |
-| `verify` | Código | `output/`, `design.json`, `db_dictionary.json` | `report.md`. Además de los hallazgos, trae "Ediciones manuales (no bloquean)" si el `.pkb` o el `.pks` se editaron a mano, y "No verificable" con lo que no se pudo comprobar (rutinas sin firma en el diccionario o por DB link, constantes con expresiones, `FETCH` no comparables); eso no cuenta como aprobado | `generate` |
+| `verify` | Código | `output/`, `design.json`, `db_dictionary.json` | `report.md` y `verify.json` (hallazgos por comprobación atados al hash del `.pks` y el `.pkb`; `compilar` lo exige). Además de los hallazgos, trae "Ediciones manuales (no bloquean)" si el `.pkb` o el `.pks` se editaron a mano, y "No verificable" con lo que no se pudo comprobar (rutinas sin firma en el diccionario o por DB link, constantes con expresiones, `FETCH` no comparables); eso no cuenta como aprobado | `generate` |
 | `objetos_bd` | Código | `.fmt`, repositorio de la base, `db_dictionary.json`, `design.json` (si existe), `objetos_bd_resultados.json` (si existe) | `objetos_bd.json`, `OBJETOS_BD.md`, `objetos_bd_pendientes.json`, `objetos_bd_consultas.json` | — |
 | `objetos_resumen` | Agente `factory-objects` | `objetos_bd.json` y el código de los objetos | `objetos_bd_resumen.json`, `objetos_bd_reglas_propuestas.json`, `OBJETOS_BD.md` con el resumen y el índice de reglas implícitas (título corto de cada una), `DETALLE_OBJETOS_BD.md` con una ficha por objeto y por regla, `objetos_bd_codigo/` | `objetos_bd` |
 | `titulos` | Agente `factory-titles` | `rules.json`, `objetos_bd_resumen.json` (si existe) | `reglas_titulos.json` (un título por regla, apunta a 90 caracteres y rechaza más de 100; regla implícita `OBJ-nnn` y objeto), `reglas_titulos.huellas.json`, y regenera `REGLAS_CONSOLIDADAS.md`, `DETALLE_REGLAS.md`, `OBJETOS_BD.md` y `DETALLE_OBJETOS_BD.md` | `classify`; `objetos_resumen` para objetos |
@@ -228,7 +228,9 @@ factory/
   design_schema.py           Validación de design.json
   briefs.py                  Resúmenes autocontenidos por fase y sección
   generate_phase.py          Fase generate (paralelo, hasta 6 llamadas)
-  verify_phase.py            Controles sin LLM
+  verify_phase.py            Controles sin LLM; escribe report.md y verify.json
+  quality_metrics.py         Calidad y costo de una corrida: corrección manual del cuerpo (sin la traza), costo de
+                             agentes por calls.jsonl y pruebas ejecutadas; van a RESUMEN_CORRIDA.md y al tablero
   db_check.py                Comparación de columnas, rutinas y firmas (nombres y modos de parámetros) contra el diccionario
   constant_lengths.py        Control "Longitud de constantes" de verify (literales, ||, q'[...]', CHAR/BYTE)
   db_probe.py                Sondeo de consultas (probes.json)
@@ -279,7 +281,9 @@ factory/
                             Utilidades de markdown para los documentos generados
   plsql_scan.py             Escaneo de PL/SQL usado por los controles de verify
 agents/                      Prompts de cada agente y convenciones de paquete
-tools/                       Utilidades fuera de las fases. Las de corregir y probar un paquete compilado:
+tools/                       Utilidades fuera de las fases. Inventario de todas: docs/INVENTARIO_FABRICA.md, que genera
+                             inventario_fabrica.py (--check falla si está desactualizado). Las de corregir y probar
+                             un paquete compilado:
   cache_generate_estado.py   Estado de la caché de design/generate; --registrar anota pasos ya corregidos a mano
   aplicar_reemplazos.py      Aplica una corrección aprobada (DA-xx) como reemplazos exactos en partes, .pkb/.pks y
                              design.json; no escribe nada si un texto no aparece exactamente una vez
@@ -301,7 +305,9 @@ tools/                       Utilidades fuera de las fases. Las de corregir y pr
   ejecutar_consultas_sql.py  Ejecuta un .sql de solo lectura (solo SELECT o WITH) contra DEV y guarda el resultado
                              en Markdown, con datos personales enmascarados
 tests/                       Pruebas unitarias (unittest) y medición sobre el repositorio de la base
-.kiro/agents/                Definición de los agentes de Kiro CLI
+.kiro/agents/                Definición de los agentes de Kiro CLI (formato V3; cada uno registra el hook de protección)
+.kiro/hooks/                 Hook PreToolUse proteger-codigo-ajeno (script, registro .json y excepciones.txt)
+.github/workflows/checks.yml CI: pytest, línea base e inventario
 docs/                        Guía del aprobador, diseño de fases nuevas, documentación de referencia
 runs/                        Una carpeta por corrida (ignorada por git)
 ```
@@ -339,7 +345,7 @@ Los nombres de paquete son parte de la carpeta de la corrida (`forma__paquete`).
 
 ## Limitaciones conocidas
 
-- **La compilación es manual.** La fase `compilar` existe pero no corre sola. Un `verify` sin hallazgos significa que pasó los controles estáticos.
+- **La compilación es manual.** La fase `compilar` existe pero no corre sola. Un `verify` sin hallazgos significa que pasó los controles estáticos. Con `--confirmar-compilar` exige `verify.json` del mismo `.pks`/`.pkb` sin hallazgos, o `--aceptar-hallazgos "motivo"`.
 - **El recall cruza por número de RN.** El paquete original reutiliza números con otro significado (por ejemplo `RN-20`), por lo que cada fila se revisa a mano. La comparación contra el original no es ciega.
 - **Reglas que no existen en la forma** (incremento de más del 20 %, límite de indemnización) no se pueden recuperar si solo se alimenta la forma. Pasa el requerimiento con `--requerimiento`.
 - **El análisis de objetos de la base es léxico** (no resuelve alcance de variables ni condiciones) y depende de que el repositorio local esté al día. Un trigger `UPDATE OF` se considera disparado por cualquier `UPDATE`. El resumen de `objetos_resumen` lo redacta un agente: se valida contra los hechos, pero la persona decide qué reglas propuestas pasan al catálogo.

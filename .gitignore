@@ -14,3 +14,6 @@ respaldos/
 
 # claves y mapa de tokens de la guia QA compartible
 runs/**/guia_qa/privado/
+
+# copias fechadas de escenarios y otros archivos (los .bak ya estaban ignorados)
+*.bak_*

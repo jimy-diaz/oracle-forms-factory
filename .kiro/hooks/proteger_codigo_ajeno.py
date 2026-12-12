@@ -51,6 +51,12 @@ CONTROL_FILES = (
     FACTORY / ".kiro" / "steering" / "modificar-solo-lo-que-se-compila.md",
     FACTORY / "factory" / "compile_phase.py",
 )
+# Herramientas que solo leen: el hook se registra sin matcher (corre en toda herramienta, así no depende de los nombres
+# internos que use cada versión de Kiro) y estas se dejan pasar sin revisar. Una herramienta desconocida sí se revisa.
+READ_ONLY_TOOLS = frozenset({
+    "fs_read", "read", "read_file", "grep", "glob", "code", "introspect", "tool_search", "web_search", "web_fetch",
+    "knowledge", "thinking", "todo_list", "report_issue",
+})
 PATH_KEYS = ("path", "targetFile", "sourcePath", "destinationPath", "file_path", "filePath")
 WRITE_VERB_RE = re.compile(
     r"(Set-Content|Add-Content|Out-File|New-Item|Remove-Item|Move-Item|Copy-Item|Rename-Item|\bdel\b|\berase\b|\bmove\b|\bren\b|"
@@ -145,6 +151,8 @@ def judge_command(command: str) -> tuple[str, str]:
 
 def decide(payload: dict) -> tuple[str, str]:
     """Veredicto para un evento PreToolUse."""
+    if str(payload.get("tool_name") or "").lower() in READ_ONLY_TOOLS:
+        return "allow", ""
     arguments = payload.get("tool_input") or payload.get("toolInput") or payload.get("input") or payload
     if not isinstance(arguments, dict):
         return "allow", ""

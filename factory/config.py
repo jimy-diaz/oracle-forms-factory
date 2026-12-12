@@ -87,6 +87,7 @@ class RunParams:
         sobrescribir_manual: permite que generate sobrescriba correcciones hechas a mano en output/ (se respaldan antes).
         compilar_en: host que la persona confirma para que la fase compilar escriba en la base; vacío = solo verificar.
         reemplazar: permite que la fase compilar reemplace un paquete que ya existe (se respalda antes).
+        aceptar_hallazgos: motivo por el que se compila pese a hallazgos de verify; queda en compilacion.json.
         publicar_sheets: la fase hojas, además del .xlsx, crea una hoja nueva en Google Sheets con la cuenta de quien ejecuta.
     """
 
@@ -102,6 +103,7 @@ class RunParams:
     compilar_en: str = ""
     reemplazar: bool = False
     publicar_sheets: bool = False
+    aceptar_hallazgos: str = ""
 
     @property
     def perfil(self) -> str:

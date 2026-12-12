@@ -34,7 +34,7 @@ Dentro del grupo A **no son automatizables** estos códigos, aunque el catálogo
 
 De 50 casos del grupo A se completaron 13 en la primera pasada y 5 más en la segunda (18 en total). De los 32 restantes, 19 son de error de base o de escritura, 2 de rutinas vacías y 11 quedaron sin dato (2 de ellos, RN-116-B y RN-250, tampoco son alcanzables por la consulta). En la segunda pasada salió RN-029-B, que se creía inalcanzable.
 
-## Flujo (todo desde `PoC_Factory`, con `python -X utf8`)
+## Flujo (todo desde `oracle-forms-factory`, con `python -X utf8`)
 
 1. **Barrer:** `tools/barrer_consulta.py` ejecuta `PRC_CONSULTAR_SOLICITUD` (declarada de solo lectura, `ROLLBACK` tras cada llamada) con solicitudes de varios grupos y variantes de fecha y sucursal. Escribe `barrido_consulta.jsonl` con código, regla, advertencias y traza. Ola 1: `--por-grupo 30`. Ola 2: `--extra --reanudar --moras-extra --grupos ...`. Ola 3 (dirigida): `--extra --reanudar --amparos`, y `--usuario` si hace falta un permiso.
 2. **Armar:** `tools/armar_escenario_consulta.py` elige, para cada caso del catálogo que incluye la consulta, una fila del barrido. En un rechazo exige el mismo código **y la misma regla** (`REGLA` del resultado). En una notificación exige código 0 y el aviso en la lista, con aviso de fecha informado. Sin `--aplicar` escribe `propuesta_escenario_consulta.json`. Con `--aplicar` hace copia `escenario_pruebas.json.bak_<fecha>` y agrega los casos.

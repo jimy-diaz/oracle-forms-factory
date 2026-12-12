@@ -1,10 +1,10 @@
 ---
 inclusion: always
 name: documentacion-al-dia
-description: Mantiene al día la documentación de PoC_Factory. Usar al cambiar código de factory/, orchestrator.py, artefactos de una corrida (rules.json, design.json, db_dictionary.json, objetos_bd.json) o al cerrar una tarea.
+description: Mantiene al día la documentación de oracle-forms-factory. Usar al cambiar código de factory/, orchestrator.py, artefactos de una corrida (rules.json, design.json, db_dictionary.json, objetos_bd.json) o al cerrar una tarea.
 ---
 
-# Documentación al día (PoC_Factory)
+# Documentación al día (oracle-forms-factory)
 
 La documentación de este repositorio se desactualiza cuando cambia el código o una corrida y nadie la regenera. Esta regla dice qué actualizar y cómo comprobarlo.
 

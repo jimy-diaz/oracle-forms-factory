@@ -132,6 +132,30 @@ def _design(run: dict) -> str:
     return "## Diseño y paquete generado\n\n" + table(("Medida", "Valor"), rows) + listing
 
 
+def _quality(run: dict) -> str:
+    """Corrección manual del cuerpo, costo de los agentes y pruebas ejecutadas."""
+    quality = run["metricas"].get("calidad") or {}
+    correction, cost, tests = (quality.get(key) or {} for key in ("correccion_manual", "costo_agentes", "pruebas"))
+    rows: list[list] = []
+    if correction.get("existe"):
+        classes = correction["por_clase"]
+        rows += [
+            ["Cuerpo escrito a mano (sin traza)", f"{correction['pct_cuerpo_manual']} % de {correction['lineas_cuerpo']} líneas"],
+            ["Líneas agregadas a mano: lógica / guarda de error / traza", f"{classes['logica']} / {classes['guarda_error']} / {classes['traza']}"],
+            ["Procedimientos corregidos a mano", f"{correction['unidades_tocadas']} de {correction['unidades_cuerpo']}"],
+        ]
+    else:
+        rows.append(["Cuerpo escrito a mano", "sin correcciones registradas (verify escribe output/correcciones_manuales.diff)"])
+    if cost.get("existe"):
+        rows.append(["Invocaciones a agentes (fallidas)", f"{cost['llamadas']} ({cost['fallidas']}, {_pct(cost['pct_fallidas'])})"])
+        rows.append(["Minutos de agente", cost["minutos"]])
+    if tests.get("existe"):
+        rows.append(["Pruebas ejecutadas en DEV (OK)", f"{tests['casos']} ({tests['ok']}, {_pct(tests['pct_ok'])})"])
+    top = [[name, lines] for name, lines in list(correction.get("por_unidad", {}).items())[:10]]
+    detail = "\n\n### Procedimientos con más corrección manual\n\n" + table(("Unidad", "Líneas agregadas"), top) if top else ""
+    return "## Calidad y costo\n\n" + table(("Medida", "Valor"), rows) + detail
+
+
 def _questions(run: dict) -> str:
     """Preguntas abiertas por responsable y prioridad, y la lista de las de prioridad alta."""
     explicit = [q for q in run["preguntas"] if q["tipo"] != IMPLICIT_KIND]
@@ -163,5 +187,5 @@ def render_run_summary(run: dict) -> str:
     Args:
         run: la corrida tal como la arma el tablero (`nombre`, `metricas`, `detalle`, `preguntas`, `objetos`).
     """
-    sections = (_header(run), _rules(run), _triggers(run), _inventory(run), _design(run), _questions(run), _documents(run))
+    sections = (_header(run), _rules(run), _triggers(run), _inventory(run), _design(run), _quality(run), _questions(run), _documents(run))
     return "\n\n".join(sections) + "\n"

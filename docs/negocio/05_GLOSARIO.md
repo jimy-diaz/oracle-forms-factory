@@ -65,7 +65,7 @@
 | **PROCEDATOS** | Equipo que ejecuta manualmente los cierres y procesos batch |
 | **Oracle Forms / forma** | Tecnología antigua de pantallas del sistema. Cada pantalla es una "forma" (`IRGSTROSNSTROS` registra siniestros) |
 | **Paquete PL/SQL** | Conjunto de procedimientos dentro de la base de datos. `PKG_RGSTRO_SNSTROS` es el paquete que generó la fábrica |
-| **Fábrica** | Este proyecto (`PoC_Factory`): extrae las reglas de negocio de una forma y genera el paquete PL/SQL equivalente, con aprobación humana |
+| **Fábrica** | Este proyecto (`oracle-forms-factory`): extrae las reglas de negocio de una forma y genera el paquete PL/SQL equivalente, con aprobación humana |
 | **Regla (RN-xx)** | Una regla de negocio numerada, extraída de la forma. El paquete aplica 307 |
 | **Gate 1 y Gate 2** | Dos aprobaciones humanas: el catálogo de reglas y el diseño del paquete |
 | **Adapter** | Servicio (`comunes-adapter-sai-ms`) que ejecuta procedimientos de Oracle desde una API web. Solo acepta números y textos |

@@ -41,6 +41,15 @@ class HookCases:
     def command_verdict(self, command: str) -> str:
         return self.HOOK.decide({"tool_name": "execute_pwsh", "tool_input": {"command": command}})[0]
 
+    def test_given_read_only_tool_on_protected_path_when_deciding_then_allowed(self) -> None:
+        protected = self.APIS / "psai-admsisa-oracle-db" / "Base Datos" / "Packages" / "PKG_X.pkb"
+        for tool in ("fs_read", "read", "grep", "glob"):
+            self.assertEqual(self.HOOK.decide({"tool_name": tool, "tool_input": {"path": str(protected)}})[0], "allow", tool)
+
+    def test_given_unknown_tool_with_protected_path_when_deciding_then_denied(self) -> None:
+        protected = self.APIS / "psai-admsisa-oracle-db" / "x.sql"
+        self.assertEqual(self.HOOK.decide({"tool_name": "move_file", "tool_input": {"path": str(protected)}})[0], "deny")
+
     def test_given_db_repository_when_writing_then_denied(self) -> None:
         self.assertEqual(self.verdict(self.APIS / "psai-admsisa-oracle-db" / "Base Datos" / "Packages" / "PKG_X.pkb"), "deny")
 

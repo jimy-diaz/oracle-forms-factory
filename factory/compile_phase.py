@@ -3,6 +3,8 @@
 Regla: la fábrica solo CREA objetos nuevos; nunca modifica un objeto que ya existía (ver
 `.kiro/steering/compilacion-solo-objetos-nuevos.md`). Por eso:
 
+- Con `--confirmar-compilar`, antes de conectar exige `verify.json` (fase verify) del mismo .pks y .pkb y sin hallazgos;
+  con hallazgos solo compila si la persona da `--aceptar-hallazgos "motivo"`, que queda en `compilacion.json`.
 - Sin `--confirmar-compilar`: solo verifica. Conecta, informa usuario, base y host, si el paquete ya existe y su
   estado. No escribe nada en la base.
 - Con `--confirmar-compilar <HOST>`: el host debe coincidir con el de la conexión. Los archivos deben contener solo
@@ -25,11 +27,13 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from factory.config import RunParams
+from factory.gates import file_sha256
 
 if TYPE_CHECKING:  # el driver solo se necesita al conectar; importarlo aqui obligaria a instalarlo para cualquier fase
     import oracledb
 
 RESULT_FILE = "compilacion.json"
+VERIFY_FILE = "verify.json"  # lo escribe factory/verify_phase.py
 CREATED_FILE = "objetos_creados_bd.json"
 BACKUP_DIR = "respaldos_bd"
 TRAILING_SLASH_RE = re.compile(r"\n/\s*$")
@@ -252,6 +256,33 @@ def _compile(params: RunParams, owner: str, cursor: oracledb.Cursor, report: dic
     return report
 
 
+def check_verified(run_dir: Path, spec: Path, body: Path, accepted: str) -> dict:
+    """Comprueba que el paquete a compilar es el que pasó verify y que verify no dejó hallazgos.
+
+    Args:
+        run_dir: carpeta de la corrida.
+        spec, body: .pks y .pkb que se van a compilar.
+        accepted: motivo de la persona para compilar pese a hallazgos (vacío = no se aceptan).
+    Returns:
+        Resumen para compilacion.json (hallazgos y, si los hubo, el motivo aceptado).
+    Raises:
+        CompileError: sin verify.json, con archivos cambiados después de verificar, o con hallazgos no aceptados.
+    """
+    path = run_dir / VERIFY_FILE
+    if not path.is_file():
+        raise CompileError(f"Falta {VERIFY_FILE}: ejecuta --fase verify antes de compilar")
+    record = json.loads(path.read_text(encoding="utf-8"))
+    if record.get("pks_sha256") != file_sha256(spec) or record.get("pkb_sha256") != file_sha256(body):
+        raise CompileError(f"{spec.name} o {body.name} cambiaron después de verify: ejecuta --fase verify otra vez")
+    findings = int(record.get("hallazgos", 0))
+    if findings and not accepted:
+        raise CompileError(f'verify dejó {findings} hallazgos (ver report.md): corrígelos o compila con --aceptar-hallazgos "motivo"')
+    summary = {"hallazgos_verify": findings, "fecha_verify": record.get("fecha_utc", "")}
+    if findings:
+        summary["hallazgos_aceptados"] = accepted
+    return summary
+
+
 def run_compile(params: RunParams) -> Path:
     """Fase compilar: verifica o crea el paquete generado y escribe compilacion.json.
 
@@ -262,11 +293,12 @@ def run_compile(params: RunParams) -> Path:
     if params.compilar_en and params.compilar_en != settings["host"]:
         raise CompileError(f"--confirmar-compilar {params.compilar_en} no coincide con el host de la conexión ({settings['host']})")
     owner = settings["user"].upper()
+    verified = check_verified(params.run_dir, *_output_files(params), params.aceptar_hallazgos) if params.compilar_en else {}
     with connect(settings) as connection:
         cursor = connection.cursor()
         report = _check(params, owner, settings, cursor)
         if params.compilar_en:
-            report = _compile(params, owner, cursor, report)
+            report = _compile(params, owner, cursor, report) | verified
     report["fecha"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     target = params.run_dir / RESULT_FILE
     if params.compilar_en:  # una verificación no pisa el resultado de la última compilación

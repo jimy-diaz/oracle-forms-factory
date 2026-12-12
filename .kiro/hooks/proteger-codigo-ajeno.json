@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "proteger-codigo-ajeno",
+      "description": "Bloquea escribir o borrar código que la fábrica no puede compilar (ver .kiro/steering/modificar-solo-lo-que-se-compila.md). Sin matcher: el script deja pasar las herramientas de solo lectura.",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "python -X utf8 .kiro/hooks/proteger_codigo_ajeno.py"
+      },
+      "timeout": 15
+    }
+  ]
+}

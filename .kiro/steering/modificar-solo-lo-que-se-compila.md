@@ -1,7 +1,7 @@
 ---
 inclusion: always
 name: modificar-solo-lo-que-se-compila
-description: Limita qué paquetes PL/SQL puede modificar el agente en PoC_Factory. Usar antes de editar cualquier archivo .pks, .pkb, .sql, .prc, .fnc, .trg u otro código de base de datos, o cualquier archivo de los repositorios del workspace que no sea de la fábrica.
+description: Limita qué paquetes PL/SQL puede modificar el agente en oracle-forms-factory. Usar antes de editar cualquier archivo .pks, .pkb, .sql, .prc, .fnc, .trg u otro código de base de datos, o cualquier archivo de los repositorios del workspace que no sea de la fábrica.
 ---
 
 # Modificar solo lo que la fábrica puede compilar
@@ -38,7 +38,7 @@ Una instrucción de la persona que nombre el archivo u objeto concreto y pida mo
 
 ## Refuerzo técnico: hook `proteger-codigo-ajeno`
 
-El hook `PreToolUse` `.kiro/hooks/proteger-codigo-ajeno.json` (script `PoC_Factory/.kiro/hooks/proteger_codigo_ajeno.py`) hace cumplir esta regla antes de que corra la herramienta:
+El hook `PreToolUse` `.kiro/hooks/proteger-codigo-ajeno.json` (script `.kiro/hooks/proteger_codigo_ajeno.py`) hace cumplir esta regla antes de que corra la herramienta:
 
 - **Bloquea** escribir, borrar o mover archivos de los proyectos de la lista prohibida, y editar el `.pks`/`.pkb` de una corrida cuyo paquete no figura en `objetos_creados_bd.json`.
 - **Pide confirmación** cuando el cambio es a un control de seguridad: el propio hook, estas reglas o `factory/compile_phase.py`.

@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from factory.gates import GATE_ARTIFACTS, is_gate_valid
+from factory.quality_metrics import quality_metrics
 
 RECALL_RE = re.compile(r"alcance:\s*(\d+).*?aplica al paquete:\s*(\d+)\s*\((\d+)%\)", re.DOTALL)
 FINDINGS_RE = re.compile(r"Hallazgos:\s*(\d+)")
@@ -112,4 +113,5 @@ def compute_run_metrics(run_dir: Path, questions: list[dict]) -> dict:
         "gates": {gate: _gate(run_dir, gate) for gate in GATE_ARTIFACTS},
         "reglas": _rules(run_dir), "recall": _recall(run_dir), "diseno": _design(run_dir),
         "codigo": _code(run_dir), "objetos": _objects(run_dir), "preguntas": _questions(questions),
+        "calidad": quality_metrics(run_dir),
     }

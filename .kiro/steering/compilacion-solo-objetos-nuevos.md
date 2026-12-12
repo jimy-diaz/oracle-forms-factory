@@ -1,10 +1,10 @@
 ---
 inclusion: always
 name: compilacion-solo-objetos-nuevos
-description: Regla de seguridad para escribir en la base Oracle de desarrollo desde PoC_Factory. Usar al compilar, crear, reemplazar o borrar cualquier objeto de base de datos, o al tocar factory/compile_phase.py.
+description: Regla de seguridad para escribir en la base Oracle de desarrollo desde oracle-forms-factory. Usar al compilar, crear, reemplazar o borrar cualquier objeto de base de datos, o al tocar factory/compile_phase.py.
 ---
 
-# Compilación: solo objetos nuevos (PoC_Factory)
+# Compilación: solo objetos nuevos (oracle-forms-factory)
 
 La fábrica y el agente pueden **crear** objetos nuevos en el esquema de desarrollo. No pueden **modificar** nada que ya exista.
 
