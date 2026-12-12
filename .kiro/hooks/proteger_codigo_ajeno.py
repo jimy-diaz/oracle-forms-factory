@@ -69,8 +69,12 @@ OUTPUT_PACKAGE_RE = re.compile(r"\.(pks|pkb)(\.|$)", re.IGNORECASE)
 
 
 def _norm(path: Path) -> str:
-    """Ruta absoluta, sin `..` y en minúsculas, para comparar en Windows."""
-    return os.path.normcase(os.path.abspath(str(path)))
+    """Ruta absoluta y canónica, en minúsculas, para comparar en Windows.
+
+    `realpath` expande los nombres cortos 8.3 (como BOLIVA~1) y los enlaces simbólicos de la parte que existe: sin eso,
+    la misma carpeta escrita de otra forma no coincidiría con la raíz protegida y la escritura pasaría.
+    """
+    return os.path.normcase(os.path.realpath(str(path)))
 
 
 def _is_under(path: str, root: Path) -> bool:

@@ -4,6 +4,7 @@ Las pruebas corren contra copias del hook en carpetas temporales con distintas d
 espacios) y contra el hook del checkout real, para comprobar que el bloqueo no depende de la máquina del autor.
 """
 import contextlib
+import ctypes
 import importlib.util
 import io
 import json
@@ -49,6 +50,15 @@ class HookCases:
     def test_given_unknown_tool_with_protected_path_when_deciding_then_denied(self) -> None:
         protected = self.APIS / "psai-admsisa-oracle-db" / "x.sql"
         self.assertEqual(self.HOOK.decide({"tool_name": "move_file", "tool_input": {"path": str(protected)}})[0], "deny")
+
+    def test_given_short_8dot3_path_when_writing_then_denied(self) -> None:
+        target = self.APIS / "psai-admsisa-oracle-db"
+        if not target.is_dir() or os.name != "nt":
+            self.skipTest("necesita la carpeta protegida en Windows")
+        buffer = ctypes.create_unicode_buffer(1024)
+        if not ctypes.windll.kernel32.GetShortPathNameW(str(target), buffer, 1024) or buffer.value == str(target):
+            self.skipTest("el volumen no tiene nombres cortos 8.3")
+        self.assertEqual(self.verdict(Path(buffer.value) / "x.sql"), "deny", buffer.value)
 
     def test_given_db_repository_when_writing_then_denied(self) -> None:
         self.assertEqual(self.verdict(self.APIS / "psai-admsisa-oracle-db" / "Base Datos" / "Packages" / "PKG_X.pkb"), "deny")
