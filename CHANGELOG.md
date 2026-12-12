@@ -18,6 +18,7 @@ y este proyecto adhiere a [Versionamiento Semántico](https://semver.org/lang/es
 
 ### Corregido
 - El hook `PreToolUse` `proteger-codigo-ajeno` no estaba registrado: `.kiro/hooks/proteger-codigo-ajeno.json` no existía y ningún agente lo declaraba. Se registró en formato V3 de Kiro CLI en los 9 agentes (campo `hooks`) y en `.kiro/hooks/proteger-codigo-ajeno.json`. Corre sin matcher para no depender de los nombres internos de herramientas; el script deja pasar las de solo lectura y revisa cualquier otra.
+- El hook `proteger-codigo-ajeno` dejaba pasar una escritura sobre un proyecto protegido si la ruta venía con nombres cortos 8.3 de Windows (p.ej. `C:\Trabajo\BOLIVA~1\PSAI-A~1\x.sql`), porque comparaba rutas como texto. Ahora las normaliza con `os.path.realpath`. Lo detectó la CI, cuya carpeta temporal usa nombres cortos.
 - `.gitignore` ignora `*.bak_*`; se sacaron de git las 12 copias `escenario_pruebas.json.bak_*` de `PKG_RGSTRO_SNSTROS` (siguen en disco).
 - Se dejaron las semillas de datos de prueba para DEV (`EXITO_CONTROLADO/BORRADOR_semillas_datos_prueba_2026-12-11.sql`): una deuda 01 sin aviso (RN-013) y un límite de cobertura de 12 meses (RN-160 y RN-162), con comprobación previa, INSERT acotado, comprobación posterior y reversa. Se verificaron por ensayo RN-092-A, RN-171, RN-161, RN-NEW-94 y RN-NEW-20; la guía QA queda en 129 casos con datos reales y 107 reglas con prueba.
 
