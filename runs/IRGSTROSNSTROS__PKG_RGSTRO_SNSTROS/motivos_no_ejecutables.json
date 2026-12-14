@@ -9,7 +9,8 @@
     "defecto": "Bloqueado por un defecto",
     "inalcanzable": "Inalcanzable en el paquete",
     "pantalla": "Lógica de pantalla",
-    "integracion_externa": "Resuelto por otra rutina"
+    "integracion_externa": "Resuelto por otra rutina",
+    "riesgo_commit": "Llega a un COMMIT ajeno"
   },
   "casos": {
     "TC-RN-013-1": {

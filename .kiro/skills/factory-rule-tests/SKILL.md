@@ -87,6 +87,17 @@ Prueba las reglas de un paquete de la fábrica por su API pública, con datos re
 - **Hallazgos como casos.** Los casos de defecto (`TC-HALLAZGO-Dn`) se dejan en FALLA a propósito y no cuentan como reglas con prueba. La suite de `PKG_RGSTRO_SNSTROS` queda en 89 casos: 86 OK y 3 hallazgos (D-16, D-17 y D-18).
 - **Heredoc.** En PowerShell no sirve `python - <<EOF`: la herramienta rechaza el comando. Usa `python -X utf8 -c "..."`, un archivo `.py` o la herramienta de edición.
 
+## Lecciones de liquidación (PKG_LQDCN_SNSTROS, 2026-12-14)
+
+- **Mira las dependencias que confirman antes de habilitar una operación.** `PRC_CAMBIAR_SEGURO` llega a `PKG_OPERACION.PRC_NOVEDADES`, que pasa por `TASAS`, que hace COMMIT. En cambiar seguro solo se habilitan rechazos que cortan antes de `PRC_VALIDA_MANUAL`: RN-099 (1003) y RN-098 (1006) en la fase de validación, y RN-205 (1007) en el primer paso del aumento. Los avisos 1101 y 1103 no detienen la operación: no sirven como caso de rechazo. `tools/clasificar_no_ejecutables.py` los marca como `riesgo_commit`.
+- **La operación del caso es la primera de `operaciones` en el catálogo.** Varios casos de liquidación listan `PRC_CAMBIAR_LIQUIDACION` antes que `PRC_GENERAR_LIQUIDACION`. Si los datos son de generar, pon `"operacion": "PRC_GENERAR_LIQUIDACION"` en el caso. Con cambiar y el avisado igual al previo, la operación termina en 0 sin hacer nada y el caso sale FALLA.
+- **Un aviso de la forma que no detiene la operación tampoco sirve para un rechazo.** RN-NEW-05 (1102) sigue hasta borrar e insertar la liquidación: va a un ensayo controlado.
+- **Lee las funciones externas antes de dar un rechazo por imposible.** `FECHA_RETIRO_SEG` usa `MAX` y nunca da NO_DATA_FOUND, así que RN-NEW-20 (1014) solo sale si falla la base. `PKG_SINIESTROS.FUN_FCHA_PAGO` devuelve nulo (1021) con una forma de giro cuyas fechas de pago están todas cerradas: la póliza 10682 (forma de giro 1) sirve.
+- **Una unificación de períodos puede dejar el desde después del hasta.** Con dos períodos de igual valor y mora día 01, RN-216-B pone el desde del período 2 en el período 1 y `FU_RESTA_MES30` devuelve mensaje. Así se llega a RN-220-A (con 2 períodos registrados) y a RN-220-B (con `P_RETIRO = S`) sin datos especiales.
+- **Un hallazgo cuyo comportamiento correcto es "OK sin hacer nada" no se puede dejar en FALLA** en una operación que escribe, porque el cargador rechaza el esperado 0. Se escribe como caracterización con el código actual y una `nota` que explica qué haría la forma (caso `TC-HALLAZGO-D37-1`). Al aplicar la corrección se retira.
+- **Compara la condición de la orquestación con la de la forma, no solo con el diseño.** D-37 apareció al ver que el paquete compara el avisado mensual (`P_VLOR_AVSDO`) con el total previo; la forma compara totales. Con `VSN_PRDOS = 1` no se nota.
+- Resultado: 13 casos, 13 OK (11 rechazos del catálogo, el camino feliz y el hallazgo D-37). La vigilancia de 6 tablas y `CO532_AUD_*` quedaron en 0.
+
 ## Al terminar, informa
 
 - Casos ejecutados y conteo de OK, FALLA y ERROR.

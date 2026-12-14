@@ -1,0 +1,26 @@
+{
+ "descripcion": "Escenario de camino feliz de la única operación de solo lectura del paquete de liquidación, sobre un siniestro real del ambiente de desarrollo (10.1.2.76).",
+ "entrada": {
+  "P_USUARIO": "UTPLSQL",
+  "P_NMRO_SLCTUD": 6341511,
+  "P_NMRO_SNSTRO": 2026101484,
+  "P_RAM_CDGO": "12",
+  "P_FCHA_MRA": "2026-10-01",
+  "P_CDGO_AMPRO": "01",
+  "P_CNCPTO_VLOR": "03",
+  "P_VLOR_AVSDO": 100000,
+  "P_VLOR_AVSDO_PREVIO": 100000,
+  "P_ADICIONALES": "N"
+ },
+ "operaciones_solo_lectura": ["PRC_VALIDAR_EDICION_CONCEPTO"],
+ "datos": {
+  "fuente": "Consultas de solo lectura con oracle-sai y tools/buscar_escenario.py el 2026-11-25",
+  "ramo": "12",
+  "amparo": "01",
+  "mora": "2026-10-01",
+  "concepto": "03 (servicios públicos, tipo S). Sin fila en VLRES_SNSTROS para este siniestro, así que la edición no se rechaza y devuelve 0",
+  "caso_negativo_conocido": "Con los conceptos 01 o 02 (ya registrados, tipo S) y un avisado distinto del guardado devuelve 1004 (RN-094)",
+  "alternativas": [[10667880, 2026101483, "2026-11-01"], [10825099, 2026101482, "2026-09-01"]]
+ },
+ "operaciones_que_escriben_sin_escenario": "Generar, cambiar y borrar liquidación, validar cuota y cambiar seguro escriben (borran, insertan y actualizan) y hacen COMMIT con P_CONFIRMAR TRUE por defecto. No se ejecutan hasta decidir un ambiente aislado."
+}

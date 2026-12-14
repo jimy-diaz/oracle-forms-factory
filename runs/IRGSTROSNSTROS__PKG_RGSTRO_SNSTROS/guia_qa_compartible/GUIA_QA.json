@@ -3,6 +3,9 @@
  "corrida": "FORMA_ORIGEN__PAQUETE_QA",
  "forma": "FORMA_ORIGEN",
  "paquete": "PAQUETE_QA",
+ "titulo": "Registro de siniestros",
+ "descripcion": "Registro de siniestros de arrendamientos",
+ "marcas_antiguas": true,
  "perfil": "compartible",
  "logo": null,
  "propietario": "ESQUEMA_DEV",
@@ -428,7 +431,19 @@
     "TC-ENT-CONSULTA-01",
     "TC-HALLAZGO-D3",
     "TC-HALLAZGO-D22"
-   ]
+   ],
+   "corto": "Consultar",
+   "salidas": [
+    "T_CONSULTA_SOLICITUD",
+    "T_RESULTADO"
+   ],
+   "obligatorios": [
+    "P_USUARIO",
+    "P_NMRO_SLCTUD",
+    "P_CDGO_SUCURSAL",
+    "P_CDGO_COMPANIA"
+   ],
+   "avisos": []
   },
   {
    "nombre": "PRC_REGISTRAR_SINIESTRO",
@@ -982,6 +997,29 @@
     "TC-HALLAZGO-D17",
     "TC-HALLAZGO-D18",
     "TC-HALLAZGO-D19"
+   ],
+   "corto": "Registrar",
+   "salidas": [
+    "T_SALIDA_REGISTRO",
+    "T_RESULTADO"
+   ],
+   "obligatorios": [
+    "P_USUARIO",
+    "P_NMRO_SLCTUD",
+    "P_CDGO_SUCURSAL",
+    "P_CDGO_COMPANIA",
+    "P_FCHA_AVISO",
+    "P_FCHA_MRA"
+   ],
+   "avisos": [
+    {
+     "nivel": "error",
+     "texto": "Aunque el bloque termine en ROLLBACK, cada alta ensayada deja filas autónomas en CO532_AUD_DIST (integración CO532). No las borres tú: avisa al DBA para la limpieza."
+    },
+    {
+     "nivel": "warning",
+     "texto": "El bloque usa P_CONFIRMAR => FALSE y termina en ROLLBACK. Solo ejecútalo en DEV."
+    }
    ]
   },
   {
@@ -1079,6 +1117,23 @@
     "TC-RN-042-A-1",
     "TC-RN-042-B-1",
     "TC-ENT-ANULAR-01"
+   ],
+   "corto": "Anular",
+   "salidas": [
+    "T_RESULTADO"
+   ],
+   "obligatorios": [
+    "P_USUARIO",
+    "P_NMRO_SLCTUD",
+    "P_FCHA_MRA",
+    "P_NMRO_SNSTRO",
+    "P_RAM_CDGO"
+   ],
+   "avisos": [
+    {
+     "nivel": "warning",
+     "texto": "El bloque usa P_CONFIRMAR => FALSE y termina en ROLLBACK. Solo ejecútalo en DEV."
+    }
    ]
   },
   {
@@ -1146,6 +1201,24 @@
     "TC-RN-256-B-1",
     "TC-RN-NEW-104-1",
     "TC-ENT-BORRAR-01"
+   ],
+   "corto": "Borrar concepto",
+   "salidas": [
+    "T_RESULTADO"
+   ],
+   "obligatorios": [
+    "P_USUARIO",
+    "P_NMRO_SLCTUD",
+    "P_FCHA_MRA",
+    "P_NMRO_SNSTRO",
+    "P_RAM_CDGO",
+    "P_CNCPTO_VLOR"
+   ],
+   "avisos": [
+    {
+     "nivel": "warning",
+     "texto": "El bloque usa P_CONFIRMAR => FALSE y termina en ROLLBACK. Solo ejecútalo en DEV."
+    }
    ]
   }
  ],
@@ -3679,7 +3752,7 @@
    "nombre": "PRC_ARMAR_ENTRADA_LIQUIDACION",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Arma PKG_LQDCN_SNSTROS.T_ENTRADA en G_ENTRADA_LIQUIDACION: usuario, solicitud, siniestro, ramo, mora, amparo y banderas (genera, adicionales, retiro = S si RETIRADA es S o R, cambio de fecha, vldo) siempre; concepto, avisado mensual (DRV), avisado previo y periodos 1 y 2 si hay concepto; sin concepto en curso envia CONCEPTO_BORRADO (borrado, DA-32, D-12). Se limpia al empezar. Quien invoca liquidacion envia esta variable (DA-30, D-9).",
+   "descripcion": "Arma PAQUETE_HERMANO.T_ENTRADA en G_ENTRADA_LIQUIDACION: usuario, solicitud, siniestro, ramo, mora, amparo y banderas (genera, adicionales, retiro = S si RETIRADA es S o R, cambio de fecha, vldo) siempre; concepto, avisado mensual (DRV), avisado previo y periodos 1 y 2 si hay concepto; sin concepto en curso envia CONCEPTO_BORRADO (borrado, DA-32, D-12). Se limpia al empezar. Quien invoca liquidacion envia esta variable (DA-30, D-9).",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -3704,7 +3777,7 @@
    "nombre": "PRC_VALIDAR_EDICION_CONCEPTO_REGISTRADO",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Si el concepto existe con avisado distinto, invoca PKG_LQDCN_SNSTROS.PRC_VALIDAR_EDICION_CONCEPTO (solo lectura) y rechaza si rechaza.",
+   "descripcion": "Si el concepto existe con avisado distinto, invoca PAQUETE_HERMANO.PRC_VALIDAR_EDICION_CONCEPTO (solo lectura) y rechaza si rechaza.",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -3713,7 +3786,7 @@
    "reglas": [],
    "llama_a": [
     "PRC_ARMAR_ENTRADA_LIQUIDACION",
-    "PKG_LQDCN_SNSTROS.PRC_VALIDAR_EDICION_CONCEPTO",
+    "PAQUETE_HERMANO.PRC_VALIDAR_EDICION_CONCEPTO",
     "PRC_SET_ERROR"
    ],
    "llamado_por": [
@@ -5440,7 +5513,7 @@
    "nombre": "PRC_INVOCAR_LIQUIDACION_ALTA",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Tras insertar un concepto 01 o 02 invoca PKG_LQDCN_SNSTROS.PRC_GENERAR_LIQUIDACION con P_CONFIRMAR FALSE; rechazo se devuelve generico. Como la forma, sin un periodo con fecha desde y valor positivo no liquida y el siniestro se registra (DA-35, D-15).",
+   "descripcion": "Tras insertar un concepto 01 o 02 invoca PAQUETE_HERMANO.PRC_GENERAR_LIQUIDACION con P_CONFIRMAR FALSE; rechazo se devuelve generico. Como la forma, sin un periodo con fecha desde y valor positivo no liquida y el siniestro se registra (DA-35, D-15).",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -5451,7 +5524,7 @@
    ],
    "llama_a": [
     "PRC_ARMAR_ENTRADA_LIQUIDACION",
-    "PKG_LQDCN_SNSTROS.PRC_GENERAR_LIQUIDACION",
+    "PAQUETE_HERMANO.PRC_GENERAR_LIQUIDACION",
     "PRC_SET_ERROR",
     "PRC_LOG"
    ],
@@ -5480,9 +5553,9 @@
    ],
    "llama_a": [
     "PRC_ARMAR_ENTRADA_LIQUIDACION",
-    "PKG_LQDCN_SNSTROS.PRC_CAMBIAR_LIQUIDACION",
-    "PKG_LQDCN_SNSTROS.PRC_CAMBIAR_SEGURO",
-    "PKG_LQDCN_SNSTROS.PRC_GENERAR_LIQUIDACION",
+    "PAQUETE_HERMANO.PRC_CAMBIAR_LIQUIDACION",
+    "PAQUETE_HERMANO.PRC_CAMBIAR_SEGURO",
+    "PAQUETE_HERMANO.PRC_GENERAR_LIQUIDACION",
     "PRC_SET_ERROR",
     "PRC_LOG"
    ],
@@ -5500,7 +5573,7 @@
    "nombre": "PRC_INVOCAR_VALIDAR_CUOTA",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Antes de generar la deuda invoca PKG_LQDCN_SNSTROS.PRC_VALIDAR_CUOTA (VALIDA_CNCPTO_SIN no se invoca: DA-06).",
+   "descripcion": "Antes de generar la deuda invoca PAQUETE_HERMANO.PRC_VALIDAR_CUOTA (VALIDA_CNCPTO_SIN no se invoca: DA-06).",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -5511,7 +5584,7 @@
    ],
    "llama_a": [
     "PRC_ARMAR_ENTRADA_LIQUIDACION",
-    "PKG_LQDCN_SNSTROS.PRC_VALIDAR_CUOTA",
+    "PAQUETE_HERMANO.PRC_VALIDAR_CUOTA",
     "PRC_SET_ERROR"
    ],
    "llamado_por": [
@@ -5528,7 +5601,7 @@
    "nombre": "PRC_INVOCAR_BORRADO_LIQUIDACION",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Despues de borrar la fila del concepto invoca PKG_LQDCN_SNSTROS.PRC_BORRAR_LIQUIDACION_CONCEPTO (aumentos, liquidaciones y PR_BORRA_VALOR).",
+   "descripcion": "Despues de borrar la fila del concepto invoca PAQUETE_HERMANO.PRC_BORRAR_LIQUIDACION_CONCEPTO (aumentos, liquidaciones y PR_BORRA_VALOR).",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -5539,7 +5612,7 @@
    ],
    "llama_a": [
     "PRC_ARMAR_ENTRADA_LIQUIDACION",
-    "PKG_LQDCN_SNSTROS.PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PAQUETE_HERMANO.PRC_BORRAR_LIQUIDACION_CONCEPTO",
     "PRC_SET_ERROR"
    ],
    "llamado_por": [
@@ -32957,7 +33030,7 @@
   },
   {
    "id": "Q-1bfde5fd43",
-   "ref": "PRC_VALIDAR_CONCEPTO_PRODUCTO:2689",
+   "ref": "PRC_VALIDAR_CONCEPTO_PRODUCTO:2699",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)",
    "pregunta": "En PRC_VALIDAR_CONCEPTO_PRODUCTO: RN-122 el constituido de conceptos S lo provee la carga del seguro (secciones 2 y 6)",
@@ -32970,7 +33043,7 @@
   },
   {
    "id": "Q-986e7e841e",
-   "ref": "PRC_CALCULAR_TOTALES_CONCEPTO:2929",
+   "ref": "PRC_CALCULAR_TOTALES_CONCEPTO:2939",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)",
    "pregunta": "En PRC_CALCULAR_TOTALES_CONCEPTO: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)",
@@ -32983,7 +33056,7 @@
   },
   {
    "id": "Q-f9874d0564",
-   "ref": "PRC_RESOLVER_CARGA_RETIRO:4642",
+   "ref": "PRC_RESOLVER_CARGA_RETIRO:4652",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
    "pregunta": "En PRC_RESOLVER_CARGA_RETIRO: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
@@ -32996,7 +33069,7 @@
   },
   {
    "id": "Q-5f4ae69e9d",
-   "ref": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4741",
+   "ref": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL:4751",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR",
    "pregunta": "En PRC_VALIDAR_VIGENCIA_SIMON_INDIVIDUAL: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR",
@@ -33009,7 +33082,7 @@
   },
   {
    "id": "Q-08ae2b848a",
-   "ref": "PRC_RECARGAR_POR_CAMBIO_MORA:5006",
+   "ref": "PRC_RECARGAR_POR_CAMBIO_MORA:5016",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
    "pregunta": "En PRC_RECARGAR_POR_CAMBIO_MORA: confirmar que PRC_CARGAR_PERIODO_CONTABLE (seccion 2) toma P_CTX.FCHA_MRA como fecha base",
@@ -33022,7 +33095,7 @@
   },
   {
    "id": "Q-1657c49ece",
-   "ref": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5564",
+   "ref": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE:5574",
    "tipo": "pendiente_codigo",
    "titulo": "PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes",
    "pregunta": "En PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE: el codigo de modulo (P_CODIGO_MODULO de la forma) no esta en T_ENTRADA ni en las constantes",
@@ -33035,7 +33108,7 @@
   },
   {
    "id": "Q-bcabdc5dcf",
-   "ref": "(cabecera):6847",
+   "ref": "(cabecera):6857",
    "tipo": "pendiente_codigo",
    "titulo": "(cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.",
    "pregunta": "En (cabecera): las columnas de las tablas remotas salen solo del codigo de la forma; un DBA debe confirmarlas.",
@@ -33048,10 +33121,10 @@
   },
   {
    "id": "Q-005c410d6c",
-   "ref": "(cabecera):7133",
+   "ref": "(cabecera):7143",
    "tipo": "pendiente_codigo",
-   "titulo": "(cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.",
-   "pregunta": "En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA; asignarlos cuando se publique su especificacion.",
+   "titulo": "(cabecera): el brief no declara los campos de PAQUETE_HERMANO.T_ENTRADA; asignarlos cuando se publique su especificacion.",
+   "pregunta": "En (cabecera): el brief no declara los campos de PAQUETE_HERMANO.T_ENTRADA; asignarlos cuando se publique su especificacion.",
    "propuesta": "",
    "reglas": [],
    "responsable": "negocio",
@@ -33061,10 +33134,10 @@
   },
   {
    "id": "Q-20fa808e56",
-   "ref": "(cabecera):7190",
+   "ref": "(cabecera):7200",
    "tipo": "pendiente_codigo",
-   "titulo": "(cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
-   "pregunta": "En (cabecera): el brief no declara los demas campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
+   "titulo": "(cabecera): el brief no declara los demas campos de PAQUETE_HERMANO.T_ENTRADA.",
+   "pregunta": "En (cabecera): el brief no declara los demas campos de PAQUETE_HERMANO.T_ENTRADA.",
    "propuesta": "",
    "reglas": [],
    "responsable": "negocio",
@@ -33074,10 +33147,10 @@
   },
   {
    "id": "Q-0a5f4a5f93",
-   "ref": "(cabecera):7258",
+   "ref": "(cabecera):7275",
    "tipo": "pendiente_codigo",
-   "titulo": "(cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
-   "pregunta": "En (cabecera): el brief no declara los campos de PKG_LQDCN_SNSTROS.T_ENTRADA.",
+   "titulo": "(cabecera): el brief no declara los campos de PAQUETE_HERMANO.T_ENTRADA.",
+   "pregunta": "En (cabecera): el brief no declara los campos de PAQUETE_HERMANO.T_ENTRADA.",
    "propuesta": "",
    "reglas": [],
    "responsable": "negocio",
@@ -33086,6 +33159,44 @@
    "respuesta": ""
   }
  ],
+ "guia": {
+  "lectura_salida": [
+   [
+    "RESULTADO codigo=… regla=…",
+    "Resultado final de la operación. Compáralo con el esperado del caso."
+   ],
+   [
+    "[TRZ] === INICIO / === FIN",
+    "Entrada y salida de la operación pública."
+   ],
+   [
+    "[TRZ] ANTES / DESPUES",
+    "Llamada a un procedimiento, con las reglas RN que declara y el código con que quedó."
+   ],
+   [
+    "[TRZ] [PRC_X RN-..] rama …",
+    "Rama tomada dentro de ese procedimiento (IF, ELSIF, ELSE, EXCEPTION)."
+   ],
+   [
+    "[TRZ] *** RECHAZO código regla",
+    "Validación que rechazó: la regla de negocio que falló."
+   ],
+   [
+    "[TRZ] *** ADVERTENCIA",
+    "Aviso que no detiene la operación (códigos 5xxx)."
+   ]
+  ],
+  "datos_prueba": [
+   "Los datos envejecen: una solicitud con alta confirmada ya no sirve para otra alta con la misma mora (da 1102, RN-025). Valida antes con las consultas del caso.",
+   "Si un caso no devuelve lo esperado, revisa primero que el dato siga cumpliendo la condición descrita en el caso.",
+   "Para devolver un siniestro de prueba no se borran filas: se anula con PRC_ANULAR_SINIESTRO."
+  ],
+  "cuidados": [
+   "Ejecuta solo en DEV. Nunca en STAGE ni en producción.",
+   "Los ensayos de alta dejan filas en la bitácora autónoma CO532_AUD_DIST. La limpieza la hace el DBA.",
+   "No uses tu usuario personal en los campos de auditoría: usa el que traen los bloques."
+  ]
+ },
  "diccionario": [
   {
    "tabla": "ACMLDOS_AMPRO",

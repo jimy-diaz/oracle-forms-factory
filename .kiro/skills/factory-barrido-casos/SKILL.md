@@ -76,6 +76,7 @@ Opciones nuevas: `--solicitudes SOL:SUC,...` (candidatos explícitos, por ejempl
 - `pantalla`: banderas `GLOBAL.*`, triggers y propiedades de bloques sin salida en la API. Se revisa contra el código.
 - `integracion_externa`: el valor lo da una rutina externa que el paquete llama igual que la forma (`F_VALORES_ASEGURADOS`, `PK_TERCEROS.F_NOMBRES`).
 Con eso, "cálculo" bajó de 62 a 46 casos.
+- Desde el 2026-12-14 los motivos y los códigos de falla de base van por paquete (`PROFILES`). Liquidación tiene su perfil y la categoría `riesgo_commit` para cambiar seguro (`PRC_NOVEDADES` llega a `TASAS`, que hace COMMIT).
 
 ## Grupo C: rechazos de las operaciones que escriben (por lotes)
 

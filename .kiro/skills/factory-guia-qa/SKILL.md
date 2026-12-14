@@ -1,85 +1,134 @@
 ---
 name: factory-guia-qa
-description: Genera y publica la guía QA de una corrida de la fábrica Oracle Forms a PL/SQL (tools/generar_guia_qa.py): un HTML autónomo con bloques PL/SQL de referencia por operación, procedimiento, regla y código de resultado, y la carpeta appsscript/ para publicarla en Google Apps Script restringida al dominio. Explica qué lee, qué muestra, cómo actualizarla y qué revisar en la interfaz. Úsalo cuando pidan una guía para QA, un tablero de pruebas, ejemplos de bloques PL/SQL por procedimiento, compartir con el equipo con Google Apps Script o actualizar la guía publicada.
+description: Genera, revisa en local y publica la guía QA de la fábrica Oracle Forms a PL/SQL (tools/generar_guia_qa.py). La guía de una forma junta todos sus paquetes (IRGSTROSNSTROS = registro + liquidación) en guias_qa/<FORMA>/ con la vista "Avance de la forma" y un selector de paquete; también hay guía por corrida. Es un HTML autónomo con el estilo Bolívar (sb-ui) y bloques PL/SQL de referencia por operación, caso, regla, procedimiento y código, más la carpeta appsscript/ para Google Apps Script. Explica el procedimiento de actualización, la interfaz y sus componentes, cómo agregar un paquete o una vista sin romper el estilo, y qué revisar con capturas. Úsalo cuando pidan actualizar los datos de prueba, la guía QA, el avance de la forma, un tablero de pruebas, compartir con QA o publicar en Apps Script.
 always: false
-triggers: guía QA, guia_qa, GUIA_QA, Apps Script, bloques PL/SQL de ejemplo, tablero QA, compartir con QA, generar_guia_qa
+triggers: guía QA, guia_qa, GUIA_QA, guias_qa, avance de la forma, actualizar datos de prueba, Apps Script, bloques PL/SQL de ejemplo, tablero QA, compartir con QA, generar_guia_qa, http.server
 ---
 
-# Guía QA de una corrida
+# Guía QA
 
-La guía **solo muestra fragmentos PL/SQL de referencia**: no se conecta a Oracle ni ejecuta nada. La persona de QA copia el bloque y lo corre en su cliente SQL. Si alguien pide ejecutar desde la guía, no se hace.
+La guía **solo muestra fragmentos PL/SQL de referencia**: no se conecta a Oracle ni ejecuta nada. QA copia el bloque y lo corre en su cliente SQL. Si alguien pide ejecutar desde la guía, no se hace.
 
-## Generar
+**El entregable es la guía de la forma** (`guias_qa/<FORMA>/`), no la de una corrida. El procedimiento obligatorio está en la regla de steering `guia-qa-forma` y en `tools/guia_qa/DESPLIEGUE.md`.
+
+## Actualizar los datos de prueba (procedimiento)
+
+Desde `PoC_Factory`, en este orden:
 
 ```powershell
-python -X utf8 tools/generar_guia_qa.py --corrida IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS
+# 1. Pruebas de cada paquete que cambió (ROLLBACK, P_CONFIRMAR FALSE; skill factory-rule-tests)
+python -X utf8 orchestrator.py --forma IRGSTROSNSTROS --alcance "F2,F3,F4,F5,F6,F8,F9,F10,F11,F12,F15,F16,F17" --paquete PKG_RGSTRO_SNSTROS --fase ejecutar_pruebas
+python -X utf8 orchestrator.py --forma IRGSTROSNSTROS --alcance F13,F14 --paquete PKG_LQDCN_SNSTROS --fase ejecutar_pruebas
+# 2. Motivos de los casos en plantilla
+python -X utf8 tools/clasificar_no_ejecutables.py --run runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS
+python -X utf8 tools/clasificar_no_ejecutables.py --run runs/IRGSTROSNSTROS__PKG_LQDCN_SNSTROS
+# 3. Guía de la forma, interna y compartible
+python -X utf8 tools/generar_guia_qa.py --forma IRGSTROSNSTROS
+python -X utf8 tools/generar_guia_qa.py --forma IRGSTROSNSTROS --perfil compartible
 ```
 
-Lee `design.json`, `rules.json`, `reglas_titulos.json`, `casos_prueba.json`, `escenario_pruebas.json`, `pruebas_ejecutadas.json` y los dos `PRUEBAS_SQL_*.sql`. Es determinista y sin LLM. Escribe en `runs/<corrida>/guia_qa/`:
+4. **Revisión local** (la persona; no lances tú el servidor, es un proceso largo):
+   ```powershell
+   python -m http.server 8080 --directory "guias_qa/IRGSTROSNSTROS/guia_qa"
+   # http://localhost:8080/GUIA_QA.html
+   ```
+5. **Publicación** (la persona): `Index.html` y `Datos.html` de `guias_qa/IRGSTROSNSTROS/guia_qa/appsscript/` y una versión nueva de la implementación. Nunca los de `runs/<corrida>/guia_qa/appsscript/`.
+6. Cifras en `ESTADO.md`, `CHANGELOG.md` si cambió algo, `python tests/docs_check.py update` y `check`.
 
-- `GUIA_QA.html` (autónomo, abre con doble clic) y `GUIA_QA.json`.
-- `appsscript/`: `Code.gs`, `Index.html`, `Datos.html` y `appsscript.json`.
+Al informar: cifras de "Avance de la forma" (total y por paquete) y los comandos de los pasos 4 y 5. No hagas commit.
 
-La plantilla está en `tools/guia_qa/plantilla.html` y `tools/guia_qa/Code.gs`. El estilo sale de la skill `estilo-bolivar-html` (CSS inline, sin CDN).
+## Qué genera
 
-## Qué contiene y cómo se calcula
+| Comando | Salida |
+|---|---|
+| `--forma IRGSTROSNSTROS` | `guias_qa/IRGSTROSNSTROS/guia_qa/` con todos los paquetes con perfil (`_API` queda fuera) |
+| `--forma ... --perfil compartible` | `guias_qa/<FORMA>/guia_qa_compartible/` |
+| `--corrida IRGSTROSNSTROS__PKG_LQDCN_SNSTROS` | `runs/<corrida>/guia_qa/`, un solo paquete (no se publica) |
 
-- **4 operaciones públicas** con bloques por caso. Solo ellas se llaman desde fuera; los procedimientos privados se prueban a través de la operación que los alcanza (grafo `llama_a`) y se observan con la traza `[TRZ]`.
-- **Estado de un caso:** `ejecutado` si está en `pruebas_ejecutadas.json` con resultado OK, `falla` si se corrió y no dio lo esperado (se muestra "Con falla" con el código y la regla obtenidos; los casos `TC-HALLAZGO-*` quedan así a propósito), y `plantilla` si no se corrió (se muestra "Sin datos"). Las reglas se muestran como "Probada", "Por probar" o "Sin caso". Los nombres y su significado están en `CASE_STATE` y `RULE_STATE` de `tools/guia_qa/plantilla.html` y la guía los explica con una leyenda: no escribas otros nombres a mano. Hasta el 2026-12-11 un caso en FALLA salía como "Con datos reales": no vuelvas a contar como verificado algo que no pasó. Un caso ejecutado trae sus datos reales y su bloque sale de `escenario_pruebas.json`; una plantilla trae `COMPLETAR`. **No hay forma de marcar un caso como ejecutado sin correrlo**: ver la skill `factory-barrido-casos`.
-- **Estado de una regla:** `verificada` si alguno de sus casos está ejecutado.
-- **Títulos de reglas:** `reglas_titulos.json` usa como clave el RN (`RN-071`) para las reglas aplicables y el id del catálogo (`R-G1-008`) para las descartadas. Busca primero por RN y luego por id; si no hay título, resume la descripción sin cortar palabras (`short_text`).
-- **Nivel de cada bloque:** solo lectura, ensayo con `ROLLBACK` (`P_CONFIRMAR => FALSE`) o escribe con `COMMIT` (los de `PRUEBAS_SQL_COMMIT.sql`, con `V_AUTORIZO`). Los ensayos de alta dejan filas en `CO532_AUD_DIST`; la guía lo avisa.
-- Se omiten del texto: el host de Oracle, las credenciales, los comandos `tools/` y los valores obtenidos de las comprobaciones.
+Cada carpeta trae `GUIA_QA.html` (autónomo, doble clic), `GUIA_QA.json`, `DESPLIEGUE.md` y `appsscript/` (`Code.gs`, `Index.html`, `Datos.html`, `appsscript.json`). Lee de cada corrida `design.json`, `rules.json`, `reglas_titulos.json`, `casos_prueba.json`, `escenario_pruebas.json`, `pruebas_ejecutadas.json`, `motivos_no_ejecutables.json`, `evidencias_exito.json`, `preguntas_negocio.json`, `compilacion.json`, `db_dictionary.json` y los `PRUEBAS_SQL_*.sql` (`COMMIT` es opcional). Es determinista y sin LLM.
+
+## La interfaz
+
+Estilo de la skill `estilo-bolivar-html` (CSS inline, sin CDN, tokens `--sb-*`): encabezado verde fijo con marca, botón Buscar (Ctrl K) y Descargar guía (PDF); menú lateral por grupos; contenido en tarjetas `sb-card`.
+
+| Vista (hash) | Qué muestra |
+|---|---|
+| `#forma` (solo guía de forma, abre ahí) | Héroe "Forma X" con 4 tarjetas de avance sumado (casos ejecutados, reglas probadas, fallas, preguntas abiertas); una tarjeta por paquete con insignias de compilación y gates, barras de casos y reglas y 3 KPI; tabla "Detalle por paquete" con fila Total y cifras que abren la lista filtrada del paquete |
+| `#inicio` | Héroe "Prueba PAQUETE" con el avance del paquete, accesos directos, "Tu avance" (marcas del navegador), "Antes de ejecutar" y "Análisis de la migración" plegado |
+| `#operaciones[/OP]` | Tarjetas de operaciones públicas; la ficha tiene pestañas Escenarios, Preparar (firma, entrada, salida), Reglas y Trazabilidad, y los avisos del perfil |
+| `#casos[/ID]` | Lista filtrable y ficha: marcar resultado, Buscar dato, Copiar bloque, anterior/siguiente/siguiente pendiente, motivo si está en plantilla |
+| `#consultas`, `#reglas`, `#procedimientos`, `#codigos`, `#preguntas` | Explorador SELECT, catálogo de reglas, procedimientos, códigos y preguntas para negocio |
+| `#ensayos`, `#commit`, `#guia` | Bloques de `PRUEBAS_SQL_TRAZA.sql`, ciclo con COMMIT (se oculta si no hay `PRUEBAS_SQL_COMMIT.sql`) y guía rápida |
+| `#tecnico`, `#despliegue` | Seguimiento técnico (compilación, gates, huella de casos) y pasos de despliegue con los comandos de la forma o la corrida |
+
+En la guía de forma el hash lleva el paquete: `#PKG_LQDCN_SNSTROS/casos/TC-RN-NEW-12-1`. El selector "Paquete" (arriba del menú) cambia el paquete activo y vuelve a su Inicio; el encabezado dice "Guía QA · Forma X" en el avance y "Guía QA · X · Liquidación de siniestros" en lo demás.
+
+### Componentes de la plantilla (reutilízalos; no crees otros)
+
+`el()` (nunca `innerHTML`), `badge(kind, texto)`, `chip(texto, onclick)`, `stateBadge(mapa, clave)`, `legend(mapa)`, `titleBlock(icono, texto)`, `progressCard(n, total, etiqueta, onclick, alerta)`, `bar(etiqueta, valor, total, 'ok'|'warn'|'bad')`, `kpi(valor, etiqueta)`, `table(encabezados, filas, densa)`, `dtable(...)` (tabla con filtro, paginado y CSV), `dashCard(...)`, `alertBox('info'|'warning'|'error', ...)`, `codeBlock(sql, etiqueta)`, `field(label, control)`, `selectBox(opciones, valor, onchange)`, `icon(nombre)`. Clases de maquetación ya probadas: `home`, `hero`, `hero__progress`, `home__intro`, `grid`, `card card--clickable`, `kpis`, `sb-card section`, `group__title`, `note`, `count`.
+
+Estados y etiquetas: `CASE_STATE` (Ejecutado, Con falla, Sin datos), `RULE_STATE` (Probada, Por probar, Sin caso), `LEVEL` (Solo lectura, Ensayo con ROLLBACK, Escribe con COMMIT), `KIND`, `CODE_CAT`. No escribas otros nombres a mano. Un caso en FALLA nunca se cuenta como verificado, y no hay forma de marcar un caso como ejecutado sin correrlo (skill `factory-barrido-casos`).
+
+### Cómo está armada (para cambiarla sin romperla)
+
+- **Datos:** `<script id="data">` trae un paquete o, en la guía de forma, `{forma, generado, perfil, paquetes: [...]}`. `BUNDLE`, `PACKAGES` e `IS_BUNDLE` lo distinguen.
+- **Paquete activo:** `DATA` y los índices derivados (`PROCS`, `CASES`, `OPS`, `QUESTIONS`, `RULES`, `OP_SHORT`, `OP_OUT`, `OP_NEEDS`, `INDEX`, `HAS_COMMIT`, `NAV`) son `let` y los llena `bindPackage(i)`, que también llama a `renderShell()` (marca, selector y menú). Todo lo que dependa del paquete va ahí o dentro de una función de vista, nunca en una constante de nivel superior.
+- **Cifras de otro paquete:** usa `packageSummary(p)`, que no depende del paquete activo. `store.get(clave, p)` lee las marcas de ese paquete.
+- **Marcas de QA:** `localStorage` con clave `guiaqa:<PAQUETE>:<clave>`. Solo el paquete con `marcas_antiguas` (registro) lee las claves por fecha de las guías anteriores al 2026-12-11.
+- **Navegación:** `go(vista, id, filtros, nav)` escribe el hash con el prefijo del paquete; `render()` pinta y actualiza el título; una vista nueva se registra en `VIEWS` y en `NAV` (dentro de `bindPackage`).
+- **Generador:** lo propio de cada paquete está en `PROFILES` de `tools/generar_guia_qa.py`: operaciones en orden con nombre corto, nivel, salidas, variable de salida, si la firma lleva `P_CONFIRMAR`, campos de plantilla y obligatorios, avisos de la ficha; tablas de consulta por defecto; textos de la guía rápida (`lectura_salida`, `datos_prueba`, `cuidados`); `marcas_antiguas`. Forma y paquete salen de la carpeta (`FORMA__PAQUETE`). Si `design.json` no trae `tipos`, las salidas se leen de `output/<PAQUETE>.pks`. La operación de la ficha es la que se ejecutó.
+
+### Agregar un paquete a la forma
+
+1. Agrega su perfil en `PROFILES` (copia el de liquidación y ajusta). Sin perfil, `--forma` no lo incluye y `--corrida` se detiene.
+2. Agrega su perfil en `PROFILES` de `tools/clasificar_no_ejecutables.py` (motivos y códigos de falla de base).
+3. Genera la guía de la forma y compara los casos de `GUIA_QA.json` de los paquetes que ya estaban: deben quedar iguales.
+4. Prueba en `tests/test_generar_guia_qa.py` y capturas (abajo).
+
+## Versión compartible
+
+Números de solicitud y siniestro como tokens `SOL-xxxxxx` / `SNS-xxxxxx` (HMAC, clave en `runs/<corrida>/guia_qa/privado/`, fuera de git, o `GUIA_QA_CLAVE`); forma `FORMA_ORIGEN`, esquema `ESQUEMA_DEV`; en la guía de forma cada paquete `PAQUETE_1`, `PAQUETE_2` (con un solo alias se confundirían selector, enlace y marcas); en la de corrida, `PAQUETE_QA` y `PAQUETE_HERMANO`. Comprueba con `Select-String` sobre `GUIA_QA.json` que no queden números de prueba ni nombres de paquete o forma. Sirve para revisar, no para ejecutar. No compartas `privado/`.
 
 ## Publicar en Google Apps Script
 
-1. Proyecto nuevo en script.google.com. Copia `Code.gs`, `Index.html` y `Datos.html`. Los nombres deben ser exactamente `Index` y `Datos`.
-2. `appsscript.json` no se sube como un archivo más: en **Configuración del proyecto** activa "Mostrar el archivo de manifiesto", ábrelo y pega el contenido. Es opcional si en la implementación pones "Ejecutar como: usuario que accede" y "Acceso: cualquier persona del dominio".
-3. **Implementar → Nueva implementación → Aplicación web.** Comparte la URL `/exec`, no la del editor.
-4. Antes de publicar, confirma con seguridad de la información que se pueden subir a Google los números de solicitud y siniestro de DEV.
+1. Proyecto nuevo en script.google.com (la primera vez). Archivos HTML `Index` y `Datos` (sin extensión) y `Code.gs`.
+2. Manifiesto: Configuración del proyecto → "Mostrar el archivo de manifiesto" y pega `appsscript.json` (ejecutar como el usuario que accede, acceso del dominio).
+3. Implementar → Nueva implementación → Aplicación web. Comparte la URL `/exec`.
+4. Para actualizar: reemplaza `Datos.html` e `Index.html` y **Administrar implementaciones → lápiz → Nueva versión**. Sin la versión nueva el equipo ve la anterior; editar conserva la URL.
+5. Antes de la primera publicación, confirma con seguridad de la información que se pueden subir números de solicitud y siniestro de DEV. La guía de forma pesa unos 1,9 MB en `Datos.html`.
+6. Un `<?` en los datos sería un scriptlet: el generador lo escapa como `\u003c?` y falla si la plantilla lo trae.
 
-### Actualizar la guía publicada
+## Motivos de los casos en plantilla
 
-1. Regenera. Reemplaza `Datos.html` (trae los datos) y `Index.html` solo si cambió el diseño.
-2. **Implementar → Administrar implementaciones → lápiz → Nueva versión → Implementar.** La URL `/exec` sirve la versión publicada, no el código guardado: sin este paso el equipo ve la versión anterior. Editar la implementación conserva la URL; crear una nueva la cambia.
-3. Quién la abre: el campo "Quién tiene acceso" de la implementación (debe ser el dominio). Quién edita: el botón de compartir del editor. Apps Script no muestra el historial de visitas por persona.
+`tools/clasificar_no_ejecutables.py --run runs/<corrida>` escribe `motivos_no_ejecutables.json` (categoría y motivo) y la ficha lo muestra. Motivos y códigos van por paquete (`PROFILES`: `SPECIFIC` registro, `SPECIFIC_LIQUIDACION` liquidación) porque los ids y códigos se repiten con otro significado. Categorías: falla de base, rutina vacía, cálculo, éxito con escritura, sin dato, aviso solo en éxito, defecto, inalcanzable, pantalla, integración externa y `riesgo_commit` (llega a `PRC_VALIDA_MANUAL`/`PRC_NOVEDADES`; su bloque empieza con "NO EJECUTAR"). Sin el archivo la guía sale igual, sin motivos.
 
-Alternativas para no copiar a mano: `clasp push` (necesita instalar el paquete desde JFrog y el `scriptId`; no publica la versión) o leer `GUIA_QA.json` desde Drive en `Code.gs` (cambia solo el archivo de datos).
+## Casos verificados con COMMIT
 
-## Lecciones de interfaz (revisadas con capturas de Chrome headless)
+Los éxitos que escriben se registran en `runs/<corrida>/evidencias_exito.json` (`casos: {ID: {fecha, archivo, evidencia, via}}`, `via` = `commit` o `ensayo`); la guía los muestra como ejecutados con su etiqueta. Evidencia sin números de solicitud ni siniestro (cita el `RESULTADO_*.md`). Solo si el COMMIT prueba exactamente lo que dice el caso; una falla de persistencia no se cubre con un éxito. Un comportamiento leído con SELECT tras un COMMIT no cuenta si otro proceso sobrescribe la columna (CO532 pisa `SNA_USRIO`).
 
-Captura sin abrir ventanas: `chrome.exe --headless=new --disable-gpu --user-data-dir=<tmp> --window-size=1400,1500 --screenshot=<png> file:///.../GUIA_QA.html#<vista>/<id>`. Lanza una instancia por vista, con `--user-data-dir` distinto, y espera: tarda unos 15 s por captura. Las vistas se abren por hash (`#operaciones/PRC_REGISTRAR_SINIESTRO`, `#reglas/RN-025`, `#procedimientos/PRC_ORQ_REGISTRAR`, `#codigos`, `#ensayos`, `#guia`).
+## Revisar con capturas (Chrome headless)
 
-Problemas que aparecieron y cómo se resolvieron:
+```powershell
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --user-data-dir=$env:TEMP\cap1 `
+  --window-size=1400,1500 --virtual-time-budget=10000 --screenshot=$env:TEMP\forma.png `
+  "file:///C:/Proyectos/Bolivar-SAI-apis/PoC_Factory/guias_qa/IRGSTROSNSTROS/guia_qa/GUIA_QA.html"
+```
 
-- Los títulos de grupo (`.group__title`) no tenían margen superior y se montaban sobre la tarjeta anterior: `margin-top: var(--sb-space-8)`, y cero si es el primero.
-- Pasos numerados: usar `display: grid` con una columna de `1.5rem` y un contador CSS pequeño; con `flex` y un círculo de `1.75rem` el número quedaba más grande que el texto.
-- Notas en `<pre>` dentro de tarjetas se salían de la caja: usar un párrafo con `white-space: pre-wrap; overflow-wrap: anywhere`.
-- Etiquetas (chips) que se parten en dos líneas: `white-space: nowrap`; en tablas, mostrar tres y "+N más".
-- Columna "Operaciones" con las cuatro operaciones repetidas: escribir "Todas".
-- Títulos de reglas cortados a media palabra: ver `short_text` y la búsqueda por RN.
-- Encabezado: recortar la insignia con `text-overflow: ellipsis` y ocultarla en pantallas angostas.
-- Apps Script: un `<?` dentro de los datos se toma como scriptlet; el generador lo escapa como `\u003c?` en `Datos.html`, y falla si la plantilla lo trae.
-- Un HTML no debe usar `innerHTML` con datos: todo se arma con `createElement` y `textContent`.
+Una instancia por vista, cada una con su `--user-data-dir`, lanzadas con `Start-Process -PassThru` y `Wait-Process` (unos 15 s). Mínimo: `#forma`, `#PKG/inicio` y una ficha de caso de cada paquete (`#PKG/casos/ID`, con un id que exista en los dos), `#PKG/operaciones/OP` y `#guia`, y el `#inicio` de una guía por corrida para ver que no cambió.
 
-## Casos verificados con COMMIT (2026-12-11)
-
-Los éxitos de las operaciones que escriben no pasan por `ejecutar_pruebas`. Para que la guía los cuente, regístralos en `runs/<corrida>/evidencias_exito.json` (`casos: {ID: {fecha, archivo, evidencia}}`): el generador los marca como ejecutados, con la etiqueta "Con COMMIT en DEV" y el texto de evidencia en la ficha, y `clasificar_no_ejecutables.py` deja de contarlos como plantilla.
-- Escribe la evidencia **sin números de solicitud ni de siniestro**: cita el archivo del resultado (`EXITO_CONTROLADO/.../RESULTADO_*.md`).
-- Agrega un caso solo si el COMMIT prueba exactamente lo que describe (por ejemplo, el aviso en la respuesta del adapter, confirmado por la persona). Los casos de falla de persistencia (1301, 1305...) no se cubren con un éxito.
-- Primer registro (2026-12-11): 7 casos (los 3 caminos felices, RN-NEW-49, RN-NEW-95, RN-086 y RN-155-A). La guía queda en 332 casos: 93 con datos reales, 3 hallazgos y 236 en plantilla.
-- Cada caso lleva `via`: `commit` (etiqueta "Con COMMIT en DEV") o `ensayo` (etiqueta "Ensayo con ROLLBACK en DEV", para un rechazo confirmado con traza que no se puede llevar al escenario por la barrera ZZ).
-- **Comportamientos del registro:** muchos se verifican leyendo con SELECT las filas que dejó un COMMIT (valores por defecto, herencia de claves, estados iniciales). Compara cada caso columna por columna y anota en `COBERTURA_*.md` lo comprobado; no lo cuentes si la columna la sobrescribe otro proceso (CO532 pisa `SNA_USRIO`) o si el valor es intermedio (el cobrador nulo que luego llena RN-155). Segundo registro (2026-12-11): 27 casos más; la guía queda en 120 con datos reales y 209 en plantilla.
-
-## Motivos de los casos en plantilla (2026-12-11)
-
-Antes de generar la guía, ejecuta `python -X utf8 tools/clasificar_no_ejecutables.py --run runs/<corrida>`. Escribe `motivos_no_ejecutables.json` con la categoría y el motivo de cada caso sin escenario, y `generar_guia_qa.py` lo lee y lo muestra en la ficha del caso (`motivo` y `categoria` en `GUIA_QA.json`). Categorías: falla de base, rutina vacía, cálculo sin resultado esperado, éxito con escritura, sin dato en DEV, aviso solo visible en registro exitoso, bloqueado por defecto e inalcanzable.
-- Los motivos concretos están en el diccionario `SPECIFIC` de la herramienta (por id de caso); el resto se clasifica por código esperado y operación. Cuando un caso cambie de estado (se ejecuta, aparece un defecto o se descubre que no se puede), actualiza `SPECIFIC` y vuelve a correr la herramienta y el generador.
-- Sin el archivo, la guía sale igual, con los casos en plantilla sin motivo.
+Lecciones de interfaz ya resueltas (no las rompas):
+- `.group__title` con `margin-top` salvo el primero; pasos numerados con `display: grid` y contador de `1.5rem`.
+- Notas largas en párrafo con `white-space: pre-wrap; overflow-wrap: anywhere`, no en `<pre>`.
+- Chips con `white-space: nowrap`; en tablas, tres y "+N más"; "Todas" cuando un procedimiento lo alcanzan todas las operaciones.
+- Títulos sin cortar palabras (`short_text`), insignia del encabezado con elipsis.
+- Tabla del avance con 10 columnas: más columnas obligan a desplazar a 1400 px; las opciones del selector usan solo el título del paquete.
+- Una tarjeta del héroe siempre hace algo al pulsarla (en el avance de la forma baja a la tabla de detalle).
 
 ## Antes de entregar
 
-- [ ] `python -X utf8 tests/docs_check.py check` sin problemas, y `update` si cambió el número de pruebas.
-- [ ] La guía abre sin conexión, sin pedidos de red.
-- [ ] Hay capturas de Inicio, una operación, una regla, una ficha de procedimiento y los códigos, y se revisaron.
-- [ ] Se dijo qué falta: casos en plantilla, y que la vista dentro de Apps Script (iframe, botón Copiar) la valida quien publica.
+- [ ] Se siguió el procedimiento de arriba y la guía de forma está regenerada (interna y compartible).
+- [ ] Los casos de los paquetes que no cambiaron quedaron iguales en `GUIA_QA.json`.
+- [ ] La compartible no tiene números de prueba ni nombres internos.
+- [ ] Capturas revisadas; la guía abre sin conexión.
+- [ ] `python -m unittest tests.test_generar_guia_qa` y `tests/docs_check.py check` sin problemas.
+- [ ] Se dijo qué falta (casos en plantilla) y que la vista dentro de Apps Script la valida quien publica.

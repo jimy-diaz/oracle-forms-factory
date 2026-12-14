@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guía QA · Registro de siniestros</title>
+<title>Guía QA</title>
 <style>__ESTILO__
 /* ===== Base de la guía: una sola escala tipográfica y un solo juego de sombras ===== */
 :root { --qa-text: var(--sb-font-size-label); --qa-small: var(--sb-font-size-caption); --qa-line: 1.5; --qa-row-h: 2.75rem; }
@@ -46,6 +46,10 @@ details { margin: var(--sb-space-2) 0; } summary { cursor: pointer; color: var(-
 .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--sb-space-3); margin: var(--sb-space-3) 0; }
 .filters label { display: grid; gap: var(--sb-space-1); font-size: var(--qa-small); color: var(--sb-gray-d200); }
 .filters .sb-input { min-width: 11rem; }
+/* Selector de paquete en la guía de una forma */
+.pkg-switch { display: grid; gap: var(--sb-space-1); padding: 0 var(--sb-space-3) var(--sb-space-4); border-bottom: 1px solid var(--sb-gray-l200); margin-bottom: var(--sb-space-4); }
+.pkg-switch .nav-group__title { padding: var(--sb-space-2) 0 0; }
+.pkg-switch select { width: 100%; }
 /* ===== Marca en el encabezado ===== */
 .brand { display: flex; align-items: center; gap: var(--sb-space-3); }
 .brand__logo { height: 2rem; width: auto; background: var(--sb-white); border-radius: var(--sb-radius-sm); padding: 2px 8px; }
@@ -237,7 +241,12 @@ dialog::backdrop { background: rgba(0,0,0,.4); }
 <div id="printdoc" class="pd" aria-hidden="true"></div>
 __DATOS__
 <script>
-const DATA = JSON.parse(document.getElementById('data').textContent);
+const BUNDLE = JSON.parse(document.getElementById('data').textContent);
+/* Guía de una forma con varios paquetes: los datos traen `paquetes`. La guía muestra un paquete a la vez (selector del menú)
+   y la vista "Avance de la forma" suma todos. Con un solo paquete los datos son el paquete mismo. */
+const PACKAGES = BUNDLE.paquetes || [BUNDLE];
+const IS_BUNDLE = PACKAGES.length > 1;
+let DATA = PACKAGES[0];
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const ICONS = {
   menu: 'M4 6h16M4 12h16M4 18h16', dashboard: 'M3 3h8v8H3z M13 3h8v5h-8z M13 12h8v9h-8z M3 15h8v6H3z',
@@ -270,8 +279,7 @@ function el(tag, attrs, ...children) {
 }
 const norm = (text) => String(text === null || text === undefined ? '' : text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const byId = (list, key) => Object.fromEntries(list.map((item) => [item[key], item]));
-const PROCS = byId(DATA.procedimientos, 'nombre'), CASES = byId(DATA.casos, 'id'), OPS = byId(DATA.operaciones, 'nombre'), QUESTIONS = byId(DATA.preguntas, 'id');
-const RULES = {}; DATA.reglas.forEach((rule) => { RULES[rule.rn] = RULES[rule.rn] || rule; });
+let PROCS, CASES, OPS, QUESTIONS, RULES; /* se llenan en bindPackage */
 const LEVEL = { lectura: ['success', 'Solo lectura'], ensayo: ['warning', 'Ensayo con ROLLBACK'], commit: ['error', 'Escribe con COMMIT'] };
 const KIND = { camino_feliz: 'Camino feliz', negativo: 'Rechazo esperado', comportamiento: 'Comportamiento', caracterizacion: 'Validación de entrada' };
 /* Un solo vocabulario de estados en toda la guía: [color, nombre corto, qué significa] */
@@ -299,28 +307,25 @@ function humanize(map, key) {
 const ruleType = (key) => humanize(RULE_TYPE, key), codeCat = (key) => humanize(CODE_CAT, key);
 const markOf = (id) => (store.get('caso:' + id) || {}).res || '';
 const markLabel = (res) => (MARKS.find((x) => x[0] === res) || MARKS[0])[1];
-const OP_SHORT = { PRC_CONSULTAR_SOLICITUD: 'Consultar', PRC_REGISTRAR_SINIESTRO: 'Registrar', PRC_ANULAR_SINIESTRO: 'Anular', PRC_BORRAR_CONCEPTO: 'Borrar concepto' };
-const OP_OUT = { PRC_CONSULTAR_SOLICITUD: ['T_CONSULTA_SOLICITUD', 'T_RESULTADO'], PRC_REGISTRAR_SINIESTRO: ['T_SALIDA_REGISTRO', 'T_RESULTADO'], PRC_ANULAR_SINIESTRO: ['T_RESULTADO'], PRC_BORRAR_CONCEPTO: ['T_RESULTADO'] };
-const OP_NEEDS = {
-  PRC_CONSULTAR_SOLICITUD: ['P_USUARIO', 'P_NMRO_SLCTUD', 'P_CDGO_SUCURSAL', 'P_CDGO_COMPANIA'],
-  PRC_REGISTRAR_SINIESTRO: ['P_USUARIO', 'P_NMRO_SLCTUD', 'P_CDGO_SUCURSAL', 'P_CDGO_COMPANIA', 'P_FCHA_AVISO', 'P_FCHA_MRA'],
-  PRC_ANULAR_SINIESTRO: ['P_USUARIO', 'P_NMRO_SLCTUD', 'P_FCHA_MRA', 'P_NMRO_SNSTRO', 'P_RAM_CDGO'],
-  PRC_BORRAR_CONCEPTO: ['P_USUARIO', 'P_NMRO_SLCTUD', 'P_FCHA_MRA', 'P_NMRO_SNSTRO', 'P_RAM_CDGO', 'P_CNCPTO_VLOR']
-};
+/* Nombre corto, salidas y campos obligatorios de cada operación: los trae el perfil del paquete en los datos. */
+let OP_SHORT, OP_OUT, OP_NEEDS, PKG_TITLE, PKG_DESC; /* se llenan en bindPackage */
+const COUNT_WORD = { 2: 'dos', 3: 'tres', 4: 'cuatro', 5: 'cinco', 6: 'seis', 7: 'siete', 8: 'ocho' };
 const state = { view: 'inicio', id: null, tab: 'casos', f: {}, t: {}, nav: null, back: {} };
 
 /* ---------- almacenamiento local (anotaciones del probador) ---------- */
 const MEM = {};
 /* La clave es por paquete, no por fecha de generación: al publicar una versión nueva de la guía, las marcas siguen.
-   Las guías anteriores guardaban con la fecha (guiaqa:<fecha>:<clave>); si no hay valor nuevo se toma el más reciente de esas. */
+   Las guías anteriores guardaban con la fecha (guiaqa:<fecha>:<clave>); si no hay valor nuevo se toma el más reciente de esas.
+   Solo el paquete que tuvo esas guías (marcas_antiguas) las lee: los ids de caso se repiten entre paquetes. */
 const store = {
-  key: (k) => 'guiaqa:' + DATA.paquete + ':' + k,
-  legacy(k) {
+  key: (k, pkg) => 'guiaqa:' + (pkg || DATA).paquete + ':' + k,
+  legacy(k, pkg) {
+    if (!(pkg || DATA).marcas_antiguas) return null;
     const old = Object.keys(localStorage).filter((name) => /^guiaqa:\d{4}-\d{2}-\d{2}:/.test(name) && name.endsWith(':' + k)).sort();
     return old.length ? localStorage.getItem(old[old.length - 1]) : null;
   },
-  get(k) { try { const v = localStorage.getItem(this.key(k)) || this.legacy(k); return v ? JSON.parse(v) : null; } catch (e) { return MEM[k] || null; } },
-  set(k, v) { try { localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) { MEM[k] = v; } }
+  get(k, pkg) { try { const v = localStorage.getItem(this.key(k, pkg)) || this.legacy(k, pkg); return v ? JSON.parse(v) : null; } catch (e) { return MEM[this.key(k, pkg)] || null; } },
+  set(k, v) { try { localStorage.setItem(this.key(k), JSON.stringify(v)); } catch (e) { MEM[this.key(k)] = v; } }
 };
 
 /* ---------- piezas pequeñas ---------- */
@@ -476,7 +481,7 @@ function nextPending(ids, from) {
 function caseNav(c) {
   const ids = state.nav && state.nav.includes(c.id) ? state.nav : DATA.casos.map((x) => x.id), i = ids.indexOf(c.id);
   const pending = nextPending(ids, i);
-  const move = (id) => { state.id = id; try { history.replaceState(null, '', '#casos/' + encodeURIComponent(id)); } catch (error) { /* iframe */ } render(); window.scrollTo(0, 0); };
+  const move = (id) => { state.id = id; try { history.replaceState(null, '', '#' + (IS_BUNDLE ? DATA.paquete + '/' : '') + 'casos/' + encodeURIComponent(id)); } catch (error) { /* iframe */ } render(); window.scrollTo(0, 0); };
   return el('div', { class: 'case-nav' },
     el('button', { type: 'button', class: 'sb-btn sb-btn--ghost', onclick: () => go('casos', null) }, icon('back'), ' Casos'),
     el('span', { class: 'count' }, 'Caso ' + (i + 1) + ' de ' + ids.length + (state.nav ? ' de tu lista filtrada' : '')),
@@ -498,10 +503,7 @@ function exportMarks() {
 
 /* ---------- casos ---------- */
 function opWarnings(op) {
-  const out = [];
-  if (op === 'PRC_REGISTRAR_SINIESTRO') out.push(alertBox('error', el('p', {}, 'Aunque el bloque termine en ROLLBACK, cada alta ensayada deja filas autónomas en CO532_AUD_DIST (integración CO532). No las borres tú: avisa al DBA para la limpieza.')));
-  if (op !== 'PRC_CONSULTAR_SOLICITUD') out.push(alertBox('warning', el('p', {}, 'El bloque usa P_CONFIRMAR => FALSE y termina en ROLLBACK. Solo ejecútalo en DEV.')));
-  return out;
+  return ((OPS[op] || {}).avisos || []).map((a) => alertBox(a.nivel, el('p', {}, a.texto)));
 }
 function caseCard(c) {
   const level = c.operacion ? LEVEL[OPS[c.operacion].nivel] : null, exp = c.esperado || {};
@@ -620,7 +622,7 @@ function viewInicio() {
         el('div', { class: 'home__risk' },
           el('div', {}, badge('success', 'Solo lectura'), el('p', {}, 'Consultas SELECT. No escriben información.')),
           el('div', {}, badge('warning', 'Ensayo · ROLLBACK'), el('p', {}, 'Ejecutar solo en DEV; deshace los cambios transaccionales.')),
-          el('div', {}, badge('error', 'COMMIT'), el('p', {}, 'Confirma cambios en DEV. Requiere autorización del equipo.')))),
+          HAS_COMMIT ? el('div', {}, badge('error', 'COMMIT'), el('p', {}, 'Confirma cambios en DEV. Requiere autorización del equipo.')) : null)),
       el('details', { class: 'home__analysis' }, el('summary', {}, 'Análisis de la migración: cobertura y distribución de casos, reglas y códigos'),
         el('div', { class: 'home__coverage' },
           el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos'), bar(CASE_STATE.ejecutado[1], exec, DATA.casos.length, 'ok'),
@@ -636,7 +638,7 @@ function viewInicio() {
 function viewOperaciones() {
   if (state.id) return viewOperacion(OPS[state.id]);
   return el('div', {}, el('h2', { class: 'group__title' }, 'Operaciones públicas'),
-    el('p', { class: 'note' }, 'Solo estas cuatro se pueden llamar desde fuera del paquete. Los otros ' + (DATA.procedimientos.length - 4) + ' procedimientos son privados y se prueban a través de ellas.'),
+    el('p', { class: 'note' }, 'Solo estas ' + (COUNT_WORD[DATA.operaciones.length] || DATA.operaciones.length) + ' se pueden llamar desde fuera del paquete. Los otros ' + (DATA.procedimientos.length - DATA.operaciones.length) + ' procedimientos son privados y se prueban a través de ellas.'),
     el('div', { class: 'grid' }, DATA.operaciones.map((op) => {
       const lv = LEVEL[op.nivel];
       return el('article', { class: 'sb-card card card--clickable', tabindex: '0', onclick: () => go('operaciones', op.nombre), onkeydown: (e) => { if (e.key === 'Enter') go('operaciones', op.nombre); } },
@@ -709,7 +711,7 @@ function procColumns() {
   return [
     { label: 'Procedimiento', get: (p) => p.nombre, cell: (p) => el('strong', {}, p.nombre), nowrap: true },
     { label: 'Acceso', get: (p) => p.visibilidad, cell: (p) => badge(p.visibilidad === 'publico' ? 'success' : 'neutral', p.visibilidad === 'publico' ? 'Público' : 'Privado'), nowrap: true },
-    { label: 'Operaciones', get: (p) => (p.operaciones.length === 4 ? 'Todas' : p.operaciones.map((o) => OP_SHORT[o]).join(', ')) },
+    { label: 'Operaciones', get: (p) => (p.operaciones.length === DATA.operaciones.length ? 'Todas' : p.operaciones.map((o) => OP_SHORT[o]).join(', ')) },
     { label: 'Reglas', get: (p) => p.reglas.length, num: true },
     { label: 'Qué hace', get: (p) => p.descripcion, wide: true }
   ];
@@ -887,18 +889,12 @@ function viewReferencia(key, title, level) {
 function viewGuia() {
   return el('div', {}, el('h2', { class: 'group__title' }, 'Guía rápida de lectura'),
     el('section', { class: 'sb-card section' }, titleBlock('help', 'Cómo leer la salida'),
-      table(['Línea', 'Qué significa'], [
-        ['RESULTADO codigo=… regla=…', 'Resultado final de la operación. Compáralo con el esperado del caso.'], ['[TRZ] === INICIO / === FIN', 'Entrada y salida de la operación pública.'],
-        ['[TRZ] ANTES / DESPUES', 'Llamada a un procedimiento, con las reglas RN que declara y el código con que quedó.'], ['[TRZ] [PRC_X RN-..] rama …', 'Rama tomada dentro de ese procedimiento (IF, ELSIF, ELSE, EXCEPTION).'],
-        ['[TRZ] *** RECHAZO código regla', 'Validación que rechazó: la regla de negocio que falló.'], ['[TRZ] *** ADVERTENCIA', 'Aviso que no detiene la operación (códigos 5xxx).']].map((r) => el('tr', {}, el('td', {}, r[0]), el('td', {}, r[1]))), true)),
+      table(['Línea', 'Qué significa'], DATA.guia.lectura_salida.map((r) => el('tr', {}, el('td', {}, r[0]), el('td', {}, r[1]))), true)),
     el('section', { class: 'sb-card section' }, titleBlock('database', 'Datos de prueba'),
       el('ul', {}, el('li', {}, 'Un caso ejecutado usa solicitudes y siniestros de DEV que existían al generar la guía (' + DATA.generado + ').'),
-        el('li', {}, 'Los datos envejecen: una solicitud con alta confirmada ya no sirve para otra alta con la misma mora (da 1102, RN-025). Valida antes con las consultas del caso.'),
-        el('li', {}, 'Si un caso no devuelve lo esperado, revisa primero que el dato siga cumpliendo la condición descrita en el caso.'),
-        el('li', {}, 'Para devolver un siniestro de prueba no se borran filas: se anula con PRC_ANULAR_SINIESTRO.'))),
+        DATA.guia.datos_prueba.map((text) => el('li', {}, text)))),
     el('section', { class: 'sb-card section' }, titleBlock('shield', 'Cuidados'),
-      el('ul', {}, el('li', {}, 'Ejecuta solo en DEV. Nunca en STAGE ni en producción.'), el('li', {}, 'Los ensayos de alta dejan filas en la bitácora autónoma CO532_AUD_DIST. La limpieza la hace el DBA.'),
-        el('li', {}, 'No uses tu usuario personal en los campos de auditoría: usa el que traen los bloques.'))));
+      el('ul', {}, DATA.guia.cuidados.map((text) => el('li', {}, text)))));
 }
 
 /* ---------- seguimiento técnico y despliegue ---------- */
@@ -924,12 +920,14 @@ function viewTecnico() {
 }
 function step(title, ...body) { return el('li', {}, el('div', {}, el('strong', {}, title), body)); }
 function viewDespliegue() {
-  const dir = 'runs/' + DATA.corrida + '/' + (DATA.perfil === 'compartible' ? 'guia_qa_compartible' : 'guia_qa');
+  const folder = DATA.perfil === 'compartible' ? 'guia_qa_compartible' : 'guia_qa';
+  const dir = IS_BUNDLE ? 'guias_qa/' + BUNDLE.forma + '/' + folder : 'runs/' + DATA.corrida + '/' + folder;
+  const target = IS_BUNDLE ? '--forma ' + BUNDLE.forma : '--corrida ' + DATA.corrida;
   return el('div', {}, el('h2', { class: 'group__title' }, 'Cómo desplegar la guía'),
     el('p', { class: 'note' }, 'La guía es una sola página sin servidor ni base de datos. Se regenera desde la fábrica y se publica como aplicación web de Google Apps Script. El mismo texto está en DESPLIEGUE.md junto a los archivos.'),
     el('section', { class: 'sb-card section' }, titleBlock('rocket', '1. Probar en local'),
       el('ol', { class: 'steps' },
-        step('Genera la guía. ', 'Desde la carpeta de la fábrica:', codeBlock('python -X utf8 tools/generar_guia_qa.py', 'PowerShell')),
+        step('Genera la guía. ', 'Desde la carpeta de la fábrica:', codeBlock('python -X utf8 tools/generar_guia_qa.py ' + target, 'PowerShell')),
         step('Ábrela. ', 'Haz doble clic en GUIA_QA.html, o sírvela en el puerto 8080:', codeBlock('python -m http.server 8080 --directory ' + dir, 'PowerShell'), 'Luego entra a http://localhost:8080/GUIA_QA.html.'),
         step('Verifica. ', 'Recorre Inicio, Operaciones y Casos; prueba Buscar (Ctrl K) y «Descargar guía».'))),
     el('section', { class: 'sb-card section' }, titleBlock('package', '2. Publicar en Google Apps Script'),
@@ -946,7 +944,7 @@ function viewDespliegue() {
       codeBlock('clasp login\nclasp create --type webapp --title "Guia QA" --rootDir ' + dir + '/appsscript\nclasp push\nclasp deploy --description "Guia QA"', 'PowerShell')),
     el('section', { class: 'sb-card section' }, titleBlock('shield', '3. Versión compartible (para otra persona o una IA)'),
       el('p', {}, 'Reemplaza cada número de solicitud y siniestro por un token estable y cambia los nombres de forma, paquete y esquema por alias. El mapa token → número real queda en privado/ dentro de guia_qa, fuera de git.'),
-      codeBlock('python -X utf8 tools/generar_guia_qa.py --perfil compartible', 'PowerShell'),
+      codeBlock('python -X utf8 tools/generar_guia_qa.py ' + target + ' --perfil compartible', 'PowerShell'),
       alertBox('warning', el('p', {}, 'No compartas la carpeta privado/. Contiene el mapa para revertir los tokens y la clave. Puedes fijar tu propia clave con la variable de entorno GUIA_QA_CLAVE.'))));
 }
 
@@ -957,7 +955,7 @@ function pdTable(headers, rows) { return el('table', {}, el('thead', {}, el('tr'
 function buildDocument(parts) {
   const t = DATA.tecnico, doc = [];
   doc.push(el('section', { class: 'pd-cover' }, DATA.logo ? el('img', { src: DATA.logo, alt: 'Seguros Bolívar' }) : null,
-    el('div', { class: 'kicker' }, 'Guía de pruebas QA'), el('h1', {}, DATA.paquete), el('p', {}, 'Registro de siniestros de arrendamientos · migración de la forma ' + DATA.forma),
+    el('div', { class: 'kicker' }, 'Guía de pruebas QA'), el('h1', {}, DATA.paquete), el('p', {}, PKG_DESC + ' · migración de la forma ' + DATA.forma),
     el('dl', {}, el('dt', {}, 'Generada'), el('dd', {}, DATA.generado), el('dt', {}, 'Ambiente'), el('dd', {}, t.ambiente), el('dt', {}, 'Versión de casos'), el('dd', {}, t.huella_casos),
       el('dt', {}, 'Alcance'), el('dd', {}, DATA.operaciones.length + ' operaciones · ' + DATA.reglas.length + ' reglas · ' + DATA.casos.length + ' casos'), el('dt', {}, 'Perfil'), el('dd', {}, DATA.perfil))));
   const sec = (title, ...body) => el('section', { class: 'sec' }, el('h2', {}, title), body);
@@ -994,13 +992,16 @@ function openPdfDialog() {
 }
 
 /* ---------- búsqueda global ---------- */
-const INDEX = [
-  ...DATA.reglas.map((r) => ({ view: 'reglas', id: r.rn, kind: 'Regla', text: r.rn + ' · ' + r.titulo, hay: norm(r.rn + ' ' + r.titulo + ' ' + r.descripcion) })),
-  ...DATA.casos.map((c) => ({ view: 'casos', id: c.id, kind: 'Caso', text: c.id + ' · ' + c.titulo, hay: norm(c.id + ' ' + c.titulo + ' ' + (c.regla || '')) })),
-  ...DATA.procedimientos.map((p) => ({ view: 'procedimientos', id: p.nombre, kind: 'Procedimiento', text: p.nombre, hay: norm(p.nombre + ' ' + p.descripcion) })),
-  ...DATA.preguntas.map((q) => ({ view: 'preguntas', id: q.id, kind: 'Pregunta', text: q.ref + ' · ' + q.titulo, hay: norm(q.ref + ' ' + q.titulo) })),
-  ...DATA.codigos.map((c) => ({ view: 'codigos', id: null, kind: 'Código', text: c.codigo + ' · ' + c.constante, hay: norm(c.codigo + ' ' + c.constante + ' ' + c.descripcion) }))
-];
+let INDEX = [];
+function buildIndex() {
+  return [
+    ...DATA.reglas.map((r) => ({ view: 'reglas', id: r.rn, kind: 'Regla', text: r.rn + ' · ' + r.titulo, hay: norm(r.rn + ' ' + r.titulo + ' ' + r.descripcion) })),
+    ...DATA.casos.map((c) => ({ view: 'casos', id: c.id, kind: 'Caso', text: c.id + ' · ' + c.titulo, hay: norm(c.id + ' ' + c.titulo + ' ' + (c.regla || '')) })),
+    ...DATA.procedimientos.map((p) => ({ view: 'procedimientos', id: p.nombre, kind: 'Procedimiento', text: p.nombre, hay: norm(p.nombre + ' ' + p.descripcion) })),
+    ...DATA.preguntas.map((q) => ({ view: 'preguntas', id: q.id, kind: 'Pregunta', text: q.ref + ' · ' + q.titulo, hay: norm(q.ref + ' ' + q.titulo) })),
+    ...DATA.codigos.map((c) => ({ view: 'codigos', id: null, kind: 'Código', text: c.codigo + ' · ' + c.constante, hay: norm(c.codigo + ' ' + c.constante + ' ' + c.descripcion) }))
+  ];
+}
 function openSearch() {
   const input = el('input', { type: 'search', class: 'srch', placeholder: 'Regla (RN-021), caso, procedimiento, código o pregunta…', 'aria-label': 'Buscar en la guía' });
   const list = el('ul', { class: 'srch__list' });
@@ -1021,8 +1022,87 @@ const VIEWS = {
   commit: ['Ciclo con COMMIT', 'database', () => viewReferencia('commit', 'Ciclo completo con COMMIT', 'commit')], guia: ['Guía rápida', 'help', viewGuia],
   tecnico: ['Seguimiento técnico', 'info', viewTecnico], despliegue: ['Despliegue', 'rocket', viewDespliegue]
 };
-const NAV = [['Panel', ['inicio']], ['Probar', ['operaciones', 'casos', 'consultas']], ['Consultar', ['reglas', 'procedimientos', 'codigos', 'preguntas']],
-  ['Referencia', ['ensayos', 'commit', 'guia']], ['Proyecto', ['tecnico', 'despliegue']]];
+if (IS_BUNDLE) VIEWS.forma = ['Avance de la forma', 'dashboard', viewForma];
+let HAS_COMMIT = false, NAV = [];
+/* Activa un paquete: rehace los índices, el menú y el encabezado. Un paquete sin ciclo con COMMIT (liquidación) no muestra esa vista. */
+function bindPackage(index) {
+  DATA = PACKAGES[index];
+  PROCS = byId(DATA.procedimientos, 'nombre'); CASES = byId(DATA.casos, 'id'); OPS = byId(DATA.operaciones, 'nombre'); QUESTIONS = byId(DATA.preguntas, 'id');
+  RULES = {}; DATA.reglas.forEach((rule) => { RULES[rule.rn] = RULES[rule.rn] || rule; });
+  OP_SHORT = Object.fromEntries(DATA.operaciones.map((o) => [o.nombre, o.corto || o.nombre]));
+  OP_OUT = Object.fromEntries(DATA.operaciones.map((o) => [o.nombre, o.salidas || ['T_RESULTADO']]));
+  OP_NEEDS = Object.fromEntries(DATA.operaciones.map((o) => [o.nombre, o.obligatorios || []]));
+  PKG_TITLE = DATA.titulo || DATA.paquete; PKG_DESC = DATA.descripcion || DATA.paquete;
+  INDEX = buildIndex();
+  HAS_COMMIT = DATA.referencia.commit.bloques.length > 0;
+  NAV = [...(IS_BUNDLE ? [['Forma', ['forma']]] : []), ['Panel', ['inicio']], ['Probar', ['operaciones', 'casos', 'consultas']],
+    ['Consultar', ['reglas', 'procedimientos', 'codigos', 'preguntas']],
+    ['Referencia', HAS_COMMIT ? ['ensayos', 'commit', 'guia'] : ['ensayos', 'guia']], ['Proyecto', ['tecnico', 'despliegue']]];
+  state.back = {};
+  renderShell();
+}
+function renderShell() {
+  document.getElementById('brand').replaceChildren(DATA.logo ? el('img', { class: 'brand__logo', src: DATA.logo, alt: 'Seguros Bolívar' }) : el('span', { class: 'sb-brand__mark' }, 'SAI'), el('h1', { id: 'brandTitle' }, brandTitle()));
+  const groups = NAV.map(([group, ids]) => el('div', { class: 'nav-group' }, el('span', { class: 'nav-group__title' }, group),
+    ids.map((id) => el('button', { type: 'button', class: 'nav-item', 'data-view': id, onclick: () => go(id, null) }, icon(VIEWS[id][1]), el('span', {}, VIEWS[id][0])))));
+  const picker = IS_BUNDLE ? el('label', { class: 'pkg-switch' }, el('span', { class: 'nav-group__title' }, 'Paquete'),
+    selectBox(PACKAGES.map((p, i) => [String(i), p.titulo || p.paquete]), String(PACKAGES.indexOf(DATA)), (v) => { bindPackage(Number(v)); go('inicio', null); })) : null;
+  document.getElementById('nav').replaceChildren(...(picker ? [picker] : []), ...groups);
+}
+/* Título del encabezado: la forma en el avance consolidado, la forma y el paquete en las demás vistas. */
+function brandTitle() {
+  if (!IS_BUNDLE) return 'Guía QA · ' + PKG_TITLE;
+  return state.view === 'forma' ? 'Guía QA · Forma ' + BUNDLE.forma : 'Guía QA · ' + BUNDLE.forma + ' · ' + PKG_TITLE;
+}
+function packageIndex(name) { return PACKAGES.findIndex((p) => p.paquete === name); }
+/* Cifras de avance de un paquete, sin depender del paquete activo. */
+function packageSummary(p) {
+  const count = (rows, test) => rows.filter(test).length;
+  return { exec: count(p.casos, (c) => c.estado === 'ejecutado'), fails: count(p.casos, (c) => c.estado === 'falla'),
+    plantilla: count(p.casos, (c) => c.estado === 'plantilla'), rv: count(p.reglas, (r) => r.estado === 'verificada'),
+    open: count(p.preguntas, (q) => { const a = store.get('preg:' + q.id, p); return q.estado === 'abierta' && !(a ? a.texto : q.respuesta); }),
+    casos: p.casos.length, reglas: p.reglas.length, ops: p.operaciones.length, procs: p.procedimientos.length };
+}
+function viewForma() {
+  const sums = PACKAGES.map(packageSummary);
+  const total = (key) => sums.reduce((acc, s) => acc + s[key], 0);
+  const open = (i, view, filters) => { bindPackage(i); go(view, null, filters); };
+  const compiled = (p) => Object.values(p.tecnico.compilacion || {});
+  const valid = (p) => compiled(p).length > 0 && compiled(p).every((v) => v.estado === 'VALID');
+  const toDetail = () => document.getElementById('detalle').scrollIntoView({ behavior: 'smooth' });
+  return el('div', {},
+    DATA.perfil === 'compartible' ? alertBox('info', el('p', {}, el('strong', {}, 'Versión compartible. '), 'Los números de solicitud y siniestro están reemplazados por tokens y los nombres internos por alias.')) : null,
+    el('div', { class: 'home' },
+      el('section', { class: 'hero sb-card' },
+        el('div', { class: 'hero__text' }, el('span', { class: 'eyebrow' }, 'Avance consolidado · Ambiente ' + (DATA.tecnico.ambiente || 'DEV')),
+          el('h2', {}, 'Forma ' + BUNDLE.forma),
+          el('p', {}, 'La lógica de la forma se migró a ' + (COUNT_WORD[PACKAGES.length] || PACKAGES.length) + ' paquetes PL/SQL. Aquí se suma el avance de las pruebas de todos; elige un paquete para ver sus operaciones, casos y bloques.'),
+          el('div', { class: 'home__meta' }, el('span', {}, PACKAGES.length + ' paquetes'), el('span', {}, total('ops') + ' operaciones públicas'), el('span', {}, total('reglas') + ' reglas'),
+            el('span', {}, total('casos') + ' casos'), el('span', {}, 'Datos del ' + DATA.generado))),
+        el('div', { class: 'hero__progress', role: 'group', 'aria-label': 'Avance consolidado de las pruebas' },
+          progressCard(total('exec'), total('casos'), 'casos ejecutados en DEV', toDetail),
+          progressCard(total('rv'), total('reglas'), 'reglas probadas', toDetail),
+          progressCard(total('fails'), null, total('fails') === 1 ? 'caso con falla por revisar' : 'casos con falla por revisar', toDetail, total('fails') > 0),
+          progressCard(total('open'), null, total('open') === 1 ? 'pregunta abierta para negocio' : 'preguntas abiertas para negocio', toDetail))),
+      el('section', {}, el('div', { class: 'home__intro' }, el('h2', {}, 'Paquetes de la forma'), el('p', {}, 'Selecciona un paquete para abrir su guía')),
+        el('div', { class: 'grid' }, PACKAGES.map((p, i) => {
+          const s = sums[i];
+          return el('article', { class: 'sb-card card card--clickable', tabindex: '0', onclick: () => open(i, 'inicio'), onkeydown: (e) => { if (e.key === 'Enter') open(i, 'inicio'); } },
+            el('h3', {}, p.paquete), el('p', { class: 'sub' }, p.descripcion),
+            el('div', { class: 'badges' }, valid(p) ? badge('success', 'Compilado VALID en DEV') : badge('warning', 'Revisar compilación'),
+              p.tecnico.gates.gate1 && p.tecnico.gates.gate2 ? badge('success', 'Gates 1 y 2 aprobados') : badge('warning', 'Gates pendientes'),
+              s.fails ? badge('error', s.fails + ' con falla') : null),
+            bar('Casos ejecutados', s.exec, s.casos, 'ok'), bar('Reglas probadas', s.rv, s.reglas, 'ok'),
+            el('div', { class: 'kpis' }, kpi(s.ops, 'operaciones'), kpi(s.procs, 'procedimientos'), kpi(s.open, 'preguntas abiertas')));
+        }))),
+      el('section', { class: 'sb-card section', id: 'detalle' }, titleBlock('table', 'Detalle por paquete'),
+        table(['Paquete', 'Operaciones', 'Procedimientos', 'Reglas', 'Probadas', 'Casos', 'Ejecutados', 'Con falla', 'Sin datos', 'Preguntas abiertas'],
+          [...PACKAGES.map((p, i) => { const s = sums[i]; return el('tr', {}, el('td', {}, chip(p.paquete, () => open(i, 'inicio'))), el('td', {}, s.ops), el('td', {}, s.procs), el('td', {}, s.reglas),
+            el('td', {}, s.rv), el('td', {}, s.casos), el('td', {}, chip(String(s.exec), () => open(i, 'casos', { cst: 'ejecutado' }))),
+            el('td', {}, s.fails ? chip(String(s.fails), () => open(i, 'casos', { cst: 'falla' })) : '0'), el('td', {}, chip(String(s.plantilla), () => open(i, 'casos', { cst: 'plantilla' }))), el('td', {}, s.open)); }),
+          el('tr', {}, el('td', {}, el('strong', {}, 'Total')), ...['ops', 'procs', 'reglas', 'rv', 'casos', 'exec', 'fails', 'plantilla', 'open'].map((k) => el('td', {}, el('strong', {}, total(k)))))], true),
+        el('p', { class: 'note' }, 'Los identificadores de reglas y casos se repiten entre paquetes con otro significado: cada paquete se prueba en su propia guía y las marcas de QA se guardan por paquete.'))));
+}
 const layout = document.getElementById('layout'), menuToggle = document.getElementById('menuToggle'), narrow = window.matchMedia('(max-width: 62rem)');
 function setMenu(open) { layout.classList.toggle('layout--collapsed', !open); menuToggle.setAttribute('aria-expanded', String(open)); }
 /* Ir a una vista. Al abrir una ficha desde su lista se guardan los filtros de la lista, y al volver sin filtros nuevos se
@@ -1032,25 +1112,31 @@ function go(view, id, filters, nav) {
   const back = !id && !filters ? state.back[view] : null;
   state.view = view; state.id = id || null; if (view === 'operaciones') state.tab = 'casos';
   state.f = back ? back.f : (filters || {}); state.t = back ? back.t : {}; state.nav = nav || null;
-  try { history.replaceState(null, '', '#' + view + (id ? '/' + encodeURIComponent(id) : '')); } catch (error) { /* iframe de Apps Script */ }
+  const prefix = IS_BUNDLE ? DATA.paquete + '/' : '';
+  try { history.replaceState(null, '', '#' + prefix + view + (id ? '/' + encodeURIComponent(id) : '')); } catch (error) { /* iframe de Apps Script */ }
   render(); window.scrollTo(0, 0); if (narrow.matches) setMenu(false);
 }
 function render(keepFocus) {
+  if (state.view === 'commit' && !HAS_COMMIT) { state.view = 'inicio'; state.id = null; }
   const main = document.getElementById('main'); main.replaceChildren(VIEWS[state.view][2]());
   document.title = VIEWS[state.view][0] + ' · Guía QA';
+  const brand = document.getElementById('brandTitle'); if (brand) brand.textContent = brandTitle();
   document.querySelectorAll('#nav button').forEach((b) => { const on = b.dataset.view === state.view; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (keepFocus) { const input = main.querySelector('.filters input[type=search]'); if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } }
 }
-document.getElementById('brand').append(DATA.logo ? el('img', { class: 'brand__logo', src: DATA.logo, alt: 'Seguros Bolívar' }) : el('span', { class: 'sb-brand__mark' }, 'SAI'), el('h1', {}, 'Guía QA · Registro de siniestros'));
+/* Hash: #vista/id, y en una guía de forma #PAQUETE/vista/id. Sin hash, la guía de forma abre el avance consolidado. */
+const hashParts = location.hash.slice(1).split('/');
+const hashPackage = IS_BUNDLE ? packageIndex(decodeURIComponent(hashParts[0] || '')) : -1;
+if (hashPackage >= 0) hashParts.shift();
+bindPackage(Math.max(hashPackage, 0));
+if (IS_BUNDLE) state.view = 'forma';
 document.getElementById('generado').textContent = 'Generado el ' + DATA.generado + (DATA.perfil === 'compartible' ? ' · versión compartible' : '');
 document.getElementById('icoSearch').append(icon('search')); document.getElementById('icoPdf').append(icon('download'));
 document.getElementById('btnSearch').addEventListener('click', openSearch); document.getElementById('btnPdf').addEventListener('click', openPdfDialog);
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
 menuToggle.append(icon('menu')); menuToggle.addEventListener('click', () => setMenu(layout.classList.contains('layout--collapsed')));
 setMenu(!narrow.matches); narrow.addEventListener('change', () => setMenu(!narrow.matches));
-document.getElementById('nav').append(...NAV.map(([group, ids]) => el('div', { class: 'nav-group' }, el('span', { class: 'nav-group__title' }, group),
-  ids.map((id) => el('button', { type: 'button', class: 'nav-item', 'data-view': id, onclick: () => go(id, null) }, icon(VIEWS[id][1]), el('span', {}, VIEWS[id][0]))))));
-const [hashView, hashId] = location.hash.slice(1).split('/');
+const [hashView, hashId] = hashParts;
 if (VIEWS[hashView]) { state.view = hashView; state.id = hashId ? decodeURIComponent(hashId) : null; }
 const known = { operaciones: OPS, procedimientos: PROCS, reglas: RULES, casos: CASES, preguntas: QUESTIONS };
 if (state.id && !(known[state.view] || {})[state.id]) state.id = null;

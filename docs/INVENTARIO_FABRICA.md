@@ -2,7 +2,7 @@
 
 > Generado por `python -X utf8 tools/inventario_fabrica.py`. No se edita a mano: la prueba `tests/test_inventario_fabrica.py` falla si queda desactualizado.
 
-Fases: 26 · Agentes: 9 · Skills: 12 · Steering: 4 · Hooks: 1 · Scripts en tools/: 41 (8 con prueba, 20 con una corrida o paquete escrito en el código).
+Fases: 26 · Agentes: 9 · Skills: 12 · Steering: 5 · Hooks: 1 · Scripts en tools/: 41 (9 con prueba, 21 con una corrida o paquete escrito en el código).
 
 ## Fases (`python orchestrator.py --fase <fase>`)
 
@@ -65,7 +65,7 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `factory-campana-commit` | Prepara, ensaya y verifica una campaña de pruebas con COMMIT en desarrollo para un paquete de la fábrica Oracle Forms a PL/SQL, con al menos 10 casos de al menos 3 ramas y cadenas alta, borrar concepto y anular sobre el mismo siniestro. | campaña, campana, newman, commit controlado, pruebas con commit, colección postman masiva, 10 datos, ensayo contra commit, invariantes, buscar bugs |
 | `factory-exito-controlado` | Prepara y ejecuta el caso de éxito controlado de un paquete de la fábrica Oracle Forms a PL/SQL en desarrollo (alta, cambio y anulación que sí escriben). | caso de exito, exito controlado, ensayo con rollback, candidatos, trazabilidad de tablas, alta real, p_confirmar S, sesion observadora, bitacora autonoma, limpieza DBA |
 | `factory-gate-review` | Prepara la revisión de un gate de la fábrica Oracle Forms a PL/SQL (Gate 1, catálogo de reglas; Gate 2, diseño del paquete). | revisar gate, gate 1, gate 2, aprobar reglas, aprobar diseño, guía del aprobador, decisiones del aprobador, preparar revisión |
-| `factory-guia-qa` | Genera y publica la guía QA de una corrida de la fábrica Oracle Forms a PL/SQL (tools/generar_guia_qa.py): un HTML autónomo con bloques PL/SQL de referencia por operación, procedimiento, regla y código de resultado, y la carpeta appsscript/ para publicarla en Google Apps Script restringida al dominio. | guía QA, guia_qa, GUIA_QA, Apps Script, bloques PL/SQL de ejemplo, tablero QA, compartir con QA, generar_guia_qa |
+| `factory-guia-qa` | Genera, revisa en local y publica la guía QA de la fábrica Oracle Forms a PL/SQL (tools/generar_guia_qa.py). | guía QA, guia_qa, GUIA_QA, guias_qa, avance de la forma, actualizar datos de prueba, Apps Script, bloques PL/SQL de ejemplo, tablero QA, compartir con QA, generar_guia_qa, http.server |
 | `factory-referencia-calculo` | Da un resultado esperado independiente a los casos de cálculo (periodos, fechas, valores mensuales, recortes, desfases) de un paquete de la fábrica Oracle Forms a PL/SQL, tomando como referencia lo que la forma original calculó. | casos de calculo, resultado esperado, referencia historica, datos historicos, comparar con la forma, metodo B, periodos, recortes, valores mensuales, desfase, referencia_historica |
 | `factory-rule-tests` | Arma y ejecuta pruebas por regla de un paquete generado por la fábrica Oracle Forms a PL/SQL, desde Python y contra desarrollo, sin utPLSQL. | pruebas por regla, ejecutar_pruebas, escenario_pruebas, casos de prueba, pruebas_ejecutadas, PRUEBAS_EJECUTADAS, utPLSQL, probar reglas, test del paquete |
 | `factory-run-doctor` | Diagnostica una corrida de la fábrica Oracle Forms a PL/SQL que falló, está lenta o parece desactualizada. | corrida falló, fase en error, fábrica lenta, gate no vigente, diagnosticar corrida, run doctor, agente excedió, sesión vencida |
@@ -79,6 +79,7 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `alcance-oracle.md` | always |  |
 | `compilacion-solo-objetos-nuevos.md` | always | Regla de seguridad para escribir en la base Oracle de desarrollo desde oracle-forms-factory. |
 | `documentacion-al-dia.md` | always | Mantiene al día la documentación de oracle-forms-factory. |
+| `guia-qa-forma.md` | always |  |
 | `modificar-solo-lo-que-se-compila.md` | always | Limita qué paquetes PL/SQL puede modificar el agente en oracle-forms-factory. |
 
 ## Hooks registrados (`.kiro/hooks/*.json` y campo `hooks` de cada agente)
@@ -104,7 +105,7 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `buscar_escenario.py` | no | no | no | - | Busca en desarrollo una entrada que dé el resultado esperado en una operación de solo lectura. |
 | `cache_generate_estado.py` | no | no | no | - | Dice qué pasos de `generate` (spec y sec_N) y `design` reutilizarían la caché y cuáles llamarían al agente. |
 | `campana.py` | sí | sí | sí | - | Campaña de pruebas con COMMIT en desarrollo: ensayo con ROLLBACK, colección newman y verificación contra la base. |
-| `clasificar_no_ejecutables.py` | sí | no | sí | - | Clasifica los casos en plantilla de una corrida y escribe `motivos_no_ejecutables.json`. |
+| `clasificar_no_ejecutables.py` | sí | no | sí | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Clasifica los casos en plantilla de una corrida y escribe `motivos_no_ejecutables.json`. |
 | `cobertura_reglas_alta.py` | no | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS | Cobertura de reglas de PKG_RGSTRO_SNSTROS: que reglas alcanza el alta y cuales tienen caso de prueba. |
 | `comparar_fuente_bd.py` | no | no | no | - | Compara el cuerpo de un paquete en la base con una copia en disco (solo lectura), y la copia con otra. |
 | `consistencia_consulta_rgstro.py` | sí | no | no | - | Prueba de consistencia sin riesgo de la consulta de PKG_RGSTRO_SNSTROS (opción 3). |
@@ -113,7 +114,7 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `ejecutar_bloque_traza.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS | Ejecuta un bloque de PRUEBAS_SQL_TRAZA.sql contra DEV y muestra la salida de DBMS_OUTPUT. |
 | `ejecutar_consultas_sql.py` | sí | no | no | - | Ejecuta un archivo de consultas de SOLO LECTURA contra desarrollo y muestra o guarda los resultados. |
 | `ensayar_operacion_api.py` | sí | no | no | - | Ensaya con ROLLBACK una operación de la API delgada sobre un siniestro existente (solo desarrollo). |
-| `generar_guia_qa.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Genera la guia QA de una corrida: un HTML autonomo y los archivos para publicarla en Google Apps Script. |
+| `generar_guia_qa.py` | sí | no | sí | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_LQDCN_SNSTROS | Genera la guia QA de una corrida: un HTML autonomo y los archivos para publicarla en Google Apps Script. |
 | `generar_postman_api.py` | sí | no | sí | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_NVDDES_SLCTDES | Genera la coleccion de Postman de `PKG_RGSTRO_SNSTROS_API` (capa escalar para el adapter SAI) a partir de las pruebas. |
 | `instrumentar_traza.py` | sí | no | no | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Instrumenta el cuerpo de un paquete de la fabrica con trazas DBMS_OUTPUT para depurar reglas en DEV. |
 | `inventario_fabrica.py` | sí | sí | sí | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Inventario de la fábrica: fases, agentes de Kiro, skills, steering, hooks y herramientas de tools/. |

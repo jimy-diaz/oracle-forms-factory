@@ -3,8 +3,12 @@
 La guia solo muestra fragmentos PL/SQL de referencia; nunca ejecuta nada ni se conecta a la base.
 Todo sale de los artefactos de la corrida (design, rules, casos, escenario y pruebas ejecutadas), sin LLM.
 
+Lo propio de cada paquete (operaciones publicas, salidas, campos, avisos y textos) esta en PROFILES. Hoy hay perfil
+para registro (PKG_RGSTRO_SNSTROS) y liquidacion (PKG_LQDCN_SNSTROS).
+
 Uso:
     python -X utf8 tools/generar_guia_qa.py [--corrida IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS]
+    python -X utf8 tools/generar_guia_qa.py --corrida IRGSTROSNSTROS__PKG_LQDCN_SNSTROS
 """
 import argparse
 import base64
@@ -32,22 +36,146 @@ DEPLOY_DOC = ROOT / "tools" / "guia_qa" / "DESPLIEGUE.md"
 OWNER = "ADMSISA"
 QA_USER = "QA_EXITO_CTRL"
 SENSITIVE_FIELDS = {"P_NMRO_SLCTUD": "SOL", "P_NMRO_SNSTRO": "SNS"}
-ALIASES = (("IRGSTROSNSTROS", "FORMA_ORIGEN"), ("PKG_RGSTRO_SNSTROS", "PAQUETE_QA"), (OWNER, "ESQUEMA_DEV"))
 ROWLIMIT = 50
-PRIVATE_CORE = ("PRC_CONSULTAR_SOLICITUD", "PRC_REGISTRAR_SINIESTRO", "PRC_ANULAR_SINIESTRO", "PRC_BORRAR_CONCEPTO")
 CASE_ID_RULE = re.compile(r"^TC-(RN-.+?)-\d+(?:-C\d+)?$")
-OPERATION_LEVEL = {
-    "PRC_CONSULTAR_SOLICITUD": "lectura",
-    "PRC_REGISTRAR_SINIESTRO": "ensayo",
-    "PRC_ANULAR_SINIESTRO": "ensayo",
-    "PRC_BORRAR_CONCEPTO": "ensayo",
+RECORD_RE = re.compile(r"TYPE\s+(\w+)\s+IS\s+RECORD\s*\((.*?)\);", re.IGNORECASE | re.DOTALL)
+ROLLBACK_NOTICE = {"nivel": "warning", "texto": "El bloque usa P_CONFIRMAR => FALSE y termina en ROLLBACK. Solo ejecútalo en DEV."}
+TRACE_READING = [
+    ["RESULTADO codigo=… regla=…", "Resultado final de la operación. Compáralo con el esperado del caso."],
+    ["[TRZ] === INICIO / === FIN", "Entrada y salida de la operación pública."],
+    ["[TRZ] ANTES / DESPUES", "Llamada a un procedimiento, con las reglas RN que declara y el código con que quedó."],
+    ["[TRZ] [PRC_X RN-..] rama …", "Rama tomada dentro de ese procedimiento (IF, ELSIF, ELSE, EXCEPTION)."],
+    ["[TRZ] *** RECHAZO código regla", "Validación que rechazó: la regla de negocio que falló."],
+    ["[TRZ] *** ADVERTENCIA", "Aviso que no detiene la operación (códigos 5xxx)."],
+]
+
+# Lo que cambia entre paquetes: operaciones publicas (nombre corto, nivel, salidas, campos de la plantilla y obligatorios,
+# avisos), textos de la guia y tablas de consulta por defecto. La corrida elige su perfil por el sufijo de la carpeta.
+PROFILES = {
+    "PKG_RGSTRO_SNSTROS": {
+        "marcas_antiguas": True,  # las guias anteriores al 2026-12-11 guardaban las marcas de QA por fecha, solo de registro
+        "titulo": "Registro de siniestros",
+        "descripcion": "Registro de siniestros de arrendamientos",
+        "operaciones": {
+            "PRC_CONSULTAR_SOLICITUD": {
+                "corto": "Consultar", "nivel": "lectura", "salidas": ["T_CONSULTA_SOLICITUD", "T_RESULTADO"],
+                "salida_var": ("V_CON", "T_CONSULTA_SOLICITUD"), "confirma": False, "avisos": [],
+                "plantilla": ("P_NMRO_SLCTUD", "P_CDGO_SUCURSAL", "P_CDGO_COMPANIA", "P_FCHA_AVISO"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_CDGO_SUCURSAL", "P_CDGO_COMPANIA"]},
+            "PRC_REGISTRAR_SINIESTRO": {
+                "corto": "Registrar", "nivel": "ensayo", "salidas": ["T_SALIDA_REGISTRO", "T_RESULTADO"],
+                "salida_var": ("V_SAL", "T_SALIDA_REGISTRO"), "confirma": True,
+                "avisos": [{"nivel": "error", "texto": "Aunque el bloque termine en ROLLBACK, cada alta ensayada deja filas autónomas en CO532_AUD_DIST (integración CO532). No las borres tú: avisa al DBA para la limpieza."},
+                           ROLLBACK_NOTICE],
+                "plantilla": ("P_NMRO_SLCTUD", "P_CDGO_SUCURSAL", "P_CDGO_COMPANIA", "P_FCHA_AVISO", "P_FCHA_MRA"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_CDGO_SUCURSAL", "P_CDGO_COMPANIA", "P_FCHA_AVISO", "P_FCHA_MRA"]},
+            "PRC_ANULAR_SINIESTRO": {
+                "corto": "Anular", "nivel": "ensayo", "salidas": ["T_RESULTADO"], "salida_var": None, "confirma": True,
+                "avisos": [ROLLBACK_NOTICE],
+                "plantilla": ("P_NMRO_SLCTUD", "P_FCHA_MRA", "P_NMRO_SNSTRO", "P_RAM_CDGO"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_FCHA_MRA", "P_NMRO_SNSTRO", "P_RAM_CDGO"]},
+            "PRC_BORRAR_CONCEPTO": {
+                "corto": "Borrar concepto", "nivel": "ensayo", "salidas": ["T_RESULTADO"], "salida_var": None, "confirma": True,
+                "avisos": [ROLLBACK_NOTICE],
+                "plantilla": ("P_NMRO_SLCTUD", "P_FCHA_MRA", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_CDGO_AMPRO", "P_CNCPTO_VLOR"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_FCHA_MRA", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_CNCPTO_VLOR"]},
+        },
+        "tablas_consulta": ("ARRNDTRIOS", "DDAS_VGNTES_ARRNDMNTOS", "DDAS_PLZAS"),
+        "lectura_salida": TRACE_READING,
+        "datos_prueba": [
+            "Los datos envejecen: una solicitud con alta confirmada ya no sirve para otra alta con la misma mora (da 1102, RN-025). Valida antes con las consultas del caso.",
+            "Si un caso no devuelve lo esperado, revisa primero que el dato siga cumpliendo la condición descrita en el caso.",
+            "Para devolver un siniestro de prueba no se borran filas: se anula con PRC_ANULAR_SINIESTRO."],
+        "cuidados": [
+            "Ejecuta solo en DEV. Nunca en STAGE ni en producción.",
+            "Los ensayos de alta dejan filas en la bitácora autónoma CO532_AUD_DIST. La limpieza la hace el DBA.",
+            "No uses tu usuario personal en los campos de auditoría: usa el que traen los bloques."],
+    },
+    "PKG_LQDCN_SNSTROS": {
+        "titulo": "Liquidación de siniestros",
+        "descripcion": "Liquidación de siniestros de arrendamientos",
+        "operaciones": {
+            "PRC_GENERAR_LIQUIDACION": {
+                "corto": "Generar", "nivel": "ensayo", "salidas": ["T_RESULTADO"], "salida_var": None, "confirma": True,
+                "avisos": [ROLLBACK_NOTICE],
+                "plantilla": ("P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO", "P_CNCPTO_VLOR",
+                              "P_VLOR_AVSDO", "P_FCHA_DSDE1", "P_FCHA_HSTA1", "P_VLOR1", "P_DIAS1"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO",
+                                 "P_CNCPTO_VLOR", "P_VLOR_AVSDO"]},
+            "PRC_CAMBIAR_LIQUIDACION": {
+                "corto": "Cambiar", "nivel": "ensayo", "salidas": ["T_RESULTADO"], "salida_var": None, "confirma": True,
+                "avisos": [ROLLBACK_NOTICE],
+                "plantilla": ("P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO", "P_CNCPTO_VLOR",
+                              "P_VLOR_AVSDO", "P_VLOR_AVSDO_PREVIO", "P_FCHA_DSDE1", "P_FCHA_HSTA1"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO",
+                                 "P_CNCPTO_VLOR", "P_VLOR_AVSDO", "P_VLOR_AVSDO_PREVIO"]},
+            "PRC_BORRAR_LIQUIDACION_CONCEPTO": {
+                "corto": "Borrar", "nivel": "ensayo", "salidas": ["T_RESULTADO"], "salida_var": None, "confirma": True,
+                "avisos": [ROLLBACK_NOTICE],
+                "plantilla": ("P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO", "P_CNCPTO_VLOR"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO", "P_CNCPTO_VLOR"]},
+            "PRC_VALIDAR_CUOTA": {
+                "corto": "Validar cuota", "nivel": "ensayo", "salidas": ["T_RESULTADO"], "salida_var": None, "confirma": True,
+                "avisos": [ROLLBACK_NOTICE],
+                "plantilla": ("P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA"]},
+            "PRC_CAMBIAR_SEGURO": {
+                "corto": "Cambiar seguro", "nivel": "ensayo", "salidas": ["T_RESULTADO"], "salida_var": None, "confirma": True,
+                "avisos": [{"nivel": "error", "texto": "Solo ejecuta los casos de rechazo de esta guía. Si el bloque pasa las validaciones, la operación llega a PKG_OPERACION.PRC_NOVEDADES, que pasa por TASAS y hace COMMIT: el ROLLBACK del bloque ya no lo deshace."},
+                           ROLLBACK_NOTICE],
+                "plantilla": ("P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO", "P_CNCPTO_VLOR",
+                              "P_VLOR_AVSDO", "P_VLOR_AVSDO_PREVIO", "P_ADICIONALES"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO",
+                                 "P_CNCPTO_VLOR", "P_VLOR_AVSDO", "P_VLOR_AVSDO_PREVIO", "P_ADICIONALES"]},
+            "PRC_VALIDAR_EDICION_CONCEPTO": {
+                "corto": "Validar edición", "nivel": "lectura", "salidas": ["T_RESULTADO"], "salida_var": None, "confirma": False,
+                "avisos": [],
+                "plantilla": ("P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO", "P_CNCPTO_VLOR", "P_VLOR_AVSDO"),
+                "obligatorios": ["P_USUARIO", "P_NMRO_SLCTUD", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_FCHA_MRA", "P_CDGO_AMPRO",
+                                 "P_CNCPTO_VLOR", "P_VLOR_AVSDO"]},
+        },
+        "tablas_consulta": ("DDAS_VGNTES_ARRNDMNTOS",),
+        "lectura_salida": [
+            ["RESULTADO codigo=… regla=…", "Resultado final de la operación. Compáralo con el esperado del caso."],
+            ["ANTES / DESPUES / BORRADO / GENERADO", "Filas por tabla de liquidación (VLRES_LQDCION, LQDCNES_DTLLE, LQDCNES, AMNTOS_SNSTROS, VLRES_SNSTROS) leídas en la misma sesión, antes del ROLLBACK. Solo en los bloques de ensayo."],
+            ["FILA …", "Contenido de las filas de liquidación después de cada paso. Solo en los bloques de ensayo."],
+            ["esperado = INFO", "Caso exploratorio de los bloques de ensayo: no hay un valor garantizado, se revisa a mano."]],
+        "datos_prueba": [
+            "Si un caso no devuelve lo esperado, revisa primero que el dato siga cumpliendo la condición descrita en el caso.",
+            "Este paquete no tiene traza [TRZ]: el bloque solo imprime el resultado. Para ver el camino, usa los bloques de ensayo, que cuentan las filas por tabla antes del ROLLBACK.",
+            "Los casos de generar y cambiar con períodos usan fechas fijas del siniestro: si cambia la mora o los períodos guardados, el resultado puede cambiar."],
+        "cuidados": [
+            "Ejecuta solo en DEV. Nunca en STAGE ni en producción.",
+            "En cambiar seguro solo ejecuta los rechazos de la guía: un cambio que pasa las validaciones llega a PRC_NOVEDADES, que hace COMMIT.",
+            "No uses tu usuario personal en los campos de auditoría: usa el que traen los bloques."],
+    },
 }
-TEMPLATE_FIELDS = {
-    "PRC_CONSULTAR_SOLICITUD": ("P_NMRO_SLCTUD", "P_CDGO_SUCURSAL", "P_CDGO_COMPANIA", "P_FCHA_AVISO"),
-    "PRC_REGISTRAR_SINIESTRO": ("P_NMRO_SLCTUD", "P_CDGO_SUCURSAL", "P_CDGO_COMPANIA", "P_FCHA_AVISO", "P_FCHA_MRA"),
-    "PRC_ANULAR_SINIESTRO": ("P_NMRO_SLCTUD", "P_FCHA_MRA", "P_NMRO_SNSTRO", "P_RAM_CDGO"),
-    "PRC_BORRAR_CONCEPTO": ("P_NMRO_SLCTUD", "P_FCHA_MRA", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_CDGO_AMPRO", "P_CNCPTO_VLOR"),
-}
+DEFAULT_PROFILE = "PKG_RGSTRO_SNSTROS"
+
+
+def run_names(run: Path) -> tuple[str, str]:
+    """Forma y paquete de la corrida, tomados del nombre de la carpeta (`FORMA__PAQUETE`)."""
+    form, _, package = run.name.partition("__")
+    return form, package or DEFAULT_PROFILE
+
+
+def profile_for(run: Path) -> dict:
+    """Perfil del paquete de la corrida.
+
+    Raises:
+        SystemExit: si el paquete no tiene perfil; la guia no inventa operaciones ni textos.
+    """
+    _, package = run_names(run)
+    if package not in PROFILES:
+        raise SystemExit(f"[guia_qa] {package} no tiene perfil en PROFILES de tools/generar_guia_qa.py")
+    return PROFILES[package]
+
+
+def aliases_for(run: Path) -> tuple[tuple[str, str], ...]:
+    """Alias de la version compartible: forma, paquete propio, paquetes hermanos y esquema."""
+    form, package = run_names(run)
+    siblings = tuple((name, "PAQUETE_HERMANO") for name in PROFILES if name != package)
+    return ((form, "FORMA_ORIGEN"), (package, "PAQUETE_QA"), *siblings, (OWNER, "ESQUEMA_DEV"))
 
 
 def load_json(path: Path) -> object:
@@ -94,16 +222,24 @@ def concept_lines(concepts: list[dict]) -> list[str]:
     return lines
 
 
-def call_lines(operation: str) -> tuple[list[str], list[str]]:
-    """Declaraciones y llamada de la operacion publica, siempre con P_CONFIRMAR => FALSE."""
-    pkg = f"{OWNER}.PKG_RGSTRO_SNSTROS"
-    if operation == "PRC_CONSULTAR_SOLICITUD":
-        return ([f"  V_CON {pkg}.T_CONSULTA_SOLICITUD;"],
-                [f"  {pkg}.{operation}(V_ENT, V_CON, V_RES);"])
-    if operation == "PRC_REGISTRAR_SINIESTRO":
-        return ([f"  V_SAL {pkg}.T_SALIDA_REGISTRO;"],
-                [f"  {pkg}.{operation}(V_ENT, FALSE, V_SAL, V_RES);"])
-    return ([], [f"  {pkg}.{operation}(V_ENT, FALSE, V_RES);"])
+def call_lines(operation: str, package: str = DEFAULT_PROFILE) -> tuple[list[str], list[str]]:
+    """Declaraciones y llamada de la operacion publica; si la firma tiene P_CONFIRMAR, siempre va en FALSE.
+
+    Args:
+        operation: operacion publica del perfil del paquete.
+        package: paquete de la corrida.
+    Returns:
+        (declaraciones de la salida principal, linea de la llamada).
+    """
+    pkg = f"{OWNER}.{package}"
+    spec = PROFILES[package]["operaciones"][operation]
+    args = ["V_ENT", *(["FALSE"] if spec["confirma"] else [])]
+    decl = []
+    if spec["salida_var"]:
+        variable, kind = spec["salida_var"]
+        decl.append(f"  {variable} {pkg}.{kind};")
+        args.append(variable)
+    return decl, [f"  {pkg}.{operation}({', '.join([*args, 'V_RES'])});"]
 
 
 def result_lines(operation: str) -> list[str]:
@@ -119,7 +255,7 @@ def result_lines(operation: str) -> list[str]:
 
 
 def build_case_sql(operation: str, entry: dict, concepts: list[dict], expected: dict, types: dict[str, str],
-                   order: list[str], is_template: bool) -> str:
+                   order: list[str], is_template: bool, package: str = DEFAULT_PROFILE) -> str:
     """Bloque PL/SQL de un caso. Con is_template deja los valores por definir marcados con COMPLETAR.
 
     Args:
@@ -130,12 +266,13 @@ def build_case_sql(operation: str, entry: dict, concepts: list[dict], expected: 
         types: tipo declarado de cada campo de entrada.
         order: orden de campos de design.json.
         is_template: True cuando el caso aun no tiene datos reales.
+        package: paquete de la corrida (elige el perfil).
     Returns:
         Texto del bloque, terminado en ROLLBACK.
     """
-    decl, call = call_lines(operation)
+    decl, call = call_lines(operation, package)
     body = [f"  V_ENT.P_USUARIO := '{QA_USER}';"]
-    fields = TEMPLATE_FIELDS[operation] if is_template else tuple(k for k in order if k in entry)
+    fields = PROFILES[package]["operaciones"][operation]["plantilla"] if is_template else tuple(k for k in order if k in entry)
     for name in fields:
         if name == "P_USUARIO":
             continue
@@ -147,8 +284,8 @@ def build_case_sql(operation: str, entry: dict, concepts: list[dict], expected: 
             body.append(f"  -- {name} omitido a proposito en este caso")
     body += concept_lines(concepts)
     expected_text = f"codigo={expected.get('codigo')} ({expected.get('constante')})"
-    lines = ["SET SERVEROUTPUT ON SIZE UNLIMITED", "DECLARE", f"  V_ENT {OWNER}.PKG_RGSTRO_SNSTROS.T_ENTRADA;",
-             f"  V_RES {OWNER}.PKG_RGSTRO_SNSTROS.T_RESULTADO;", *decl, "BEGIN", *body, *call, *result_lines(operation),
+    lines = ["SET SERVEROUTPUT ON SIZE UNLIMITED", "DECLARE", f"  V_ENT {OWNER}.{package}.T_ENTRADA;",
+             f"  V_RES {OWNER}.{package}.T_RESULTADO;", *decl, "BEGIN", *body, *call, *result_lines(operation),
              f"  -- ESPERADO: {expected_text}", "  ROLLBACK;", "END;", "/"]
     return "\n".join(lines)
 
@@ -224,10 +361,11 @@ def build_cases(run: Path, design: dict, titles: dict, rules_by_id: dict) -> lis
     scenario_cases = {c["id"]: c for c in scenario["casos"]}
     types = {e["nombre"]: e["tipo"] for e in design["entrada"]}
     order = [e["nombre"] for e in design["entrada"]]
+    _, package = run_names(run)
     cases = []
     for case_id in list(derived) + [i for i in scenario_cases if i not in derived]:
         cases.append(_build_case(case_id, derived.get(case_id), scenario_cases.get(case_id), executed.get(case_id),
-                                 scenario["entrada"], types, order, titles, rules_by_id, derived))
+                                 scenario["entrada"], types, order, titles, rules_by_id, derived, package))
     evidence_file = run / "evidencias_exito.json"
     evidence = load_json(evidence_file)["casos"] if evidence_file.exists() else {}
     for case in cases:
@@ -241,23 +379,31 @@ def build_cases(run: Path, design: dict, titles: dict, rules_by_id: dict) -> lis
         reason = reasons.get(case["id"]) if case["estado"] == "plantilla" else None
         case["motivo"] = reason["motivo"] if reason else ""
         case["categoria"] = reason["etiqueta"] if reason else ""
+        if reason and reason["categoria"] == "riesgo_commit" and case["sql"]:
+            case["sql"] = ("-- NO EJECUTAR: este camino llega a un COMMIT de otro paquete y el ROLLBACK no lo deshace.\n"
+                           "-- Solo se corre en una campaña con COMMIT autorizada.\n" + case["sql"])
     return cases
 
 
 def _build_case(case_id: str, derived_case: dict | None, scen: dict | None, run_result: dict | None, base_entry: dict,
-                types: dict, order: list, titles: dict, rules_by_id: dict, derived: dict) -> dict:
-    """Ficha de un caso para la guia."""
+                types: dict, order: list, titles: dict, rules_by_id: dict, derived: dict, package: str = DEFAULT_PROFILE) -> dict:
+    """Ficha de un caso para la guia. La operacion es la que se ejecuto (escenario o resultado); si no se ejecuto,
+    la consulta si el caso la incluye y, si no, la primera del catalogo."""
     rule = case_rule(case_id, derived) or (scen or {}).get("regla")
     catalog = (derived_case or {}).get("regla_catalogo")
     ops = (derived_case or {}).get("operaciones") or ([run_result["operacion"]] if run_result else [])
-    operation = "PRC_CONSULTAR_SOLICITUD" if "PRC_CONSULTAR_SOLICITUD" in ops else (ops[0] if ops else None)
+    operation = ((scen or {}).get("operacion") or (run_result or {}).get("operacion")
+                 or ("PRC_CONSULTAR_SOLICITUD" if "PRC_CONSULTAR_SOLICITUD" in ops else (ops[0] if ops else None)))
     expected = (derived_case or {}).get("esperado") or (scen or {}).get("esperado") or {}
     if run_result and not expected.get("codigo") and expected.get("codigo") != 0:
         expected = {"codigo": run_result["esperado"], "constante": run_result.get("constante")}
     if run_result:
         expected = {"codigo": run_result["esperado"], "constante": run_result.get("constante")}
-    entry = {**base_entry, **(scen or {}).get("entrada", {})} if scen else {}
-    sql = build_case_sql(operation, entry, (scen or {}).get("conceptos", []), expected, types, order, scen is None) if operation else ""
+    # Un camino feliz de solo lectura se ejecuta con la entrada base aunque no figure en la lista de casos del escenario.
+    has_data = scen is not None or run_result is not None
+    entry = {**base_entry, **(scen or {}).get("entrada", {})} if has_data else {}
+    sql = build_case_sql(operation, entry, (scen or {}).get("conceptos", []), expected, types, order, not has_data,
+                         package) if operation else ""
     title = titles.get(rule) or titles.get(catalog) or (derived_case or {}).get("descripcion") or (scen or {}).get("nota") or case_id
     return {
         "id": case_id, "regla": rule, "titulo": short_text(title, 140), "tipo": (derived_case or {}).get("tipo_caso") or (scen or {}).get("tipo"),
@@ -304,15 +450,16 @@ def build_rules(rules: list[dict], titles: dict, cases: list[dict], procs: dict)
     return out
 
 
-def build_procs(design: dict, cases: list[dict]) -> list[dict]:
+def build_procs(design: dict, cases: list[dict], profile: dict | None = None) -> list[dict]:
     """Procedimientos del diseno con quien los llama, las operaciones que los alcanzan y sus casos."""
+    profile = profile or PROFILES[DEFAULT_PROFILE]
     procs = {p["nombre"]: p for p in design["procedimientos"]}
     callers: dict[str, list[str]] = {}
     for proc in procs.values():
         for callee in proc["llama_a"]:
             callers.setdefault(callee, []).append(proc["nombre"])
     ops_of: dict[str, list[str]] = {}
-    for op in PRIVATE_CORE:
+    for op in profile["operaciones"]:
         for name in reachable(procs, op, set()):
             ops_of.setdefault(name, []).append(op)
     cases_by_rule: dict[str, list[str]] = {}
@@ -327,17 +474,21 @@ def build_procs(design: dict, cases: list[dict]) -> list[dict]:
     return out
 
 
-def build_operations(design: dict, procs: list[dict], rules: list[dict], cases: list[dict]) -> list[dict]:
-    """Las cuatro operaciones publicas con su alcance."""
+def build_operations(design: dict, procs: list[dict], rules: list[dict], cases: list[dict],
+                     profile: dict | None = None) -> list[dict]:
+    """Las operaciones publicas del perfil con su alcance, nombre corto, salidas, campos obligatorios y avisos."""
+    profile = profile or PROFILES[DEFAULT_PROFILE]
     by_name = {p["nombre"]: p for p in procs}
     rn_by_proc = {p["nombre"]: p["reglas"] for p in procs}
     out = []
-    for op in PRIVATE_CORE:
+    for op, spec in profile["operaciones"].items():
         reach = reachable({p["nombre"]: p for p in procs}, op, set())
         rule_set = sorted({rn for name in reach for rn in rn_by_proc[name]})
-        mine = [c["id"] for c in cases if op in c["operaciones"]]
+        mine = [c["id"] for c in cases if op in c["operaciones"] or c["operacion"] == op]
         out.append({"nombre": op, "descripcion": by_name[op]["descripcion"], "parametros": by_name[op]["parametros"],
-                    "nivel": OPERATION_LEVEL[op], "procedimientos": len(reach), "reglas": rule_set, "casos": mine})
+                    "nivel": spec["nivel"], "procedimientos": len(reach), "reglas": rule_set, "casos": mine,
+                    "corto": spec["corto"], "salidas": spec["salidas"], "obligatorios": spec["obligatorios"],
+                    "avisos": spec["avisos"]})
     return out
 
 
@@ -354,25 +505,30 @@ def build_payload(run: Path) -> dict:
     design = load_json(run / "design.json")
     rules_raw = load_json(run / "rules.json")
     titles = load_json(run / "reglas_titulos.json")
+    profile = profile_for(run)
+    form, package = run_names(run)
     cases = build_cases(run, design, titles, {r["id"]: r for r in rules_raw})
-    procs = build_procs(design, cases)
+    procs = build_procs(design, cases, profile)
     rules = build_rules(rules_raw, titles, cases, {p["nombre"]: p for p in procs})
     prelude, trace_blocks = split_sql_blocks(run / "PRUEBAS_SQL_TRAZA.sql")
-    commit_prelude, commit_blocks = split_sql_blocks(run / "PRUEBAS_SQL_COMMIT.sql")
+    commit_file = run / "PRUEBAS_SQL_COMMIT.sql"
+    commit_prelude, commit_blocks = split_sql_blocks(commit_file) if commit_file.exists() else ("", [])
     tables = table_columns(run)
-    add_queries(cases, tables)
+    add_queries(cases, tables, profile["tablas_consulta"])
     classification_file = run / "classification.json"
     discarded = 0
     if classification_file.exists():
         classification = load_json(classification_file)
         discarded = sum(not item.get("aplica_a_paquete", True) for item in classification)
     payload = {
-        "generado": date.today().isoformat(), "corrida": run.name, "forma": "IRGSTROSNSTROS", "paquete": "PKG_RGSTRO_SNSTROS",
+        "generado": date.today().isoformat(), "corrida": run.name, "forma": form, "paquete": package,
+        "titulo": profile["titulo"], "descripcion": profile["descripcion"], "marcas_antiguas": profile.get("marcas_antiguas", False),
         "perfil": "interno", "logo": load_logo(), "propietario": OWNER, "limite_filas": ROWLIMIT,
-        "entrada": design["entrada"], "operaciones": build_operations(design, procs, rules, cases), "procedimientos": procs,
+        "entrada": design["entrada"], "operaciones": build_operations(design, procs, rules, cases, profile), "procedimientos": procs,
         "reglas": rules, "casos": cases, "codigos": build_codes(design, cases),
         "migracion": {"reglas_descartadas": discarded},
-        "salidas": build_output_types(design), "preguntas": build_questions(run),
+        "salidas": build_output_types(design, run, profile), "preguntas": build_questions(run),
+        "guia": {"lectura_salida": profile["lectura_salida"], "datos_prueba": profile["datos_prueba"], "cuidados": profile["cuidados"]},
         "diccionario": [{"tabla": t, "columnas": cols, "clave": key_column(cols)} for t, cols in sorted(tables.items())],
         "referencia": {"traza": {"intro": prelude, "bloques": trace_blocks}, "commit": {"intro": commit_prelude, "bloques": commit_blocks}},
     }
@@ -380,13 +536,14 @@ def build_payload(run: Path) -> dict:
     return payload
 
 
-def mask_payload(run: Path, payload: dict) -> dict:
+def mask_payload(run: Path, payload: dict, aliases: tuple[tuple[str, str], ...] | None = None) -> dict:
     """Version compartible: tokens en vez de numeros de solicitud y alias en vez de nombres internos.
 
     El mapa token -> valor real se guarda en guia_qa/privado/ (fuera de git) para quien deba revertirlo.
+    `aliases` reemplaza los de la corrida (la guia de una forma usa un alias distinto por paquete).
     """
     private = run / "guia_qa" / "privado"
-    masker = Masker(load_key(private), sensitive_values(run))
+    masker = Masker(load_key(private), sensitive_values(run), aliases or aliases_for(run))
     masked = masker.apply(payload)
     masked["perfil"] = "compartible"
     (private / "mapa_tokens.json").write_text(json.dumps(masker.map, indent=1), encoding="utf-8")
@@ -412,9 +569,15 @@ def select_sql(table: str, column: str, value: str) -> str:
     return f"SELECT *\n  FROM {OWNER}.{table}\n WHERE {column} = {value}\n   AND ROWNUM <= {ROWLIMIT};"
 
 
-def add_queries(cases: list[dict], tables: dict[str, list[str]]) -> None:
-    """Agrega a cada caso consultas SELECT para que QA revise los datos de la solicitud por su cuenta."""
-    fallback = ("ARRNDTRIOS", "DDAS_VGNTES_ARRNDMNTOS", "DDAS_PLZAS")
+def add_queries(cases: list[dict], tables: dict[str, list[str]],
+                fallback: tuple[str, ...] = ("ARRNDTRIOS", "DDAS_VGNTES_ARRNDMNTOS", "DDAS_PLZAS")) -> None:
+    """Agrega a cada caso consultas SELECT para que QA revise los datos de la solicitud por su cuenta.
+
+    Args:
+        cases: fichas de los casos; se les agrega `consultas`.
+        tables: columnas por tabla del diccionario de la corrida.
+        fallback: tablas que se consultan siempre, despues de las que el caso escribe.
+    """
     for case in cases:
         value = case["solicitud"] or "&SOLICITUD"
         candidates = list(dict.fromkeys([*case["efecto_bd"], *fallback]))
@@ -436,10 +599,41 @@ def build_questions(run: Path) -> list[dict]:
     return [{k: q.get(k, "") for k in keys} for q in load_json(path)["preguntas"]]
 
 
-def build_output_types(design: dict) -> dict[str, dict]:
-    """Records de salida que interesan al probador, por nombre."""
-    wanted = ("T_RESULTADO", "T_SALIDA_REGISTRO", "T_CONSULTA_SOLICITUD")
-    return {t["nombre"]: {"descripcion": t.get("descripcion", ""), "campos": t.get("campos", [])} for t in design["tipos"] if t["nombre"] in wanted}
+def build_output_types(design: dict, run: Path | None = None, profile: dict | None = None) -> dict[str, dict]:
+    """Records de salida de las operaciones del perfil, por nombre.
+
+    Si el diseno no trae `tipos` (liquidacion), los lee de la especificacion compilada (`output/<PAQUETE>.pks`).
+    """
+    profile = profile or PROFILES[DEFAULT_PROFILE]
+    wanted = {name for spec in profile["operaciones"].values() for name in spec["salidas"]}
+    if design.get("tipos"):
+        return {t["nombre"]: {"descripcion": t.get("descripcion", ""), "campos": t.get("campos", [])}
+                for t in design["tipos"] if t["nombre"] in wanted}
+    spec_file = run / "output" / f"{run_names(run)[1]}.pks" if run else None
+    if not spec_file or not spec_file.exists():
+        return {}
+    return {name: {"descripcion": "", "campos": fields} for name, fields in spec_records(spec_file.read_text(encoding="utf-8")).items()
+            if name in wanted}
+
+
+def spec_records(spec_text: str) -> dict[str, list[dict]]:
+    """Campos de cada TYPE ... IS RECORD de una especificacion PL/SQL, con su tipo y su comentario.
+
+    Args:
+        spec_text: texto del .pks.
+    Returns:
+        {TIPO: [{"nombre", "tipo", "descripcion"}]} en mayusculas.
+    """
+    records = {}
+    for name, body in RECORD_RE.findall(spec_text):
+        fields = []
+        for line in body.splitlines():
+            code, _, comment = line.partition("--")
+            parts = code.strip().rstrip(",").split()
+            if len(parts) >= 2:
+                fields.append({"nombre": parts[0].upper(), "tipo": parts[1].upper().rstrip(","), "descripcion": comment.strip()})
+        records[name.upper()] = fields
+    return records
 
 
 def build_technical(run: Path, payload: dict) -> dict:
@@ -477,8 +671,8 @@ def load_key(private: Path) -> bytes:
 class Masker:
     """Reemplaza numeros de solicitud y siniestro por tokens estables (HMAC) y oculta nombres internos."""
 
-    def __init__(self, key: bytes, values: dict[str, str]) -> None:
-        self.key, self.values, self.map = key, values, {}
+    def __init__(self, key: bytes, values: dict[str, str], aliases: tuple[tuple[str, str], ...] = ()) -> None:
+        self.key, self.values, self.map, self.aliases = key, values, {}, aliases
         alternatives = "|".join(re.escape(v) for v in sorted(values, key=len, reverse=True))
         self.known = re.compile(rf"(?<![\d.])(?:{alternatives})(?!\d)") if values else None
         self.generic = re.compile(r"(?i)(solicitud(?:es)?\s+(?:n[uú]mero\s+)?)(\d{5,})")
@@ -499,7 +693,7 @@ class Masker:
         value = self.insured.sub(lambda m: m.group(1) + "***", value)
         for pattern, alias in self.infra:
             value = pattern.sub(alias, value)
-        for real, alias in ALIASES:
+        for real, alias in self.aliases:
             value = value.replace(real, alias)
         return value
 
@@ -565,23 +759,71 @@ def write_outputs(run: Path, payload: dict, folder: str = "guia_qa") -> list[Pat
     return [standalone, index, data_file, code, manifest]
 
 
+def form_runs(form: str) -> list[Path]:
+    """Corridas de una forma que tienen perfil de guia, en el orden de PROFILES.
+
+    Raises:
+        SystemExit: si la forma no tiene ninguna corrida con perfil.
+    """
+    runs = {run_names(run)[1]: run for run in (ROOT / "runs").glob(f"{form}__*") if run.is_dir()}
+    found = [runs[package] for package in PROFILES if package in runs]
+    if not found:
+        raise SystemExit(f"[guia_qa] la forma {form} no tiene corridas con perfil en PROFILES")
+    return found
+
+
+def build_form_bundle(form: str, shared: bool) -> dict:
+    """Guia de una forma: los datos de cada paquete en `paquetes`, en una sola pagina.
+
+    Args:
+        form: nombre de la forma (prefijo de las carpetas de corrida).
+        shared: True para la version compartible; cada paquete se enmascara con la clave de su corrida.
+    Returns:
+        {"forma", "generado", "perfil", "paquetes": [payload, ...]}.
+    """
+    runs = form_runs(form)
+    # En la version compartible cada paquete necesita su propio alias: con PAQUETE_QA para todos se confundirian
+    # el selector, el enlace y las marcas guardadas.
+    aliases = ((form, "FORMA_ORIGEN"), *((run_names(run)[1], f"PAQUETE_{index}") for index, run in enumerate(runs, start=1)),
+               (OWNER, "ESQUEMA_DEV"))
+    packages = []
+    for run in runs:
+        payload = build_payload(run)
+        packages.append(mask_payload(run, payload, aliases) if shared else payload)
+    return {"forma": "FORMA_ORIGEN" if shared else form, "generado": date.today().isoformat(),
+            "perfil": "compartible" if shared else "interno", "paquetes": packages}
+
+
+def _print_summary(payload: dict) -> None:
+    """Conteo de procedimientos, reglas y casos por estado de un paquete."""
+    states: dict[str, int] = {}
+    for case in payload["casos"]:
+        states[case["estado"]] = states.get(case["estado"], 0) + 1
+    print(f"[guia_qa] {payload['paquete']}: {len(payload['procedimientos'])} procedimientos, {len(payload['reglas'])} reglas, "
+          f"{len(payload['casos'])} casos {states}")
+
+
 def main() -> None:
-    """Punto de entrada."""
+    """Punto de entrada: guia de una corrida (--corrida) o de todos los paquetes de una forma (--forma)."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--corrida", default=DEFAULT_RUN)
+    parser.add_argument("--forma", help="guia consolidada de todos los paquetes de la forma, en guias_qa/<FORMA>/")
     parser.add_argument("--perfil", choices=("interno", "compartible"), default="interno",
                         help="compartible: tokens en lugar de solicitudes y alias en lugar de paquete/forma/esquema (carpeta guia_qa_compartible)")
     args = parser.parse_args()
-    run = ROOT / "runs" / args.corrida
-    payload = build_payload(run)
-    if args.perfil == "compartible":
-        files = write_outputs(run, mask_payload(run, payload), "guia_qa_compartible")
+    folder = "guia_qa_compartible" if args.perfil == "compartible" else "guia_qa"
+    if args.forma:
+        if not re.fullmatch(r"[A-Z0-9_]{1,30}", args.forma):
+            raise SystemExit("[guia_qa] --forma debe ser el nombre de la forma en mayusculas (p. ej. IRGSTROSNSTROS)")
+        bundle = build_form_bundle(args.forma, args.perfil == "compartible")
+        files = write_outputs(ROOT / "guias_qa" / args.forma, bundle, folder)
+        for payload in bundle["paquetes"]:
+            _print_summary(payload)
     else:
-        files = write_outputs(run, payload)
-    states = {}
-    for case in payload["casos"]:
-        states[case["estado"]] = states.get(case["estado"], 0) + 1
-    print(f"[guia_qa] {len(payload['procedimientos'])} procedimientos, {len(payload['reglas'])} reglas, {len(payload['casos'])} casos {states}")
+        run = ROOT / "runs" / args.corrida
+        payload = build_payload(run)
+        files = write_outputs(run, mask_payload(run, payload) if args.perfil == "compartible" else payload, folder)
+        _print_summary(payload)
     for path in files:
         print(f"[guia_qa] {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
 

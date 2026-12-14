@@ -72,8 +72,25 @@ class TestClassification(unittest.TestCase):
         self.assertEqual(category, "pantalla")
 
     def test_given_every_category_used_when_classifying_then_it_has_label(self) -> None:
-        used = {category for category, _ in clasificar.SPECIFIC.values()}
+        used = {category for profile in clasificar.PROFILES.values() for category, _ in profile["especificos"].values()}
         self.assertEqual(used - set(clasificar.CATEGORIES), set())
+
+    def test_given_liquidation_run_when_choosing_profile_then_registry_motives_do_not_leak(self) -> None:
+        profile = clasificar.profile_for(Path("runs/IRGSTROSNSTROS__PKG_LQDCN_SNSTROS"))
+        case = {"id": "TC-RN-NEW-12-2", "esperado": {"codigo": 2002}, "tipo_caso": "negativo", "operaciones": ["PRC_BORRAR_LIQUIDACION_CONCEPTO"]}
+        category, reason = clasificar.classify(case, profile)
+        self.assertEqual(category, "sin_dato")
+        self.assertIn("forma de giro", reason)
+        registry_only = {"id": "TC-RN-NEW-19-1", "esperado": {"codigo": 0}, "tipo_caso": "comportamiento", "operaciones": ["PRC_GENERAR_LIQUIDACION"]}
+        self.assertEqual(clasificar.classify(registry_only, profile)[0], "exito_escritura")
+
+    def test_given_insurance_change_success_when_classifying_liquidation_then_foreign_commit(self) -> None:
+        profile = clasificar.profile_for(Path("runs/IRGSTROSNSTROS__PKG_LQDCN_SNSTROS"))
+        case = {"id": "TC-RN-096-1", "esperado": {"codigo": 0}, "tipo_caso": "comportamiento", "operaciones": ["PRC_CAMBIAR_SEGURO"]}
+        self.assertEqual(clasificar.classify(case, profile)[0], "riesgo_commit")
+
+    def test_given_unknown_run_when_choosing_profile_then_registry(self) -> None:
+        self.assertIs(clasificar.profile_for(Path("runs/OTRA")), clasificar.PROFILES["PKG_RGSTRO_SNSTROS"])
 
 
 if __name__ == "__main__":

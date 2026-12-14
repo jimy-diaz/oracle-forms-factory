@@ -4,8 +4,13 @@ Cada caso que aun no tiene datos reales recibe una categoria y un motivo en leng
 La guia QA lo muestra en la ficha del caso. No toca la base: solo lee `casos_prueba.json`
 y `escenario_pruebas.json` de la corrida.
 
+Los codigos de resultado y los ids de caso se repiten entre paquetes con otro significado (por ejemplo
+TC-RN-NEW-12-1 o el codigo 1009), asi que los motivos y los codigos de falla de base van por paquete
+(`PROFILES`). La corrida elige su perfil por el sufijo del nombre de la carpeta.
+
 Uso:
     python -X utf8 tools/clasificar_no_ejecutables.py --run runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS
+    python -X utf8 tools/clasificar_no_ejecutables.py --run runs/IRGSTROSNSTROS__PKG_LQDCN_SNSTROS
 """
 from __future__ import annotations
 
@@ -28,6 +33,7 @@ CATEGORIES = {
     "inalcanzable": ("Inalcanzable en el paquete", "La condición no se puede dar en el código del paquete; hay que decidir si se ajusta la regla o se retira."),
     "pantalla": ("Lógica de pantalla", "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."),
     "integracion_externa": ("Resuelto por otra rutina", "El valor lo calcula una rutina externa que el paquete invoca igual que la forma; compararlo con esa misma rutina no prueba nada."),
+    "riesgo_commit": ("Llega a un COMMIT ajeno", "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."),
 }
 NOTICE_CODES = {5008, 5014, 5015, 5016, 5020}
 
@@ -97,26 +103,60 @@ SPECIFIC = {
 }
 
 
-def classify(case: dict) -> tuple[str, str]:
+_NOVEDADES_COMMIT = ("Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; "
+                     "PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada.")
+SPECIFIC_LIQUIDACION = {
+    **{case_id: ("riesgo_commit", _NOVEDADES_COMMIT)
+       for case_id in ("TC-RN-095-1", "TC-RN-097-1", "TC-RN-207-1", "TC-RN-208-A-1", "TC-RN-NEW-11-1", "TC-RN-213-1")},
+    "TC-RN-NEW-02-1": ("exito_escritura", "Con P_GENERA = S cambiar seguro termina en OK sin escribir, pero el ejecutor no corre una operación que escribe esperando 0. Se comprueba en un ensayo controlado."),
+    "TC-RN-NEW-05-1": ("exito_escritura", "El aviso 1102 (riesgo no vigente) no detiene el cambio de liquidación: la operación sigue hasta borrar e insertar la liquidación. Se ve en un ensayo controlado con ROLLBACK, no en un caso de rechazo."),
+    "TC-RN-NEW-20-1": ("falla_de_base", "FECHA_RETIRO_SEG nunca da NO_DATA_FOUND (usa MAX) y devuelve nulo si el riesgo sigue vigente; el 1014 solo sale si la función falla (-20501)."),
+    "TC-RN-NEW-12-2": ("sin_dato", "El 2002 exige una póliza sin forma de giro o con una forma de giro cuyo orden no tenga fechas de pago; en DEV todas las pólizas del ramo 12 tienen forma de giro con fechas (consulta del 2026-12-14)."),
+    "TC-RN-228-A-1": ("defecto", "Solo se alcanza por el defecto D-37 (comparación del avisado mensual con el total previo); con el total cambiado el desde se sube a la mora antes de validar. Evidencia en TC-HALLAZGO-D37-1."),
+    "TC-RN-228-B-1": ("inalcanzable", "En modo cambiar PRC_FORZAR_PERIODO_CAMBIO deja el valor del período 2 en 0, así que el período 2 nunca se liquida y su fecha desde no se valida (PROPUESTA_D37)."),
+}
+LIQUIDACION_DB_FAILURE_CODES = {1009, 1010, 1013, 1017, 1019, 1020, 1022, 2001, 2003, 3002}
+
+PROFILES = {
+    "PKG_RGSTRO_SNSTROS": {"especificos": SPECIFIC, "falla_base": DB_FAILURE_CODES, "falla_base_reglas": DB_FAILURE_RULES,
+                           "rutina_vacia": EMPTY_ROUTINE_CODES, "avisos": NOTICE_CODES},
+    "PKG_LQDCN_SNSTROS": {"especificos": SPECIFIC_LIQUIDACION, "falla_base": LIQUIDACION_DB_FAILURE_CODES, "falla_base_reglas": (),
+                          "rutina_vacia": set(), "avisos": set(), "commit_ajeno": {"PRC_CAMBIAR_SEGURO"}},
+}
+
+
+def profile_for(run: Path) -> dict:
+    """Perfil de clasificacion de la corrida segun el paquete del nombre de la carpeta (por defecto, registro)."""
+    for package, profile in PROFILES.items():
+        if run.name.upper().endswith(package):
+            return profile
+    return PROFILES["PKG_RGSTRO_SNSTROS"]
+
+
+def classify(case: dict, profile: dict | None = None) -> tuple[str, str]:
     """Categoria y motivo de un caso en plantilla.
 
     Args:
         case: caso derivado de `casos_prueba.json`.
+        profile: perfil del paquete (`PROFILES`); sin perfil se usa el de registro.
     Returns:
         Tupla (categoria, motivo); el motivo es el especifico si existe, si no el de la categoria.
     """
+    profile = profile or PROFILES["PKG_RGSTRO_SNSTROS"]
     case_id = case["id"]
-    if case_id in SPECIFIC:
-        return SPECIFIC[case_id]
+    if case_id in profile["especificos"]:
+        return profile["especificos"][case_id]
     code = case["esperado"].get("codigo")
     if case["tipo_caso"] == "negativo":
-        if code in EMPTY_ROUTINE_CODES:
+        if code in profile["rutina_vacia"]:
             return "rutina_vacia", CATEGORIES["rutina_vacia"][1]
-        if code in NOTICE_CODES:
+        if code in profile["avisos"]:
             return "aviso_solo_en_exito", CATEGORIES["aviso_solo_en_exito"][1]
-        if code in DB_FAILURE_CODES or case_id.startswith(DB_FAILURE_RULES):
+        if code in profile["falla_base"] or case_id.startswith(profile["falla_base_reglas"]):
             return "falla_de_base", CATEGORIES["falla_de_base"][1]
         return "sin_dato", CATEGORIES["sin_dato"][1]
+    if case["operaciones"] and set(case["operaciones"]) <= profile.get("commit_ajeno", set()):
+        return "riesgo_commit", CATEGORIES["riesgo_commit"][1]
     if "PRC_CONSULTAR_SOLICITUD" in case["operaciones"] and "PRC_REGISTRAR_SINIESTRO" not in case["operaciones"]:
         return "calculo", CATEGORIES["calculo"][1]
     if case["tipo_caso"] == "comportamiento" and "PRC_CONSULTAR_SOLICITUD" in case["operaciones"]:
@@ -131,9 +171,13 @@ def build(run: Path) -> dict:
     evidence_file = run / "evidencias_exito.json"
     if evidence_file.exists():
         scenario |= set(json.loads(evidence_file.read_text(encoding="utf-8"))["casos"])
+    executed_file = run / "pruebas_ejecutadas.json"
+    if executed_file.exists():  # caminos felices de solo lectura: se ejecutan sin estar en la lista de casos
+        scenario |= {row["caso"] for row in json.loads(executed_file.read_text(encoding="utf-8"))}
+    profile = profile_for(run)
     cases = {}
     for case in (c for c in derived if c["id"] not in scenario):
-        category, reason = classify(case)
+        category, reason = classify(case, profile)
         cases[case["id"]] = {"categoria": category, "etiqueta": CATEGORIES[category][0], "motivo": reason}
     return {"categorias": {k: v[0] for k, v in CATEGORIES.items()}, "casos": cases}
 

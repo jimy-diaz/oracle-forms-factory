@@ -1,0 +1,18 @@
+[
+ {
+  "caso": "TC-OP-PRC_VALIDAR_EDICION_CONCEPTO",
+  "regla": null,
+  "operacion": "PRC_VALIDAR_EDICION_CONCEPTO",
+  "tipo": "camino_feliz",
+  "esperado": 0,
+  "constante": "C_OK",
+  "datos": "",
+  "obtenido": 0,
+  "regla_obtenida": null,
+  "advertencias": [],
+  "mensaje": null,
+  "traza": null,
+  "comprobaciones": [],
+  "resultado": "OK"
+ }
+]
