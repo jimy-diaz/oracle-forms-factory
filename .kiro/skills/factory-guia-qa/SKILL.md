@@ -5,7 +5,11 @@ always: false
 triggers: guía QA, guia_qa, GUIA_QA, Apps Script, bloques PL/SQL de ejemplo, tablero QA, compartir con QA, generar_guia_qa
 ---
 
-# Guía QA de una corrida
+# Guía QA de una forma
+
+**Varios paquetes (2026-12-11).** La guía reúne los paquetes de la forma (hoy `PKG_RGSTRO_SNSTROS` y `PKG_LQDCN_SNSTROS`) con un selector en el encabezado. Se declaran en `tools/guia_qa_paquetes.py` (corrida, alias, operaciones con nivel, campos obligatorios, salidas y avisos, y textos de lectura). Se escribe en la carpeta de la corrida de registro. `GUIA_QA.json` tiene `comun` y `paquetes[]`. `check_config` falla si las operaciones públicas o los campos de la configuración no coinciden con `design.json`. Para sumar un paquete, agrega su entrada y regenera; los tipos de salida que falten en `design.json` se leen de la especificación `.pks`.
+- Un caso ejecutado de una operación de solo lectura sin lista `casos` en el escenario (liquidación) toma los datos del escenario base y de `operaciones_solo_lectura`; si no, queda en plantilla.
+- El paquete de liquidación no tiene trazas `[TRZ]`: la guía rápida explica `RESULTADO`, `ANTES/DESPUES` y `FILA`.
 
 La guía **solo muestra fragmentos PL/SQL de referencia**: no se conecta a Oracle ni ejecuta nada. La persona de QA copia el bloque y lo corre en su cliente SQL. Si alguien pide ejecutar desde la guía, no se hace.
 
@@ -47,6 +51,8 @@ La plantilla está en `tools/guia_qa/plantilla.html` y `tools/guia_qa/Code.gs`. 
 Alternativas para no copiar a mano: `clasp push` (necesita instalar el paquete desde JFrog y el `scriptId`; no publica la versión) o leer `GUIA_QA.json` desde Drive en `Code.gs` (cambia solo el archivo de datos).
 
 ## Lecciones de interfaz (revisadas con capturas de Chrome headless)
+
+- **Local y Apps Script se ven distintos aunque los datos sean iguales (2026-12-11):** casi siempre es el zoom del navegador (la lupa en la barra de direcciones; Ctrl+0 vuelve al 100 %) o el ancho útil. Revisa siempre la portada a 1020 px (Apps Script al 100 %) y a 1400 px. Un hijo de un contenedor flexible que comparte fila con tarjetas se estira a su altura: las etiquetas `.home__meta` se veían como óvalos hasta forzarlas a su propia fila (`flex-basis: 100%`).
 
 Captura sin abrir ventanas: `chrome.exe --headless=new --disable-gpu --user-data-dir=<tmp> --window-size=1400,1500 --screenshot=<png> file:///.../GUIA_QA.html#<vista>/<id>`. Lanza una instancia por vista, con `--user-data-dir` distinto, y espera: tarda unos 15 s por captura. Las vistas se abren por hash (`#operaciones/PRC_REGISTRAR_SINIESTRO`, `#reglas/RN-025`, `#procedimientos/PRC_ORQ_REGISTRAR`, `#codigos`, `#ensayos`, `#guia`).
 

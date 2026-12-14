@@ -10,6 +10,14 @@ y este proyecto adhiere a [Versionamiento Semántico](https://semver.org/lang/es
 
 ## [No publicado]
 
+### Cambiado
+- La guía QA (`tools/generar_guia_qa.py` y `tools/guia_qa/plantilla.html`) muestra ahora todos los paquetes de la forma `IRGSTROSNSTROS` con un selector de paquete en el encabezado: `PKG_RGSTRO_SNSTROS` (registro) y `PKG_LQDCN_SNSTROS` (liquidación, 6 operaciones, 67 reglas y 74 casos, 1 con datos reales y 73 en plantilla). `GUIA_QA.json` pasa de un solo paquete a `{comun, paquetes[]}`; la guía se sigue escribiendo en la carpeta de la corrida de registro. Inicio trae un resumen de la forma con ambos paquetes y la vista abre un paquete por hash (`#casos?p=1`). El contenido del paquete de registro no cambió (se comparó contra la guía anterior sin diferencias).
+- Lo que no sale de los artefactos de cada corrida (nivel de riesgo y campos obligatorios por operación, avisos, textos de lectura) vive en `tools/guia_qa_paquetes.py`; el generador falla si esa configuración no coincide con el `design.json` del paquete.
+- La versión compartible usa alias `PAQUETE_QA_1` y `PAQUETE_QA_2`, y enmascara también los pares solicitud/siniestro que aparecen en la cabecera de `PRUEBAS_SQL_TRAZA.sql`.
+
+### Corregido
+- Se corrigió la cabecera de la guía QA (`tools/guia_qa/plantilla.html`): en anchos menores a 66rem (Apps Script al 100 %) las etiquetas "Datos generados" y "Versión estática" se estiraban a la altura de las tarjetas de totales y se veían como óvalos. Ahora van siempre en su propia fila (`.home__meta` con `flex-basis: 100%` y `align-items: center`).
+
 ### Agregado
 - Se dejaron las semillas de datos de prueba para DEV (`EXITO_CONTROLADO/BORRADOR_semillas_datos_prueba_2026-12-11.sql`): una deuda 01 sin aviso (RN-013) y un límite de cobertura de 12 meses (RN-160 y RN-162), con comprobación previa, INSERT acotado, comprobación posterior y reversa. Se verificaron por ensayo RN-092-A, RN-171, RN-161, RN-NEW-94 y RN-NEW-20; la guía QA queda en 129 casos con datos reales y 107 reglas con prueba.
 

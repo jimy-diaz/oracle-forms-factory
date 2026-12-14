@@ -1,10 +1,14 @@
-"""Genera la guia QA de una corrida: un HTML autonomo y los archivos para publicarla en Google Apps Script.
+"""Genera la guia QA de una forma: un HTML autonomo y los archivos para publicarla en Google Apps Script.
 
-La guia solo muestra fragmentos PL/SQL de referencia; nunca ejecuta nada ni se conecta a la base.
-Todo sale de los artefactos de la corrida (design, rules, casos, escenario y pruebas ejecutadas), sin LLM.
+La guia muestra todos los paquetes de la forma (hoy PKG_RGSTRO_SNSTROS y PKG_LQDCN_SNSTROS) con un selector de paquete.
+Solo muestra fragmentos PL/SQL de referencia; nunca ejecuta nada ni se conecta a la base.
+Todo sale de los artefactos de cada corrida (design, rules, casos, escenario y pruebas ejecutadas), sin LLM.
+Lo que no sale de los artefactos (nivel de cada operacion, campos obligatorios, avisos) esta en tools/guia_qa_paquetes.py.
 
 Uso:
     python -X utf8 tools/generar_guia_qa.py [--corrida IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS]
+
+La guia se escribe en la carpeta de la corrida indicada (por defecto la principal, la de registro).
 """
 import argparse
 import base64
@@ -21,8 +25,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-DEFAULT_RUN = "IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS"
+from guia_qa_paquetes import CORRIDA_PRINCIPAL, EXPLICACION_FORMA, FORMA, PAQUETES  # noqa: E402
+
+DEFAULT_RUN = CORRIDA_PRINCIPAL
 STYLE_DIR = ROOT / ".kiro" / "skills" / "estilo-bolivar-html" / "assets"
 STYLE_FILES = ("fuentes.css", "tokens.css", "componentes.css", "tablero.css")
 TEMPLATE = ROOT / "tools" / "guia_qa" / "plantilla.html"
@@ -32,22 +39,10 @@ DEPLOY_DOC = ROOT / "tools" / "guia_qa" / "DESPLIEGUE.md"
 OWNER = "ADMSISA"
 QA_USER = "QA_EXITO_CTRL"
 SENSITIVE_FIELDS = {"P_NMRO_SLCTUD": "SOL", "P_NMRO_SNSTRO": "SNS"}
-ALIASES = (("IRGSTROSNSTROS", "FORMA_ORIGEN"), ("PKG_RGSTRO_SNSTROS", "PAQUETE_QA"), (OWNER, "ESQUEMA_DEV"))
+ALIASES = (("IRGSTROSNSTROS", "FORMA_ORIGEN"), *((c["paquete"], c["alias"]) for c in PAQUETES), (OWNER, "ESQUEMA_DEV"))
 ROWLIMIT = 50
-PRIVATE_CORE = ("PRC_CONSULTAR_SOLICITUD", "PRC_REGISTRAR_SINIESTRO", "PRC_ANULAR_SINIESTRO", "PRC_BORRAR_CONCEPTO")
 CASE_ID_RULE = re.compile(r"^TC-(RN-.+?)-\d+(?:-C\d+)?$")
-OPERATION_LEVEL = {
-    "PRC_CONSULTAR_SOLICITUD": "lectura",
-    "PRC_REGISTRAR_SINIESTRO": "ensayo",
-    "PRC_ANULAR_SINIESTRO": "ensayo",
-    "PRC_BORRAR_CONCEPTO": "ensayo",
-}
-TEMPLATE_FIELDS = {
-    "PRC_CONSULTAR_SOLICITUD": ("P_NMRO_SLCTUD", "P_CDGO_SUCURSAL", "P_CDGO_COMPANIA", "P_FCHA_AVISO"),
-    "PRC_REGISTRAR_SINIESTRO": ("P_NMRO_SLCTUD", "P_CDGO_SUCURSAL", "P_CDGO_COMPANIA", "P_FCHA_AVISO", "P_FCHA_MRA"),
-    "PRC_ANULAR_SINIESTRO": ("P_NMRO_SLCTUD", "P_FCHA_MRA", "P_NMRO_SNSTRO", "P_RAM_CDGO"),
-    "PRC_BORRAR_CONCEPTO": ("P_NMRO_SLCTUD", "P_FCHA_MRA", "P_NMRO_SNSTRO", "P_RAM_CDGO", "P_CDGO_AMPRO", "P_CNCPTO_VLOR"),
-}
+PARAM = re.compile(r"^(\w+)\s+(IN OUT|IN|OUT)\s+(\w+)")
 
 
 def load_json(path: Path) -> object:
@@ -94,36 +89,56 @@ def concept_lines(concepts: list[dict]) -> list[str]:
     return lines
 
 
-def call_lines(operation: str) -> tuple[list[str], list[str]]:
-    """Declaraciones y llamada de la operacion publica, siempre con P_CONFIRMAR => FALSE."""
-    pkg = f"{OWNER}.PKG_RGSTRO_SNSTROS"
-    if operation == "PRC_CONSULTAR_SOLICITUD":
-        return ([f"  V_CON {pkg}.T_CONSULTA_SOLICITUD;"],
-                [f"  {pkg}.{operation}(V_ENT, V_CON, V_RES);"])
-    if operation == "PRC_REGISTRAR_SINIESTRO":
-        return ([f"  V_SAL {pkg}.T_SALIDA_REGISTRO;"],
-                [f"  {pkg}.{operation}(V_ENT, FALSE, V_SAL, V_RES);"])
-    return ([], [f"  {pkg}.{operation}(V_ENT, FALSE, V_RES);"])
+def parse_params(parameters: list[str]) -> list[tuple[str, str, str]]:
+    """Separa los parametros de una firma del diseño ('P_X IN TIPO [DEFAULT ...]') en (nombre, modo, tipo)."""
+    parsed = []
+    for text in parameters:
+        match = PARAM.match(text.strip())
+        if not match:
+            raise ValueError(f"Parametro con formato no reconocido: {text!r}")
+        parsed.append(match.groups())
+    return parsed
 
 
-def result_lines(operation: str) -> list[str]:
-    """Impresion del resultado; la consulta agrega los datos principales y las advertencias."""
+def call_lines(cfg: dict, operation: str, parameters: list[str]) -> tuple[list[str], list[str]]:
+    """Declaraciones y llamada de la operacion publica, siempre con P_CONFIRMAR => FALSE.
+
+    Los argumentos siguen el orden de la firma del diseño: P_ENTRADA es V_ENT, P_RESULTADO es V_RES y cualquier otra
+    salida es una variable V_<tres letras> del tipo declarado (V_CON, V_SAL).
+    """
+    pkg = f"{OWNER}.{cfg['paquete']}"
+    declarations, arguments = [], []
+    for name, mode, type_name in parse_params(parameters):
+        if name == "P_ENTRADA":
+            arguments.append("V_ENT")
+        elif name == "P_CONFIRMAR":
+            arguments.append("FALSE")
+        elif name == "P_RESULTADO":
+            arguments.append("V_RES")
+        else:
+            variable = "V_" + name[2:5]
+            declarations.append(f"  {variable} {pkg}.{type_name};")
+            arguments.append(variable)
+    return declarations, [f"  {pkg}.{operation}({', '.join(arguments)});"]
+
+
+def result_lines(cfg: dict, operation: str) -> list[str]:
+    """Impresion del resultado; algunas operaciones agregan datos de su salida (ver imprime_* en la configuracion)."""
     lines = ["  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA",
              "                       || ' mensaje=' || V_RES.MENSAJE);"]
-    if operation == "PRC_REGISTRAR_SINIESTRO":
-        lines.insert(1, "                       || ' siniestro=' || V_SAL.NMRO_SNSTRO")
-    if operation == "PRC_CONSULTAR_SOLICITUD":
-        lines += ["  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA",
-                  "                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);"]
-    return lines
+    if operation in cfg["imprime_resultado"]:
+        lines.insert(1, cfg["imprime_resultado"][operation])
+    return lines + list(cfg["imprime_extra"].get(operation, ()))
 
 
-def build_case_sql(operation: str, entry: dict, concepts: list[dict], expected: dict, types: dict[str, str],
-                   order: list[str], is_template: bool) -> str:
+def build_case_sql(cfg: dict, operation: str, parameters: list[str], entry: dict, concepts: list[dict], expected: dict,
+                   types: dict[str, str], order: list[str], is_template: bool) -> str:
     """Bloque PL/SQL de un caso. Con is_template deja los valores por definir marcados con COMPLETAR.
 
     Args:
+        cfg: configuracion del paquete (guia_qa_paquetes).
         operation: operacion publica que ejecuta.
+        parameters: firma de la operacion segun design.json.
         entry: campos de T_ENTRADA ya combinados (None = omitido a proposito).
         concepts: conceptos digitados, si el caso los usa.
         expected: codigo y constante esperados.
@@ -133,9 +148,9 @@ def build_case_sql(operation: str, entry: dict, concepts: list[dict], expected: 
     Returns:
         Texto del bloque, terminado en ROLLBACK.
     """
-    decl, call = call_lines(operation)
+    decl, call = call_lines(cfg, operation, parameters)
     body = [f"  V_ENT.P_USUARIO := '{QA_USER}';"]
-    fields = TEMPLATE_FIELDS[operation] if is_template else tuple(k for k in order if k in entry)
+    fields = cfg["operaciones"][operation]["plantilla"] if is_template else tuple(k for k in order if k in entry)
     for name in fields:
         if name == "P_USUARIO":
             continue
@@ -147,8 +162,8 @@ def build_case_sql(operation: str, entry: dict, concepts: list[dict], expected: 
             body.append(f"  -- {name} omitido a proposito en este caso")
     body += concept_lines(concepts)
     expected_text = f"codigo={expected.get('codigo')} ({expected.get('constante')})"
-    lines = ["SET SERVEROUTPUT ON SIZE UNLIMITED", "DECLARE", f"  V_ENT {OWNER}.PKG_RGSTRO_SNSTROS.T_ENTRADA;",
-             f"  V_RES {OWNER}.PKG_RGSTRO_SNSTROS.T_RESULTADO;", *decl, "BEGIN", *body, *call, *result_lines(operation),
+    lines = ["SET SERVEROUTPUT ON SIZE UNLIMITED", "DECLARE", f"  V_ENT {OWNER}.{cfg['paquete']}.T_ENTRADA;",
+             f"  V_RES {OWNER}.{cfg['paquete']}.T_RESULTADO;", *decl, "BEGIN", *body, *call, *result_lines(cfg, operation),
              f"  -- ESPERADO: {expected_text}", "  ROLLBACK;", "END;", "/"]
     return "\n".join(lines)
 
@@ -161,6 +176,8 @@ def split_sql_blocks(path: Path) -> tuple[str, list[dict]]:
     Returns:
         (comentario inicial sin lineas de herramientas internas, lista de bloques con titulo, operacion, notas y sql).
     """
+    if not path.exists():
+        return "", []
     parts = re.split(r"^-- =+\s*$", path.read_text(encoding="utf-8"), flags=re.M)
     prelude = re.sub(r"/\*|\*/", "", parts[0])
     prelude = "\n".join(line for line in prelude.splitlines() if "tools/" not in line and "python -X" not in line).strip()
@@ -216,18 +233,34 @@ def case_rule(case_id: str, derived: dict) -> str | None:
     return match.group(1) if match else None
 
 
-def build_cases(run: Path, design: dict, titles: dict, rules_by_id: dict) -> list[dict]:
-    """Une los casos derivados (312) con los ejecutados (50) y genera el bloque de cada uno."""
+def read_only_scenario(scenario: dict, operation: str | None, run_result: dict | None) -> dict | None:
+    """Caso de una operacion de solo lectura que se corrio con el escenario base del archivo (sin lista `casos`).
+
+    El escenario base (`entrada`) es el dato real con que se ejecuto esa operacion, y solo se usa si la operacion figura en
+    `operaciones_solo_lectura` y existe su resultado en pruebas_ejecutadas.json. Si no, el caso sigue siendo plantilla.
+    """
+    if not run_result or operation not in scenario.get("operaciones_solo_lectura", []):
+        return None
+    info = scenario.get("datos") or {}
+    parts = [f"{label} {info[key]}" for label, key in (("ramo", "ramo"), ("amparo", "amparo"), ("mora", "mora")) if info.get(key)]
+    if info.get("concepto"):
+        parts.append("concepto " + str(info["concepto"]))
+    return {"entrada": {}, "datos": "Solicitud real de DEV: " + ", ".join(parts) if parts else ""}
+
+
+def build_cases(cfg: dict, run: Path, design: dict, titles: dict, rules_by_id: dict) -> list[dict]:
+    """Une los casos derivados con los ejecutados y genera el bloque de cada uno."""
     derived = {c["id"]: c for c in load_json(run / "casos_prueba.json")["casos"]}
     scenario = load_json(run / "escenario_pruebas.json")
     executed = {c["caso"]: c for c in load_json(run / "pruebas_ejecutadas.json")}
-    scenario_cases = {c["id"]: c for c in scenario["casos"]}
+    scenario_cases = {c["id"]: c for c in scenario.get("casos", [])}
+    signatures = {p["nombre"]: p["parametros"] for p in design["procedimientos"]}
     types = {e["nombre"]: e["tipo"] for e in design["entrada"]}
     order = [e["nombre"] for e in design["entrada"]]
     cases = []
     for case_id in list(derived) + [i for i in scenario_cases if i not in derived]:
-        cases.append(_build_case(case_id, derived.get(case_id), scenario_cases.get(case_id), executed.get(case_id),
-                                 scenario["entrada"], types, order, titles, rules_by_id, derived))
+        cases.append(_build_case(cfg, case_id, derived.get(case_id), scenario_cases.get(case_id), executed.get(case_id),
+                                 scenario, signatures, types, order, titles, derived))
     evidence_file = run / "evidencias_exito.json"
     evidence = load_json(evidence_file)["casos"] if evidence_file.exists() else {}
     for case in cases:
@@ -244,20 +277,24 @@ def build_cases(run: Path, design: dict, titles: dict, rules_by_id: dict) -> lis
     return cases
 
 
-def _build_case(case_id: str, derived_case: dict | None, scen: dict | None, run_result: dict | None, base_entry: dict,
-                types: dict, order: list, titles: dict, rules_by_id: dict, derived: dict) -> dict:
+def _build_case(cfg: dict, case_id: str, derived_case: dict | None, scen: dict | None, run_result: dict | None, scenario: dict,
+                signatures: dict, types: dict, order: list, titles: dict, derived: dict) -> dict:
     """Ficha de un caso para la guia."""
+    base_entry = scenario["entrada"]
     rule = case_rule(case_id, derived) or (scen or {}).get("regla")
     catalog = (derived_case or {}).get("regla_catalogo")
     ops = (derived_case or {}).get("operaciones") or ([run_result["operacion"]] if run_result else [])
-    operation = "PRC_CONSULTAR_SOLICITUD" if "PRC_CONSULTAR_SOLICITUD" in ops else (ops[0] if ops else None)
+    preferred = cfg["op_preferida"]
+    operation = preferred if preferred and preferred in ops else (ops[0] if ops else None)
+    scen = scen or read_only_scenario(scenario, operation, run_result)
     expected = (derived_case or {}).get("esperado") or (scen or {}).get("esperado") or {}
     if run_result and not expected.get("codigo") and expected.get("codigo") != 0:
         expected = {"codigo": run_result["esperado"], "constante": run_result.get("constante")}
     if run_result:
         expected = {"codigo": run_result["esperado"], "constante": run_result.get("constante")}
     entry = {**base_entry, **(scen or {}).get("entrada", {})} if scen else {}
-    sql = build_case_sql(operation, entry, (scen or {}).get("conceptos", []), expected, types, order, scen is None) if operation else ""
+    sql = (build_case_sql(cfg, operation, signatures[operation], entry, (scen or {}).get("conceptos", []), expected, types, order,
+                          scen is None) if operation else "")
     title = titles.get(rule) or titles.get(catalog) or (derived_case or {}).get("descripcion") or (scen or {}).get("nota") or case_id
     return {
         "id": case_id, "regla": rule, "titulo": short_text(title, 140), "tipo": (derived_case or {}).get("tipo_caso") or (scen or {}).get("tipo"),
@@ -304,7 +341,23 @@ def build_rules(rules: list[dict], titles: dict, cases: list[dict], procs: dict)
     return out
 
 
-def build_procs(design: dict, cases: list[dict]) -> list[dict]:
+def check_config(cfg: dict, design: dict) -> None:
+    """Falla si la configuracion del paquete no coincide con su diseño (operaciones, campos y tipos de salida).
+
+    Evita publicar una guia con campos obligatorios o salidas que el paquete no tiene.
+    """
+    public = [p["nombre"] for p in design["procedimientos"] if p["visibilidad"] == "publico"]
+    if sorted(public) != sorted(cfg["operaciones"]):
+        raise ValueError(f"{cfg['paquete']}: operaciones publicas del diseno {sorted(public)} distintas de la configuracion "
+                         f"{sorted(cfg['operaciones'])}")
+    fields = {e["nombre"] for e in design["entrada"]}
+    for name, op in cfg["operaciones"].items():
+        unknown = (set(op["requiere"]) | set(op["plantilla"])) - fields
+        if unknown:
+            raise ValueError(f"{cfg['paquete']}.{name}: campos que no existen en T_ENTRADA: {sorted(unknown)}")
+
+
+def build_procs(cfg: dict, design: dict, cases: list[dict]) -> list[dict]:
     """Procedimientos del diseno con quien los llama, las operaciones que los alcanzan y sus casos."""
     procs = {p["nombre"]: p for p in design["procedimientos"]}
     callers: dict[str, list[str]] = {}
@@ -312,7 +365,7 @@ def build_procs(design: dict, cases: list[dict]) -> list[dict]:
         for callee in proc["llama_a"]:
             callers.setdefault(callee, []).append(proc["nombre"])
     ops_of: dict[str, list[str]] = {}
-    for op in PRIVATE_CORE:
+    for op in cfg["operaciones"]:
         for name in reachable(procs, op, set()):
             ops_of.setdefault(name, []).append(op)
     cases_by_rule: dict[str, list[str]] = {}
@@ -327,17 +380,19 @@ def build_procs(design: dict, cases: list[dict]) -> list[dict]:
     return out
 
 
-def build_operations(design: dict, procs: list[dict], rules: list[dict], cases: list[dict]) -> list[dict]:
-    """Las cuatro operaciones publicas con su alcance."""
+def build_operations(cfg: dict, procs: list[dict], cases: list[dict]) -> list[dict]:
+    """Las operaciones publicas del paquete con su alcance, nivel de riesgo, campos obligatorios, salidas y avisos."""
     by_name = {p["nombre"]: p for p in procs}
     rn_by_proc = {p["nombre"]: p["reglas"] for p in procs}
     out = []
-    for op in PRIVATE_CORE:
+    for op, meta in cfg["operaciones"].items():
         reach = reachable({p["nombre"]: p for p in procs}, op, set())
         rule_set = sorted({rn for name in reach for rn in rn_by_proc[name]})
         mine = [c["id"] for c in cases if op in c["operaciones"]]
         out.append({"nombre": op, "descripcion": by_name[op]["descripcion"], "parametros": by_name[op]["parametros"],
-                    "nivel": OPERATION_LEVEL[op], "procedimientos": len(reach), "reglas": rule_set, "casos": mine})
+                    "nivel": meta["nivel"], "corto": meta["corto"], "requiere": list(meta["requiere"]), "salidas": list(meta["salidas"]),
+                    "avisos": [{"tipo": kind, "texto": text} for kind, text in meta["avisos"]],
+                    "procedimientos": len(reach), "reglas": rule_set, "casos": mine})
     return out
 
 
@@ -349,13 +404,14 @@ def build_codes(design: dict, cases: list[dict]) -> list[dict]:
     return [{**c, "casos": by_code.get(c["codigo"], [])} for c in design["codigos"]]
 
 
-def build_payload(run: Path) -> dict:
-    """Todos los datos de la guia."""
+def build_payload(cfg: dict, run: Path) -> dict:
+    """Datos de un paquete de la guia (la parte comun de la forma va en build_bundle)."""
     design = load_json(run / "design.json")
+    check_config(cfg, design)
     rules_raw = load_json(run / "rules.json")
     titles = load_json(run / "reglas_titulos.json")
-    cases = build_cases(run, design, titles, {r["id"]: r for r in rules_raw})
-    procs = build_procs(design, cases)
+    cases = build_cases(cfg, run, design, titles, {r["id"]: r for r in rules_raw})
+    procs = build_procs(cfg, design, cases)
     rules = build_rules(rules_raw, titles, cases, {p["nombre"]: p for p in procs})
     prelude, trace_blocks = split_sql_blocks(run / "PRUEBAS_SQL_TRAZA.sql")
     commit_prelude, commit_blocks = split_sql_blocks(run / "PRUEBAS_SQL_COMMIT.sql")
@@ -367,28 +423,41 @@ def build_payload(run: Path) -> dict:
         classification = load_json(classification_file)
         discarded = sum(not item.get("aplica_a_paquete", True) for item in classification)
     payload = {
-        "generado": date.today().isoformat(), "corrida": run.name, "forma": "IRGSTROSNSTROS", "paquete": "PKG_RGSTRO_SNSTROS",
-        "perfil": "interno", "logo": load_logo(), "propietario": OWNER, "limite_filas": ROWLIMIT,
-        "entrada": design["entrada"], "operaciones": build_operations(design, procs, rules, cases), "procedimientos": procs,
+        "corrida_origen": run.name, "paquete": cfg["paquete"], "etiqueta": cfg["etiqueta"], "titulo": cfg["titulo"],
+        "funcionalidades": cfg["funcionalidades"], "rol": cfg["rol"],
+        "entrada": design["entrada"], "operaciones": build_operations(cfg, procs, cases), "procedimientos": procs,
         "reglas": rules, "casos": cases, "codigos": build_codes(design, cases),
         "migracion": {"reglas_descartadas": discarded},
-        "salidas": build_output_types(design), "preguntas": build_questions(run),
+        "salidas": build_output_types(cfg, run, design), "preguntas": build_questions(run),
         "diccionario": [{"tabla": t, "columnas": cols, "clave": key_column(cols)} for t, cols in sorted(tables.items())],
         "referencia": {"traza": {"intro": prelude, "bloques": trace_blocks}, "commit": {"intro": commit_prelude, "bloques": commit_blocks}},
+        "lectura": [{"linea": line, "significado": meaning} for line, meaning in cfg["lectura"]],
+        "datos_notas": list(cfg["datos_notas"]), "cuidados": list(cfg["cuidados"]),
     }
     payload["tecnico"] = build_technical(run, payload)
     return payload
 
 
-def mask_payload(run: Path, payload: dict) -> dict:
+def build_bundle() -> dict:
+    """Guia de la forma: datos comunes y un bloque de datos por paquete, en el orden de la configuracion."""
+    packages = [build_payload(cfg, ROOT / "runs" / cfg["corrida"]) for cfg in PAQUETES]
+    common = {"generado": date.today().isoformat(), "forma": FORMA, "corrida": CORRIDA_PRINCIPAL, "perfil": "interno",
+              "logo": load_logo(), "propietario": OWNER, "limite_filas": ROWLIMIT, "explicacion": EXPLICACION_FORMA}
+    return {"comun": common, "paquetes": packages}
+
+
+def mask_payload(run: Path, bundle: dict) -> dict:
     """Version compartible: tokens en vez de numeros de solicitud y alias en vez de nombres internos.
 
-    El mapa token -> valor real se guarda en guia_qa/privado/ (fuera de git) para quien deba revertirlo.
+    El mapa token -> valor real se guarda en guia_qa/privado/ de la corrida principal (fuera de git) para quien deba revertirlo.
     """
     private = run / "guia_qa" / "privado"
-    masker = Masker(load_key(private), sensitive_values(run))
-    masked = masker.apply(payload)
-    masked["perfil"] = "compartible"
+    values: dict[str, str] = {}
+    for cfg in PAQUETES:
+        values.update(sensitive_values(ROOT / "runs" / cfg["corrida"]))
+    masker = Masker(load_key(private), values)
+    masked = masker.apply(bundle)
+    masked["comun"]["perfil"] = "compartible"
     (private / "mapa_tokens.json").write_text(json.dumps(masker.map, indent=1), encoding="utf-8")
     return masked
 
@@ -436,10 +505,39 @@ def build_questions(run: Path) -> list[dict]:
     return [{k: q.get(k, "") for k in keys} for q in load_json(path)["preguntas"]]
 
 
-def build_output_types(design: dict) -> dict[str, dict]:
-    """Records de salida que interesan al probador, por nombre."""
-    wanted = ("T_RESULTADO", "T_SALIDA_REGISTRO", "T_CONSULTA_SOLICITUD")
-    return {t["nombre"]: {"descripcion": t.get("descripcion", ""), "campos": t.get("campos", [])} for t in design["tipos"] if t["nombre"] in wanted}
+def parse_spec_record(spec: str, name: str) -> dict | None:
+    """Record `name` de una especificacion de paquete (.pks): su comentario y sus campos (nombre y tipo).
+
+    Se usa cuando design.json no trae la seccion `tipos` (el paquete de liquidacion no la tiene).
+    """
+    match = re.search(rf"(?:/\*\s*(?P<doc>(?:(?!\*/).)*?)\s*\*/\s*)?TYPE\s+{name}\s+IS\s+RECORD\s*\((?P<body>.*?)\n\s*\);", spec, re.S | re.I)
+    if not match:
+        return None
+    fields = []
+    for line in match.group("body").splitlines():
+        code = line.split("--", 1)[0].strip().rstrip(",")
+        parts = re.match(r"(\w+)\s+(.+?)(?:\s*:=.*)?$", code)
+        if parts:
+            fields.append({"nombre": parts.group(1), "tipo": parts.group(2).strip()})
+    return {"descripcion": " ".join((match.group("doc") or "").split()), "campos": fields}
+
+
+def build_output_types(cfg: dict, run: Path, design: dict) -> dict[str, dict]:
+    """Records de salida que interesan al probador, por nombre (del diseño y, si faltan, de la especificacion compilada)."""
+    wanted = cfg["tipos_salida"]
+    found = {t["nombre"]: {"descripcion": t.get("descripcion", ""), "campos": t.get("campos", [])}
+             for t in design.get("tipos", []) if t["nombre"] in wanted}
+    spec_file = run / "output" / f"{cfg['paquete']}.pks"
+    if spec_file.exists():
+        spec = spec_file.read_text(encoding="utf-8")
+        for name in wanted:
+            record = None if name in found else parse_spec_record(spec, name)
+            if record:
+                found[name] = record
+    missing = [name for name in wanted if name not in found]
+    if missing:
+        raise ValueError(f"{cfg['paquete']}: no se encontro la definicion de {missing} en design.json ni en la especificacion")
+    return found
 
 
 def build_technical(run: Path, payload: dict) -> dict:
@@ -511,7 +609,7 @@ class Masker:
             return node
         if isinstance(node, int) and str(node) in self.values:
             return self.token(str(node), self.values[str(node)])
-        if isinstance(node, list):
+        if isinstance(node, (list, tuple)):
             return [self.apply(x) for x in node]
         if isinstance(node, dict):
             return {k: self.apply(v) for k, v in node.items()}
@@ -519,13 +617,17 @@ class Masker:
 
 
 def sensitive_values(run: Path) -> dict[str, str]:
-    """Numeros de solicitud y siniestro usados por el escenario, con el prefijo de su token."""
+    """Numeros de solicitud y siniestro del escenario y de la cabecera de las pruebas, con el prefijo de su token."""
     scenario = load_json(run / "escenario_pruebas.json")
     found: dict[str, str] = {}
-    for entry in [scenario["entrada"], *(c.get("entrada", {}) for c in scenario["casos"])]:
+    for entry in [scenario["entrada"], *(c.get("entrada", {}) for c in scenario.get("casos", []))]:
         for field, prefix in SENSITIVE_FIELDS.items():
             if entry.get(field) and len(str(entry[field])) >= 5:  # evita enmascarar valores triviales como 1
                 found[str(entry[field])] = prefix
+    trace_file = run / "PRUEBAS_SQL_TRAZA.sql"
+    if trace_file.exists():  # la cabecera lista pares "solicitud / siniestro" reales, uno por linea
+        for request, claim in re.findall(r"^\s*(\d{6,})\s*/\s*(\d{6,})\b", trace_file.read_text(encoding="utf-8"), re.M):
+            found[request], found[claim] = "SOL", "SNS"
     return found
 
 
@@ -568,20 +670,24 @@ def write_outputs(run: Path, payload: dict, folder: str = "guia_qa") -> list[Pat
 def main() -> None:
     """Punto de entrada."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--corrida", default=DEFAULT_RUN)
+    parser.add_argument("--corrida", default=DEFAULT_RUN, help="corrida donde se escribe la guia (la de la forma completa)")
     parser.add_argument("--perfil", choices=("interno", "compartible"), default="interno",
                         help="compartible: tokens en lugar de solicitudes y alias en lugar de paquete/forma/esquema (carpeta guia_qa_compartible)")
     args = parser.parse_args()
+    if args.corrida not in {cfg["corrida"] for cfg in PAQUETES}:
+        parser.error(f"La corrida {args.corrida} no figura en tools/guia_qa_paquetes.py")
     run = ROOT / "runs" / args.corrida
-    payload = build_payload(run)
+    bundle = build_bundle()
     if args.perfil == "compartible":
-        files = write_outputs(run, mask_payload(run, payload), "guia_qa_compartible")
+        files = write_outputs(run, mask_payload(run, bundle), "guia_qa_compartible")
     else:
-        files = write_outputs(run, payload)
-    states = {}
-    for case in payload["casos"]:
-        states[case["estado"]] = states.get(case["estado"], 0) + 1
-    print(f"[guia_qa] {len(payload['procedimientos'])} procedimientos, {len(payload['reglas'])} reglas, {len(payload['casos'])} casos {states}")
+        files = write_outputs(run, bundle)
+    for payload in bundle["paquetes"]:
+        states = {}
+        for case in payload["casos"]:
+            states[case["estado"]] = states.get(case["estado"], 0) + 1
+        print(f"[guia_qa] {payload['paquete']}: {len(payload['procedimientos'])} procedimientos, {len(payload['reglas'])} reglas, "
+              f"{len(payload['casos'])} casos {states}")
     for path in files:
         print(f"[guia_qa] {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
 
