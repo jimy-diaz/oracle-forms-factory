@@ -1986,5 +1986,131 @@
     "llamadas_agente": 0,
     "reintentos": 0,
     "fecha_utc": "2026-12-11T16:59:03+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 15.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T16:46:23+00:00"
+  },
+  {
+    "fase": "generate",
+    "estado": "ok",
+    "segundos": 4.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:19:11+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 4.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:20:05+00:00"
+  },
+  {
+    "fase": "generate",
+    "estado": "ok",
+    "segundos": 4.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:22:11+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 5.2,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:22:16+00:00"
+  },
+  {
+    "fase": "verify",
+    "estado": "error",
+    "segundos": 5.3,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:25:53+00:00"
+  },
+  {
+    "fase": "compilar",
+    "estado": "ok",
+    "segundos": 0.8,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:25:55+00:00"
+  },
+  {
+    "fase": "compilar",
+    "estado": "ok",
+    "segundos": 5.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:27:41+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "error",
+    "segundos": 0.0,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:34:09+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 10.6,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:36:47+00:00"
+  },
+  {
+    "fase": "ejecutar_pruebas",
+    "estado": "ok",
+    "segundos": 7.2,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:41:13+00:00"
+  },
+  {
+    "fase": "reglas",
+    "estado": "ok",
+    "segundos": 0.1,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:44:41+00:00"
+  },
+  {
+    "fase": "preguntas",
+    "estado": "ok",
+    "segundos": 0.2,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:44:43+00:00"
+  },
+  {
+    "fase": "resumen",
+    "estado": "ok",
+    "segundos": 1.7,
+    "llamadas_herramientas": 0,
+    "llamadas_agente": 0,
+    "reintentos": 0,
+    "fecha_utc": "2026-12-14T17:44:47+00:00"
   }
 ]

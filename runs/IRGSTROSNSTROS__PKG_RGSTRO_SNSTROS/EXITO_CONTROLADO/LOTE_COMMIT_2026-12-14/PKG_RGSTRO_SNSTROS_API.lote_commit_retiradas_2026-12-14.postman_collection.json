@@ -1,0 +1,313 @@
+{
+  "info": {
+    "name": "PKG_RGSTRO_SNSTROS_API - Altas retiradas con COMMIT del 2026-12-14 (ESCRIBE en DEV)",
+    "description": "# Altas retiradas con COMMIT del 2026-12-14 (ESCRIBE en DEV)\n\nEvidencia en base de la carga automatica de solicitudes retiradas con mora de 1, 2 y 4 periodos (RN-117-B, RN-NEW-71: recuperacion RE01 de 2 periodos). Ensayadas con ROLLBACK el 2026-12-14 entre 10:49 y 10:53 (codigo 0). Cada alta lleva su propia fecha de mora en p_fcha_mra. Las solicitudes B2, B4 y B6 del metodo B NO estan aqui: se reservan para registrarlas con la forma. Plan: `PLAN_REFERENCIA_CALCULO.md`.\n\nFechas fijas (`avisoLote` 2026-12-14, `moraLote` 2026-12-04): no se recalculan. **Cada request hace COMMIT**, incluso en las tablas remotas. Se omiten salvo en DEV y con `habilitarEscritura = SI` en el environment, y una solicitud con siniestro guardado no se repite. Corre una por una y en orden.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Fechas relativas de los casos (HOY, HOY+5, HOY-10): se calculan con la fecha local.",
+          "function fechaTexto(dias) { var d = new Date(); d.setDate(d.getDate() + dias);",
+          "  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }",
+          "pm.variables.set('hoyMenos10', fechaTexto(-10));",
+          "pm.variables.set('hoy', fechaTexto(0));",
+          "",
+          "// Contrato del adapter: Authorization = token SIN prefijo Bearer, mas headers channel y channel_operation.",
+          "// Las requests estan escritas en v3 (ruta {{adapterPathV3}}). Con adapterVersion = v2 se convierten a v2 antes de enviarse.",
+          "// Las requests 'Plantilla consulta ...' son ejemplos de formato fijo y nunca se convierten.",
+          "",
+          "function applyHeaders(token) {",
+          "  pm.request.headers.upsert({ key: 'Authorization', value: token });",
+          "  pm.request.headers.upsert({ key: 'channel', value: pm.environment.get('channel') || 'SAI' });",
+          "  pm.request.headers.upsert({ key: 'channel_operation', value: pm.environment.get('channelOperation') || 'DEVELOP' });",
+          "}",
+          "",
+          "// Un numero escrito como {{variable}} (sin comillas) deja el JSON invalido si la variable esta vacia: en ese caso se envia null.",
+          "function fillEmptyNumbers(raw) {",
+          "  return raw.replace(/(:\\s*)\\{\\{(\\w+)\\}\\}(?=\\s*[,}])/g, function (match, colon, name) {",
+          "    var value = pm.variables.get(name);",
+          "    if (value === undefined || value === null || String(value).trim() === '') { return colon + 'null'; }",
+          "    return colon + (isNaN(Number(value)) ? JSON.stringify(String(value)) : String(value).trim());",
+          "  });",
+          "}",
+          "",
+          "// v3 -> v2: pParameters es un texto con JSON y todos los valores viajan como texto (los null se mantienen).",
+          "function toV2Body(v3) {",
+          "  var parameters = {};",
+          "  Object.keys(v3.parameters || {}).forEach(function (key) {",
+          "    var value = v3.parameters[key];",
+          "    parameters[key] = (value === null || value === undefined) ? null : String(value);",
+          "  });",
+          "  return { pOwner: v3.owner, pPackage: v3.package, pProcedure: v3.procedure, pParameters: JSON.stringify({ Parameters: parameters }) };",
+          "}",
+          "",
+          "function prepareBody() {",
+          "  // Cada request decide su ruta: se descarta la ruta v2 que haya dejado la request anterior de la misma corrida.",
+          "  pm.variables.unset('adapterPathV3');",
+          "  var body = pm.request.body;",
+          "  if (!body || !body.raw) { return; }",
+          "  var raw = fillEmptyNumbers(body.raw);",
+          "  body.raw = raw;",
+          "  var keepFormat = /^Plantilla consulta/.test(pm.info.requestName);",
+          "  if ((pm.environment.get('adapterVersion') || 'v3') !== 'v2' || keepFormat) { return; }",
+          "  var v3;",
+          "  try { v3 = JSON.parse(pm.variables.replaceIn(raw)); } catch (e) { return; }",
+          "  if (!v3.procedure) { return; }",
+          "  pm.variables.set('adapterPathV3', pm.environment.get('adapterPath') || '/ejecutor_sai/api/v2/database/adapter');",
+          "  body.raw = JSON.stringify(toV2Body(v3), null, 2);",
+          "}",
+          "",
+          "function prepareRequest(token) {",
+          "  applyHeaders(token);",
+          "  prepareBody();",
+          "}",
+          "",
+          "// El token se guarda junto con el ambiente que lo emitio (baseUrl + clientId): al cambiar de DEV a STAGE se pide uno nuevo.",
+          "var tokenScope = pm.environment.get('baseUrl') + '|' + pm.environment.get('clientId');",
+          "var exp = Number(pm.collectionVariables.get('tokenExp') || 0);",
+          "var cached = pm.collectionVariables.get('accessToken');",
+          "if (cached && pm.collectionVariables.get('tokenScope') === tokenScope && Date.now() < exp - 30000) { prepareRequest(cached); return; }",
+          "var tokenUrl = pm.environment.get('tokenUrl') || (pm.environment.get('baseUrl') + '/oauth2/token');",
+          "var secret = pm.environment.get('clientSecret');",
+          "if (!pm.environment.get('clientId')) { throw new Error('Defina clientId en el environment seleccionado.'); }",
+          "if (!secret) { throw new Error('Defina clientSecret en el environment (no versionar).'); }",
+          "pm.sendRequest({",
+          "  url: tokenUrl,",
+          "  method: 'POST',",
+          "  header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "  body: { mode: 'urlencoded', urlencoded: [",
+          "    { key: 'scope', value: pm.environment.get('scope') || 'ServerTechnicalCognito/TechnicalApiScope' },",
+          "    { key: 'grant_type', value: 'client_credentials' },",
+          "    { key: 'client_id', value: pm.environment.get('clientId') },",
+          "    { key: 'client_secret', value: secret }",
+          "  ] }",
+          "}, function (err, res) {",
+          "  if (err) { throw new Error('Error llamando al token endpoint: ' + (err.message || err)); }",
+          "  if (res.code !== 200) { throw new Error('Token endpoint respondio HTTP ' + res.code + ': ' + res.text()); }",
+          "  var j = res.json();",
+          "  pm.collectionVariables.set('accessToken', j.access_token);",
+          "  pm.collectionVariables.set('tokenExp', String(Date.now() + j.expires_in * 1000));",
+          "  pm.collectionVariables.set('tokenScope', tokenScope);",
+          "  prepareRequest(j.access_token);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "helpers",
+      "value": "function flat(o, m) {\n  if (Array.isArray(o)) { o.forEach(function (x) { flat(x, m); }); }\n  else if (o && typeof o === 'object') {\n    Object.keys(o).forEach(function (k) {\n      var v = o[k];\n      if (v && typeof v === 'object') { flat(v, m); } else { m[k.toUpperCase()] = v; }\n    });\n  }\n  return m;\n}\nfunction isV3() { return (pm.environment.get('adapterVersion') || 'v3') === 'v3'; }\nfunction readOut() {\n  var body = {};\n  try { body = pm.response.json(); } catch (e) { body = {}; }\n  return { body: body, out: flat(isV3() ? body : body.respuesta, {}) };\n}\nfunction expectCase(codigo, estado) {\n  var r = readOut();\n  pm.test('HTTP 200 del adapter', function () { pm.response.to.have.status(200); });\n  if (!isV3()) { pm.test('resultado del ejecutor = 0', function () { pm.expect(r.body.resultado).to.eql(0); }); }\n  pm.test('P_CODIGO = ' + codigo, function () { pm.expect(Number(r.out.P_CODIGO)).to.eql(codigo); });\n  if (estado) { pm.test('P_ESTADO = ' + estado, function () { pm.expect(r.out.P_ESTADO).to.eql(estado); }); }\n  console.log('P_CODIGO=' + r.out.P_CODIGO + ' P_ESTADO=' + r.out.P_ESTADO + ' P_REGLA=' + r.out.P_REGLA + ' P_MENSAJE=' + r.out.P_MENSAJE);\n}\nfunction isEmpty(v) { return v === null || v === undefined || v === ''; }\n\nfunction fechaRelativa(dias) {\n  var d = new Date();\n  d.setDate(d.getDate() + dias);\n  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);\n}\nfunction registros(texto) { return isEmpty(texto) ? [] : String(texto).split(';'); }\nfunction campoRegistro(texto, registro, posicion) {\n  var r = registros(texto)[registro - 1];\n  return r === undefined ? undefined : String(r).split('|')[posicion - 1];\n}\nfunction comparar(descripcion, valor, operador, esperado) {\n  pm.test(descripcion, function () {\n    if (operador === 'igual') { pm.expect(String(valor)).to.eql(String(esperado)); }\n    else if (operador === 'minimo') { pm.expect(Number(valor)).to.be.at.least(Number(esperado)); }\n    else if (operador === 'maximo') { pm.expect(Number(valor)).to.be.at.most(Number(esperado)); }\n    else if (operador === 'no_nulo') { pm.expect(isEmpty(valor)).to.eql(false); }\n    else if (operador === 'nulo') { pm.expect(isEmpty(valor)).to.eql(true); }\n  });\n}\nfunction expectCampo(salida, operador, esperado) {\n  comparar(salida + ' ' + operador + (esperado === undefined ? '' : ' ' + esperado), readOut().out[salida], operador, esperado);\n}\nfunction expectConteo(salida, operador, esperado) {\n  comparar('registros de ' + salida + ' ' + operador + ' ' + esperado, registros(readOut().out[salida]).length, operador, esperado);\n}\nfunction expectCampoLista(salida, registro, posicion, nombre, operador, esperado) {\n  comparar(salida + '(' + registro + ').' + nombre + ' ' + operador + (esperado === undefined ? '' : ' ' + esperado),\n    campoRegistro(readOut().out[salida], registro, posicion), operador, esperado);\n}\nfunction expectAdvertencia(codigo) {\n  var codigos = registros(readOut().out.P_ADVERTENCIAS).map(function (r) { return String(r).split('|')[0]; });\n  pm.test('advertencia ' + codigo + ' informada', function () { pm.expect(codigos).to.include(String(codigo)); });\n}\nfunction expectRegla(regla) {\n  pm.test('P_REGLA = ' + regla, function () { pm.expect(readOut().out.P_REGLA).to.eql(regla); });\n}\n"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "tokenExp",
+      "value": "0"
+    },
+    {
+      "key": "tokenScope",
+      "value": ""
+    },
+    {
+      "key": "usuarioExito",
+      "value": "QA_EXITO_CTRL"
+    },
+    {
+      "key": "avisoLote",
+      "value": "2026-12-14"
+    },
+    {
+      "key": "moraLote",
+      "value": "2026-12-04"
+    },
+    {
+      "key": "siniestroLote11242565",
+      "value": ""
+    },
+    {
+      "key": "siniestroLote10214591",
+      "value": ""
+    },
+    {
+      "key": "siniestroLote11579916",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "L1 | Alta 11242565 suc. 2501 (ESCRIBE, confirma)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+              "  console.warn('Se omite L1 | Alta 11242565 suc. 2501 (ESCRIBE, confirma): escribe en la base. Solo en DEV y con habilitarEscritura = SI en el environment.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}",
+              "if (pm.collectionVariables.get('siniestroLote11242565')) {",
+              "  console.warn('Se omite L1 | Alta 11242565 suc. 2501 (ESCRIBE, confirma): ya tiene el siniestro ' + pm.collectionVariables.get('siniestroLote11242565') + '. Vacie siniestroLote11242565 solo si el alta no se confirmo.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('helpers'));",
+              "expectCase(0, 'OK');",
+              "var salida = readOut().out;",
+              "pm.test('devuelve el numero de siniestro', function () { pm.expect(isEmpty(salida.P_NMRO_SNSTRO_OUT)).to.eql(false); });",
+              "pm.collectionVariables.set('siniestroLote11242565', String(salida.P_NMRO_SNSTRO_OUT));",
+              "console.log('LOTE 11242565: siniestro ' + salida.P_NMRO_SNSTRO_OUT + ', advertencias ' + salida.P_ADVERTENCIAS + ', hora ' + (readOut().fecha_inicio || ''));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}{{adapterPathV3}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuarioExito}}\",\n    \"p_nmro_slctud\": 11242565,\n    \"p_cdgo_sucursal\": 2501,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{avisoLote}}\",\n    \"p_fcha_mra\": \"2026-12-04\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"DIRECCION DE PRUEBA QA EXITO CONTROLADO\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Alta con carga automatica de conceptos y p_confirmar S (COMMIT). B1. Retirada, mora 2026-12-04 (1 periodo de mora): carga automatica, RE01. Resultado esperado: codigo 0, 'Siniestro registrado'."
+      }
+    },
+    {
+      "name": "L2 | Alta 10214591 suc. 7610 (ESCRIBE, confirma)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+              "  console.warn('Se omite L2 | Alta 10214591 suc. 7610 (ESCRIBE, confirma): escribe en la base. Solo en DEV y con habilitarEscritura = SI en el environment.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}",
+              "if (pm.collectionVariables.get('siniestroLote10214591')) {",
+              "  console.warn('Se omite L2 | Alta 10214591 suc. 7610 (ESCRIBE, confirma): ya tiene el siniestro ' + pm.collectionVariables.get('siniestroLote10214591') + '. Vacie siniestroLote10214591 solo si el alta no se confirmo.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('helpers'));",
+              "expectCase(0, 'OK');",
+              "var salida = readOut().out;",
+              "pm.test('devuelve el numero de siniestro', function () { pm.expect(isEmpty(salida.P_NMRO_SNSTRO_OUT)).to.eql(false); });",
+              "pm.collectionVariables.set('siniestroLote10214591', String(salida.P_NMRO_SNSTRO_OUT));",
+              "console.log('LOTE 10214591: siniestro ' + salida.P_NMRO_SNSTRO_OUT + ', advertencias ' + salida.P_ADVERTENCIAS + ', hora ' + (readOut().fecha_inicio || ''));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}{{adapterPathV3}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuarioExito}}\",\n    \"p_nmro_slctud\": 10214591,\n    \"p_cdgo_sucursal\": 7610,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{avisoLote}}\",\n    \"p_fcha_mra\": \"2026-10-30\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"DIRECCION DE PRUEBA QA EXITO CONTROLADO\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Alta con carga automatica de conceptos y p_confirmar S (COMMIT). B3. Retirada, mora 2026-10-30 (2 periodos de mora): carga automatica, RE01. Resultado esperado: codigo 0, 'Siniestro registrado'."
+      }
+    },
+    {
+      "name": "L3 | Alta 11579916 suc. 7610 (ESCRIBE, confirma)",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+              "  console.warn('Se omite L3 | Alta 11579916 suc. 7610 (ESCRIBE, confirma): escribe en la base. Solo en DEV y con habilitarEscritura = SI en el environment.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}",
+              "if (pm.collectionVariables.get('siniestroLote11579916')) {",
+              "  console.warn('Se omite L3 | Alta 11579916 suc. 7610 (ESCRIBE, confirma): ya tiene el siniestro ' + pm.collectionVariables.get('siniestroLote11579916') + '. Vacie siniestroLote11579916 solo si el alta no se confirmo.');",
+              "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('helpers'));",
+              "expectCase(0, 'OK');",
+              "var salida = readOut().out;",
+              "pm.test('devuelve el numero de siniestro', function () { pm.expect(isEmpty(salida.P_NMRO_SNSTRO_OUT)).to.eql(false); });",
+              "pm.collectionVariables.set('siniestroLote11579916', String(salida.P_NMRO_SNSTRO_OUT));",
+              "console.log('LOTE 11579916: siniestro ' + salida.P_NMRO_SNSTRO_OUT + ', advertencias ' + salida.P_ADVERTENCIAS + ', hora ' + (readOut().fecha_inicio || ''));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}{{adapterPathV3}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"owner\": \"{{owner}}\",\n  \"package\": \"{{packageName}}\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{usuarioExito}}\",\n    \"p_nmro_slctud\": 11579916,\n    \"p_cdgo_sucursal\": 7610,\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{avisoLote}}\",\n    \"p_fcha_mra\": \"2026-09-05\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"DIRECCION DE PRUEBA QA EXITO CONTROLADO\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Alta con carga automatica de conceptos y p_confirmar S (COMMIT). B5. Retirada, mora 2026-09-05 (4 periodos de mora): carga automatica, RE01. Resultado esperado: codigo 0, 'Siniestro registrado'."
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+[
+ {
+  "caso": "11242565 con aviso",
+  "mora_deuda_vigente": "2026-12-04",
+  "codigo": 0,
+  "advertencias": [
+   5001,
+   5018
+  ],
+  "valores": {
+   "FCHA_MRA": "2026-11-01",
+   "FCHA_DSDE_COBRO": "2026-11-01",
+   "PERIODOS": "2",
+   "AVISOS": "0",
+   "CONCEPTOS": "1",
+   "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+   "CONCEPTOS(1).ORIGEN": "S",
+   "SUM_VLOR_AVSDO": "0"
+  }
+ },
+ {
+  "caso": "11579916 con aviso",
+  "mora_deuda_vigente": "2026-09-05",
+  "codigo": 0,
+  "advertencias": [
+   5001,
+   5018
+  ],
+  "valores": {
+   "FCHA_MRA": "2026-11-01",
+   "FCHA_DSDE_COBRO": "2026-11-01",
+   "PERIODOS": "2",
+   "AVISOS": "0",
+   "CONCEPTOS": "1",
+   "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+   "CONCEPTOS(1).ORIGEN": "S",
+   "SUM_VLOR_AVSDO": "0"
+  }
+ },
+ {
+  "caso": "11579916 sin aviso",
+  "mora_deuda_vigente": "2026-09-05",
+  "codigo": 1035,
+  "advertencias": [
+   5001
+  ],
+  "valores": {
+   "PERIODOS": "0",
+   "AVISOS": "0",
+   "CONCEPTOS": "0"
+  }
+ },
+ {
+  "caso": "11579916 con su mora",
+  "mora_deuda_vigente": "2026-09-05",
+  "codigo": 1102,
+  "advertencias": [],
+  "valores": {
+   "FCHA_MRA": "2026-09-05",
+   "FCHA_DSDE_COBRO": "2026-11-01",
+   "AVISOS": "0",
+   "CONCEPTOS": "0"
+  }
+ },
+ {
+  "caso": "11821664 con aviso (control)",
+  "mora_deuda_vigente": "2026-11-01",
+  "codigo": 0,
+  "advertencias": [
+   5018
+  ],
+  "valores": {
+   "FCHA_MRA": "2026-11-01",
+   "FCHA_DSDE_COBRO": "2026-11-01",
+   "PERIODOS": "2",
+   "AVISOS": "1",
+   "AVISOS(1).NMRO_SNSTRO": "2026101501",
+   "CONCEPTOS": "4",
+   "CONCEPTOS(1).CNCPTO_VLOR": "01",
+   "CONCEPTOS(1).ORIGEN": "E",
+   "SUM_VLOR_AVSDO": "1600000"
+  }
+ }
+]

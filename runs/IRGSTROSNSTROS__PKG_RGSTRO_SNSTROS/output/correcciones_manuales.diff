@@ -937,23 +937,31 @@
      V_BASE  DATE;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_AVISO IS NULL THEN
-+      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24] rama IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_AVISO IS NULL');
++      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270] rama IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_AVISO IS NULL');
        RETURN;
      END IF;
      IF FUN_ES_AMPARO_ADICIONAL(P_ENTRADA.P_CDGO_AMPRO) THEN
-+      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24] rama IF FUN_ES_AMPARO_ADICIONAL(P_ENTRADA.P_CDGO_AMPRO)');
++      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270] rama IF FUN_ES_AMPARO_ADICIONAL(P_ENTRADA.P_CDGO_AMPRO)');
        -- PENDIENTE: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)
        P_CTX.FCHA_MRA := NVL(P_CTX.FCHA_MRA, P_ENTRADA.P_FCHA_MRA);
        RETURN;
 @@ -1921,6 +2098,7 @@
      V_BASE := P_CTX.FCHA_HSTA_COBRO - 31;
      P_CTX.FCHA_DSDE_COBRO := V_BASE - TO_NUMBER(TO_CHAR(V_BASE, 'DD')) + 1;
+     IF P_CTX.FCHA_MRA IS NULL AND P_CTX.MODO IS NULL THEN
++      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270] rama IF P_CTX.FCHA_MRA IS NULL AND P_CTX.MODO IS NULL');
+       -- Consulta sin mora: como el bloque DVA de la forma, la mora es la de la deuda vigente mas reciente;
+       -- el inicio del cobro solo se propone si no hay deuda (DA-37, D-22).
+       SELECT MAX(DVA_FCHA_MRA)
+@@ -1930,6 +2108,7 @@
+          AND DVA_ESTDO = C_ESTDO_DEUDA_VIGENTE;
+     END IF;
      IF P_CTX.FCHA_MRA IS NULL THEN
-+      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24] rama IF P_CTX.FCHA_MRA IS NULL');
++      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270] rama IF P_CTX.FCHA_MRA IS NULL');
        P_CTX.FCHA_MRA := P_CTX.FCHA_DSDE_COBRO;
      END IF;
    END PRC_CALCULAR_RANGO_COBRO;
-@@ -1939,6 +2117,7 @@
+@@ -1948,6 +2127,7 @@
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.FCHA_HSTA_COBRO IS NULL
         OR NVL(P_CTX.TIPO_POLIZA, ' ') <> C_TPO_POLIZA_INDIVIDUAL THEN
@@ -961,7 +969,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -1950,13 +2129,16 @@
+@@ -1959,13 +2139,16 @@
           AND POL_RAM_CDGO = P_CTX.RAM_CDGO;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -978,7 +986,7 @@
        PRC_SET_ERROR(C_ERR_FECHA_VIGENCIA_INDIVIDUAL,
                      'La fecha de terminacion de la vigencia de la poliza es : '
                      || TO_CHAR(V_VIGENCIA_FINAL, 'DD/MM/YYYY'), 'RN-029-B', P_RES);
-@@ -1978,14 +2160,17 @@
+@@ -1987,14 +2170,17 @@
      V_AVISO DATE := NVL(P_CTX.FCHA_AVISO, P_ENTRADA.P_FCHA_AVISO);
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_MORA IS NULL OR P_CTX.MODO = 'D' THEN
@@ -996,7 +1004,7 @@
        PRC_SET_ERROR(C_ERR_MORA_MAYOR_AVISO,
                      'La Fecha de Mora no Puede ser Mayor a la Fecha de Aviso', 'RN-023', P_RES);
        RETURN;
-@@ -1994,6 +2179,7 @@
+@@ -2003,6 +2189,7 @@
                                                  P_CTX.CLSE_PLZA, C_CNF_RAMO, C_AMPARO_BASICO));
      PRC_LOG('FCHA_INGRESO', TO_CHAR(P_CTX.FCHA_INGRESO, 'YYYYMMDD'));
      IF TRUNC(V_MORA) < P_CTX.FCHA_INGRESO THEN
@@ -1004,7 +1012,7 @@
        PRC_SET_ERROR(C_ERR_MORA_ANTERIOR_INGRESO,
                      'La Fecha de Mora no Puede ser menor a la fecha de Ingreso al seguro',
                      'RN-024', P_RES);
-@@ -2014,6 +2200,7 @@
+@@ -2023,6 +2210,7 @@
      V_CUENTA NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.MODO <> 'A' OR V_MORA IS NULL THEN
@@ -1012,7 +1020,7 @@
        RETURN;
      END IF;
      SELECT COUNT(1)
-@@ -2022,6 +2209,7 @@
+@@ -2031,6 +2219,7 @@
       WHERE SNA_NMRO_ITEM = P_ENTRADA.P_NMRO_SLCTUD
         AND SNA_FCHA_SNSTRO = V_MORA;
      IF V_CUENTA > 0 THEN
@@ -1020,7 +1028,7 @@
        PRC_SET_ERROR(C_ERR_SINIESTRO_YA_EXISTE,
                      'El siniestro ya ha sido ingresado. Existe el numero de la solicitud y la fecha de mora creados.',
                      'RN-025', P_RES);
-@@ -2034,6 +2222,7 @@
+@@ -2043,6 +2232,7 @@
       WHERE A.SNA_NMRO_ITEM = P_ENTRADA.P_NMRO_SLCTUD
         AND M.AMS_CDGO_AMPRO = C_AMPARO_BASICO;
      IF V_MORA <= P_CTX.FCHA_MRA_ULTIMO_SNSTRO THEN
@@ -1028,7 +1036,7 @@
        PRC_SET_ERROR(C_ERR_MORA_MAS_RECIENTE,
                      'Existe un siniestro con fecha de mora mas reciente '
                      || TO_CHAR(P_CTX.FCHA_MRA_ULTIMO_SNSTRO, 'DD/MM/YYYY')
-@@ -2067,14 +2256,17 @@
+@@ -2076,14 +2266,17 @@
         ORDER BY L.LQT_FCHA_DSDE;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.MODO <> 'A' OR V_MORA IS NULL THEN
@@ -1046,7 +1054,7 @@
        PRC_SET_ERROR(C_ERR_RANGO_YA_PAGADO,
                      'El rango de la fecha ya ha sido pagado en otro siniestro', 'RN-027-A', P_RES);
      END IF;
-@@ -2098,6 +2290,7 @@
+@@ -2107,6 +2300,7 @@
    BEGIN
      P_CTX.SNSTRO_DOBLE := 'N';
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_MORA IS NULL OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1054,7 +1062,7 @@
        RETURN;
      END IF;
      V_CONCEPTO := P_CTX.CONCEPTOS(P_CTX.IDX_CONCEPTO);
-@@ -2112,17 +2305,21 @@
+@@ -2121,17 +2315,21 @@
       WHERE VPR_CDGO = V_CONCEPTO.CNCPTO_VLOR
         AND VPR_ESTDO_CNTA <> 'S';
      IF P_CTX.MODO = 'A' AND V_EXISTE_SIN > 0 AND V_EXISTE_RECUP = 0 THEN
@@ -1076,7 +1084,7 @@
        PRC_SET_ERROR(C_ERR_RECUPERACION_EN_CERO, 'No puede ingresar la recuperacion en cero',
                      'RN-NEW-34', P_RES);
      END IF;
-@@ -2143,6 +2340,7 @@
+@@ -2152,6 +2350,7 @@
      V_PERIODOS  NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.MODO <> 'A' OR V_MORA IS NULL THEN
@@ -1084,7 +1092,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -2154,8 +2352,10 @@
+@@ -2163,8 +2362,10 @@
           AND SNA_ESTDO_SNSTRO NOT IN ('04', '06');
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -1095,7 +1103,7 @@
          PRC_SET_ERROR(C_ERR_PERSISTENCIA_GENERICA,
                        'Error consultando si el siniestro esta reportado doblemente.', 'RN-NEW-35', P_RES);
          RETURN;
-@@ -2168,6 +2368,7 @@
+@@ -2177,6 +2378,7 @@
         AND V.VSN_CDGO_AMPRO = C_AMPARO_BASICO
         AND P.VPR_TPO_VLOR = C_TPO_VLOR_SINIESTRO;
      IF V_PERIODOS > 1 THEN
@@ -1103,7 +1111,7 @@
        P_CTX.SNSTRO_DOBLE := 'S';
      END IF;
    END PRC_VERIFICAR_DOBLE_REPORTE_MES_ANTERIOR;
-@@ -2186,6 +2387,7 @@
+@@ -2195,6 +2397,7 @@
      V_CUENTA NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.MODO <> 'A' OR V_MORA IS NULL THEN
@@ -1111,7 +1119,7 @@
        RETURN;
      END IF;
      SELECT COUNT(1)
-@@ -2206,6 +2408,7 @@
+@@ -2215,6 +2418,7 @@
         AND M.AMS_CDGO_AMPRO = C_AMPARO_BASICO
         AND V_MORA BETWEEN L.LQT_FCHA_DSDE AND L.LQT_FCHA_HSTA;
      IF V_CUENTA > 0 THEN
@@ -1119,7 +1127,7 @@
        P_CTX.SNSTRO_DOBLE := 'S';
      END IF;
    END PRC_VERIFICAR_DOBLE_REPORTE_LIQUIDADO;
-@@ -2222,6 +2425,7 @@
+@@ -2231,6 +2435,7 @@
                                         P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) = C_OK AND P_CTX.SNSTRO_DOBLE = 'S' THEN
@@ -1127,7 +1135,7 @@
        PRC_SET_ERROR(C_ERR_SINIESTRO_DOBLE, 'El siniestro esta siendo doblemente reportado',
                      'RN-031', P_RES);
      END IF;
-@@ -2241,9 +2445,11 @@
+@@ -2250,9 +2455,11 @@
      V_RAMO   VARCHAR2(2) := NVL(P_ENTRADA.P_RAM_CDGO, NVL(P_CTX.RAM_CDGO, C_CNF_RAMO));
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1139,7 +1147,7 @@
        PRC_SET_ERROR(C_ERR_AMPARO_NO_VIGENTE,
                      'Este amparo no se encuentra vigente para generar siniestro', 'RN-263-A', P_RES);
        RETURN;
-@@ -2257,6 +2463,7 @@
+@@ -2266,6 +2473,7 @@
           AND APR_ESTDO_AMPRO = C_ESTDO_AMPARO_PRODUCTO_VIGENTE;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -1147,7 +1155,7 @@
          PRC_SET_ERROR(C_ERR_AMPARO_NO_EXISTE, 'El Amparo no Existe', 'RN-263-B', P_RES);
          RETURN;
      END;
-@@ -2278,6 +2485,7 @@
+@@ -2287,6 +2495,7 @@
      V_CUENTA NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT FUN_ES_AMPARO_ADICIONAL(P_ENTRADA.P_CDGO_AMPRO) THEN
@@ -1155,7 +1163,7 @@
        RETURN;
      END IF;
      SELECT COUNT(1)
-@@ -2287,6 +2495,7 @@
+@@ -2296,6 +2505,7 @@
         AND AMS_RAM_CDGO = V_RAMO
         AND AMS_CDGO_AMPRO = C_AMPARO_BASICO;
      IF V_CUENTA = 0 THEN
@@ -1163,7 +1171,7 @@
        PRC_SET_ERROR(C_ERR_AVISO_SIN_AMPARO_BASICO,
                      'El aviso no tiene el amparo basico. Registrelo antes de agregar un amparo adicional',
                      'RN-069', P_RES);
-@@ -2300,9 +2509,11 @@
+@@ -2309,9 +2519,11 @@
           AND DVA_FCHA_MRA = V_MORA;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -1175,7 +1183,7 @@
        PRC_SET_ERROR(C_ERR_INMUEBLE_NO_DESOCUPADO,
                      'El Inmueble debe estar Desocupado para Recibir este Amparo', 'RN-069', P_RES);
      END IF;
-@@ -2322,10 +2533,12 @@
+@@ -2331,10 +2543,12 @@
      V_RAMO  VARCHAR2(2) := NVL(P_CTX.SNA_RAM_CDGO, NVL(P_CTX.RAM_CDGO, C_CNF_RAMO));
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1188,7 +1196,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -2335,15 +2548,19 @@
+@@ -2344,15 +2558,19 @@
         WHERE CAS_CDGO_CAUSA = V_CAUSA
           AND CAS_RAM_CDGO = V_RAMO;
        IF P_CTX.MODO IS NOT NULL THEN
@@ -1208,7 +1216,7 @@
            PRC_SET_ERROR(C_ERR_CAUSA_NO_EXISTE, 'La Causa No Existe para el Ramo', 'RN-262-B', P_RES);
          END IF;
      END;
-@@ -2362,6 +2579,7 @@
+@@ -2371,6 +2589,7 @@
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) = C_OK AND P_CTX.MODO = 'A'
         AND NVL(P_CTX.SNA_VLOR_AVSDO, 0) = 0 AND NVL(P_CTX.SNA_VLOR_CNSTTDO, 0) = 0 THEN
@@ -1216,7 +1224,7 @@
        PRC_SET_ERROR(C_ERR_VALORES_EN_CERO, 'No Puede Crear un Siniestro con Valores en Cero',
                      'RN-032', P_RES);
      END IF;
-@@ -2379,13 +2597,16 @@
+@@ -2388,13 +2607,16 @@
                                             P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1233,7 +1241,7 @@
        PRC_SET_ERROR(C_ERR_DIRECCION_INMUEBLE, 'La direccion del inmueble no ha sido ingresada.',
                      'RN-236', P_RES);
      END IF;
-@@ -2403,14 +2624,17 @@
+@@ -2412,14 +2634,17 @@
                                       P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1251,7 +1259,7 @@
        P_CTX.PUEDE_DESOCUPAR := 'N';
        PRC_AGREGAR_ADVERTENCIA(C_NTF_INMUEBLE_DESOCUPADO, 'El Inmueble Ya Fue Desocupado', P_CTX);
      END IF;
-@@ -2432,6 +2656,7 @@
+@@ -2441,6 +2666,7 @@
      V_CUENTA   NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1259,7 +1267,7 @@
        RETURN;
      END IF;
      V_CONCEPTO := P_CTX.CONCEPTOS(P_CTX.IDX_CONCEPTO);
-@@ -2443,6 +2668,7 @@
+@@ -2452,6 +2678,7 @@
           AND VPR_CDGO = V_CONCEPTO.CNCPTO_VLOR;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -1267,7 +1275,7 @@
          PRC_SET_ERROR(C_ERR_CONCEPTO_NO_EXISTE, 'El Concepto No Existe', 'RN-121', P_RES);
          RETURN;
      END;
-@@ -2455,6 +2681,7 @@
+@@ -2464,6 +2691,7 @@
         AND A.VAR_CNCPTO_VLOR = V_CONCEPTO.CNCPTO_VLOR
         AND P.VPR_CDGO <> P.VPR_VLOR_BASE;
      IF V_CUENTA = 0 OR (P_CTX.RETIRADA <> 'S' AND NVL(V_CONCEPTO.ESTDO_CNTA, ' ') <> 'R') THEN
@@ -1275,7 +1283,7 @@
        PRC_SET_ERROR(C_ERR_CONCEPTO_NO_EXISTE,
                      'El concepto no esta permitido para el ramo y el amparo', 'RN-NEW-90', P_RES);
        RETURN;
-@@ -2478,6 +2705,7 @@
+@@ -2487,6 +2715,7 @@
      V_EXISTE   NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1283,7 +1291,7 @@
        RETURN;
      END IF;
      SELECT COUNT(1)
-@@ -2486,12 +2714,14 @@
+@@ -2495,12 +2724,14 @@
       WHERE POL_NMRO_PLZA = NVL(P_CTX.SNA_NMRO_PLZA, P_CTX.NMRO_PLZA)
         AND NVL(POL_POLIZA_SIMON, 0) = 0;
      IF V_EXISTE_P = 0 THEN
@@ -1298,7 +1306,7 @@
          PRC_SET_ERROR(C_ERR_RECUPERACION_POLIZA_NO_SIMON,
                        'La poliza fue expedida en SIMON, no le puede ingresar conceptos de recuperacion',
                        'RN-083', P_RES);
-@@ -2499,6 +2729,7 @@
+@@ -2508,6 +2739,7 @@
        END IF;
      END IF;
      IF P_CTX.MARCA_POLIZA = C_MARCA_DESEMPLEO AND NVL(V_EXISTE, 0) > 0 THEN
@@ -1306,7 +1314,7 @@
        PRC_SET_ERROR(C_ERR_RECUPERACION_DESEMPLEO,
                      'La Solicitud tiene poliza de Desempleo, no le puede ingresar conceptos de recuperacion',
                      'RN-084', P_RES);
-@@ -2520,6 +2751,7 @@
+@@ -2529,6 +2761,7 @@
      V_CUENTA NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1314,7 +1322,7 @@
        RETURN;
      END IF;
      SELECT COUNT(1)
-@@ -2534,6 +2766,7 @@
+@@ -2543,6 +2776,7 @@
         AND V.VSN_CDGO_AMPRO = NVL(P_CTX.AMS_CDGO_AMPRO, C_AMPARO_BASICO)
         AND V.VSN_RAM_CDGO = V_RAMO;
      IF V_CUENTA > 0 THEN
@@ -1322,7 +1330,7 @@
        PRC_SET_ERROR(C_ERR_CONCEPTO_YA_REGISTRADO,
                      'El Concepto ya fue Registrado en otro Siniestro', 'RN-123', P_RES);
      END IF;
-@@ -2554,31 +2787,39 @@
+@@ -2563,31 +2797,39 @@
      V_ES_S     BOOLEAN;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1362,7 +1370,7 @@
        PRC_SET_ERROR(C_ERR_FECHA_HASTA_CONCEPTO,
                      'La fecha hasta no puede ser menor a la fecha desde', 'RN-091-B', P_RES);
      END IF;
-@@ -2597,16 +2838,19 @@
+@@ -2606,16 +2848,19 @@
      V_CONCEPTO T_CONCEPTO_CTX;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1382,7 +1390,7 @@
        PRC_AGREGAR_ADVERTENCIA(C_NTF_CAMBIO_PERIODOS_RETIRO,
                                'No puede cambiar los periodos. El sistema ha detectado un retiro del seguro.',
                                P_CTX);
-@@ -2626,11 +2870,13 @@
+@@ -2635,11 +2880,13 @@
      V_CONCEPTO T_CONCEPTO_CTX;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1396,7 +1404,7 @@
        PRC_SET_ERROR(C_ERR_SIN_RECUPERACION_MENSUAL,
                      'No Existe el Concepto de Recuperacion Mensual para ' || V_CONCEPTO.DSCRPCION,
                      'RN-172', P_RES);
-@@ -2652,6 +2898,7 @@
+@@ -2661,6 +2908,7 @@
      V_BASE     VLRES_PRDCTO.VPR_VLOR_BSE%TYPE;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1404,7 +1412,7 @@
        RETURN;
      END IF;
      V_CONCEPTO := P_CTX.CONCEPTOS(P_CTX.IDX_CONCEPTO);
-@@ -2661,28 +2908,35 @@
+@@ -2670,28 +2918,35 @@
      IF NVL(V_CONCEPTO.VSN_VLOR_AVSDO, 0) = 0 AND NVL(V_CONCEPTO.VSN_VLOR_CNSTTDO, 0) = 0
         AND (NVL(V_CONCEPTO.DRV_VLOR_AVSDO, 0) <> 0 OR NVL(V_CONCEPTO.DRV_VLOR_CNSTTDO, 0) <> 0)
         AND NVL(V_CONCEPTO.PRDOS, 0) > 0 THEN
@@ -1440,7 +1448,7 @@
          BEGIN
            SELECT VPR_VLOR_BSE
              INTO V_BASE
-@@ -2691,8 +2945,10 @@
+@@ -2700,8 +2955,10 @@
            V_CONCEPTO.VSN_VLOR_CNSTTDO := V_CONCEPTO.VSN_VLOR_AVSDO / V_CONCEPTO.PRDOS;
          EXCEPTION
            WHEN NO_DATA_FOUND THEN
@@ -1451,7 +1459,7 @@
              PRC_LOG('CAPTURA_CONCEPTO', V_CONCEPTO.CNCPTO_VLOR);
          END;
        END IF;
-@@ -2715,6 +2971,7 @@
+@@ -2724,6 +2981,7 @@
      V_CONSTITUIDO NUMBER := 0;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1459,7 +1467,7 @@
        RETURN;
      END IF;
      V_INDICE := P_CTX.CONCEPTOS.FIRST;
-@@ -2747,6 +3004,7 @@
+@@ -2756,6 +3014,7 @@
      V_EXISTE   NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1467,7 +1475,7 @@
        RETURN;
      END IF;
      SELECT COUNT(1)
-@@ -2765,13 +3023,16 @@
+@@ -2774,13 +3033,16 @@
         AND R.PRC_CNCPTO_VLOR = P_ENTRADA.P_CNCPTO_VLOR
         AND E.EST_ESTDO_RCBO IN ('I', 'M', 'T');
      IF V_OBJETADO > 0 AND V_EXISTE > 0 THEN
@@ -1484,7 +1492,7 @@
        PRC_SET_ERROR(C_ERR_CONCEPTO_EN_RECIBO,
                      'Existe un recibo de Caja o liquidacion para este concepto..', 'RN-182', P_RES);
      END IF;
-@@ -2791,6 +3052,7 @@
+@@ -2800,6 +3062,7 @@
      V_AGENCIA NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1492,7 +1500,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -2804,12 +3066,14 @@
+@@ -2813,12 +3076,14 @@
           AND P.VPR_ESTDO_CNTA IN ('S', 'R');
      EXCEPTION
        WHEN OTHERS THEN
@@ -1507,7 +1515,7 @@
        PRC_SET_ERROR(C_ERR_ABONOS_INQUILINO,
                      'El inquilino ha efectuado el pago a abonos al siniestro. Por lo tanto no se puede anular.',
                      'RN-043', P_RES);
-@@ -2825,12 +3089,14 @@
+@@ -2834,12 +3099,14 @@
           AND EST_ESTADO LIKE 'PAGADO%';
      EXCEPTION
        WHEN OTHERS THEN
@@ -1522,7 +1530,7 @@
        PRC_SET_ERROR(C_ERR_PAGOS_INMOBILIARIA,
                      'Ya se han efectuado pagos a la inmobiliaria. Por lo tanto no se puede anular el siniestro.',
                      'RN-044', P_RES);
-@@ -2845,10 +3111,12 @@
+@@ -2854,10 +3121,12 @@
           AND SNA_RAM_CDGO = P_ENTRADA.P_RAM_CDGO;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -1535,7 +1543,7 @@
        PRC_SET_ERROR(C_ERR_PAGOS_EFECTUADOS,
                      'Ya se efectuaron pagos para el siniestro. El siniestro no se puede anular.',
                      'RN-045', P_RES);
-@@ -2872,21 +3140,25 @@
+@@ -2881,21 +3150,25 @@
      V_CUENTA NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1561,7 +1569,7 @@
        SELECT COUNT(1)
          INTO V_CUENTA
          FROM RSGOS_VGNTES_AVLOR
-@@ -2895,6 +3167,7 @@
+@@ -2904,6 +3177,7 @@
           AND RVL_CDGO_AMPRO = C_AMPARO_BASICO
           AND RVL_RAM_CDGO = V_RAMO;
        IF V_CUENTA = 0 THEN
@@ -1569,7 +1577,7 @@
          P_CTX.DVA_DIAS_DSFSE := P_CTX.ANT_DIAS_DSFSE;
          PRC_SET_ERROR(C_ERR_SIN_VALOR_AVISADO_BASICO,
                        'El Siniestro No Tiene el Valor Avisado para el Amparo Basico', 'RN-078-A', P_RES);
-@@ -2919,14 +3192,18 @@
+@@ -2928,14 +3202,18 @@
      V_AJUSTE NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1588,7 +1596,7 @@
        RETURN;
      END IF;
      P_CTX.AMS_VLOR_AVSDO     := NVL(P_CTX.AMS_VLOR_AVSDO, 0) + V_AJUSTE;
-@@ -2948,15 +3225,18 @@
+@@ -2957,15 +3235,18 @@
      V_DESDE DATE;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1607,7 +1615,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -2966,11 +3246,13 @@
+@@ -2975,11 +3256,13 @@
         WHERE POL_NMRO_PLZA = NVL(P_CTX.SNA_NMRO_PLZA, P_CTX.NMRO_PLZA);
      EXCEPTION
        WHEN NO_DATA_FOUND OR TOO_MANY_ROWS THEN
@@ -1621,7 +1629,7 @@
        PRC_SET_ERROR(C_ERR_DIA_MORA_DIFERENTE_VIGENCIA,
                      'El dia de la fecha mora es diferente al dia de la fecha de vigencia de la poliza. '
                      || TO_CHAR(V_DESDE, 'DD/MM/YYYY') || '  Verifique y cambie la fecha mora',
-@@ -2995,16 +3277,19 @@
+@@ -3004,16 +3287,19 @@
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.VLDO <> 'N'
         OR NVL(P_CTX.TIPO_POLIZA, ' ') <> C_TPO_POLIZA_INDIVIDUAL THEN
@@ -1641,7 +1649,7 @@
        SELECT COUNT(1)
          INTO V_CUENTA
          FROM VLRES_SNSTROS V
-@@ -3013,6 +3298,7 @@
+@@ -3022,6 +3308,7 @@
           AND P.VPR_ESTDO_CNTA = 'S';
      END IF;
      IF V_CUENTA = 0 THEN
@@ -1649,7 +1657,7 @@
        RETURN;
      END IF;
      SELECT MIN(LQT_FCHA_DSDE)
-@@ -3021,6 +3307,7 @@
+@@ -3030,6 +3317,7 @@
       WHERE LQT_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
         AND LQT_FCHA_MRA = V_MORA;
      IF V_DESDE <> V_MORA THEN
@@ -1657,7 +1665,7 @@
        PRC_SET_ERROR(C_ERR_FECHA_DESDE_LIQUIDACION,
                      'La fecha desde de la liquidacion es : ' || TO_CHAR(V_DESDE, 'DD/MM/YYYY')
                      || ' y es diferente a la fecha de mora..Si cambio la fecha de mora de enter para confirmarla',
-@@ -3042,14 +3329,19 @@
+@@ -3051,14 +3339,19 @@
      V_FECHA DATE;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.MODO <> 'A' THEN
@@ -1677,7 +1685,7 @@
          P_CTX.SNA_MARCA_OPERA_SNSTRO := 'S';
        END IF;
      END IF;
-@@ -3068,9 +3360,11 @@
+@@ -3077,9 +3370,11 @@
      V_INDICE PLS_INTEGER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1689,7 +1697,7 @@
        P_CTX.SNA_DSCRPCION_ESTDO := NULL;
        V_INDICE := P_CTX.CONCEPTOS.FIRST;
        WHILE V_INDICE IS NOT NULL LOOP
-@@ -3078,6 +3372,7 @@
+@@ -3087,6 +3382,7 @@
             AND P_CTX.CONCEPTOS(V_INDICE).VLOR1 IS NOT NULL AND P_CTX.CONCEPTOS(V_INDICE).VLOR2 IS NOT NULL
             AND P_CTX.CONCEPTOS(V_INDICE).VLOR1 <> P_CTX.CONCEPTOS(V_INDICE).VLOR2
             AND P_CTX.CONCEPTOS(V_INDICE).VLOR1 <> 0 AND P_CTX.CONCEPTOS(V_INDICE).VLOR2 <> 0 THEN
@@ -1697,7 +1705,7 @@
            P_CTX.SNA_DSCRPCION_ESTDO := C_DSCRPCION_AUMENTO;
          END IF;
          V_INDICE := P_CTX.CONCEPTOS.NEXT(V_INDICE);
-@@ -3100,9 +3395,11 @@
+@@ -3109,9 +3405,11 @@
      V_GUARDADOS NUMBER := 0;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1709,7 +1717,7 @@
        SELECT COUNT(1)
          INTO V_GUARDADOS
          FROM VLRES_SNSTROS
-@@ -3113,6 +3410,7 @@
+@@ -3122,6 +3420,7 @@
      P_CTX.CONCEPTOS_RESTANTES := V_GUARDADOS
                                   + CASE WHEN P_CTX.CONCEPTO_BORRADO IS NULL THEN P_CTX.CONCEPTOS.COUNT ELSE 0 END;
      IF P_CTX.CONCEPTOS_RESTANTES = 0 THEN
@@ -1717,7 +1725,7 @@
        PRC_SET_ERROR(C_ERR_SIN_CONCEPTOS,
                      'No puede borrar todos los conceptos del siniestro. Verifique', 'RN-NEW-104', P_RES);
      END IF;
-@@ -3131,6 +3429,7 @@
+@@ -3140,6 +3439,7 @@
      V_RAMO VARCHAR2(2) := NVL(P_CTX.SNA_RAM_CDGO, NVL(P_CTX.RAM_CDGO, C_CNF_RAMO));
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.SNA_NMRO_SNSTRO IS NOT NULL THEN
@@ -1725,7 +1733,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -3138,6 +3437,7 @@
+@@ -3147,6 +3447,7 @@
        P_CTX.SNA_RAM_CDGO    := V_RAMO;
      EXCEPTION
        WHEN OTHERS THEN
@@ -1733,7 +1741,7 @@
          PRC_LOG('CONSECUTIVO', SQLCODE);
          PRC_SET_ERROR(C_ERR_CONSECUTIVO_SINIESTRO, 'Error en el consecutivo del siniestro..',
                        'RN-033', P_RES);
-@@ -3157,12 +3457,15 @@
+@@ -3166,12 +3467,15 @@
                                       P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1749,7 +1757,7 @@
        RETURN;
      END IF;
      P_CTX.SNA_ESTDO_SNSTRO       := C_ESTDO_SNSTRO_INICIAL;
-@@ -3173,6 +3476,7 @@
+@@ -3182,6 +3486,7 @@
      P_CTX.SNA_POLIZA_SIMON       := P_CTX.POLIZA_SIMON;
      P_CTX.SNA_CBRDOR             := NULL;
      IF P_CTX.NMRO_PLZA IS NOT NULL THEN
@@ -1757,7 +1765,7 @@
        P_CTX.SNA_NMRO_PLZA := P_CTX.NMRO_PLZA;
        P_CTX.SNA_CLSE_PLZA := P_CTX.CLSE_PLZA;
        P_CTX.SNA_RAM_CDGO  := P_CTX.RAM_CDGO;
-@@ -3192,12 +3496,16 @@
+@@ -3201,12 +3506,16 @@
      V_CERTIFICADO NUMBER;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1774,7 +1782,7 @@
        PRC_LOG('CERTIFICADO', V_CERTIFICADO);
        P_CTX.SNA_NMRO_CRTFCDO := V_CERTIFICADO;
        P_CTX.SNA_FCHA_ULTMO_PGO := NULL;
-@@ -3219,6 +3527,7 @@
+@@ -3228,6 +3537,7 @@
                                       P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.MODO <> 'A' THEN
@@ -1782,7 +1790,7 @@
        RETURN;
      END IF;
      P_CTX.DVA_ESTDO       := C_ESTDO_DEUDA_VIGENTE;
-@@ -3241,6 +3550,7 @@
+@@ -3250,6 +3560,7 @@
                                        P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.AMS_EXISTE = 'S' THEN
@@ -1790,7 +1798,7 @@
        RETURN;
      END IF;
      P_CTX.AMS_CAUSA_SNSTRO := NVL(P_CTX.AMS_CAUSA_SNSTRO, P_CTX.SNA_CAUSA_SNSTRO);
-@@ -3266,6 +3576,7 @@
+@@ -3275,6 +3586,7 @@
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO)
         OR P_CTX.SNA_NMRO_SNSTRO IS NULL THEN
@@ -1798,7 +1806,7 @@
        RETURN;
      END IF;
      V_CONCEPTO := P_CTX.CONCEPTOS(P_CTX.IDX_CONCEPTO);
-@@ -3282,6 +3593,7 @@
+@@ -3291,6 +3603,7 @@
                                        THEN 'S' ELSE 'N' END;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -1806,7 +1814,7 @@
          V_CONCEPTO.EXISTE       := 'N';
          V_CONCEPTO.CAMBIO_AVSDO := 'N';
      END;
-@@ -3302,6 +3614,7 @@
+@@ -3311,6 +3624,7 @@
    BEGIN
      P_CTX.NMRO_SLCTUD_ARR := NULL;
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.PRS_NMRO_IDNTFCCION IS NULL THEN
@@ -1814,7 +1822,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -3312,9 +3625,11 @@
+@@ -3321,9 +3635,11 @@
           WHERE ARR_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD;
        EXCEPTION
          WHEN NO_DATA_FOUND THEN
@@ -1826,7 +1834,7 @@
          SELECT ARR_NMRO_SLCTUD
            INTO P_CTX.NMRO_SLCTUD_ARR
            FROM ARRNDTRIOS
-@@ -3323,6 +3638,7 @@
+@@ -3332,6 +3648,7 @@
             AND ARR_SES_NMRO = V_PRINCIPAL
             AND ARR_ESTDO = 'A';
        ELSE
@@ -1834,7 +1842,7 @@
          SELECT ARR_NMRO_SLCTUD
            INTO P_CTX.NMRO_SLCTUD_ARR
            FROM ARRNDTRIOS
-@@ -3333,9 +3649,11 @@
+@@ -3342,9 +3659,11 @@
        END IF;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -1846,7 +1854,7 @@
          PRC_LOG('NRO_SOL', SQLCODE);
          PRC_SET_ERROR(C_ERR_PERSISTENCIA_ARRENDATARIOS,
                        'Error consultando el ultimo numero radicado', 'RN-NEW-54', P_RES);
-@@ -3358,6 +3676,7 @@
+@@ -3367,6 +3686,7 @@
    BEGIN
      G_ENTRADA_LIQUIDACION := V_VACIA;
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1854,7 +1862,7 @@
        RETURN;
      END IF;
      G_ENTRADA_LIQUIDACION.P_USUARIO      := P_ENTRADA.P_USUARIO;
-@@ -3373,6 +3692,7 @@
+@@ -3382,6 +3702,7 @@
      G_ENTRADA_LIQUIDACION.P_CAMBIO_FECHA := NVL(P_CTX.CAMBIO_MORA, 'N');
      G_ENTRADA_LIQUIDACION.P_VLDO         := NVL(P_CTX.VLDO, 'N');
      IF NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1862,7 +1870,7 @@
        -- Borrado de concepto: el concepto viene en CONCEPTO_BORRADO, no en la lista (DA-32, D-12)
        G_ENTRADA_LIQUIDACION.P_CNCPTO_VLOR := P_CTX.CONCEPTO_BORRADO;
        RETURN;
-@@ -3407,16 +3727,23 @@
+@@ -3416,16 +3737,23 @@
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR P_CTX.MODO <> 'M'
         OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
@@ -1888,7 +1896,7 @@
        PRC_LOG('EDICION_CONCEPTO', V_RES_LIQ.CODIGO);
        PRC_SET_ERROR(C_ERR_LIQUIDACION, V_RES_LIQ.MENSAJE, V_RES_LIQ.REGLA, P_RES);
      END IF;
-@@ -3435,6 +3762,7 @@
+@@ -3444,6 +3772,7 @@
    BEGIN
      P_CTX.FCHA_VNCMNTO_LIMITE := NULL;
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1896,7 +1904,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -3452,6 +3780,7 @@
+@@ -3461,6 +3790,7 @@
                                     AND HL1.HST_SOLICITUD = P_ENTRADA.P_NMRO_SLCTUD);
      EXCEPTION
        WHEN OTHERS THEN
@@ -1904,7 +1912,7 @@
          P_CTX.FCHA_VNCMNTO_LIMITE := NULL;
          PRC_LOG('LIMITE_COBERTURA', SQLCODE);
      END;
-@@ -3476,6 +3805,7 @@
+@@ -3485,6 +3815,7 @@
      P_CTX.HAY_AJUSTE_CANON := 'N';
      P_CTX.HAY_AJUSTE_CUOTA := 'N';
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1912,7 +1920,7 @@
        RETURN;
      END IF;
      BEGIN
-@@ -3492,6 +3822,7 @@
+@@ -3501,6 +3832,7 @@
           GROUP BY R.RVL_VLOR;
        EXCEPTION
          WHEN NO_DATA_FOUND THEN
@@ -1920,7 +1928,7 @@
            V_SEGURO_CANON := 0;
            V_SINIES_CANON := 0;
        END;
-@@ -3508,21 +3839,25 @@
+@@ -3517,21 +3849,25 @@
           GROUP BY R.RVL_VLOR;
        EXCEPTION
          WHEN NO_DATA_FOUND THEN
@@ -1946,7 +1954,7 @@
        P_CTX.AJUSTE_CUOTA_DIF := V_SEGURO_CUOTA - V_SINIES_CUOTA;
        P_CTX.HAY_AJUSTE_CUOTA := 'S';
      END IF;
-@@ -3551,6 +3886,7 @@
+@@ -3560,6 +3896,7 @@
      V_TPO_B   VARCHAR2(1);
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -1954,7 +1962,7 @@
        RETURN;
      END IF;
      SELECT NVL(SUM(VLD_VLOR_PGDO_AFNZDO), 0)
-@@ -3578,16 +3914,22 @@
+@@ -3587,16 +3924,22 @@
      FOR V_I IN 1 .. V_ORDEN.COUNT LOOP
        V_INDICE := V_ORDEN(V_I);
        IF NVL(P_CTX.CONCEPTOS(V_INDICE).VSN_VLOR_CNSTTDO, 0) <> 0 THEN
@@ -1977,7 +1985,7 @@
          V_VALOR := 0;
        END IF;
        P_CTX.CONCEPTOS(V_INDICE).VLOR_DEUDA := V_VALOR;
-@@ -3610,11 +3952,13 @@
+@@ -3619,11 +3962,13 @@
    BEGIN
      P_CTX.VLOR_RESERVA := 0;
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NVL(P_CTX.TIPO_POLIZA, ' ') <> C_TPO_POLIZA_RESERVA THEN
@@ -1991,7 +1999,7 @@
          P_CTX.VLOR_RESERVA := P_CTX.VLOR_RESERVA + NVL(P_CTX.CONCEPTOS(V_INDICE).DRV_ASGRDO, 0);
        END IF;
        V_INDICE := P_CTX.CONCEPTOS.NEXT(V_INDICE);
-@@ -3645,6 +3989,7 @@
+@@ -3654,6 +3999,7 @@
           AND RVL_RAM_CDGO = V_RAMO;
    BEGIN
      IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NVL(P_CTX.DVA_DIAS_DSFSE, 0) <= 0 THEN
@@ -1999,7 +2007,7 @@
        RETURN;
      END IF;
      FOR R_ASEGURADO IN C_ASEGURADOS LOOP
-@@ -3724,11 +4069,13 @@
+@@ -3733,11 +4079,13 @@
           AND ROWNUM = 1;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -2013,7 +2021,7 @@
        P_CTX.NMRO_PLZA     := V_NMRO_PLZA;
        P_CTX.CLSE_PLZA     := V_CLSE_PLZA;
        P_CTX.RAM_CDGO      := V_RAM_CDGO;
-@@ -3777,6 +4124,7 @@
+@@ -3786,6 +4134,7 @@
        P_CTX.SVE_VSN_VLOR_CNSTTDO := V_NUEVO.VSN_VLOR_CNSTTDO;
      END LOOP;
      IF V_CONCEPTOS.COUNT > 0 THEN
@@ -2021,7 +2029,7 @@
        P_CTX.CONCEPTOS := V_CONCEPTOS;
      END IF;
    END PRC_CARGAR_PERIODO_VIGENTE;
-@@ -3840,12 +4188,14 @@
+@@ -3849,12 +4198,14 @@
         WHERE ROWNUM = 1;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -2036,7 +2044,7 @@
        P_CTX.NMRO_PLZA     := V_NMRO_PLZA;
        P_CTX.CLSE_PLZA     := V_CLSE_PLZA;
        P_CTX.RAM_CDGO      := V_RAM_CDGO;
-@@ -3855,16 +4205,19 @@
+@@ -3864,16 +4215,19 @@
      END IF;
      FOR R_AMPARO IN C_AMPARO LOOP
        IF V_VARIANTE AND P_CTX.RETIRADA = 'S' THEN
@@ -2056,7 +2064,7 @@
          P_CTX.SNA_VLOR_AVSDO   := NVL(P_CTX.SNA_VLOR_AVSDO, 0) + R_AMPARO.RRA_VLOR_ASGRDO_FLTNTE * V_PRDOS;
          P_CTX.SNA_VLOR_CNSTTDO := NVL(P_CTX.SNA_VLOR_CNSTTDO, 0) + R_AMPARO.RRA_VLOR_ASGRDO_FLTNTE * V_PRDOS;
          P_CTX.AMS_VLOR_AVSDO   := NVL(P_CTX.AMS_VLOR_AVSDO, 0) + R_AMPARO.RRA_VLOR_ASGRDO_FLTNTE * V_PRDOS;
-@@ -3888,11 +4241,13 @@
+@@ -3897,11 +4251,13 @@
        V_INDICE := NULL;
        FOR I IN 1 .. P_CTX.CONCEPTOS.COUNT LOOP
          IF P_CTX.CONCEPTOS(I).CNCPTO_VLOR = R_VALOR.RAV_CNCPTO_VLOR THEN
@@ -2070,7 +2078,7 @@
          V_NUEVO := V_VACIO;
          V_NUEVO.CNCPTO_VLOR      := R_VALOR.RAV_CNCPTO_VLOR;
          V_NUEVO.PRDOS            := V_PRDOS;
-@@ -3909,6 +4264,7 @@
+@@ -3918,6 +4274,7 @@
          V_INDICE := P_CTX.CONCEPTOS.COUNT + 1;
          P_CTX.CONCEPTOS(V_INDICE) := V_NUEVO;
        ELSIF V_VARIANTE AND P_CTX.RETIRADA = 'S' THEN
@@ -2078,7 +2086,7 @@
          P_CTX.CONCEPTOS(V_INDICE).PRDOS            := 1;
          P_CTX.CONCEPTOS(V_INDICE).DRV_VLOR_AVSDO   := R_VALOR.RAV_VLOR;
          P_CTX.CONCEPTOS(V_INDICE).DRV_VLOR_CNSTTDO := R_VALOR.RAV_VLOR;
-@@ -3919,8 +4275,10 @@
+@@ -3928,8 +4285,10 @@
          P_CTX.CONCEPTOS(V_INDICE).DIAS2            := V_PRDOS * C_DIAS_MES_COMERCIAL;
          P_CTX.CONCEPTOS(V_INDICE).VLOR2            := R_VALOR.RAV_VLOR;
        ELSE
@@ -2089,7 +2097,7 @@
            P_CTX.CONCEPTOS(V_INDICE).DRV_VLOR_AVSDO := (R_VALOR.RAV_VLOR * V_PRDOS
                + P_CTX.CONCEPTOS(V_INDICE).DRV_VLOR_AVSDO * NVL(P_CTX.CONCEPTOS(V_INDICE).PRDOS, 0)) / V_TOTAL;
            P_CTX.CONCEPTOS(V_INDICE).DRV_VLOR_CNSTTDO := (R_VALOR.RAV_VLOR * V_PRDOS
-@@ -3999,12 +4357,14 @@
+@@ -4008,12 +4367,14 @@
         WHERE ROWNUM = 1;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -2104,7 +2112,7 @@
        P_CTX.NMRO_PLZA     := V_NMRO_PLZA;
        P_CTX.CLSE_PLZA     := V_CLSE_PLZA;
        P_CTX.RAM_CDGO      := V_RAM_CDGO;
-@@ -4033,6 +4393,7 @@
+@@ -4042,6 +4403,7 @@
      P_CTX.SVE_AMS_VLOR_CNSTTDO := P_CTX.AMS_VLOR_CNSTTDO;
      FOR R_VALOR IN C_VALOR LOOP
        IF R_VALOR.VPR_VLOR_RCPRCION IS NULL THEN
@@ -2112,7 +2120,7 @@
          PRC_SET_ERROR(C_ERR_CONCEPTO_NO_EXISTE,
                        'El concepto no tiene concepto de recuperacion asociado', 'RN-NEW-71', P_RES);
          RETURN;
-@@ -4040,11 +4401,13 @@
+@@ -4049,11 +4411,13 @@
        V_INDICE := NULL;
        FOR I IN 1 .. P_CTX.CONCEPTOS.COUNT LOOP
          IF P_CTX.CONCEPTOS(I).CNCPTO_VLOR = R_VALOR.VPR_VLOR_RCPRCION THEN
@@ -2126,7 +2134,7 @@
          V_NUEVO := V_VACIO;
          V_NUEVO.CNCPTO_VLOR      := R_VALOR.VPR_VLOR_RCPRCION;
          V_NUEVO.PRDOS            := V_PRDOS;
-@@ -4060,8 +4423,10 @@
+@@ -4069,8 +4433,10 @@
          V_INDICE := P_CTX.CONCEPTOS.COUNT + 1;
          P_CTX.CONCEPTOS(V_INDICE) := V_NUEVO;
        ELSE
@@ -2137,7 +2145,7 @@
            P_CTX.CONCEPTOS(V_INDICE).DRV_VLOR_AVSDO := (R_VALOR.RAV_VLOR * V_PRDOS
                + P_CTX.CONCEPTOS(V_INDICE).DRV_VLOR_AVSDO * NVL(P_CTX.CONCEPTOS(V_INDICE).PRDOS, 0)) / V_TOTAL;
          END IF;
-@@ -4100,26 +4465,36 @@
+@@ -4109,26 +4475,36 @@
      V_RAM_CDGO  RSGOS_VGNTES.RVI_RAM_CDGO%TYPE;
    BEGIN
      IF TRUNC(V_SIGUIENTE) >= TRUNC(P_CTX.RV_FCHA_DSDE) THEN
@@ -2174,7 +2182,7 @@
        END IF;
        P_CTX.PERIODOS := V_PERIODOS;
        RETURN;
-@@ -4132,6 +4507,7 @@
+@@ -4141,6 +4517,7 @@
           AND ROWNUM = 1;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -2182,7 +2190,7 @@
          PRC_SET_ERROR(C_ERR_CONSULTA_VALORES_SEGURO,
                        'No se encontro el riesgo vigente de la solicitud', 'RN-NEW-64', P_RES);
          RETURN;
-@@ -4139,7 +4515,9 @@
+@@ -4148,7 +4525,9 @@
      P_CTX.NMRO_PLZA := V_NMRO_PLZA;
      P_CTX.CLSE_PLZA := V_CLSE_PLZA;
      P_CTX.RAM_CDGO  := V_RAM_CDGO;
@@ -2192,7 +2200,7 @@
    END PRC_RESOLVER_CARGA_MORA_ANTERIOR_SIN_RECIBO;
  
    /*
-@@ -4169,6 +4547,7 @@
+@@ -4178,6 +4557,7 @@
         AND TRUNC(RIR_FCHA_DSDE_ACTUAL) <= TRUNC(P_CTX.FCHA_MRA)
         AND ROWNUM = 1;
      IF TRUNC(P_CTX.FCHA_MRA) >= TRUNC(P_CTX.RV_FCHA_DSDE) THEN
@@ -2200,7 +2208,7 @@
        SELECT COUNT(*) INTO V_HAY_AMP
          FROM RSGOS_VGNTES_AMPRO A
         INNER JOIN AMPROS_PRDCTO B
-@@ -4178,27 +4557,37 @@
+@@ -4187,27 +4567,37 @@
           AND TRUNC(A.RVA_FCHA_DSDE_ACTUAL) <= TRUNC(P_CTX.FCHA_MRA)
           AND ROWNUM = 1;
        IF V_HAY_AMP > 0 THEN
@@ -2238,7 +2246,7 @@
        V_PLAN(2).ORIGEN := 'R'; V_PLAN(2).FECHA := P_CTX.FCHA_MRA; V_PLAN(2).PRDOS := 1;
        P_CTX.AMBOS      := 'S';
        P_CTX.MODO_MIXTO := 'S';
-@@ -4207,9 +4596,15 @@
+@@ -4216,9 +4606,15 @@
        P_CTX.PERIODOS           := V_PLAN(I).PRDOS;
        P_CTX.FCHA_DSDE_PERIODO1 := V_PLAN(I).FECHA;
        IF V_PLAN(I).ORIGEN = 'V' THEN
@@ -2254,7 +2262,7 @@
        END IF;
        P_CTX.PERIODOS := V_PERIODOS;
        EXIT WHEN NVL(P_RES.CODIGO, C_OK) <> C_OK;
-@@ -4237,45 +4632,60 @@
+@@ -4246,45 +4642,60 @@
      V_DESFASE   NUMBER;
      V_INDICE    PLS_INTEGER;
    BEGIN
@@ -2316,7 +2324,7 @@
          P_CTX.DVA_VLOR_DSFSE := (P_CTX.CONCEPTOS(V_INDICE).VSN_VLOR_CNSTTDO / V_PER) * V_PER;
          P_CTX.DVA_DIAS_DSFSE := V_PER * C_DIAS_MES_COMERCIAL;
          P_CTX.DESFASE_ACTIVO := 'S';
-@@ -4303,6 +4713,7 @@
+@@ -4312,6 +4723,7 @@
      IF P_CTX.ADICIONALES = 'N' AND V_PRIMERO IS NOT NULL
         AND P_CTX.FCHA_MRA < P_CTX.CONCEPTOS(V_PRIMERO).FCHA_DSDE1
         AND P_CTX.AMBOS = 'N' THEN
@@ -2324,7 +2332,7 @@
        P_CTX.FCHA_MRA := P_CTX.CONCEPTOS(V_PRIMERO).FCHA_DSDE1;
      END IF;
    END PRC_AJUSTAR_MORA_A_PERIODO;
-@@ -4324,6 +4735,7 @@
+@@ -4333,6 +4745,7 @@
    BEGIN
      P_CTX.VLDO := 'N';
      IF P_CTX.TIPO_POLIZA <> C_TPO_POLIZA_INDIVIDUAL THEN
@@ -2332,7 +2340,7 @@
        RETURN;
      END IF;
      -- PENDIENTE: D-10, confirmar nombre y firma de SIM_PCK_CONSULTA_SINIESTRO.FUN_POLIZA_VIG_LIBERTADOR
-@@ -4340,12 +4752,14 @@
+@@ -4349,12 +4762,14 @@
                               WHERE B.POLIZA_SIMON = A.POLIZA_SIMON);
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -2347,7 +2355,7 @@
        RETURN;
      END IF;
      P_CTX.SNA_POLIZA_SIMON := V_PLZA_SMON;
-@@ -4353,6 +4767,7 @@
+@@ -4362,6 +4777,7 @@
      IF V_INDICE IS NOT NULL
         AND P_CTX.FCHA_MRA > P_CTX.SIMON_FCHA_DSDE
         AND P_CTX.CONCEPTOS(V_INDICE).FCHA_HSTA1 > P_CTX.SIMON_FCHA_HSTA THEN
@@ -2355,7 +2363,7 @@
        P_CTX.VLDO := 'S';
        PRC_LOG('VIGENCIA_SIMON', 'recorte a un periodo');
        WHILE V_INDICE IS NOT NULL LOOP
-@@ -4390,12 +4805,14 @@
+@@ -4399,12 +4815,14 @@
      V_TOTAL     NUMBER;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -2370,7 +2378,7 @@
        BEGIN
          SELECT RVL_VLOR INTO V_VLOR
            FROM RSGOS_VGNTES_AVLOR
-@@ -4407,8 +4824,10 @@
+@@ -4416,8 +4834,10 @@
             AND RVL_CNCPTO_VLOR = P_CTX.CONCEPTOS(V_IDX).CNCPTO_VLOR;
        EXCEPTION
          WHEN NO_DATA_FOUND THEN
@@ -2381,7 +2389,7 @@
            PRC_SET_ERROR(C_ERR_CONSULTA_VALORES_SEGURO, 'Valores del seguro duplicados', 'RN-126-A', P_RES);
            RETURN;
        END;
-@@ -4421,6 +4840,7 @@
+@@ -4430,6 +4850,7 @@
        P_CTX.CONCEPTOS(V_IDX).DIAS1            := V_DIAS;
        P_CTX.CONCEPTOS(V_IDX).VLOR1            := V_VLOR;
      ELSIF P_CTX.CONCEPTOS(V_IDX).ORIGEN = 'R' THEN
@@ -2389,7 +2397,7 @@
        BEGIN
          SELECT A.RAV_VLOR INTO V_VLOR
            FROM RSGOS_RCBOS_AVLOR A
-@@ -4437,13 +4857,16 @@
+@@ -4446,13 +4867,16 @@
                   WHERE ROWNUM = 1);
        EXCEPTION
          WHEN NO_DATA_FOUND THEN
@@ -2406,7 +2414,7 @@
          P_CTX.CONCEPTOS(V_IDX).DRV_VLOR_CNSTTDO :=
            (NVL(P_CTX.CONCEPTOS(V_IDX).DRV_VLOR_CNSTTDO, 0) * NVL(P_CTX.CONCEPTOS(V_IDX).PRDOS, 0)
             + V_VLOR * V_PRDOS) / V_TOTAL;
-@@ -4455,6 +4878,7 @@
+@@ -4464,6 +4888,7 @@
        P_CTX.CONCEPTOS(V_IDX).DIAS2            := V_DIAS;
        P_CTX.CONCEPTOS(V_IDX).VLOR2            := V_VLOR;
      ELSE
@@ -2414,7 +2422,7 @@
        PRC_SET_ERROR(C_ERR_INTERNO, 'Origen de periodo no reconocido', 'RN-126-A', P_RES);
      END IF;
    END PRC_CALCULAR_PERIODOS_CONCEPTO_UNICO;
-@@ -4482,6 +4906,7 @@
+@@ -4491,6 +4916,7 @@
      V_UNO       NUMBER := 1;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -2422,7 +2430,7 @@
        PRC_SET_ERROR(C_ERR_CONCEPTO_NO_EXISTE, 'El concepto no esta cargado', 'RN-NEW-72', P_RES);
        RETURN;
      END IF;
-@@ -4493,29 +4918,40 @@
+@@ -4502,29 +4928,40 @@
       WHERE RIR_NMRO_ITEM = P_ENTRADA.P_NMRO_SLCTUD
         AND TRUNC(RIR_FCHA_DSDE_ACTUAL) <= TRUNC(V_SIGUIENTE) AND ROWNUM = 1;
      IF P_CTX.HAY_RIESGO_VIGENTE <> 'S' THEN
@@ -2463,7 +2471,7 @@
        PRC_AGREGAR_ADVERTENCIA(C_NTF_SEGURO_NO_VIGENTE_MORA,
                                'El seguro no esta Vigente en la Fecha de Mora', P_CTX);
      END IF;
-@@ -4523,7 +4959,9 @@
+@@ -4532,7 +4969,9 @@
        P_CTX.PERIODOS           := V_PLAN(I).PRDOS;
        P_CTX.FCHA_DSDE_PERIODO1 := V_PLAN(I).FECHA;
        P_CTX.CONCEPTOS(V_IDX).ORIGEN := V_PLAN(I).ORIGEN;
@@ -2473,7 +2481,7 @@
        P_CTX.PERIODOS := V_PERIODOS;
        EXIT WHEN NVL(P_RES.CODIGO, C_OK) <> C_OK;
      END LOOP;
-@@ -4561,12 +4999,16 @@
+@@ -4570,12 +5009,16 @@
      P_CTX.SNA_VLOR_AVSDO := 0;   P_CTX.SNA_VLOR_CNSTTDO := 0;
      P_CTX.SUM_SNA_VLOR_AVSDO := 0; P_CTX.SUM_SNA_VLOR_CNSTTDO := 0;
      IF P_CTX.ADICIONALES <> 'N' THEN
@@ -2491,7 +2499,7 @@
        RETURN;
      END IF;
      V_MRA      := P_CTX.FCHA_MRA;
-@@ -4577,14 +5019,20 @@
+@@ -4586,14 +5029,20 @@
       WHERE RIR_NMRO_ITEM = P_ENTRADA.P_NMRO_SLCTUD
         AND TRUNC(RIR_FCHA_DSDE_ACTUAL) <= TRUNC(V_MRA) AND ROWNUM = 1;
      IF P_CTX.HAY_RIESGO_VIGENTE <> 'S' THEN
@@ -2512,7 +2520,7 @@
        V_PLAN(1).ORIGEN := 'V'; V_PLAN(1).FECHA := V_MRA; V_PLAN(1).PRDOS := V_PERIODOS;
        SELECT COUNT(*) INTO V_HAY_AMP
          FROM RSGOS_VGNTES_AMPRO A
-@@ -4594,15 +5042,20 @@
+@@ -4603,15 +5052,20 @@
           AND A.RVA_NMRO_ITEM = P_ENTRADA.P_NMRO_SLCTUD
           AND TRUNC(A.RVA_FCHA_DSDE_ACTUAL) <= TRUNC(V_MRA) AND ROWNUM = 1;
        IF V_HAY_AMP = 0 AND V_HAY_RCB > 0 THEN
@@ -2533,7 +2541,7 @@
            V_SIGUIENTE := ADD_MONTHS(V_SIGUIENTE, 1);
            V_NUM := 1;
          END IF;
-@@ -4611,11 +5064,15 @@
+@@ -4620,11 +5074,15 @@
          P_CTX.DESFASE_ACTIVO := 'N';
        END IF;
      ELSE
@@ -2549,7 +2557,7 @@
          RETURN;
        END IF;
        V_PLAN(1).ORIGEN := 'V'; V_PLAN(1).FECHA := P_CTX.RV_FCHA_DSDE; V_PLAN(1).PRDOS := V_NUM;
-@@ -4630,11 +5087,16 @@
+@@ -4639,11 +5097,16 @@
         WHERE RIR_NMRO_ITEM = P_ENTRADA.P_NMRO_SLCTUD
           AND TRUNC(RIR_FCHA_DSDE_ACTUAL) <= TRUNC(P_CTX.RV_FCHA_DSDE) AND ROWNUM = 1;
        IF V_HAY_AMP = 0 THEN
@@ -2566,7 +2574,7 @@
            V_PLAN(1).FECHA := P_CTX.FCHA_AUMENTO_RIESGO;
            V_PLAN(1).PRDOS := V_GLOBAL - 1;
            V_PLAN(2).ORIGEN := 'R'; V_PLAN(2).FECHA := P_CTX.RV_FCHA_DSDE; V_PLAN(2).PRDOS := 1;
-@@ -4647,9 +5109,15 @@
+@@ -4656,9 +5119,15 @@
        P_CTX.PERIODOS           := V_PLAN(I).PRDOS;
        P_CTX.FCHA_DSDE_PERIODO1 := V_PLAN(I).FECHA;
        IF V_PLAN(I).ORIGEN = 'V' THEN
@@ -2582,7 +2590,7 @@
        END IF;
        P_CTX.PERIODOS := V_PERIODOS;
        EXIT WHEN NVL(P_RES.CODIGO, C_OK) <> C_OK;
-@@ -4672,10 +5140,12 @@
+@@ -4681,10 +5150,12 @@
    BEGIN
      IF P_CTX.CAMBIO_MORA <> 'S' OR P_CTX.VLDO <> 'N'
         OR P_CTX.FCHA_MRA < V_CORTE OR TO_CHAR(P_CTX.FCHA_MRA, 'DD') = '01' THEN
@@ -2595,7 +2603,7 @@
          P_CTX.CONCEPTOS(V_INDICE).FCHA_DSDE1 := P_CTX.FCHA_MRA;
          P_CTX.CONCEPTOS(V_INDICE).FCHA_HSTA1 := ADD_MONTHS(P_CTX.FCHA_MRA, 1) - 1;
          P_CTX.CONCEPTOS(V_INDICE).DIAS1      := C_DIAS_MES_COMERCIAL;
-@@ -4701,6 +5171,7 @@
+@@ -4710,6 +5181,7 @@
      V_IDX PLS_INTEGER := P_CTX.IDX_CONCEPTO;
    BEGIN
      IF NVL(P_CTX.SNA_DSCRPCION_ESTDO, ' ') <> C_DSCRPCION_AUMENTO THEN
@@ -2603,7 +2611,7 @@
        P_CTX.CONCEPTOS(V_IDX).VSN_VLOR_CNSTTDO := P_CTX.CONCEPTOS(V_IDX).DRV_VLOR_CNSTTDO * P_CTX.CONCEPTOS(V_IDX).PRDOS;
        P_CTX.AMS_VLOR_CNSTTDO     := NVL(P_CTX.AMS_VLOR_CNSTTDO, 0)
                                      - (P_CTX.CONCEPTOS(V_IDX).DRV_VLOR_CNSTTDO * (P_CTX.PERIODOS - C_MAX_PERIODOS_INDEMNIZABLES));
-@@ -4709,7 +5180,9 @@
+@@ -4718,7 +5190,9 @@
        P_CTX.SUM_SNA_VLOR_CNSTTDO := NVL(P_CTX.SUM_SNA_VLOR_CNSTTDO, 0)
                                      - (P_CTX.CONCEPTOS(V_IDX).DRV_VLOR_CNSTTDO * (P_CTX.PERIODOS - C_MAX_PERIODOS_INDEMNIZABLES));
      ELSE
@@ -2613,7 +2621,7 @@
          P_CTX.AMS_VLOR_CNSTTDO     := 0;
          P_CTX.SNA_VLOR_CNSTTDO     := 0;
          P_CTX.SUM_SNA_VLOR_CNSTTDO := 0;
-@@ -4754,7 +5227,9 @@
+@@ -4763,7 +5237,9 @@
        P_CTX.CONCEPTOS(V_INDICE).FCHA_DSDE2 := NULL;
        P_CTX.CONCEPTOS(V_INDICE).FCHA_HSTA2 := NULL;
        P_CTX.IDX_CONCEPTO := V_INDICE;
@@ -2623,7 +2631,7 @@
        V_INDICE := P_CTX.CONCEPTOS.NEXT(V_INDICE);
      END LOOP;
      P_CTX.IDX_CONCEPTO := V_PREVIO;
-@@ -4781,6 +5256,7 @@
+@@ -4790,6 +5266,7 @@
      WHILE V_INDICE IS NOT NULL LOOP
        P_CTX.CONCEPTOS(V_INDICE).PRDOS := C_MAX_PERIODOS_INDEMNIZABLES;
        IF NVL(P_CTX.SNA_DSCRPCION_ESTDO, ' ') <> C_DSCRPCION_AUMENTO THEN
@@ -2631,7 +2639,7 @@
          P_CTX.CONCEPTOS(V_INDICE).FCHA_HSTA1 := ADD_MONTHS(P_CTX.CONCEPTOS(V_INDICE).FCHA_DSDE1, 2) - 1;
          P_CTX.CONCEPTOS(V_INDICE).DIAS1      := 2 * C_DIAS_MES_COMERCIAL;
          P_CTX.CONCEPTOS(V_INDICE).DIAS2      := 0;
-@@ -4788,42 +5264,53 @@
+@@ -4797,42 +5274,53 @@
          P_CTX.CONCEPTOS(V_INDICE).FCHA_DSDE2 := NULL;
          P_CTX.CONCEPTOS(V_INDICE).FCHA_HSTA2 := NULL;
        ELSE
@@ -2685,7 +2693,7 @@
            P_CTX.CONCEPTOS(V_INDICE).FCHA_HSTA1 := ADD_MONTHS(V_REF, 2) - 1;
          END IF;
        END IF;
-@@ -4850,6 +5337,7 @@
+@@ -4859,6 +5347,7 @@
      WHILE V_INDICE IS NOT NULL LOOP
        P_CTX.CONCEPTOS(V_INDICE).PRDOS := C_MAX_PERIODOS_INDEMNIZABLES;
        IF P_CTX.CONCEPTOS(V_INDICE).CNCPTO_VLOR = C_CONCEPTO_CANON THEN
@@ -2693,7 +2701,7 @@
          P_CTX.AMS_VLOR_CNSTTDO     := 0;
          P_CTX.SNA_VLOR_CNSTTDO     := 0;
          P_CTX.SUM_SNA_VLOR_CNSTTDO := 0;
-@@ -4863,21 +5351,25 @@
+@@ -4872,21 +5361,25 @@
        P_CTX.SUM_SNA_VLOR_CNSTTDO := NVL(P_CTX.SUM_SNA_VLOR_CNSTTDO, 0) + (V_BASE * P_CTX.CONCEPTOS(V_INDICE).PRDOS);
        V_DESFASE := P_CTX.CONCEPTOS(V_INDICE).DRV_VLOR_AVSDO * (P_CTX.PERIODOS - P_CTX.CONCEPTOS(V_INDICE).PRDOS);
        IF P_CTX.CONCEPTOS(V_INDICE).CNCPTO_VLOR <> C_CONCEPTO_CANON THEN
@@ -2719,7 +2727,7 @@
          P_CTX.CONCEPTOS(V_INDICE).FCHA_HSTA2 := ADD_MONTHS(P_CTX.CONCEPTOS(V_INDICE).FCHA_HSTA2, -1);
        END IF;
        V_INDICE := P_CTX.CONCEPTOS.NEXT(V_INDICE);
-@@ -4904,17 +5396,23 @@
+@@ -4913,17 +5406,23 @@
      V_PRDO      NUMBER;
    BEGIN
      IF P_CTX.ADICIONALES <> 'N' OR V_PRIMERO IS NULL THEN
@@ -2743,7 +2751,7 @@
              PRC_SET_ERROR(C_ERR_PERIODOS_FRACCIONADO,
                            'Consulte al administrador del sistema # Periodos: ' || P_CTX.PERIODOS || ' '
                            || TO_CHAR(P_CTX.CONCEPTOS(V_PRIMERO).FCHA_DSDE1, 'DD/MM/YYYY'),
-@@ -4922,14 +5420,23 @@
+@@ -4931,14 +5430,23 @@
              RETURN;
            END IF;
          END IF;
@@ -2767,7 +2775,7 @@
        END IF;
      END IF;
    END PRC_DECIDIR_RECORTE_PERIODOS;
-@@ -4966,6 +5473,7 @@
+@@ -4975,6 +5483,7 @@
        P_CTX.ARRENDATARIOS(P_CTX.ARRENDATARIOS.COUNT + 1) := V_ARR;
      END LOOP;
      IF P_CTX.ARRENDATARIOS.COUNT = 0 THEN
@@ -2775,7 +2783,7 @@
        FOR R IN (SELECT N.RRN_NMRO_IDNTFCCION, N.RRN_TPO_IDNTFCCION, N.RRN_TPO_NIT
                    FROM RSGOS_RCBOS_NITS N
                   INNER JOIN CRTFCDOS C
-@@ -4997,6 +5505,7 @@
+@@ -5006,6 +5515,7 @@
        END LOOP;
      END IF;
      IF P_CTX.REQUIERE_DIRECCION = 'S' THEN
@@ -2783,7 +2791,7 @@
        FOR R IN (SELECT ARR_NMRO_IDNTFCCION, ARR_TPO_IDNTFCCION, ARR_TPO_ARRNDTRIO
                    FROM ARRENDATARIOS_APROBADOS
                   WHERE ARR_SES_NMRO = P_ENTRADA.P_NMRO_SLCTUD) LOOP
-@@ -5025,6 +5534,7 @@
+@@ -5034,6 +5544,7 @@
      V_ARR T_ARRENDATARIO_CONSULTA;
    BEGIN
      IF NVL(P_CTX.ARRENDATARIOS_INSERTADOS, 0) > 0 THEN
@@ -2791,7 +2799,7 @@
        RETURN;
      END IF;
      FOR R IN (SELECT ARR_NMRO_IDNTFCCION, ARR_TPO_IDNTFCCION, ARR_TPO_ARRNDTRIO
-@@ -5062,8 +5572,10 @@
+@@ -5071,8 +5582,10 @@
    BEGIN
      WHILE V_INDICE IS NOT NULL LOOP
        IF P_CTX.ARRENDATARIOS(V_INDICE).ORIGEN IN ('V', 'R', 'A') THEN
@@ -2802,7 +2810,7 @@
          PK_TERCEROS.CLIENTE_RESTRINGIDO(
            P_TIPO_IDEN      => P_CTX.ARRENDATARIOS(V_INDICE).TPO_IDNTFCCION,
            P_IDENT          => P_CTX.ARRENDATARIOS(V_INDICE).NMRO_IDNTFCCION,
-@@ -5073,7 +5585,9 @@
+@@ -5082,7 +5595,9 @@
            P_MODULO         => V_MODULO,
            P_OPERACION      => V_OPERACION,
            P_INSERTAR       => V_INSERTAR);
@@ -2812,7 +2820,7 @@
            PRC_LOG('CLIENTE_RESTRINGIDO', 'fuente ' || P_CTX.ARRENDATARIOS(V_INDICE).ORIGEN);
            PRC_AGREGAR_ADVERTENCIA(C_NTF_CLIENTE_RESTRINGIDO,
                                    NVL(V_MENSAJE, 'El arrendatario se encuentra restringido'), P_CTX);
-@@ -5108,10 +5622,12 @@
+@@ -5117,10 +5632,12 @@
                          WHERE A.SNA_NMRO_ITEM   = D.DVA_NMRO_SLCTUD
                            AND A.SNA_FCHA_SNSTRO = D.DVA_FCHA_MRA);
      IF SQL%ROWCOUNT > 0 THEN
@@ -2825,7 +2833,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ELIMINAR_DEUDA_HUERFANA;
  
-@@ -5141,6 +5657,7 @@
+@@ -5150,6 +5667,7 @@
      P_CTX.DVA_USRIO     := P_ENTRADA.P_USUARIO;
    EXCEPTION
      WHEN OTHERS THEN
@@ -2833,7 +2841,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_INSERTAR_DEUDA;
  
-@@ -5157,6 +5674,7 @@
+@@ -5166,6 +5684,7 @@
                                        P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF P_CTX.ANT_FCHA_MRA IS NULL OR P_CTX.ANT_FCHA_MRA = P_CTX.FCHA_MRA THEN
@@ -2841,7 +2849,7 @@
        RETURN;
      END IF;
      PRC_AGREGAR_ADVERTENCIA(C_NTF_ACTUALIZA_MORA, 'VA A ACTUALIZAR LA FECHA DE MORA', P_CTX);
-@@ -5165,11 +5683,13 @@
+@@ -5174,11 +5693,13 @@
       WHERE DVA_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
         AND DVA_FCHA_MRA    = P_CTX.ANT_FCHA_MRA;
      IF SQL%ROWCOUNT = 0 THEN
@@ -2855,7 +2863,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ACTUALIZAR_DEUDA_MORA;
  
-@@ -5190,11 +5710,13 @@
+@@ -5199,11 +5720,13 @@
       WHERE DVA_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
         AND DVA_FCHA_MRA    = P_CTX.FCHA_MRA;
      IF SQL%ROWCOUNT = 0 THEN
@@ -2869,7 +2877,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ACTUALIZAR_DESFASE_DEUDA;
  
-@@ -5228,8 +5750,10 @@
+@@ -5237,8 +5760,10 @@
      P_CTX.EXISTE_AVISO := 'S';
    EXCEPTION
      WHEN DUP_VAL_ON_INDEX THEN
@@ -2880,7 +2888,7 @@
        PRC_LOG('INSERTAR_AVISO', SQLCODE || ' ' || SUBSTR(SQLERRM, 1, 40));
        PRC_SET_ERROR(C_ERR_PERSISTENCIA_GENERICA, 'Error al registrar el aviso del siniestro',
                      'RN-NEW-46', P_RES);
-@@ -5258,10 +5782,12 @@
+@@ -5267,10 +5792,12 @@
       WHERE SNA_NMRO_SNSTRO = P_CTX.SNA_NMRO_SNSTRO
         AND SNA_RAM_CDGO    = P_CTX.SNA_RAM_CDGO;
      IF SQL%ROWCOUNT = 0 THEN
@@ -2893,7 +2901,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ACTUALIZAR_AVISO;
  
-@@ -5289,6 +5815,7 @@
+@@ -5298,6 +5825,7 @@
      P_CTX.AMS_EXISTE := 'S';
    EXCEPTION
      WHEN OTHERS THEN
@@ -2901,7 +2909,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_INSERTAR_AMPARO;
  
-@@ -5311,10 +5838,12 @@
+@@ -5320,10 +5848,12 @@
         AND AMS_RAM_CDGO    = P_CTX.SNA_RAM_CDGO
         AND AMS_CDGO_AMPRO  = P_CTX.AMS_CDGO_AMPRO;
      IF SQL%ROWCOUNT = 0 THEN
@@ -2914,7 +2922,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ACTUALIZAR_AMPARO;
  
-@@ -5333,6 +5862,7 @@
+@@ -5342,6 +5872,7 @@
      V_CON T_CONCEPTO_CTX;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -2922,7 +2930,7 @@
        PRC_SET_ERROR(C_ERR_ENTRADA_INVALIDA, 'No se informo el concepto de valor', 'RN-NEW-93', P_RES);
        RETURN;
      END IF;
-@@ -5347,6 +5877,7 @@
+@@ -5356,6 +5887,7 @@
      P_CTX.CONCEPTOS(V_IDX).EXISTE := 'S';
    EXCEPTION
      WHEN OTHERS THEN
@@ -2930,7 +2938,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_INSERTAR_CONCEPTO_VALOR;
  
-@@ -5364,6 +5895,7 @@
+@@ -5373,6 +5905,7 @@
      V_CON T_CONCEPTO_CTX;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -2938,7 +2946,7 @@
        PRC_SET_ERROR(C_ERR_ENTRADA_INVALIDA, 'No se informo el concepto de valor', 'RN-NEW-94', P_RES);
        RETURN;
      END IF;
-@@ -5378,10 +5910,12 @@
+@@ -5387,10 +5920,12 @@
         AND VSN_NMRO_SNSTRO = P_CTX.SNA_NMRO_SNSTRO
         AND VSN_CNCPTO_VLOR = V_CON.CNCPTO_VLOR;
      IF SQL%ROWCOUNT = 0 THEN
@@ -2951,7 +2959,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ACTUALIZAR_CONCEPTO_VALOR;
  
-@@ -5402,12 +5936,14 @@
+@@ -5411,12 +5946,14 @@
         AND VSN_NMRO_SNSTRO = P_ENTRADA.P_NMRO_SNSTRO
         AND VSN_CNCPTO_VLOR = P_ENTRADA.P_CNCPTO_VLOR;
      IF SQL%ROWCOUNT = 0 THEN
@@ -2966,7 +2974,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ELIMINAR_CONCEPTO_VALOR;
  
-@@ -5438,14 +5974,19 @@
+@@ -5447,14 +5984,19 @@
        P_CTX.SVE_VSN_VLOR_CNSTTDO := V_CNSTTDO;
      EXCEPTION
        WHEN NO_DATA_FOUND THEN
@@ -2986,7 +2994,7 @@
        UPDATE DDAS_VGNTES_ARRNDMNTOS
           SET DVA_DIAS_DSFSE = 0,
               DVA_VLOR_DSFSE = 0
-@@ -5471,6 +6012,7 @@
+@@ -5480,6 +6022,7 @@
      P_CTX.SNA_VLOR_CNSTTDO := NVL(P_CTX.SNA_VLOR_CNSTTDO, 0) - NVL(P_CTX.SVE_VSN_VLOR_CNSTTDO, 0);
    EXCEPTION
      WHEN OTHERS THEN
@@ -2994,7 +3002,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_BORRAR_CONCEPTO_DEUDA_Y_TOTALES;
  
-@@ -5494,6 +6036,7 @@
+@@ -5503,6 +6046,7 @@
         AND SNA_NMRO_PLZA   = NVL(P_CTX.SNA_NMRO_PLZA, P_CTX.NMRO_PLZA)
         AND SNA_RAM_CDGO    = P_ENTRADA.P_RAM_CDGO;
      IF SQL%ROWCOUNT = 0 THEN
@@ -3002,7 +3010,7 @@
        PRC_SET_ERROR(C_ERR_ANULACION_FALLIDA, 'Error al anular el siniestro', 'RN-234-A', P_RES);
        RETURN;
      END IF;
-@@ -5506,12 +6049,14 @@
+@@ -5515,12 +6059,14 @@
       WHERE DVA_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
         AND DVA_FCHA_MRA    = P_ENTRADA.P_FCHA_MRA;
      IF SQL%ROWCOUNT = 0 THEN
@@ -3017,7 +3025,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ANULAR_AVISO_Y_DEUDA;
  
-@@ -5535,6 +6080,7 @@
+@@ -5544,6 +6090,7 @@
       WHERE CSC_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
         AND CSC_FCHA_MRA    = P_ENTRADA.P_FCHA_MRA;
      IF SQL%ROWCOUNT = 0 THEN
@@ -3025,7 +3033,7 @@
        PRC_SET_ERROR(C_ERR_ANULACION_FALLIDA, 'Error al anular el caso en cobranza', 'RN-234-C', P_RES);
        RETURN;
      END IF;
-@@ -5548,6 +6094,7 @@
+@@ -5557,6 +6104,7 @@
         AND LQT_RAM_CDGO    = P_ENTRADA.P_RAM_CDGO;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3033,7 +3041,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ANULAR_COBRANZA_Y_LIQUIDACIONES;
  
-@@ -5565,8 +6112,12 @@
+@@ -5574,8 +6122,12 @@
      V_PRDOS NUMBER := NVL(P_CTX.DVA_DIAS_DSFSE, 0) / C_DIAS_MES_COMERCIAL;
    BEGIN
      IF P_CTX.SNA_NMRO_SNSTRO IS NULL THEN
@@ -3046,7 +3054,7 @@
          RETURN;
        END IF;
      END IF;
-@@ -5580,6 +6131,7 @@
+@@ -5589,6 +6141,7 @@
         AND VSN_CDGO_AMPRO  = C_AMPARO_BASICO
         AND VSN_RAM_CDGO    = P_CTX.SNA_RAM_CDGO;
      IF SQL%ROWCOUNT = 0 THEN
@@ -3054,7 +3062,7 @@
        INSERT INTO VLRES_SNSTROS
          (VSN_CNCPTO_VLOR, VSN_NMRO_SNSTRO, VSN_CDGO_AMPRO, VSN_RAM_CDGO, VSN_LQDCION, VSN_VLOR_AVSDO,
           VSN_VLOR_CNSTTDO, VSN_FCHA_RPRTE, VSN_ESTDO, VSN_USRIO, VSN_FCHA_MDFCCION, VSN_PRDOS)
-@@ -5588,12 +6140,14 @@
+@@ -5597,12 +6150,14 @@
           C_LQDCION_VALOR, NVL(P_CTX.DVA_VLOR_DSFSE, 0), 0, SYSDATE, C_ESTDO_VALOR_INICIAL,
           P_ENTRADA.P_USUARIO, SYSDATE, V_PRDOS);
        IF SQL%ROWCOUNT = 0 THEN
@@ -3069,7 +3077,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_UPSERT_RE01_DESDE_DESFASE;
  
-@@ -5633,6 +6187,7 @@
+@@ -5642,6 +6197,7 @@
           AND VSN_CDGO_AMPRO  = C_AMPARO_BASICO
           AND VSN_RAM_CDGO    = P_CTX.SNA_RAM_CDGO;
        IF SQL%ROWCOUNT = 0 THEN
@@ -3077,7 +3085,7 @@
          INSERT INTO VLRES_SNSTROS
            (VSN_CNCPTO_VLOR, VSN_NMRO_SNSTRO, VSN_CDGO_AMPRO, VSN_RAM_CDGO, VSN_LQDCION, VSN_VLOR_AVSDO,
             VSN_VLOR_CNSTTDO, VSN_FCHA_RPRTE, VSN_ESTDO, VSN_USRIO, VSN_FCHA_MDFCCION, VSN_PRDOS)
-@@ -5640,6 +6195,7 @@
+@@ -5649,6 +6205,7 @@
            (V_REC, P_CTX.SNA_NMRO_SNSTRO, C_AMPARO_BASICO, P_CTX.SNA_RAM_CDGO, C_LQDCION_VALOR, V_VALOR,
             0, SYSDATE, C_ESTDO_VALOR_INICIAL, P_ENTRADA.P_USUARIO, SYSDATE, V_PRDOS);
          IF SQL%ROWCOUNT = 0 THEN
@@ -3085,7 +3093,7 @@
            PRC_SET_ERROR(C_ERR_PERSISTENCIA_DESFASE, 'No se pudo ingresar el valor por recuperacion.',
                          'RN-079-B', P_RES);
            RETURN;
-@@ -5648,6 +6204,7 @@
+@@ -5657,6 +6214,7 @@
      END LOOP;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3093,7 +3101,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_UPSERT_RECUPERACION_CONCEPTOS;
  
-@@ -5681,6 +6238,7 @@
+@@ -5690,6 +6248,7 @@
           AND VLD_NMRO_SNSTRO = P_CTX.SNA_NMRO_SNSTRO
           AND VLD_CDGO_AMPRO  = C_AMPARO_BASICO;
        IF SQL%ROWCOUNT = 0 THEN
@@ -3101,7 +3109,7 @@
          INSERT INTO VLRES_DDAS
            (VLD_NMRO_SLCTUD, VLD_FCHA_MRA, VLD_RAM_CDGO, VLD_CNCPTO_VLOR, VLD_NMRO_SNSTRO, VLD_CDGO_AMPRO,
             VLD_VLOR_PGDO_CIA, VLD_VLOR_CNSTTDO, VLD_VLOR_PGDO_AFNZDO, VLD_USRIO, VLD_FCHA_MDFCCION,
-@@ -5690,6 +6248,7 @@
+@@ -5699,6 +6258,7 @@
             P_CTX.SNA_NMRO_SNSTRO, C_AMPARO_BASICO, 0, V_FILA.VSN_VLOR_AVSDO, 0, P_ENTRADA.P_USUARIO,
             SYSDATE, C_ORIGEN_DEUDA_GENERADA, C_NMRO_PGOS_RECUPERACION);
          IF SQL%ROWCOUNT = 0 THEN
@@ -3109,7 +3117,7 @@
            PRC_SET_ERROR(C_ERR_PERSISTENCIA_DESFASE, 'No se pudo ingresar el valor por recuperacion.',
                          'RN-080', P_RES);
            RETURN;
-@@ -5698,6 +6257,7 @@
+@@ -5707,6 +6267,7 @@
      END LOOP;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3117,7 +3125,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_REFLEJAR_RECUPERACION_EN_DEUDA;
  
-@@ -5719,10 +6279,12 @@
+@@ -5728,10 +6289,12 @@
        'Se inserta este registro para que el valor indemnizado de la cuota quede igual a la asegurada.';
    BEGIN
      IF P_CTX.HAY_AJUSTE_CANON <> 'S' AND P_CTX.HAY_AJUSTE_CUOTA <> 'S' THEN
@@ -3130,7 +3138,7 @@
        INSERT INTO AMNTOS_SNSTROS
          (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_CNCPTO, AMN_VLOR,
           AMN_VLOR_FRA, AMN_SLCTUD, AMN_FCHA_MRA, AMN_USRIO, AMN_FCHA_ACTLZCION, AMN_OBSRVCION)
-@@ -5732,6 +6294,7 @@
+@@ -5741,6 +6304,7 @@
           V_FECHA, V_OBS_CANON);
      END IF;
      IF P_CTX.HAY_AJUSTE_CUOTA = 'S' THEN
@@ -3138,7 +3146,7 @@
        INSERT INTO AMNTOS_SNSTROS
          (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_CNCPTO, AMN_VLOR,
           AMN_VLOR_FRA, AMN_SLCTUD, AMN_FCHA_MRA, AMN_USRIO, AMN_FCHA_ACTLZCION, AMN_OBSRVCION)
-@@ -5742,6 +6305,7 @@
+@@ -5751,6 +6315,7 @@
      END IF;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3146,7 +3154,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_INSERTAR_AJUSTE_CANON_CUOTA;
  
-@@ -5758,6 +6322,7 @@
+@@ -5767,6 +6332,7 @@
                                            P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF P_CTX.HAY_AJUSTE_CANON = 'S' THEN
@@ -3154,7 +3162,7 @@
        UPDATE VLRES_DDAS D
           SET D.VLD_VLOR_CNSTTDO = D.VLD_VLOR_CNSTTDO
                                  + (NVL(P_CTX.AJUSTE_CANON_DIF, 0)
-@@ -5772,6 +6337,7 @@
+@@ -5781,6 +6347,7 @@
           AND D.VLD_CNCPTO_VLOR = C_CONCEPTO_CANON;
      END IF;
      IF P_CTX.HAY_AJUSTE_CUOTA = 'S' THEN
@@ -3162,7 +3170,7 @@
        UPDATE VLRES_DDAS D
           SET D.VLD_VLOR_CNSTTDO = D.VLD_VLOR_CNSTTDO
                                  + (NVL(P_CTX.AJUSTE_CUOTA_DIF, 0)
-@@ -5787,6 +6353,7 @@
+@@ -5796,6 +6363,7 @@
      END IF;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3170,7 +3178,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_AJUSTAR_DEUDA_CANON_CUOTA;
  
-@@ -5840,21 +6407,28 @@
+@@ -5849,21 +6417,28 @@
                            AND R.PRC_CNCPTO_VLOR = D.VLD_CNCPTO_VLOR);
      FOR V_FILA IN C_VALORES LOOP
        IF V_FILA.VSN_VLOR_CNSTTDO <> 0 THEN
@@ -3199,7 +3207,7 @@
          UPDATE VLRES_DDAS
             SET VLD_VLOR_CNSTTDO = VLD_VLOR_CNSTTDO + V_VALOR
           WHERE VLD_RAM_CDGO    = V_FILA.VSN_RAM_CDGO
-@@ -5863,6 +6437,7 @@
+@@ -5872,6 +6447,7 @@
             AND VLD_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
             AND VLD_CNCPTO_VLOR = V_FILA.VSN_CNCPTO_VLOR;
          IF SQL%ROWCOUNT = 0 THEN
@@ -3207,7 +3215,7 @@
            INSERT INTO VLRES_DDAS
              (VLD_NMRO_SLCTUD, VLD_FCHA_MRA, VLD_RAM_CDGO, VLD_CNCPTO_VLOR, VLD_NMRO_SNSTRO, VLD_CDGO_AMPRO,
               VLD_VLOR_PGDO_CIA, VLD_VLOR_CNSTTDO, VLD_VLOR_PGDO_AFNZDO, VLD_USRIO, VLD_FCHA_MDFCCION,
-@@ -5876,6 +6451,7 @@
+@@ -5885,6 +6461,7 @@
      END LOOP;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3215,7 +3223,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_RECONSTRUIR_DEUDA_VALORES;
  
-@@ -5898,12 +6474,14 @@
+@@ -5907,12 +6484,14 @@
       WHERE VLD_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
         AND VLD_FCHA_MRA    = P_CTX.FCHA_MRA;
      IF NVL(V_NUMERO, 0) = 0 THEN
@@ -3230,7 +3238,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_VERIFICAR_DEUDA_GENERADA;
  
-@@ -5932,13 +6510,16 @@
+@@ -5941,13 +6520,16 @@
       WHERE SNA_NMRO_ITEM   = P_ENTRADA.P_NMRO_SLCTUD
         AND SNA_FCHA_SNSTRO = P_CTX.FCHA_MRA;
      IF V_DEUDA = 0 OR V_AVISO = 0 THEN
@@ -3247,7 +3255,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_VERIFICAR_AVISO_CREADO;
  
-@@ -5975,6 +6556,7 @@
+@@ -5984,6 +6566,7 @@
                            AND D.VLD_CNCPTO_VLOR = V.VSN_CNCPTO_VLOR);
    EXCEPTION
      WHEN OTHERS THEN
@@ -3255,7 +3263,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_INSERTAR_VALORES_DEUDA_FALTANTES;
  
-@@ -5996,24 +6578,29 @@
+@@ -6005,24 +6588,29 @@
      V_FILAS PLS_INTEGER := 0;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -3285,7 +3293,7 @@
        UPDATE VLRES_SNSTROS
           SET VSN_VLOR_AVSDO   = V_DIF,
               VSN_VLOR_CNSTTDO = V_DIF
-@@ -6025,6 +6612,7 @@
+@@ -6034,6 +6622,7 @@
        V_FILAS := SQL%ROWCOUNT;
      END IF;
      IF V_FILAS = 0 THEN
@@ -3293,7 +3301,7 @@
        INSERT INTO VLRES_SNSTROS
          (VSN_CNCPTO_VLOR, VSN_NMRO_SNSTRO, VSN_CDGO_AMPRO, VSN_RAM_CDGO, VSN_LQDCION, VSN_VLOR_AVSDO,
           VSN_VLOR_CNSTTDO, VSN_FCHA_RPRTE, VSN_ESTDO, VSN_USRIO, VSN_FCHA_MDFCCION, VSN_PRDOS)
-@@ -6042,6 +6630,7 @@
+@@ -6051,6 +6640,7 @@
         AND AMN_CNCPTO      = V_CON.CNCPTO_VLOR;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3301,7 +3309,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_UPSERT_RECUPERACION_MENSUAL;
  
-@@ -6061,18 +6650,22 @@
+@@ -6070,18 +6660,22 @@
      V_CON T_CONCEPTO_CTX;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -3324,7 +3332,7 @@
        P_CTX.SNA_DSCRPCION_ESTDO := C_DSCRPCION_AUMENTO;
        P_CTX.AVISO_AUMENTO       := 'S';
        INSERT INTO AMNTOS_SNSTROS
-@@ -6083,6 +6676,7 @@
+@@ -6092,6 +6686,7 @@
           P_ENTRADA.P_NMRO_SLCTUD, P_CTX.FCHA_MRA, V_CON.CNCPTO_VLOR, V_CON.VLOR2, 0,
           P_ENTRADA.P_USUARIO, P_CTX.FCHA_MRA);
        IF V_CON.PRDOS = C_MAX_PERIODOS_INDEMNIZABLES THEN
@@ -3332,7 +3340,7 @@
          INSERT INTO AMNTOS_SNSTROS
            (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_SLCTUD, AMN_FCHA_MRA,
             AMN_CNCPTO, AMN_VLOR, AMN_VLOR_FRA, AMN_USRIO, AMN_FCHA_ACTLZCION)
-@@ -6092,6 +6686,7 @@
+@@ -6101,6 +6696,7 @@
             P_ENTRADA.P_USUARIO, ADD_MONTHS(P_CTX.FCHA_MRA, 1));
        END IF;
      ELSE
@@ -3340,7 +3348,7 @@
        INSERT INTO AMNTOS_SNSTROS
          (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_SLCTUD, AMN_FCHA_MRA,
           AMN_CNCPTO, AMN_VLOR, AMN_VLOR_FRA, AMN_USRIO, AMN_FCHA_ACTLZCION)
-@@ -6102,6 +6697,7 @@
+@@ -6111,6 +6707,7 @@
      END IF;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3348,7 +3356,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_INSERTAR_AUMENTOS_CONCEPTO;
  
-@@ -6121,13 +6717,16 @@
+@@ -6130,13 +6727,16 @@
      V_CON T_CONCEPTO_CTX;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -3365,7 +3373,7 @@
        PRC_SET_ERROR(C_ERR_PERIODOS_INVALIDOS, 'Los periodos deben ser mayores que cero', 'RN-176-B', P_RES);
        RETURN;
      END IF;
-@@ -6139,6 +6738,7 @@
+@@ -6148,6 +6748,7 @@
         AND AMN_FCHA_AMNTO  = P_CTX.FCHA_MRA
         AND AMN_CNCPTO      = V_CON.CNCPTO_VLOR;
      IF P_CTX.AVISO_AUMENTO = 'S' OR P_CTX.SNA_DSCRPCION_ESTDO = C_DSCRPCION_AUMENTO THEN
@@ -3373,7 +3381,7 @@
        DELETE FROM AMNTOS_SNSTROS
         WHERE AMN_NMRO_SNSTRO = P_CTX.SNA_NMRO_SNSTRO
           AND AMN_RAM_CDGO    = P_CTX.SNA_RAM_CDGO
-@@ -6148,6 +6748,7 @@
+@@ -6157,6 +6758,7 @@
      END IF;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3381,7 +3389,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO;
  
-@@ -6168,6 +6769,7 @@
+@@ -6177,6 +6779,7 @@
      V_VALOR NUMBER;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -3389,7 +3397,7 @@
        PRC_SET_ERROR(C_ERR_ENTRADA_INVALIDA, 'No se informo el concepto de valor', 'RN-177', P_RES);
        RETURN;
      END IF;
-@@ -6175,6 +6777,7 @@
+@@ -6184,6 +6787,7 @@
      V_AUM := CASE V_CON.CNCPTO_VLOR WHEN C_CONCEPTO_RECUP_MENSUAL_CANON THEN C_CONCEPTO_CANON
                                      WHEN C_CONCEPTO_RECUP_MENSUAL_CUOTA THEN C_CONCEPTO_CUOTA END;
      IF V_AUM IS NULL OR P_CTX.AVISO_AUMENTO = 'S' OR P_CTX.SNA_DSCRPCION_ESTDO IS NOT NULL THEN
@@ -3397,7 +3405,7 @@
        RETURN;
      END IF;
      V_VALOR := CASE WHEN V_CON.EXISTE = 'S' THEN NVL(V_CON.VSN_VLOR_AVSDO, 0)
-@@ -6188,6 +6791,7 @@
+@@ -6197,6 +6801,7 @@
         AND AMN_CNCPTO      = V_AUM;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3405,7 +3413,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ACTUALIZAR_RECUPERACION_RM;
  
-@@ -6216,6 +6820,7 @@
+@@ -6225,6 +6830,7 @@
           P_ENTRADA.P_USUARIO, SYSDATE);
      EXCEPTION
        WHEN DUP_VAL_ON_INDEX THEN
@@ -3413,7 +3421,7 @@
          PRC_LOG('SNSTROS_NUEVOS', 'registro duplicado ignorado');
      END;
      SELECT COUNT(*)
-@@ -6224,12 +6829,14 @@
+@@ -6233,12 +6839,14 @@
       WHERE VSN_NMRO_SNSTRO = P_CTX.SNA_NMRO_SNSTRO
         AND VSN_CNCPTO_VLOR = C_CONCEPTO_CANON;
      IF NVL(V_CONCEPTOS_01, 0) = 0 THEN
@@ -3428,7 +3436,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_REGISTRAR_SINIESTRO_NUEVO;
  
-@@ -6268,12 +6875,15 @@
+@@ -6277,12 +6885,15 @@
      PRC_AGREGAR_ADVERTENCIA(C_NTF_RESPONSABLE_COBRO_ACTUALIZADO, 'INFORMACION ACTUALIZADA', P_CTX);
    EXCEPTION
      WHEN NO_DATA_FOUND THEN
@@ -3444,7 +3452,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_COPIAR_RESPONSABLE_COBRO;
  
-@@ -6296,11 +6906,13 @@
+@@ -6305,11 +6916,13 @@
      V_I       PLS_INTEGER;
    BEGIN
      IF P_CTX.REQUIERE_DIRECCION <> 'S' OR P_ENTRADA.P_DIRECCION_INMUEBLE IS NULL THEN
@@ -3458,7 +3466,7 @@
          V_TPO_NIT := C_TPO_NIT_PRINCIPAL;
        END IF;
        V_I := P_CTX.ARRENDATARIOS.NEXT(V_I);
-@@ -6308,11 +6920,13 @@
+@@ -6317,11 +6930,13 @@
      V_I := P_CTX.ARRENDATARIOS.FIRST;
      WHILE V_I IS NOT NULL AND V_TPO_NIT IS NULL LOOP
        IF P_CTX.ARRENDATARIOS(V_I).TPO_NIT = C_TPO_NIT_INQUILINO THEN
@@ -3472,7 +3480,7 @@
        RETURN;
      END IF;
      V_REGLA := CASE V_TPO_NIT WHEN C_TPO_NIT_PRINCIPAL THEN 'RN-237-A' ELSE 'RN-237-B' END;
-@@ -6332,11 +6946,14 @@
+@@ -6341,11 +6956,14 @@
         P_ENTRADA.P_USUARIO, SYSDATE);
    EXCEPTION
      WHEN NO_DATA_FOUND THEN
@@ -3487,7 +3495,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_INSERTAR_DIRECCION_RIESGO;
  
-@@ -6365,6 +6982,7 @@
+@@ -6374,6 +6992,7 @@
          (P_ENTRADA.P_NMRO_SLCTUD, P_CTX.FCHA_MRA, V_ARR.TPO_NIT, V_ARR.TPO_IDNTFCCION,
           V_ARR.NMRO_IDNTFCCION, P_CTX.SNA_NMRO_PLZA, P_CTX.SNA_CLSE_PLZA, P_CTX.SNA_RAM_CDGO);
        IF SQL%ROWCOUNT = 0 THEN
@@ -3495,7 +3503,7 @@
          PRC_SET_ERROR(C_ERR_PERSISTENCIA_ARRENDATARIOS, 'Error asociando los arrendatarios a la deuda',
                        'RN-NEW-55', P_RES);
          RETURN;
-@@ -6378,12 +6996,14 @@
+@@ -6387,12 +7006,14 @@
       WHERE DAR_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
         AND DAR_FCHA_MRA    = P_CTX.FCHA_MRA;
      IF NVL(V_NUMERO, 0) = 0 THEN
@@ -3510,7 +3518,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ASOCIAR_ARRENDATARIOS_DEUDA;
  
-@@ -6408,6 +7028,7 @@
+@@ -6417,6 +7038,7 @@
      WHILE V_I IS NOT NULL LOOP
        V_ARR := P_CTX.ARRENDATARIOS(V_I);
        IF P_CTX.NMRO_SLCTUD_ARR IS NOT NULL OR NVL(V_ARR.ORIGEN, 'X') NOT IN (V_ORIGEN_VIGENTE, V_ORIGEN_RETIRO) THEN
@@ -3518,7 +3526,7 @@
          BEGIN
            INSERT INTO SLCTDES_ENVIAR_AREAS
              (SEA_CDGO_AREA, SEA_CIA_CDGO, SEA_NMRO_SLCTUD, SEA_USRIO_PIDE, SEA_USRIO, SEA_FCHA_ACTLZCION)
-@@ -6416,6 +7037,7 @@
+@@ -6425,6 +7047,7 @@
               P_ENTRADA.P_USUARIO, SYSDATE);
          EXCEPTION
            WHEN DUP_VAL_ON_INDEX THEN
@@ -3526,7 +3534,7 @@
              PRC_LOG('ARCHIVO_SOLICITUD', 'peticion duplicada ignorada');
          END;
        END IF;
-@@ -6423,6 +7045,7 @@
+@@ -6432,6 +7055,7 @@
      END LOOP;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3534,7 +3542,7 @@
        PRC_LOG('ARCHIVO_SOLICITUD', SQLCODE || ' ' || SUBSTR(SQLERRM, 1, 40));
        PRC_SET_ERROR(C_ERR_PERSISTENCIA_ARRENDATARIOS,
                      'Error al hacer la peticion de la solicitud a archivo.', 'RN-240-A', P_RES);
-@@ -6442,21 +7065,26 @@
+@@ -6451,21 +7075,26 @@
      V_MENSAJE VARCHAR2(500);
    BEGIN
      IF P_CTX.FCHA_VNCMNTO_LIMITE IS NULL OR TRUNC(P_CTX.FCHA_VNCMNTO_LIMITE) > TRUNC(P_CTX.FCHA_MRA) THEN
@@ -3561,7 +3569,7 @@
        PRC_LOG('OBJETAR', SQLCODE || ' ' || SUBSTR(SQLERRM, 1, 40));
        PRC_SET_ERROR(C_ERR_OBJECION, 'Error al Objetar el Siniestro.', 'RN-163', P_RES);
    END PRC_OBJETAR_POR_LIMITE;
-@@ -6476,11 +7104,15 @@
+@@ -6485,11 +7114,15 @@
      V_MENSAJE VARCHAR2(500);
    BEGIN
      IF P_CTX.TIPO_POLIZA <> C_TPO_POLIZA_RESERVA OR NVL(P_CTX.VLOR_RESERVA, 0) = 0 THEN
@@ -3579,7 +3587,7 @@
        P_CTX.MSG_RESERVA := V_MENSAJE;
        PRC_LOG('RESERVA', SUBSTR(V_MENSAJE, 1, 40));
        PRC_SET_ERROR(C_ERR_RESERVA, 'Error al Ingresar Reserva del Siniestro. '
-@@ -6488,6 +7120,7 @@
+@@ -6497,6 +7130,7 @@
      END IF;
    EXCEPTION
      WHEN OTHERS THEN
@@ -3587,7 +3595,7 @@
        PRC_LOG('RESERVA', SQLCODE || ' ' || SUBSTR(SQLERRM, 1, 40));
        PRC_SET_ERROR(C_ERR_RESERVA, 'Error al Ingresar Reserva del Siniestro. No Se Crea Siniestro.',
                      'RN-167', P_RES);
-@@ -6510,31 +7143,41 @@
+@@ -6519,31 +7153,41 @@
      V_RES_LQ PKG_LQDCN_SNSTROS.T_RESULTADO;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -3629,7 +3637,7 @@
        PRC_LOG('LIQ_ALTA', SQLCODE || ' ' || SUBSTR(SQLERRM, 1, 40));
        PRC_SET_ERROR(C_ERR_LIQUIDACION, 'Error en la generacion de la liquidacion', 'RN-174-B', P_RES);
    END PRC_INVOCAR_LIQUIDACION_ALTA;
-@@ -6558,36 +7201,52 @@
+@@ -6567,42 +7211,59 @@
      V_RES_LQ PKG_LQDCN_SNSTROS.T_RESULTADO;
    BEGIN
      IF NOT P_CTX.CONCEPTOS.EXISTS(V_IDX) THEN
@@ -3639,11 +3647,16 @@
      END IF;
      V_CON := P_CTX.CONCEPTOS(V_IDX);
      IF V_CON.CAMBIO_AVSDO <> 'S' OR V_CON.CNCPTO_VLOR NOT IN (C_CONCEPTO_CANON, C_CONCEPTO_CUOTA) THEN
--      RETURN;
--    END IF;
 +      PRC_TRZ('[PRC_INVOCAR_LIQUIDACION_CAMBIO RN-NEW-91] rama IF V_CON.CAMBIO_AVSDO <> ''S'' OR V_CON.CNCPTO_VLOR NOT IN (C_CONCEPTO_CANON, C_CONCEPTO_CUOTA)');
-+      RETURN;
-+    END IF;
+       RETURN;
+     END IF;
+     -- Igual que en el alta (DA-35): sin un periodo con fecha desde y valor positivo no se liquida (DA-37, D-21).
+     IF NOT ((V_CON.FCHA_DSDE1 IS NOT NULL AND NVL(V_CON.VLOR1, 0) > 0)
+             OR (V_CON.FCHA_DSDE2 IS NOT NULL AND NVL(V_CON.VLOR2, 0) > 0)) THEN
++      PRC_TRZ('[PRC_INVOCAR_LIQUIDACION_CAMBIO RN-NEW-91] rama IF NOT ((V_CON.FCHA_DSDE1 IS NOT NULL AND NVL(V_CON.VLOR1, 0) > 0) OR (V_CON.FCHA_DSDE2 IS NOT NULL AND NVL(V_...');
+       PRC_LOG('LIQ_CAMBIO', 'sin periodos: no se liquida ' || V_CON.CNCPTO_VLOR);
+       RETURN;
+     END IF;
 +    PRC_TRZ('ANTES   PRC_ARMAR_ENTRADA_LIQUIDACION');
      PRC_ARMAR_ENTRADA_LIQUIDACION(P_ENTRADA, P_CTX, P_RES);
 +    PRC_TRZ('DESPUES PRC_ARMAR_ENTRADA_LIQUIDACION' || ' codigo=' || P_RES.CODIGO || ' regla=' || P_RES.REGLA);
@@ -3684,7 +3697,7 @@
        PRC_LOG('LIQ_CAMBIO', SQLCODE || ' ' || SUBSTR(SQLERRM, 1, 40));
        PRC_SET_ERROR(C_ERR_LIQUIDACION, 'Error en el cambio de la liquidacion', 'RN-NEW-91', P_RES);
    END PRC_INVOCAR_LIQUIDACION_CAMBIO;
-@@ -6607,19 +7266,26 @@
+@@ -6622,19 +7283,26 @@
      V_ENT_LQ PKG_LQDCN_SNSTROS.T_ENTRADA;
      V_RES_LQ PKG_LQDCN_SNSTROS.T_RESULTADO;
    BEGIN
@@ -3711,7 +3724,7 @@
        PRC_LOG('VALIDAR_CUOTA', SQLCODE || ' ' || SUBSTR(SQLERRM, 1, 40));
        PRC_SET_ERROR(C_ERR_LIQUIDACION, 'Error en la validacion de la cuota', 'RN-NEW-102', P_RES);
    END PRC_INVOCAR_VALIDAR_CUOTA;
-@@ -6639,19 +7305,26 @@
+@@ -6654,19 +7322,26 @@
      V_ENT_LQ PKG_LQDCN_SNSTROS.T_ENTRADA;
      V_RES_LQ PKG_LQDCN_SNSTROS.T_RESULTADO;
    BEGIN
@@ -3738,7 +3751,7 @@
        PRC_LOG('BORRADO_LIQ', SQLCODE || ' ' || SUBSTR(SQLERRM, 1, 40));
        PRC_SET_ERROR(C_ERR_LIQUIDACION, 'Error al borrar la liquidacion del concepto', 'RN-229', P_RES);
    END PRC_INVOCAR_BORRADO_LIQUIDACION;
-@@ -6678,27 +7351,75 @@
+@@ -6693,27 +7368,75 @@
    BEGIN
      -- El contexto lo inicia la operacion publica antes de validar la entrada; reiniciarlo aqui borraba
      -- la fecha de aviso y la mora informadas (correccion D-1 de las pruebas por regla, 2026-12-01).
@@ -3823,7 +3836,7 @@
        PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
    END PRC_ORQ_CONSULTAR_CABECERA;
  
-@@ -6716,27 +7437,71 @@
+@@ -6731,27 +7454,71 @@
      V_VALIDA_MORA BOOLEAN := (P_ENTRADA.P_FCHA_MRA IS NOT NULL
                                AND (NVL(P_CTX.MODO, 'A') = 'A' OR P_CTX.CAMBIO_MORA = 'S'));
    BEGIN
@@ -3851,7 +3864,7 @@
 +      PRC_TRZ('[PRC_ORQ_CONSULTAR_FECHAS] rama RETURN: se corta el flujo tras PRC_CARGAR_FECHA_PAGO' || ' codigo=' || P_RES.CODIGO || ' regla=' || P_RES.REGLA);
 +      RETURN;
 +    END IF;
-+    PRC_TRZ('ANTES   PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24');
++    PRC_TRZ('ANTES   PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270');
      PRC_CALCULAR_RANGO_COBRO(P_ENTRADA, P_CTX, P_RES);
 -    IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
 +    PRC_TRZ('DESPUES PRC_CALCULAR_RANGO_COBRO' || ' codigo=' || P_RES.CODIGO || ' regla=' || P_RES.REGLA);
@@ -3904,7 +3917,7 @@
    END PRC_ORQ_CONSULTAR_FECHAS;
  
    /*
-@@ -6750,21 +7515,58 @@
+@@ -6765,21 +7532,58 @@
    PROCEDURE PRC_ORQ_CONSULTAR_LISTADOS(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO,
                                         P_RES IN OUT T_RESULTADO) IS
    BEGIN
@@ -3970,7 +3983,7 @@
    END PRC_ORQ_CONSULTAR_LISTADOS;
  
    /*
-@@ -6783,56 +7585,113 @@
+@@ -6798,56 +7602,113 @@
      V_AUTOMATICA BOOLEAN;
    BEGIN
      IF FUN_ES_AMPARO_ADICIONAL(P_ENTRADA.P_CDGO_AMPRO) THEN
@@ -4094,7 +4107,7 @@
      END IF;
    END PRC_ORQ_CARGAR_CONCEPTOS_ALTA;
  
-@@ -6847,15 +7706,37 @@
+@@ -6862,15 +7723,37 @@
    PROCEDURE PRC_ORQ_VALIDAR_CABECERA_ALTA(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO,
                                            P_RES IN OUT T_RESULTADO) IS
    BEGIN
@@ -4136,7 +4149,7 @@
    END PRC_ORQ_VALIDAR_CABECERA_ALTA;
  
    /*
-@@ -6871,21 +7752,50 @@
+@@ -6886,21 +7769,50 @@
    PROCEDURE PRC_ORQ_VALIDAR_FECHAS_ALTA(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO,
                                          P_RES IN OUT T_RESULTADO) IS
    BEGIN
@@ -4194,7 +4207,7 @@
    END PRC_ORQ_VALIDAR_FECHAS_ALTA;
  
    /*
-@@ -6904,6 +7814,7 @@
+@@ -6919,6 +7831,7 @@
      V_CNC   T_CONCEPTO_CTX;
    BEGIN
      IF P_CTX.CONCEPTOS.COUNT = 0 AND P_ENTRADA.P_CONCEPTOS.COUNT > 0 THEN
@@ -4202,7 +4215,7 @@
        V_IDX := P_ENTRADA.P_CONCEPTOS.FIRST;
        WHILE V_IDX IS NOT NULL LOOP
          V_CNC := V_VACIO;
-@@ -6920,48 +7831,125 @@
+@@ -6935,48 +7848,125 @@
      V_IDX := P_CTX.CONCEPTOS.FIRST;
      WHILE V_IDX IS NOT NULL LOOP
        P_CTX.IDX_CONCEPTO := V_IDX;
@@ -4345,7 +4358,7 @@
    END PRC_ORQ_VALIDAR_CONCEPTOS;
  
    /*
-@@ -6976,13 +7964,24 @@
+@@ -6991,13 +7981,24 @@
    PROCEDURE PRC_ORQ_VALIDAR_MODIFICACION(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO,
                                           P_RES IN OUT T_RESULTADO) IS
    BEGIN
@@ -4372,19 +4385,17 @@
        PRC_SET_ERROR(C_ERR_FECHA_AVISO_DIFERENTE,
                      'La fecha de aviso siniestro es diferente a la fecha de aviso', 'RN-146', P_RES);
        RETURN;
-@@ -6993,18 +7992,28 @@
-         AND P_CTX.NMRO_PLZA <> P_CTX.SNA_NMRO_PLZA)
-        OR (P_CTX.RAM_CDGO IS NOT NULL AND P_CTX.SNA_RAM_CDGO IS NOT NULL
-            AND P_CTX.RAM_CDGO <> P_CTX.SNA_RAM_CDGO) THEN
-+      PRC_TRZ('[PRC_ORQ_VALIDAR_MODIFICACION] rama IF (P_CTX.NMRO_PLZA IS NOT NULL AND P_CTX.SNA_NMRO_PLZA IS NOT NULL AND P_CTX.NMRO_PLZA <> P_CTX.SNA_NMRO_PLZA...');
-       PRC_SET_ERROR(C_ERR_CAMPOS_NO_MODIFICABLES,
-                     'La poliza y el ramo de un aviso registrado no se pueden modificar', NULL, P_RES);
-       RETURN;
-     END IF;
+@@ -7008,6 +8009,7 @@
+     -- el UPDATE del aviso no los incluye, asi que no hay nada que rechazar (DA-37, D-17).
      P_CTX.GENERA := 'N';
      IF P_CTX.ANT_FCHA_MRA IS NOT NULL AND TRUNC(P_ENTRADA.P_FCHA_MRA) <> TRUNC(P_CTX.ANT_FCHA_MRA) THEN
 +      PRC_TRZ('[PRC_ORQ_VALIDAR_MODIFICACION] rama IF P_CTX.ANT_FCHA_MRA IS NOT NULL AND TRUNC(P_ENTRADA.P_FCHA_MRA) <> TRUNC(P_CTX.ANT_FCHA_MRA)');
-       P_CTX.CAMBIO_MORA := 'S';
+       -- RN-NEW-38: la mora de la deuda es la llave del aviso (SNA_DVA_FK, no diferible) y en la forma
+       -- SNA_FCHA_SNSTRO no es actualizable: un siniestro registrado no cambia de mora (DA-37, D-19).
+       PRC_SET_ERROR(C_ERR_CAMPOS_NO_MODIFICABLES,
+@@ -7015,10 +8017,18 @@
+                     'RN-NEW-38', P_RES);
+       RETURN;
      END IF;
 +    PRC_TRZ('ANTES   PRC_ORQ_VALIDAR_FECHAS_ALTA RN-NEW-20');
      PRC_ORQ_VALIDAR_FECHAS_ALTA(P_ENTRADA, P_CTX, P_RES);
@@ -4402,7 +4413,7 @@
      END IF;
    END PRC_ORQ_VALIDAR_MODIFICACION;
  
-@@ -7022,13 +8031,30 @@
+@@ -7036,13 +8046,30 @@
    BEGIN
      P_CTX.ADICIONALES := 'S';
      P_CTX.GENERA      := 'N';
@@ -4436,7 +4447,7 @@
    END PRC_ORQ_VALIDAR_AMPARO_ADICIONAL;
  
    /*
-@@ -7049,35 +8075,87 @@
+@@ -7063,35 +8090,87 @@
      V_EN_AMPARO BOOLEAN := FALSE;
    BEGIN
      IF V_ES_ALTA THEN
@@ -4534,7 +4545,7 @@
          P_RES.REGLA := 'RN-105-B';
        END IF;
    END PRC_ORQ_PERSISTIR_CABECERA_ALTA;
-@@ -7104,41 +8182,100 @@
+@@ -7118,41 +8197,100 @@
        V_CON_AUMENTO := (NVL(P_CTX.CONCEPTOS(V_IDX).VLOR1, 0) <> 0
                          AND NVL(P_CTX.CONCEPTOS(V_IDX).VLOR2, 0) <> 0
                          AND P_CTX.CONCEPTOS(V_IDX).VLOR1 <> P_CTX.CONCEPTOS(V_IDX).VLOR2);
@@ -4645,7 +4656,7 @@
      END IF;
    END PRC_ORQ_PERSISTIR_CONCEPTOS;
  
-@@ -7155,17 +8292,40 @@
+@@ -7169,17 +8307,40 @@
                                        P_RES IN OUT T_RESULTADO) IS
    BEGIN
      IF NVL(P_CTX.DVA_VLOR_DSFSE, 0) = 0 THEN
@@ -4692,7 +4703,7 @@
    END PRC_ORQ_PERSISTIR_DESFASE;
  
    /*
-@@ -7180,21 +8340,54 @@
+@@ -7194,21 +8355,54 @@
    PROCEDURE PRC_ORQ_PERSISTIR_ARRENDATARIOS(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO,
                                              P_RES IN OUT T_RESULTADO) IS
    BEGIN
@@ -4754,7 +4765,7 @@
    END PRC_ORQ_PERSISTIR_ARRENDATARIOS;
  
    /*
-@@ -7209,26 +8402,65 @@
+@@ -7223,26 +8417,65 @@
                                   P_RES IN OUT T_RESULTADO) IS
      V_HAY_AJUSTE BOOLEAN;
    BEGIN
@@ -4829,7 +4840,7 @@
    END PRC_ORQ_CERRAR_DEUDA;
  
    /*
-@@ -7243,16 +8475,39 @@
+@@ -7257,16 +8490,39 @@
    PROCEDURE PRC_ORQ_INTEGRACIONES_FINALES(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO,
                                            P_RES IN OUT T_RESULTADO) IS
    BEGIN
@@ -4873,7 +4884,7 @@
      END IF;
    END PRC_ORQ_INTEGRACIONES_FINALES;
  
-@@ -7271,63 +8526,149 @@
+@@ -7285,63 +8541,149 @@
      V_MODO VARCHAR2(1);
    BEGIN
      PRC_INICIALIZAR_CONTEXTO(P_ENTRADA, P_CTX);
@@ -5039,7 +5050,7 @@
      END IF;
      P_CTX.SALIDA.NMRO_SNSTRO  := P_CTX.SNA_NMRO_SNSTRO;
      P_CTX.SALIDA.RAM_CDGO     := P_CTX.SNA_RAM_CDGO;
-@@ -7350,15 +8691,37 @@
+@@ -7364,15 +8706,37 @@
                             P_RES IN OUT T_RESULTADO) IS
    BEGIN
      PRC_INICIALIZAR_CONTEXTO(P_ENTRADA, P_CTX);
@@ -5081,7 +5092,7 @@
    END PRC_ORQ_ANULAR;
  
    /*
-@@ -7373,19 +8736,51 @@
+@@ -7387,19 +8751,51 @@
                                      P_RES IN OUT T_RESULTADO) IS
    BEGIN
      PRC_INICIALIZAR_CONTEXTO(P_ENTRADA, P_CTX);
@@ -5139,7 +5150,7 @@
    END PRC_ORQ_BORRAR_CONCEPTO;
  
    /*
-@@ -7423,16 +8818,19 @@
+@@ -7437,16 +8833,19 @@
      P_CTX.CONSULTA.REQUIERE_DIRECCION  := P_CTX.REQUIERE_DIRECCION;
      P_CTX.CONSULTA.RIESGOS.DELETE;
      IF P_CTX.HAY_RIESGO_VIGENTE = 'S' OR P_CTX.HAY_RIESGO_RECIBOS = 'S' THEN
@@ -5159,7 +5170,7 @@
          V_RIESGO.FCHA_DSDE_ACTUAL := P_CTX.RR_FCHA_DSDE_ACTUAL;
          V_RIESGO.FCHA_HSTA_ACTUAL := P_CTX.RR_FCHA_HSTA_ACTUAL;
          V_RIESGO.ORIGEN           := 'R';
-@@ -7487,33 +8885,56 @@
+@@ -7501,33 +8900,56 @@
      V_CTX T_CONTEXTO;
      V_RES T_RESULTADO;
    BEGIN
@@ -5216,7 +5227,7 @@
        P_RESULTADO := V_RES;
    END PRC_CONSULTAR_SOLICITUD;
  
-@@ -7538,27 +8959,37 @@
+@@ -7552,27 +8974,37 @@
      V_CTX T_CONTEXTO;
      V_RES T_RESULTADO;
    BEGIN
@@ -5254,7 +5265,7 @@
        P_RESULTADO := V_RES;
    END PRC_REGISTRAR_SINIESTRO;
  
-@@ -7580,25 +9011,35 @@
+@@ -7594,25 +9026,35 @@
      V_CTX T_CONTEXTO;
      V_RES T_RESULTADO;
    BEGIN
@@ -5290,7 +5301,7 @@
        P_RESULTADO := V_RES;
    END PRC_ANULAR_SINIESTRO;
  
-@@ -7619,25 +9060,35 @@
+@@ -7633,25 +9075,35 @@
      V_CTX T_CONTEXTO;
      V_RES T_RESULTADO;
    BEGIN

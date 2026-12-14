@@ -1,0 +1,45 @@
+{
+ "operacion": "PRC_ANULAR_SINIESTRO_API",
+ "solicitud": 11242565,
+ "siniestro": 2026101509,
+ "codigo": 0,
+ "regla": null,
+ "mensaje": "El siniestro ha sido anulado",
+ "advertencias": null,
+ "client_info": "",
+ "crud": {
+  "DDAS_VGNTES_ARRNDMNTOS": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 1
+  },
+  "AVSOS_SNSTROS": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 1
+  },
+  "ESTDOS_SNSTROS": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 0
+  },
+  "ESTDOS_DDAS_VGNTES": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 0
+  },
+  "CO532_AUD_DIST": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 0
+  },
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+   "nuevas_o_modificadas": 2,
+   "borradas_o_previas": 0
+  },
+  "DEUDAS_CLIENTES": {
+   "nuevas_o_modificadas": 1,
+   "borradas_o_previas": 1
+  }
+ },
+ "segunda_sesion_vio_filas": [],
+ "no_restauradas_tras_rollback": [],
+ "bitacoras_autonomas": {
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": 2
+ }
+}

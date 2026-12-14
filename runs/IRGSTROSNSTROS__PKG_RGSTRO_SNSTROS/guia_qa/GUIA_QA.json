@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-12",
+ "generado": "2026-12-14",
  "corrida": "IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS",
  "forma": "IRGSTROSNSTROS",
  "paquete": "PKG_RGSTRO_SNSTROS",
@@ -426,7 +426,8 @@
     "TC-RN-NEW-64-1",
     "TC-HALLAZGO-D11",
     "TC-ENT-CONSULTA-01",
-    "TC-HALLAZGO-D3"
+    "TC-HALLAZGO-D3",
+    "TC-HALLAZGO-D22"
    ]
   },
   {
@@ -614,6 +615,7 @@
     "RN-268",
     "RN-269-A",
     "RN-269-B",
+    "RN-270",
     "RN-NEW-01",
     "RN-NEW-02",
     "RN-NEW-03",
@@ -978,7 +980,8 @@
     "TC-RN-091-B-1-C01",
     "TC-HALLAZGO-D16",
     "TC-HALLAZGO-D17",
-    "TC-HALLAZGO-D18"
+    "TC-HALLAZGO-D18",
+    "TC-HALLAZGO-D19"
    ]
   },
   {
@@ -2155,6 +2158,7 @@
     "PRC_CONSULTAR_SOLICITUD"
    ],
    "casos": [
+    "TC-HALLAZGO-D22",
     "TC-RN-071-1",
     "TC-RN-270-1"
    ]
@@ -2554,7 +2558,7 @@
    "nombre": "PRC_CALCULAR_RANGO_COBRO",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Rango de cobro: HSTA = ultimo dia del mes de aviso, DSDE = primer dia del mes anterior; mora propuesta; en amparo adicional mora = aviso.",
+   "descripcion": "Rango de cobro: HSTA = ultimo dia del mes de aviso, DSDE = primer dia del mes anterior; en la consulta sin mora, la mora de la deuda vigente mas reciente (DA-37); si no hay, la mora propuesta es DSDE; en amparo adicional mora = aviso.",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -2562,7 +2566,8 @@
    ],
    "reglas": [
     "RN-NEW-23",
-    "RN-NEW-24"
+    "RN-NEW-24",
+    "RN-270"
    ],
    "llama_a": [
     "FUN_ES_AMPARO_ADICIONAL"
@@ -2575,6 +2580,8 @@
     "PRC_REGISTRAR_SINIESTRO"
    ],
    "casos": [
+    "TC-HALLAZGO-D22",
+    "TC-RN-270-1",
     "TC-RN-NEW-23-1",
     "TC-RN-NEW-24-1"
    ]
@@ -4548,6 +4555,7 @@
     "PRC_REGISTRAR_SINIESTRO"
    ],
    "casos": [
+    "TC-HALLAZGO-D19",
     "TC-RN-268-1",
     "TC-RN-NEW-38-1"
    ]
@@ -5461,7 +5469,7 @@
    "nombre": "PRC_INVOCAR_LIQUIDACION_CAMBIO",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Cambio de avisado de 01 o 02: aviso A invoca PRC_CAMBIAR_LIQUIDACION y PRC_CAMBIAR_SEGURO; otro caso PRC_GENERAR_LIQUIDACION (P_CONFIRMAR FALSE).",
+   "descripcion": "Cambio de avisado de 01 o 02 con un periodo de fecha desde y valor positivo (DA-35, DA-37): aviso A invoca PRC_CAMBIAR_LIQUIDACION y PRC_CAMBIAR_SEGURO; otro caso PRC_GENERAR_LIQUIDACION (P_CONFIRMAR FALSE).",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
@@ -5792,14 +5800,15 @@
    "nombre": "PRC_ORQ_VALIDAR_MODIFICACION",
    "tipo": "PRC",
    "visibilidad": "privado",
-   "descripcion": "Modificacion: carga el aviso, con el aviso cargado rechaza la fecha de aviso distinta (RN-146, DA-36) y fija el amparo de los conceptos (entrada o basico, DA-36), impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.",
+   "descripcion": "Modificacion: carga el aviso, con el aviso cargado rechaza la fecha de aviso distinta (RN-146, DA-36) y fija el amparo de los conceptos (entrada o basico, DA-36), rechaza el cambio de mora de un siniestro registrado (RN-NEW-38, DA-37; la poliza y el ramo no se escriben, RN-NEW-52) y valida conceptos.",
    "parametros": [
     "P_ENTRADA IN T_ENTRADA",
     "P_CTX IN OUT T_CONTEXTO",
     "P_RES IN OUT T_RESULTADO"
    ],
    "reglas": [
-    "RN-146"
+    "RN-146",
+    "RN-NEW-38"
    ],
    "llama_a": [
     "PRC_CARGAR_AVISO_EXISTENTE",
@@ -5816,7 +5825,9 @@
    ],
    "casos": [
     "TC-HALLAZGO-D16",
-    "TC-RN-146-1"
+    "TC-HALLAZGO-D19",
+    "TC-RN-146-1",
+    "TC-RN-NEW-38-1"
    ]
   },
   {
@@ -6276,10 +6287,12 @@
    "origen": "PRE-QUERY (DVA)",
    "condicion": "IF :GLOBAL.SOLICITUD IS NOT NULL THEN :DVA_NMRO_SLCTUD := TO_NUMBER(:GLOBAL.SOLICITUD); :GLOBAL.SOLICITUD := null; END IF;",
    "procedimientos": [
-    "PRC_CARGAR_DEUDA_CONSULTA"
+    "PRC_CARGAR_DEUDA_CONSULTA",
+    "PRC_CALCULAR_RANGO_COBRO"
    ],
    "casos": [
-    "TC-RN-270-1"
+    "TC-RN-270-1",
+    "TC-HALLAZGO-D22"
    ],
    "estado": "verificada"
   },
@@ -6441,7 +6454,7 @@
    "casos": [
     "TC-RN-075-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-075-B",
@@ -6463,7 +6476,7 @@
    "casos": [
     "TC-RN-075-B-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-075-C",
@@ -6640,7 +6653,7 @@
    "casos": [
     "TC-RN-NEW-09-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-10",
@@ -7805,12 +7818,14 @@
    "origen": "Commit implicito del bloque DVA",
    "condicion": "UPDATE DDAS_VGNTES_ARRNDMNTOS SET DVA_FCHA_MRA WHERE DVA_NMRO_SLCTUD = <solicitud>",
    "procedimientos": [
-    "PRC_ACTUALIZAR_DEUDA_MORA"
+    "PRC_ACTUALIZAR_DEUDA_MORA",
+    "PRC_ORQ_VALIDAR_MODIFICACION"
    ],
    "casos": [
-    "TC-RN-NEW-38-1"
+    "TC-RN-NEW-38-1",
+    "TC-HALLAZGO-D19"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-031",
@@ -9038,7 +9053,7 @@
     "TC-RN-NEW-52-1",
     "TC-HALLAZGO-D17"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-051-A",
@@ -10291,7 +10306,7 @@
    "casos": [
     "TC-RN-117-B-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-118",
@@ -10535,7 +10550,7 @@
    "casos": [
     "TC-RN-NEW-71-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-121",
@@ -11622,7 +11637,7 @@
    "casos": [
     "TC-RN-NEW-89-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-90",
@@ -13136,7 +13151,7 @@
    "resultado": "OK",
    "obtenido": 0,
    "regla_obtenida": null,
-   "datos": "Solicitud 6341511: poliza colectiva 1836/00/12 de la sucursal 2501; riesgo vigente en RSGOS_VGNTES con asegurado 2.553.711 (amparo 01); titular con tipo NT; dos arrendatarios",
+   "datos": "Solicitud 6341511: poliza colectiva 1836/00/12 de la sucursal 2501; riesgo vigente en RSGOS_VGNTES con asegurado 2.553.711 (amparo 01); titular con tipo NT; dos arrendatarios. Desde el 2026-11-25 la solicitud tiene el siniestro 2026101484 (mora 2026-10-01) de otro usuario; sin mora la consulta lo muestra (DA-37, D-22), asi que el caso informa una mora nueva (HOY-10) para seguir probando la propuesta de un alta",
    "descripcion": "Solo lectura: valida solicitud y poliza, calcula fechas y periodos, devuelve riesgos, conceptos sugeridos, avisos y arrendatarios.",
    "tecnico": "Entrada válida y solicitud en estado que permite la operación.",
    "efecto_bd": [],
@@ -13168,7 +13183,7 @@
     },
     {
      "campo": "FCHA_AVISO",
-     "esperado": "= 2026-12-11"
+     "esperado": "= 2026-12-14"
     },
     {
      "campo": "FCHA_MRA",
@@ -13231,7 +13246,7 @@
      "esperado": ">= 1"
     }
    ],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  V_ENT.P_FCHA_MRA := TRUNC(SYSDATE) - 10;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
    "solicitud": "6341511",
    "consultas": [
     {
@@ -14241,8 +14256,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos.",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-068-1",
@@ -15501,8 +15516,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -15534,10 +15549,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "via": "commit",
+   "evidencia": "3 altas con COMMIT en DEV el 2026-12-14 de solicitudes retiradas con mora de 1, 2 y 4 periodos: el concepto pasa a recuperacion RE01 con 2 periodos y desfase 0, como la forma (TRAER_PERIODOS desde la fecha de retiro mayor que 1, RIESGO_PERIODO_ANTERIOR_R con PERIODOS 2; el desfase usa el constituido de recuperacion, que es 0).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-119-1",
@@ -15850,8 +15865,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19).",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-128-A-1",
@@ -18172,8 +18187,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza.",
-   "categoria": "Solo se ve en un registro exitoso"
+   "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma.",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-235-B-1",
@@ -18224,8 +18239,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza.",
-   "categoria": "Solo se ve en un registro exitoso"
+   "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma.",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-235-C-1",
@@ -18276,8 +18291,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza.",
-   "categoria": "Solo se ve en un registro exitoso"
+   "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma.",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-237-A-1",
@@ -18676,7 +18691,7 @@
    "resultado": "OK",
    "obtenido": 0,
    "regla_obtenida": null,
-   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, mora de la deuda vigente que se carga sin mora informada; no de la salida del paquete (barrido del 2026-12-10)",
+   "datos": "Solicitud 11242565 (sucursal 2501), siniestro 2026101509: el esperado sale de DDAS_VGNTES_ARRNDMNTOS (deuda vigente, estado 01, mora 2026-12-04), distinta del inicio del rango de cobro del mes, asi que prueba la regla y no una coincidencia (DA-37, D-22). Si se anula el siniestro 2026101509 la deuda pasa a 04 y hay que rehacer el caso",
    "descripcion": "Retorno desde una forma llamada: si GLOBAL.SOLICITUD trae valor se carga en DVA_NMRO_SLCTUD antes de consultar y se limpia.",
    "tecnico": "IF :GLOBAL.SOLICITUD IS NOT NULL THEN :DVA_NMRO_SLCTUD := TO_NUMBER(:GLOBAL.SOLICITUD); :GLOBAL.SOLICITUD := null; END IF;",
    "efecto_bd": [
@@ -18686,26 +18701,26 @@
    "comprobar": [
     {
      "campo": "FCHA_MRA",
-     "esperado": "= 2026-11-01"
+     "esperado": "= 2026-12-04"
     }
    ],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11821664;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
-   "solicitud": "11821664",
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11242565;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "11242565",
    "consultas": [
     {
      "tabla": "DDAS_VGNTES_ARRNDMNTOS",
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
-     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "ARRNDTRIOS",
      "titulo": "Datos en ARRNDTRIOS",
-     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_PLZAS",
      "titulo": "Datos en DDAS_PLZAS",
-     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
     }
    ],
    "via": "",
@@ -19094,45 +19109,56 @@
    "prioridad": "alta",
    "esperado": {
     "codigo": 0,
-    "constante": "C_OK",
-    "categoria": "OK",
-    "http": 200
+    "constante": "C_OK"
    },
-   "estado": "plantilla",
-   "resultado": null,
-   "obtenido": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 0,
    "regla_obtenida": null,
-   "datos": "",
+   "datos": "Solicitud 11907653 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, VLRES_SNSTROS del aviso guardado: el mensual avisado es VSN_VLOR_AVSDO / VSN_PRDOS (POST-QUERY de VSN en la forma); no de la salida del paquete (barrido del 2026-12-14) Desde DA-37 la consulta toma la mora de la deuda vigente (D-22 corregido).",
    "descripcion": "POST-QUERY de VSN: con períodos mayores a cero, el valor mensual avisado y constituido es el valor total dividido por VSN_PRDOS. Guarda además los valores previos en AMS.SVE_VSN_*.",
    "tecnico": "IF :VSN_PRDOS > 0 THEN :VSN.DRV_VLOR_AVSDO := :VSN.VSN_VLOR_AVSDO/:VSN_PRDOS; :VSN.DRV_VLOR_CNSTTDO := :VSN.VSN_VLOR_CNSTTDO/:VSN_PRDOS; END IF; :AMS.SVE_VSN_VLOR_AVSDO := :VSN.VSN_VLOR_AVSDO; :AMS.SVE_VSN_VLOR_CNSTTDO := :VSN.VSN_VLOR_CNSTTDO;",
    "efecto_bd": [
     "VLRES_SNSTROS"
    ],
-   "mensaje": "",
-   "comprobar": [],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_SUCURSAL := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_COMPANIA := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_FCHA_AVISO := NULL; -- COMPLETAR: ver la condicion del caso\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
-   "solicitud": null,
+   "mensaje": "Consulta realizada",
+   "comprobar": [
+    {
+     "campo": "CONCEPTOS(1).CNCPTO_VLOR",
+     "esperado": "= 01"
+    },
+    {
+     "campo": "CONCEPTOS(1).PRDOS",
+     "esperado": "= 2"
+    },
+    {
+     "campo": "CONCEPTOS(1).VLOR_AVSDO_MENSUAL",
+     "esperado": "= 1714760"
+    }
+   ],
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11907653;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "11907653",
    "consultas": [
     {
      "tabla": "ARRNDTRIOS",
      "titulo": "Datos en ARRNDTRIOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 11907653\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_VGNTES_ARRNDMNTOS",
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 11907653\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_PLZAS",
      "titulo": "Datos en DDAS_PLZAS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11907653\n   AND ROWNUM <= 50;"
     }
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-10-1",
@@ -19184,8 +19210,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Se arma con un SELECT a VLRES_SNSTROS (tools/armar_comportamiento_consulta.py), pero exige un concepto de recuperación guardado con constituido mayor que 0 y más de un periodo; en los avisos probados el constituido de recuperación es 0. Además depende de D-22.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-NEW-101-1",
@@ -19338,8 +19364,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "El valor asegurado del concepto lo devuelve F_VALORES_ASEGURADOS, la misma función que usa la forma.",
+   "categoria": "Resuelto por otra rutina"
   },
   {
    "id": "TC-RN-NEW-12-1",
@@ -19388,8 +19414,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "El nombre del arrendatario lo devuelve PK_TERCEROS.F_NOMBRES por DB link; además es un dato personal y la prueba solo podría comprobar que no esté vacío.",
+   "categoria": "Resuelto por otra rutina"
   },
   {
    "id": "TC-RN-NEW-13-1",
@@ -20069,8 +20095,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos.",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-27-1",
@@ -20281,8 +20307,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio.",
-   "categoria": "Bloqueado por un defecto"
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19).",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-31-1",
@@ -20334,8 +20360,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos.",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-32-1",
@@ -20387,8 +20413,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos.",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-37-1",
@@ -20491,8 +20517,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio.",
-   "categoria": "Bloqueado por un defecto"
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19).",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-41-1",
@@ -20910,8 +20936,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está.",
-   "categoria": "Sin dato en DEV"
+   "motivo": "La API no recibe póliza, y la póliza, la clase y el ramo del aviso no se escriben en la modificación (en la forma son Update Allowed = No). No hay rechazo 1039 por póliza, ni en la forma ni en el paquete (DA-37, D-17; caso TC-HALLAZGO-D17).",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-NEW-53-1",
@@ -21336,8 +21362,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos.",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-67-1",
@@ -21569,8 +21595,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -21603,10 +21629,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "via": "commit",
+   "evidencia": "3 altas con COMMIT en DEV el 2026-12-14: el concepto 01 del ultimo recibo se registra como su recuperacion RE01, con constituido 0 en aviso, amparo y valor, y avisado igual a 2 veces el canon del recibo en las tres.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-72-1",
@@ -21881,8 +21907,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19).",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-77-1",
@@ -21936,8 +21962,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19).",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-78-1",
@@ -21992,8 +22018,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19).",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-79-1",
@@ -22049,8 +22075,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19).",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-80-1",
@@ -22465,8 +22491,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos.",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-89-1",
@@ -22484,8 +22510,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -22513,10 +22539,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "La modificación de valores ya encuentra el concepto (DA-36), pero en el canon digitado sin periodos el cambio de liquidación rechaza con 1305 (D-21, pendiente de aprobación). Falta verificar los acumulados con un concepto que no se liquide.",
-   "categoria": "Bloqueado por un defecto"
+   "via": "ensayo",
+   "evidencia": "Modificacion con ROLLBACK del canon 01 digitado del siniestro de prueba de 3 periodos (2026-12-14, tras DA-37): codigo 0, 'Siniestro registrado'. Con el valor mensual de 1.000.000 a 1.100.000, el concepto y los acumulados del amparo y del aviso pasan de 3.000.000 a 3.300.000 (anterior - previo + nuevo); tras el ROLLBACK quedan en 3.000.000. Antes del DA-37 rechazaba con 1305 (D-21).",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-91-1",
@@ -23353,7 +23379,7 @@
    "comprobar": [
     {
      "campo": "FCHA_MRA",
-     "esperado": "= 2026-05-25"
+     "esperado": "= 2026-05-28"
     }
    ],
    "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  V_ENT.P_FCHA_MRA := TRUNC(SYSDATE) - 200;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=1012 (C_ERR_MORA_MUY_ANTIGUA)\n  ROLLBACK;\nEND;\n/",
@@ -23407,11 +23433,11 @@
    "comprobar": [
     {
      "campo": "FCHA_MRA",
-     "esperado": "= 2026-12-06"
+     "esperado": "= 2026-12-09"
     },
     {
      "campo": "FCHA_AVISO",
-     "esperado": "= 2026-12-01"
+     "esperado": "= 2026-12-04"
     }
    ],
    "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE) - 10;\n  V_ENT.P_FCHA_MRA := TRUNC(SYSDATE) - 5;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=1013 (C_ERR_MORA_MAYOR_AVISO)\n  ROLLBACK;\nEND;\n/",
@@ -27203,8 +27229,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Candidato a defecto D-19: el aviso 5008 se emite, pero el UPDATE de la mora de la deuda falla con ORA-02292 (SNA_DVA_FK, hay avisos hijos) y el resultado es 9999. Falta confirmar con la restricción y la forma.",
-   "categoria": "Bloqueado por un defecto"
+   "motivo": "El aviso 5008 acompaña un cambio de mora de un siniestro registrado, que desde DA-37 (D-19) rechaza con 1039 antes de emitirlo. En la forma ese UPDATE choca con SNA_DVA_FK, así que tampoco termina.",
+   "categoria": "Inalcanzable en el paquete"
   },
   {
    "id": "TC-RN-NEW-03-1",
@@ -28672,7 +28698,7 @@
    "resultado": "OK",
    "obtenido": 0,
    "regla_obtenida": null,
-   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, mora de la deuda vigente más reciente (estado 01); no de la salida del paquete (barrido del 2026-12-10)",
+   "datos": "Solicitud 11242565 (sucursal 2501), siniestro 2026101509: el esperado sale de DDAS_VGNTES_ARRNDMNTOS (deuda vigente, estado 01, mora 2026-12-04), distinta del inicio del rango de cobro del mes, asi que prueba la regla y no una coincidencia (DA-37, D-22). Si se anula el siniestro 2026101509 la deuda pasa a 04 y hay que rehacer el caso",
    "descripcion": "Solo se consultan deudas en estado '01'; la deuda anulada ('04' por ANULAR_SINIESTRO) deja de aparecer. El WHERE es propiedad del bloque DVA, no código de trigger.",
    "tecnico": "DDAS_VGNTES_ARRNDMNTOS WHERE DVA_ESTDO = '01'",
    "efecto_bd": [
@@ -28682,26 +28708,26 @@
    "comprobar": [
     {
      "campo": "FCHA_MRA",
-     "esperado": "= 2026-11-01"
+     "esperado": "= 2026-12-04"
     }
    ],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11821664;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
-   "solicitud": "11821664",
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11242565;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "11242565",
    "consultas": [
     {
      "tabla": "DDAS_VGNTES_ARRNDMNTOS",
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
-     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "ARRNDTRIOS",
      "titulo": "Datos en ARRNDTRIOS",
-     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_PLZAS",
      "titulo": "Datos en DDAS_PLZAS",
-     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
     }
    ],
    "via": "",
@@ -28776,45 +28802,52 @@
    "prioridad": "baja",
    "esperado": {
     "codigo": 0,
-    "constante": "C_OK",
-    "categoria": "OK",
-    "http": 200
+    "constante": "C_OK"
    },
-   "estado": "plantilla",
-   "resultado": null,
-   "obtenido": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 0,
    "regla_obtenida": null,
-   "datos": "",
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, significado del estado del siniestro en CG_REF_CODES, dominio ESTADO_SINIESTRO; no de la salida del paquete (barrido del 2026-12-14) Desde DA-37 la consulta toma la mora de la deuda vigente (D-22 corregido).",
    "descripcion": "El significado de SNA_ESTDO_SNSTRO se resuelve en el dominio ESTADO_SINIESTRO de CG_REF_CODES; si el código no existe, el significado queda NULL.",
    "tecnico": "CGDV$CHK_CHAR_REF_CODES(:SNA.SNA_ESTDO_SNSTRO, :SNA.MEAN_SNA_ESTDO_SNSTRO, 'ESTADO_SINIESTRO'); WHEN NO_DATA_FOUND THEN :SNA.MEAN_SNA_ESTDO_SNSTRO := NULL",
    "efecto_bd": [
     "CG_REF_CODES"
    ],
-   "mensaje": "",
-   "comprobar": [],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_SUCURSAL := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_COMPANIA := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_FCHA_AVISO := NULL; -- COMPLETAR: ver la condicion del caso\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
-   "solicitud": null,
+   "mensaje": "Consulta realizada",
+   "comprobar": [
+    {
+     "campo": "AVISOS(1).ESTDO_SNSTRO",
+     "esperado": "= 01"
+    },
+    {
+     "campo": "AVISOS(1).SIGNIFICADO_ESTDO_SNSTRO",
+     "esperado": "= Nuevo"
+    }
+   ],
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11821664;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "11821664",
    "consultas": [
     {
      "tabla": "ARRNDTRIOS",
      "titulo": "Datos en ARRNDTRIOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_VGNTES_ARRNDMNTOS",
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_PLZAS",
      "titulo": "Datos en DDAS_PLZAS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     }
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-075-B-1",
@@ -28828,45 +28861,52 @@
    "prioridad": "baja",
    "esperado": {
     "codigo": 0,
-    "constante": "C_OK",
-    "categoria": "OK",
-    "http": 200
+    "constante": "C_OK"
    },
-   "estado": "plantilla",
-   "resultado": null,
-   "obtenido": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 0,
    "regla_obtenida": null,
-   "datos": "",
+   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, significado del estado de pago en CG_REF_CODES, dominio ESTADO_SINIESPAGO; no de la salida del paquete (barrido del 2026-12-14) Desde DA-37 la consulta toma la mora de la deuda vigente (D-22 corregido).",
    "descripcion": "El significado de SNA_ESTDO_PGO se resuelve en el dominio ESTADO_SINIESPAGO; si el código no existe, el significado queda NULL.",
    "tecnico": "CGDV$CHK_CHAR_REF_CODES(:SNA.SNA_ESTDO_PGO, :SNA.MEAN_SNA_ESTDO_PGO, 'ESTADO_SINIESPAGO'); WHEN NO_DATA_FOUND THEN :SNA.MEAN_SNA_ESTDO_PGO := NULL",
    "efecto_bd": [
     "CG_REF_CODES"
    ],
-   "mensaje": "",
-   "comprobar": [],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_SUCURSAL := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_CDGO_COMPANIA := NULL; -- COMPLETAR: ver la condicion del caso\n  V_ENT.P_FCHA_AVISO := NULL; -- COMPLETAR: ver la condicion del caso\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
-   "solicitud": null,
+   "mensaje": "Consulta realizada",
+   "comprobar": [
+    {
+     "campo": "AVISOS(1).ESTDO_PGO",
+     "esperado": "= 00"
+    },
+    {
+     "campo": "AVISOS(1).SIGNIFICADO_ESTDO_PGO",
+     "esperado": "= NUEVO"
+    }
+   ],
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11821664;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "11821664",
    "consultas": [
     {
      "tabla": "ARRNDTRIOS",
      "titulo": "Datos en ARRNDTRIOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_VGNTES_ARRNDMNTOS",
      "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     },
     {
      "tabla": "DDAS_PLZAS",
      "titulo": "Datos en DDAS_PLZAS",
-     "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11821664\n   AND ROWNUM <= 50;"
     }
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-075-C-1",
@@ -28917,8 +28957,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "El significado del estado del amparo se muestra en la pantalla, pero la salida de la consulta no trae el amparo del aviso.",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-077-1",
@@ -29026,8 +29066,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Se puede observar con una consulta de amparo adicional 04 o 05 (no debe cargar conceptos), pero exige una solicitud desocupada (RN-082); falta elegir el dato.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-100-1",
@@ -29234,8 +29274,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Se puede observar con una consulta de amparo adicional 04 o 05 (no debe cargar conceptos), pero exige una solicitud desocupada (RN-082); falta elegir el dato.",
+   "categoria": "Sin dato en DEV"
   },
   {
    "id": "TC-RN-122-1",
@@ -29708,8 +29748,8 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar.",
-   "categoria": "Falta resultado esperado"
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos.",
+   "categoria": "Lógica de pantalla"
   },
   {
    "id": "TC-RN-NEW-64-1",
@@ -30659,20 +30699,20 @@
    ],
    "prioridad": null,
    "esperado": {
-    "codigo": 1039,
-    "constante": "C_ERR_CAMPOS_NO_MODIFICABLES"
+    "codigo": 1022,
+    "constante": "C_ERR_CONCEPTO_NO_EXISTE"
    },
-   "estado": "falla",
-   "resultado": "FALLA",
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": 1022,
    "regla_obtenida": "RN-121",
-   "datos": "Modificacion del siniestro 2026064734 (poliza 12606) de la solicitud 11822886, cuyo riesgo vigente esta en la poliza 12267. Deberia rechazar con 1039, pero PRC_CARGAR_AVISO_EXISTENTE (linea 899 del .pkb) asigna P_CTX.NMRO_PLZA := P_CTX.SNA_NMRO_PLZA y P_CTX.RAM_CDGO := P_ENTRADA.P_RAM_CDGO antes de que PRC_ORQ_VALIDAR_MODIFICACION compare ambos valores, asi que nunca difieren y el caso llega a la barrera ZZ (1022). Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)",
+   "datos": "Modificacion del siniestro 2026064734 (poliza 12606) de la solicitud 11822886, cuyo riesgo vigente esta en la poliza 12267. Por DA-37 la modificacion no rechaza por poliza (en la forma SNA_NMRO_PLZA es Update Allowed = No y el UPDATE del paquete no la incluye) y llega a la barrera ZZ (1022). Antes del DA-37 se esperaba 1039 y nunca ocurria",
    "descripcion": "",
    "tecnico": "",
    "efecto_bd": [],
    "mensaje": "El Concepto No Existe",
    "comprobar": [],
-   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11822886;\n  V_ENT.P_CDGO_SUCURSAL := 6612;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := DATE '2026-07-10';\n  V_ENT.P_FCHA_MRA := DATE '2026-07-01';\n  V_ENT.P_NMRO_SNSTRO := 2026064734;\n  V_ENT.P_RAM_CDGO := '12';\n  V_ENT.P_CONCEPTOS(1).CNCPTO_VLOR := 'ZZ';\n  V_ENT.P_CONCEPTOS(1).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(1).VLOR_AVSDO := 1000000;\n  V_ENT.P_CONCEPTOS(1).VLOR_CNSTTDO := 1000000;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1039 (C_ERR_CAMPOS_NO_MODIFICABLES)\n  ROLLBACK;\nEND;\n/",
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11822886;\n  V_ENT.P_CDGO_SUCURSAL := 6612;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := DATE '2026-07-10';\n  V_ENT.P_FCHA_MRA := DATE '2026-07-01';\n  V_ENT.P_NMRO_SNSTRO := 2026064734;\n  V_ENT.P_RAM_CDGO := '12';\n  V_ENT.P_CONCEPTOS(1).CNCPTO_VLOR := 'ZZ';\n  V_ENT.P_CONCEPTOS(1).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(1).VLOR_AVSDO := 1000000;\n  V_ENT.P_CONCEPTOS(1).VLOR_CNSTTDO := 1000000;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1022 (C_ERR_CONCEPTO_NO_EXISTE)\n  ROLLBACK;\nEND;\n/",
    "solicitud": "11822886",
    "consultas": [
     {
@@ -30721,6 +30761,111 @@
    "mensaje": "No puede ingresar la recuperacion en cero",
    "comprobar": [],
    "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  V_ENT.P_FCHA_MRA := DATE '2026-11-01';\n  V_ENT.P_CONCEPTOS(1).CNCPTO_VLOR := 'RCC';\n  V_ENT.P_CONCEPTOS(1).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(1).VLOR_AVSDO := 0;\n  V_ENT.P_CONCEPTOS(1).VLOR_CNSTTDO := 0;\n  V_ENT.P_CONCEPTOS(2).CNCPTO_VLOR := 'ZZ';\n  V_ENT.P_CONCEPTOS(2).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(2).VLOR_AVSDO := 1000000;\n  V_ENT.P_CONCEPTOS(2).VLOR_CNSTTDO := 1000000;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1026 (C_ERR_RECUPERACION_EN_CERO)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "6341511",
+   "consultas": [
+    {
+     "tabla": "ARRNDTRIOS",
+     "titulo": "Datos en ARRNDTRIOS",
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
+    },
+    {
+     "tabla": "DDAS_VGNTES_ARRNDMNTOS",
+     "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
+    },
+    {
+     "tabla": "DDAS_PLZAS",
+     "titulo": "Datos en DDAS_PLZAS",
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 6341511\n   AND ROWNUM <= 50;"
+    }
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
+  },
+  {
+   "id": "TC-HALLAZGO-D22",
+   "regla": "RN-270",
+   "titulo": "Al volver de otra forma, la solicitud recibida se carga y se limpia antes de consultar",
+   "tipo": "comportamiento",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "operaciones": [
+    "PRC_CONSULTAR_SOLICITUD"
+   ],
+   "prioridad": null,
+   "esperado": {
+    "codigo": 0,
+    "constante": "C_OK"
+   },
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 0,
+   "regla_obtenida": null,
+   "datos": "Solicitud 11242565 con el siniestro 2026101509 (alta con COMMIT del 2026-12-14, deuda vigente con mora 2026-12-04). El esperado sale de DDAS_VGNTES_ARRNDMNTOS (DVA_ESTDO 01) y AVSOS_SNSTROS. La consulta devuelve FCHA_MRA 2026-11-01 y 0 avisos porque PRC_CALCULAR_RANGO_COBRO fija la mora antes de PRC_CARGAR_DEUDA_CONSULTA. Antes del DA-37 quedaba en FALLA como evidencia (PROPUESTA_D22_consulta_siniestro_existente_2026-12-14.md). Si el siniestro 2026101509 se anula, la deuda queda en 04 y el caso deja de servir: hay que rehacerlo con otra solicitud",
+   "descripcion": "",
+   "tecnico": "",
+   "efecto_bd": [],
+   "mensaje": "Consulta realizada",
+   "comprobar": [
+    {
+     "campo": "FCHA_MRA",
+     "esperado": "= 2026-12-04"
+    },
+    {
+     "campo": "AVISOS",
+     "esperado": "= 1"
+    }
+   ],
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_CON ADMSISA.PKG_RGSTRO_SNSTROS.T_CONSULTA_SOLICITUD;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 11242565;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := TRUNC(SYSDATE);\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD(V_ENT, V_CON, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' mensaje=' || V_RES.MENSAJE);\n  DBMS_OUTPUT.PUT_LINE('poliza=' || V_CON.NMRO_PLZA || ' tipo=' || V_CON.TIPO_POLIZA || ' mora=' || V_CON.FCHA_MRA\n                       || ' periodos=' || V_CON.PERIODOS || ' requiere_direccion=' || V_CON.REQUIERE_DIRECCION);\n  -- ESPERADO: codigo=0 (C_OK)\n  ROLLBACK;\nEND;\n/",
+   "solicitud": "11242565",
+   "consultas": [
+    {
+     "tabla": "ARRNDTRIOS",
+     "titulo": "Datos en ARRNDTRIOS",
+     "sql": "SELECT *\n  FROM ADMSISA.ARRNDTRIOS\n WHERE ARR_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
+    },
+    {
+     "tabla": "DDAS_VGNTES_ARRNDMNTOS",
+     "titulo": "Datos en DDAS_VGNTES_ARRNDMNTOS",
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
+    },
+    {
+     "tabla": "DDAS_PLZAS",
+     "titulo": "Datos en DDAS_PLZAS",
+     "sql": "SELECT *\n  FROM ADMSISA.DDAS_PLZAS\n WHERE DDP_NMRO_SLCTUD = 11242565\n   AND ROWNUM <= 50;"
+    }
+   ],
+   "via": "",
+   "evidencia": "",
+   "motivo": "",
+   "categoria": ""
+  },
+  {
+   "id": "TC-HALLAZGO-D19",
+   "regla": "RN-NEW-38",
+   "titulo": "Al cambiar la fecha de mora se actualiza solo esa fecha en la deuda vigente",
+   "tipo": "negativo",
+   "operacion": "PRC_REGISTRAR_SINIESTRO",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "prioridad": null,
+   "esperado": {
+    "codigo": 1039,
+    "constante": "C_ERR_CAMPOS_NO_MODIFICABLES"
+   },
+   "estado": "ejecutado",
+   "resultado": "OK",
+   "obtenido": 1039,
+   "regla_obtenida": "RN-NEW-38",
+   "datos": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25) con mora 2026-10-02. Antes del DA-37 terminaba en 9999 por ORA-02292 (SNA_DVA_FK); ahora rechaza con 1039 antes de cargar conceptos, asi que la barrera ZZ no llega a evaluarse",
+   "descripcion": "",
+   "tecnico": "",
+   "efecto_bd": [],
+   "mensaje": "La fecha de mora de un siniestro registrado no se puede cambiar. Anule el siniestro y registrelo con la nueva fecha de mora",
+   "comprobar": [],
+   "sql": "SET SERVEROUTPUT ON SIZE UNLIMITED\nDECLARE\n  V_ENT ADMSISA.PKG_RGSTRO_SNSTROS.T_ENTRADA;\n  V_RES ADMSISA.PKG_RGSTRO_SNSTROS.T_RESULTADO;\n  V_SAL ADMSISA.PKG_RGSTRO_SNSTROS.T_SALIDA_REGISTRO;\nBEGIN\n  V_ENT.P_USUARIO := 'QA_EXITO_CTRL';\n  V_ENT.P_NMRO_SLCTUD := 6341511;\n  V_ENT.P_CDGO_SUCURSAL := 2501;\n  V_ENT.P_CDGO_COMPANIA := 40;\n  V_ENT.P_FCHA_AVISO := DATE '2026-11-25';\n  V_ENT.P_FCHA_MRA := DATE '2026-10-02';\n  V_ENT.P_NMRO_SNSTRO := 2026101484;\n  V_ENT.P_RAM_CDGO := '12';\n  V_ENT.P_CONCEPTOS(1).CNCPTO_VLOR := 'ZZ';\n  V_ENT.P_CONCEPTOS(1).PRDOS := 1;\n  V_ENT.P_CONCEPTOS(1).VLOR_AVSDO := 1000000;\n  V_ENT.P_CONCEPTOS(1).VLOR_CNSTTDO := 1000000;\n  ADMSISA.PKG_RGSTRO_SNSTROS.PRC_REGISTRAR_SINIESTRO(V_ENT, FALSE, V_SAL, V_RES);\n  DBMS_OUTPUT.PUT_LINE('RESULTADO codigo=' || V_RES.CODIGO || ' estado=' || V_RES.ESTADO || ' regla=' || V_RES.REGLA\n                       || ' siniestro=' || V_SAL.NMRO_SNSTRO\n                       || ' mensaje=' || V_RES.MENSAJE);\n  -- ESPERADO: codigo=1039 (C_ERR_CAMPOS_NO_MODIFICABLES)\n  ROLLBACK;\nEND;\n/",
    "solicitud": "6341511",
    "consultas": [
     {
@@ -30903,7 +31048,8 @@
     "TC-RN-NEW-62-1",
     "TC-RN-NEW-64-1",
     "TC-HALLAZGO-D11",
-    "TC-HALLAZGO-D3"
+    "TC-HALLAZGO-D3",
+    "TC-HALLAZGO-D22"
    ]
   },
   {
@@ -31219,7 +31365,8 @@
     "TC-RN-121-1",
     "TC-RN-NEW-90-1",
     "TC-HALLAZGO-D4",
-    "TC-HALLAZGO-D5"
+    "TC-HALLAZGO-D5",
+    "TC-HALLAZGO-D17"
    ]
   },
   {
@@ -31454,7 +31601,7 @@
    ],
    "casos": [
     "TC-RN-NEW-52-1",
-    "TC-HALLAZGO-D17"
+    "TC-HALLAZGO-D19"
    ]
   },
   {
@@ -35633,17 +35780,17 @@
    },
    "PACKAGE BODY": {
     "estado": "VALID",
-    "ddl": "2026-12-09 09:18:27"
+    "ddl": "2026-12-11 11:40:33"
    }
   },
   "gates": {
    "gate1": true,
    "gate2": true
   },
-  "huella_casos": "28d1004f3ac5",
-  "casos_total": 332,
-  "casos_ejecutados": 130,
-  "casos_con_falla": 1,
+  "huella_casos": "020524cb74af",
+  "casos_total": 334,
+  "casos_ejecutados": 138,
+  "casos_con_falla": 0,
   "esquemas": {
    "guia": 2
   }

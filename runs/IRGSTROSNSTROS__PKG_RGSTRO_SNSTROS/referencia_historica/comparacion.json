@@ -1,0 +1,627 @@
+{
+ "generado": "2026-12-14",
+ "comparaciones": [
+  {
+   "siniestro": 2026099259,
+   "familia": "vigente_2_periodos",
+   "solicitud_probada": 7854164,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026098619,
+   "familia": "vigente_2_periodos",
+   "solicitud_probada": 11232621,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026096989,
+   "familia": "vigente_2_periodos",
+   "solicitud_probada": 6398077,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026100899,
+   "familia": "vigente_2_periodos",
+   "solicitud_probada": 11886084,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097548,
+   "familia": "vigente_2_periodos",
+   "solicitud_probada": 12300278,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026100663,
+   "familia": "vigente_2_periodos",
+   "solicitud_probada": 7187630,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026100750,
+   "familia": "vigente_2_periodos",
+   "solicitud_probada": 7349845,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003,
+    5019
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026096343,
+   "familia": "vigente_2_periodos",
+   "solicitud_probada": 12006294,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026101059,
+   "familia": "vigente_1_periodo",
+   "solicitud_probada": 7828993,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026101117,
+   "familia": "vigente_1_periodo",
+   "solicitud_probada": 10019049,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026100956,
+   "familia": "vigente_1_periodo",
+   "solicitud_probada": 11329553,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026096807,
+   "familia": "vigente_1_periodo",
+   "solicitud_probada": 11224298,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097553,
+   "familia": "vigente_1_periodo",
+   "solicitud_probada": 11874471,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026101485,
+   "familia": "vigente_1_periodo",
+   "solicitud_probada": 11314200,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026101170,
+   "familia": "vigente_1_periodo",
+   "solicitud_probada": 10412630,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026098127,
+   "familia": "desfase",
+   "solicitud_probada": 11747558,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026096465,
+   "familia": "desfase",
+   "solicitud_probada": 11728800,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026100302,
+   "familia": "desfase",
+   "solicitud_probada": 7517109,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026099943,
+   "familia": "desfase",
+   "solicitud_probada": 10474889,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097102,
+   "familia": "desfase",
+   "solicitud_probada": 10671277,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026101114,
+   "familia": "vigente_1_periodo",
+   "solicitud_probada": 7320566,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026100504,
+   "familia": "desfase",
+   "solicitud_probada": 11275317,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026098122,
+   "familia": "desfase",
+   "solicitud_probada": 7241867,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026099737,
+   "familia": "desfase",
+   "solicitud_probada": 10040296,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097318,
+   "familia": "individual",
+   "solicitud_probada": 11430578,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 2001,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097279,
+   "familia": "individual",
+   "solicitud_probada": 11349909,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 2001,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097035,
+   "familia": "retirada",
+   "solicitud_probada": 11736094,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026099390,
+   "familia": "retirada",
+   "solicitud_probada": 12405261,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097048,
+   "familia": "retirada",
+   "solicitud_probada": 11734544,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097474,
+   "familia": "individual",
+   "solicitud_probada": 11872685,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 2001,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026098446,
+   "familia": "recuperacion",
+   "solicitud_probada": 10262909,
+   "par": false,
+   "modificado_despues": true,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026099005,
+   "familia": "retirada",
+   "solicitud_probada": 10500553,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097256,
+   "familia": "individual",
+   "solicitud_probada": 11994808,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 2001,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026099011,
+   "familia": "retirada",
+   "solicitud_probada": 11760688,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097267,
+   "familia": "individual",
+   "solicitud_probada": 11679040,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 2001,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026098161,
+   "familia": "recuperacion",
+   "solicitud_probada": 11810193,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097992,
+   "familia": "retirada",
+   "solicitud_probada": 11967924,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097337,
+   "familia": "individual",
+   "solicitud_probada": 10775312,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 2001,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026096659,
+   "familia": "retirada",
+   "solicitud_probada": 11780261,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026096485,
+   "familia": "retirada",
+   "solicitud_probada": 11782558,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097431,
+   "familia": "individual",
+   "solicitud_probada": 10652409,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 2001,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026096067,
+   "familia": "recuperacion",
+   "solicitud_probada": 11639244,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [
+    5003
+   ],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026098130,
+   "familia": "recuperacion",
+   "solicitud_probada": 7909234,
+   "par": false,
+   "modificado_despues": true,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026097627,
+   "familia": "individual",
+   "solicitud_probada": 11938298,
+   "par": false,
+   "modificado_despues": false,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 2001,
+    "diferencias": []
+   }
+  },
+  {
+   "siniestro": 2026096066,
+   "familia": "recuperacion",
+   "solicitud_probada": 7900480,
+   "par": false,
+   "modificado_despues": true,
+   "advertencias": [],
+   "resultado": {
+    "estado": "no_reproducible",
+    "codigo": 1102,
+    "diferencias": []
+   }
+  }
+ ]
+}

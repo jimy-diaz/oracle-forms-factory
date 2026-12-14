@@ -12,12 +12,12 @@
   },
   "PACKAGE BODY": {
    "estado": "VALID",
-   "ddl": "2026-12-09 09:18:27"
+   "ddl": "2026-12-11 11:40:33"
   }
  },
  "respaldo": [
-  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261211T164031Z\\PKG_RGSTRO_SNSTROS.pks",
-  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261211T164031Z\\PKG_RGSTRO_SNSTROS.pkb"
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261214T172737Z\\PKG_RGSTRO_SNSTROS.pks",
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS\\respaldos_bd\\20261214T172737Z\\PKG_RGSTRO_SNSTROS.pkb"
  ],
  "ejecutado_especificacion": "PKG_RGSTRO_SNSTROS.pks",
  "ejecutado_cuerpo": "PKG_RGSTRO_SNSTROS.pkb",
@@ -29,9 +29,12 @@
   },
   "PACKAGE BODY": {
    "estado": "VALID",
-   "ddl": "2026-12-11 11:40:33"
+   "ddl": "2026-12-14 12:27:39"
   }
  },
  "compila": true,
- "fecha": "2026-12-11T16:40:35+00:00"
+ "hallazgos_verify": 8,
+ "fecha_verify": "2026-12-14T17:25:53+00:00",
+ "hallazgos_aceptados": "DA-37 (jidiaz, 2026-12-14): los 5 hallazgos de la linea base (4 de granularidad y 1 de cobertura de escritura RN-NEW-61) y los 3 de la traza PRC_TRZ (fuera del diseno, DBMS_OUTPUT y su WHEN OTHERS THEN NULL)",
+ "fecha": "2026-12-14T17:27:41+00:00"
 }

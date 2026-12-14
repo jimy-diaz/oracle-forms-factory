@@ -7,7 +7,7 @@
       "trigger": "PreToolUse",
       "action": {
         "type": "command",
-        "command": "python -X utf8 .kiro/hooks/proteger_codigo_ajeno.py"
+        "command": "python -X utf8 \"c:/Proyectos/Bolivar-SAI-apis/PoC_Factory/.kiro/hooks/proteger_codigo_ajeno.py\""
       },
       "timeout": 15
     }

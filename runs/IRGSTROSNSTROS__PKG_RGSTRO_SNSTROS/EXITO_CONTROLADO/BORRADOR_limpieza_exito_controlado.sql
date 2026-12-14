@@ -198,3 +198,49 @@
 --    AND FECHA >= TO_DATE('2026-12-11 11:20:00', 'YYYY-MM-DD HH24:MI:SS')
 --    AND FECHA <  TO_DATE('2026-12-11 11:56:00', 'YYYY-MM-DD HH24:MI:SS');
 -- COMMIT;
+-- 13. ENSAYOS DEL METODO B (referencia de calculo) DEL 2026-12-14. Todo con ROLLBACK.
+--    Ejecutar DESPUES de la seccion 12 (o junto con ella): ambas usan el siniestro 2026101509, que no existe
+--    (el ultimo real es 2026101508). Comprobado a las 10:44: la seccion 12 sigue con sus 7 filas.
+--    Filas autonomas en CO532_AUD_DIST, todas con SINIESTRO_COD_SIN 2026101509, FUNCION 'DATOS ALISTAMIENTO', PASO 99,
+--    HIST_DISTR_COD_HIS_DIS -1: COD_AUD 223539598 a 223539604 (7 filas, de 10:49:25 a 10:53:29).
+--    Origen: 7 altas exitosas con ROLLBACK de 6 solicitudes retiradas (12033956 se ensayo dos veces).
+--    Las 2 altas vigentes rechazaron con 1022 (D-8) y no dejaron filas. CO532_AUD_INTEGR_SINIESTRO_SAI: 0 filas nuevas.
+--    CO532_AUD_DIST no tiene triggers ni tablas hijas (comprobado el 2026-12-14).
+-- Paso 1: debe devolver 7.
+-- SELECT COUNT(*)
+--   FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101509
+--    AND COD_AUD BETWEEN 223539598 AND 223539604
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-14 10:49:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-14 10:54:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "7 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_DIST
+--  WHERE SINIESTRO_COD_SIN = 2026101509
+--    AND COD_AUD BETWEEN 223539598 AND 223539604
+--    AND FUNCION = 'DATOS ALISTAMIENTO' AND PASO = 99 AND HIST_DISTR_COD_HIS_DIS = -1
+--    AND FECHA >= TO_DATE('2026-12-14 10:49:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA <  TO_DATE('2026-12-14 10:54:00', 'YYYY-MM-DD HH24:MI:SS');
+-- COMMIT;
+-- Paso 3 (despues de las secciones 12 y 13): debe devolver 0.
+-- SELECT COUNT(*) FROM CO532_AUD_DIST WHERE SINIESTRO_COD_SIN = 2026101509;
+-- 14. ENSAYOS DE ANULACION DEL 2026-12-14 (11:27 a 11:28), con ROLLBACK. OPCIONAL.
+--    El trigger CO532_TR_SINCRONIZA_SINIESTRO registra el ORA-04092 de cada UPDATE del aviso en
+--    CO532_AUD_INTEGR_SINIESTRO_SAI (autonoma). Son 4 filas con siniestros reales (2026101509 dos veces, 2026101510,
+--    2026101511): no las hereda nadie. Los ID 1658572 a 1658578 NO son de la fabrica: no los toques.
+--    CO532_AUD_DIST: 0 filas nuevas (verificado).
+-- Paso 1: debe devolver 4.
+-- SELECT COUNT(*) FROM CO532_AUD_INTEGR_SINIESTRO_SAI
+--  WHERE ID_INT_SIN_SAI BETWEEN 1658579 AND 1658582
+--    AND SINIESTRO_SAI IN (2026101509, 2026101510, 2026101511)
+--    AND PROCESO = 'actualizar_siniestros' AND SQL_CODE = -4092
+--    AND FECHA_REPLICA >= TO_DATE('2026-12-14 11:27:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA_REPLICA <  TO_DATE('2026-12-14 11:29:00', 'YYYY-MM-DD HH24:MI:SS');
+-- Paso 2: el DELETE debe informar "4 rows deleted"; si no, ROLLBACK.
+-- DELETE FROM CO532_AUD_INTEGR_SINIESTRO_SAI
+--  WHERE ID_INT_SIN_SAI BETWEEN 1658579 AND 1658582
+--    AND SINIESTRO_SAI IN (2026101509, 2026101510, 2026101511)
+--    AND PROCESO = 'actualizar_siniestros' AND SQL_CODE = -4092
+--    AND FECHA_REPLICA >= TO_DATE('2026-12-14 11:27:00', 'YYYY-MM-DD HH24:MI:SS')
+--    AND FECHA_REPLICA <  TO_DATE('2026-12-14 11:29:00', 'YYYY-MM-DD HH24:MI:SS');
+-- COMMIT;

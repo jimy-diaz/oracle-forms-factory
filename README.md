@@ -8,6 +8,8 @@ Prueba de concepto que convierte una forma Oracle Forms del sistema SAI en tres 
 
 El código Python decide el orden de las fases. Los agentes de Kiro CLI trabajan dentro de cada fase. Las personas aprueban en dos puntos de control (gates).
 
+**Todo es Oracle.** La migración extrae la lógica de la forma y la implementa como paquete PL/SQL en la misma base Oracle (esquema `ADMSISA`), que consumen los servicios por el adapter SAI. No hay cambio de motor, no se crean esquemas nuevos y no se usa PostgreSQL ni otra base. Regla: [.kiro/steering/alcance-oracle.md](.kiro/steering/alcance-oracle.md).
+
 > Cómo se compila en desarrollo y qué se puede tocar: [docs/COMPILAR_EN_DEV.md](docs/COMPILAR_EN_DEV.md). Estado de las corridas: [ESTADO.md](ESTADO.md). Cómo revisar y aprobar: [docs/GUIA_APROBADOR.md](docs/GUIA_APROBADOR.md). Diseño de la fase que documenta triggers y paquetes de la base: [docs/DISENO_FASE_OBJETOS_BD.md](docs/DISENO_FASE_OBJETOS_BD.md).
 
 ## Contenido

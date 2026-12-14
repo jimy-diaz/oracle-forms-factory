@@ -2,7 +2,7 @@
 
 Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las operaciones que escriben se llaman con `P_CONFIRMAR => FALSE`. No se edita a mano.
 
-- Casos: 91. OK: 90. FALLA: 1. ERROR: 0.
+- Casos: 96. OK: 96. FALLA: 0. ERROR: 0.
 - Filas del usuario de prueba antes: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0}; después: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0}.
 
 | Caso | Regla | Operación | Esperado | Obtenido | Advertencias | Resultado | Mensaje |
@@ -82,8 +82,8 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-RN-052-1 | RN-052 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5019,5001,5011,5018 | OK | Consulta realizada |
 | TC-RN-072-1 | RN-072 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
 | TC-RN-NEW-13-1 | RN-NEW-13 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
-| TC-RN-071-1 | RN-071 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
-| TC-RN-270-1 | RN-270 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-RN-071-1 | RN-071 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5001,5018 | OK | Consulta realizada |
+| TC-RN-270-1 | RN-270 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5001,5018 | OK | Consulta realizada |
 | TC-RN-030-1 | RN-030 | PRC_CONSULTAR_SOLICITUD | 1015 | 1015 |  | OK | No encontro fecha de pago. |
 | TC-RN-029-A-1 | RN-029-A | PRC_CONSULTAR_SOLICITUD | 1011 | 1011 |  | OK | La fecha de terminacion de la vigencia de la poliza es : 06/12/2026 |
 | TC-RN-090-1 | RN-090 | PRC_REGISTRAR_SINIESTRO | 1028 | 1028 |  | OK | La fecha hasta no puede ser mayor a la mora mas los periodos |
@@ -94,10 +94,15 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-RN-NEW-35-1 | RN-NEW-35 | PRC_REGISTRAR_SINIESTRO | 1101 | 1101 |  | OK | El siniestro esta siendo doblemente reportado |
 | TC-RN-024-1 | RN-024 | PRC_CONSULTAR_SOLICITUD | 1014 | 1014 |  | OK | La Fecha de Mora no Puede ser menor a la fecha de Ingreso al seguro |
 | TC-HALLAZGO-D16 | RN-146 | PRC_REGISTRAR_SINIESTRO | 1017 | 1017 |  | OK | La fecha de aviso siniestro es diferente a la fecha de aviso |
-| TC-HALLAZGO-D17 | RN-NEW-52 | PRC_REGISTRAR_SINIESTRO | 1039 | 1022 |  | FALLA | El Concepto No Existe |
+| TC-HALLAZGO-D17 | RN-NEW-52 | PRC_REGISTRAR_SINIESTRO | 1022 | 1022 |  | OK | El Concepto No Existe |
 | TC-HALLAZGO-D18 | RN-NEW-34 | PRC_REGISTRAR_SINIESTRO | 1026 | 1026 |  | OK | No puede ingresar la recuperacion en cero |
 | TC-RN-146-1 | RN-146 | PRC_REGISTRAR_SINIESTRO | 1017 | 1017 |  | OK | La fecha de aviso siniestro es diferente a la fecha de aviso |
 | TC-RN-NEW-34-1 | RN-NEW-34 | PRC_REGISTRAR_SINIESTRO | 1026 | 1026 |  | OK | No puede ingresar la recuperacion en cero |
+| TC-RN-075-A-1 | RN-075-A | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-RN-075-B-1 | RN-075-B | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-RN-NEW-09-1 | RN-NEW-09 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-HALLAZGO-D22 | RN-270 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5001,5018 | OK | Consulta realizada |
+| TC-HALLAZGO-D19 | RN-NEW-38 | PRC_REGISTRAR_SINIESTRO | 1039 | 1039 |  | OK | La fecha de mora de un siniestro registrado no se puede cambiar. Anule el siniestro y regi |
 
 ## Comprobaciones de la salida
 
@@ -109,13 +114,13 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-OP-PRC_CONSULTAR_SOLICITUD | TIPO_POLIZA | = C | C | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | PRS_TPO_IDNTFCCION | = NT | NT | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | PRS_NMRO_IDNTFCCION | no nulo | (con valor) | OK |
-| TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_AVISO | = 2026-12-11 | 2026-12-11 | OK |
+| TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_AVISO | = 2026-12-14 | 2026-12-14 | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_MRA | no nulo | (con valor) | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_DSDE_COBRO | no nulo | (con valor) | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_HSTA_COBRO | no nulo | (con valor) | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_PGO | no nulo | (con valor) | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | PRDO_PGO | no nulo | (con valor) | OK |
-| TC-OP-PRC_CONSULTAR_SOLICITUD | PERIODOS | >= 1 | 2 | OK |
+| TC-OP-PRC_CONSULTAR_SOLICITUD | PERIODOS | >= 1 | 1 | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | REQUIERE_DIRECCION | no nulo | (con valor) | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | RIESGOS | = 1 | 1 | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | RIESGOS(1).ORIGEN | = V | V | OK |
@@ -130,9 +135,9 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-HALLAZGO-D11 | CONCEPTOS | = 0 | 0 | OK |
 | TC-RN-025-1 | FCHA_MRA | = 2026-10-01 | 2026-10-01 | OK |
 | TC-RN-025-1 | NMRO_PLZA | = 1836 | 1836 | OK |
-| TC-RN-022-1 | FCHA_MRA | = 2026-05-25 | 2026-05-25 | OK |
-| TC-RN-023-1 | FCHA_MRA | = 2026-12-06 | 2026-12-06 | OK |
-| TC-RN-023-1 | FCHA_AVISO | = 2026-12-01 | 2026-12-01 | OK |
+| TC-RN-022-1 | FCHA_MRA | = 2026-05-28 | 2026-05-28 | OK |
+| TC-RN-023-1 | FCHA_MRA | = 2026-12-09 | 2026-12-09 | OK |
+| TC-RN-023-1 | FCHA_AVISO | = 2026-12-04 | 2026-12-04 | OK |
 | TC-RN-026-1 | FCHA_MRA | = 2026-09-01 | 2026-09-01 | OK |
 | TC-RN-074-1 | CONCEPTOS | >= 2 | 2 | OK |
 | TC-RN-NEW-18-1 | CONCEPTOS | >= 1 | 2 | OK |
@@ -172,5 +177,14 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-RN-072-1 | AVISOS | = 1 | 1 | OK |
 | TC-RN-NEW-13-1 | AVISOS | = 1 | 1 | OK |
 | TC-RN-NEW-13-1 | SUM_VLOR_AVSDO | = 1600000 | 1600000 | OK |
-| TC-RN-071-1 | FCHA_MRA | = 2026-11-01 | 2026-11-01 | OK |
-| TC-RN-270-1 | FCHA_MRA | = 2026-11-01 | 2026-11-01 | OK |
+| TC-RN-071-1 | FCHA_MRA | = 2026-12-04 | 2026-12-04 | OK |
+| TC-RN-270-1 | FCHA_MRA | = 2026-12-04 | 2026-12-04 | OK |
+| TC-RN-075-A-1 | AVISOS(1).ESTDO_SNSTRO | = 01 | 01 | OK |
+| TC-RN-075-A-1 | AVISOS(1).SIGNIFICADO_ESTDO_SNSTRO | = Nuevo | Nuevo | OK |
+| TC-RN-075-B-1 | AVISOS(1).ESTDO_PGO | = 00 | 00 | OK |
+| TC-RN-075-B-1 | AVISOS(1).SIGNIFICADO_ESTDO_PGO | = NUEVO | NUEVO | OK |
+| TC-RN-NEW-09-1 | CONCEPTOS(1).CNCPTO_VLOR | = 01 | 01 | OK |
+| TC-RN-NEW-09-1 | CONCEPTOS(1).PRDOS | = 2 | 2 | OK |
+| TC-RN-NEW-09-1 | CONCEPTOS(1).VLOR_AVSDO_MENSUAL | = 1714760 | 1714760 | OK |
+| TC-HALLAZGO-D22 | FCHA_MRA | = 2026-12-04 | 2026-12-04 | OK |
+| TC-HALLAZGO-D22 | AVISOS | = 1 | 1 | OK |

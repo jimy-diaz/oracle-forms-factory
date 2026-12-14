@@ -1,0 +1,13 @@
+{
+  "fecha_utc": "2026-12-14T17:25:53+00:00",
+  "pks_sha256": "200428cb9dca20a4302118269c9fc726701fa942b8503967ab6b74a510233cce",
+  "pkb_sha256": "aa07fd16f9503e375f065209e2c3276e8404131be94c9ae500f28e93747d46c2",
+  "hallazgos": 8,
+  "por_comprobacion": {
+    "Estructura": 1,
+    "Dependencias": 1,
+    "Cobertura de escritura": 1,
+    "Granularidad": 4,
+    "Estilo y seguridad": 1
+  }
+}

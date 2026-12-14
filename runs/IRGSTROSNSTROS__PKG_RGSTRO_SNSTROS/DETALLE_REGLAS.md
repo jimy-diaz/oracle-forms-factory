@@ -23,7 +23,8 @@ IF :GLOBAL.SOLICITUD IS NOT NULL THEN :DVA_NMRO_SLCTUD := TO_NUMBER(:GLOBAL.SOLI
 
 **Origen en la forma:** PRE-QUERY (DVA) · `fmt:L2073-L2077`
 **Tablas:** `DDAS_VGNTES_ARRNDMNTOS`
-**Se implementa en:** `PRC_CARGAR_DEUDA_CONSULTA`
+**Se implementa en:** `PRC_CARGAR_DEUDA_CONSULTA`, `PRC_CALCULAR_RANGO_COBRO`
+**Decisiones del aprobador:** DA-37: consulta de un siniestro existente, póliza y mora no modificables y cambio de liquidación sin periodos (D-17, D-19, D-21 y D-22)
 
 ### RN-071 · Solo se consultan las deudas vigentes en estado 01; las anuladas no aparecen
 
@@ -40,6 +41,7 @@ DDAS_VGNTES_ARRNDMNTOS WHERE DVA_ESTDO = '01'
 **Origen en la forma:** Query WHERE del bloque DVA · `doc:L1068-L1284`
 **Tablas:** `DDAS_VGNTES_ARRNDMNTOS`
 **Se implementa en:** `PRC_CARGAR_DEUDA_CONSULTA`
+**Decisiones del aprobador:** DA-37: consulta de un siniestro existente, póliza y mora no modificables y cambio de liquidación sin periodos (D-17, D-19, D-21 y D-22)
 
 ### RN-072 · Los avisos de siniestro listados se limitan a estado de pago 00 o 03
 
@@ -976,6 +978,7 @@ IF :ANT_FCHA_MRA != :DVA_FCHA_MRA THEN MOSTRAR_MENSAJE('VA A ACTUALIZAR LA FECHA
 **Origen en la forma:** POST-UPDATE (DVA) · `fmt:L2065-L2069`
 **Tablas:** `DDAS_VGNTES_ARRNDMNTOS`
 **Se implementa en:** `PRC_ACTUALIZAR_DEUDA_MORA`
+**Decisiones del aprobador:** DA-37: consulta de un siniestro existente, póliza y mora no modificables y cambio de liquidación sin periodos (D-17, D-19, D-21 y D-22)
 
 ### RN-NEW-33 · Se informa si ya existe un siniestro con la misma fecha de mora y no es recuperación
 
@@ -1217,8 +1220,9 @@ UPDATE DDAS_VGNTES_ARRNDMNTOS SET DVA_FCHA_MRA WHERE DVA_NMRO_SLCTUD = <solicitu
 
 **Origen en la forma:** Commit implicito del bloque DVA · `doc:L1550-L2097`
 **Tablas:** `DDAS_VGNTES_ARRNDMNTOS`
-**Se implementa en:** `PRC_ACTUALIZAR_DEUDA_MORA`
+**Se implementa en:** `PRC_ACTUALIZAR_DEUDA_MORA`, `PRC_ORQ_VALIDAR_MODIFICACION`
 **Preguntas abiertas:** D-15: Escritura en la deuda: la clave es solicitud y mora, y la mora cambia en RN-NEW-38.
+**Decisiones del aprobador:** DA-37: consulta de un siniestro existente, póliza y mora no modificables y cambio de liquidación sin periodos (D-17, D-19, D-21 y D-22)
 
 ## F5 (56)
 
@@ -2164,6 +2168,7 @@ UPDATE AVSOS_SNSTROS SET SNA_FCHA_AVSO, SNA_CAUSA_SNSTRO, SNA_VLOR_AVSDO, SNA_VL
 **Origen en la forma:** Commit implicito del bloque SNA · `doc:L2098-L2631`
 **Tablas:** `AVSOS_SNSTROS`
 **Se implementa en:** `PRC_ACTUALIZAR_AVISO`
+**Decisiones del aprobador:** DA-37: consulta de un siniestro existente, póliza y mora no modificables y cambio de liquidación sin periodos (D-17, D-19, D-21 y D-22)
 
 ### RN-NEW-49 · Al anular el siniestro se confirma de inmediato el cambio y solo se informa el éxito
 
@@ -4438,6 +4443,7 @@ IF :VSN.VSN_CNCPTO_VLOR IN ('01','02') THEN PR_ENVIA_LIQUIDACION
 **Origen en la forma:** POST-UPDATE (VSN) · `fmt:L6394-L6588`
 **Se implementa en:** `PRC_INVOCAR_LIQUIDACION_CAMBIO`
 **Preguntas abiertas:** D-13: RN-NEW-91 en aviso con aumento: la lista de dependencias incluye PRC_CAMBIAR_SEGURO ademas
+**Decisiones del aprobador:** DA-37: consulta de un siniestro existente, póliza y mora no modificables y cambio de liquidación sin periodos (D-17, D-19, D-21 y D-22)
 
 ### RN-179 · Al insertar un siniestro nuevo se registra en siniestros nuevos para generar el pago
 

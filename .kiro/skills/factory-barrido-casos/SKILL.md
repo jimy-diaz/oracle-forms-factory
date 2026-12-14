@@ -63,6 +63,20 @@ Casos armados así (10, todos OK): póliza, clase, ramo y tipo (RN-NEW-14), pers
 
 Reglas para una `Spec` nueva: el oráculo lee tablas, no el paquete; compara datos no personales con `igual` y los personales con `no_nulo`; prefiere (`prefer`) solicitudes donde la regla se vea (por ejemplo, con avisos de otro estado que deben quedar fuera).
 
+**Oráculos agregados el 2026-12-14** (3 casos nuevos, OK): significado del estado del siniestro y de pago en `CG_REF_CODES` (RN-075-A, RN-075-B, `oracle_first_notice`) y valor mensual de un concepto guardado = `VSN_VLOR_AVSDO / VSN_PRDOS` (RN-NEW-09, `oracle_first_concept`). Algunos casos que la clasificación llama "cálculo" solo **muestran** un valor guardado aplicándole la fórmula del `POST-QUERY` de la forma. Esos sí se arman con un SELECT, porque la fórmula sale de la forma y el dato de la tabla. RN-NEW-10 (el constituido de recuperación no se divide) solo prueba algo con un constituido mayor que 0; en DEV la recuperación se guarda con 0, así que queda sin dato.
+
+Opciones nuevas: `--solicitudes SOL:SUC,...` (candidatos explícitos, por ejemplo siniestros propios recién confirmados) y `--casos ID1,ID2` (solo esas Spec).
+
+**Defecto D-22 (2026-12-14): la consulta con fecha de aviso y sin mora no carga la mora de la deuda.** `PRC_CALCULAR_RANGO_COBRO` fija la mora en el inicio del rango de cobro antes de que `PRC_CARGAR_DEUDA_CONSULTA` la lea (`NVL`). Un aviso existente solo aparece si su mora coincide con el inicio del cobro del mes. Consecuencias para armar casos:
+- Los casos que miran avisos o conceptos guardados (RN-071, RN-270, RN-072, RN-NEW-13, RN-075-A y B, RN-NEW-09) **pasan por coincidencia** con la solicitud 11821664 (mora 2026-11-01) y fallarán cuando cambie el mes. Al rearmarlos, busca deudas con mora igual al primer día del mes anterior al aviso.
+- Que el armador no tome un candidato con aviso suele ser D-22, no un dato malo: revisa `FCHA_MRA` de la salida.
+- La evidencia queda en `TC-HALLAZGO-D22` (en FALLA a propósito) y en `PROPUESTA_D22_consulta_siniestro_existente_2026-12-14.md`.
+
+**Clasificación (`tools/clasificar_no_ejecutables.py`).** La regla mecánica pone como "cálculo" todo caso de comportamiento con la consulta. Antes de buscar un resultado de referencia, lee la regla. Categorías agregadas el 2026-12-14:
+- `pantalla`: banderas `GLOBAL.*`, triggers y propiedades de bloques sin salida en la API. Se revisa contra el código.
+- `integracion_externa`: el valor lo da una rutina externa que el paquete llama igual que la forma (`F_VALORES_ASEGURADOS`, `PK_TERCEROS.F_NOMBRES`).
+Con eso, "cálculo" bajó de 62 a 46 casos.
+
 ## Grupo C: rechazos de las operaciones que escriben (por lotes)
 
 Medido en el lote 1 (2026-12-11, PKG_RGSTRO_SNSTROS): 10 casos armados, 6 OK, 2 defectos reales (D-16, D-17), 2 sin dato. Vigilancia en 0 y 0 filas nuevas en `CO532_AUD_DIST`.
@@ -83,6 +97,7 @@ Medido en el lote 1 (2026-12-11, PKG_RGSTRO_SNSTROS): 10 casos armados, 6 OK, 2 
 - **D-18 (RN-NEW-34 y RN-NEW-33):** `PRC_VERIFICAR_MISMA_MORA` corre antes de cargar los conceptos y sale por `NOT P_CTX.CONCEPTOS.EXISTS(...)`. Es el mismo patrón que D-16: una rutina que lee un dato que una etapa posterior carga.
 Busca este patrón en otras reglas: "la validación usa un campo del contexto que se asigna más tarde" o "compara dos campos que una carga previa igualó".
 **Cómo se arma un hallazgo.** Arma el caso con una solicitud que pase las validaciones previas (la solicitud base 6341511 o la de otros casos OK) y trázalo con `trazar_caso.py --filtro <PROCEDIMIENTO>`: la salida temprana confirma el defecto. Si el caso termina en 1101 u otro rechazo previo, la solicitud es la equivocada, no la regla. No dejes un caso como hallazgo si no tienes la traza de la salida temprana.
+**Lee la rutina externa antes de buscar datos para un aviso (2026-12-14).** El 5015 (RN-235-A, B y C, cliente restringido) es inalcanzable: `PK_TERCEROS.CLIENTE_RESTRINGIDO` solo devuelve `P_ESTA = '1'` con el módulo `'RSTDOS'` (Mantis 75295). La forma manda el módulo 3, el paquete manda `NULL`, y un bloqueo devuelve `'2'`, que nadie avisa. Un aviso que depende del valor de salida de otra rutina se confirma leyendo esa rutina (`ALL_SOURCE`), no buscando datos.
 **Las advertencias solo salen en un registro exitoso (2026-12-11).** `PRC_REGISTRAR_SINIESTRO` copia `ADVERTENCIAS` a la salida solo con código 0. Un caso con la barrera ZZ termina en 1022 y no devuelve avisos, aunque la traza (`*** ADVERTENCIA`) muestre que se emitieron. Por eso los avisos 5008, 5014, 5015, 5016 y 5020 **no se pueden probar con casos de rechazo**: se verifican con la traza, o en un ensayo de éxito (skill `factory-exito-controlado`, lote de avisos). No agregues al escenario un caso de aviso del registro con barrera: saldrá en FALLA por esa limitación y no por una regla.
 **Avisos que dependen del modo.** Mira con qué `MODO` corre la rutina antes de armar el caso: RN-NEW-03 (5010) solo avisa con modo nulo (consulta), pero `PRC_VALIDAR_CAUSA` solo corre en el registro, con modo A, D o M. Es inalcanzable; en el alta una causa inexistente rechaza con 1032.
 **Reglas de fechas que tapan el caso.** Con un concepto del registro, RN-088 exige que la fecha desde sea igual a la mora (1027). Usa fechas relativas en el concepto (`FCHA_DSDE: HOY-10`, `FCHA_HSTA: HOY+17`) igual que en la entrada.

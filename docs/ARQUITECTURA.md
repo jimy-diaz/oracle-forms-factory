@@ -5,6 +5,15 @@ de Kiro o persona) y cómo se comunican las piezas. El detalle de cada fase est�
 La lista completa de fases, agentes, skills, steering, hooks y scripts está en [INVENTARIO_FABRICA.md](INVENTARIO_FABRICA.md),
 que se genera del código.
 
+## Plataforma destino
+
+Todo es Oracle. El producto es un paquete PL/SQL en el esquema `ADMSISA` de la base SAI, la misma donde viven hoy las
+tablas, los triggers y las rutinas que usa la forma. Los servicios lo consumen por el adapter SAI
+(`comunes-adapter-sai-ms`), con una capa delgada `PKG_<X>_API` cuando las firmas usan RECORD, colecciones o BOOLEAN.
+No hay cambio de motor ni migración de datos, y no se usa PostgreSQL ni otra base, tampoco para pruebas o resultados.
+Python, Kiro CLI y newman son herramientas de apoyo que leen la base, generan código y lo prueban
+(regla: [alcance-oracle](../.kiro/steering/alcance-oracle.md)).
+
 ## Flujo completo
 
 ```mermaid

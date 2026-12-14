@@ -2071,9 +2071,9 @@ CREATE OR REPLACE PACKAGE BODY ADMSISA.PKG_RGSTRO_SNSTROS AS
 
 
   /*
-   * RN-NEW-23, RN-NEW-24
-   * Rango de cobro: HSTA = ultimo dia del mes de aviso, DSDE = primer dia del mes anterior; propone la mora
-   * si es nula. En amparo adicional no hay rango y la mora del aviso se conserva (D-04).
+   * RN-NEW-23, RN-NEW-24, RN-270
+   * Rango de cobro: HSTA = ultimo dia del mes de aviso, DSDE = primer dia del mes anterior. En la consulta sin
+   * mora toma la de la deuda vigente (DA-37); si sigue nula propone DSDE. En amparo adicional no hay rango y la mora del aviso se conserva (D-04).
    * Origen: KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)
    * @param P_ENTRADA entrada de la operacion
    * @param P_CTX     contexto de la operacion
@@ -2085,11 +2085,11 @@ CREATE OR REPLACE PACKAGE BODY ADMSISA.PKG_RGSTRO_SNSTROS AS
     V_BASE  DATE;
   BEGIN
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_AVISO IS NULL THEN
-      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24] rama IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_AVISO IS NULL');
+      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270] rama IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR V_AVISO IS NULL');
       RETURN;
     END IF;
     IF FUN_ES_AMPARO_ADICIONAL(P_ENTRADA.P_CDGO_AMPRO) THEN
-      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24] rama IF FUN_ES_AMPARO_ADICIONAL(P_ENTRADA.P_CDGO_AMPRO)');
+      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270] rama IF FUN_ES_AMPARO_ADICIONAL(P_ENTRADA.P_CDGO_AMPRO)');
       -- PENDIENTE: RN-NEW-23/24 piden mora = aviso; DA-19 prohibe cambiar la mora del aviso existente (D-04)
       P_CTX.FCHA_MRA := NVL(P_CTX.FCHA_MRA, P_ENTRADA.P_FCHA_MRA);
       RETURN;
@@ -2097,8 +2097,18 @@ CREATE OR REPLACE PACKAGE BODY ADMSISA.PKG_RGSTRO_SNSTROS AS
     P_CTX.FCHA_HSTA_COBRO := LAST_DAY(V_AVISO);
     V_BASE := P_CTX.FCHA_HSTA_COBRO - 31;
     P_CTX.FCHA_DSDE_COBRO := V_BASE - TO_NUMBER(TO_CHAR(V_BASE, 'DD')) + 1;
+    IF P_CTX.FCHA_MRA IS NULL AND P_CTX.MODO IS NULL THEN
+      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270] rama IF P_CTX.FCHA_MRA IS NULL AND P_CTX.MODO IS NULL');
+      -- Consulta sin mora: como el bloque DVA de la forma, la mora es la de la deuda vigente mas reciente;
+      -- el inicio del cobro solo se propone si no hay deuda (DA-37, D-22).
+      SELECT MAX(DVA_FCHA_MRA)
+        INTO P_CTX.FCHA_MRA
+        FROM DDAS_VGNTES_ARRNDMNTOS
+       WHERE DVA_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
+         AND DVA_ESTDO = C_ESTDO_DEUDA_VIGENTE;
+    END IF;
     IF P_CTX.FCHA_MRA IS NULL THEN
-      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24] rama IF P_CTX.FCHA_MRA IS NULL');
+      PRC_TRZ('[PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270] rama IF P_CTX.FCHA_MRA IS NULL');
       P_CTX.FCHA_MRA := P_CTX.FCHA_DSDE_COBRO;
     END IF;
   END PRC_CALCULAR_RANGO_COBRO;
@@ -7210,6 +7220,13 @@ CREATE OR REPLACE PACKAGE BODY ADMSISA.PKG_RGSTRO_SNSTROS AS
       PRC_TRZ('[PRC_INVOCAR_LIQUIDACION_CAMBIO RN-NEW-91] rama IF V_CON.CAMBIO_AVSDO <> ''S'' OR V_CON.CNCPTO_VLOR NOT IN (C_CONCEPTO_CANON, C_CONCEPTO_CUOTA)');
       RETURN;
     END IF;
+    -- Igual que en el alta (DA-35): sin un periodo con fecha desde y valor positivo no se liquida (DA-37, D-21).
+    IF NOT ((V_CON.FCHA_DSDE1 IS NOT NULL AND NVL(V_CON.VLOR1, 0) > 0)
+            OR (V_CON.FCHA_DSDE2 IS NOT NULL AND NVL(V_CON.VLOR2, 0) > 0)) THEN
+      PRC_TRZ('[PRC_INVOCAR_LIQUIDACION_CAMBIO RN-NEW-91] rama IF NOT ((V_CON.FCHA_DSDE1 IS NOT NULL AND NVL(V_CON.VLOR1, 0) > 0) OR (V_CON.FCHA_DSDE2 IS NOT NULL AND NVL(V_...');
+      PRC_LOG('LIQ_CAMBIO', 'sin periodos: no se liquida ' || V_CON.CNCPTO_VLOR);
+      RETURN;
+    END IF;
     PRC_TRZ('ANTES   PRC_ARMAR_ENTRADA_LIQUIDACION');
     PRC_ARMAR_ENTRADA_LIQUIDACION(P_ENTRADA, P_CTX, P_RES);
     PRC_TRZ('DESPUES PRC_ARMAR_ENTRADA_LIQUIDACION' || ' codigo=' || P_RES.CODIGO || ' regla=' || P_RES.REGLA);
@@ -7458,7 +7475,7 @@ CREATE OR REPLACE PACKAGE BODY ADMSISA.PKG_RGSTRO_SNSTROS AS
       PRC_TRZ('[PRC_ORQ_CONSULTAR_FECHAS] rama RETURN: se corta el flujo tras PRC_CARGAR_FECHA_PAGO' || ' codigo=' || P_RES.CODIGO || ' regla=' || P_RES.REGLA);
       RETURN;
     END IF;
-    PRC_TRZ('ANTES   PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24');
+    PRC_TRZ('ANTES   PRC_CALCULAR_RANGO_COBRO RN-NEW-23, RN-NEW-24, RN-270');
     PRC_CALCULAR_RANGO_COBRO(P_ENTRADA, P_CTX, P_RES);
     PRC_TRZ('DESPUES PRC_CALCULAR_RANGO_COBRO' || ' codigo=' || P_RES.CODIGO || ' regla=' || P_RES.REGLA);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN
@@ -7988,19 +8005,17 @@ CREATE OR REPLACE PACKAGE BODY ADMSISA.PKG_RGSTRO_SNSTROS AS
     END IF;
     -- Amparo cuyos conceptos se editan; sin amparo en la entrada, el basico (DA-36, D-20).
     P_CTX.AMS_CDGO_AMPRO := NVL(P_ENTRADA.P_CDGO_AMPRO, C_AMPARO_BASICO);
-    IF (P_CTX.NMRO_PLZA IS NOT NULL AND P_CTX.SNA_NMRO_PLZA IS NOT NULL
-        AND P_CTX.NMRO_PLZA <> P_CTX.SNA_NMRO_PLZA)
-       OR (P_CTX.RAM_CDGO IS NOT NULL AND P_CTX.SNA_RAM_CDGO IS NOT NULL
-           AND P_CTX.RAM_CDGO <> P_CTX.SNA_RAM_CDGO) THEN
-      PRC_TRZ('[PRC_ORQ_VALIDAR_MODIFICACION] rama IF (P_CTX.NMRO_PLZA IS NOT NULL AND P_CTX.SNA_NMRO_PLZA IS NOT NULL AND P_CTX.NMRO_PLZA <> P_CTX.SNA_NMRO_PLZA...');
-      PRC_SET_ERROR(C_ERR_CAMPOS_NO_MODIFICABLES,
-                    'La poliza y el ramo de un aviso registrado no se pueden modificar', NULL, P_RES);
-      RETURN;
-    END IF;
+    -- RN-NEW-52: la poliza, la clase y el ramo del aviso no se actualizan (en la forma son Update Allowed = No);
+    -- el UPDATE del aviso no los incluye, asi que no hay nada que rechazar (DA-37, D-17).
     P_CTX.GENERA := 'N';
     IF P_CTX.ANT_FCHA_MRA IS NOT NULL AND TRUNC(P_ENTRADA.P_FCHA_MRA) <> TRUNC(P_CTX.ANT_FCHA_MRA) THEN
       PRC_TRZ('[PRC_ORQ_VALIDAR_MODIFICACION] rama IF P_CTX.ANT_FCHA_MRA IS NOT NULL AND TRUNC(P_ENTRADA.P_FCHA_MRA) <> TRUNC(P_CTX.ANT_FCHA_MRA)');
-      P_CTX.CAMBIO_MORA := 'S';
+      -- RN-NEW-38: la mora de la deuda es la llave del aviso (SNA_DVA_FK, no diferible) y en la forma
+      -- SNA_FCHA_SNSTRO no es actualizable: un siniestro registrado no cambia de mora (DA-37, D-19).
+      PRC_SET_ERROR(C_ERR_CAMPOS_NO_MODIFICABLES,
+                    'La fecha de mora de un siniestro registrado no se puede cambiar. Anule el siniestro y registrelo con la nueva fecha de mora',
+                    'RN-NEW-38', P_RES);
+      RETURN;
     END IF;
     PRC_TRZ('ANTES   PRC_ORQ_VALIDAR_FECHAS_ALTA RN-NEW-20');
     PRC_ORQ_VALIDAR_FECHAS_ALTA(P_ENTRADA, P_CTX, P_RES);

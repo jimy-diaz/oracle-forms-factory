@@ -94,3 +94,15 @@ Destapado por DA-36 al ensayar la modificación del siniestro 2026101506 (canon 
 - **Por qué:** DA-35 aplicó la regla de la forma (solo se liquida un periodo con fecha desde y valor positivo) en `PRC_INVOCAR_LIQUIDACION_ALTA`, pero no en `PRC_INVOCAR_LIQUIDACION_CAMBIO`.
 - **Corrección propuesta:** la misma condición de DA-35 en `PRC_INVOCAR_LIQUIDACION_CAMBIO`: sin un periodo con fecha desde y valor positivo, no se envía a liquidación y la modificación sigue (traza en `CLIENT_INFO`).
 - **Alcance:** solo los conceptos 01 y 02 digitados sin periodos. La modificación de recuperaciones (RE01) ya funciona. Necesita una decisión `DA-37` de la persona aprobadora.
+
+## Estado tras DA-37 (2026-12-14, 12:27)
+
+Aprobado por `jidiaz` ("apruebo D-22, D-17, D-19 y D-21 con usuario jidiaz") y aplicado con la receta completa. Cuerpo `VALID` a las 12:27:39. Donde había dos opciones se tomó la que replica la forma.
+
+| Defecto | Estado | Evidencia |
+|---|---|---|
+| D-17 (RN-NEW-52) | **Resuelto**: se quitó la comparación muerta. En la forma la póliza y el ramo son `Update Allowed = No` y el `UPDATE` del paquete no los incluye | `TC-HALLAZGO-D17` llega a la barrera ZZ (1022) |
+| D-19 (RN-NEW-38, RN-268) | **Resuelto**: el cambio de mora de un siniestro registrado rechaza con 1039 | `TC-HALLAZGO-D19` da 1039 |
+| D-21 (RN-NEW-91) | **Corregido**: condición de DA-35 en el cambio de liquidación | Modificación del 2026101506 con ROLLBACK: 0 y acumulados de 3.000.000 a 3.300.000 |
+
+D-22 se resolvió en el mismo DA (ver `PROPUESTA_D22_consulta_siniestro_existente_2026-12-14.md`). Suite: 96 casos, 96 OK. Detalle en `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_DA37_2026-12-14.md`.

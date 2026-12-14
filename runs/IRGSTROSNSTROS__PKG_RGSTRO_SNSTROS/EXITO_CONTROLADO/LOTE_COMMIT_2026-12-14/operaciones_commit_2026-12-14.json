@@ -1,0 +1,11 @@
+{
+ "archivo": "operaciones_commit_2026-12-14",
+ "nombre": "Anular 2 altas retiradas del 2026-12-14 con COMMIT (ESCRIBE)",
+ "descripcion": "# Anular con COMMIT (ESCRIBE en DEV, 2026-12-14)\n\nSiniestros propios de QA_EXITO_CTRL creados hoy (altas retiradas con RE01). Ensayados con ROLLBACK el 2026-12-14 entre 11:27 y 11:28 con codigo 0, 'El siniestro ha sido anulado'. El 2026101509 NO se anula: es la evidencia del caso TC-HALLAZGO-D22 hasta que se corrija D-22. Plan: `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/PLAN_COMMIT_2026-12-14.md`.",
+ "operaciones": [
+  {"operacion": "PRC_ANULAR_SINIESTRO_API", "solicitud": 10214591, "siniestro": 2026101510, "mora": "2026-10-30",
+   "perfil": "Anula el siniestro 2026101510 (alta L2 de hoy, retirada con RE01, mora de 2 periodos)."},
+  {"operacion": "PRC_ANULAR_SINIESTRO_API", "solicitud": 11579916, "siniestro": 2026101511, "mora": "2026-09-05",
+   "perfil": "Anula el siniestro 2026101511 (alta L3 de hoy, retirada con RE01, mora de 4 periodos)."}
+ ]
+}

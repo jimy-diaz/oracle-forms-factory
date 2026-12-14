@@ -234,6 +234,24 @@
    "via": "ensayo",
    "archivo": "PRUEBAS_EJECUTADAS.md (TC-RN-NEW-34-1)",
    "evidencia": "Despues de DA-36 la verificacion de misma mora se ejecuta por cada concepto del alta: TC-RN-NEW-34-1 rechaza con 1026 desde esa rutina (suite del 2026-12-11)."
+  },
+  "TC-RN-117-B-1": {
+   "fecha": "2026-12-14",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_COMMIT_2026-12-14.md",
+   "via": "commit",
+   "evidencia": "3 altas con COMMIT en DEV el 2026-12-14 de solicitudes retiradas con mora de 1, 2 y 4 periodos: el concepto pasa a recuperacion RE01 con 2 periodos y desfase 0, como la forma (TRAER_PERIODOS desde la fecha de retiro mayor que 1, RIESGO_PERIODO_ANTERIOR_R con PERIODOS 2; el desfase usa el constituido de recuperacion, que es 0)."
+  },
+  "TC-RN-NEW-71-1": {
+   "fecha": "2026-12-14",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_COMMIT_2026-12-14.md",
+   "via": "commit",
+   "evidencia": "3 altas con COMMIT en DEV el 2026-12-14: el concepto 01 del ultimo recibo se registra como su recuperacion RE01, con constituido 0 en aviso, amparo y valor, y avisado igual a 2 veces el canon del recibo en las tres."
+  },
+  "TC-RN-NEW-89-1": {
+   "fecha": "2026-12-14",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_DA37_2026-12-14.md",
+   "evidencia": "Modificacion con ROLLBACK del canon 01 digitado del siniestro de prueba de 3 periodos (2026-12-14, tras DA-37): codigo 0, 'Siniestro registrado'. Con el valor mensual de 1.000.000 a 1.100.000, el concepto y los acumulados del amparo y del aviso pasan de 3.000.000 a 3.300.000 (anterior - previo + nuevo); tras el ROLLBACK quedan en 3.000.000. Antes del DA-37 rechazaba con 1305 (D-21)."
   }
  }
 }

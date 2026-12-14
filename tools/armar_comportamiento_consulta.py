@@ -83,6 +83,53 @@ def oracle_notices(cursor, solicitud: int) -> dict | None:
     return {"n": row[0], "suma": row[1], "excluidos": row[2]} if row and row[0] > 0 else None
 
 
+def oracle_first_notice(cursor, solicitud: int) -> dict | None:
+    """Primer aviso de la mora de la deuda vigente (mismo orden que la consulta) y el significado de sus estados en CG_REF_CODES."""
+    debt = oracle_debt(cursor, solicitud)
+    if not debt:
+        return None
+    row = one(cursor, """SELECT a.SNA_ESTDO_SNSTRO, a.SNA_ESTDO_PGO,
+        (SELECT SUBSTR(r.RV_MEANING, 1, 100) FROM CG_REF_CODES r WHERE r.RV_DOMAIN = 'ESTADO_SINIESTRO' AND r.RV_LOW_VALUE = a.SNA_ESTDO_SNSTRO AND ROWNUM = 1),
+        (SELECT SUBSTR(r.RV_MEANING, 1, 100) FROM CG_REF_CODES r WHERE r.RV_DOMAIN = 'ESTADO_SINIESPAGO' AND r.RV_LOW_VALUE = a.SNA_ESTDO_PGO AND ROWNUM = 1)
+        FROM AVSOS_SNSTROS a WHERE a.SNA_NMRO_ITEM = :s AND a.SNA_FCHA_SNSTRO = TO_DATE(:m, 'YYYY-MM-DD') AND a.SNA_ESTDO_PGO IN ('00', '03')
+        ORDER BY a.SNA_RAM_CDGO, a.SNA_NMRO_SNSTRO FETCH FIRST 1 ROWS ONLY""", s=solicitud, m=debt["mora"])
+    return dict(zip(("estado", "pago", "sig_estado", "sig_pago"), row)) if row else None
+
+
+def oracle_first_concept(cursor, solicitud: int) -> dict | None:
+    """Primer concepto guardado de los avisos de la mora (mismo orden que la consulta), su tipo de valor y su total por periodos."""
+    debt = oracle_debt(cursor, solicitud)
+    if not debt:
+        return None
+    row = one(cursor, """SELECT v.VSN_CNCPTO_VLOR, v.VSN_PRDOS, v.VSN_VLOR_AVSDO, v.VSN_VLOR_CNSTTDO, p.VPR_TPO_VLOR
+        FROM VLRES_SNSTROS v INNER JOIN AVSOS_SNSTROS a ON a.SNA_NMRO_SNSTRO = v.VSN_NMRO_SNSTRO AND a.SNA_RAM_CDGO = v.VSN_RAM_CDGO
+        INNER JOIN VLRES_PRDCTO p ON p.VPR_RAM_CDGO = v.VSN_RAM_CDGO AND p.VPR_CDGO = v.VSN_CNCPTO_VLOR
+        WHERE a.SNA_NMRO_ITEM = :s AND a.SNA_FCHA_SNSTRO = TO_DATE(:m, 'YYYY-MM-DD') AND a.SNA_ESTDO_PGO IN ('00', '03')
+        ORDER BY v.VSN_RAM_CDGO, v.VSN_NMRO_SNSTRO, v.VSN_CDGO_AMPRO, v.VSN_CNCPTO_VLOR FETCH FIRST 1 ROWS ONLY""", s=solicitud, m=debt["mora"])
+    return dict(zip(("concepto", "prdos", "avisado", "constituido", "tipo"), row)) if row and row[1] else None
+
+
+def _whole(value: float) -> int | None:
+    """Entero si el valor no tiene decimales (se compara como número exacto); None si los tiene."""
+    return int(value) if value is not None and float(value).is_integer() else None
+
+
+def monthly_checks(o: dict) -> list[dict] | None:
+    """RN-NEW-09: el mensual avisado es el total entre los periodos (fórmula del POST-QUERY de VSN); solo conceptos no de recuperación."""
+    monthly = _whole(o["avisado"] / o["prdos"])
+    if o["tipo"] == "R" or o["prdos"] < 2 or monthly is None:
+        return None
+    return [eq("CONCEPTOS(1).CNCPTO_VLOR", o["concepto"]), eq("CONCEPTOS(1).PRDOS", int(o["prdos"])),
+            eq("CONCEPTOS(1).VLOR_AVSDO_MENSUAL", monthly)]
+
+
+def recovery_checks(o: dict) -> list[dict] | None:
+    """RN-NEW-10: en recuperación el constituido mensual es el total sin dividir; solo prueba algo con constituido y periodos mayores."""
+    if o["tipo"] != "R" or o["prdos"] < 2 or not o["constituido"] or _whole(o["constituido"]) is None:
+        return None
+    return [eq("CONCEPTOS(1).CNCPTO_VLOR", o["concepto"]), eq("CONCEPTOS(1).VLOR_CNSTTDO_MENSUAL", _whole(o["constituido"]))]
+
+
 @dataclass
 class Spec:
     """Un caso de comportamiento: qué oráculo usar, qué comprobar y qué descripción dejar en `datos`."""
@@ -136,7 +183,33 @@ SPECS = [
     Spec("TC-RN-071-1", oracle_debt, lambda o: [eq("FCHA_MRA", o["mora"])], "mora de la deuda vigente más reciente (estado 01)",
          prefer=lambda o: o["anulada_posterior"]),
     Spec("TC-RN-270-1", oracle_debt, lambda o: [eq("FCHA_MRA", o["mora"])], "mora de la deuda vigente que se carga sin mora informada"),
+    Spec("TC-RN-075-A-1", oracle_first_notice,
+         lambda o: [eq("AVISOS(1).ESTDO_SNSTRO", o["estado"]), eq("AVISOS(1).SIGNIFICADO_ESTDO_SNSTRO", o["sig_estado"])] if o["sig_estado"] else None,
+         "significado del estado del siniestro en CG_REF_CODES, dominio ESTADO_SINIESTRO"),
+    Spec("TC-RN-075-B-1", oracle_first_notice,
+         lambda o: [eq("AVISOS(1).ESTDO_PGO", o["pago"]), eq("AVISOS(1).SIGNIFICADO_ESTDO_PGO", o["sig_pago"])] if o["sig_pago"] else None,
+         "significado del estado de pago en CG_REF_CODES, dominio ESTADO_SINIESPAGO"),
+    Spec("TC-RN-NEW-09-1", oracle_first_concept, monthly_checks,
+         "VLRES_SNSTROS del aviso guardado: el mensual avisado es VSN_VLOR_AVSDO / VSN_PRDOS (POST-QUERY de VSN en la forma)"),
+    Spec("TC-RN-NEW-10-1", oracle_first_concept, recovery_checks,
+         "VLRES_SNSTROS del aviso guardado: en recuperación (VPR_TPO_VLOR R) el constituido mensual es VSN_VLOR_CNSTTDO sin dividir"),
 ]
+
+
+def explicit_candidates(text: str) -> list[dict]:
+    """Candidatos de `--solicitudes SOLICITUD:SUCURSAL,...` con la entrada de la variante base del barrido (aviso de hoy, sin mora).
+
+    Raises:
+        SystemExit: si un elemento no tiene el formato SOLICITUD:SUCURSAL con números.
+    """
+    out = []
+    for item in text.split(","):
+        solicitud, _, sucursal = item.strip().partition(":")
+        if not (solicitud.isdigit() and sucursal.isdigit()):
+            raise SystemExit(f"--solicitudes inválido: {item} (formato SOLICITUD:SUCURSAL)")
+        out.append({"solicitud": int(solicitud), "entrada": {"P_NMRO_SLCTUD": int(solicitud), "P_CDGO_SUCURSAL": int(sucursal),
+                                                           "P_CDGO_COMPANIA": 40, "P_FCHA_AVISO": "HOY"}})
+    return out
 
 
 def sweep_candidates(run_dir: Path, limit: int) -> list[dict]:
@@ -182,15 +255,18 @@ def main() -> None:
     parser.add_argument("--corrida", default=DEFAULT_RUN)
     parser.add_argument("--aplicar", action="store_true")
     parser.add_argument("--candidatos", type=int, default=60)
+    parser.add_argument("--solicitudes", help="SOLICITUD:SUCURSAL separados por coma; se prueban antes que las del barrido")
+    parser.add_argument("--casos", help="solo estos casos, separados por coma (por ejemplo TC-RN-075-A-1,TC-RN-NEW-09-1)")
     args = parser.parse_args()
+    only = set(args.casos.split(",")) if args.casos else None
     run_dir = ROOT / "runs" / args.corrida
     known = {item["id"] for item in json.loads((run_dir / "escenario_pruebas.json").read_text(encoding="utf-8"))["casos"]}
     built, pending = [], []
     with connect(connection_settings()) as connection:
         cursor = connection.cursor()
         consulta = Consulta(args.corrida, cursor)
-        candidates = sweep_candidates(run_dir, args.candidatos)
-        for spec in (item for item in SPECS if item.case_id not in known):
+        candidates = (explicit_candidates(args.solicitudes) if args.solicitudes else []) + sweep_candidates(run_dir, args.candidatos)
+        for spec in (item for item in SPECS if item.case_id not in known and (only is None or item.case_id in only)):
             case, usable, mismatches = find_case(spec, cursor, consulta, candidates)
             connection.rollback()
             if case:

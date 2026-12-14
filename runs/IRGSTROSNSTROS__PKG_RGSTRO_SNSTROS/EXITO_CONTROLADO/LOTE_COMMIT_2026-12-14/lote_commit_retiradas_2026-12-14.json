@@ -1,0 +1,15 @@
+{
+ "archivo": "lote_commit_retiradas_2026-12-14",
+ "nombre": "Altas retiradas con COMMIT del 2026-12-14 (ESCRIBE en DEV)",
+ "descripcion": "# Altas retiradas con COMMIT del 2026-12-14 (ESCRIBE en DEV)\n\nEvidencia en base de la carga automatica de solicitudes retiradas con mora de 1, 2 y 4 periodos (RN-117-B, RN-NEW-71: recuperacion RE01 de 2 periodos). Ensayadas con ROLLBACK el 2026-12-14 entre 10:49 y 10:53 (codigo 0). Cada alta lleva su propia fecha de mora en p_fcha_mra. Las solicitudes B2, B4 y B6 del metodo B NO estan aqui: se reservan para registrarlas con la forma. Plan: `PLAN_REFERENCIA_CALCULO.md`.",
+ "aviso": "2026-12-14",
+ "mora": "2026-12-04",
+ "altas": [
+  {"solicitud": 11242565, "sucursal": 2501, "perfil": "B1. Retirada, mora 2026-12-04 (1 periodo de mora): carga automatica, RE01",
+   "parametros": {"p_fcha_mra": "2026-12-04"}},
+  {"solicitud": 10214591, "sucursal": 7610, "perfil": "B3. Retirada, mora 2026-10-30 (2 periodos de mora): carga automatica, RE01",
+   "parametros": {"p_fcha_mra": "2026-10-30"}},
+  {"solicitud": 11579916, "sucursal": 7610, "perfil": "B5. Retirada, mora 2026-09-05 (4 periodos de mora): carga automatica, RE01",
+   "parametros": {"p_fcha_mra": "2026-09-05"}}
+ ]
+}

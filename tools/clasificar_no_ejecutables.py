@@ -26,6 +26,8 @@ CATEGORIES = {
     "aviso_solo_en_exito": ("Solo se ve en un registro exitoso", "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza."),
     "defecto": ("Bloqueado por un defecto", "Una regla anterior no se evalúa por un defecto confirmado; el caso queda pendiente de la decisión de la persona aprobadora."),
     "inalcanzable": ("Inalcanzable en el paquete", "La condición no se puede dar en el código del paquete; hay que decidir si se ajusta la regla o se retira."),
+    "pantalla": ("Lógica de pantalla", "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."),
+    "integracion_externa": ("Resuelto por otra rutina", "El valor lo calcula una rutina externa que el paquete invoca igual que la forma; compararlo con esa misma rutina no prueba nada."),
 }
 NOTICE_CODES = {5008, 5014, 5015, 5016, 5020}
 
@@ -52,9 +54,9 @@ SPECIFIC = {
     "TC-RN-NEW-33-1": ("defecto", "Defecto D-18: PRC_VERIFICAR_MISMA_MORA, donde está RN-NEW-33, sale antes de cargar los conceptos y nunca informa 5007."),
     "TC-RN-086-1": ("aviso_solo_en_exito", "Verificado en ensayo de éxito con ROLLBACK (2026-12-11): 3 de 3 altas de solicitudes retiradas con el canon 01 en 3 periodos devolvieron el aviso 5014. Con COMMIT real quedó el siniestro 2026101506 (valor avisado 3.000.000 = 3 periodos); falta confirmar el 5014 en la respuesta de Postman. No se puede probar con la barrera ZZ."),
     "TC-RN-155-A-1": ("aviso_solo_en_exito", "Verificado en ensayos de éxito con ROLLBACK (2026-12-03 y 2026-12-11): el aviso 5020 sale en toda alta retirada exitosa. No se puede probar con la barrera ZZ."),
-    **{case_id: ("defecto", "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio.")
-       for case_id in ("TC-RN-NEW-38-1", "TC-RN-NEW-30-1")},
-    "TC-RN-NEW-89-1": ("defecto", "La modificación de valores ya encuentra el concepto (DA-36), pero en el canon digitado sin periodos el cambio de liquidación rechaza con 1305 (D-21, pendiente de aprobación). Falta verificar los acumulados con un concepto que no se liquide."),
+    **{case_id: ("pantalla", "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19).")
+       for case_id in ("TC-RN-NEW-38-1", "TC-RN-NEW-30-1", "TC-RN-127-1", "TC-RN-NEW-76-1", "TC-RN-NEW-77-1", "TC-RN-NEW-78-1",
+                       "TC-RN-NEW-79-1")},
     "TC-RN-092-B-1": ("sin_dato", "Exige un aviso de aumento (SNA_DSCRPCION_ESTDO = 'A'), que depende de dos valores asegurados distintos del riesgo vigente (D-8)."),
     "TC-RN-NEW-33-1": ("inalcanzable", "El aviso 5007 exige un aviso con la misma mora en el alta, pero RN-012 rechaza antes con 1102. Con cambio de mora depende de D-19."),
     "TC-RN-160-1": ("sin_dato", "Semilla 2 lista (límite de cobertura de 12 meses): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."),
@@ -78,8 +80,20 @@ SPECIFIC = {
     "TC-RN-122-1": ("inalcanzable", "Propiedad de pantalla (ítems no editables) sin equivalente en la API."),
     **{case_id: ("inalcanzable", "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica).")
        for case_id in ("TC-RN-NEW-61-1", "TC-RN-042-A-1", "TC-RN-042-B-1")},
-    "TC-RN-268-1": ("defecto", "Candidato a defecto D-19: el aviso 5008 se emite, pero el UPDATE de la mora de la deuda falla con ORA-02292 (SNA_DVA_FK, hay avisos hijos) y el resultado es 9999. Falta confirmar con la restricción y la forma."),
+    "TC-RN-268-1": ("inalcanzable", "El aviso 5008 acompaña un cambio de mora de un siniestro registrado, que desde DA-37 (D-19) rechaza con 1039 antes de emitirlo. En la forma ese UPDATE choca con SNA_DVA_FK, así que tampoco termina."),
+    "TC-RN-NEW-52-1": ("inalcanzable", "La API no recibe póliza, y la póliza, la clase y el ramo del aviso no se escriben en la modificación (en la forma son Update Allowed = No). No hay rechazo 1039 por póliza, ni en la forma ni en el paquete (DA-37, D-17; caso TC-HALLAZGO-D17)."),
     "TC-RN-NEW-03-1": ("inalcanzable", "El aviso 5010 solo se emite con modo nulo (consulta), pero la validación de la causa corre solo en el registro, donde el modo siempre es A, D o M. En el alta una causa inexistente rechaza con 1032 (RN-262-B)."),
+    # Revisión del 2026-12-14: casos que la regla mecánica dejaba como "cálculo" o "aviso" y no lo son.
+    **{case_id: ("inalcanzable", "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma.")
+       for case_id in ("TC-RN-235-A-1", "TC-RN-235-B-1", "TC-RN-235-C-1")},
+    **{case_id: ("pantalla", CATEGORIES["pantalla"][1])
+       for case_id in ("TC-RN-053-1", "TC-RN-NEW-26-1", "TC-RN-NEW-31-1", "TC-RN-NEW-32-1", "TC-RN-NEW-66-1", "TC-RN-NEW-88-1", "TC-RN-NEW-62-1")},
+    "TC-RN-075-C-1": ("pantalla", "El significado del estado del amparo se muestra en la pantalla, pero la salida de la consulta no trae el amparo del aviso."),
+    "TC-RN-NEW-11-1": ("integracion_externa", "El valor asegurado del concepto lo devuelve F_VALORES_ASEGURADOS, la misma función que usa la forma."),
+    "TC-RN-NEW-12-1": ("integracion_externa", "El nombre del arrendatario lo devuelve PK_TERCEROS.F_NOMBRES por DB link; además es un dato personal y la prueba solo podría comprobar que no esté vacío."),
+    **{case_id: ("sin_dato", "Se puede observar con una consulta de amparo adicional 04 o 05 (no debe cargar conceptos), pero exige una solicitud desocupada (RN-082); falta elegir el dato.")
+       for case_id in ("TC-RN-082-1", "TC-RN-110-1")},
+    "TC-RN-NEW-10-1": ("sin_dato", "Se arma con un SELECT a VLRES_SNSTROS (tools/armar_comportamiento_consulta.py), pero exige un concepto de recuperación guardado con constituido mayor que 0 y más de un periodo; en los avisos probados el constituido de recuperación es 0. Además depende de D-22."),
 }
 
 

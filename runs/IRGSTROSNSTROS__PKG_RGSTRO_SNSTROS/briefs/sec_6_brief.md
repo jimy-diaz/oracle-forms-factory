@@ -195,6 +195,12 @@ a mano en `output/PKG_RGSTRO_SNSTROS.pkb`; el proximo `design` o `generate` debe
 - **D-16 (RN-146):** en `PRC_ORQ_VALIDAR_MODIFICACION`, después de `PRC_CARGAR_AVISO_EXISTENTE`, se rechaza con 1017 si la fecha de aviso del aviso registrado es distinta de la recibida. Antes la comprobación corría en la coherencia de fechas de la cabecera, cuando el aviso aún no estaba cargado, y nunca se cumplía. En el alta no aplica (el aviso es nuevo).
 - **D-18 (RN-NEW-33 y RN-NEW-34):** `PRC_ORQ_VALIDAR_CONCEPTOS` llama a `PRC_VERIFICAR_MISMA_MORA` por cada concepto, después de validar el concepto en el producto, en el alta o con cambio de mora. Antes solo se llamaba en las fechas del alta, sin conceptos cargados, y salía sin evaluar. El aviso 5007 se agrega una sola vez aunque haya varios conceptos. La llamada de las fechas del alta se conserva (reinicia `SNSTRO_DOBLE` antes de las comprobaciones de doble reporte).
 - **D-20 (RN-NEW-94):** en `PRC_ORQ_VALIDAR_MODIFICACION`, con el aviso cargado, `P_CTX.AMS_CDGO_AMPRO := NVL(P_ENTRADA.P_CDGO_AMPRO, C_AMPARO_BASICO)`. Antes quedaba nulo en la modificación sin cambio de mora y el `UPDATE` de `PRC_ACTUALIZAR_CONCEPTO_VALOR` no encontraba el concepto (1022). Se limita a la modificación: anular, borrar concepto y amparo adicional no cambian.
+### DA-37: consulta de un siniestro existente, póliza y mora no modificables y cambio de liquidación sin periodos (D-17, D-19, D-21 y D-22)
+- Aprobado por `jidiaz` el 2026-12-14 ("apruebo D-22, D-17, D-19 y D-21 con usuario jidiaz"; `PROPUESTA_correcciones_pruebas_2026-12-11.md` y `PROPUESTA_D22_consulta_siniestro_existente_2026-12-14.md`). Donde la propuesta tenía dos opciones, se tomó la que replica la forma.
+- **D-22 (RN-270, RN-071):** en `PRC_CALCULAR_RANGO_COBRO`, en la consulta (modo nulo) sin mora informada, la mora es la de la deuda vigente más reciente de la solicitud (`DVA_ESTDO = '01'`), como el bloque DVA de la forma. Solo si no hay deuda se propone el inicio del rango de cobro. Antes la mora quedaba siempre en el inicio del cobro y la consulta no mostraba el aviso existente. La consulta con una mora que ya tiene aviso sigue rechazando con 1102, como hasta ahora.
+- **D-17 (RN-NEW-52):** se quita de `PRC_ORQ_VALIDAR_MODIFICACION` la comparación de póliza y ramo, que nunca se cumplía. En la forma esos campos son `Update Allowed = No` y no hay rechazo; el `UPDATE` del aviso del paquete tampoco los incluye, así que la regla se cumple por construcción.
+- **D-19 (RN-NEW-38, RN-268):** en `PRC_ORQ_VALIDAR_MODIFICACION`, un cambio de mora de un siniestro registrado rechaza con 1039 ("La fecha de mora de un siniestro registrado no se puede cambiar. Anule el siniestro y regístrelo con la nueva fecha de mora"). La mora es la llave del aviso (`SNA_DVA_FK`, no diferible) y en la forma `SNA_FCHA_SNSTRO` no es actualizable: el cambio de mora de la forma (`PR_BUSCAR_RSGOS_VGNTES_DIF_MRA`) recalcula antes de grabar el aviso por primera vez. En la API eso es un alta con la mora final. Antes el cambio terminaba en 9999 por `ORA-02292`.
+- **D-21 (RN-NEW-91):** en `PRC_INVOCAR_LIQUIDACION_CAMBIO`, la misma condición de DA-35: un `01` o `02` sin un periodo con fecha desde y valor positivo no se envía a liquidación y la modificación sigue (`CLIENT_INFO`: `LIQ_CAMBIO: sin periodos`). Antes rechazaba con 1305.
 
 ## Convenciones del equipo
 
@@ -350,8 +356,8 @@ Un procedimiento solo puede llamar a otros de su misma sección o de secciones a
 
 ### PRC_ORQ_VALIDAR_MODIFICACION(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO, P_RES IN OUT T_RESULTADO)
 - Tipo: PRC. Visibilidad: privado.
-- Descripción: Modificacion: carga el aviso, con el aviso cargado rechaza la fecha de aviso distinta (RN-146, DA-36) y fija el amparo de los conceptos (entrada o basico, DA-36), impide cambiar poliza y ramo, detecta cambio de mora y valida conceptos.
-- Reglas: RN-146
+- Descripción: Modificacion: carga el aviso, con el aviso cargado rechaza la fecha de aviso distinta (RN-146, DA-36) y fija el amparo de los conceptos (entrada o basico, DA-36), rechaza el cambio de mora de un siniestro registrado (RN-NEW-38, DA-37; la poliza y el ramo no se escriben, RN-NEW-52) y valida conceptos.
+- Reglas: RN-146, RN-NEW-38
 - Llama a: PRC_CARGAR_AVISO_EXISTENTE, PRC_ORQ_VALIDAR_CABECERA_ALTA, PRC_ORQ_VALIDAR_FECHAS_ALTA, PRC_ORQ_VALIDAR_CONCEPTOS, PRC_SET_ERROR
 
 ### PRC_ORQ_VALIDAR_AMPARO_ADICIONAL(P_ENTRADA IN T_ENTRADA, P_CTX IN OUT T_CONTEXTO, P_RES IN OUT T_RESULTADO)
@@ -779,6 +785,7 @@ Un procedimiento solo puede llamar a otros de su misma sección o de secciones a
 
 - D-05: La anulacion no consulta permiso del usuario (RN-048) y confirma sin pedir confirmacion (RN-NEW-49). PROPUESTA ACEPTADA: Se replica; la autorizacion queda a cargo de la capa que invoca la API. Decision de seguridad pendiente de la persona.
 - D-12: Modo de carga de conceptos en el amparo basico. PROPUESTA ACEPTADA: Lista P_CONCEPTOS vacia = carga automatica (RN-110 a RN-NEW-66); lista informada = modo manual con PR_VALIDA_CONCEPTO (RN-NEW-88). Amparos adicionales siempre manual (DA-19).
+- D-15: Escritura en la deuda: la clave es solicitud y mora, y la mora cambia en RN-NEW-38. PROPUESTA ACEPTADA: El UPDATE ubica la fila por la mora anterior leida del aviso (RN-NEW-30). Los VLRES_DDAS y las tablas hijas con la mora como clave deben revisarse con el DBA.
 
 ## Reglas a implementar
 
@@ -909,6 +916,14 @@ Un procedimiento solo puede llamar a otros de su misma sección o de secciones a
 - Tablas: RSGOS_VGNTES
 - Origen: KEY-NEXT-ITEM (DVA.DVA_FCHA_MRA) (fmt:L2685-L2755)
 - Nota del clasificador: CAMBIO_FECHA y ANT_FCHA_MRA pasan a comparación con BD.
+
+### RN-NEW-38 (directa, persistencia, F4)
+- Descripción: Commit implícito del bloque DVA: UPDATE de la deuda cuando cambia la fecha de mora. DVA_NMRO_SLCTUD no es actualizable (Update No). El rango de cobro y la póliza no son columnas de DDAS_VGNTES_ARRNDMNTOS: no se actualizan aquí.
+- Regla: UPDATE DDAS_VGNTES_ARRNDMNTOS SET DVA_FCHA_MRA WHERE DVA_NMRO_SLCTUD = <solicitud>
+- Mensaje: -
+- Tablas: DDAS_VGNTES_ARRNDMNTOS
+- Origen: Commit implicito del bloque DVA (doc:L1550-L2097)
+- Nota del clasificador: DA-02: corregida contra la base real. Se quitaron DVA_FCHA_DSDE, DVA_FCHA_HSTA, DVA_NMRO_PLZA, DVA_CLSE_PLZA y DVA_RAM_CDGO (no existen en la tabla). Pendiente de diseño: la clave de la deuda es solicitud más fecha de mora, así que el UPDATE debe ubicar la fila por la mora anterior.
 
 ### RN-NEW-61 (directa, persistencia, F9)
 - Descripción: Borrado de amparo por el commit implicito del bloque AMS (Delete Allowed = Yes, permiso DEL en TABLE USAGES). Restringido por RN-104 (conceptos VSN) y por las FK VSN_AMS_FK, VPE_AMS_FK, VLD_AMS_FK y VAJ_AMS_FK (RN-107). AMS no define KEY-DELREC propio.

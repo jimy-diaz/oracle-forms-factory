@@ -1480,6 +1480,12 @@
     IF V_CON.CAMBIO_AVSDO <> 'S' OR V_CON.CNCPTO_VLOR NOT IN (C_CONCEPTO_CANON, C_CONCEPTO_CUOTA) THEN
       RETURN;
     END IF;
+    -- Igual que en el alta (DA-35): sin un periodo con fecha desde y valor positivo no se liquida (DA-37, D-21).
+    IF NOT ((V_CON.FCHA_DSDE1 IS NOT NULL AND NVL(V_CON.VLOR1, 0) > 0)
+            OR (V_CON.FCHA_DSDE2 IS NOT NULL AND NVL(V_CON.VLOR2, 0) > 0)) THEN
+      PRC_LOG('LIQ_CAMBIO', 'sin periodos: no se liquida ' || V_CON.CNCPTO_VLOR);
+      RETURN;
+    END IF;
     PRC_ARMAR_ENTRADA_LIQUIDACION(P_ENTRADA, P_CTX, P_RES);
     IF P_RES.CODIGO <> C_OK THEN
       RETURN;

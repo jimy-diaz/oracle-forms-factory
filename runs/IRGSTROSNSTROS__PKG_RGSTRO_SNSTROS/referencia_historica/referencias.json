@@ -1,0 +1,2318 @@
+{
+ "generado": "2026-12-14",
+ "desde": "2026-11-01",
+ "hasta": "2026-11-30",
+ "candidatos": 5179,
+ "referencias": [
+  {
+   "siniestro": 2026099259,
+   "familia": "vigente_2_periodos",
+   "solicitud": 7854164,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-09-21",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1240800.0,
+    "constituido": 1240800.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-09-21",
+    "avisado": 1240800.0,
+    "constituido": 1240800.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1240800.0,
+     "constituido": 1240800.0,
+     "desde": "2026-09-21",
+     "hasta": "2026-11-20",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-09-21",
+     "hasta": "2026-11-20",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026098619,
+   "familia": "vigente_2_periodos",
+   "solicitud": 11232621,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-04",
+   "fecha_aviso": "2026-11-07",
+   "aviso": {
+    "avisado": 5749400.0,
+    "constituido": 5749400.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-04",
+    "avisado": 5749400.0,
+    "constituido": 5749400.0,
+    "causa": "01",
+    "modificado": "2026-11-07"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 5749400.0,
+     "constituido": 5749400.0,
+     "desde": "2026-10-04",
+     "hasta": "2026-12-03",
+     "modificado": "2026-11-07"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-04",
+     "hasta": "2026-12-03",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026096989,
+   "familia": "vigente_2_periodos",
+   "solicitud": 6398077,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 1827200.0,
+    "constituido": 1827200.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 1827200.0,
+    "constituido": 1827200.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1827200.0,
+     "constituido": 1827200.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026100899,
+   "familia": "vigente_2_periodos",
+   "solicitud": 11886084,
+   "sucursal": 6612,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1568000.0,
+    "constituido": 1568000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 1568000.0,
+    "constituido": 1568000.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1568000.0,
+     "constituido": 1568000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097548,
+   "familia": "vigente_2_periodos",
+   "solicitud": 12300278,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 6600000.0,
+    "constituido": 6600000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 6600000.0,
+    "constituido": 6600000.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 6600000.0,
+     "constituido": 6600000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026100663,
+   "familia": "vigente_2_periodos",
+   "solicitud": 7187630,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 13632868.0,
+    "constituido": 11610888.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 13632868.0,
+    "constituido": 11610888.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 10642000.0,
+     "constituido": 10642000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "02",
+     "periodos": 2,
+     "avisado": 968888.0,
+     "constituido": 968888.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "RM01",
+     "periodos": 2,
+     "avisado": 2021980.0,
+     "constituido": 1010990.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026100750,
+   "familia": "vigente_2_periodos",
+   "solicitud": 7349845,
+   "sucursal": 5178,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 28974504.0,
+    "constituido": 28974504.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 28974504.0,
+    "constituido": 28974504.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 28974504.0,
+     "constituido": 28974504.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026096343,
+   "familia": "vigente_2_periodos",
+   "solicitud": 12006294,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-03",
+   "aviso": {
+    "avisado": 5400000.0,
+    "constituido": 5400000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 5400000.0,
+    "constituido": 5400000.0,
+    "causa": "01",
+    "modificado": "2026-11-03"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 5400000.0,
+     "constituido": 5400000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-03"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026101059,
+   "familia": "vigente_1_periodo",
+   "solicitud": 7828993,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-18",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1576500.0,
+    "constituido": 1576500.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-18",
+    "avisado": 1576500.0,
+    "constituido": 1576500.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1576500.0,
+     "constituido": 1576500.0,
+     "desde": "2026-10-18",
+     "hasta": "2026-11-17",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-18",
+     "hasta": "2026-11-17",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026101117,
+   "familia": "vigente_1_periodo",
+   "solicitud": 10019049,
+   "sucursal": 7610,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-11-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1019738.0,
+    "constituido": 1019738.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-11-01",
+    "avisado": 1019738.0,
+    "constituido": 1019738.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1019738.0,
+     "constituido": 1019738.0,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026100956,
+   "familia": "vigente_1_periodo",
+   "solicitud": 11329553,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-15",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1420200.0,
+    "constituido": 1420200.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-15",
+    "avisado": 1420200.0,
+    "constituido": 1420200.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1420200.0,
+     "constituido": 1420200.0,
+     "desde": "2026-10-15",
+     "hasta": "2026-11-14",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-15",
+     "hasta": "2026-11-14",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026096807,
+   "familia": "vigente_1_periodo",
+   "solicitud": 11224298,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-19",
+   "fecha_aviso": "2026-11-04",
+   "aviso": {
+    "avisado": 2261800.0,
+    "constituido": 2261800.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-19",
+    "avisado": 2261800.0,
+    "constituido": 2261800.0,
+    "causa": "01",
+    "modificado": "2026-11-04"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 2261800.0,
+     "constituido": 2261800.0,
+     "desde": "2026-10-19",
+     "hasta": "2026-11-18",
+     "modificado": "2026-11-04"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-19",
+     "hasta": "2026-11-18",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097553,
+   "familia": "vigente_1_periodo",
+   "solicitud": 11874471,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-15",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 4150000.0,
+    "constituido": 4150000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-15",
+    "avisado": 4150000.0,
+    "constituido": 4150000.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 4150000.0,
+     "constituido": 4150000.0,
+     "desde": "2026-10-15",
+     "hasta": "2026-11-14",
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026101485,
+   "familia": "vigente_1_periodo",
+   "solicitud": 11314200,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-26",
+   "aviso": {
+    "avisado": 1200000.0,
+    "constituido": 1200000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 1200000.0,
+    "constituido": 1200000.0,
+    "causa": "01",
+    "modificado": "2026-11-26"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1200000.0,
+     "constituido": 1200000.0,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-26"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026101170,
+   "familia": "vigente_1_periodo",
+   "solicitud": 10412630,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-15",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 2553670.0,
+    "constituido": 2553670.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-15",
+    "avisado": 2553670.0,
+    "constituido": 2553670.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 2553670.0,
+     "constituido": 2553670.0,
+     "desde": "2026-10-15",
+     "hasta": "2026-11-14",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-15",
+     "hasta": "2026-11-14",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026098127,
+   "familia": "desfase",
+   "solicitud": 11747558,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-03",
+   "fecha_aviso": "2026-11-06",
+   "aviso": {
+    "avisado": 2981500.0,
+    "constituido": 2942000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-03",
+    "avisado": 2981500.0,
+    "constituido": 2942000.0,
+    "causa": "01",
+    "modificado": "2026-11-06"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 2942000.0,
+     "constituido": 2942000.0,
+     "desde": "2026-10-03",
+     "hasta": "2026-12-02",
+     "modificado": "2026-11-06"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 39500.0,
+     "constituido": 0.0,
+     "desde": "2026-10-03",
+     "hasta": "2026-11-02",
+     "modificado": "2026-11-06"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 30,
+    "valor_desfase": 39500.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-03",
+     "hasta": "2026-12-02",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026096465,
+   "familia": "desfase",
+   "solicitud": 11728800,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-07-12",
+   "fecha_aviso": "2026-11-04",
+   "aviso": {
+    "avisado": 5923800.0,
+    "constituido": 2999200.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-07-12",
+    "avisado": 5923800.0,
+    "constituido": 2999200.0,
+    "causa": "01",
+    "modificado": "2026-11-04"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 2999200.0,
+     "constituido": 2999200.0,
+     "desde": "2026-09-12",
+     "hasta": "2026-11-11",
+     "modificado": "2026-11-04"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 2,
+     "avisado": 2924600.0,
+     "constituido": 0.0,
+     "desde": "2026-07-12",
+     "hasta": "2026-09-11",
+     "modificado": "2026-11-04"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 60,
+    "valor_desfase": 2924600.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-09-12",
+     "hasta": "2026-10-11",
+     "dias": 30,
+     "periodo": "112026"
+    },
+    {
+     "desde": "2026-10-12",
+     "hasta": "2026-11-11",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026100302,
+   "familia": "desfase",
+   "solicitud": 7517109,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-09-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 3812757.0,
+    "constituido": 2569546.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-09-01",
+    "avisado": 3812757.0,
+    "constituido": 2569546.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 2569546.0,
+     "constituido": 2569546.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 1243211.0,
+     "constituido": 0.0,
+     "desde": "2026-09-01",
+     "hasta": "2026-09-30",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 30,
+    "valor_desfase": 1243211.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026099943,
+   "familia": "desfase",
+   "solicitud": 10474889,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 4893000.0,
+    "constituido": 3262000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 4893000.0,
+    "constituido": 3262000.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 3262000.0,
+     "constituido": 3262000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 1631000.0,
+     "constituido": 0.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 30,
+    "valor_desfase": 1631000.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097102,
+   "familia": "desfase",
+   "solicitud": 10671277,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 3179576.0,
+    "constituido": 3141466.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 3179576.0,
+    "constituido": 3141466.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 3141466.0,
+     "constituido": 3141466.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-05"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 38110.0,
+     "constituido": 0.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 30,
+    "valor_desfase": 38110.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026101114,
+   "familia": "vigente_1_periodo",
+   "solicitud": 7320566,
+   "sucursal": 7610,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-11-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1299233.0,
+    "constituido": 1299233.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-11-01",
+    "avisado": 1299233.0,
+    "constituido": 1299233.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1032233.0,
+     "constituido": 1032233.0,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "02",
+     "periodos": 1,
+     "avisado": 267000.0,
+     "constituido": 267000.0,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026100504,
+   "familia": "desfase",
+   "solicitud": 11275317,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 3538400.0,
+    "constituido": 2202300.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 3538400.0,
+    "constituido": 2202300.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1618300.0,
+     "constituido": 1618300.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "02",
+     "periodos": 2,
+     "avisado": 584000.0,
+     "constituido": 584000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 789000.0,
+     "constituido": 0.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "RE02",
+     "periodos": 1,
+     "avisado": 292000.0,
+     "constituido": 0.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "RM01",
+     "periodos": 1,
+     "avisado": 255100.0,
+     "constituido": 255100.0,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 30,
+    "valor_desfase": 1081000.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    },
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "dias": 30,
+     "periodo": "112026"
+    },
+    {
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026098122,
+   "familia": "desfase",
+   "solicitud": 7241867,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-09-01",
+   "fecha_aviso": "2026-11-06",
+   "aviso": {
+    "avisado": 3090000.0,
+    "constituido": 2060000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-09-01",
+    "avisado": 3090000.0,
+    "constituido": 2060000.0,
+    "causa": "01",
+    "modificado": "2026-11-06"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 2060000.0,
+     "constituido": 2060000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-06"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 1030000.0,
+     "constituido": 0.0,
+     "desde": "2026-09-01",
+     "hasta": "2026-09-30",
+     "modificado": "2026-11-06"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 30,
+    "valor_desfase": 1030000.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026099737,
+   "familia": "desfase",
+   "solicitud": 10040296,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1388355.0,
+    "constituido": 1326000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 1388355.0,
+    "constituido": 1326000.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1326000.0,
+     "constituido": 1326000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 62355.0,
+     "constituido": 0.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 30,
+    "valor_desfase": 62355.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097318,
+   "familia": "individual",
+   "solicitud": 11430578,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "I",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 6600000.0,
+    "constituido": 6600000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 6600000.0,
+    "constituido": 6600000.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 5255000.0,
+     "constituido": 5255000.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    },
+    {
+     "concepto": "02",
+     "periodos": 2,
+     "avisado": 1345000.0,
+     "constituido": 1345000.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-09-01",
+     "hasta": "2026-11-30",
+     "dias": 90,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097279,
+   "familia": "individual",
+   "solicitud": 11349909,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "I",
+   "mora": "2026-09-03",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 1891800.0,
+    "constituido": 1891800.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-09-03",
+    "avisado": 1891800.0,
+    "constituido": 1891800.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 2837700.0,
+     "constituido": 1891800.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-09-03",
+     "hasta": "2026-12-02",
+     "dias": 90,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097035,
+   "familia": "retirada",
+   "solicitud": 11736094,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-09-19",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 3153000.0,
+    "constituido": 3153000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-09-19",
+    "avisado": 3153000.0,
+    "constituido": 3153000.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 3153000.0,
+     "constituido": 3153000.0,
+     "desde": "2026-09-19",
+     "hasta": "2026-11-18",
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026099390,
+   "familia": "retirada",
+   "solicitud": 12405261,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1500000.0,
+    "constituido": 1500000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 1500000.0,
+    "constituido": 1500000.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1500000.0,
+     "constituido": 1500000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097048,
+   "familia": "retirada",
+   "solicitud": 11734544,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-09-25",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 3678500.0,
+    "constituido": 3678500.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-09-25",
+    "avisado": 3678500.0,
+    "constituido": 3678500.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 3678500.0,
+     "constituido": 3678500.0,
+     "desde": "2026-09-25",
+     "hasta": "2026-11-24",
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097474,
+   "familia": "individual",
+   "solicitud": 11872685,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "I",
+   "mora": "2026-09-08",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 2900000.0,
+    "constituido": 2900000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-09-08",
+    "avisado": 2900000.0,
+    "constituido": 2900000.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 4350000.0,
+     "constituido": 2900000.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-09-08",
+     "hasta": "2026-12-07",
+     "dias": 90,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026098446,
+   "familia": "recuperacion",
+   "solicitud": 10262909,
+   "sucursal": 513,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-07",
+   "aviso": {
+    "avisado": 10000000.0,
+    "constituido": 10000000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 10000000.0,
+    "constituido": 10000000.0,
+    "causa": "01",
+    "modificado": "2026-11-07"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 10000000.0,
+     "constituido": 10000000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-07"
+    },
+    {
+     "concepto": "REIV",
+     "periodos": 1,
+     "avisado": 1900000.0,
+     "constituido": 0.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": true
+  },
+  {
+   "siniestro": 2026099005,
+   "familia": "retirada",
+   "solicitud": 10500553,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-08",
+   "aviso": {
+    "avisado": 1691800.0,
+    "constituido": 1691800.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 1691800.0,
+    "constituido": 1691800.0,
+    "causa": "01",
+    "modificado": "2026-11-08"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1691800.0,
+     "constituido": 1691800.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-08"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097256,
+   "familia": "individual",
+   "solicitud": 11994808,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "I",
+   "mora": "2026-10-15",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 1325800.0,
+    "constituido": 1500000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-15",
+    "avisado": 1325800.0,
+    "constituido": 1500000.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1325800.0,
+     "constituido": 1325800.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    },
+    {
+     "concepto": "02",
+     "periodos": 1,
+     "avisado": 174200.0,
+     "constituido": 174200.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-15",
+     "hasta": "2026-11-14",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026099011,
+   "familia": "retirada",
+   "solicitud": 11760688,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-09",
+   "aviso": {
+    "avisado": 1400000.0,
+    "constituido": 1400000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 1400000.0,
+    "constituido": 1400000.0,
+    "causa": "01",
+    "modificado": "2026-11-09"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1400000.0,
+     "constituido": 1400000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-10-04",
+     "dias": 4,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097267,
+   "familia": "individual",
+   "solicitud": 11679040,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "I",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 3549940.0,
+    "constituido": 3549940.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 3549940.0,
+    "constituido": 3549940.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 3089940.0,
+     "constituido": 3089940.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    },
+    {
+     "concepto": "02",
+     "periodos": 2,
+     "avisado": 460000.0,
+     "constituido": 460000.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026098161,
+   "familia": "recuperacion",
+   "solicitud": 11810193,
+   "sucursal": 7610,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-06",
+   "aviso": {
+    "avisado": 1702000.0,
+    "constituido": 1702000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 1702000.0,
+    "constituido": 1702000.0,
+    "causa": "01",
+    "modificado": "2026-11-06"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1702000.0,
+     "constituido": 1702000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-06"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 872000.0,
+     "constituido": 0.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-06"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "dias": 30,
+     "periodo": "112026"
+    },
+    {
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097992,
+   "familia": "retirada",
+   "solicitud": 11967924,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-06",
+   "aviso": {
+    "avisado": 5161200.0,
+    "constituido": 5161200.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 5161200.0,
+    "constituido": 5161200.0,
+    "causa": "01",
+    "modificado": "2026-11-06"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 4200000.0,
+     "constituido": 4200000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-06"
+    },
+    {
+     "concepto": "02",
+     "periodos": 2,
+     "avisado": 961200.0,
+     "constituido": 961200.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-06"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-10-16",
+     "dias": 16,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097337,
+   "familia": "individual",
+   "solicitud": 10775312,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "I",
+   "mora": "2026-09-12",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 14351400.0,
+    "constituido": 14351400.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-09-12",
+    "avisado": 14351400.0,
+    "constituido": 14351400.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 21527100.0,
+     "constituido": 14351400.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-09-12",
+     "hasta": "2026-11-11",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026096659,
+   "familia": "retirada",
+   "solicitud": 11780261,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-04",
+   "aviso": {
+    "avisado": 2400000.0,
+    "constituido": 2400000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 2400000.0,
+    "constituido": 2400000.0,
+    "causa": "01",
+    "modificado": "2026-11-04"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 1900000.0,
+     "constituido": 1900000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-04"
+    },
+    {
+     "concepto": "02",
+     "periodos": 2,
+     "avisado": 500000.0,
+     "constituido": 500000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-04"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026096485,
+   "familia": "retirada",
+   "solicitud": 11782558,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-04",
+   "aviso": {
+    "avisado": 2373400.0,
+    "constituido": 2373400.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 2373400.0,
+    "constituido": 2373400.0,
+    "causa": "01",
+    "modificado": "2026-11-04"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 2373400.0,
+     "constituido": 2373400.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-04"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-10-31",
+     "dias": 30,
+     "periodo": "112026"
+    },
+    {
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026097431,
+   "familia": "individual",
+   "solicitud": 10652409,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "I",
+   "mora": "2026-10-15",
+   "fecha_aviso": "2026-11-05",
+   "aviso": {
+    "avisado": 3194050.0,
+    "constituido": 3194050.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-15",
+    "avisado": 3194050.0,
+    "constituido": 3194050.0,
+    "causa": "01",
+    "modificado": "2026-11-05"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 6388100.0,
+     "constituido": 3194050.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-15",
+     "hasta": "2026-11-14",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026096067,
+   "familia": "recuperacion",
+   "solicitud": 11639244,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-03",
+   "aviso": {
+    "avisado": 2923930.0,
+    "constituido": 2923930.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 2923930.0,
+    "constituido": 2923930.0,
+    "causa": "01",
+    "modificado": "2026-11-03"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 2553930.0,
+     "constituido": 2553930.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-03"
+    },
+    {
+     "concepto": "02",
+     "periodos": 2,
+     "avisado": 370000.0,
+     "constituido": 370000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-03"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 1276965.0,
+     "constituido": 0.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-03"
+    },
+    {
+     "concepto": "RE02",
+     "periodos": 1,
+     "avisado": 185000.0,
+     "constituido": 0.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-03"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026098130,
+   "familia": "recuperacion",
+   "solicitud": 7909234,
+   "sucursal": 6811,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-11-01",
+   "fecha_aviso": "2026-11-06",
+   "aviso": {
+    "avisado": 1549500.0,
+    "constituido": 1549500.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-11-01",
+    "avisado": 1549500.0,
+    "constituido": 1549500.0,
+    "causa": "01",
+    "modificado": "2026-11-06"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1271500.0,
+     "constituido": 1271500.0,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-06"
+    },
+    {
+     "concepto": "02",
+     "periodos": 1,
+     "avisado": 278000.0,
+     "constituido": 278000.0,
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-06"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 1549500.0,
+     "constituido": 0.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-09"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": true
+  },
+  {
+   "siniestro": 2026097627,
+   "familia": "individual",
+   "solicitud": 11938298,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "I",
+   "mora": "2026-11-01",
+   "fecha_aviso": "2026-11-06",
+   "aviso": {
+    "avisado": 1892350.0,
+    "constituido": 1892350.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-11-01",
+    "avisado": 1892350.0,
+    "constituido": 1892350.0,
+    "causa": "01",
+    "modificado": "2026-11-06"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 1,
+     "avisado": 1750000.0,
+     "constituido": 1750000.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-06"
+    },
+    {
+     "concepto": "02",
+     "periodos": 1,
+     "avisado": 142350.0,
+     "constituido": 142350.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-06"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-11-01",
+     "hasta": "2026-11-30",
+     "dias": 30,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": false
+  },
+  {
+   "siniestro": 2026096066,
+   "familia": "recuperacion",
+   "solicitud": 7900480,
+   "sucursal": 2501,
+   "compania": 40,
+   "tipo_poliza": "C",
+   "mora": "2026-10-01",
+   "fecha_aviso": "2026-11-03",
+   "aviso": {
+    "avisado": 5200000.0,
+    "constituido": 5200000.0,
+    "descripcion_estado": null
+   },
+   "amparo": {
+    "mora": "2026-10-01",
+    "avisado": 5200000.0,
+    "constituido": 5200000.0,
+    "causa": "01",
+    "modificado": "2026-11-03"
+   },
+   "conceptos": [
+    {
+     "concepto": "01",
+     "periodos": 2,
+     "avisado": 5200000.0,
+     "constituido": 5200000.0,
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "modificado": "2026-11-03"
+    },
+    {
+     "concepto": "RE01",
+     "periodos": 1,
+     "avisado": 2600000.0,
+     "constituido": 0.0,
+     "desde": null,
+     "hasta": null,
+     "modificado": "2026-11-05"
+    }
+   ],
+   "deuda": {
+    "dias_desfase": 0,
+    "valor_desfase": 0.0
+   },
+   "liquidacion": [
+    {
+     "desde": "2026-10-01",
+     "hasta": "2026-11-30",
+     "dias": 60,
+     "periodo": "112026"
+    }
+   ],
+   "modificado_despues": true
+  }
+ ]
+}

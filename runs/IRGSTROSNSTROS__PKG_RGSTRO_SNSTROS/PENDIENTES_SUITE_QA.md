@@ -2,6 +2,19 @@
 
 Corte: 2026-12-11, tras el primer lote del grupo C (cortes anteriores: 2026-12-10 y la mañana del 2026-12-11). Este archivo es la lista de trabajo para continuar. El estado general de la corrida está en `ESTADO.md`; el método, en las skills `factory-barrido-casos`, `factory-rule-tests` y `factory-guia-qa`.
 
+## Actualización del 2026-12-14
+
+- **Suite:** 95 casos, 93 OK, 2 en FALLA a propósito (`TC-HALLAZGO-D17` y `TC-HALLAZGO-D22`). **Guía:** 134 de 333 casos con datos reales.
+- **Nuevos ejecutados:**
+  - por COMMIT: RN-117-B y RN-NEW-71 (3 altas retiradas, `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/`);
+  - con oráculo SELECT: RN-075-A, RN-075-B y RN-NEW-09.
+- **DA-37 aplicada (D-17, D-19, D-21 y D-22, `jidiaz`):** suite en **96 casos, 96 OK**; guía en **138 de 334 casos con datos reales**, sin casos bloqueados por defecto. El cambio de mora de un siniestro registrado rechaza con 1039, por lo que los casos de cambio de mora pasan a "lógica de pantalla". Detalle en `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_DA37_2026-12-14.md`.
+- **No anular el siniestro 2026101509:** es el dato de `TC-HALLAZGO-D22`, `TC-RN-071-1` y `TC-RN-270-1`.
+- **Pendiente de la persona:**
+  - si quiere, la sección 14 del borrador de limpieza.
+- **Anulación con COMMIT hecha y verificada** (11:54): 2026101510 y 2026101511 anulados. El 2026101509 queda vigente como evidencia de D-22; se anula cuando se corrija.
+- **Cálculo:** 46 casos. La referencia sale de la forma (skill `factory-referencia-calculo`). Las retiradas B2, B4 y B6 quedan libres para registrarlas con la forma.
+
 ## Actualización del 2026-12-11, 12:00 (DA-36 y semillas)
 
 - **DA-36 aplicada** (D-16, D-18 y D-20, aprobadas por `jidiaz`): cuerpo recompilado VALID a las 11:40:33. Suite: 91 casos, 90 OK y 1 FALLA (`TC-HALLAZGO-D17`). `TC-RN-146-1` y `TC-RN-NEW-34-1` entraron al escenario. Vigilancia en 0; `verify` sin traza con los 5 hallazgos de la línea base.

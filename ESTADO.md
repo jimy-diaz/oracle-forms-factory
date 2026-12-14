@@ -5,7 +5,7 @@ Este archivo se escribe a mano, salvo el bloque "Cifras medidas", que reescribe 
 
 ## Objetivo
 
-Para cualquier forma de Oracle Forms: extraer toda su documentación (inventario, operaciones, lógica de la base, catálogo de reglas) e implementar todo lo que la forma hace como paquetes PL/SQL que una persona aprueba. La receta del README no depende de la forma: cambian solo `--forma`, `--alcance` y `--paquete`.
+Para cualquier forma de Oracle Forms: extraer toda su documentación (inventario, operaciones, lógica de la base, catálogo de reglas) e implementar todo lo que la forma hace como paquetes PL/SQL que una persona aprueba. La receta del README no depende de la forma: cambian solo `--forma`, `--alcance` y `--paquete`. Todo es Oracle: los paquetes se crean en `ADMSISA` y no hay cambio de motor (`.kiro/steering/alcance-oracle.md`).
 
 La forma objetivo actual es **`ORGSNVDDES`** (novedades de amparos), que se implementa con `PKG_NVDDES_AMPRS`. Las otras tres corridas (`ARGSTROADCNAL_M` e `IRGSTROSNSTROS`, dos paquetes) son formas distintas con las que se construyó la fábrica.
 
@@ -213,7 +213,31 @@ La guía para QA (`runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS/guia_qa/`, generada c
 
 **Actualización 2026-12-11 (tarde).** Se hicieron COMMIT reales en DEV ejecutados por la persona por el adapter: 3 altas (siniestros 2026101506 a 2026101508), un borrado de concepto (2026101491) y una anulación (2026101508). Se aplicó **DA-36** (D-16, D-18 y D-20, aprobada por `jidiaz`; cuerpo recompilado VALID a las 11:40:33): la suite queda en **91 casos, 90 OK y 1 FALLA** (`TC-HALLAZGO-D17`), con vigilancia en 0 y `verify` sin traza con los 5 hallazgos de la línea base. La guía QA cuenta **129 de 332 casos con datos reales** (90 de la suite, 33 con COMMIT y 6 con ensayo, registrados en `evidencias_exito.json`) y **107 de 307 reglas con prueba**. Quedan para decidir D-17, D-19 y D-21 (nuevo: cambio de un canon digitado sin periodos). D-8 bloquea 16 casos de desfase, reserva, límite y aumento.
 
-Pendiente, con el motivo, los datos que faltan y los comandos para retomar: `runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS/PENDIENTES_SUITE_QA.md`. Están listos para que la persona los ejecute el script del usuario de prueba `QA_DESOCUPACION` (RN-067), las semillas de datos (`EXITO_CONTROLADO/BORRADOR_semillas_datos_prueba_2026-12-11.sql`) y la limpieza de la sección 12.
+Pendiente, con el motivo, los datos que faltan y los comandos para retomar: `runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS/PENDIENTES_SUITE_QA.md`.
+
+**Casos de cálculo (2026-12-14):** `runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS/PLAN_REFERENCIA_CALCULO.md` agrupa los 64 casos en familias (44 comparables con una referencia, 6 de cabecera que salen con SELECT y 14 que no son de cálculo) y usa como referencia lo que guardó la forma. Hecho:
+- `tools/referencia_historica.py muestra` eligió 45 avisos de la forma de noviembre (de 5.179 candidatos) en 6 familias y guardó sus valores en `referencia_historica/referencias.json`.
+- El redondeo de periodos **no es defecto**: la forma asigna `DIAS/30` a un `NUMBER(4)`, que redondea igual que el `ROUND` del paquete.
+- La consulta del paquete no puede recalcular un aviso ya registrado: rechaza con 1102 (RN-012 y RN-025) cualquier aviso de la solicitud con esa mora, incluso anulado. `comparar` sin pares dio 37 con 1102 y 8 con 2001 (pólizas individuales, `FUN_VALIDA_PAGO_PLZA` en DEV); `CO532_AUD_DIST` sin filas nuevas.
+- Falta: solicitudes de prueba sin el aviso de referencia (copias que ejecuta el DBA) o el método B con la forma en DEV.
+- Acceso a la forma (investigado el 2026-12-14): opción de menú 3.2.5 "REGISTRO DE SINIESTROS"; en DEV la graban 16 roles y 69 usuarios vigentes (sobre todo Indemnizaciones, roles 9, 10 y 68). Las formas se ejecutan por RDP a un servidor de desarrollo con un `.bat` que la documentación no nombra. Dos personas registraron siniestros en DEV entre el 25 de noviembre y el 9 de diciembre. Mensaje para pedir el acceso y a quién, en la sección "Acceso a la forma en DEV" del plan.
+- Método B preparado (2026-12-14): 8 solicitudes libres elegidas (6 retiradas con mora de 10, 45 y 100 días, y 2 vigentes) y consultadas con ROLLBACK (54 consultas, sin filas autónomas). Ensayos de alta con ROLLBACK: las 6 retiradas dan 0 y las 2 vigentes 1022 (D-8). Dejaron 7 filas autónomas en `CO532_AUD_DIST` (COD_AUD 223539598 a 223539604, siniestro 2026101509), sección 13 del borrador de limpieza; la sección 12 seguía pendiente (7 filas). Falta el registro con la forma.
+- Limpieza de las secciones 12 y 13 ejecutada por la persona y verificada (0 filas del siniestro 2026101509). **3 altas retiradas con COMMIT** (persona, Postman, 11:10 a 11:11): siniestros 2026101509 (mora 2026-12-04), 2026101510 (2026-10-30) y 2026101511 (2026-09-05), código 0, iguales tabla por tabla al ensayo. RE01 con 2 periodos, constituido 0 y avisado igual a 2 veces el canon del último recibo. Eso demuestra RN-117-B y RN-NEW-71 contra el código de la forma. Las otras 3 retiradas (B2, B4 y B6) quedan libres para la forma. Guía QA regenerada (interna y compartible): **131 de 332 casos con datos reales**. Resultado en `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_COMMIT_2026-12-14.md`. Los 3 siniestros quedan en DEV en estado 01.
+- **Punto 3 (2026-12-14, tarde):** suite en **95 casos, 93 OK y 2 en FALLA a propósito** (D-17 y **D-22**, nuevo), con la vigilancia en 0 y sin filas autónomas. Casos nuevos con oráculo SELECT: RN-075-A, RN-075-B y RN-NEW-09.
+  - **D-22:** con fecha de aviso y sin mora, la consulta toma el inicio del rango de cobro y no la mora de la deuda vigente, así que no muestra un siniestro existente. Propuesta sin aplicar en `PROPUESTA_D22_consulta_siniestro_existente_2026-12-14.md`. Los casos de avisos y conceptos guardados pasan por coincidencia con una mora del día 1 del mes anterior.
+  - El 5015 (RN-235-A, B y C) es inalcanzable: `PK_TERCEROS.CLIENTE_RESTRINGIDO` solo avisa con el módulo `RSTDOS`. La forma tampoco avisa.
+  - Reclasificados 16 casos de "cálculo" como lógica de pantalla o rutina externa.
+  - Guía QA: **134 de 333 casos con datos reales**.
+  - Anulación ensayada con ROLLBACK en los 3 siniestros (código 0). **Anulación con COMMIT ejecutada** (persona, 11:54) y verificada: 2026101510 y 2026101511 quedan en 06/02 con la deuda en 04, iguales al ensayo (`EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_OPERACIONES_2026-12-14.md`). El 2026101509 sigue vigente como evidencia de D-22. Los ensayos dejaron 4 filas en `CO532_AUD_INTEGR_SINIESTRO_SAI`, sección 14 opcional del borrador.
+  - Skills: `factory-referencia-calculo` (nueva), `factory-barrido-casos` y `factory-exito-controlado` actualizadas.
+- **DA-37 (2026-12-14, aprobada por `jidiaz`): D-17, D-19, D-21 y D-22 corregidos y recompilados** (cuerpo `VALID` 12:27:39; especificación y adapter sin cambios). Donde había dos opciones se tomó la que replica la forma.
+  - D-22: la consulta sin mora toma la de la deuda vigente.
+  - D-17: se quitó la comparación muerta de póliza y ramo.
+  - D-19: el cambio de mora de un siniestro registrado rechaza con 1039 (RN-NEW-38).
+  - D-21: el cambio de liquidación no se envía sin periodos.
+  - **Suite: 96 casos, 96 OK**, vigilancia en 0. `verify` sin traza: los 5 hallazgos de la línea base (línea base tomada de nuevo).
+  - **Guía QA: 138 de 334 casos con datos reales**, sin casos bloqueados por defecto.
+  - Resultado en `EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_DA37_2026-12-14.md`. Están listos para que la persona los ejecute el script del usuario de prueba `QA_DESOCUPACION` (RN-067), las semillas de datos (`EXITO_CONTROLADO/BORRADOR_semillas_datos_prueba_2026-12-11.sql`) y la limpieza de la sección 12.
 
 ## Corrida 4 (forma objetivo): `ORGSNVDDES` → `PKG_NVDDES_AMPRS` (novedades de amparos)
 
@@ -290,7 +314,7 @@ Resultados que conviene mirar en `PKG_NVDDES_AMPRS` (`OBJETOS_BD.md`):
 | Pruebas automáticas | 134 pruebas (`python -m unittest discover -s tests`): análisis de PL/SQL, cascada, controles `OBJ`, runner con agente simulado, gates, caché, clasificación por lotes, verificación previa y diccionario (fusión, reutilización, diccionario heredado y tablas remotas). Herramientas de comparación: `tests/baseline.py`, `tests/compare_classification.py`, `tests/check_dictionary_vs_ddl.py` |
 | Casos de prueba (fase `pruebas`) | Implementada, sin LLM. En AMPRS: 242 casos (214 negativos, 14 de comportamiento, 14 de camino feliz), 154 de 154 reglas aplicables con caso, y un esqueleto utPLSQL de 242 pruebas, de las cuales 2 (los caminos felices de las consultas) están habilitadas con el escenario y 240 siguen `--%disabled`. El paquete de pruebas no se ha creado en la base (falta utPLSQL) |
 | Priorización de reglas implícitas | Implementada en la fase `preguntas` (`PRIORIZACION_REGLAS_IMPLICITAS.md`). En AMPRS, de 538 reglas abiertas: 94 alta, 158 media, 286 baja. El puntaje es por objeto, así que las reglas de un mismo objeto empatan. Umbrales (8 y 4) sin calibrar con la persona aprobadora |
-| Campaña con COMMIT (`tools/campana.py`) | Implementada el 2026-12-12 y probada con una base simulada (ensayo, COMMIT, verificación y un defecto inyectado que detecta). **No se ha corrido contra DEV ni con newman** (newman no está instalado). La campaña `ciclo_siniestro` de registro tiene 12 casos, 5 cadenas y 4 ramas; faltan `sol_X`, `suc_X`, `mora_X` y `aviso`. Fuera de alcance: la rama vigente (D-8) y la modificación (D-20) |
+| Campaña con COMMIT (`tools/campana.py`) | Implementada el 2026-12-12 y probada con una base simulada (ensayo, COMMIT, verificación y un defecto inyectado que detecta). **No se ha corrido contra DEV ni con newman.** newman 6.2.1 está instalado (Node 20.19.2, comprobado el 2026-12-14). La campaña `ciclo_siniestro` de registro tiene 12 casos, 5 cadenas y 4 ramas; `campana.py validar` (2026-12-14) informa 16 variables sin definir: `aviso` y `sol_X`, `suc_X` y `mora_X` de las cadenas A a E. Fuera de alcance: la rama vigente (D-8) y la modificación (D-20) |
 | Skills | 11 en `.kiro/skills/` (lista y disparadores en [docs/INVENTARIO_FABRICA.md](docs/INVENTARIO_FABRICA.md)). `tests/test_kiro_config.py` comprueba su frontmatter y que los archivos del repositorio que citan existan; su efecto en una sesión de Kiro no se prueba automáticamente |
 | Hook `proteger-codigo-ajeno` | Registrado el 2026-12-12 (antes solo existía el script): en los 9 agentes (campo `hooks`, formato V3) y en `.kiro/hooks/proteger-codigo-ajeno.json`, sin matcher. Probado el script y el comando registrado; **no se ha visto bloquear dentro de una sesión real de Kiro CLI** (requiere `kiro-cli login`). Si Kiro carga el registro del agente y el de la carpeta, el hook corre dos veces: es idempotente |
 | Métricas de calidad y costo | Implementadas el 2026-12-12 (`factory/quality_metrics.py`, sección "Calidad y costo" de `RESUMEN_CORRIDA.md`). Compara por tokens sin traza ni formato: salida del agente (`output/agente/`) contra partes, y partes contra `.pkb`. En las corridas viejas `output/agente/` se sembró desde el commit `7f7d4f8` (2026-12-01), así que es cota inferior. Medido: registro 1,5 % (135 líneas, 17 de 171 procedimientos; lo más corregido: `PRC_VERIFICAR_ESTUDIO_CABECERA` y `PRC_ARMAR_ENTRADA_LIQUIDACION`), liquidación 0,1 %, AMPRS 0,2 %; registro 63 de 145 invocaciones a agentes fallidas. Los `RESUMEN_CORRIDA.md` no se regeneraron. El log del CLI no trae tokens ni créditos |
@@ -314,13 +338,14 @@ Resultados que conviene mirar en `PKG_NVDDES_AMPRS` (`OBJETOS_BD.md`):
 <!-- BEGIN:cifras-medidas (generado por tests/docs_check.py update; no editar a mano) -->
 ## Cifras medidas (automático)
 
-Pruebas descubiertas por `unittest`: **496**. Fuente: artefactos de cada corrida; `-` = no existe el artefacto.
+Pruebas descubiertas por `unittest`: **517**. Fuente: artefactos de cada corrida; `-` = no existe el artefacto.
 
 | Corrida | Reglas aplican / total | Gate 1 | Gate 2 | Procedimientos / públicas / decisiones abiertas | Hallazgos verify | `-- PENDIENTE` | Diccionario: tablas / remotas / triggers |
 |---|---|---|---|---|---|---|---|
 | `ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES` | 112 / 142 | aprobador-poc 2026-11-13 | aprobador-poc 2026-11-13 | 69 / 4 / 17 | 0 | 3 | 59 / 2 / 60 |
 | `IRGSTROSNSTROS__PKG_LQDCN_SNSTROS` | 67 / 74 | jidiaz 2026-11-18 | jidiaz 2026-12-02 | 82 / 6 / 17 | 1 | 4 | 134 / 4 / 170 |
-| `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS` | 307 / 417 | jidiaz 2026-11-18 | jidiaz 2026-12-11 | 170 / 4 / 18 | 5 | 14 | 134 / 5 / 170 |
+| `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS` | 307 / 417 | jidiaz 2026-11-18 | jidiaz 2026-12-14 | 170 / 4 / 18 | 5 | 14 | 134 / 5 / 170 |
+| `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS_API` | 0 / 0 | sin aprobar | sin aprobar | - | - | - | - |
 | `ORGSNVDDES__PKG_NVDDES_AMPRS` | 154 / 175 | jidiaz 2026-11-18 | jidiaz 2026-11-19 | 202 / 14 / 27 | 1 | 13 | 117 / 2 / 149 |
 <!-- END:cifras-medidas -->
 

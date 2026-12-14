@@ -333,9 +333,9 @@
 
 
   /*
-   * RN-NEW-23, RN-NEW-24
-   * Rango de cobro: HSTA = ultimo dia del mes de aviso, DSDE = primer dia del mes anterior; propone la mora
-   * si es nula. En amparo adicional no hay rango y la mora del aviso se conserva (D-04).
+   * RN-NEW-23, RN-NEW-24, RN-270
+   * Rango de cobro: HSTA = ultimo dia del mes de aviso, DSDE = primer dia del mes anterior. En la consulta sin
+   * mora toma la de la deuda vigente (DA-37); si sigue nula propone DSDE. En amparo adicional no hay rango y la mora del aviso se conserva (D-04).
    * Origen: KEY-NEXT-ITEM (DVA.DRV_FCHA_AVISO)
    * @param P_ENTRADA entrada de la operacion
    * @param P_CTX     contexto de la operacion
@@ -357,6 +357,15 @@
     P_CTX.FCHA_HSTA_COBRO := LAST_DAY(V_AVISO);
     V_BASE := P_CTX.FCHA_HSTA_COBRO - 31;
     P_CTX.FCHA_DSDE_COBRO := V_BASE - TO_NUMBER(TO_CHAR(V_BASE, 'DD')) + 1;
+    IF P_CTX.FCHA_MRA IS NULL AND P_CTX.MODO IS NULL THEN
+      -- Consulta sin mora: como el bloque DVA de la forma, la mora es la de la deuda vigente mas reciente;
+      -- el inicio del cobro solo se propone si no hay deuda (DA-37, D-22).
+      SELECT MAX(DVA_FCHA_MRA)
+        INTO P_CTX.FCHA_MRA
+        FROM DDAS_VGNTES_ARRNDMNTOS
+       WHERE DVA_NMRO_SLCTUD = P_ENTRADA.P_NMRO_SLCTUD
+         AND DVA_ESTDO = C_ESTDO_DEUDA_VIGENTE;
+    END IF;
     IF P_CTX.FCHA_MRA IS NULL THEN
       P_CTX.FCHA_MRA := P_CTX.FCHA_DSDE_COBRO;
     END IF;

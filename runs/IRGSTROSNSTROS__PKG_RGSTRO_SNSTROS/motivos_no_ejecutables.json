@@ -7,7 +7,9 @@
     "sin_dato": "Sin dato en DEV",
     "aviso_solo_en_exito": "Solo se ve en un registro exitoso",
     "defecto": "Bloqueado por un defecto",
-    "inalcanzable": "Inalcanzable en el paquete"
+    "inalcanzable": "Inalcanzable en el paquete",
+    "pantalla": "Lógica de pantalla",
+    "integracion_externa": "Resuelto por otra rutina"
   },
   "casos": {
     "TC-RN-013-1": {
@@ -66,9 +68,9 @@
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
     "TC-RN-053-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
     "TC-RN-076-1": {
       "categoria": "sin_dato",
@@ -160,11 +162,6 @@
       "etiqueta": "Falta resultado esperado",
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
-    "TC-RN-117-B-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
     "TC-RN-119-1": {
       "categoria": "calculo",
       "etiqueta": "Falta resultado esperado",
@@ -191,9 +188,9 @@
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
     "TC-RN-127-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
     },
     "TC-RN-128-A-1": {
       "categoria": "calculo",
@@ -396,19 +393,19 @@
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
     "TC-RN-235-A-1": {
-      "categoria": "aviso_solo_en_exito",
-      "etiqueta": "Solo se ve en un registro exitoso",
-      "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma."
     },
     "TC-RN-235-B-1": {
-      "categoria": "aviso_solo_en_exito",
-      "etiqueta": "Solo se ve en un registro exitoso",
-      "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma."
     },
     "TC-RN-235-C-1": {
-      "categoria": "aviso_solo_en_exito",
-      "etiqueta": "Solo se ve en un registro exitoso",
-      "motivo": "El aviso se emite, pero el registro solo devuelve las advertencias cuando termina bien. Con la barrera ZZ el caso termina en rechazo y no se ve. Se comprueba en un éxito controlado o con la traza."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma."
     },
     "TC-RN-237-A-1": {
       "categoria": "falla_de_base",
@@ -455,15 +452,10 @@
       "etiqueta": "Sin dato en DEV",
       "motivo": "Ninguna póliza de DEV carece de forma de giro."
     },
-    "TC-RN-NEW-09-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
     "TC-RN-NEW-10-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Se arma con un SELECT a VLRES_SNSTROS (tools/armar_comportamiento_consulta.py), pero exige un concepto de recuperación guardado con constituido mayor que 0 y más de un periodo; en los avisos probados el constituido de recuperación es 0. Además depende de D-22."
     },
     "TC-RN-NEW-101-1": {
       "categoria": "falla_de_base",
@@ -476,14 +468,14 @@
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
     "TC-RN-NEW-11-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "integracion_externa",
+      "etiqueta": "Resuelto por otra rutina",
+      "motivo": "El valor asegurado del concepto lo devuelve F_VALORES_ASEGURADOS, la misma función que usa la forma."
     },
     "TC-RN-NEW-12-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "integracion_externa",
+      "etiqueta": "Resuelto por otra rutina",
+      "motivo": "El nombre del arrendatario lo devuelve PK_TERCEROS.F_NOMBRES por DB link; además es un dato personal y la prueba solo podría comprobar que no esté vacío."
     },
     "TC-RN-NEW-22-1": {
       "categoria": "sin_dato",
@@ -496,9 +488,9 @@
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
     "TC-RN-NEW-26-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
     "TC-RN-NEW-27-1": {
       "categoria": "calculo",
@@ -511,24 +503,24 @@
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
     "TC-RN-NEW-30-1": {
-      "categoria": "defecto",
-      "etiqueta": "Bloqueado por un defecto",
-      "motivo": "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
     },
     "TC-RN-NEW-31-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
     "TC-RN-NEW-32-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
     "TC-RN-NEW-38-1": {
-      "categoria": "defecto",
-      "etiqueta": "Bloqueado por un defecto",
-      "motivo": "Bloqueado por D-19: el cambio de fecha de mora falla con ORA-02292 (SNA_DVA_FK no diferible). Falta la decisión entre mover el aviso o rechazar el cambio."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
     },
     "TC-RN-NEW-45-1": {
       "categoria": "inalcanzable",
@@ -541,9 +533,9 @@
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
     "TC-RN-NEW-52-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "La API no recibe póliza, y la póliza, la clase y el ramo del aviso no se escriben en la modificación (en la forma son Update Allowed = No). No hay rechazo 1039 por póliza, ni en la forma ni en el paquete (DA-37, D-17; caso TC-HALLAZGO-D17)."
     },
     "TC-RN-NEW-55-1": {
       "categoria": "falla_de_base",
@@ -566,9 +558,9 @@
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
     "TC-RN-NEW-66-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
     "TC-RN-NEW-67-1": {
       "categoria": "calculo",
@@ -586,11 +578,6 @@
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
     "TC-RN-NEW-70-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
-    "TC-RN-NEW-71-1": {
       "categoria": "calculo",
       "etiqueta": "Falta resultado esperado",
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
@@ -616,24 +603,24 @@
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
     "TC-RN-NEW-76-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
     },
     "TC-RN-NEW-77-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
     },
     "TC-RN-NEW-78-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
     },
     "TC-RN-NEW-79-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
     },
     "TC-RN-NEW-80-1": {
       "categoria": "calculo",
@@ -666,14 +653,9 @@
       "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
     },
     "TC-RN-NEW-88-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
-    "TC-RN-NEW-89-1": {
-      "categoria": "defecto",
-      "etiqueta": "Bloqueado por un defecto",
-      "motivo": "La modificación de valores ya encuentra el concepto (DA-36), pero en el canon digitado sin periodos el cambio de liquidación rechaza con 1305 (D-21, pendiente de aprobación). Falta verificar los acumulados con un concepto que no se liquide."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
     "TC-RN-NEW-91-1": {
       "categoria": "falla_de_base",
@@ -881,9 +863,9 @@
       "motivo": "El adicional solo admite amparos 02 a 05 y los vigentes 04 y 05 existen."
     },
     "TC-RN-268-1": {
-      "categoria": "defecto",
-      "etiqueta": "Bloqueado por un defecto",
-      "motivo": "Candidato a defecto D-19: el aviso 5008 se emite, pero el UPDATE de la mora de la deuda falla con ORA-02292 (SNA_DVA_FK, hay avisos hijos) y el resultado es 9999. Falta confirmar con la restricción y la forma."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "El aviso 5008 acompaña un cambio de mora de un siniestro registrado, que desde DA-37 (D-19) rechaza con 1039 antes de emitirlo. En la forma ese UPDATE choca con SNA_DVA_FK, así que tampoco termina."
     },
     "TC-RN-NEW-03-1": {
       "categoria": "inalcanzable",
@@ -955,20 +937,10 @@
       "etiqueta": "Inalcanzable en el paquete",
       "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica)."
     },
-    "TC-RN-075-A-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
-    "TC-RN-075-B-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
     "TC-RN-075-C-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "El significado del estado del amparo se muestra en la pantalla, pero la salida de la consulta no trae el amparo del aviso."
     },
     "TC-RN-077-1": {
       "categoria": "sin_dato",
@@ -976,14 +948,14 @@
       "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
     },
     "TC-RN-082-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Se puede observar con una consulta de amparo adicional 04 o 05 (no debe cargar conceptos), pero exige una solicitud desocupada (RN-082); falta elegir el dato."
     },
     "TC-RN-110-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Se puede observar con una consulta de amparo adicional 04 o 05 (no debe cargar conceptos), pero exige una solicitud desocupada (RN-082); falta elegir el dato."
     },
     "TC-RN-122-1": {
       "categoria": "inalcanzable",
@@ -1011,9 +983,9 @@
       "motivo": "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados."
     },
     "TC-RN-NEW-62-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "pantalla",
+      "etiqueta": "Lógica de pantalla",
+      "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
     "TC-RN-NEW-64-1": {
       "categoria": "calculo",

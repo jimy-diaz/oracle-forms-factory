@@ -6,7 +6,7 @@
   "tipo": "camino_feliz",
   "esperado": 0,
   "constante": "C_OK",
-  "datos": "Solicitud 6341511: poliza colectiva 1836/00/12 de la sucursal 2501; riesgo vigente en RSGOS_VGNTES con asegurado 2.553.711 (amparo 01); titular con tipo NT; dos arrendatarios",
+  "datos": "Solicitud 6341511: poliza colectiva 1836/00/12 de la sucursal 2501; riesgo vigente en RSGOS_VGNTES con asegurado 2.553.711 (amparo 01); titular con tipo NT; dos arrendatarios. Desde el 2026-11-25 la solicitud tiene el siniestro 2026101484 (mora 2026-10-01) de otro usuario; sin mora la consulta lo muestra (DA-37, D-22), asi que el caso informa una mora nueva (HOY-10) para seguir probando la propuesta de un alta",
   "obtenido": 0,
   "regla_obtenida": null,
   "advertencias": [
@@ -53,8 +53,8 @@
    },
    {
     "campo": "FCHA_AVISO",
-    "esperado": "= 2026-12-11",
-    "obtenido": "2026-12-11",
+    "esperado": "= 2026-12-14",
+    "obtenido": "2026-12-14",
     "ok": true
    },
    {
@@ -90,7 +90,7 @@
    {
     "campo": "PERIODOS",
     "esperado": ">= 1",
-    "obtenido": "2",
+    "obtenido": "1",
     "ok": true
    },
    {
@@ -282,8 +282,8 @@
   "comprobaciones": [
    {
     "campo": "FCHA_MRA",
-    "esperado": "= 2026-05-25",
-    "obtenido": "2026-05-25",
+    "esperado": "= 2026-05-28",
+    "obtenido": "2026-05-28",
     "ok": true
    }
   ],
@@ -305,14 +305,14 @@
   "comprobaciones": [
    {
     "campo": "FCHA_MRA",
-    "esperado": "= 2026-12-06",
-    "obtenido": "2026-12-06",
+    "esperado": "= 2026-12-09",
+    "obtenido": "2026-12-09",
     "ok": true
    },
    {
     "campo": "FCHA_AVISO",
-    "esperado": "= 2026-12-01",
-    "obtenido": "2026-12-01",
+    "esperado": "= 2026-12-04",
+    "obtenido": "2026-12-04",
     "ok": true
    }
   ],
@@ -1724,19 +1724,20 @@
   "tipo": "comportamiento",
   "esperado": 0,
   "constante": "C_OK",
-  "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, mora de la deuda vigente más reciente (estado 01); no de la salida del paquete (barrido del 2026-12-10)",
+  "datos": "Solicitud 11242565 (sucursal 2501), siniestro 2026101509: el esperado sale de DDAS_VGNTES_ARRNDMNTOS (deuda vigente, estado 01, mora 2026-12-04), distinta del inicio del rango de cobro del mes, asi que prueba la regla y no una coincidencia (DA-37, D-22). Si se anula el siniestro 2026101509 la deuda pasa a 04 y hay que rehacer el caso",
   "obtenido": 0,
   "regla_obtenida": null,
   "advertencias": [
+   5001,
    5018
   ],
   "mensaje": "Consulta realizada",
-  "traza": "ARRENDATARIOS: V 2",
+  "traza": "ARRENDATARIOS: R 2",
   "comprobaciones": [
    {
     "campo": "FCHA_MRA",
-    "esperado": "= 2026-11-01",
-    "obtenido": "2026-11-01",
+    "esperado": "= 2026-12-04",
+    "obtenido": "2026-12-04",
     "ok": true
    }
   ],
@@ -1749,19 +1750,20 @@
   "tipo": "comportamiento",
   "esperado": 0,
   "constante": "C_OK",
-  "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, mora de la deuda vigente que se carga sin mora informada; no de la salida del paquete (barrido del 2026-12-10)",
+  "datos": "Solicitud 11242565 (sucursal 2501), siniestro 2026101509: el esperado sale de DDAS_VGNTES_ARRNDMNTOS (deuda vigente, estado 01, mora 2026-12-04), distinta del inicio del rango de cobro del mes, asi que prueba la regla y no una coincidencia (DA-37, D-22). Si se anula el siniestro 2026101509 la deuda pasa a 04 y hay que rehacer el caso",
   "obtenido": 0,
   "regla_obtenida": null,
   "advertencias": [
+   5001,
    5018
   ],
   "mensaje": "Consulta realizada",
-  "traza": "ARRENDATARIOS: V 2",
+  "traza": "ARRENDATARIOS: R 2",
   "comprobaciones": [
    {
     "campo": "FCHA_MRA",
-    "esperado": "= 2026-11-01",
-    "obtenido": "2026-11-01",
+    "esperado": "= 2026-12-04",
+    "obtenido": "2026-12-04",
     "ok": true
    }
   ],
@@ -1932,16 +1934,16 @@
   "regla": "RN-NEW-52",
   "operacion": "PRC_REGISTRAR_SINIESTRO",
   "tipo": "negativo",
-  "esperado": 1039,
-  "constante": "C_ERR_CAMPOS_NO_MODIFICABLES",
-  "datos": "Modificacion del siniestro 2026064734 (poliza 12606) de la solicitud 11822886, cuyo riesgo vigente esta en la poliza 12267. Deberia rechazar con 1039, pero PRC_CARGAR_AVISO_EXISTENTE (linea 899 del .pkb) asigna P_CTX.NMRO_PLZA := P_CTX.SNA_NMRO_PLZA y P_CTX.RAM_CDGO := P_ENTRADA.P_RAM_CDGO antes de que PRC_ORQ_VALIDAR_MODIFICACION compare ambos valores, asi que nunca difieren y el caso llega a la barrera ZZ (1022). Se deja en FALLA como evidencia (PROPUESTA_correcciones_pruebas_2026-12-11.md)",
+  "esperado": 1022,
+  "constante": "C_ERR_CONCEPTO_NO_EXISTE",
+  "datos": "Modificacion del siniestro 2026064734 (poliza 12606) de la solicitud 11822886, cuyo riesgo vigente esta en la poliza 12267. Por DA-37 la modificacion no rechaza por poliza (en la forma SNA_NMRO_PLZA es Update Allowed = No y el UPDATE del paquete no la incluye) y llega a la barrera ZZ (1022). Antes del DA-37 se esperaba 1039 y nunca ocurria",
   "obtenido": 1022,
   "regla_obtenida": "RN-121",
   "advertencias": [],
   "mensaje": "El Concepto No Existe",
   "traza": null,
   "comprobaciones": [],
-  "resultado": "FALLA"
+  "resultado": "OK"
  },
  {
   "caso": "TC-HALLAZGO-D18",
@@ -1988,6 +1990,153 @@
   "advertencias": [],
   "mensaje": "No puede ingresar la recuperacion en cero",
   "traza": "FCHA_INGRESO: 20180601",
+  "comprobaciones": [],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-075-A-1",
+  "regla": "RN-075-A",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "comportamiento",
+  "esperado": 0,
+  "constante": "C_OK",
+  "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, significado del estado del siniestro en CG_REF_CODES, dominio ESTADO_SINIESTRO; no de la salida del paquete (barrido del 2026-12-14) Desde DA-37 la consulta toma la mora de la deuda vigente (D-22 corregido).",
+  "obtenido": 0,
+  "regla_obtenida": null,
+  "advertencias": [
+   5018
+  ],
+  "mensaje": "Consulta realizada",
+  "traza": "ARRENDATARIOS: V 2",
+  "comprobaciones": [
+   {
+    "campo": "AVISOS(1).ESTDO_SNSTRO",
+    "esperado": "= 01",
+    "obtenido": "01",
+    "ok": true
+   },
+   {
+    "campo": "AVISOS(1).SIGNIFICADO_ESTDO_SNSTRO",
+    "esperado": "= Nuevo",
+    "obtenido": "Nuevo",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-075-B-1",
+  "regla": "RN-075-B",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "comportamiento",
+  "esperado": 0,
+  "constante": "C_OK",
+  "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, significado del estado de pago en CG_REF_CODES, dominio ESTADO_SINIESPAGO; no de la salida del paquete (barrido del 2026-12-14) Desde DA-37 la consulta toma la mora de la deuda vigente (D-22 corregido).",
+  "obtenido": 0,
+  "regla_obtenida": null,
+  "advertencias": [
+   5018
+  ],
+  "mensaje": "Consulta realizada",
+  "traza": "ARRENDATARIOS: V 2",
+  "comprobaciones": [
+   {
+    "campo": "AVISOS(1).ESTDO_PGO",
+    "esperado": "= 00",
+    "obtenido": "00",
+    "ok": true
+   },
+   {
+    "campo": "AVISOS(1).SIGNIFICADO_ESTDO_PGO",
+    "esperado": "= NUEVO",
+    "obtenido": "NUEVO",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-RN-NEW-09-1",
+  "regla": "RN-NEW-09",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "comportamiento",
+  "esperado": 0,
+  "constante": "C_OK",
+  "datos": "Solicitud 11907653 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, VLRES_SNSTROS del aviso guardado: el mensual avisado es VSN_VLOR_AVSDO / VSN_PRDOS (POST-QUERY de VSN en la forma); no de la salida del paquete (barrido del 2026-12-14) Desde DA-37 la consulta toma la mora de la deuda vigente (D-22 corregido).",
+  "obtenido": 0,
+  "regla_obtenida": null,
+  "advertencias": [
+   5018
+  ],
+  "mensaje": "Consulta realizada",
+  "traza": "ARRENDATARIOS: V 2",
+  "comprobaciones": [
+   {
+    "campo": "CONCEPTOS(1).CNCPTO_VLOR",
+    "esperado": "= 01",
+    "obtenido": "01",
+    "ok": true
+   },
+   {
+    "campo": "CONCEPTOS(1).PRDOS",
+    "esperado": "= 2",
+    "obtenido": "2",
+    "ok": true
+   },
+   {
+    "campo": "CONCEPTOS(1).VLOR_AVSDO_MENSUAL",
+    "esperado": "= 1714760",
+    "obtenido": "1714760",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-HALLAZGO-D22",
+  "regla": "RN-270",
+  "operacion": "PRC_CONSULTAR_SOLICITUD",
+  "tipo": "comportamiento",
+  "esperado": 0,
+  "constante": "C_OK",
+  "datos": "Solicitud 11242565 con el siniestro 2026101509 (alta con COMMIT del 2026-12-14, deuda vigente con mora 2026-12-04). El esperado sale de DDAS_VGNTES_ARRNDMNTOS (DVA_ESTDO 01) y AVSOS_SNSTROS. La consulta devuelve FCHA_MRA 2026-11-01 y 0 avisos porque PRC_CALCULAR_RANGO_COBRO fija la mora antes de PRC_CARGAR_DEUDA_CONSULTA. Antes del DA-37 quedaba en FALLA como evidencia (PROPUESTA_D22_consulta_siniestro_existente_2026-12-14.md). Si el siniestro 2026101509 se anula, la deuda queda en 04 y el caso deja de servir: hay que rehacerlo con otra solicitud",
+  "obtenido": 0,
+  "regla_obtenida": null,
+  "advertencias": [
+   5001,
+   5018
+  ],
+  "mensaje": "Consulta realizada",
+  "traza": "ARRENDATARIOS: R 2",
+  "comprobaciones": [
+   {
+    "campo": "FCHA_MRA",
+    "esperado": "= 2026-12-04",
+    "obtenido": "2026-12-04",
+    "ok": true
+   },
+   {
+    "campo": "AVISOS",
+    "esperado": "= 1",
+    "obtenido": "1",
+    "ok": true
+   }
+  ],
+  "resultado": "OK"
+ },
+ {
+  "caso": "TC-HALLAZGO-D19",
+  "regla": "RN-NEW-38",
+  "operacion": "PRC_REGISTRAR_SINIESTRO",
+  "tipo": "negativo",
+  "esperado": 1039,
+  "constante": "C_ERR_CAMPOS_NO_MODIFICABLES",
+  "datos": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25) con mora 2026-10-02. Antes del DA-37 terminaba en 9999 por ORA-02292 (SNA_DVA_FK); ahora rechaza con 1039 antes de cargar conceptos, asi que la barrera ZZ no llega a evaluarse",
+  "obtenido": 1039,
+  "regla_obtenida": "RN-NEW-38",
+  "advertencias": [],
+  "mensaje": "La fecha de mora de un siniestro registrado no se puede cambiar. Anule el siniestro y registrelo con la nueva fecha de mora",
+  "traza": null,
   "comprobaciones": [],
   "resultado": "OK"
  }

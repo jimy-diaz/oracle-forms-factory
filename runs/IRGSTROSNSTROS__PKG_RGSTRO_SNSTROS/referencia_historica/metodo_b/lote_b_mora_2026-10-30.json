@@ -1,0 +1,6 @@
+[
+ {"rama": "B3. Retirada, mora de 45 dias (2 periodos)", "solicitud": 10214591, "sucursal": 7610, "perfil": "retirada", "esperado": 0},
+ {"rama": "B4. Retirada, mora de 45 dias (2 periodos)", "solicitud": 11721199, "sucursal": 513, "perfil": "retirada", "esperado": 0},
+ {"rama": "B7. Vigente, mora de 45 dias (2 periodos); D-8 pendiente", "solicitud": 11622156, "sucursal": 6811, "perfil": "vigente", "esperado": null},
+ {"rama": "B8. Vigente reciente, mora anterior a la vigencia; D-8 pendiente", "solicitud": 12313540, "sucursal": 6612, "perfil": "vigente reciente", "esperado": null}
+]

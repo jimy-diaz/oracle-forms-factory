@@ -331,17 +331,16 @@
     END IF;
     -- Amparo cuyos conceptos se editan; sin amparo en la entrada, el basico (DA-36, D-20).
     P_CTX.AMS_CDGO_AMPRO := NVL(P_ENTRADA.P_CDGO_AMPRO, C_AMPARO_BASICO);
-    IF (P_CTX.NMRO_PLZA IS NOT NULL AND P_CTX.SNA_NMRO_PLZA IS NOT NULL
-        AND P_CTX.NMRO_PLZA <> P_CTX.SNA_NMRO_PLZA)
-       OR (P_CTX.RAM_CDGO IS NOT NULL AND P_CTX.SNA_RAM_CDGO IS NOT NULL
-           AND P_CTX.RAM_CDGO <> P_CTX.SNA_RAM_CDGO) THEN
-      PRC_SET_ERROR(C_ERR_CAMPOS_NO_MODIFICABLES,
-                    'La poliza y el ramo de un aviso registrado no se pueden modificar', NULL, P_RES);
-      RETURN;
-    END IF;
+    -- RN-NEW-52: la poliza, la clase y el ramo del aviso no se actualizan (en la forma son Update Allowed = No);
+    -- el UPDATE del aviso no los incluye, asi que no hay nada que rechazar (DA-37, D-17).
     P_CTX.GENERA := 'N';
     IF P_CTX.ANT_FCHA_MRA IS NOT NULL AND TRUNC(P_ENTRADA.P_FCHA_MRA) <> TRUNC(P_CTX.ANT_FCHA_MRA) THEN
-      P_CTX.CAMBIO_MORA := 'S';
+      -- RN-NEW-38: la mora de la deuda es la llave del aviso (SNA_DVA_FK, no diferible) y en la forma
+      -- SNA_FCHA_SNSTRO no es actualizable: un siniestro registrado no cambia de mora (DA-37, D-19).
+      PRC_SET_ERROR(C_ERR_CAMPOS_NO_MODIFICABLES,
+                    'La fecha de mora de un siniestro registrado no se puede cambiar. Anule el siniestro y registrelo con la nueva fecha de mora',
+                    'RN-NEW-38', P_RES);
+      RETURN;
     END IF;
     PRC_ORQ_VALIDAR_FECHAS_ALTA(P_ENTRADA, P_CTX, P_RES);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;

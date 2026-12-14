@@ -197,6 +197,17 @@ Orden que funcionó, sin llamar al agente y sin perder el paquete compilado:
 - **`aplicar_reemplazos.py --base`** recibe la ruta de la corrida (`runs/<corrida>`), no solo su nombre.
 - **En un diccionario literal de Python una clave repetida pisa a la anterior:** al actualizar motivos en `clasificar_no_ejecutables.py`, quita la entrada vieja.
 
+**Corrección con opciones abiertas (DA-37, 2026-12-14)**
+- Si la persona aprueba un defecto cuya propuesta trae dos opciones sin elegir, toma la que replica la forma y deja el motivo en la DA:
+  - D-17: en la forma la póliza es `Update Allowed = No` y no hay rechazo, así que se quitó la comparación muerta;
+  - D-19: `SNA_FCHA_SNSTRO` no es actualizable y `SNA_DVA_FK` no es diferible, así que se rechaza el cambio de mora.
+  Lee las propiedades del ítem en `xml/<FORMA>_fmb.xml` (`UpdateAllowed`) y la llave en `ALL_CONSTRAINTS`.
+- Un "cambio" que la forma hace antes de grabar por primera vez (`YA_GENERO`, recálculo en pantalla) no es una modificación en la API: es un alta con el valor final. Reclasifica esos casos como `pantalla`.
+- **`report.md` versionado es el del `verify` sin traza.** Después de compilar el `.pkb` con traza, deja en `report.md` el informe sin traza (guárdalo en el respaldo antes de instrumentar) y comprueba `tests/baseline.py check`. `verify.json` queda con el del `.pkb` compilado.
+- **`comprobar` siempre es una lista**, aunque tenga una sola comprobación. Si lo editas con PowerShell, `ConvertFrom-Json` muestra un elemento como objeto: escribe con Python.
+- **Una corrección de la consulta cambia lo que ven los casos de solicitudes con siniestros de otros usuarios.** Tras D-22, `TC-OP-PRC_CONSULTAR_SOLICITUD` mostraba el siniestro que otra persona registró después de armar el caso. Cambia el dato (mora nueva `HOY-10`), no el esperado.
+- **Mueve los casos que pasan por coincidencia** a un dato donde la regla se vea (RN-071 y RN-270 con una mora distinta del inicio del cobro).
+
 **Lecciones del paso 6 al 8**
 
 - **Una corrección destapa reglas que estaban tapadas.** Al corregir D-4 el alta llegó a RN-236 (dirección del inmueble) y el caso de hallazgo pasó de 1031 a 1033. Antes de recompilar, revisa qué casos del escenario dependían del defecto como barrera y qué códigos darán ahora.

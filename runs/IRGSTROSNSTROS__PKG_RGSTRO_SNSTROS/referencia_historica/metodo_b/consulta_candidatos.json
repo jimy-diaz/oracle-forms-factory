@@ -1,0 +1,1572 @@
+{
+ "fecha": "2026-12-14",
+ "filas": [
+  {
+   "familia": "retirada",
+   "solicitud": 11242565,
+   "sucursal": 2501,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2800000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_HSTA2": "2027-02-03"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11242565,
+   "sucursal": 2501,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2800000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11242565,
+   "sucursal": 2501,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2800000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10717527,
+   "sucursal": 513,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "7817454",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_HSTA2": "2027-02-03"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10717527,
+   "sucursal": 513,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "7817454",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10717527,
+   "sucursal": 513,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "7817454",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10214591,
+   "sucursal": 7610,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1368000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_HSTA2": "2027-02-03"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10214591,
+   "sucursal": 7610,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1368000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10214591,
+   "sucursal": 7610,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1368000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11721199,
+   "sucursal": 513,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1600000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_HSTA2": "2027-02-03"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11721199,
+   "sucursal": 513,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1600000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11721199,
+   "sucursal": 513,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1600000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11579916,
+   "sucursal": 7610,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1700000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_HSTA2": "2027-02-03"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11579916,
+   "sucursal": 7610,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1700000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11579916,
+   "sucursal": 7610,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1700000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 12033956,
+   "sucursal": 513,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2700000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_HSTA2": "2027-02-03"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 12033956,
+   "sucursal": 513,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2700000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 12033956,
+   "sucursal": 513,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2700000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11753305,
+   "sucursal": 513,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2100000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_HSTA2": "2027-02-03"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11753305,
+   "sucursal": 513,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2100000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 11753305,
+   "sucursal": 513,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2100000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10146321,
+   "sucursal": 513,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2200000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_HSTA2": "2027-02-03"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10146321,
+   "sucursal": 513,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2200000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "retirada",
+   "solicitud": 10146321,
+   "sucursal": 513,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5001,
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "RE01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2200000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "0",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11622156,
+   "sucursal": 6811,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "683150",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "683150",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "1",
+    "CONCEPTOS(2).VLOR_AVSDO": "95000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "95000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(2).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11622156,
+   "sucursal": 6811,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1366300",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1366300",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "190000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "190000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11622156,
+   "sucursal": 6811,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "2732600",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1366300",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "380000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "190000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 10939576,
+   "sucursal": 2501,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "920000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "920000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "1",
+    "CONCEPTOS(2).VLOR_AVSDO": "166875",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "166875",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(2).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 10939576,
+   "sucursal": 2501,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "1840000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1840000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "333750",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "333750",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 10939576,
+   "sucursal": 2501,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "3680000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1840000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "667500",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "333750",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 5866012,
+   "sucursal": 814,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "7803116",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "7803116",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "1",
+    "CONCEPTOS(2).VLOR_AVSDO": "170000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "170000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(2).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 5866012,
+   "sucursal": 814,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "15606232",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "15606232",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "340000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "340000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 5866012,
+   "sucursal": 814,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "31212464",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "15606232",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "680000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "340000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 7746665,
+   "sucursal": 2501,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "1940419",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1940419",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "1",
+    "CONCEPTOS(2).VLOR_AVSDO": "528000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "528000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(2).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 7746665,
+   "sucursal": 2501,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "3880838",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "3880838",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "1056000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "1056000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 7746665,
+   "sucursal": 2501,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "7761676",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "3880838",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "2112000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "1056000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11838721,
+   "sucursal": 814,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "2237000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "2237000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "1",
+    "CONCEPTOS(2).VLOR_AVSDO": "363000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "363000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(2).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11838721,
+   "sucursal": 814,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "4474000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "4474000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "726000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "726000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11838721,
+   "sucursal": 814,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "8948000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "4474000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "1452000",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "726000",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11117485,
+   "sucursal": 2501,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "1759600",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1759600",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "1",
+    "CONCEPTOS(2).VLOR_AVSDO": "329700",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "329700",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(2).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11117485,
+   "sucursal": 2501,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "3519200",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "3519200",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-29",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "659400",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "659400",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-29"
+   }
+  },
+  {
+   "familia": "vigente",
+   "solicitud": 11117485,
+   "sucursal": 2501,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "2",
+    "CONCEPTOS(1).VLOR_AVSDO": "7038400",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "3519200",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-12-04",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "2",
+    "CONCEPTOS(2).VLOR_AVSDO": "1318800",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "659400",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-10-05",
+    "CONCEPTOS(2).FCHA_HSTA1": "2026-12-04"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12491218,
+   "sucursal": 2501,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "2",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "1544081",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1544081",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03",
+    "CONCEPTOS(2).CNCPTO_VLOR": "02",
+    "CONCEPTOS(2).ORIGEN": "S",
+    "CONCEPTOS(2).PRDOS": "1",
+    "CONCEPTOS(2).VLOR_AVSDO": "205919",
+    "CONCEPTOS(2).VLOR_CNSTTDO": "205919",
+    "CONCEPTOS(2).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(2).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12491218,
+   "sucursal": 2501,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 1014,
+   "advertencias": [],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "CONCEPTOS": "0",
+    "REQUIERE_DIRECCION": "N"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12491218,
+   "sucursal": 2501,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 1014,
+   "advertencias": [],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "CONCEPTOS": "0",
+    "REQUIERE_DIRECCION": "N"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12313540,
+   "sucursal": 6612,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "700000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "700000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12313540,
+   "sucursal": 6612,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "1400000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "700000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-11-29"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12313540,
+   "sucursal": 6612,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "2800000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "700000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-09-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-10-04"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12312613,
+   "sucursal": 2501,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "1400000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1400000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12312613,
+   "sucursal": 2501,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "2",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "2800000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1400000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-10-30",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-11-29"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12312613,
+   "sucursal": 2501,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "4",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "5600000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1400000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-09-05",
+    "CONCEPTOS(1).FCHA_HSTA1": "2026-10-04"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12468971,
+   "sucursal": 513,
+   "mora": "1m",
+   "dias_mora": 10,
+   "codigo": 0,
+   "advertencias": [
+    5018
+   ],
+   "valores": {
+    "FCHA_MRA": "2026-12-04",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "PERIODOS": "1",
+    "CONCEPTOS": "1",
+    "REQUIERE_DIRECCION": "N",
+    "CONCEPTOS(1).CNCPTO_VLOR": "01",
+    "CONCEPTOS(1).ORIGEN": "S",
+    "CONCEPTOS(1).PRDOS": "1",
+    "CONCEPTOS(1).VLOR_AVSDO": "1850000",
+    "CONCEPTOS(1).VLOR_CNSTTDO": "1850000",
+    "CONCEPTOS(1).FCHA_DSDE1": "2026-12-04",
+    "CONCEPTOS(1).FCHA_HSTA1": "2027-01-03"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12468971,
+   "sucursal": 513,
+   "mora": "2m",
+   "dias_mora": 45,
+   "codigo": 1014,
+   "advertencias": [],
+   "valores": {
+    "FCHA_MRA": "2026-10-30",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "CONCEPTOS": "0",
+    "REQUIERE_DIRECCION": "N"
+   }
+  },
+  {
+   "familia": "vigente_reciente",
+   "solicitud": 12468971,
+   "sucursal": 513,
+   "mora": "3m",
+   "dias_mora": 100,
+   "codigo": 1014,
+   "advertencias": [],
+   "valores": {
+    "FCHA_MRA": "2026-09-05",
+    "FCHA_AVISO": "2026-12-14",
+    "FCHA_DSDE_COBRO": "2026-11-01",
+    "FCHA_HSTA_COBRO": "2026-12-31",
+    "CONCEPTOS": "0",
+    "REQUIERE_DIRECCION": "N"
+   }
+  }
+ ]
+}

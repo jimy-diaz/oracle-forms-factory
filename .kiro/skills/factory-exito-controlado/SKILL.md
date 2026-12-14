@@ -118,6 +118,17 @@ Una solicitud estudiada y nunca asegurada no tiene fecha de retiro. La forma (`B
 - **Salida de la terminal poco fiable:** con procesos que tardan, la salida puede llegar vacía o cortada. Usa `Start-Process -Wait -RedirectStandardOutput` o la opción `--salida` de las herramientas y lee el archivo.
 - **PowerShell:** un `foreach` sobre un arreglo de arreglos (`@(@(a,b),@(c,d))`) no ejecutó los comandos y no dio error; lanza cada comando por separado y comprueba que el archivo de salida exista.
 
+## Lote de COMMIT del 2026-12-14: evidencia para la guía QA
+
+1. **Limpia antes y verifica.** Las filas autónomas de ensayos viejos (secciones 12 y 13 del borrador, siniestro 2026101509) se borraron antes de las altas. Así el siniestro real que recibió ese número no heredó nada. Comprueba también, con Flashback (`AS OF TIMESTAMP`), que no desaparecieron filas ajenas: los COD_AUD que el borrador marca como ajenos pueden haberse ido antes por otra causa.
+2. **Confirma solo lo necesario.** Si las solicitudes también sirven para otra comparación (por ejemplo registrarlas con la forma, método B), confirma una por rama y deja las demás libres. Un alta con COMMIT hace que la forma rechace después esa solicitud con 1102.
+3. **Mora por alta en un solo lote:** `generar_postman_api.py --lote-commit-json` acepta `"parametros": {"p_fcha_mra": "AAAA-MM-DD"}` por alta, y reemplaza la mora común del lote. Comprueba en la colección que cada request lleva la suya.
+4. **Evidencia por regla, no por operación.** Un caso del catálogo se marca en `evidencias_exito.json` (`via: commit`) solo si lo escrito coincide con lo que dice la regla en el código de la forma, y con un valor que no sale del paquete. Ejemplo: RN-117-B y RN-NEW-71, con RE01 de 2 periodos, desfase 0 y avisado igual a 2 veces el canon del último recibo (`RSGOS_RCBOS_AVLOR`). Lee la rama de la forma (`.fmt`) antes de marcar: RN-117-B habla de un desfase del concepto '01' que no aplica porque el concepto ya es RE01.
+5. **Después:** `clasificar_no_ejecutables.py --run ...` y `generar_guia_qa.py` (interno y `--perfil compartible`). El resultado va en `RESULTADO_COMMIT_<fecha>.md` con las filas por tabla y lo que no se escribió.
+- **Anulación:** el ensayo (`ensayar_operacion_api.py --operacion PRC_ANULAR_SINIESTRO_API`) deja 1 fila autónoma en `CO532_AUD_INTEGR_SINIESTRO_SAI` por ensayo (el `ORA-04092` del trigger CO532) y ninguna en `CO532_AUD_DIST`. Llevan el número de un siniestro real, así que no se heredan; su limpieza es opcional (sección 14).
+- **No anules el siniestro que es evidencia de un hallazgo.** `TC-HALLAZGO-D22` usa el 2026101509 con su deuda vigente: si se anula, la deuda pasa a 04 y el caso ya no sirve.
+- **Los procesos que la terminal corta pueden seguir corriendo.** El 2026-12-14 un ensayo "cortado" terminó en segundo plano y otro lanzado después repitió el mismo siniestro. Antes de relanzar, revisa los archivos de salida y la bitácora.
+
 ## Al terminar, informa
 
 - Las solicitudes ensayadas con su resultado y la regla o el defecto, y los candidatos válidos.

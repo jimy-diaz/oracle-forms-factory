@@ -1,0 +1,1797 @@
+{
+ "cambios": {
+  "DDAS_VGNTES_ARRNDMNTOS": {
+   "columnas": [
+    "DVA_NMRO_SLCTUD",
+    "DVA_FCHA_MRA",
+    "DVA_DIAS_DSFSE",
+    "DVA_VLOR_DSFSE",
+    "DVA_FCHA_DSCPCION",
+    "DVA_RPRTDO_CBRNZA",
+    "DVA_USRIO",
+    "DVA_FCHA_MDFCCION",
+    "DVA_FCHA_ULTMO_PGO",
+    "DVA_ESTDO",
+    "DVA_FCHA_DVLCION",
+    "DVA_FCHA_CRTA1",
+    "DVA_FCHA_CRTA2"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "11242565",
+     "2026-12-04 00:00:00",
+     "0",
+     "0.0",
+     "",
+     "N",
+     "QA_EXITO_CTRL",
+     "2026-12-14 11:10:32",
+     "",
+     "01",
+     "",
+     "",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "AVSOS_SNSTROS": {
+   "columnas": [
+    "SNA_NMRO_ITEM",
+    "SNA_NMRO_SNSTRO",
+    "SNA_CAUSA_SNSTRO",
+    "SNA_NMRO_PLZA",
+    "SNA_CLSE_PLZA",
+    "SNA_RAM_CDGO",
+    "SNA_FCHA_AVSO",
+    "SNA_FCHA_SNSTRO",
+    "SNA_VLOR_AVSDO",
+    "SNA_VLOR_CNSTTDO",
+    "SNA_VLOR_PGDO",
+    "SNA_ESTDO_SNSTRO",
+    "SNA_ESTDO_PGO",
+    "SNA_VLOR_GSTOS",
+    "SNA_FCHA_ESTDO",
+    "SNA_VLOR_SLVMNTO_RCBRO",
+    "SNA_NMRO_CRTFCDO",
+    "SNA_USRIO",
+    "SNA_FCHA_MDFCCION",
+    "SNA_FCHA_ULTMO_PGO",
+    "SNA_DSCRPCION_ESTDO",
+    "SNA_TPO_CBRNZA",
+    "SNA_TPOID_CBRDOR",
+    "SNA_NMROID_CBRDOR",
+    "CLASIFICACION_CASO",
+    "FECHA_CLASIFICACION",
+    "SNA_SNSTRO_SIMON",
+    "SNA_ESTDO_ANTRIOR",
+    "SNA_NMRO_EXPDNTE",
+    "SNA_MCA_ESTDO",
+    "SNA_POLIZA_SIMON",
+    "SNA_MARCA_POLIZA",
+    "SNA_MARCA_OPERA_SNSTRO",
+    "SNA_RPRTADO_CNTRLES_RSGOS"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "11242565",
+     "2026101509",
+     "01",
+     "1846",
+     "00",
+     "12",
+     "2026-12-14 00:00:00",
+     "2026-12-04 00:00:00",
+     "2800000.0",
+     "0.0",
+     "0.0",
+     "01",
+     "00",
+     "0.0",
+     "2026-12-14 00:00:00",
+     "0.0",
+     "2237085",
+     "ADMSISA",
+     "2026-12-14 11:13:13",
+     "",
+     "",
+     "C",
+     "***",
+     "***",
+     "1",
+     "2026-12-14 11:10:32",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "N",
+     "N"
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "AMPROS_SNSTROS": {
+   "columnas": [
+    "AMS_NMRO_SNSTRO",
+    "AMS_CDGO_AMPRO",
+    "AMS_RAM_CDGO",
+    "AMS_NMRO_ITEM",
+    "AMS_FCHA_MRA",
+    "AMS_NMRO_CRTFCDO",
+    "AMS_CDGO_CAUSA",
+    "AMS_VLOR_AVSDO",
+    "AMS_VLOR_CNSTTDO",
+    "AMS_VLOR_PGDO",
+    "AMS_ESTDO",
+    "AMS_USRIO",
+    "AMS_FCHA_MDFCCION"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "2026101509",
+     "01",
+     "12",
+     "11242565",
+     "2026-12-04 00:00:00",
+     "2237085",
+     "01",
+     "2800000.0",
+     "0.0",
+     "0.0",
+     "02",
+     "QA_EXITO_CTRL",
+     "2026-12-14 11:10:32"
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "VLRES_SNSTROS": {
+   "columnas": [
+    "VSN_CNCPTO_VLOR",
+    "VSN_NMRO_SNSTRO",
+    "VSN_CDGO_AMPRO",
+    "VSN_RAM_CDGO",
+    "VSN_LQDCION",
+    "VSN_VLOR_AVSDO",
+    "VSN_VLOR_CNSTTDO",
+    "VSN_FCHA_RPRTE",
+    "VSN_ESTDO",
+    "VSN_USRIO",
+    "VSN_FCHA_MDFCCION",
+    "VSN_PRDOS",
+    "VSN_FCHA_DSDE",
+    "VSN_FCHA_HSTA"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "RE01",
+     "2026101509",
+     "01",
+     "12",
+     "02",
+     "2800000.0",
+     "0.0",
+     "2026-12-14 00:00:00",
+     "02",
+     "QA_EXITO_CTRL",
+     "2026-12-14 11:10:32",
+     "2",
+     "",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "AMNTOS_SNSTROS": {
+   "columnas": [
+    "AMN_NMRO_SNSTRO",
+    "AMN_RAM_CDGO",
+    "AMN_CDGO_AMPRO",
+    "AMN_FCHA_AMNTO",
+    "AMN_CNCPTO",
+    "AMN_VLOR",
+    "AMN_VLOR_FRA",
+    "AMN_SLCTUD",
+    "AMN_FCHA_MRA",
+    "AMN_USRIO",
+    "AMN_FCHA_ACTLZCION",
+    "AMN_OBSRVCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "VLRES_DDAS": {
+   "columnas": [
+    "VLD_NMRO_SLCTUD",
+    "VLD_FCHA_MRA",
+    "VLD_RAM_CDGO",
+    "VLD_CNCPTO_VLOR",
+    "VLD_NMRO_SNSTRO",
+    "VLD_CDGO_AMPRO",
+    "VLD_VLOR_PGDO_CIA",
+    "VLD_VLOR_CNSTTDO",
+    "VLD_VLOR_PGDO_AFNZDO",
+    "VLD_USRIO",
+    "VLD_FCHA_MDFCCION",
+    "VLD_ORGEN",
+    "VLD_NMRO_PGOS"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "11242565",
+     "2026-12-04 00:00:00",
+     "12",
+     "RE01",
+     "2026101509",
+     "01",
+     "0.0",
+     "2800000.0",
+     "0.0",
+     "QA_EXITO_CTRL",
+     "2026-12-14 11:10:33",
+     "G",
+     "1"
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "DDAS_ARRNDTRIOS": {
+   "columnas": [
+    "DAR_NMRO_SLCTUD",
+    "DAR_FCHA_MRA",
+    "DAR_TPO_ARRNDTRIO",
+    "DAR_TPO_IDNTFCCION",
+    "DAR_NMRO_IDNTFCCION",
+    "DAR_NMRO_PLZA",
+    "DAR_CLSE_PLZA",
+    "DAR_RAM_CDGO"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "11242565",
+     "2026-12-04 00:00:00",
+     "C",
+     "***",
+     "***",
+     "1846",
+     "00",
+     "12"
+    ],
+    [
+     "11242565",
+     "2026-12-04 00:00:00",
+     "I",
+     "***",
+     "***",
+     "1846",
+     "00",
+     "12"
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 2
+  },
+  "DIRECCIONES": {
+   "columnas": [
+    "DI_SOLICITUD",
+    "DI_TPO_DRCCION",
+    "DI_DIRECCION",
+    "DI_DIVPOL_CODIGO",
+    "DI_USRIO",
+    "DI_FCHA_MDFCCION",
+    "DI_TLFNO",
+    "DI_EXTNSION",
+    "DI_ESTRTO",
+    "DI_AREA"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 2,
+   "despues": 2
+  },
+  "SLCTDES_ENVIAR_AREAS": {
+   "columnas": [
+    "SEA_CDGO_AREA",
+    "SEA_CIA_CDGO",
+    "SEA_NMRO_SLCTUD",
+    "SEA_USRIO_PIDE",
+    "SEA_USRIO",
+    "SEA_FCHA_ACTLZCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "SNSTROS_NUEVOS": {
+   "columnas": [
+    "SNV_FCHA_PGO",
+    "SNA_NMRO_PLZA",
+    "SNV_NMRO_ITEM",
+    "SNV_FCHA_MRA",
+    "SNV_NMRO_SNSTRO",
+    "SNV_RAM_CDGO",
+    "SNV_CDGO_AMPRO",
+    "SNV_TIPO_SNSTRO",
+    "SNV_USRIO_CREACION",
+    "SNV_FCHA_CREACION"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "2026-12-22 00:00:00",
+     "1846",
+     "11242565",
+     "2026-12-04 00:00:00",
+     "2026101509",
+     "12",
+     "01",
+     "R",
+     "QA_EXITO_CTRL",
+     "2026-12-14 11:10:32"
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "LQDCNES": {
+   "columnas": [
+    "LQD_NMRO_SLCTUD",
+    "LQD_TPO_LQDCION",
+    "LQD_PRDO",
+    "LQD_FCHA_PGO",
+    "LQD_USER",
+    "LQD_FCHA_MDFCCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "LQDCNES_DTLLE": {
+   "columnas": [
+    "LQT_NMRO_SLCTUD",
+    "LQT_TPO_LQDCION",
+    "LQT_PRDO",
+    "LQT_SERIE",
+    "LQT_FCHA_DSDE",
+    "LQT_FCHA_HSTA",
+    "LQT_NMRO_DIAS",
+    "LQT_ESTDO_LQDCION",
+    "LQT_USER",
+    "LQT_FCHA_MDFCCION",
+    "LQT_FCHA_MRA",
+    "LQT_NMRO_SNSTRO",
+    "LQT_RAM_CDGO"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "VLRES_LQDCION": {
+   "columnas": [
+    "VLQ_NMRO_SLCTUD",
+    "VLQ_TPO_LQDCION",
+    "VLQ_PRDO",
+    "VLQ_SERIE",
+    "VLQ_RAM_CDGO",
+    "VLQ_CDGO_AMPRO",
+    "VLQ_CNCPTO_VLOR",
+    "VLQ_USER",
+    "VLQ_VLOR",
+    "VLQ_VLOR_ORGNAL",
+    "VLQ_FCHA_MDFCCION",
+    "VLQ_ORGEN",
+    "VLQ_DSCRPCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "MVNTOS_RSRVA": {
+   "columnas": [
+    "MRE_CDGO_RSRVA",
+    "MRE_NMRO_SNSTRO",
+    "MRE_NMRO_ITEM",
+    "MRE_RAM_CDGO",
+    "MRE_NMRO_PLZA",
+    "MRE_FCHA_MRA",
+    "MRE_MSES_RSRVA",
+    "MRE_VLOR_CNON",
+    "MRE_VLOR_ADMON",
+    "MRE_VLOR_RSRVA",
+    "MRE_SBRPSO_RSRVA",
+    "MRE_VLOR_LBRDO",
+    "MRE_ESTDO_SNSTRO",
+    "MRE_ESTDO_RSRVA",
+    "MRE_OBSRVCNES",
+    "MRE_USRIO_CREA",
+    "MRE_FCHA_CREA",
+    "MRE_USRIO_MDFCCION",
+    "MRE_FCHA_MDFCCION",
+    "MRE_MSES_LBRDOS"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "DTLLE_MVNTOS_RSRVA": {
+   "columnas": [
+    "DMR_COD_DLLERES",
+    "DMR_COD_RSRVA",
+    "DMR_FECHA_CIERRE",
+    "DMR_VAL_CONT_RSRVA",
+    "DMR_VAL_CONT_LBRCION",
+    "DMR_USU_CREA",
+    "DMR_FEC_CREA",
+    "DMR_USU_MOD",
+    "DMR_FEC_MOD",
+    "DMR_VAL_CONT_PAGO",
+    "DMR_TPO_OPER"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "INTRFAZ_CNTBLE": {
+   "columnas": [
+    "INC_CMPNIA",
+    "INC_AGNCIA",
+    "INC_ASNTO",
+    "INC_FCHA_CNTBLE",
+    "INC_CNTA_CNTBLE",
+    "INC_DCMNTO",
+    "INC_RMO",
+    "INC_BNFCRIO",
+    "INC_CMPRBNTE",
+    "INC_CNSCTVO",
+    "INC_INFLCION",
+    "INC_BNCOS",
+    "INC_AGRPCION",
+    "INC_DBTO",
+    "INC_CRDTO",
+    "INC_ORGEN",
+    "INC_NIT_BNFCRIO",
+    "INC_ACTVDAD_BNFCRIO",
+    "INC_PRDCTOR",
+    "INC_FCHA_MVMNTO",
+    "INC_FCHA_MDFCCION",
+    "INC_NMRO_CPON",
+    "INC_TPO_BNFCRIO"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "NMRCION_SNSTROS": {
+   "columnas": [
+    "NMS_ULTMO_SNSTRO_ASGNDO",
+    "NMS_RAM_CDGO",
+    "NMS_USRIO",
+    "NMS_FCHA_MDFCCION"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "2026101511",
+     "12",
+     "52969591",
+     "2026-10-07 12:15:25"
+    ]
+   ],
+   "borradas_o_previas": [
+    [
+     "2026101508",
+     "12",
+     "52969591",
+     "2026-10-07 12:15:25"
+    ]
+   ],
+   "antes": 1,
+   "despues": 1
+  },
+  "LMTES_IND_RSGOS": {
+   "columnas": [
+    "LIR_NMRO_ITEM",
+    "LIR_FCHA_MRA",
+    "LIR_NMRO_PLZA",
+    "LIR_CLSE_PLZA",
+    "LIR_RAM_CDGO",
+    "LIR_LMTE_INDMNZCION",
+    "LIR_USRIO",
+    "LIR_FCHA_MDFCCION",
+    "LIR_FCHA_RTRO",
+    "LIR_FCHA_INGRSO",
+    "LIR_FCHA_AMNTO",
+    "LIR_CNTDAD_PGOS",
+    "LIR_ULTMA_FCHA_HSTA",
+    "LIR_OBSRVCNES",
+    "LIR_CNTDAD_AUMNTO"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "ESTDOS_SNSTROS": {
+   "columnas": [
+    "ESN_SCNCIA",
+    "ESN_NMRO_SLCTUD",
+    "ESN_FCHA_SNSTRO",
+    "ESN_ESTDO_SNSTRO",
+    "ESN_ESTDO_PGO",
+    "ESN_USRIO",
+    "ESN_FCHA_MDFCCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "ESTDOS_DDAS_VGNTES": {
+   "columnas": [
+    "EDV_SCNCIA",
+    "EDV_NMRO_SLCTUD",
+    "EDV_FCHA_MRA",
+    "EDV_ESTDO",
+    "EDV_USRIO",
+    "EDV_FCHA_MDFCCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "HSTRCO_VLRES_SNSTROS": {
+   "columnas": [
+    "HVS_CNCPTO_VLOR",
+    "HVS_NMRO_SNSTRO",
+    "HVS_CDGO_AMPRO",
+    "HVS_RAM_CDGO",
+    "HVS_LQDCION",
+    "HVS_VLOR_AVSDO",
+    "HVS_VLOR_CNSTTDO",
+    "HVS_FCHA_RPRTE",
+    "HVS_ESTDO",
+    "HVS_USRIO",
+    "HVS_FCHA_MDFCCION",
+    "HVS_PRDOS",
+    "HVS_USRIO_HSTRCO",
+    "HVS_FCHA_HSTRCO",
+    "HVS_OPRCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "DDAS_PLZAS": {
+   "columnas": [
+    "DDP_NMRO_PLZA",
+    "DDP_CLSE_PLZA",
+    "DDP_RAM_CDGO",
+    "DDP_SERIE",
+    "DDP_NMRO_SLCTUD",
+    "DDP_FCHA_MRA",
+    "DDP_FCHA_DSDE",
+    "DDP_FCHA_HSTA",
+    "DDP_CNCPTO",
+    "DDP_VLOR_DDA",
+    "DDP_VLOR_PGDO",
+    "DDP_ORGEN",
+    "DDP_USRIO",
+    "DDP_FCHA_MDFCCION",
+    "DDP_PGDO",
+    "DDP_CAUSAL",
+    "DDP_DSCRPCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "MIG_AVSOS_SNSTROS": {
+   "columnas": [
+    "SECUENCIA",
+    "SNA_NMRO_SNSTRO",
+    "SNA_RAM_CDGO",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "445583081",
+     "2026101509",
+     "12",
+     "",
+     "2026-12-14 11:10:32",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "MIG_AMPROS_SNSTROS": {
+   "columnas": [
+    "SECUENCIA",
+    "AMS_NMRO_SNSTRO",
+    "AMS_CDGO_AMPRO",
+    "AMS_RAM_CDGO",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "445583082",
+     "2026101509",
+     "01",
+     "12",
+     "",
+     "2026-12-14 11:10:32",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "MIG_VLRES_SNSTROS": {
+   "columnas": [
+    "SECUENCIA",
+    "VSN_CNCPTO_VLOR",
+    "VSN_NMRO_SNSTRO",
+    "VSN_CDGO_AMPRO",
+    "VSN_RAM_CDGO",
+    "VSN_LQDCION",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "445583083",
+     "RE01",
+     "2026101509",
+     "01",
+     "12",
+     "02",
+     "",
+     "2026-12-14 11:10:32",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "MIG_VLRES_DDAS": {
+   "columnas": [
+    "SECUENCIA",
+    "VLD_NMRO_SLCTUD",
+    "VLD_RAM_CDGO",
+    "VLD_CNCPTO_VLOR",
+    "VLD_NMRO_SNSTRO",
+    "VLD_CDGO_AMPRO",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "445583085",
+     "11242565",
+     "12",
+     "RE01",
+     "2026101509",
+     "01",
+     "",
+     "2026-12-14 11:10:33",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "MIG_DDAS_ARRNDTRIOS": {
+   "columnas": [
+    "SECUENCIA",
+    "DAR_NMRO_SLCTUD",
+    "DAR_FCHA_MRA",
+    "DAR_TPO_ARRNDTRIO",
+    "DAR_TPO_IDNTFCCION",
+    "DAR_NMRO_IDNTFCCION",
+    "TPO_OPRCION",
+    "FCHA_OPRCION",
+    "PROCESADO",
+    "FCHA_PROCESO"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "MIG_LQDCNES": {
+   "columnas": [
+    "SECUENCIA",
+    "LQD_NMRO_SLCTUD",
+    "LQD_TPO_LQDCION",
+    "LQD_PRDO",
+    "LQD_NMRO_SNSTRO",
+    "LQD_RAM_CDGO",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "MIG_LQDCNES_DTLLE": {
+   "columnas": [
+    "SECUENCIA",
+    "LQT_NMRO_SLCTUD",
+    "LQT_TPO_LQDCION",
+    "LQT_PRDO",
+    "LQT_SERIE",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "MIG_VLRES_LQDCION": {
+   "columnas": [
+    "SECUENCIA",
+    "VLQ_NMRO_SLCTUD",
+    "VLQ_TPO_LQDCION",
+    "VLQ_PRDO",
+    "VLQ_SERIE",
+    "VLQ_RAM_CDGO",
+    "VLQ_CDGO_AMPRO",
+    "VLQ_CNCPTO_VLOR",
+    "COD_RIGHTNOW",
+    "FCREA",
+    "FMOD"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "AMNTOS_SNSTROS_BK": {
+   "columnas": [
+    "AMN_RAM_CDGO",
+    "AMN_CDGO_AMPRO",
+    "AMN_FCHA_AMNTO",
+    "AMN_CNCPTO",
+    "AMN_VLOR",
+    "AMN_VLOR_FRA",
+    "AMN_SLCTUD",
+    "AMN_FCHA_MRA",
+    "AMN_USRIO",
+    "AMN_FCHA_ACTLZCION",
+    "OPERACION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "LQDCNES_BK": {
+   "columnas": [
+    "LQD_SECUENCIA",
+    "LQD_NMRO_SLCTUD",
+    "LQD_TPO_LQDCION",
+    "LQD_PRDO",
+    "LQD_FCHA_PGO",
+    "LQD_USER",
+    "LQD_FCHA_MDFCCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "LQDCNES_DTLLE_BK": {
+   "columnas": [
+    "LQT_SECUENCIA",
+    "LQT_NMRO_SLCTUD",
+    "LQT_TPO_LQDCION",
+    "LQT_PRDO",
+    "LQT_SERIE",
+    "LQT_FCHA_DSDE",
+    "LQT_FCHA_HSTA",
+    "LQT_NMRO_DIAS",
+    "LQT_ESTDO_LQDCION",
+    "LQT_USER",
+    "LQT_FCHA_MDFCCION",
+    "LQT_FCHA_MRA",
+    "LQT_NMRO_SNSTRO",
+    "LQT_RAM_CDGO"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "LQDCNES_DTLLE_IMG": {
+   "columnas": [
+    "LQT_NMRO_SLCTUD",
+    "LQT_TPO_LQDCION",
+    "LQT_PRDO",
+    "LQT_SERIE",
+    "LQT_FCHA_DSDE",
+    "LQT_FCHA_HSTA",
+    "LQT_NMRO_DIAS",
+    "LQT_ESTDO_LQDCION",
+    "LQT_USER",
+    "LQT_FCHA_MDFCCION",
+    "LQT_FCHA_MRA",
+    "LQT_NMRO_SNSTRO",
+    "LQT_RAM_CDGO",
+    "LQT_USER_ACTLZCION",
+    "LQT_FCHA_ACTLZCION",
+    "LQT_OPRCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "VLRES_DDAS_IMG": {
+   "columnas": [
+    "VLD_NMRO_SLCTUD",
+    "VLD_FCHA_MRA",
+    "VLD_RAM_CDGO",
+    "VLD_CNCPTO_VLOR",
+    "VLD_NMRO_SNSTRO",
+    "VLD_CDGO_AMPRO",
+    "VLD_VLOR_PGDO_CIA",
+    "VLD_VLOR_CNSTTDO",
+    "VLD_VLOR_PGDO_AFNZDO",
+    "VLD_USRIO",
+    "VLD_FCHA_MDFCCION",
+    "VLD_ORGEN",
+    "VLD_NMRO_PGOS",
+    "VLD_USRIO_BOR",
+    "VLD_FCHA_BORRADO",
+    "VLD_OPRCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "VLRES_LQDCION_BK": {
+   "columnas": [
+    "VLQ_SECUENCIA",
+    "VLQ_NMRO_SLCTUD",
+    "VLQ_TPO_LQDCION",
+    "VLQ_PRDO",
+    "VLQ_SERIE",
+    "VLQ_RAM_CDGO",
+    "VLQ_CDGO_AMPRO",
+    "VLQ_CNCPTO_VLOR",
+    "VLQ_USER",
+    "VLQ_VLOR",
+    "VLQ_VLOR_ORGNAL",
+    "VLQ_FCHA_MDFCCION",
+    "VLQ_ORGEN",
+    "VLQ_DSCRPCION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "VLRES_LQDCION_IMG": {
+   "columnas": [
+    "VLQ_NMRO_SLCTUD",
+    "VLQ_TPO_LQDCION",
+    "VLQ_PRDO",
+    "VLQ_SERIE",
+    "VLQ_RAM_CDGO",
+    "VLQ_CDGO_AMPRO",
+    "VLQ_CNCPTO_VLOR",
+    "VLQ_USER",
+    "VLQ_VLOR",
+    "VLQ_VLOR_ORGNAL",
+    "VLQ_FCHA_MDFCCION",
+    "VLQ_ORGEN",
+    "VLQ_DSCRPCION",
+    "USUARIO",
+    "FECHA_BORRADO",
+    "OPERACION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "DIRECCIONES_HIS": {
+   "columnas": [
+    "HDI_SECUENCIA",
+    "HDI_SOLICITUD",
+    "HDI_TPO_DRCCION",
+    "HDI_DIRECCION",
+    "HDI_DIVPOL_CODIGO",
+    "HDI_USRIO",
+    "HDI_FCHA_MDFCCION",
+    "HDI_TLFNO",
+    "HDI_EXTNSION",
+    "HDI_ESTRTO",
+    "HDI_AREA",
+    "HDI_USRIO_HSTRCO",
+    "HDI_FCHA_HSTRCO",
+    "HDI_OPERACION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 2,
+   "despues": 2
+  },
+  "INCONSISTENCIAS_DEUDAS": {
+   "columnas": [
+    "SECUENCIA",
+    "SOLICITUD",
+    "FECHA_MORA",
+    "OBSERVACIONES",
+    "USUARIO",
+    "FECHA_CREACION"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "SSPNSNES_SNSTROS": {
+   "columnas": [
+    "SSN_NMRO_SNSTRO",
+    "SSN_RAM_CDGO",
+    "SSN_CDGO_AMPRO",
+    "SSN_CDGO_SSPNSION",
+    "SSN_FCHA_SSPNSION",
+    "SSN_TXTO",
+    "SSN_USRIO",
+    "SSN_FCHA_ACTLZCION",
+    "SSN_FCHA_LVNTE_SSPNSION",
+    "SSN_CDGO_MDLO"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "CO532_AUD_DIST": {
+   "columnas": [
+    "HIST_DISTR_COD_HIS_DIS",
+    "SINIESTRO_COD_SIN",
+    "COD_AUD",
+    "PASO",
+    "FECHA",
+    "FUNCION",
+    "OBSERVACION"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "-1",
+     "2026101511",
+     "223539607.0",
+     "99",
+     "2026-12-14 11:11:24",
+     "DATOS ALISTAMIENTO",
+     "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539608.0",
+     "1",
+     "2026-12-14 11:13:10",
+     "Inicio",
+     "Inserta historico de distribucion23637824"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539609.0",
+     "2",
+     "2026-12-14 11:13:10",
+     "Principal",
+     "Valida el principal con numero de solicitud 10214591"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539610.0",
+     "3",
+     "2026-12-14 11:13:10",
+     "Datos Siniestro",
+     "Consulta datos del siniestro -2026101510"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539611.0",
+     "3",
+     "2026-12-14 11:13:10",
+     "Datos Siniestro",
+     "SE ASIGNA COMO PRINCIPAL"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539612.0",
+     "4",
+     "2026-12-14 11:13:10",
+     "Identifica Regla a Usar",
+     "Valida dato x dato siniestro contra variables de reglas, siniestro -2026101510"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539613.0",
+     "3",
+     "2026-12-14 11:13:10",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -10"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539614.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "No Aplica Regla",
+     "No Aplica regla x tipo poliza - 10"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539615.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -32"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539616.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "No Aplica Regla",
+     "No Aplica regla x sucursal - 32"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539617.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -30"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539618.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "No Aplica Regla",
+     "No Aplica regla x sucursal - 30"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539619.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -23"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539620.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "No Aplica Regla",
+     "No Aplica regla x sucursal - 23"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539621.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -27"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539622.0",
+     "3",
+     "2026-12-14 11:13:11",
+     "Encuentra Regla",
+     "se usa regla distribucion numero: 27"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539623.0",
+     "5",
+     "2026-12-14 11:13:11",
+     "Valida Gestores",
+     "Inserta variables de recla de distribucion"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539624.0",
+     "5",
+     "2026-12-14 11:13:11",
+     "Valida Gestores",
+     "Valida si existen gestores para asignar de acuerdo a la regla distribucion"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539625.0",
+     "6",
+     "2026-12-14 11:13:11",
+     "Valida exclusiones",
+     "Valida las exclusiones definidas en la regla distribucion -27"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539626.0",
+     "5",
+     "2026-12-14 11:13:11",
+     "Exclusiones",
+     "NO PRESENTA EXCLUSIONES"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539627.0",
+     "6",
+     "2026-12-14 11:13:11",
+     "Asignacion",
+     "Inicia la asignacion"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539628.0",
+     "7",
+     "2026-12-14 11:13:11",
+     "Asignacion 2",
+     "Inicia asignacion del siniestro sin agrupacion"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539629.0",
+     "7",
+     "2026-12-14 11:13:11",
+     "Asignacion 2",
+     "Asignacion por sucursal o sin agrupamiento"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539630.0",
+     "7",
+     "2026-12-14 11:13:11",
+     "Asignacion 2",
+     "Asigna siniestro a gestor -25184"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539631.0",
+     "7",
+     "2026-12-14 11:13:12",
+     "Actualiza siniestro",
+     "actualiza fecha de proceso y regla distribucion -2026101510"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539632.0",
+     "9",
+     "2026-12-14 11:13:12",
+     "Inserta detalle historico",
+     "Inserta detalle historico del siniestro"
+    ],
+    [
+     "23637824",
+     "2026101510",
+     "223539633.0",
+     "10",
+     "2026-12-14 11:13:13",
+     "EXITOSO",
+     "FIN DE ASIGNACION"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539634.0",
+     "1",
+     "2026-12-14 11:13:13",
+     "Inicio",
+     "Inserta historico de distribucion23637825"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539635.0",
+     "2",
+     "2026-12-14 11:13:13",
+     "Principal",
+     "Valida el principal con numero de solicitud 11242565"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539636.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Datos Siniestro",
+     "Consulta datos del siniestro -2026101509"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539637.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Datos Siniestro",
+     "SE ASIGNA COMO PRINCIPAL"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539638.0",
+     "4",
+     "2026-12-14 11:13:13",
+     "Identifica Regla a Usar",
+     "Valida dato x dato siniestro contra variables de reglas, siniestro -2026101509"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539639.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -10"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539640.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "No Aplica Regla",
+     "No Aplica regla x tipo poliza - 10"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539641.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -32"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539642.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "No Aplica Regla",
+     "No Aplica regla x sucursal - 32"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539643.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -30"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539644.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Encuentra Regla",
+     "se usa regla distribucion numero: 30"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539645.0",
+     "5",
+     "2026-12-14 11:13:13",
+     "Valida Gestores",
+     "Inserta variables de recla de distribucion"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539646.0",
+     "5",
+     "2026-12-14 11:13:13",
+     "Valida Gestores",
+     "Valida si existen gestores para asignar de acuerdo a la regla distribucion"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539647.0",
+     "6",
+     "2026-12-14 11:13:13",
+     "Valida exclusiones",
+     "Valida las exclusiones definidas en la regla distribucion -30"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539648.0",
+     "5",
+     "2026-12-14 11:13:13",
+     "Exclusiones",
+     "NO PRESENTA EXCLUSIONES"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539649.0",
+     "6",
+     "2026-12-14 11:13:13",
+     "Asignacion",
+     "Inicia la asignacion"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539650.0",
+     "7",
+     "2026-12-14 11:13:13",
+     "Asignacion 2",
+     "Inicia asignacion del siniestro sin agrupacion"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539651.0",
+     "7",
+     "2026-12-14 11:13:13",
+     "Asignacion 2",
+     "Asignacion por sucursal o sin agrupamiento"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539652.0",
+     "7",
+     "2026-12-14 11:13:13",
+     "Asignacion 2",
+     "Asigna siniestro a gestor -23483"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539653.0",
+     "7",
+     "2026-12-14 11:13:13",
+     "Actualiza siniestro",
+     "actualiza fecha de proceso y regla distribucion -2026101509"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539654.0",
+     "9",
+     "2026-12-14 11:13:13",
+     "Inserta detalle historico",
+     "Inserta detalle historico del siniestro"
+    ],
+    [
+     "23637825",
+     "2026101509",
+     "223539655.0",
+     "10",
+     "2026-12-14 11:13:13",
+     "EXITOSO",
+     "FIN DE ASIGNACION"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539656.0",
+     "1",
+     "2026-12-14 11:13:13",
+     "Inicio",
+     "Inserta historico de distribucion23637826"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539657.0",
+     "2",
+     "2026-12-14 11:13:13",
+     "Principal",
+     "Valida el principal con numero de solicitud 11579916"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539658.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Datos Siniestro",
+     "Consulta datos del siniestro -2026101511"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539659.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Datos Siniestro",
+     "SE ASIGNA COMO PRINCIPAL"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539660.0",
+     "4",
+     "2026-12-14 11:13:13",
+     "Identifica Regla a Usar",
+     "Valida dato x dato siniestro contra variables de reglas, siniestro -2026101511"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539661.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -10"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539662.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "No Aplica Regla",
+     "No Aplica regla x tipo poliza - 10"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539663.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -32"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539664.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "No Aplica Regla",
+     "No Aplica regla x sucursal - 32"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539665.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "Consulta las reglas ESN",
+     "Validando Regla Distribucion -30"
+    ],
+    [
+     "23637826",
+     "2026101511",
+     "223539666.0",
+     "3",
+     "2026-12-14 11:13:13",
+     "No Aplica Regla",
+     "No Aplica regla x sucursal - 30"
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 60
+  },
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+   "columnas": [
+    "ID_INT_SIN_SAI",
+    "FECHA_REPLICA",
+    "SINIESTRO_SAI",
+    "PROCESO",
+    "ESQUEMA_ORIGEN",
+    "ESQUEMA_DESTINO",
+    "DESCRIPCION_ERROR",
+    "SQL_CODE",
+    "SQL_ERRM"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 0
+  },
+  "DEUDAS_CLIENTES": {
+   "columnas": [
+    "SECUENCIA_DEUDA",
+    "APR_CDGO_AMPRO",
+    "CODIGO_CLASE",
+    "CODIGO_UBICACION_DEUDA",
+    "RAM_CDGO",
+    "SECUENCIA_ENTIDAD",
+    "NUMERO_OBLIGACION",
+    "NUMERO_SINIESTRO",
+    "TIPO_ID_DEUDOR",
+    "NUMERO_ID_DEUDOR",
+    "FECHA_INICIO_SINIESTRO",
+    "FECHA_INICIO_CONTRATO",
+    "FECHA_INICIO_DEUDA",
+    "TERMINO_INICIAL_CONTRATO",
+    "TIPO_INCREMENTO_PACTADO",
+    "INCREMENTO_PACTADO_CUOTA",
+    "VALOR_CUOTA_INICIAL",
+    "VALOR_CUOTA_ASEGURADA",
+    "VALOR_CUOTA_ACTUAL",
+    "VALOR_ADMON_INICIAL",
+    "VALOR_ADMON_ASEGURADO",
+    "VALOR_ADMON_ACTUAL",
+    "TIPO_INCREMENTO_ADMON",
+    "INCREMENTO_PACTADO_ADMON",
+    "VALOR_DEUDA_TOTAL",
+    "VALOR_TOTAL_ABONOS",
+    "VALOR_DEUDA_SINI",
+    "VALOR_ABONOS_SINI",
+    "USUARIO_CREACION",
+    "FECHA_CREACION",
+    "USUARIO_MODIFICACION",
+    "FECHA_MODIFICACION",
+    "CODIGO_SUCURSAL",
+    "CODIGO_CIA",
+    "NUMERO_POLIZA",
+    "ESTADO_SINIESTRO",
+    "ESTADO_PAGO",
+    "NUMERO_PAGOS",
+    "TIPO_ID_AGENTE",
+    "NUMERO_ID_AGENTE",
+    "SECUENCIA_SUCURSAL_AGENTE",
+    "TIPO_AMPARO",
+    "DESCRIPCION_AMPARO",
+    "FECHA_TERMINA_DEUDA",
+    "FECHA_DESOCUPACION",
+    "ULTIMA_MORA"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "1717373",
+     "01",
+     "1",
+     "2",
+     "12",
+     "3",
+     "11242565",
+     "2026101509",
+     "***",
+     "***",
+     "2026-12-04 00:00:00",
+     "",
+     "2026-12-04 00:00:00",
+     "0",
+     "",
+     "",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "",
+     "",
+     "0",
+     "0",
+     "0",
+     "0",
+     "QA_EXITO_CTRL",
+     "2026-12-14 11:10:32",
+     "",
+     "",
+     "2501",
+     "40",
+     "1846",
+     "01",
+     "00",
+     "0",
+     "***",
+     "***",
+     "21723653",
+     "B",
+     "AMPARO BASICO",
+     "",
+     "",
+     "S"
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "DEUDORES": {
+   "columnas": [
+    "CODIGO_CLASE",
+    "SECUENCIA_DEUDA",
+    "TIPO_DEUDOR",
+    "TIPO_ID_DEUDOR",
+    "NUMERO_ID_DEUDOR",
+    "USUARIO_CREACION",
+    "FECHA_CREACION",
+    "USUARIO_MODIFICACION",
+    "FECHA_MODIFICACION"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "1",
+     "1717373",
+     "14",
+     "***",
+     "***",
+     "C_COMUNES",
+     "2026-12-14 11:10:32",
+     "",
+     ""
+    ],
+    [
+     "1",
+     "1717373",
+     "15",
+     "***",
+     "***",
+     "C_COMUNES",
+     "2026-12-14 11:10:32",
+     "",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 2
+  },
+  "OBLIGACIONES_ALISTAMIENTO": {
+   "columnas": [
+    "NUMERO_ALISTAMIENTO",
+    "SECUENCIA_DEUDA",
+    "USUARIO_CREACION",
+    "FECHA_CREACION",
+    "USUARIO_MODIFICACION",
+    "FECHA_MODIFICACION"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "1352410",
+     "1717373",
+     "QA_EXITO_CTRL",
+     "2026-12-14 11:10:32",
+     "",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "CARPETA_UBICACION": {
+   "columnas": [
+    "NUMERO_CARPETA",
+    "NUMERO_ALISTAMIENTO",
+    "NUMERO_UBICACION",
+    "NUMERO_OBLIGACION",
+    "ESTADO",
+    "TIPO_ID_RESPONSABLE",
+    "ID_RESPONSABLE",
+    "FECHA_CREACION",
+    "USUARIO_CREACION",
+    "NUMERO_CAUSAL_TERMINACION",
+    "NUMERO_CARPETA_PADRE",
+    "MARCA_TIPO_CARPETA",
+    "FECHA_MODIFICACION",
+    "USUARIO_MODIFICACION",
+    "TIPO_ID_PER_IMPLICADA",
+    "ID_PER_IMPLICADA",
+    "NOMBRE_PER_IMPLICADA",
+    "VALOR",
+    "JUSTIFICACION",
+    "EN_ARCHIVO",
+    "CAUSAL_TERMINADO_PAGO"
+   ],
+   "nuevas_o_modificadas": [
+    [
+     "1412866",
+     "1352410",
+     "1",
+     "11242565",
+     "D",
+     "***",
+     "***",
+     "2026-12-14 11:10:32",
+     "QA_EXITO_CTRL",
+     "",
+     "",
+     "P",
+     "2026-12-14 11:13:13",
+     "ADMSISA",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "N",
+     ""
+    ]
+   ],
+   "borradas_o_previas": [],
+   "antes": 0,
+   "despues": 1
+  },
+  "MIG_MOVIMIENTOS_CRM (resumen desde t0, incluye otros usuarios del ambiente)": {
+   "columnas": [
+    "NOMBRE_TABLA",
+    "OPERACION",
+    "ESTADO",
+    "N"
+   ],
+   "nuevas_o_modificadas": [],
+   "borradas_o_previas": [],
+   "antes": 10,
+   "despues": 10
+  }
+ }
+}
