@@ -343,7 +343,7 @@ Resultados que conviene mirar en `PKG_NVDDES_AMPRS` (`OBJETOS_BD.md`):
 <!-- BEGIN:cifras-medidas (generado por tests/docs_check.py update; no editar a mano) -->
 ## Cifras medidas (automático)
 
-Pruebas descubiertas por `unittest`: **532**. Fuente: artefactos de cada corrida; `-` = no existe el artefacto.
+Pruebas descubiertas por `unittest`: **537**. Fuente: artefactos de cada corrida; `-` = no existe el artefacto.
 
 | Corrida | Reglas aplican / total | Gate 1 | Gate 2 | Procedimientos / públicas / decisiones abiertas | Hallazgos verify | `-- PENDIENTE` | Diccionario: tablas / remotas / triggers |
 |---|---|---|---|---|---|---|---|

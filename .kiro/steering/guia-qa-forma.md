@@ -34,6 +34,14 @@ Cuando la persona pida "actualizar los datos de prueba", "actualizar la guía" o
 5. **Publicación en Apps Script** (la hace la persona): `Index.html` y `Datos.html` de `guias_qa/IRGSTROSNSTROS/guia_qa/appsscript/`, y una versión nueva en Administrar implementaciones para conservar la URL. Nunca los de `runs/<corrida>/guia_qa/appsscript/`.
 6. **Documentación:** cifras de la guía en la sección de la forma de `ESTADO.md`, entrada en `CHANGELOG.md` si cambió algo, y `python tests/docs_check.py update` y `check`.
 
+## PDF "Guía de pruebas QA"
+
+Documento aparte para QA que explica cómo probar cada paquete (no muestra avance). Si cambió una operación, una validación o un defecto, el agente actualiza `runs/<FORMA>__<PAQUETE>/GUIA_PRUEBAS_QA.md` (skill `factory-guia-pruebas-pdf`) y regenera:
+```powershell
+python -X utf8 tools/generar_pdf_pruebas_qa.py --forma IRGSTROSNSTROS
+```
+Sale en `guias_qa/IRGSTROSNSTROS/GUIA_PRUEBAS_IRGSTROSNSTROS.pdf`. La persona lo revisa y marca cada parte como `Revisado`; el agente no lo hace.
+
 ## Al informar
 
 Entrega las cifras de "Avance de la forma" (casos ejecutados, reglas probadas, fallas y preguntas abiertas, total y por paquete) y repite los comandos de los pasos 4 y 5. No hagas commit.
