@@ -1,0 +1,8198 @@
+{
+ "t0": "2026-12-17T09:31:40",
+ "cadenas": {
+  "A1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "2026-10-20 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:37",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "2026101524",
+      "01",
+      "13474",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-20 00:00:00",
+      "2350000.0",
+      "1150000.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2238435",
+      "ADMSISA",
+      "2026-12-17 08:34:14",
+      "",
+      "A",
+      "C",
+      "CC",
+      "1033818767",
+      "1",
+      "2026-12-17 08:32:37",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ]
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101524",
+      "01",
+      "12",
+      "12389545",
+      "2026-10-20 00:00:00",
+      "2238435",
+      "01",
+      "2350000.0",
+      "1150000.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:37"
+     ]
+    ]
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "2026-10-20 00:00:00",
+      "12",
+      "01",
+      "2026101524",
+      "01",
+      "0.0",
+      "1100000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "G",
+      "1"
+     ]
+    ]
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "2026-10-20 00:00:00",
+      "C",
+      "***",
+      "***",
+      "13474",
+      "00",
+      "12"
+     ],
+     [
+      "12389545",
+      "2026-10-20 00:00:00",
+      "I",
+      "***",
+      "***",
+      "13474",
+      "00",
+      "12"
+     ]
+    ]
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "R",
+      "***",
+      "5088",
+      "900471034",
+      "2026-09-14 15:41:01",
+      "",
+      "",
+      "",
+      "1"
+     ],
+     [
+      "12389545",
+      "E",
+      "***",
+      "5088",
+      "ANALISIS_WEB",
+      "2026-09-07 00:00:00",
+      "***",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": [
+     [
+      "2026-12-22 00:00:00",
+      "13474",
+      "12389545",
+      "2026-10-20 00:00:00",
+      "2026101524",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38"
+     ]
+    ]
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "2026-10-20 00:00:00",
+      "2026101524",
+      "12"
+     ],
+     [
+      "12389545",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "2026-10-20 00:00:00",
+      "2026101524",
+      "12"
+     ]
+    ]
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1150000.0",
+      "1150000.0",
+      "2026-12-17 08:32:38",
+      "G",
+      ""
+     ],
+     [
+      "12389545",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1200000.0",
+      "1200000.0",
+      "2026-12-17 08:32:38",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": [
+     [
+      "606528",
+      "2026101524",
+      "12389545",
+      "12",
+      "13474",
+      "2026-10-20 00:00:00",
+      "3",
+      "1150000.0",
+      "0.0",
+      "3450000.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "0"
+     ]
+    ]
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": [
+     [
+      "2309836",
+      "606528",
+      "",
+      "3450000.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "",
+      "I"
+     ]
+    ]
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101529",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "2026-10-20 00:00:00",
+      "13474",
+      "00",
+      "12",
+      "36",
+      "C_COMUNES",
+      "2026-12-17 08:32:38",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584925",
+      "12389545",
+      "04",
+      "122026",
+      "2026101524",
+      "12",
+      "",
+      "2026-12-17 08:32:38",
+      "2026-12-17 08:40:06"
+     ]
+    ]
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584926",
+      "12389545",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-17 08:32:38",
+      ""
+     ],
+     [
+      "445584928",
+      "12389545",
+      "04",
+      "122026",
+      "2",
+      "",
+      "2026-12-17 08:32:38",
+      ""
+     ]
+    ]
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584927",
+      "12389545",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:38",
+      ""
+     ],
+     [
+      "445584929",
+      "12389545",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:38",
+      ""
+     ]
+    ]
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "4265025",
+      "12389545",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "C_COMUNES",
+      "2026-12-17 08:32:38"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7548179",
+      "12389545",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "2026-10-20 00:00:00",
+      "2026101524",
+      "12"
+     ],
+     [
+      "7548180",
+      "12389545",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "2026-10-20 00:00:00",
+      "2026101524",
+      "12"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "2026-10-20 00:00:00",
+      "12",
+      "01",
+      "2026101524",
+      "01",
+      "0.0",
+      "1150000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "G",
+      "1",
+      "C_COMUNES",
+      "2026-12-17 08:32:38",
+      "A"
+     ]
+    ]
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "16192350",
+      "12389545",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1150000.0",
+      "1150000.0",
+      "2026-12-17 08:32:38",
+      "G",
+      ""
+     ],
+     [
+      "16192351",
+      "12389545",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1200000.0",
+      "1200000.0",
+      "2026-12-17 08:32:38",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "6407379",
+      "12389545",
+      "E",
+      "***",
+      "5088",
+      "ANALISIS_WEB",
+      "2026-09-07 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "1012351228",
+      "2026-09-08 08:51:29",
+      "A"
+     ],
+     [
+      "6426705",
+      "12389545",
+      "R",
+      "***",
+      "5088",
+      "900471034",
+      "2026-09-14 15:41:01",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2026-09-14 15:41:01",
+      "A"
+     ],
+     [
+      "6426706",
+      "12389545",
+      "R",
+      "***",
+      "5088",
+      "900471034",
+      "2026-09-14 15:41:01",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2026-09-14 15:41:01",
+      "A"
+     ],
+     [
+      "6426707",
+      "12389545",
+      "E",
+      "***",
+      "5088",
+      "ANALISIS_WEB",
+      "2026-09-07 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2026-09-14 15:41:01",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": [
+     [
+      "1717427",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "12389545",
+      "2026101524",
+      "***",
+      "***",
+      "2026-10-20 00:00:00",
+      "",
+      "2026-10-20 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "1150000",
+      "1150000",
+      "0",
+      "0",
+      "0",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "",
+      "",
+      "0513",
+      "40",
+      "13474",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "21091051",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ]
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1",
+      "1717427",
+      "14",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:38",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717427",
+      "15",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:38",
+      "",
+      ""
+     ]
+    ]
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1352464",
+      "1717427",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:38",
+      "",
+      ""
+     ]
+    ]
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": [
+     [
+      "1412920",
+      "1352464",
+      "1",
+      "12389545",
+      "D",
+      "***",
+      "***",
+      "2026-12-17 08:32:38",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-17 08:34:14",
+      "ADMSISA",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ]
+   }
+  },
+  "B1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "2026-10-20 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "2026101525",
+      "01",
+      "12507",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-20 00:00:00",
+      "1640000.0",
+      "840000.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2238135",
+      "ADMSISA",
+      "2026-12-17 08:34:12",
+      "",
+      "A",
+      "C",
+      "CC",
+      "1019090118",
+      "1",
+      "2026-12-17 08:32:41",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ]
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101525",
+      "01",
+      "12",
+      "7855897",
+      "2026-10-20 00:00:00",
+      "2238135",
+      "01",
+      "1640000.0",
+      "840000.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41"
+     ]
+    ]
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "2026-10-20 00:00:00",
+      "12",
+      "01",
+      "2026101525",
+      "01",
+      "0.0",
+      "880000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "G",
+      "1"
+     ]
+    ]
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "2026-10-20 00:00:00",
+      "C",
+      "***",
+      "***",
+      "12507",
+      "00",
+      "12"
+     ],
+     [
+      "7855897",
+      "2026-10-20 00:00:00",
+      "I",
+      "***",
+      "***",
+      "12507",
+      "00",
+      "12"
+     ]
+    ]
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "E",
+      "***",
+      "76147",
+      "1035878841",
+      "2025-10-02 15:48:33",
+      "***",
+      "",
+      "",
+      ""
+     ],
+     [
+      "7855897",
+      "R",
+      "***",
+      "76147",
+      "14569273",
+      "2025-11-07 17:08:16",
+      "",
+      "",
+      "",
+      "1"
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": [
+     [
+      "2026-12-22 00:00:00",
+      "12507",
+      "7855897",
+      "2026-10-20 00:00:00",
+      "2026101525",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41"
+     ]
+    ]
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "2026-10-20 00:00:00",
+      "2026101525",
+      "12"
+     ],
+     [
+      "7855897",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "2026-10-20 00:00:00",
+      "2026101525",
+      "12"
+     ]
+    ]
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "840000.0",
+      "840000.0",
+      "2026-12-17 08:32:41",
+      "G",
+      ""
+     ],
+     [
+      "7855897",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "800000.0",
+      "800000.0",
+      "2026-12-17 08:32:41",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": [
+     [
+      "606529",
+      "2026101525",
+      "7855897",
+      "12",
+      "12507",
+      "2026-10-20 00:00:00",
+      "3",
+      "840000.0",
+      "0.0",
+      "2520000.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "0"
+     ]
+    ]
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": [
+     [
+      "2309837",
+      "606529",
+      "",
+      "2520000.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "",
+      "I"
+     ]
+    ]
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101529",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "2026-10-20 00:00:00",
+      "12507",
+      "00",
+      "12",
+      "36",
+      "C_COMUNES",
+      "2026-12-17 08:32:41",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584941",
+      "7855897",
+      "04",
+      "122026",
+      "2026101525",
+      "12",
+      "",
+      "2026-12-17 08:32:41",
+      "2026-12-17 08:40:13"
+     ]
+    ]
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584942",
+      "7855897",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-17 08:32:41",
+      ""
+     ],
+     [
+      "445584944",
+      "7855897",
+      "04",
+      "122026",
+      "2",
+      "",
+      "2026-12-17 08:32:41",
+      ""
+     ]
+    ]
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584943",
+      "7855897",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:41",
+      ""
+     ],
+     [
+      "445584945",
+      "7855897",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:41",
+      ""
+     ]
+    ]
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "4265026",
+      "7855897",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "C_COMUNES",
+      "2026-12-17 08:32:41"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7548181",
+      "7855897",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "2026-10-20 00:00:00",
+      "2026101525",
+      "12"
+     ],
+     [
+      "7548182",
+      "7855897",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "2026-10-20 00:00:00",
+      "2026101525",
+      "12"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "2026-10-20 00:00:00",
+      "12",
+      "01",
+      "2026101525",
+      "01",
+      "0.0",
+      "840000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "G",
+      "1",
+      "C_COMUNES",
+      "2026-12-17 08:32:41",
+      "A"
+     ]
+    ]
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "16192352",
+      "7855897",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "840000.0",
+      "840000.0",
+      "2026-12-17 08:32:41",
+      "G",
+      ""
+     ],
+     [
+      "16192353",
+      "7855897",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "800000.0",
+      "800000.0",
+      "2026-12-17 08:32:41",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "5700562",
+      "7855897",
+      "E",
+      "***",
+      "76147",
+      "1035878841",
+      "2025-10-02 15:48:33",
+      "",
+      "",
+      "",
+      "",
+      "37860782",
+      "2025-10-02 16:21:19",
+      "A"
+     ],
+     [
+      "5773927",
+      "7855897",
+      "R",
+      "***",
+      "76147",
+      "14569273",
+      "2025-11-07 17:08:16",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-07 17:08:16",
+      "A"
+     ],
+     [
+      "5773928",
+      "7855897",
+      "E",
+      "***",
+      "76147",
+      "1035878841",
+      "2025-10-02 15:48:33",
+      "***",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2025-11-07 17:08:16",
+      "A"
+     ],
+     [
+      "5773929",
+      "7855897",
+      "R",
+      "***",
+      "76147",
+      "14569273",
+      "2025-11-07 17:08:16",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-07 17:08:16",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": [
+     [
+      "1717428",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "7855897",
+      "2026101525",
+      "***",
+      "***",
+      "2026-10-20 00:00:00",
+      "",
+      "2026-10-20 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "840000",
+      "840000",
+      "0",
+      "0",
+      "0",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "",
+      "",
+      "6612",
+      "40",
+      "12507",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "8516296",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ]
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1",
+      "1717428",
+      "14",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:41",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717428",
+      "15",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:41",
+      "",
+      ""
+     ]
+    ]
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1352465",
+      "1717428",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:41",
+      "",
+      ""
+     ]
+    ]
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": [
+     [
+      "1412921",
+      "1352465",
+      "1",
+      "7855897",
+      "D",
+      "***",
+      "***",
+      "2026-12-17 08:32:41",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-17 08:34:12",
+      "ADMSISA",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ]
+   }
+  },
+  "C1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "2026-10-20 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:44",
+      "",
+      "04",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "2026101526",
+      "01",
+      "13200",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-20 00:00:00",
+      "1533367.0",
+      "785367.0",
+      "0.0",
+      "06",
+      "02",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2238325",
+      "ADMSISA",
+      "2026-12-17 08:34:14",
+      "",
+      "A",
+      "C",
+      "CC",
+      "1011083670",
+      "1",
+      "2026-12-17 08:32:42",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ]
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101526",
+      "01",
+      "12",
+      "11780399",
+      "2026-10-20 00:00:00",
+      "2238325",
+      "01",
+      "1533367.0",
+      "785367.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42"
+     ]
+    ]
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "2026-10-20 00:00:00",
+      "12",
+      "01",
+      "2026101526",
+      "01",
+      "0.0",
+      "822734.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "G",
+      "1"
+     ]
+    ]
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "2026-10-20 00:00:00",
+      "C",
+      "***",
+      "***",
+      "13200",
+      "00",
+      "12"
+     ],
+     [
+      "11780399",
+      "2026-10-20 00:00:00",
+      "I",
+      "***",
+      "***",
+      "13200",
+      "00",
+      "12"
+     ]
+    ]
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "E",
+      "***",
+      "5148000",
+      "ANALISIS_WEB",
+      "2025-10-21 00:00:00",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "11780399",
+      "R",
+      "***",
+      "5148000",
+      "800208711",
+      "2025-11-04 12:10:19",
+      "",
+      "",
+      "",
+      "1"
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": [
+     [
+      "2026-12-22 00:00:00",
+      "13200",
+      "11780399",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42"
+     ]
+    ]
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:44",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12"
+     ],
+     [
+      "11780399",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:44",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12"
+     ]
+    ]
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "785367.0",
+      "785367.0",
+      "2026-12-17 08:32:42",
+      "G",
+      ""
+     ],
+     [
+      "11780399",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "748000.0",
+      "748000.0",
+      "2026-12-17 08:32:42",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": [
+     [
+      "606530",
+      "2026101526",
+      "11780399",
+      "12",
+      "13200",
+      "2026-10-20 00:00:00",
+      "3",
+      "785367.0",
+      "0.0",
+      "2356101.0",
+      "0.0",
+      "2356101.0",
+      "06",
+      "07",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "3"
+     ]
+    ]
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": [
+     [
+      "2309838",
+      "606530",
+      "",
+      "2356101.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "",
+      "I"
+     ],
+     [
+      "2309842",
+      "606530",
+      "",
+      "0.0",
+      "2356101.0",
+      "",
+      "2026-12-17 08:38:44",
+      "",
+      "2026-12-17 08:38:44",
+      "",
+      "N"
+     ]
+    ]
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101529",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "2026-10-20 00:00:00",
+      "13200",
+      "00",
+      "12",
+      "36",
+      "C_COMUNES",
+      "2026-12-17 08:32:42",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "26357347",
+      "11780399",
+      "2026-10-20 00:00:00",
+      "01",
+      "00",
+      "C_COMUNES",
+      "2026-12-17 08:38:44"
+     ]
+    ]
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "8461607",
+      "11780399",
+      "2026-10-20 00:00:00",
+      "01",
+      "C_COMUNES",
+      "2026-12-17 08:38:44"
+     ]
+    ]
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584957",
+      "11780399",
+      "04",
+      "122026",
+      "2026101526",
+      "12",
+      "",
+      "2026-12-17 08:32:42",
+      "2026-12-17 08:45:11"
+     ]
+    ]
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584958",
+      "11780399",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-17 08:32:42",
+      ""
+     ],
+     [
+      "445584960",
+      "11780399",
+      "04",
+      "122026",
+      "2",
+      "",
+      "2026-12-17 08:32:42",
+      ""
+     ]
+    ]
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584959",
+      "11780399",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:42",
+      ""
+     ],
+     [
+      "445584961",
+      "11780399",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:42",
+      ""
+     ]
+    ]
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "4265027",
+      "11780399",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "C_COMUNES",
+      "2026-12-17 08:32:42"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7548183",
+      "11780399",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12"
+     ],
+     [
+      "7548184",
+      "11780399",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12"
+     ],
+     [
+      "7548190",
+      "11780399",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12"
+     ],
+     [
+      "7548191",
+      "11780399",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12",
+      "C_COMUNES",
+      "2026-12-17 08:38:44",
+      "A"
+     ],
+     [
+      "11780399",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "2026-10-20 00:00:00",
+      "2026101526",
+      "12",
+      "C_COMUNES",
+      "2026-12-17 08:38:44",
+      "A"
+     ]
+    ]
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "2026-10-20 00:00:00",
+      "12",
+      "01",
+      "2026101526",
+      "01",
+      "0.0",
+      "785367.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "G",
+      "1",
+      "C_COMUNES",
+      "2026-12-17 08:32:42",
+      "A"
+     ]
+    ]
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "16192354",
+      "11780399",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "785367.0",
+      "785367.0",
+      "2026-12-17 08:32:42",
+      "G",
+      ""
+     ],
+     [
+      "16192355",
+      "11780399",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "748000.0",
+      "748000.0",
+      "2026-12-17 08:32:42",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "5759879",
+      "11780399",
+      "R",
+      "***",
+      "5148000",
+      "800208711",
+      "2025-11-04 12:10:19",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-04 12:10:19",
+      "A"
+     ],
+     [
+      "5759880",
+      "11780399",
+      "E",
+      "***",
+      "5148000",
+      "ANALISIS_WEB",
+      "2025-10-21 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2025-11-04 12:10:19",
+      "A"
+     ],
+     [
+      "5759881",
+      "11780399",
+      "R",
+      "***",
+      "5148000",
+      "800208711",
+      "2025-11-04 12:10:19",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-04 12:10:19",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": [
+     [
+      "1717429",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "11780399",
+      "2026101526",
+      "***",
+      "***",
+      "2026-10-20 00:00:00",
+      "",
+      "2026-10-20 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "785367",
+      "785367",
+      "0",
+      "0",
+      "0",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "ADMSISA",
+      "2026-12-17 08:38:44",
+      "0513",
+      "40",
+      "13200",
+      "06",
+      "02",
+      "0",
+      "***",
+      "***",
+      "5808595",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "N"
+     ]
+    ]
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1",
+      "1717429",
+      "14",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:42",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717429",
+      "15",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:42",
+      "",
+      ""
+     ]
+    ]
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1352466",
+      "1717429",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:42",
+      "",
+      ""
+     ]
+    ]
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": [
+     [
+      "1412922",
+      "1352466",
+      "1",
+      "11780399",
+      "D",
+      "***",
+      "***",
+      "2026-12-17 08:32:42",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-17 08:34:14",
+      "ADMSISA",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ]
+   }
+  },
+  "D1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "2026-10-20 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:45",
+      "",
+      "04",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "2026101527",
+      "01",
+      "12607",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-20 00:00:00",
+      "3452000.0",
+      "1769000.0",
+      "0.0",
+      "06",
+      "02",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2238191",
+      "ADMSISA",
+      "2026-12-17 08:34:12",
+      "",
+      "A",
+      "C",
+      "CC",
+      "1014269751",
+      "1",
+      "2026-12-17 08:32:44",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ]
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101527",
+      "01",
+      "12",
+      "7877984",
+      "2026-10-20 00:00:00",
+      "2238191",
+      "01",
+      "3452000.0",
+      "1769000.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44"
+     ]
+    ]
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "2026-10-20 00:00:00",
+      "12",
+      "01",
+      "2026101527",
+      "01",
+      "0.0",
+      "1855000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "G",
+      "1"
+     ]
+    ]
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "2026-10-20 00:00:00",
+      "C",
+      "***",
+      "***",
+      "12607",
+      "00",
+      "12"
+     ],
+     [
+      "7877984",
+      "2026-10-20 00:00:00",
+      "I",
+      "***",
+      "***",
+      "12607",
+      "00",
+      "12"
+     ]
+    ]
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "E",
+      "***",
+      "41001",
+      "1036662732",
+      "2026-03-19 09:03:15",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "7877984",
+      "R",
+      "***",
+      "41001",
+      "1017229469",
+      "2026-05-25 16:44:14",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": [
+     [
+      "2026-12-22 00:00:00",
+      "12607",
+      "7877984",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44"
+     ]
+    ]
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:45",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12"
+     ],
+     [
+      "7877984",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:45",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12"
+     ]
+    ]
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1769000.0",
+      "1769000.0",
+      "2026-12-17 08:32:44",
+      "G",
+      ""
+     ],
+     [
+      "7877984",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1683000.0",
+      "1683000.0",
+      "2026-12-17 08:32:44",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": [
+     [
+      "606531",
+      "2026101527",
+      "7877984",
+      "12",
+      "12607",
+      "2026-10-20 00:00:00",
+      "3",
+      "1769000.0",
+      "0.0",
+      "5307000.0",
+      "0.0",
+      "5307000.0",
+      "06",
+      "07",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "3"
+     ]
+    ]
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": [
+     [
+      "2309843",
+      "606531",
+      "",
+      "0.0",
+      "5307000.0",
+      "",
+      "2026-12-17 08:38:45",
+      "",
+      "2026-12-17 08:38:45",
+      "",
+      "N"
+     ],
+     [
+      "2309839",
+      "606531",
+      "",
+      "5307000.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "",
+      "I"
+     ]
+    ]
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101529",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "2026-10-20 00:00:00",
+      "12607",
+      "00",
+      "12",
+      "36",
+      "C_COMUNES",
+      "2026-12-17 08:32:44",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "26357348",
+      "7877984",
+      "2026-10-20 00:00:00",
+      "01",
+      "00",
+      "C_COMUNES",
+      "2026-12-17 08:38:45"
+     ]
+    ]
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "8461608",
+      "7877984",
+      "2026-10-20 00:00:00",
+      "01",
+      "C_COMUNES",
+      "2026-12-17 08:38:45"
+     ]
+    ]
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584973",
+      "7877984",
+      "04",
+      "122026",
+      "2026101527",
+      "12",
+      "",
+      "2026-12-17 08:32:44",
+      "2026-12-17 08:45:13"
+     ]
+    ]
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584974",
+      "7877984",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-17 08:32:44",
+      ""
+     ],
+     [
+      "445584976",
+      "7877984",
+      "04",
+      "122026",
+      "2",
+      "",
+      "2026-12-17 08:32:44",
+      ""
+     ]
+    ]
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584975",
+      "7877984",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:44",
+      ""
+     ],
+     [
+      "445584977",
+      "7877984",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:44",
+      ""
+     ]
+    ]
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "4265028",
+      "7877984",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "C_COMUNES",
+      "2026-12-17 08:32:44"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7548185",
+      "7877984",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12"
+     ],
+     [
+      "7548186",
+      "7877984",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12"
+     ],
+     [
+      "7548192",
+      "7877984",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12"
+     ],
+     [
+      "7548193",
+      "7877984",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "04",
+      "122026",
+      "1",
+      "2026-10-20 00:00:00",
+      "2026-11-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12",
+      "C_COMUNES",
+      "2026-12-17 08:38:45",
+      "A"
+     ],
+     [
+      "7877984",
+      "04",
+      "122026",
+      "2",
+      "2026-11-20 00:00:00",
+      "2026-12-19 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "2026-10-20 00:00:00",
+      "2026101527",
+      "12",
+      "C_COMUNES",
+      "2026-12-17 08:38:45",
+      "A"
+     ]
+    ]
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "2026-10-20 00:00:00",
+      "12",
+      "01",
+      "2026101527",
+      "01",
+      "0.0",
+      "1769000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "G",
+      "1",
+      "C_COMUNES",
+      "2026-12-17 08:32:44",
+      "A"
+     ]
+    ]
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "16192356",
+      "7877984",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1769000.0",
+      "1769000.0",
+      "2026-12-17 08:32:44",
+      "G",
+      ""
+     ],
+     [
+      "16192357",
+      "7877984",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1683000.0",
+      "1683000.0",
+      "2026-12-17 08:32:44",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": [
+     [
+      "1717430",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "7877984",
+      "2026101527",
+      "***",
+      "***",
+      "2026-10-20 00:00:00",
+      "",
+      "2026-10-20 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "1769000",
+      "1769000",
+      "0",
+      "0",
+      "0",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "ADMSISA",
+      "2026-12-17 08:38:45",
+      "6612",
+      "40",
+      "12607",
+      "06",
+      "02",
+      "0",
+      "***",
+      "***",
+      "28765844",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "N"
+     ]
+    ]
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1",
+      "1717430",
+      "14",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:44",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717430",
+      "15",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:44",
+      "",
+      ""
+     ]
+    ]
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1352467",
+      "1717430",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:44",
+      "",
+      ""
+     ]
+    ]
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": [
+     [
+      "1412923",
+      "1352467",
+      "1",
+      "7877984",
+      "D",
+      "***",
+      "***",
+      "2026-12-17 08:32:44",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-17 08:34:12",
+      "ADMSISA",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ]
+   }
+  },
+  "E1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "60",
+      "7184384.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:46",
+      "",
+      "04",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "2026101528",
+      "01",
+      "1631",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "14139076.0",
+      "6954692.0",
+      "0.0",
+      "06",
+      "02",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2236975",
+      "ADMSISA",
+      "2026-12-17 08:34:13",
+      "",
+      "A",
+      "C",
+      "CC",
+      "1018439309",
+      "1",
+      "2026-12-17 08:32:45",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ]
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101528",
+      "01",
+      "12",
+      "11779541",
+      "2026-10-30 00:00:00",
+      "2236975",
+      "01",
+      "14139076.0",
+      "6954692.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45"
+     ]
+    ]
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101528",
+      "01",
+      "0.0",
+      "5613792.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "G",
+      "1"
+     ],
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101528",
+      "01",
+      "0.0",
+      "1340900.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "G",
+      "1"
+     ],
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101528",
+      "01",
+      "0.0",
+      "5753384.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "G",
+      "1"
+     ],
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101528",
+      "01",
+      "0.0",
+      "1431000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "G",
+      "1"
+     ]
+    ]
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "1631",
+      "00",
+      "12"
+     ],
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "1631",
+      "00",
+      "12"
+     ]
+    ]
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "R",
+      "***",
+      "11001",
+      "900824779",
+      "2025-11-03 16:24:39",
+      "",
+      "",
+      "",
+      "1"
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": [
+     [
+      "2026-12-22 00:00:00",
+      "1631",
+      "11779541",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45"
+     ]
+    ]
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-11-29 00:00:00",
+      "30",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:46",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12"
+     ],
+     [
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "2026-11-30 00:00:00",
+      "2026-12-30 00:00:00",
+      "30",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:46",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12"
+     ]
+    ]
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "2876692.0",
+      "2876692.0",
+      "2026-12-17 08:32:45",
+      "G",
+      ""
+     ],
+     [
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "715500.0",
+      "715500.0",
+      "2026-12-17 08:32:45",
+      "G",
+      ""
+     ],
+     [
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "2737100.0",
+      "2737100.0",
+      "2026-12-17 08:32:45",
+      "G",
+      ""
+     ],
+     [
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "625400.0",
+      "625400.0",
+      "2026-12-17 08:32:45",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": [
+     [
+      "606532",
+      "2026101528",
+      "11779541",
+      "12",
+      "1631",
+      "2026-10-30 00:00:00",
+      "3",
+      "3592192.0",
+      "0.0",
+      "10776576.0",
+      "0.0",
+      "10776576.0",
+      "06",
+      "07",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "3"
+     ]
+    ]
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": [
+     [
+      "2309840",
+      "606532",
+      "",
+      "10776576.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "",
+      "I"
+     ],
+     [
+      "2309844",
+      "606532",
+      "",
+      "0.0",
+      "10776576.0",
+      "",
+      "2026-12-17 08:38:46",
+      "",
+      "2026-12-17 08:38:46",
+      "",
+      "N"
+     ]
+    ]
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101529",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "1631",
+      "00",
+      "12",
+      "36",
+      "C_COMUNES",
+      "2026-12-17 08:32:45",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "26357349",
+      "11779541",
+      "2026-10-30 00:00:00",
+      "01",
+      "00",
+      "C_COMUNES",
+      "2026-12-17 08:38:46"
+     ]
+    ]
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "8461609",
+      "11779541",
+      "2026-10-30 00:00:00",
+      "01",
+      "C_COMUNES",
+      "2026-12-17 08:38:46"
+     ]
+    ]
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584991",
+      "11779541",
+      "04",
+      "122026",
+      "2026101528",
+      "12",
+      "",
+      "2026-12-17 08:32:45",
+      "2026-12-17 08:45:14"
+     ]
+    ]
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584992",
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-17 08:32:45",
+      ""
+     ],
+     [
+      "445584994",
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "",
+      "2026-12-17 08:32:45",
+      ""
+     ]
+    ]
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445584993",
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:45",
+      ""
+     ],
+     [
+      "445584999",
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-17 08:32:45",
+      ""
+     ],
+     [
+      "445584995",
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:45",
+      ""
+     ],
+     [
+      "445585000",
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-17 08:32:45",
+      ""
+     ]
+    ]
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "4265029",
+      "11779541",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "C_COMUNES",
+      "2026-12-17 08:32:45"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7548187",
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-11-29 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12"
+     ],
+     [
+      "7548188",
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "2026-11-30 00:00:00",
+      "2026-12-30 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12"
+     ],
+     [
+      "7548194",
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-11-29 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12"
+     ],
+     [
+      "7548195",
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "2026-11-30 00:00:00",
+      "2026-12-30 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-11-29 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12",
+      "C_COMUNES",
+      "2026-12-17 08:38:46",
+      "A"
+     ],
+     [
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "2026-11-30 00:00:00",
+      "2026-12-30 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "2026-10-30 00:00:00",
+      "2026101528",
+      "12",
+      "C_COMUNES",
+      "2026-12-17 08:38:46",
+      "A"
+     ]
+    ]
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": [
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101528",
+      "01",
+      "0.0",
+      "5753384.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "G",
+      "0",
+      "C_COMUNES",
+      "2026-12-17 08:32:45",
+      "D"
+     ],
+     [
+      "11779541",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101528",
+      "01",
+      "0.0",
+      "1431000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "G",
+      "0",
+      "C_COMUNES",
+      "2026-12-17 08:32:45",
+      "D"
+     ]
+    ]
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "16192358",
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "2876692.0",
+      "2876692.0",
+      "2026-12-17 08:32:45",
+      "G",
+      ""
+     ],
+     [
+      "16192360",
+      "11779541",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "715500.0",
+      "715500.0",
+      "2026-12-17 08:32:45",
+      "G",
+      ""
+     ],
+     [
+      "16192359",
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "2737100.0",
+      "2737100.0",
+      "2026-12-17 08:32:45",
+      "G",
+      ""
+     ],
+     [
+      "16192361",
+      "11779541",
+      "04",
+      "122026",
+      "2",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "625400.0",
+      "625400.0",
+      "2026-12-17 08:32:45",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "5809136",
+      "11779541",
+      "E",
+      "***",
+      "11001",
+      "ANALISIS_WEB",
+      "2025-10-20 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1022382522",
+      "2025-11-27 13:21:38",
+      "A"
+     ],
+     [
+      "5809137",
+      "11779541",
+      "E",
+      "***",
+      "11001",
+      "ANALISIS_WEB",
+      "2025-10-20 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1022382522",
+      "2025-11-27 13:21:39",
+      "A"
+     ],
+     [
+      "5809089",
+      "11779541",
+      "E",
+      "***",
+      "11001",
+      "ANALISIS_WEB",
+      "2025-10-20 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "1073721020",
+      "2025-11-27 12:59:12",
+      "A"
+     ],
+     [
+      "5757914",
+      "11779541",
+      "R",
+      "***",
+      "11001",
+      "900824779",
+      "2025-11-03 16:24:39",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-03 16:24:39",
+      "A"
+     ],
+     [
+      "5757915",
+      "11779541",
+      "E",
+      "***",
+      "11001",
+      "ANALISIS_WEB",
+      "2025-10-20 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2025-11-03 16:24:39",
+      "A"
+     ],
+     [
+      "5757916",
+      "11779541",
+      "R",
+      "***",
+      "11001",
+      "900824779",
+      "2025-11-03 16:24:39",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-03 16:24:39",
+      "A"
+     ],
+     [
+      "5758288",
+      "11779541",
+      "R",
+      "***",
+      "11001",
+      "900824779",
+      "2025-11-03 16:24:39",
+      "",
+      "",
+      "",
+      "1",
+      "37557451",
+      "2025-11-04 09:00:16",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": [
+     [
+      "1717431",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "11779541",
+      "2026101528",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "2876692",
+      "2876692",
+      "0",
+      "715500",
+      "715500",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "ADMSISA",
+      "2026-12-17 08:38:46",
+      "2501",
+      "40",
+      "1631",
+      "06",
+      "02",
+      "0",
+      "***",
+      "***",
+      "18853349",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "N"
+     ]
+    ]
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1",
+      "1717431",
+      "14",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:45",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717431",
+      "15",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:45",
+      "",
+      ""
+     ]
+    ]
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1352468",
+      "1717431",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:45",
+      "",
+      ""
+     ]
+    ]
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": [
+     [
+      "1412924",
+      "1352468",
+      "1",
+      "11779541",
+      "D",
+      "***",
+      "***",
+      "2026-12-17 08:32:45",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-17 08:34:13",
+      "ADMSISA",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ]
+   }
+  },
+  "F1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "2026-10-30 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:47",
+      "",
+      "04",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "2026101529",
+      "01",
+      "11181",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "2776900.0",
+      "2776900.0",
+      "0.0",
+      "06",
+      "02",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2237762",
+      "ADMSISA",
+      "2026-12-17 08:34:13",
+      "",
+      "",
+      "C",
+      "CC",
+      "1043004012",
+      "1",
+      "2026-12-17 08:32:46",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ]
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101529",
+      "01",
+      "12",
+      "11739329",
+      "2026-10-30 00:00:00",
+      "2237762",
+      "01",
+      "2776900.0",
+      "2776900.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46"
+     ]
+    ]
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101529",
+      "01",
+      "0.0",
+      "780000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "G",
+      "1"
+     ],
+     [
+      "11739329",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101529",
+      "01",
+      "0.0",
+      "1996900.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "G",
+      "1"
+     ]
+    ]
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "11181",
+      "00",
+      "12"
+     ],
+     [
+      "11739329",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "11181",
+      "00",
+      "12"
+     ]
+    ]
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "R",
+      "***",
+      "68001",
+      "900132571",
+      "2025-09-30 13:16:50",
+      "",
+      "",
+      "",
+      "1"
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": [
+     [
+      "2026-12-22 00:00:00",
+      "11181",
+      "11739329",
+      "2026-10-30 00:00:00",
+      "2026101529",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46"
+     ]
+    ]
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:38:47",
+      "2026-10-30 00:00:00",
+      "2026101529",
+      "12"
+     ]
+    ]
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "998450.0",
+      "998450.0",
+      "2026-12-17 08:32:46",
+      "G",
+      ""
+     ],
+     [
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "390000.0",
+      "390000.0",
+      "2026-12-17 08:32:46",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": [
+     [
+      "606533",
+      "2026101529",
+      "11739329",
+      "12",
+      "11181",
+      "2026-10-30 00:00:00",
+      "3",
+      "1388450.0",
+      "0.0",
+      "4165350.0",
+      "0.0",
+      "4165350.0",
+      "06",
+      "07",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "3"
+     ]
+    ]
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": [
+     [
+      "2309841",
+      "606533",
+      "",
+      "4165350.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "",
+      "I"
+     ],
+     [
+      "2309845",
+      "606533",
+      "",
+      "0.0",
+      "4165350.0",
+      "",
+      "2026-12-17 08:38:47",
+      "",
+      "2026-12-17 08:38:47",
+      "",
+      "N"
+     ]
+    ]
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101529",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "2026-10-30 00:00:00",
+      "11181",
+      "00",
+      "12",
+      "36",
+      "C_COMUNES",
+      "2026-12-17 08:32:46",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "26357350",
+      "11739329",
+      "2026-10-30 00:00:00",
+      "01",
+      "00",
+      "C_COMUNES",
+      "2026-12-17 08:38:47"
+     ]
+    ]
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "8461610",
+      "11739329",
+      "2026-10-30 00:00:00",
+      "01",
+      "C_COMUNES",
+      "2026-12-17 08:38:47"
+     ]
+    ]
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445585018",
+      "11739329",
+      "04",
+      "122026",
+      "2026101529",
+      "12",
+      "",
+      "2026-12-17 08:32:46",
+      "2026-12-17 08:45:15"
+     ]
+    ]
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445585019",
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-17 08:32:46",
+      ""
+     ]
+    ]
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": [
+     [
+      "445585020",
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-17 08:32:46",
+      ""
+     ],
+     [
+      "445585022",
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-17 08:32:46",
+      ""
+     ]
+    ]
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "4265030",
+      "11739329",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "C_COMUNES",
+      "2026-12-17 08:32:46"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": [
+     [
+      "7548196",
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "2026-10-30 00:00:00",
+      "2026101529",
+      "12"
+     ],
+     [
+      "7548189",
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "2026-10-30 00:00:00",
+      "2026101529",
+      "12"
+     ]
+    ]
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "2026-10-30 00:00:00",
+      "2026101529",
+      "12",
+      "C_COMUNES",
+      "2026-12-17 08:38:47",
+      "A"
+     ]
+    ]
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": [
+     [
+      "16192362",
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "998450.0",
+      "998450.0",
+      "2026-12-17 08:32:46",
+      "G",
+      ""
+     ],
+     [
+      "16192363",
+      "11739329",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "390000.0",
+      "390000.0",
+      "2026-12-17 08:32:46",
+      "G",
+      ""
+     ]
+    ]
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "5675610",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "1036662732",
+      "2025-09-17 12:32:10",
+      "A"
+     ],
+     [
+      "5692769",
+      "11739329",
+      "R",
+      "***",
+      "68001",
+      "900132571",
+      "2025-09-30 13:16:50",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-09-30 13:16:50",
+      "A"
+     ],
+     [
+      "5692770",
+      "11739329",
+      "R",
+      "***",
+      "68001",
+      "900132571",
+      "2025-09-30 13:16:50",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-09-30 13:16:51",
+      "A"
+     ],
+     [
+      "5692771",
+      "11739329",
+      "R",
+      "***",
+      "68001",
+      "900132571",
+      "2025-09-30 13:16:50",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-09-30 13:16:51",
+      "A"
+     ],
+     [
+      "5692772",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2025-09-30 13:16:51",
+      "A"
+     ],
+     [
+      "6046130",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "31570177",
+      "2026-03-16 08:55:28",
+      "A"
+     ],
+     [
+      "6046338",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "37860782",
+      "2026-03-16 09:48:54",
+      "A"
+     ],
+     [
+      "6046339",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "37860782",
+      "2026-03-16 09:48:56",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": [
+     [
+      "1717432",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "11739329",
+      "2026101529",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "998450",
+      "998450",
+      "0",
+      "390000",
+      "390000",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "ADMSISA",
+      "2026-12-17 08:38:47",
+      "6811",
+      "40",
+      "11181",
+      "06",
+      "02",
+      "0",
+      "***",
+      "***",
+      "10914156",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "N"
+     ]
+    ]
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1",
+      "1717432",
+      "14",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:46",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717432",
+      "15",
+      "***",
+      "***",
+      "C_COMUNES",
+      "2026-12-17 08:32:46",
+      "",
+      ""
+     ]
+    ]
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": [
+     [
+      "1352469",
+      "1717432",
+      "QA_EXITO_CTRL",
+      "2026-12-17 08:32:46",
+      "",
+      ""
+     ]
+    ]
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": [
+     [
+      "1412925",
+      "1352469",
+      "1",
+      "11739329",
+      "D",
+      "***",
+      "***",
+      "2026-12-17 08:32:46",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-17 08:34:13",
+      "ADMSISA",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ]
+   }
+  }
+ }
+}

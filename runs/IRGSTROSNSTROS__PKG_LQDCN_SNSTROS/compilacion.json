@@ -8,16 +8,16 @@
  "estado_actual": {
   "PACKAGE": {
    "estado": "VALID",
-   "ddl": "2026-11-25 11:37:03"
+   "ddl": "2026-12-02 14:46:42"
   },
   "PACKAGE BODY": {
    "estado": "VALID",
-   "ddl": "2026-11-25 11:54:58"
+   "ddl": "2026-12-17 10:03:56"
   }
  },
  "respaldo": [
-  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261202T194642Z\\PKG_LQDCN_SNSTROS.pks",
-  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261202T194642Z\\PKG_LQDCN_SNSTROS.pkb"
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261218T145224Z\\PKG_LQDCN_SNSTROS.pks",
+  "C:\\Proyectos\\Bolivar-SAI-apis\\PoC_Factory\\runs\\IRGSTROSNSTROS__PKG_LQDCN_SNSTROS\\respaldos_bd\\20261218T145224Z\\PKG_LQDCN_SNSTROS.pkb"
  ],
  "ejecutado_especificacion": "PKG_LQDCN_SNSTROS.pks",
  "ejecutado_cuerpo": "PKG_LQDCN_SNSTROS.pkb",
@@ -29,9 +29,12 @@
   },
   "PACKAGE BODY": {
    "estado": "VALID",
-   "ddl": "2026-12-02 14:46:42"
+   "ddl": "2026-12-18 09:52:24"
   }
  },
  "compila": true,
- "fecha": "2026-12-02T19:46:43+00:00"
+ "hallazgos_verify": 4,
+ "fecha_verify": "2026-12-18T14:51:37+00:00",
+ "hallazgos_aceptados": "DA-45 (D-37) aprobada por jidiaz. 4 hallazgos: 1 de la linea base (verify sin traza igual a la base) y 3 de la traza de diagnostico (PRC_TRZ fuera del diseno, DBMS_OUTPUT y su WHEN OTHERS THEN NULL).",
+ "fecha": "2026-12-18T14:52:25+00:00"
 }

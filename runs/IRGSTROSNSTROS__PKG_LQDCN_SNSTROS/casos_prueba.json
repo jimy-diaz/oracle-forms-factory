@@ -1354,16 +1354,26 @@
    ],
    "precondicion": "IF ENTRO = 0 THEN insertar_auditoria('RSGOS_VGNTES_NVDDES', TO_CHAR(SYSDATE), :AMS.AMS_CDGO_AMPRO, :DVA_RAM_CDGO, TO_CHAR(:DVA_NMRO_SLCTUD), TO_CHAR(:DVA_NMRO_PLZA), :GLOBAL.NOVEDAD_AUMENTO, NULL,NULL,NULL,NULL, 'RIVN_VLOR_DFRNCIA', TO_CHAR(:DRV_VLOR_CNSTTDO), TO_CHAR(:DRV_VLOR_AVSDO), :PARAMETER.P_CODIGO_MODULO, :PARAMETER.P_CODIGO_USUARIO, SYSDATE, 'Pasa el límite permitido', MENSAJE)",
    "esperado": {
-    "codigo": 0,
-    "constante": "C_OK",
-    "categoria": "OK",
+    "codigo": 1101,
+    "constante": "C_NTF_VALOR_MAYOR_ASEGURADO",
+    "categoria": "NOTIFICACION",
     "http": 200
    },
    "efecto_en_bd": [
     "RSGOS_VGNTES_NVDDES"
    ],
    "prioridad": "baja",
-   "descripcion": "En la rama de rechazo no bloqueante, si PRC_NOVEDADES deja ENTRO = 0 se registra auditoría 'Pasa el límite permitido' en RSGOS_VGNTES_NVDDES con el valor constituido y el avisado (campo RIVN_VLOR_DFRNCIA). Después se asignan ENTRO := 1 y RECHAZO := NULL (asignaciones sin efecto posterior)."
+   "descripcion": "En la rama de rechazo no bloqueante, si PRC_NOVEDADES deja ENTRO = 0 se registra auditoría 'Pasa el límite permitido' en RSGOS_VGNTES_NVDDES con el valor constituido y el avisado (campo RIVN_VLOR_DFRNCIA). Después se asignan ENTRO := 1 y RECHAZO := NULL (asignaciones sin efecto posterior).",
+   "reclasificado": {
+    "antes": {
+     "codigo": 0,
+     "constante": "C_OK",
+     "categoria": "OK",
+     "http": 200
+    },
+    "da": "DA-43",
+    "motivo": "El rechazo 14 (tipo I) no bloquea, PRC_NOVEDADES aplica el aumento y el paquete notifica 1101 por RN-097 (todo aumento notifica). Un aumento no puede terminar en 0. Evidencia: campaña CS-41 con COMMIT."
+   }
   },
   {
    "id": "TC-RN-229-A-1",

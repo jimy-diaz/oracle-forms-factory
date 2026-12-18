@@ -1,0 +1,97 @@
+{
+ "solicitud": 12389545,
+ "siniestro": 2026101524,
+ "mora": "2026-10-20",
+ "dias_desfase": null,
+ "codigo": 0,
+ "regla": null,
+ "mensaje": "Siniestro registrado",
+ "advertencias": "5020|INFORMACION ACTUALIZADA|",
+ "client_info": "LIMITE_COBERTURA: 100",
+ "oraculo": {
+  "tipo_poliza": "C",
+  "tarifa": "M",
+  "asegurado": {
+   "01": 1150000.0
+  },
+  "liquidacion_diaria_esperada": {
+   "01": 38333.33
+  },
+  "suma_canon_cuota": 1150000.0,
+  "nits_vigentes": 2
+ },
+ "antes": {
+  "aviso": [
+   [
+    2350000.0,
+    1150000.0
+   ]
+  ],
+  "amparo": [
+   [
+    2350000.0,
+    1150000.0
+   ]
+  ],
+  "conceptos": [
+   [
+    "01",
+    2350000.0,
+    1150000.0,
+    1
+   ]
+  ],
+  "desfase": [
+   [
+    0,
+    0.0
+   ]
+  ],
+  "deuda": [
+   [
+    "01",
+    1100000.0,
+    0.0
+   ]
+  ]
+ },
+ "despues": {
+  "aviso": [
+   [
+    2350000.0,
+    1000000.0
+   ]
+  ],
+  "amparo": [
+   [
+    2350000.0,
+    1000000.0
+   ]
+  ],
+  "conceptos": [
+   [
+    "01",
+    2350000.0,
+    1000000.0,
+    1
+   ]
+  ],
+  "desfase": [
+   [
+    0,
+    0.0
+   ]
+  ],
+  "deuda": [
+   [
+    "01",
+    1000000.0,
+    0.0
+   ]
+  ]
+ },
+ "no_restauradas_tras_rollback": [],
+ "bitacoras_autonomas": {
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": 1
+ }
+}

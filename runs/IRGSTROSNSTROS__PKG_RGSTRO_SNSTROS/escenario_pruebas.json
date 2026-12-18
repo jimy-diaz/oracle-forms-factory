@@ -854,8 +854,8 @@
     {
      "CNCPTO_VLOR": "01",
      "PRDOS": 1,
-     "VLOR_AVSDO": 1200000,
-     "VLOR_CNSTTDO": 1200000
+     "VLOR_AVSDO": 1900711,
+     "VLOR_CNSTTDO": 1900711
     },
     {
      "CNCPTO_VLOR": "ZZ",
@@ -864,7 +864,7 @@
      "VLOR_CNSTTDO": 1000000
     }
    ],
-   "datos": "Modificacion del siniestro 2026101484 con el concepto 01 (valido) y un segundo concepto ZZ inexistente. Debe llegar al ZZ y rechazar con 1022; devuelve 9999 con ORA-06502 porque PRC_VALIDAR_CONCEPTO_PRODUCTO lee VPR_VLOR_BSE (que vale RM01 para el concepto 01) en T_CONCEPTO_CTX.VLOR_BSE, declarado NUMBER"
+   "datos": "Modificacion del siniestro 2026101484 con el concepto 01 (valido) y un segundo concepto ZZ inexistente. Debe llegar al ZZ y rechazar con 1022; devuelve 9999 con ORA-06502 porque PRC_VALIDAR_CONCEPTO_PRODUCTO lee VPR_VLOR_BSE (que vale RM01 para el concepto 01) en T_CONCEPTO_CTX.VLOR_BSE, declarado NUMBER. Desde DA-46 (2026-12-18) el 01 va con su valor registrado (1.900.711, un periodo): con otro avisado la edicion del concepto registrado rechaza antes con RN-094 (1004 de liquidacion), como la forma."
   },
   {
    "id": "TC-RN-NEW-103-1-C01",
@@ -1829,6 +1829,205 @@
    ],
    "nota": "D-19 resuelto por DA-37: un siniestro registrado no cambia de mora (RN-NEW-38)",
    "datos": "Modificacion del siniestro 2026101484 (solicitud 6341511, mora 2026-10-01, aviso 2026-11-25) con mora 2026-10-02. Antes del DA-37 terminaba en 9999 por ORA-02292 (SNA_DVA_FK); ahora rechaza con 1039 antes de cargar conceptos, asi que la barrera ZZ no llega a evaluarse"
+  },
+  {
+   "id": "TC-RN-NEW-05-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10356279,
+    "P_CDGO_SUCURSAL": 6811,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 10356279 (sucursal 6811): el valor esperado sale de un SELECT a las tablas, llaves de póliza y ramo del aviso guardado (AVSOS_SNSTROS), que el POST-QUERY de SNA copia a la deuda; no de la salida del paquete (barrido del 2026-12-17)",
+   "comprobar": [
+    {
+     "campo": "NMRO_PLZA",
+     "igual": 11110
+    },
+    {
+     "campo": "CLSE_PLZA",
+     "igual": "00"
+    },
+    {
+     "campo": "RAM_CDGO",
+     "igual": "12"
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-11-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10356279,
+    "P_CDGO_SUCURSAL": 6811,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 10356279 (sucursal 6811): el valor esperado sale de un SELECT a las tablas, valor asegurado del primer concepto en RSGOS_VGNTES_AVLOR (RVL_VLOR), que es lo que busca F_VALORES_ASEGURADOS; no de la salida del paquete (barrido del 2026-12-17)",
+   "comprobar": [
+    {
+     "campo": "CONCEPTOS(1).CNCPTO_VLOR",
+     "igual": "01"
+    },
+    {
+     "campo": "CONCEPTOS(1).ASGRDO",
+     "igual": 2781890
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-082-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12500871,
+    "P_CDGO_SUCURSAL": 814,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY",
+    "P_CDGO_AMPRO": "04"
+   },
+   "datos": "Solicitud 12500871 (sucursal 814): el valor esperado sale de un SELECT a las tablas, con amparo adicional 04 la consulta no carga riesgos ni conceptos; control: sin amparo la misma solicitud carga riesgos y conceptos; no de la salida del paquete (barrido del 2026-12-17)",
+   "comprobar": [
+    {
+     "campo": "CONCEPTOS",
+     "igual": 0
+    },
+    {
+     "campo": "RIESGOS",
+     "igual": 0
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-110-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12500871,
+    "P_CDGO_SUCURSAL": 814,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY",
+    "P_CDGO_AMPRO": "05"
+   },
+   "datos": "Solicitud 12500871 (sucursal 814): el valor esperado sale de un SELECT a las tablas, con amparo adicional 05 no se carga ningún riesgo ni concepto automático; control: sin amparo la misma solicitud los carga; no de la salida del paquete (barrido del 2026-12-17)",
+   "comprobar": [
+    {
+     "campo": "CONCEPTOS",
+     "igual": 0
+    },
+    {
+     "campo": "RIESGOS",
+     "igual": 0
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-69-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12500871,
+    "P_CDGO_SUCURSAL": 814,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12500871 (sucursal 814): el valor esperado sale de un SELECT a las tablas, un concepto por cada fila de RSGOS_VGNTES_AVLOR del amparo 01, ordenados por concepto; el asegurado y el avisado mensual son RVL_VLOR (Mantis 25237); no de la salida del paquete (barrido del 2026-12-17)",
+   "comprobar": [
+    {
+     "campo": "CONCEPTOS",
+     "igual": 2
+    },
+    {
+     "campo": "CONCEPTOS(1).CNCPTO_VLOR",
+     "igual": "01"
+    },
+    {
+     "campo": "CONCEPTOS(1).ASGRDO",
+     "igual": 1064000
+    },
+    {
+     "campo": "CONCEPTOS(1).VLOR_AVSDO_MENSUAL",
+     "igual": 1064000
+    },
+    {
+     "campo": "CONCEPTOS(2).CNCPTO_VLOR",
+     "igual": "02"
+    },
+    {
+     "campo": "CONCEPTOS(2).ASGRDO",
+     "igual": 216000
+    },
+    {
+     "campo": "CONCEPTOS(2).VLOR_AVSDO_MENSUAL",
+     "igual": 216000
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-067-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12402741,
+    "P_CDGO_SUCURSAL": 7610,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY",
+    "P_USUARIO": "QA_DESOCUPACION"
+   },
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-17 (barrido_consulta.jsonl): solicitud 12402741, grupo desocupada, sucursal 7610, variante base; devolvió código 0 y advertencias [5019, 5011, 5017]",
+   "comprobar": [
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-10-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 11209572,
+    "P_CDGO_SUCURSAL": 513,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Semilla 5 del DBA (2026-12-17): siniestro propio 2026101497 con un solo concepto RE01 de 2 periodos, avisado 2.000.000 y constituido 600.000; la consulta sin mora toma la mora de la deuda vigente 2026-11-23 (DA-37). Esperado de la forma (POST-QUERY de VSN): en recuperación el constituido mensual es el total sin dividir, 600.000; dividido serían 300.000. El avisado mensual sí se divide: 1.000.000.",
+   "comprobar": [
+    {
+     "campo": "AVISOS",
+     "igual": 1
+    },
+    {
+     "campo": "CONCEPTOS(1).CNCPTO_VLOR",
+     "igual": "RE01"
+    },
+    {
+     "campo": "CONCEPTOS(1).VLOR_CNSTTDO_MENSUAL",
+     "igual": 600000
+    },
+    {
+     "campo": "CONCEPTOS(1).VLOR_AVSDO_MENSUAL",
+     "igual": 1000000
+    }
+   ]
+  },
+  {
+   "id": "TC-RN-NEW-67-1",
+   "operacion": "PRC_CONSULTAR_SOLICITUD",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12504089,
+    "P_CDGO_SUCURSAL": 2501,
+    "P_CDGO_COMPANIA": 40,
+    "P_FCHA_AVISO": "HOY"
+   },
+   "datos": "Solicitud 12504089 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, amparo básico del riesgo vigente (APR_TPO_AMPRO = 'B') y su RVA_VLOR_ASGRDO_FLTNTE; solo comprueba lo que la consulta devuelve en RIESGOS, no los campos internos SNA_/AMS_VLOR_*; no de la salida del paquete (barrido del 2026-12-17)",
+   "comprobar": [
+    {
+     "campo": "RIESGOS(1).CDGO_AMPRO",
+     "igual": "01"
+    },
+    {
+     "campo": "RIESGOS(1).VLOR_ASGRDO_FLTNTE",
+     "igual": 1400000
+    }
+   ]
   }
  ],
  "datos": {

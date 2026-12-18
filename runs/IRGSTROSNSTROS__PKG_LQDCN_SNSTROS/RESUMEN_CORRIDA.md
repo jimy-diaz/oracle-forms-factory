@@ -2,10 +2,10 @@
 
 **Forma:** `IRGSTROSNSTROS`  
 **Corrida:** `IRGSTROSNSTROS__PKG_LQDCN_SNSTROS`  
-**Generado por la fábrica de reglas:** 2026-12-03
+**Generado por la fábrica de reglas:** 2026-12-18
 
 - **Gate 1:** vigente (jidiaz, 2026-11-18)
-- **Gate 2:** vigente (jidiaz, 2026-12-02)
+- **Gate 2:** vigente (jidiaz, 2026-12-18)
 
 ## Flujo
 
@@ -156,9 +156,9 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 | Operaciones públicas | 6 |
 | Códigos de resultado | 34 |
 | Decisiones abiertas del diseño | 17 |
-| Cuerpo del paquete | 128 KB |
+| Cuerpo del paquete | 179 KB |
 | Hallazgos de verify | 1 |
-| Comentarios PENDIENTE en el código | 4 |
+| Comentarios PENDIENTE en el código | 3 |
 
 ### Operaciones públicas
 
@@ -169,17 +169,42 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 - `PRC_CAMBIAR_SEGURO`
 - `PRC_VALIDAR_EDICION_CONCEPTO`
 
+## Calidad y costo
+
+| Medida | Valor |
+|---|---|
+| Código corregido a mano (sin traza ni formato) | 0.9 % (34 de 3653 líneas) |
+| En las partes / solo en el .pkb | 1 / 33 |
+| Base de comparación | git 7f7d4f8 (2026-12-01): cota inferior, no incluye correcciones anteriores a ese commit |
+| Procedimientos corregidos a mano | 6 de 83 |
+| Líneas de traza agregadas (no cuentan) | 0 |
+| Invocaciones a agentes (fallidas) | 19 (1, 5%) |
+| Minutos de agente | 51.2 |
+| Pruebas ejecutadas en DEV (OK) | 12 (12, 100%) |
+
+### Procedimientos con más corrección manual
+
+| Unidad | Líneas corregidas |
+|---|---|
+| PRC_CARGAR_DATOS_POLIZA | 14 |
+| PRC_ORQ_GENERAR_LIQUIDACION | 7 |
+| PRC_ORQ_CARGAR_BASE | 5 |
+| (fuera de procedimientos) | 4 |
+| PRC_BORRAR_VALORES_LIQ_PENDIENTES | 2 |
+| PRC_APLICAR_TARIFA_PERIODO | 1 |
+| PRC_ORQ_LIQUIDAR_CAMBIO | 1 |
+
 ## Preguntas abiertas
 
-21 abiertas de 21 (sin contar las reglas implícitas). Responsable y prioridad son una sugerencia por palabras clave.
+20 abiertas de 20 (sin contar las reglas implícitas). Responsable y prioridad son una sugerencia por palabras clave.
 
 | Responsable | Alta | Media | Baja | Total |
 |---|---|---|---|---|
-| negocio | 5 | 8 | 0 | 13 |
+| negocio | 5 | 7 | 0 | 12 |
 | arquitectura | 2 | 5 | 0 | 7 |
 | dba | 0 | 1 | 0 | 1 |
 | otros | 0 | 0 | 0 | 0 |
-| Total | 7 | 14 | 0 | 21 |
+| Total | 7 | 13 | 0 | 20 |
 
 ### Prioridad alta
 

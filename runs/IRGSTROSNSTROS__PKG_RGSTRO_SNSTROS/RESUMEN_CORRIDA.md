@@ -2,10 +2,10 @@
 
 **Forma:** `IRGSTROSNSTROS`  
 **Corrida:** `IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS`  
-**Generado por la fábrica de reglas:** 2026-12-14
+**Generado por la fábrica de reglas:** 2026-12-18
 
 - **Gate 1:** vigente (jidiaz, 2026-11-18)
-- **Gate 2:** vigente (jidiaz, 2026-12-14)
+- **Gate 2:** vigente (jidiaz, 2026-12-18)
 
 ## Flujo
 
@@ -168,7 +168,7 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 | Operaciones públicas | 4 |
 | Códigos de resultado | 97 |
 | Decisiones abiertas del diseño | 18 |
-| Cuerpo del paquete | 485 KB |
+| Cuerpo del paquete | 494 KB |
 | Hallazgos de verify | 5 |
 | Comentarios PENDIENTE en el código | 14 |
 
@@ -183,29 +183,29 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 
 | Medida | Valor |
 |---|---|
-| Código corregido a mano (sin traza ni formato) | 1.7 % (152 de 9110 líneas) |
-| En las partes / solo en el .pkb | 135 / 17 |
+| Código corregido a mano (sin traza ni formato) | 1.9 % (175 de 9156 líneas) |
+| En las partes / solo en el .pkb | 158 / 17 |
 | Base de comparación | git 7f7d4f8 (2026-12-01): cota inferior, no incluye correcciones anteriores a ese commit |
-| Procedimientos corregidos a mano | 19 de 171 |
-| Líneas de traza agregadas (no cuentan) | 1186 |
+| Procedimientos corregidos a mano | 21 de 171 |
+| Líneas de traza agregadas (no cuentan) | 1195 |
 | Invocaciones a agentes (fallidas) | 145 (63, 43%) |
 | Minutos de agente | 303.9 |
-| Pruebas ejecutadas en DEV (OK) | 96 (96, 100%) |
+| Pruebas ejecutadas en DEV (OK) | 104 (104, 100%) |
 
 ### Procedimientos con más corrección manual
 
 | Unidad | Líneas corregidas |
 |---|---|
 | PRC_VERIFICAR_ESTUDIO_CABECERA | 36 |
-| PRC_ARMAR_ENTRADA_LIQUIDACION | 22 |
+| PRC_ARMAR_ENTRADA_LIQUIDACION | 24 |
 | PRC_CARGAR_ESTUDIO_SOLICITUD | 11 |
+| PRC_CALCULAR_TOTALES_CONCEPTO | 11 |
+| PRC_VALIDAR_CONCEPTO_PRODUCTO | 10 |
+| PRC_ORQ_VALIDAR_CONCEPTOS | 10 |
 | PRC_ORQ_VALIDAR_MODIFICACION | 9 |
 | PRC_TRZ | 9 |
 | PRC_VERIFICAR_MISMA_MORA | 8 |
-| PRC_CALCULAR_TOTALES_CONCEPTO | 7 |
 | PRC_CALCULAR_RANGO_COBRO | 7 |
-| PRC_INVOCAR_LIQUIDACION_ALTA | 6 |
-| PRC_INVOCAR_LIQUIDACION_CAMBIO | 6 |
 
 ## Preguntas abiertas
 

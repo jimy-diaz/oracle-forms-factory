@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-03",
+ "generado": "2026-12-18",
  "corrida": "ORGSNVDDES__PKG_NVDDES_AMPRS",
  "preguntas": [
   {
@@ -742,10 +742,10 @@
     "fuente": "L463-L473",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -772,10 +772,10 @@
     "fuente": "L475-L499",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -802,10 +802,10 @@
     "fuente": "L502-L519",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -832,10 +832,10 @@
     "fuente": "L521-L542",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -862,10 +862,10 @@
     "fuente": "L66-L82",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -892,10 +892,10 @@
     "fuente": "L86-L103",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -922,10 +922,10 @@
     "fuente": "L107-L138",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -950,10 +950,10 @@
     "fuente": "L107-L135",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -980,10 +980,10 @@
     "fuente": "L139-L153",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1010,10 +1010,10 @@
     "fuente": "L154-L159",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1040,10 +1040,10 @@
     "fuente": "L160-L173",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1073,10 +1073,10 @@
     "fuente": "L175-L242",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1106,10 +1106,10 @@
     "fuente": "L243-L307",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1138,10 +1138,10 @@
     "fuente": "L312-L363",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1169,10 +1169,10 @@
     "fuente": "L364-L416",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1199,10 +1199,10 @@
     "fuente": "L428-L452",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1486,8 +1486,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1515,8 +1515,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1545,8 +1545,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1574,8 +1574,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1603,8 +1603,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1632,8 +1632,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1661,8 +1661,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -1690,8 +1690,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -4359,10 +4359,10 @@
     "fuente": "L1986-L1998",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -4410,10 +4410,10 @@
     "fuente": "L2024-L2032",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -4440,10 +4440,10 @@
     "fuente": "L2034-L2047",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -4470,10 +4470,10 @@
     "fuente": "L2049-L2083",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -4500,10 +4500,10 @@
     "fuente": "L2084-L2112",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -4698,8 +4698,8 @@
     "fuente": "L11814-L11820",
     "puntaje": 8,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
+     "Escribe una tabla que el paquete también escribe",
      "El diseño ya menciona al objeto"
     ]
    }
@@ -4755,8 +4755,8 @@
     "fuente": "L11848-L11893",
     "puntaje": 8,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
+     "Escribe una tabla que el paquete también escribe",
      "El diseño ya menciona al objeto"
     ]
    }
@@ -4862,8 +4862,8 @@
     "fuente": "L12264-L12286",
     "puntaje": 8,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
+     "Escribe una tabla que el paquete también escribe",
      "El diseño ya menciona al objeto"
     ]
    }
@@ -7029,8 +7029,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7058,8 +7058,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7087,8 +7087,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7116,8 +7116,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7145,8 +7145,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7174,8 +7174,8 @@
     "puntaje": 7,
     "motivos": [
      "Escribe una tabla que el paquete también escribe",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7202,10 +7202,10 @@
     "fuente": "L12-L24",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7232,10 +7232,10 @@
     "fuente": "L43-L43",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7262,10 +7262,10 @@
     "fuente": "L45-L56",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7292,10 +7292,10 @@
     "fuente": "L57-L64",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7953,10 +7953,10 @@
     "fuente": "L33-L53",
     "puntaje": 10,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Toca una tabla de otra base (DB link)",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "Escribe una tabla que el paquete también escribe",
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -7985,8 +7985,8 @@
     "puntaje": 7,
     "motivos": [
      "Toca una tabla de otra base (DB link)",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -8015,8 +8015,8 @@
     "puntaje": 7,
     "motivos": [
      "Toca una tabla de otra base (DB link)",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -8045,8 +8045,8 @@
     "puntaje": 7,
     "motivos": [
      "Toca una tabla de otra base (DB link)",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -8074,8 +8074,8 @@
     "puntaje": 7,
     "motivos": [
      "Toca una tabla de otra base (DB link)",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -8103,8 +8103,8 @@
     "puntaje": 7,
     "motivos": [
      "Toca una tabla de otra base (DB link)",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -8132,8 +8132,8 @@
     "puntaje": 7,
     "motivos": [
      "Toca una tabla de otra base (DB link)",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -8161,8 +8161,8 @@
     "puntaje": 7,
     "motivos": [
      "Toca una tabla de otra base (DB link)",
-     "Su escritura dispara triggers en cascada",
-     "El diseño ya menciona al objeto"
+     "El diseño ya menciona al objeto",
+     "Su escritura dispara triggers en cascada"
     ]
    }
   },
@@ -12801,8 +12801,8 @@
     "fuente": "L22-L34",
     "puntaje": 7,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
+     "Escribe una tabla que el paquete también escribe",
      "Puede rechazar la operación con RAISE_APPLICATION_ERROR"
     ]
    }
@@ -12830,8 +12830,8 @@
     "fuente": "L36-L36",
     "puntaje": 7,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
+     "Escribe una tabla que el paquete también escribe",
      "Puede rechazar la operación con RAISE_APPLICATION_ERROR"
     ]
    }
@@ -12859,8 +12859,8 @@
     "fuente": "L38-L79",
     "puntaje": 7,
     "motivos": [
-     "Escribe una tabla que el paquete también escribe",
      "Hace COMMIT o ROLLBACK",
+     "Escribe una tabla que el paquete también escribe",
      "Puede rechazar la operación con RAISE_APPLICATION_ERROR"
     ]
    }

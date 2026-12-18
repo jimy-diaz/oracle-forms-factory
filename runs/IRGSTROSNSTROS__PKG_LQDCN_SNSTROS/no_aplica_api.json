@@ -1,0 +1,32 @@
+{
+ "descripcion": "Casos sin resultado observable en la API por diseño (lógica de pantalla, inalcanzables desde las operaciones públicas o resueltos por una rutina externa). No cuentan como ejecutados ni como pendientes: salen del denominador de la guía. Lo escribe tools/marcar_no_aplica_api.py.",
+ "da": "DA-47",
+ "fecha": "2026-12-18",
+ "categorias": [
+  "pantalla",
+  "inalcanzable",
+  "integracion_externa"
+ ],
+ "casos": {
+  "TC-RN-206-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "La fecha de la novedad (mora a las 12:01:06) solo la ve PKG_OPERACION: PRC_VALIDA_MANUAL compara fechas sin hora contra la vigencia y PRC_NOVEDADES guarda 01:01:00 sin importar lo que envíe el paquete (CS-22). No hay salida ni tabla donde comprobar la hora enviada."
+  },
+  "TC-RN-207-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "Todos los códigos que PKG_OPERACION.PRC_VALIDA_MANUAL asigna a su resultado (64 valores distintos en su código) están catalogados en RCHZOS_NVDDES del ramo 12, así que un rechazo no catalogado solo saldría si Operación cambiara."
+  },
+  "TC-RN-228-A-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "Con D-37 corregido (DA-45, 2026-12-18) el cambio de liquidación solo entra si el avisado total cambia, y entonces PRC_CALCULAR_FECHAS_PRIMER_MES sube el desde a la mora antes de validar; en DEV no hay riesgos vigentes del ramo 12 sin RVI_FCHA_DSDE_ACTUAL. El 1011 solo salía por el defecto (PROPUESTA_D37)."
+  },
+  "TC-RN-228-B-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "En modo cambiar PRC_FORZAR_PERIODO_CAMBIO deja el valor del período 2 en 0, así que el período 2 nunca se liquida y su fecha desde no se valida (PROPUESTA_D37)."
+  }
+ }
+}

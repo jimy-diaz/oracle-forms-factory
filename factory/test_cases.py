@@ -20,6 +20,7 @@ from factory.test_scenario import call_declaration, entrada_assignments, is_enab
 
 CASES_FILE = "casos_prueba.json"
 CASES_DOC = "CASOS_PRUEBA.md"
+ADJUSTMENTS_FILE = "ajustes_catalogo.json"
 TESTS_DIR = "pruebas"
 HIGH_PRIORITY_TYPES = frozenset({"persistencia", "calculo", "integracion", "seguridad"})
 IDENT_RE = re.compile(r"[^A-Za-z0-9_]")
@@ -136,11 +137,44 @@ def build_happy_path_cases(design: dict) -> list[dict]:
     ]
 
 
+def apply_catalog_adjustments(run_dir: Path, cases: list[dict]) -> list[dict]:
+    """Aplica `ajustes_catalogo.json`: cambia el resultado esperado de casos por decisión de la persona aprobadora.
+
+    El archivo evita editar `design.json` (que invalida el Gate 2) y sobrevive a regenerar `casos_prueba.json`. Cada
+    caso ajustado conserva el esperado anterior y la decisión en `reclasificado`.
+
+    Args:
+        run_dir: carpeta de la corrida.
+        cases: casos derivados de las reglas y el diseño.
+
+    Returns:
+        Los mismos casos, con el esperado ajustado donde el archivo lo indica.
+
+    Raises:
+        ValueError: si el archivo nombra un caso que ya no existe o le falta un campo.
+    """
+    path = run_dir / ADJUSTMENTS_FILE
+    if not path.exists():
+        return cases
+    adjustments = json.loads(path.read_text(encoding="utf-8"))["casos"]
+    by_id = {case["id"]: case for case in cases}
+    for case_id, adjustment in adjustments.items():
+        if case_id not in by_id:
+            raise ValueError(f"{ADJUSTMENTS_FILE}: el caso {case_id} ya no existe en el catálogo")
+        missing = {"codigo", "constante", "categoria", "http", "da", "motivo"} - set(adjustment)
+        if missing:
+            raise ValueError(f"{ADJUSTMENTS_FILE}: al caso {case_id} le faltan {sorted(missing)}")
+        case = by_id[case_id]
+        case["reclasificado"] = {"antes": case["esperado"], "da": adjustment["da"], "motivo": adjustment["motivo"]}
+        case["esperado"] = {key: adjustment[key] for key in ("codigo", "constante", "categoria", "http")}
+    return cases
+
+
 def build_cases(run_dir: Path) -> list[dict]:
     """Todos los casos de la corrida, ordenados por prioridad y regla."""
     rules = _load(run_dir, "rules.json")
     design = _load(run_dir, "design.json")
-    cases = build_happy_path_cases(design) + build_rule_cases(rules, design)
+    cases = apply_catalog_adjustments(run_dir, build_happy_path_cases(design) + build_rule_cases(rules, design))
     order = {"alta": 0, "media": 1, "baja": 2}
     return sorted(cases, key=lambda case: (order[case["prioridad"]], case["id"]))
 

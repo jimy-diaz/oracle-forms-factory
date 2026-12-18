@@ -1718,6 +1718,7 @@ P_SERVER_ERR = 1 AND constraint_name NOT IN ('DVA_PK','SNA_PK','AMS_PK','VSN_PK'
 **Mensaje al usuario:** message(P_SERVER_MSG) (texto del servidor)
 **Origen en la forma:** CGTE$CHECK_CONSTRAINT_VIO · `fmt:L9479-L9524`
 **Se implementa en:** `PRC_MAPEAR_PK_DUPLICADA`
+**Decisiones del aprobador:** DA-48: TC-RN-148-1 y TC-RN-149-1 esperan 1111 (corrige DA-42 para estos dos casos)
 
 ### RN-256-B · Los errores definidos por el usuario se muestran con el texto del servidor
 
@@ -2310,6 +2311,7 @@ PK_TERCEROS.CLIENTE_RESTRINGIDO(TPO_IDEN,NMRO_IDEN,ESTA,TIPO_RES,MENSAJE,:PARAME
 **Tablas:** `RSGOS_RCBOS_NITS`
 **Se implementa en:** `PRC_VERIFICAR_RESTRINGIDOS_POR_FUENTE`
 **Preguntas abiertas:** D-02: RN-021 y otros mensajes que la forma mostraba con E y FALSE (no bloqueaban): RN-021, RN-NE
+**Decisiones del aprobador:** DA-47: estado "No aplica a la API" para los casos sin resultado observable en la API
 
 ### RN-235-B · Se verifica si el arrendatario del riesgo vigente es cliente restringido
 
@@ -2893,6 +2895,7 @@ IF :GLOBAL.INSERTAR_RECUPERACION = 'S' THEN INSERTAR_RECUPERACION(:DVA_DIAS_DSFS
 **Origen en la forma:** POST-INSERT (AMS) · `fmt:L5518-L5527`
 **Tablas:** `VLRES_SNSTROS`
 **Se implementa en:** `PRC_ORQ_PERSISTIR_CABECERA_ALTA`
+**Decisiones del aprobador:** DA-40: RE01 conserva el valor calculado por CALCULAR_DESFASE y no el desfase total (D-24)
 
 ### RN-105-B · Cualquier error tras crear el amparo se muestra como error con prefijo 2
 
@@ -3886,6 +3889,7 @@ var.var_ram_cdgo = :vsn_ram_cdgo AND var.var_cdgo_ampro = :vsn_cdgo_ampro AND vp
 **Origen en la forma:** LOV CGFK$VSN_CNCPTO_VLOR · `fmt:L15415`
 **Tablas:** `VLRES_AMPRO_PRDCTO`, `VLRES_PRDCTO`
 **Se implementa en:** `PRC_VALIDAR_CONCEPTO_PRODUCTO`
+**Decisiones del aprobador:** DA-38: el filtro de estado de cuenta R de RN-NEW-90 aplica solo a los conceptos digitados (D-8)
 
 ### RN-086 · Cambiar los periodos del canon a un valor distinto de 2 solo informa al usuario
 
@@ -4135,6 +4139,7 @@ VSN_PRDOS > 0
 
 **Origen en la forma:** PRE-UPDATE (VSN) · `fmt:L6376-L6385`
 **Se implementa en:** `PRC_CALCULAR_TOTALES_CONCEPTO`
+**Decisiones del aprobador:** DA-44: con aviso de aumento la modificación iguala el constituido de 01 y 02 al avisado (D-42); DA-46: los totales y la edición de un concepto registrado se calculan con EXISTE ya marcado (D-43)
 
 ### RN-171 · En recuperaciones el valor constituido es el avisado dividido por los periodos
 
@@ -4424,7 +4429,7 @@ IF :VSN.VSN_CNCPTO_VLOR IN ('01','02') THEN PR_ENVIA_LIQUIDACION
 **Origen en la forma:** POST-INSERT (VSN) · `fmt:L6592-L6820`
 **Tablas:** `VLRES_LQDCION`, `LQDCNES_DTLLE`, `LQDCNES`
 **Se implementa en:** `PRC_INVOCAR_LIQUIDACION_ALTA`
-**Decisiones del aprobador:** DA-35: un canon o cuota digitados sin periodos se registran sin liquidación (D-15)
+**Decisiones del aprobador:** DA-35: un canon o cuota digitados sin periodos se registran sin liquidación (D-15); DA-39: el periodo 2 sin fecha desde no se envía a liquidación (D-23)
 
 ### RN-NEW-91 · Un cambio de valor avisado envía a liquidación según sea aviso de aumento o no
 
@@ -4593,6 +4598,7 @@ V_VALOR := (:DVA_DIAS_DSFSE/30) * (P_VLRES_SNSTRO.RVL_VLOR); VSN_PRDOS = :DVA_DI
 **Origen en la forma:** CALCULAR_DESFASE | INSERTAR_RECUPERACION · `fmt:L14749-L14836, fmt:L13532-L13569`
 **Tablas:** `VLRES_SNSTROS`
 **Se implementa en:** `PRC_CALCULAR_CONCEPTOS_DESFASE`
+**Decisiones del aprobador:** DA-40: RE01 conserva el valor calculado por CALCULAR_DESFASE y no el desfase total (D-24)
 
 ### RN-201 · El concepto asegurado 01 se recupera como RE01 y cualquier otro como RE02
 
@@ -4659,6 +4665,7 @@ UPDATE VLRES_SNSTROS SET VSN_VLOR_AVSDO = :DVA_VLOR_DSFSE, VSN_PRDOS = :DVA_DIAS
 **Tablas:** `VLRES_SNSTROS`
 **Se implementa en:** `PRC_UPSERT_RE01_DESDE_DESFASE`
 **Preguntas abiertas:** D-14: RN-202: el UPDATE de RE01 usa ROUND(DIAS/30) y el INSERT DIAS/30 sin redondeo.
+**Decisiones del aprobador:** DA-40: RE01 conserva el valor calculado por CALCULAR_DESFASE y no el desfase total (D-24)
 
 ### RN-079-B · Cada concepto de recuperación se actualiza en los valores del siniestro o se inserta si no existe
 
@@ -4676,6 +4683,7 @@ UPDATE VLRES_SNSTROS SET VSN_VLOR_AVSDO = V_VALOR, VSN_PRDOS = :DVA_DIAS_DSFSE/3
 **Origen en la forma:** CALCULAR_DESFASE · `fmt:L14749-L14836`
 **Tablas:** `VLRES_SNSTROS`
 **Se implementa en:** `PRC_UPSERT_RECUPERACION_CONCEPTOS`
+**Decisiones del aprobador:** DA-40: RE01 conserva el valor calculado por CALCULAR_DESFASE y no el desfase total (D-24)
 
 ### RN-202 · La recuperación RE01 del amparo 01 se actualiza si existe y se inserta si no
 

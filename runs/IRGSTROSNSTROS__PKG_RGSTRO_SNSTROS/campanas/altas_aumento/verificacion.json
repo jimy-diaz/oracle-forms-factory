@@ -1,0 +1,105 @@
+{
+ "fecha": "2026-12-17T10:39:34",
+ "fecha_ensayo": "2026-12-17T10:20:46",
+ "linea_base": "2026-12-17T10:28:46",
+ "reportes": [
+  "reporte_newman_20261217T103006.json"
+ ],
+ "casos": [
+  {
+   "id": "A1",
+   "rama": "mixto_abierto",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "B1",
+   "rama": "mixto_abierto",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "C1",
+   "rama": "mixto_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "C2",
+   "rama": "mixto_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "D1",
+   "rama": "mixto_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "D2",
+   "rama": "mixto_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "E1",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "E2",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "F1",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "F2",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  }
+ ],
+ "hallazgos": [],
+ "autonomas": {
+  "CO532_AUD_DIST": 60,
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": 4
+ }
+}

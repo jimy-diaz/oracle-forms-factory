@@ -1,26 +1,22 @@
 {
  "casos": [
   {
-   "id": "TC-RN-030-1",
+   "id": "TC-RN-067-1",
    "operacion": "PRC_CONSULTAR_SOLICITUD",
    "entrada": {
-    "P_NMRO_SLCTUD": 15591,
-    "P_CDGO_SUCURSAL": 2501,
+    "P_NMRO_SLCTUD": 12402741,
+    "P_CDGO_SUCURSAL": 7610,
     "P_CDGO_COMPANIA": 40,
-    "P_FCHA_AVISO": "HOY"
+    "P_FCHA_AVISO": "HOY",
+    "P_USUARIO": "QA_DESOCUPACION"
    },
-   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 15591, grupo giro_sin_fecha_poliza, sucursal 2501, variante base; devolvió código 1015 regla RN-030"
-  },
-  {
-   "id": "TC-RN-029-A-1",
-   "operacion": "PRC_CONSULTAR_SOLICITUD",
-   "entrada": {
-    "P_NMRO_SLCTUD": 10831172,
-    "P_CDGO_SUCURSAL": 2501,
-    "P_CDGO_COMPANIA": 40,
-    "P_FCHA_AVISO": "HOY"
-   },
-   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-10 (barrido_consulta.jsonl): solicitud 10831172, grupo individual_fin_cercano, sucursal 2501, variante base; devolvió código 1011 regla RN-029-A"
+   "datos": "Barrido de PRC_CONSULTAR_SOLICITUD del 2026-12-17 (barrido_consulta.jsonl): solicitud 12402741, grupo desocupada, sucursal 7610, variante base; devolvió código 0 y advertencias [5019, 5011, 5017]",
+   "comprobar": [
+    {
+     "campo": "FCHA_PGO",
+     "no_nulo": true
+    }
+   ]
   }
  ],
  "sin_dato": [
@@ -59,10 +55,6 @@
   {
    "id": "TC-RN-028-A-1",
    "motivo": "el barrido no encontró una solicitud que dé 1008 con la regla RN-028-A"
-  },
-  {
-   "id": "TC-RN-067-1",
-   "motivo": "el barrido no encontró una solicitud que dé 5017 con la regla RN-067"
   },
   {
    "id": "TC-RN-116-B-1",

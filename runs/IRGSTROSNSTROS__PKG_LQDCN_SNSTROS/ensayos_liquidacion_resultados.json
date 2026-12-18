@@ -1,0 +1,876 @@
+{
+  "ENS-BORRAR-01": {
+    "id": "ENS-BORRAR-01",
+    "catalogo": [
+      "TC-OP-PRC_BORRAR_LIQUIDACION_CONCEPTO",
+      "TC-RN-229-A-1"
+    ],
+    "operacion": "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 3,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 1
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-30",
+          "dias": "30",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "3333.33",
+          "original": "3333.33"
+        }
+      ],
+      "AMNTOS_SNSTROS": [
+        {
+          "fecha": "2026-11-01",
+          "concepto": "01",
+          "valor": "1900711.0"
+        }
+      ]
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [
+      "PRC_GENERAR_LIQUIDACION"
+    ],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-CAMBIAR-01": {
+    "id": "ENS-CAMBIAR-01",
+    "catalogo": [
+      "TC-OP-PRC_CAMBIAR_LIQUIDACION",
+      "TC-RN-227-D-1",
+      "TC-RN-NEW-18-1",
+      "TC-RN-NEW-05-1",
+      "TC-RN-227-A-1",
+      "TC-RN-227-B-1"
+    ],
+    "operacion": "PRC_CAMBIAR_LIQUIDACION",
+    "esperado": 1102,
+    "codigo": 1102,
+    "regla": "RN-NEW-05",
+    "mensaje": "NO ESTA VIGENTE DEBE BUSCAR EN HSTRCO",
+    "antes": {
+      "LQDCNES_DTLLE": 5,
+      "VLRES_LQDCION": 6,
+      "AMNTOS_SNSTROS": 4
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 5,
+      "VLRES_LQDCION": 6,
+      "AMNTOS_SNSTROS": 4
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 4,
+      "VLRES_LQDCION": 5,
+      "AMNTOS_SNSTROS": 4
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 4,
+      "VLRES_LQDCION": 5,
+      "AMNTOS_SNSTROS": 4
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-09-01",
+          "hasta": "2026-10-31",
+          "dias": "60",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "50000.0",
+          "original": "50000.0"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-09-01",
+          "hasta": "2026-09-30",
+          "dias": "30",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "3333.33",
+          "original": "3333.33"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [
+      "PRC_GENERAR_LIQUIDACION"
+    ],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-01": {
+    "id": "ENS-GENERAR-01",
+    "catalogo": [
+      "TC-OP-PRC_GENERAR_LIQUIDACION",
+      "TC-RN-215-1",
+      "TC-RN-NEW-19-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 3,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-30",
+          "dias": "30",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "3333.33",
+          "original": "3333.33"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-02": {
+    "id": "ENS-GENERAR-02",
+    "catalogo": [
+      "TC-RN-218-A-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 3,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-30",
+          "dias": "30",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "3333.33",
+          "original": "3333.33"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-03": {
+    "id": "ENS-GENERAR-03",
+    "catalogo": [
+      "TC-RN-218-A-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 3,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-30",
+          "dias": "30",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "2000.0",
+          "original": "2000.0"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-04": {
+    "id": "ENS-GENERAR-04",
+    "catalogo": [
+      "TC-RN-217-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 3,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-31",
+          "dias": "30",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "3333.33",
+          "original": "3333.33"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-CUOTA-01": {
+    "id": "ENS-CUOTA-01",
+    "catalogo": [
+      "TC-OP-PRC_VALIDAR_CUOTA",
+      "TC-RN-NEW-14-1"
+    ],
+    "operacion": "PRC_VALIDAR_CUOTA",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 29
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 30
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 29
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 29
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": [
+        {
+          "fecha": "2026-11-10",
+          "concepto": "02",
+          "valor": "0.0"
+        }
+      ]
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-05": {
+    "id": "ENS-GENERAR-05",
+    "catalogo": [
+      "TC-RN-218-B-1",
+      "TC-RN-NEW-21-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 3,
+      "VLRES_LQDCION": 4,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-15",
+          "dias": "15",
+          "estado": "01"
+        },
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "2",
+          "desde": "2026-10-16",
+          "hasta": "2026-10-30",
+          "dias": "15",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "1333.33",
+          "original": "1333.33"
+        },
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "2",
+          "concepto": "01",
+          "valor": "2000.0",
+          "original": "2000.0"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-06": {
+    "id": "ENS-GENERAR-06",
+    "catalogo": [
+      "TC-RN-218-B-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 3,
+      "VLRES_LQDCION": 4,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-10-01",
+          "hasta": "2026-10-15",
+          "dias": "15",
+          "estado": "01"
+        },
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "2",
+          "desde": "2026-10-16",
+          "hasta": "2026-10-30",
+          "dias": "15",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "5000.0",
+          "original": "5000.0"
+        },
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "2",
+          "concepto": "01",
+          "valor": "2000.0",
+          "original": "2000.0"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-07": {
+    "id": "ENS-GENERAR-07",
+    "catalogo": [
+      "TC-RN-216-A-1",
+      "TC-RN-216-B-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 3,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "desde": "2026-10-16",
+          "hasta": "2026-10-15",
+          "dias": "0",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "1",
+          "concepto": "01",
+          "valor": "3333.33",
+          "original": "3333.33"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-SEGURO-01": {
+    "id": "ENS-SEGURO-01",
+    "catalogo": [
+      "TC-RN-NEW-02-1"
+    ],
+    "operacion": "PRC_CAMBIAR_SEGURO",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 2
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-08": {
+    "id": "ENS-GENERAR-08",
+    "catalogo": [
+      "TC-RN-220-C-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 1,
+      "AMNTOS_SNSTROS": 0
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 0
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 1,
+      "AMNTOS_SNSTROS": 0
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 1,
+      "AMNTOS_SNSTROS": 0
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "2",
+          "desde": "2026-10-30",
+          "hasta": "2026-11-15",
+          "dias": "0",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "2",
+          "concepto": "01",
+          "valor": "33333.33",
+          "original": "33333.33"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  },
+  "ENS-GENERAR-09": {
+    "id": "ENS-GENERAR-09",
+    "catalogo": [
+      "TC-RN-219-A-1"
+    ],
+    "operacion": "PRC_GENERAR_LIQUIDACION",
+    "esperado": 0,
+    "codigo": 0,
+    "regla": null,
+    "mensaje": null,
+    "antes": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 0
+    },
+    "durante": {
+      "LQDCNES_DTLLE": 2,
+      "VLRES_LQDCION": 3,
+      "AMNTOS_SNSTROS": 0
+    },
+    "despues_otra_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 0
+    },
+    "despues_misma_sesion": {
+      "LQDCNES_DTLLE": 1,
+      "VLRES_LQDCION": 2,
+      "AMNTOS_SNSTROS": 0
+    },
+    "filas_nuevas": {
+      "LQDCNES_DTLLE": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "2",
+          "desde": "2026-10-30",
+          "hasta": "2026-11-15",
+          "dias": "16",
+          "estado": "01"
+        }
+      ],
+      "VLRES_LQDCION": [
+        {
+          "tipo": "04",
+          "periodo": "122026",
+          "serie": "2",
+          "concepto": "01",
+          "valor": "92666.67",
+          "original": "92666.67"
+        }
+      ],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_quitadas": {
+      "LQDCNES_DTLLE": [],
+      "VLRES_LQDCION": [],
+      "AMNTOS_SNSTROS": []
+    },
+    "filas_esperadas_faltantes": [],
+    "previos": [],
+    "volvio_al_estado_inicial": true,
+    "resultado": "OK"
+  }
+}

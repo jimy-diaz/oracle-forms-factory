@@ -1,0 +1,165 @@
+{
+ "descripcion": "Resultados esperados ajustados por la persona aprobadora sin tocar design.json. Los aplica la fase pruebas.",
+ "casos": {
+  "TC-RN-148-1": {
+   "codigo": 1111,
+   "constante": "C_ERR_REGISTRO_DUPLICADO",
+   "categoria": "CONFLICTO",
+   "http": 409,
+   "da": "DA-48",
+   "motivo": "DA-48 (corrige DA-42): el ajuste de canon (148) y de cuota (149) se inserta en AMNTOS_SNSTROS con la llave fija AMN_PK (siniestro, ramo, amparo, concepto y AMN_FCHA_ACTLZCION = mora a las 09:08:06), igual en la forma y en el paquete. La falla de base real es la llave duplicada (ORA-00001), que PRC_MAPEAR_EXCEPCION traduce a 1111 por PRC_MAPEAR_PK_DUPLICADA (RN-256-A)."
+  },
+  "TC-RN-149-1": {
+   "codigo": 1111,
+   "constante": "C_ERR_REGISTRO_DUPLICADO",
+   "categoria": "CONFLICTO",
+   "http": 409,
+   "da": "DA-48",
+   "motivo": "DA-48 (corrige DA-42): el ajuste de canon (148) y de cuota (149) se inserta en AMNTOS_SNSTROS con la llave fija AMN_PK (siniestro, ramo, amparo, concepto y AMN_FCHA_ACTLZCION = mora a las 09:08:06), igual en la forma y en el paquete. La falla de base real es la llave duplicada (ORA-00001), que PRC_MAPEAR_EXCEPCION traduce a 1111 por PRC_MAPEAR_PK_DUPLICADA (RN-256-A)."
+  },
+  "TC-RN-154-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-173-A-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-173-B-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-174-A-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-175-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-176-A-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-176-B-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-177-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-178-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-179-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-180-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-NEW-99-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+  },
+  "TC-RN-238-A-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1308) que el paquete no asigna."
+  },
+  "TC-RN-238-B-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1308) que el paquete no asigna."
+  },
+  "TC-RN-239-A-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1308) que el paquete no asigna."
+  },
+  "TC-RN-NEW-19-1": {
+   "codigo": 9999,
+   "constante": "C_ERR_INTERNO",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (3005) que el paquete no asigna."
+  },
+  "TC-RN-155-B-1": {
+   "codigo": 3005,
+   "constante": "C_ERR_PERSISTENCIA_GENERICA",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "La rutina de la regla asigna 3005 con su propio mensaje en la rama que ya cubre este caso; el catálogo esperaba 1309."
+  },
+  "TC-RN-150-1": {
+   "codigo": 3005,
+   "constante": "C_ERR_PERSISTENCIA_GENERICA",
+   "categoria": "INTERNO",
+   "http": 500,
+   "da": "DA-42",
+   "motivo": "La rutina de la regla asigna 3005 con su propio mensaje en la rama que ya cubre este caso; el catálogo esperaba 1204."
+  }
+ }
+}

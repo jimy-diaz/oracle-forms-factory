@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14",
+ "generado": "2026-12-15",
  "corrida": "IRGSTROSNSTROS__PKG_LQDCN_SNSTROS",
  "forma": "IRGSTROSNSTROS",
  "paquete": "PKG_LQDCN_SNSTROS",
@@ -3058,7 +3058,7 @@
    "casos": [
     "TC-RN-NEW-02-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-095",
@@ -3203,7 +3203,7 @@
    "casos": [
     "TC-RN-NEW-05-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-06",
@@ -3447,7 +3447,7 @@
    "casos": [
     "TC-RN-NEW-10-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-210-A",
@@ -3681,7 +3681,7 @@
    "casos": [
     "TC-RN-NEW-14-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-NEW-15",
@@ -3767,7 +3767,7 @@
    "casos": [
     "TC-RN-NEW-19-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-215",
@@ -3787,7 +3787,7 @@
    "casos": [
     "TC-RN-215-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-216-A",
@@ -3807,7 +3807,7 @@
    "casos": [
     "TC-RN-216-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-216-B",
@@ -3827,7 +3827,7 @@
    "casos": [
     "TC-RN-216-B-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-217",
@@ -3847,7 +3847,7 @@
    "casos": [
     "TC-RN-217-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-218-A",
@@ -3867,7 +3867,7 @@
    "casos": [
     "TC-RN-218-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-218-B",
@@ -3887,7 +3887,7 @@
    "casos": [
     "TC-RN-218-B-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-219-A",
@@ -4111,7 +4111,7 @@
    "casos": [
     "TC-RN-NEW-21-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-228-A",
@@ -4174,7 +4174,7 @@
    "casos": [
     "TC-RN-227-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-227-B",
@@ -4196,7 +4196,7 @@
    "casos": [
     "TC-RN-227-B-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-227-C",
@@ -4238,7 +4238,7 @@
    "casos": [
     "TC-RN-227-D-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-229-A",
@@ -4258,7 +4258,7 @@
    "casos": [
     "TC-RN-229-A-1"
    ],
-   "estado": "con_caso"
+   "estado": "verificada"
   },
   {
    "rn": "RN-229-B",
@@ -4391,8 +4391,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -4410,10 +4410,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-BORRAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-229: al borrar un concepto se borran sus aumentos, sus valores de liquidacion pendientes (estado 01) y el detalle del periodo. Se deja antes una liquidacion pendiente del periodo vigente con generar, en la misma sesion. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-OP-PRC_CAMBIAR_LIQUIDACION",
@@ -4431,8 +4431,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -4450,10 +4450,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-OP-PRC_CAMBIAR_SEGURO",
@@ -4492,7 +4492,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -4511,8 +4511,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -4530,10 +4530,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-215: el tipo de liquidacion es 04. RN-218-A: con un periodo y valor igual al avisado se liquida el avisado (100000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-OP-PRC_VALIDAR_CUOTA",
@@ -4551,8 +4551,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -4570,10 +4570,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-CUOTA-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-NEW-14: validar cuota asegura el aumento 02 (cuota) de cada aumento 01 de la solicitud, siniestro y mora. Con un aumento 01 sin su 02 en la misma fecha, inserta el 02. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-OP-PRC_VALIDAR_EDICION_CONCEPTO",
@@ -4650,7 +4650,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada.",
+   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. En la campaña con COMMIT del 2026-12-15 los siniestros propios (todos de solicitudes retiradas) terminan en 1009 en PRC_NOVEDADES antes de llegar a esta regla. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -4690,7 +4690,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -4730,7 +4730,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -4770,7 +4770,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -4937,7 +4937,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -5063,8 +5063,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5082,10 +5082,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-215: el tipo de liquidacion es 04. RN-218-A: con un periodo y valor igual al avisado se liquida el avisado (100000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-216-A-1",
@@ -5104,8 +5104,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5123,10 +5123,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-07 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-216-A: dos periodos con el mismo valor (50000) se unifican en uno de 100000 (una sola serie). RN-216-B: con mora dia 01 el desde del periodo unificado pasa a ser el desde del periodo 2 (2026-10-16) y el hasta queda en 2026-10-15. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-216-B-1",
@@ -5145,8 +5145,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5164,10 +5164,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-07 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-216-A: dos periodos con el mismo valor (50000) se unifican en uno de 100000 (una sola serie). RN-216-B: con mora dia 01 el desde del periodo unificado pasa a ser el desde del periodo 2 (2026-10-16) y el hasta queda en 2026-10-15. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-217-1",
@@ -5186,8 +5186,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5205,10 +5205,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-04 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-217: con 30 dias, periodo 2 en 0, rango real mayor de 30 y mora dia 01, la fecha hasta se reduce un dia: 2026-10-31. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-218-A-1",
@@ -5227,8 +5227,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5246,10 +5246,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-03 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-218-A: si el valor del periodo (60000) es menor que el avisado (100000), se liquida el menor: 60000. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-218-B-1",
@@ -5268,8 +5268,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5287,10 +5287,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-06 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-218-B: con valores distintos y ambos periodos distintos de cero, si el valor del periodo 1 (150000) es mayor o igual que el avisado se toma ese valor; el periodo 2 (60000), menor que el avisado, toma el suyo. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-219-A-1",
@@ -5612,8 +5612,8 @@
     "categoria": "VALIDACION",
     "http": 422
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5644,10 +5644,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
-   "categoria": "No automatizable"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-227-B-1",
@@ -5666,8 +5666,8 @@
     "categoria": "VALIDACION",
     "http": 422
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5692,10 +5692,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
-   "categoria": "No automatizable"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-227-C-1",
@@ -5761,8 +5761,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -5780,10 +5780,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-229-B-1",
@@ -6069,7 +6069,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -6109,7 +6109,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -6128,8 +6128,8 @@
     "categoria": "NOTIFICACION",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -6149,10 +6149,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "El aviso 1102 (riesgo no vigente) no detiene el cambio de liquidación: la operación sigue hasta borrar e insertar la liquidación. Se ve en un ensayo controlado con ROLLBACK, no en un caso de rechazo.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-07-1",
@@ -6271,7 +6271,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada.",
+   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. En la campaña con COMMIT del 2026-12-15 los siniestros propios (todos de solicitudes retiradas) terminan en 1009 en PRC_NOVEDADES antes de llegar a esta regla. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -6397,7 +6397,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -6439,7 +6439,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -6458,8 +6458,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -6477,10 +6477,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-19-1",
@@ -6498,8 +6498,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -6517,10 +6517,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-215: el tipo de liquidacion es 04. RN-218-A: con un periodo y valor igual al avisado se liquida el avisado (100000). Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-20-1",
@@ -6638,7 +6638,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada.",
+   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. En la campaña con COMMIT del 2026-12-15 los siniestros propios (todos de solicitudes retiradas) terminan en 1009 en PRC_NOVEDADES antes de llegar a esta regla. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -6794,7 +6794,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada.",
+   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. En la campaña con COMMIT del 2026-12-15 los siniestros propios (todos de solicitudes retiradas) terminan en 1009 en PRC_NOVEDADES antes de llegar a esta regla. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -6834,7 +6834,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada.",
+   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. En la campaña con COMMIT del 2026-12-15 los siniestros propios (todos de solicitudes retiradas) terminan en 1009 en PRC_NOVEDADES antes de llegar a esta regla. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -6875,7 +6875,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada.",
+   "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. En la campaña con COMMIT del 2026-12-15 los siniestros propios (todos de solicitudes retiradas) terminan en 1009 en PRC_NOVEDADES antes de llegar a esta regla. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -7092,8 +7092,8 @@
     "categoria": "VALIDACION",
     "http": 422
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -7111,10 +7111,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos.",
-   "categoria": "No automatizable"
+   "via": "commit",
+   "evidencia": "Campana CS-01 con COMMIT en DEV sobre un siniestro propio: codigo 1009 (RN-NEW-10) como se esperaba. RN-NEW-10: recuperacion RE01 de una retirada (sin asegurado vigente) con avisado mensual 3100000 (total 6200000 contra 6095800). Operacion devuelve un rechazo no bloqueante y PRC_NOVEDADES responde con mensaje ('la solicitud no se encuentra ingresada al seguro'); con rechazo no bloqueante un mensaje no nulo rechaza con 1009 (D-33). Flashback: ninguna tabla cambio.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-093-1",
@@ -7202,7 +7202,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -7221,8 +7221,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -7240,10 +7240,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-BORRAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-229: al borrar un concepto se borran sus aumentos, sus valores de liquidacion pendientes (estado 01) y el detalle del periodo. Se deja antes una liquidacion pendiente del periodo vigente con generar, en la misma sesion. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-01-1",
@@ -7304,8 +7304,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -7323,10 +7323,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Con P_GENERA = S cambiar seguro termina en OK sin escribir, pero el ejecutor no corre una operación que escribe esperando 0. Se comprueba en un ensayo controlado.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-SEGURO-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-NEW-02: con P_GENERA = S el cambio de seguro termina OK sin hacer nada, aunque el avisado cambie (120000 contra 1900711). No se agrega, quita ni cambia ninguna fila. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-09-1",
@@ -7365,7 +7365,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -7418,7 +7418,7 @@
    ],
    "via": "",
    "evidencia": "",
-   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada.",
+   "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8.",
    "categoria": "Llega a un COMMIT ajeno"
   },
   {
@@ -7437,8 +7437,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -7456,10 +7456,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-CUOTA-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-NEW-14: validar cuota asegura el aumento 02 (cuota) de cada aumento 01 de la solicitud, siniestro y mora. Con un aumento 01 sin su 02 en la misma fecha, inserta el 02. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-RN-NEW-21-1",
@@ -7478,8 +7478,8 @@
     "categoria": "OK",
     "http": 200
    },
-   "estado": "plantilla",
-   "resultado": null,
+   "estado": "ejecutado",
+   "resultado": "OK",
    "obtenido": null,
    "regla_obtenida": null,
    "datos": "",
@@ -7497,10 +7497,10 @@
      "sql": "SET DEFINE ON\n-- El cliente SQL te pedira el numero de solicitud (&SOLICITUD)\nSELECT *\n  FROM ADMSISA.DDAS_VGNTES_ARRNDMNTOS\n WHERE DVA_NMRO_SLCTUD = &SOLICITUD\n   AND ROWNUM <= 50;"
     }
    ],
-   "via": "",
-   "evidencia": "",
-   "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora.",
-   "categoria": "Ensayo controlado"
+   "via": "ensayo",
+   "evidencia": "Ensayo ENS-GENERAR-05 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-218-B y RN-NEW-21: con dos periodos de valor distinto y ambos menores que el avisado (100000) se liquida cada uno con su valor: 40000 y 60000, en dos series con sus fechas y 15 dias cada una. Despues del ROLLBACK otra sesion ve el estado inicial.",
+   "motivo": "",
+   "categoria": ""
   },
   {
    "id": "TC-HALLAZGO-D37-1",
@@ -11108,9 +11108,9 @@
    "gate1": true,
    "gate2": true
   },
-  "huella_casos": "41b99ee6b0c7",
+  "huella_casos": "bc9f918ac5af",
   "casos_total": 75,
-  "casos_ejecutados": 13,
+  "casos_ejecutados": 34,
   "casos_con_falla": 0,
   "esquemas": {
    "guia": 2

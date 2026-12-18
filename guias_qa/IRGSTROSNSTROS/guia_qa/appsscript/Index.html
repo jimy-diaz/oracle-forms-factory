@@ -619,11 +619,15 @@ const KIND = { camino_feliz: 'Camino feliz', negativo: 'Rechazo esperado', compo
 const CASE_STATE = {
   ejecutado: ['success', 'Ejecutado', 'Corrió en DEV con datos reales y dio lo esperado.'],
   falla: ['error', 'Con falla', 'Corrió en DEV y no dio lo esperado: es un hallazgo.'],
-  plantilla: ['warning', 'Sin datos', 'Plantilla: falta elegir una solicitud que cumpla la condición.']
+  verificado: ['info', 'Verificado por código', 'No se ejecuta: la falla de base no se puede provocar en DEV. Se verificó leyendo el código del paquete y no cuenta como ejecutado.'],
+  plantilla: ['warning', 'Sin datos', 'Plantilla: falta elegir una solicitud que cumpla la condición.'],
+  no_aplica: ['neutral', 'No aplica a la API', 'Lógica de pantalla, inalcanzable desde las operaciones públicas o resuelto por una rutina externa. No se ejecuta ni queda pendiente: sale del total (DA-47).']
 };
 const RULE_STATE = {
   verificada: ['success', 'Probada', 'Tiene al menos un caso ejecutado en DEV.'],
+  codigo: ['info', 'Verificada por código', 'Ningún caso se puede ejecutar en DEV; su caso se verificó leyendo el código del paquete. No cuenta como probada.'],
   con_caso: ['warning', 'Por probar', 'Tiene casos, pero ninguno ejecutado todavía.'],
+  no_aplica: ['neutral', 'No aplica a la API', 'Todos sus casos no tienen un resultado observable en la API. Sale del total de reglas (DA-47).'],
   sin_caso: ['neutral', 'Sin caso', 'No tiene caso de prueba.']
 };
 const MARKS = [['', 'Sin revisar'], ['paso', 'Pasó'], ['fallo', 'Falló'], ['bloq', 'Bloqueado']];
@@ -841,7 +845,7 @@ function opWarnings(op) {
 function caseCard(c) {
   const level = c.operacion ? LEVEL[OPS[c.operacion].nivel] : null, exp = c.esperado || {};
   const head = el('div', { class: 'case__head' }, el('span', { class: 'case__id' }, c.id), stateBadge(CASE_STATE, c.estado),
-    c.via === 'commit' ? badge('success', 'Con COMMIT en DEV') : c.via === 'ensayo' ? badge('info', 'Ensayo con ROLLBACK en DEV') : null,
+    c.via === 'commit' ? badge('success', 'Con COMMIT en DEV') : c.via === 'ensayo' ? badge('info', 'Ensayo con ROLLBACK en DEV') : c.via === 'codigo' ? badge('info', 'Lectura de código, sin ejecutar') : null,
     c.tipo ? badge('info', KIND[c.tipo] || c.tipo) : null, level ? badge(level[0], level[1]) : null);
   const kv = el('dl', { class: 'kv' },
     c.regla ? [el('dt', {}, 'Regla'), el('dd', {}, ruleChip(c.regla))] : null,
@@ -860,8 +864,13 @@ function caseCard(c) {
   const note = c.estado === 'plantilla' ? alertBox('info',
     c.motivo ? el('p', {}, el('strong', {}, (c.categoria || 'Sin datos') + ': '), c.motivo) : null,
     el('p', {}, 'Este caso aún no tiene datos reales. Reemplaza cada COMPLETAR con una solicitud que cumpla la condición: «Buscar dato» abre el explorador con una tabla del caso, y las consultas de abajo también ayudan.')) : null;
+  const noteCode = c.estado === 'verificado' ? alertBox('info', el('p', {}, el('strong', {}, 'No se puede ejecutar en DEV: '),
+    'este caso espera una falla de la base que no se puede provocar sin tocar datos. Se comprobó leyendo el código del paquete que la rutina de la regla responde con el código esperado; es una verificación estructural y no una ejecución.')) : null;
+  const noteNa = c.estado === 'no_aplica' ? alertBox('info',
+    el('p', {}, el('strong', {}, 'No aplica a la API' + (c.categoria ? ' (' + c.categoria + ')' : '') + ': '), c.motivo || 'sin motivo registrado.'),
+    el('p', {}, 'Por decisión de la persona aprobadora (DA-47) este caso no se ejecuta ni queda pendiente, y no entra en los porcentajes. Si más adelante una operación lo alcanza, vuelve a ser un caso por ejecutar.')) : null;
   return el('article', { class: 'sb-card case' + (c.estado === 'falla' ? ' case--failed' : ''), id: 'caso-' + c.id }, head, el('p', { class: 'case__title' }, c.titulo),
-    caseActions(c), kv, c.descripcion && c.descripcion !== c.titulo ? el('p', { class: 'note' }, c.descripcion) : null, note,
+    caseActions(c), kv, c.descripcion && c.descripcion !== c.titulo ? el('p', { class: 'note' }, c.descripcion) : null, note, noteCode, noteNa,
     c.sql ? codeBlock(c.sql, c.operacion + ' · ' + exp.codigo) : null, queries, checks, tech, caseNotes(c));
 }
 /* Identificador que solo se parte en los guiones bajos: TC-RN-013-1 queda entero, TC-OP-PRC_CONSULTAR_SOLICITUD puede bajar de línea */
@@ -892,6 +901,10 @@ function progressCard(num, total, label, onclick, alert) {
 function viewInicio() {
   const exec = DATA.casos.filter((c) => c.estado === 'ejecutado').length, fails = DATA.casos.filter((c) => c.estado === 'falla');
   const rv = DATA.reglas.filter((r) => r.estado === 'verificada').length, rc = DATA.reglas.filter((r) => r.estado === 'con_caso').length;
+  const rcod = DATA.reglas.filter((r) => r.estado === 'codigo').length, cver = DATA.casos.filter((c) => c.estado === 'verificado').length;
+  /* Los casos y reglas que no aplican a la API (DA-47) salen del total de los porcentajes. */
+  const cna = DATA.casos.filter((c) => c.estado === 'no_aplica').length, rna = DATA.reglas.filter((r) => r.estado === 'no_aplica').length;
+  const capl = DATA.casos.length - cna, rapl = DATA.reglas.length - rna;
   const pub = DATA.procedimientos.filter((p) => p.visibilidad === 'publico').length, m = marksSummary(), done = m.paso + m.fallo + m.bloq;
   const open = DATA.preguntas.filter((q) => q.estado === 'abierta' && !answerOf(q)).length;
   const questionNames = { arquitectura: 'Arquitectura', negocio: 'Negocio' };
@@ -931,8 +944,10 @@ function viewInicio() {
           el('div', { class: 'home__meta' }, el('span', {}, pub + ' operaciones públicas'), el('span', {}, DATA.reglas.length + ' reglas'), el('span', {}, DATA.casos.length + ' casos'),
             el('span', {}, 'Datos del ' + DATA.generado), el('span', {}, 'Versión estática'))),
         el('div', { class: 'hero__progress', role: 'group', 'aria-label': 'Avance de las pruebas' },
-          progressCard(exec, DATA.casos.length, 'casos ejecutados en DEV', () => go('casos', null, { cst: 'ejecutado' })),
-          progressCard(rv, DATA.reglas.length, 'reglas probadas', () => go('reglas', null, { rst: 'verificada' })),
+          progressCard(exec, capl, 'casos ejecutados en DEV', () => go('casos', null, { cst: 'ejecutado' })),
+          progressCard(rv, rapl, 'reglas probadas', () => go('reglas', null, { rst: 'verificada' })),
+          progressCard(cver, capl, 'casos verificados por código (no ejecutados)', () => go('casos', null, { cst: 'verificado' })),
+          progressCard(rcod, rapl, 'reglas verificadas por código (no probadas)', () => go('reglas', null, { rst: 'codigo' })),
           progressCard(fails.length, null, fails.length === 1 ? 'caso con falla por revisar' : 'casos con falla por revisar', () => go('casos', null, { cst: 'falla' }), fails.length > 0),
           progressCard(open, null, open === 1 ? 'pregunta abierta para negocio' : 'preguntas abiertas para negocio', () => go('preguntas', null, { qs: 'no' })))),
       el('section', {}, el('div', { class: 'home__intro' }, el('h2', {}, '¿Qué necesitas hacer?'), el('p', {}, 'Accesos directos al trabajo habitual de QA')),
@@ -958,10 +973,14 @@ function viewInicio() {
           HAS_COMMIT ? el('div', {}, badge('error', 'COMMIT'), el('p', {}, 'Confirma cambios en DEV. Requiere autorización del equipo.')) : null)),
       el('details', { class: 'home__analysis' }, el('summary', {}, 'Análisis de la migración: cobertura y distribución de casos, reglas y códigos'),
         el('div', { class: 'home__coverage' },
-          el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos'), bar(CASE_STATE.ejecutado[1], exec, DATA.casos.length, 'ok'),
-            bar(CASE_STATE.plantilla[1], caseStates.plantilla || 0, DATA.casos.length, 'warn'), bar(CASE_STATE.falla[1], fails.length, DATA.casos.length, 'bad')),
-          el('div', { class: 'sb-card card' }, el('h3', {}, 'Reglas'), bar(RULE_STATE.verificada[1], rv, DATA.reglas.length, 'ok'), bar(RULE_STATE.con_caso[1], rc, DATA.reglas.length, 'warn'),
-            bar(RULE_STATE.sin_caso[1], Math.max(0, DATA.reglas.length - rv - rc), DATA.reglas.length, 'bad')),
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos (' + capl + ' que aplican)'), bar(CASE_STATE.ejecutado[1], exec, capl, 'ok'),
+            bar(CASE_STATE.verificado[1], caseStates.verificado || 0, capl, 'ok'),
+            bar(CASE_STATE.plantilla[1], caseStates.plantilla || 0, capl, 'warn'), bar(CASE_STATE.falla[1], fails.length, capl, 'bad'),
+            cna ? el('p', { class: 'count' }, cna + ' casos no aplican a la API y no entran en el total.') : null),
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Reglas (' + rapl + ' que aplican)'), bar(RULE_STATE.verificada[1], rv, rapl, 'ok'),
+            bar(RULE_STATE.codigo[1], rcod, rapl, 'ok'), bar(RULE_STATE.con_caso[1], rc, rapl, 'warn'),
+            bar(RULE_STATE.sin_caso[1], Math.max(0, rapl - rv - rcod - rc), rapl, 'bad'),
+            rna ? el('p', { class: 'count' }, rna + ' reglas no aplican a la API y no entran en el total.') : null),
           el('div', { class: 'sb-card card' }, el('h3', {}, 'Preguntas'), bar('Abiertas', open, DATA.preguntas.length, 'warn'), bar('Con respuesta', DATA.preguntas.length - open, DATA.preguntas.length, 'ok'))),
         el('p', { class: 'note' }, 'Selecciona una barra para abrir la lista con ese filtro aplicado. Este conteo usa la operación principal asignada a cada caso; en la ficha de una operación también aparecen casos relacionados que se ejercitan indirectamente.'),
         DATA.migracion && DATA.migracion.reglas_descartadas ? alertBox('info', el('p', {}, el('strong', {}, DATA.migracion.reglas_descartadas + ' reglas descartadas en la clasificación de Forms. '), 'No forman parte de las reglas aplicables al paquete.')) : null,
@@ -1392,7 +1411,10 @@ function packageIndex(name) { return PACKAGES.findIndex((p) => p.paquete === nam
 function packageSummary(p) {
   const count = (rows, test) => rows.filter(test).length;
   return { exec: count(p.casos, (c) => c.estado === 'ejecutado'), fails: count(p.casos, (c) => c.estado === 'falla'),
-    plantilla: count(p.casos, (c) => c.estado === 'plantilla'), rv: count(p.reglas, (r) => r.estado === 'verificada'),
+    plantilla: count(p.casos, (c) => c.estado === 'plantilla'), ver: count(p.casos, (c) => c.estado === 'verificado'), rv: count(p.reglas, (r) => r.estado === 'verificada'),
+    rcod: count(p.reglas, (r) => r.estado === 'codigo'), rpend: count(p.reglas, (r) => r.estado === 'con_caso'), rsin: count(p.reglas, (r) => r.estado === 'sin_caso'),
+    na: count(p.casos, (c) => c.estado === 'no_aplica'), rna: count(p.reglas, (r) => r.estado === 'no_aplica'),
+    capl: count(p.casos, (c) => c.estado !== 'no_aplica'), rapl: count(p.reglas, (r) => r.estado !== 'no_aplica'),
     open: count(p.preguntas, (q) => { const a = store.get('preg:' + q.id, p); return q.estado === 'abierta' && !(a ? a.texto : q.respuesta); }),
     casos: p.casos.length, reglas: p.reglas.length, ops: p.operaciones.length, procs: p.procedimientos.length };
 }
@@ -1403,6 +1425,12 @@ function viewForma() {
   const compiled = (p) => Object.values(p.tecnico.compilacion || {});
   const valid = (p) => compiled(p).length > 0 && compiled(p).every((v) => v.estado === 'VALID');
   const toDetail = () => document.getElementById('detalle').scrollIntoView({ behavior: 'smooth' });
+  const toPanorama = () => document.getElementById('panorama').scrollIntoView({ behavior: 'smooth' });
+  const pendingByReason = {};
+  PACKAGES.forEach((p) => p.casos.filter((c) => c.estado === 'plantilla').forEach((c) => {
+    const reason = c.categoria || 'Sin motivo registrado'; pendingByReason[reason] = (pendingByReason[reason] || 0) + 1;
+  }));
+  const reasons = Object.entries(pendingByReason).sort((a, b) => b[1] - a[1]);
   return el('div', {},
     DATA.perfil === 'compartible' ? alertBox('info', el('p', {}, el('strong', {}, 'Versión compartible. '), 'Los números de solicitud y siniestro están reemplazados por tokens y los nombres internos por alias.')) : null,
     el('div', { class: 'home' },
@@ -1413,8 +1441,10 @@ function viewForma() {
           el('div', { class: 'home__meta' }, el('span', {}, PACKAGES.length + ' paquetes'), el('span', {}, total('ops') + ' operaciones públicas'), el('span', {}, total('reglas') + ' reglas'),
             el('span', {}, total('casos') + ' casos'), el('span', {}, 'Datos del ' + DATA.generado))),
         el('div', { class: 'hero__progress', role: 'group', 'aria-label': 'Avance consolidado de las pruebas' },
-          progressCard(total('exec'), total('casos'), 'casos ejecutados en DEV', toDetail),
-          progressCard(total('rv'), total('reglas'), 'reglas probadas', toDetail),
+          progressCard(total('exec'), total('capl'), 'casos ejecutados en DEV', toDetail),
+          progressCard(total('rv'), total('rapl'), 'reglas probadas', toDetail),
+          progressCard(total('ver'), total('capl'), 'casos verificados por código (no ejecutados)', toPanorama),
+          progressCard(total('rcod'), total('rapl'), 'reglas verificadas por código (no probadas)', toPanorama),
           progressCard(total('fails'), null, total('fails') === 1 ? 'caso con falla por revisar' : 'casos con falla por revisar', toDetail, total('fails') > 0),
           progressCard(total('open'), null, total('open') === 1 ? 'pregunta abierta para negocio' : 'preguntas abiertas para negocio', toDetail))),
       el('section', {}, el('div', { class: 'home__intro' }, el('h2', {}, 'Paquetes de la forma'), el('p', {}, 'Selecciona un paquete para abrir su guía')),
@@ -1425,16 +1455,36 @@ function viewForma() {
             el('div', { class: 'badges' }, valid(p) ? badge('success', 'Compilado VALID en DEV') : badge('warning', 'Revisar compilación'),
               p.tecnico.gates.gate1 && p.tecnico.gates.gate2 ? badge('success', 'Gates 1 y 2 aprobados') : badge('warning', 'Gates pendientes'),
               s.fails ? badge('error', s.fails + ' con falla') : null),
-            bar('Casos ejecutados', s.exec, s.casos, 'ok'), bar('Reglas probadas', s.rv, s.reglas, 'ok'),
+            bar('Casos ejecutados', s.exec, s.capl, 'ok'), bar('Casos verificados por código', s.ver, s.capl, 'ok'),
+            bar('Reglas probadas', s.rv, s.rapl, 'ok'), bar('Reglas verificadas por código', s.rcod, s.rapl, 'ok'),
+            s.na ? el('p', { class: 'count' }, s.na + ' casos y ' + s.rna + ' reglas no aplican a la API (fuera del total).') : null,
             el('div', { class: 'kpis' }, kpi(s.ops, 'operaciones'), kpi(s.procs, 'procedimientos'), kpi(s.open, 'preguntas abiertas')));
         }))),
+      el('section', { class: 'sb-card section', id: 'panorama' }, titleBlock('dashboard', 'Panorama de la migración'),
+        el('p', {}, 'Estado de cada caso y de cada regla de la forma. "Verificado por código" se reporta aparte: se revisó leyendo el paquete porque no se puede ejecutar en DEV, y no cuenta como ejecutado ni como probado. "No aplica a la API" (DA-47) sale del total: son casos sin resultado observable en la API por diseño.'),
+        el('div', { class: 'home__coverage' },
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Casos (' + total('capl') + ' de ' + total('casos') + ' aplican)'),
+            bar(CASE_STATE.ejecutado[1], total('exec'), total('capl'), 'ok'), bar(CASE_STATE.verificado[1], total('ver'), total('capl'), 'ok'),
+            bar(CASE_STATE.falla[1], total('fails'), total('capl'), 'bad'), bar(CASE_STATE.plantilla[1], total('plantilla'), total('capl'), 'warn'),
+            el('p', { class: 'count' }, 'Cubiertos (ejecutados más verificados por código): ' + (total('exec') + total('ver')) + ' de ' + total('capl') + '. '
+              + 'No aplican a la API: ' + total('na') + '.')),
+          el('div', { class: 'sb-card card' }, el('h3', {}, 'Reglas (' + total('rapl') + ' de ' + total('reglas') + ' aplican)'),
+            bar(RULE_STATE.verificada[1], total('rv'), total('rapl'), 'ok'), bar(RULE_STATE.codigo[1], total('rcod'), total('rapl'), 'ok'),
+            bar(RULE_STATE.con_caso[1], total('rpend'), total('rapl'), 'warn'), bar(RULE_STATE.sin_caso[1], total('rsin'), total('rapl'), 'bad'),
+            el('p', { class: 'count' }, 'Cubiertas (probadas más verificadas por código): ' + (total('rv') + total('rcod')) + ' de ' + total('rapl') + '. '
+              + 'No aplican a la API: ' + total('rna') + '.'))),
+        el('div', { class: 'dash-grid' }, dashCard('Casos sin datos por motivo', reasons.map(([key, value]) => ({ key, value, label: key, total: total('plantilla') })), () => toDetail())),
+        el('p', { class: 'note' }, 'Un caso o una regla verificados por código siguen pendientes de ejecución: si más adelante hay datos en DEV, pasan a ejecutados.')),
       el('section', { class: 'sb-card section', id: 'detalle' }, titleBlock('table', 'Detalle por paquete'),
-        table(['Paquete', 'Operaciones', 'Procedimientos', 'Reglas', 'Probadas', 'Casos', 'Ejecutados', 'Con falla', 'Sin datos', 'Preguntas abiertas'],
-          [...PACKAGES.map((p, i) => { const s = sums[i]; return el('tr', {}, el('td', {}, chip(p.paquete, () => open(i, 'inicio'))), el('td', {}, s.ops), el('td', {}, s.procs), el('td', {}, s.reglas),
-            el('td', {}, s.rv), el('td', {}, s.casos), el('td', {}, chip(String(s.exec), () => open(i, 'casos', { cst: 'ejecutado' }))),
-            el('td', {}, s.fails ? chip(String(s.fails), () => open(i, 'casos', { cst: 'falla' })) : '0'), el('td', {}, chip(String(s.plantilla), () => open(i, 'casos', { cst: 'plantilla' }))), el('td', {}, s.open)); }),
-          el('tr', {}, el('td', {}, el('strong', {}, 'Total')), ...['ops', 'procs', 'reglas', 'rv', 'casos', 'exec', 'fails', 'plantilla', 'open'].map((k) => el('td', {}, el('strong', {}, total(k)))))], true),
-        el('p', { class: 'note' }, 'Los identificadores de reglas y casos se repiten entre paquetes con otro significado: cada paquete se prueba en su propia guía y las marcas de QA se guardan por paquete.'))));
+        table(['Paquete', 'Reglas', 'Probadas', 'Reglas por código', 'Casos', 'Ejecutados', 'Con falla', 'Verificados por código', 'Sin datos', 'Preguntas abiertas'],
+          [...PACKAGES.map((p, i) => { const s = sums[i]; return el('tr', {}, el('td', {}, chip(p.paquete, () => open(i, 'inicio'))), el('td', {}, s.reglas),
+            el('td', {}, chip(String(s.rv), () => open(i, 'reglas', { rst: 'verificada' }))), el('td', {}, s.rcod ? chip(String(s.rcod), () => open(i, 'reglas', { rst: 'codigo' })) : '0'), el('td', {}, s.na ? s.casos + '\u00a0(' + s.na + ')' : String(s.casos)), el('td', {}, chip(String(s.exec), () => open(i, 'casos', { cst: 'ejecutado' }))),
+            el('td', {}, s.fails ? chip(String(s.fails), () => open(i, 'casos', { cst: 'falla' })) : '0'), el('td', {}, s.ver ? chip(String(s.ver), () => open(i, 'casos', { cst: 'verificado' })) : '0'),
+            el('td', {}, chip(String(s.plantilla), () => open(i, 'casos', { cst: 'plantilla' }))), el('td', {}, s.open)); }),
+          el('tr', {}, el('td', {}, el('strong', {}, 'Total')), ...['reglas', 'rv', 'rcod'].map((k) => el('td', {}, el('strong', {}, total(k)))),
+            el('td', {}, el('strong', {}, total('casos') + '\u00a0(' + total('na') + ')')),
+            ...['exec', 'fails', 'ver', 'plantilla', 'open'].map((k) => el('td', {}, el('strong', {}, total(k)))))], true),
+        el('p', { class: 'note' }, 'Entre paréntesis, en la columna Casos, los que no aplican a la API (DA-47). Los identificadores de reglas y casos se repiten entre paquetes con otro significado: cada paquete se prueba en su propia guía y las marcas de QA se guardan por paquete.'))));
 }
 const layout = document.getElementById('layout'), menuToggle = document.getElementById('menuToggle'), narrow = window.matchMedia('(max-width: 62rem)');
 function setMenu(open) { layout.classList.toggle('layout--collapsed', !open); menuToggle.setAttribute('aria-expanded', String(open)); }

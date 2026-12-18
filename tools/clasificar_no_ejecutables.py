@@ -33,7 +33,7 @@ CATEGORIES = {
     "inalcanzable": ("Inalcanzable en el paquete", "La condición no se puede dar en el código del paquete; hay que decidir si se ajusta la regla o se retira."),
     "pantalla": ("Lógica de pantalla", "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."),
     "integracion_externa": ("Resuelto por otra rutina", "El valor lo calcula una rutina externa que el paquete invoca igual que la forma; compararlo con esa misma rutina no prueba nada."),
-    "riesgo_commit": ("Llega a un COMMIT ajeno", "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."),
+    "riesgo_commit": ("Llega a un COMMIT ajeno", "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK. En la campaña con COMMIT del 2026-12-15 (siniestros propios, tools/campana_cambiar_seguro.py) los siniestros propios son todos de solicitudes retiradas: Operación responde 'la solicitud no se encuentra ingresada al seguro' y el cambio termina en 1009 antes de escribir. Falta un siniestro propio con riesgo vigente, que hoy no se puede crear por D-8."),
 }
 NOTICE_CODES = {5008, 5014, 5015, 5016, 5020}
 
@@ -65,13 +65,15 @@ SPECIFIC = {
                        "TC-RN-NEW-79-1")},
     "TC-RN-092-B-1": ("sin_dato", "Exige un aviso de aumento (SNA_DSCRPCION_ESTDO = 'A'), que depende de dos valores asegurados distintos del riesgo vigente (D-8)."),
     "TC-RN-NEW-33-1": ("inalcanzable", "El aviso 5007 exige un aviso con la misma mora en el alta, pero RN-012 rechaza antes con 1102. Con cambio de mora depende de D-19."),
-    "TC-RN-160-1": ("sin_dato", "Semilla 2 lista (límite de cobertura de 12 meses): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."),
-    "TC-RN-162-1": ("sin_dato", "Semilla 2 lista (límite de cobertura de 12 meses, aviso 5016): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."),
-    "TC-RN-013-1": ("sin_dato", "Semilla 1 lista (deuda 01 sin aviso): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."),
-    **{case_id: ("sin_dato", "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio.")
+    "TC-RN-160-1": ("sin_dato", "Con la semilla de límite de cobertura (2026-12-16) la retirada llega a objetar (RN-163) y PKG_OBJETAR_SUBSANAR.PRC_SUSPENDE_LQDCION, de la base, rechaza con ORA-20021 porque exige una liquidación de concepto con estado de cuenta S (canon o administración), que una retirada no tiene. Se alcanza con un siniestro de riesgo vigente, que hoy rechaza 1305 por D-23."),
+    "TC-RN-162-1": ("sin_dato", "Con la semilla de límite de cobertura (2026-12-16) la retirada llega a objetar (RN-163) y PKG_OBJETAR_SUBSANAR.PRC_SUSPENDE_LQDCION, de la base, rechaza con ORA-20021 porque exige una liquidación de concepto con estado de cuenta S, que una retirada no tiene. El aviso 5016 se alcanza con un siniestro de riesgo vigente, que hoy rechaza 1305 por D-23."),
+    **{case_id: ("sin_dato", "Exige valor asegurado vigente (desfase, reserva, límite o aumento). Con DA-38 y DA-39 una solicitud con riesgo vigente ya registra en un ensayo (tools/medir_alta_vigente.py); falta armar la medición de esta regla.")
        for case_id in ("TC-RN-076-1", "TC-RN-077-1", "TC-RN-079-A-1", "TC-RN-105-A-1", "TC-RN-200-1", "TC-RN-201-1", "TC-RN-NEW-84-1",
                        "TC-RN-NEW-85-1", "TC-RN-NEW-86-1", "TC-RN-NEW-87-1", "TC-RN-164-1", "TC-RN-165-1", "TC-RN-166-1",
                        "TC-RN-036-1")},
+    "TC-RN-NEW-85-1": ("sin_dato", "Describe un posible doble conteo de la forma al validar el desfase en la misma edición; en el paquete el aviso suma el desfase una sola vez. Falta una modificación de días de desfase sobre un siniestro vigente."),
+    "TC-RN-077-1": ("sin_dato", "Pide recalcular solo si los días de desfase cambiaron respecto del valor previo: exige modificar los días de un siniestro de riesgo vigente ya registrado (COMMIT)."),
+    "TC-RN-105-A-1": ("sin_dato", "Exige un retiro con más de un periodo y desfase digitado en el mismo alta; no se armó la combinación."),
     "TC-RN-037-A-1": ("rutina_vacia", "Póliza de desempleo: la rutina está vacía en DEV."),
     "TC-RN-037-B-1": ("rutina_vacia", "Póliza de desempleo: la rutina está vacía en DEV."),
     "TC-RN-092-A-1": ("sin_dato", "Solo se vio la rama sin concepto base (RE01 no es base de ningún concepto); falta un concepto de recuperación que sea base."),
@@ -95,7 +97,18 @@ SPECIFIC = {
     **{case_id: ("pantalla", CATEGORIES["pantalla"][1])
        for case_id in ("TC-RN-053-1", "TC-RN-NEW-26-1", "TC-RN-NEW-31-1", "TC-RN-NEW-32-1", "TC-RN-NEW-66-1", "TC-RN-NEW-88-1", "TC-RN-NEW-62-1")},
     "TC-RN-075-C-1": ("pantalla", "El significado del estado del amparo se muestra en la pantalla, pero la salida de la consulta no trae el amparo del aviso."),
+    **{case_id: ("calculo", "Modo mixto (vigente más recibos): el SELECT da el valor del recibo y el del vigente, pero la consulta los combina con el recorte de RN-128 y con las fechas del periodo 2, y en DEV el valor del recibo solo difiere del vigente en pocas solicitudes. Comparar exige un resultado de referencia de la forma (método A o B de PLAN_REFERENCIA_CALCULO.md).")
+       for case_id in ("TC-RN-120-B-1", "TC-RN-126-B-1", "TC-RN-NEW-70-1")},
+    **{case_id: ("sin_dato", "Exige una deuda sin aviso con VLD_VLOR_PGDO_AFNZDO mayor que 0 en VLRES_DDAS para la misma solicitud y mora (FU_ACTUALIZA_DEUDA reparte lo ya pagado). Las 9.061 filas con pagado mayor que 0 de los últimos 170 días pertenecen a avisos ya registrados (RN-012 rechaza esa mora con 1102): hace falta una semilla del DBA.")
+       for case_id in ("TC-RN-NEW-96-1", "TC-RN-NEW-98-1")},
+    "TC-RN-027-B-1": ("sin_dato", "El alta pasa RN-027 solo si la liquidación pagada (estado 03) de valor 0 o menor cubre la mora; hay 519 solicitudes así, pero las liquidaciones son de avisos todavía vigentes y RN-031 rechaza el alta con 1101 (ensayos del 2026-12-17 sobre 3 retiradas colectivas). Ninguna liquidación de ese tipo pertenece a un siniestro anulado."),
+    "TC-RN-036-1": ("sin_dato", "El aviso también queda en A por RN-113 (el vigente no tiene amparo básico a la mora), y los siniestros propios con A salieron de esa rama o cambiaron con cambiar seguro. Aislar RN-036 exige un alta en modo mixto con amparo básico a la mora y valores distintos de cero y distintos entre los dos periodos, medida con ensayo (tools/medir_alta_vigente.py)."),
+    "TC-RN-NEW-57-1": ("inalcanzable", "NMRO_SLCTUD_ARR solo alimenta la petición de archivo de la solicitud (RN-240): no cambia ningún valor de la salida ni de las tablas del alta, así que no hay nada que comprobar."),
     "TC-RN-NEW-11-1": ("integracion_externa", "El valor asegurado del concepto lo devuelve F_VALORES_ASEGURADOS, la misma función que usa la forma."),
+    **{case_id: ("inalcanzable", "POLDESEMPLEO es una variable interna del contexto y la salida de la consulta no la trae; solo cambia el aviso 5004, y en DEV las rutinas de desempleo están vacías (la marca siempre queda en N). No se observa nada que comprobar.")
+       for case_id in ("TC-RN-020-A-1", "TC-RN-020-B-1")},
+    "TC-RN-NEW-27-1": ("sin_dato", "Exige una solicitud cuya póliza resuelta por IBUSCA_POLIZA difiera de la del riesgo vigente (cesión). En 3.620 consultas con traza del barrido ninguna tomó esa rama, y los avisos con póliza distinta son de 2026-09-01 o anteriores, que la consulta rechaza o no carga."),
+    "TC-RN-027-B-1": ("exito_escritura", "PRC_VALIDAR_PAGO_ANTERIOR solo corre en el alta (modo A), no en la consulta. El caso es un alta que sigue adelante porque la liquidación pagada que cubre la mora tiene valor menor o igual a 0 (RN-027-B); exige ese dato y un ensayo de éxito."),
     "TC-RN-NEW-12-1": ("integracion_externa", "El nombre del arrendatario lo devuelve PK_TERCEROS.F_NOMBRES por DB link; además es un dato personal y la prueba solo podría comprobar que no esté vacío."),
     **{case_id: ("sin_dato", "Se puede observar con una consulta de amparo adicional 04 o 05 (no debe cargar conceptos), pero exige una solicitud desocupada (RN-082); falta elegir el dato.")
        for case_id in ("TC-RN-082-1", "TC-RN-110-1")},
@@ -103,16 +116,38 @@ SPECIFIC = {
 }
 
 
-_NOVEDADES_COMMIT = ("Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; "
-                     "PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada.")
+_RECHAZO_OPERACION = ("Exige que PKG_OPERACION.PRC_VALIDA_MANUAL devuelva un rechazo (tipo E, no bloqueante o no catalogado). Desde el "
+                      "2026-12-16 cambiar seguro con riesgo vigente escribe (DA-26, DA-27; CS-20 a CS-23 sin rechazo de Operación): falta "
+                      "una solicitud que Operación rechace. La regla de rechazo vive en PKG_OPERACION, que no es de la fábrica.")
+_AVISO_AUMENTO = ("Exige un siniestro con aviso de aumento (SNA_DSCRPCION_ESTDO = 'A'): la corrección de liquidaciones y los acumulados de "
+                  "constituido solo corren con esa marca. Los siniestros propios de riesgo vigente del 2026-12-16 no la tienen; el alta la "
+                  "pone cuando el riesgo vigente no tiene amparo básico a la mora o hay modo mixto (RN-112, RN-113).")
 SPECIFIC_LIQUIDACION = {
-    **{case_id: ("riesgo_commit", _NOVEDADES_COMMIT)
-       for case_id in ("TC-RN-095-1", "TC-RN-097-1", "TC-RN-207-1", "TC-RN-208-A-1", "TC-RN-NEW-11-1", "TC-RN-213-1")},
+    **{case_id: ("sin_dato", _RECHAZO_OPERACION)
+       for case_id in ("TC-RN-207-1", "TC-RN-208-A-1", "TC-RN-208-B-1", "TC-RN-NEW-11-1")},
+    **{case_id: ("sin_dato", _AVISO_AUMENTO)
+       for case_id in ("TC-RN-213-1", "TC-RN-214-A-1", "TC-RN-NEW-04-1", "TC-RN-NEW-13-1")},
+    "TC-RN-206-1": ("sin_dato", "El paquete arma la fecha de la novedad con la mora a las 12:01:06 (C_HORA_NOVEDAD), pero la base guarda lo que "
+                                "deja PRC_NOVEDADES: en CS-22 REN_FCHA_NVDAD quedó 2026-10-30 01:01:00. Falta ver el valor que se envía (traza del "
+                                "parámetro FCHA_NOVEDAD) para separar la regla del paquete del cambio que hace la rutina de Operación."),
+    "TC-RN-219-A-1": ("sin_dato", "Todas las tarifas del amparo 01 en DEV son M; el efecto visible de RN-219-A es el recorte de la fecha hasta a la "
+                                  "desocupación, que exige una deuda vigente con DVA_FCHA_DSCPCION dentro del periodo (la búsqueda del 2026-12-16 "
+                                  "no terminó en 6 minutos)."),
+    "TC-RN-219-B-1": ("sin_dato", "Exige una tarifa U (única) en TRFA_AMPROS_PRDCTO; en DEV el amparo 01 del ramo 12 solo tiene M y A."),
     "TC-RN-NEW-02-1": ("exito_escritura", "Con P_GENERA = S cambiar seguro termina en OK sin escribir, pero el ejecutor no corre una operación que escribe esperando 0. Se comprueba en un ensayo controlado."),
     "TC-RN-NEW-05-1": ("exito_escritura", "El aviso 1102 (riesgo no vigente) no detiene el cambio de liquidación: la operación sigue hasta borrar e insertar la liquidación. Se ve en un ensayo controlado con ROLLBACK, no en un caso de rechazo."),
+    "TC-RN-213-1": ("sin_dato", "RN-213 compara el desde de cada liquidación de canon con su propia fecha de mora (LQT_FCHA_MRA), no con la mora que se envía: solo falla si existe una liquidación que empieza antes de su mora. Ninguna de las liquidaciones de los siniestros propios está así y no se puede crear. CS-42 (2026-12-17, COMMIT sobre un siniestro propio con aviso A y mora posterior al desde) dio 0 y corrigió las liquidaciones."),
+    "TC-RN-206-1": ("inalcanzable", "La fecha de la novedad (mora a las 12:01:06) solo la ve PKG_OPERACION: PRC_VALIDA_MANUAL compara fechas sin hora contra la vigencia y PRC_NOVEDADES guarda 01:01:00 sin importar lo que envíe el paquete (CS-22). No hay salida ni tabla donde comprobar la hora enviada."),
+    "TC-RN-219-A-1": ("sin_dato", "El efecto visible es el recorte del hasta a la fecha de desocupación (DVA_FCHA_DSCPCION): ninguna deuda de los siniestros propios la tiene y el ensayo no escribe sobre solicitudes de otras personas. Se necesita una solicitud propia desocupada o una semilla del DBA."),
+    "TC-RN-207-1": ("inalcanzable", "Todos los códigos que PKG_OPERACION.PRC_VALIDA_MANUAL asigna a su resultado (64 valores distintos en su código) están catalogados en RCHZOS_NVDDES del ramo 12, así que un rechazo no catalogado solo saldría si Operación cambiara."),
+    "TC-RN-208-B-1": ("exito_escritura", "CS-41 (2026-12-17, COMMIT sobre un siniestro propio): con 1.000.000 por mes Operación devuelve el rechazo 14, tipo I; el paquete sigue por la rama no bloqueante, PRC_NOVEDADES aplica el aumento (asegurado 700.000 a 1.000.000) pero responde 1101 (RN-097, todo aumento notifica) y el catálogo espera 0. No se da por ejecutado: la persona aprobadora decide si se acepta 1101 o si se reclasifica."),
+    "TC-RN-220-C-1": ("sin_dato", "La rama exige un aviso con SNA_DSCRPCION_ESTDO distinto de nulo y de A (NULL <> 'A' no es verdadero, igual en la forma y en el paquete). Los siniestros propios la tienen nula o A, y el ensayo con un aviso nulo da desde = DSDE1 y 20 dias (ENS del 2026-12-17, revertido). Un siniestro ajeno con TERMINADO o VIGENTE serviria, pero el ensayo escribiria sobre datos de otra persona."),
+    "TC-RN-224-1": ("sin_dato", "Exige un hasta en febrero bisiesto con mora el dia 29 o 30. Los triggers de LQDCNES_DTLLE rechazan las fechas de febrero de 2024 y de 2028 (RN-225 sin liquidación, ensayos del 2026-12-17 revertidos): solo se puede probar cuando una mora real caiga en ese febrero (2028)."),
+    "TC-RN-093-1": ("exito_escritura", "RN-093 corre dentro de cambiar seguro (PRC_CARGAR_TIPO_CONCEPTO), que hace COMMIT propio en PRC_NOVEDADES: no se ensaya con ROLLBACK. El efecto se ve con una campaña con COMMIT sobre un siniestro propio (autoriza la persona aprobadora)."),
+    "TC-RN-NEW-01-1": ("exito_escritura", "RN-NEW-01 (valores previos SVE_*) corre dentro de cambiar seguro, que hace COMMIT propio: se comprueba con una campaña con COMMIT sobre un siniestro propio y fotos antes y después (autoriza la persona aprobadora)."),
     "TC-RN-NEW-20-1": ("falla_de_base", "FECHA_RETIRO_SEG nunca da NO_DATA_FOUND (usa MAX) y devuelve nulo si el riesgo sigue vigente; el 1014 solo sale si la función falla (-20501)."),
     "TC-RN-NEW-12-2": ("sin_dato", "El 2002 exige una póliza sin forma de giro o con una forma de giro cuyo orden no tenga fechas de pago; en DEV todas las pólizas del ramo 12 tienen forma de giro con fechas (consulta del 2026-12-14)."),
-    "TC-RN-228-A-1": ("defecto", "Solo se alcanza por el defecto D-37 (comparación del avisado mensual con el total previo); con el total cambiado el desde se sube a la mora antes de validar. Evidencia en TC-HALLAZGO-D37-1."),
+    "TC-RN-228-A-1": ("inalcanzable", "Con D-37 corregido (DA-45, 2026-12-18) el cambio de liquidación solo entra si el avisado total cambia, y entonces PRC_CALCULAR_FECHAS_PRIMER_MES sube el desde a la mora antes de validar; en DEV no hay riesgos vigentes del ramo 12 sin RVI_FCHA_DSDE_ACTUAL. El 1011 solo salía por el defecto (PROPUESTA_D37)."),
     "TC-RN-228-B-1": ("inalcanzable", "En modo cambiar PRC_FORZAR_PERIODO_CAMBIO deja el valor del período 2 en 0, así que el período 2 nunca se liquida y su fecha desde no se valida (PROPUESTA_D37)."),
 }
 LIQUIDACION_DB_FAILURE_CODES = {1009, 1010, 1013, 1017, 1019, 1020, 1022, 2001, 2003, 3002}
@@ -152,7 +187,8 @@ def classify(case: dict, profile: dict | None = None) -> tuple[str, str]:
             return "rutina_vacia", CATEGORIES["rutina_vacia"][1]
         if code in profile["avisos"]:
             return "aviso_solo_en_exito", CATEGORIES["aviso_solo_en_exito"][1]
-        if code in profile["falla_base"] or case_id.startswith(profile["falla_base_reglas"]):
+        original_code = ((case.get("reclasificado") or {}).get("antes") or case["esperado"]).get("codigo")
+        if code in profile["falla_base"] or original_code in profile["falla_base"] or case_id.startswith(profile["falla_base_reglas"]):
             return "falla_de_base", CATEGORIES["falla_de_base"][1]
         return "sin_dato", CATEGORIES["sin_dato"][1]
     if case["operaciones"] and set(case["operaciones"]) <= profile.get("commit_ajeno", set()):

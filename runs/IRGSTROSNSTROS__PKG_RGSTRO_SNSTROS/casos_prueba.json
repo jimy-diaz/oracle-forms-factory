@@ -1332,16 +1332,26 @@
    ],
    "precondicion": "VALIDA_SEGURO_INDEMNIZA(:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,'01',VR_SEGURO,VR_SINIESTRO); IF VR_SINIESTRO > 0 AND VR_SEGURO > 0 THEN IF VR_SINIESTRO != VR_SEGURO THEN VR_DIF_CANON := VR_SEGURO - VR_SINIESTRO; INSERT INTO AMNTOS_SNSTROS (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_CNCPTO, AMN_VLOR, AMN_VLOR_FRA, AMN_SLCTUD, AMN_FCHA_MRA, AMN_USRIO, AMN_FCHA_ACTLZCION, AMN_OBSRVCION) VALUES(:SNA_NMRO_SNSTRO,CNF_RAMO,'01',FECHA,'01',VR_DIF_CANON,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,P_USUARIO,FECHA,'Se inserta este registro para que el valor indemnizado por canon quede igual al asegurado.')",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 1111,
+    "constante": "C_ERR_REGISTRO_DUPLICADO",
+    "categoria": "CONFLICTO",
+    "http": 409
    },
    "efecto_en_bd": [
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "Si el canon ('01') indemnizado difiere del canon del seguro (ambos > 0), se inserta en AMNTOS_SNSTROS un ajuste del ramo de configuración (CNF_RAMO, hoy '12'), amparo '01' y concepto '01', valor VR_SEGURO - VR_SINIESTRO, fecha DD/MM/YYYY 09:08:06 de la mora, usuario de entrada y observación fija. Activa INSERTA_CANON. Un error inserta mensaje, CLEAR_FORM y PRESENTACION sin abortar el trigger. El '12' del INSERT posicional es el ramo (AMN_RAM_CDGO), no una novedad."
+   "descripcion": "Si el canon ('01') indemnizado difiere del canon del seguro (ambos > 0), se inserta en AMNTOS_SNSTROS un ajuste del ramo de configuración (CNF_RAMO, hoy '12'), amparo '01' y concepto '01', valor VR_SEGURO - VR_SINIESTRO, fecha DD/MM/YYYY 09:08:06 de la mora, usuario de entrada y observación fija. Activa INSERTA_CANON. Un error inserta mensaje, CLEAR_FORM y PRESENTACION sin abortar el trigger. El '12' del INSERT posicional es el ramo (AMN_RAM_CDGO), no una novedad.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-48",
+    "motivo": "DA-48 (corrige DA-42): el ajuste de canon (148) y de cuota (149) se inserta en AMNTOS_SNSTROS con la llave fija AMN_PK (siniestro, ramo, amparo, concepto y AMN_FCHA_ACTLZCION = mora a las 09:08:06), igual en la forma y en el paquete. La falla de base real es la llave duplicada (ORA-00001), que PRC_MAPEAR_EXCEPCION traduce a 1111 por PRC_MAPEAR_PK_DUPLICADA (RN-256-A)."
+   }
   },
   {
    "id": "TC-RN-149-1",
@@ -1353,16 +1363,26 @@
    ],
    "precondicion": "IF VR_SINIADMON > 0 AND VR_SINIADMON != VR_SEGURO_ADMON THEN VR_DIF_CUOTA := VR_SEGURO_ADMON - VR_SINIADMON; INSERT INTO AMNTOS_SNSTROS (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_CNCPTO, AMN_VLOR, AMN_VLOR_FRA, AMN_SLCTUD, AMN_FCHA_MRA, AMN_USRIO, AMN_FCHA_ACTLZCION, AMN_OBSRVCION) VALUES(:SNA_NMRO_SNSTRO,CNF_RAMO,'01',FECHA,'02',VR_DIF_CUOTA,0,:DVA_NMRO_SLCTUD,:DVA_FCHA_MRA,P_USUARIO,FECHA,'Se inserta este registro para que el valor indemnizado de la cuota quede igual a la asegurada.')",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 1111,
+    "constante": "C_ERR_REGISTRO_DUPLICADO",
+    "categoria": "CONFLICTO",
+    "http": 409
    },
    "efecto_en_bd": [
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "Ídem para la cuota/administración (concepto '02'): si VR_SINIADMON > 0 y difiere de VR_SEGURO_ADMON, se inserta en AMNTOS_SNSTROS el ajuste del ramo CNF_RAMO (hoy '12'), amparo '01' y concepto '02', valor VR_SEGURO_ADMON - VR_SINIADMON; activa INSERTA_CUOTA. El mismo mensaje se usa en el error del INSERT y en la excepción general del bloque de validación. El '12' del INSERT posicional es el ramo, no una novedad."
+   "descripcion": "Ídem para la cuota/administración (concepto '02'): si VR_SINIADMON > 0 y difiere de VR_SEGURO_ADMON, se inserta en AMNTOS_SNSTROS el ajuste del ramo CNF_RAMO (hoy '12'), amparo '01' y concepto '02', valor VR_SEGURO_ADMON - VR_SINIADMON; activa INSERTA_CUOTA. El mismo mensaje se usa en el error del INSERT y en la excepción general del bloque de validación. El '12' del INSERT posicional es el ramo, no una novedad.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-48",
+    "motivo": "DA-48 (corrige DA-42): el ajuste de canon (148) y de cuota (149) se inserta en AMNTOS_SNSTROS con la llave fija AMN_PK (siniestro, ramo, amparo, concepto y AMN_FCHA_ACTLZCION = mora a las 09:08:06), igual en la forma y en el paquete. La falla de base real es la llave duplicada (ORA-00001), que PRC_MAPEAR_EXCEPCION traduce a 1111 por PRC_MAPEAR_PK_DUPLICADA (RN-256-A)."
+   }
   },
   {
    "id": "TC-RN-151-1",
@@ -1395,16 +1415,26 @@
    ],
    "precondicion": "IF INSERTA_CANON = 'S' THEN UPDATE VLRES_DDAS SET VLD_VLOR_CNSTTDO = VLD_VLOR_CNSTTDO + (VR_DIF_CANON * :VSN_PRDOS) WHERE VLD_NMRO_SLCTUD = :SNA_NMRO_ITEM AND VLD_FCHA_MRA = :SNA_FCHA_SNSTRO AND VLD_CNCPTO_VLOR = '01'; IF INSERTA_CUOTA = 'S' THEN (idéntico con VR_DIF_CUOTA y '02')",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "VLRES_DDAS"
    ],
    "prioridad": "alta",
-   "descripcion": "Si se insertó ajuste de canon, la deuda del concepto '01' aumenta en VR_DIF_CANON * VSN_PRDOS; igual para la cuota (concepto '02', VR_DIF_CUOTA) si INSERTA_CUOTA = 'S'. El WHERE usa :SNA_NMRO_ITEM y :SNA_FCHA_SNSTRO como solicitud y mora."
+   "descripcion": "Si se insertó ajuste de canon, la deuda del concepto '01' aumenta en VR_DIF_CANON * VSN_PRDOS; igual para la cuota (concepto '02', VR_DIF_CUOTA) si INSERTA_CUOTA = 'S'. El WHERE usa :SNA_NMRO_ITEM y :SNA_FCHA_SNSTRO como solicitud y mora.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-155-A-1",
@@ -1439,16 +1469,26 @@
    ],
    "precondicion": "UPDATE CARPETA_UBICACION SET TIPO_ID_RESPONSABLE = V_TIPO_ID_RESPONSABLE, ID_RESPONSABLE = V_ID_RESPONSABLE, USUARIO_MODIFICACION = :PARAMETER.P_CODIGO_USUARIO, FECHA_MODIFICACION = SYSDATE WHERE NUMERO_ALISTAMIENTO = V_ALISTA; IF :V_ERROR = 'N' THEN MOSTRAR_MENSAJE('INFORMACION ACTUALIZADA','I',FALSE)",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 3005,
+    "constante": "C_ERR_PERSISTENCIA_GENERICA",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "CARPETA_UBICACION"
    ],
    "prioridad": "alta",
-   "descripcion": "El responsable de cobro se copia a CARPETA_UBICACION (tipo e id responsable, usuario y fecha de modificación) por número de alistamiento. Si V_ERROR = 'N' informa éxito. Esta actualización se hace aquí porque dejarla en el paquete de ubicación exige un rollback (GGM 23/06/2011)."
+   "descripcion": "El responsable de cobro se copia a CARPETA_UBICACION (tipo e id responsable, usuario y fecha de modificación) por número de alistamiento. Si V_ERROR = 'N' informa éxito. Esta actualización se hace aquí porque dejarla en el paquete de ubicación exige un rollback (GGM 23/06/2011).",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "La rutina de la regla asigna 3005 con su propio mensaje en la rama que ya cubre este caso; el catálogo esperaba 1309."
+   }
   },
   {
    "id": "TC-RN-158-1",
@@ -1576,17 +1616,27 @@
    ],
    "precondicion": "UPDATE VLRES_SNSTROS SET VSN_VLOR_AVSDO = :VSN_VLOR_AVSDO-:VSN_VLOR_CNSTTDO, VSN_VLOR_CNSTTDO = (:VSN_VLOR_AVSDO-:VSN_VLOR_CNSTTDO) WHERE VSN_NMRO_SNSTRO = :AMS_NMRO_SNSTRO AND VSN_CNCPTO_VLOR = :VPR_VLOR_BSE AND VSN_CDGO_AMPRO = :AMS_CDGO_AMPRO AND VSN_RAM_CDGO = :AMS_RAM_CDGO AND VSN_LQDCION = '02'; IF SQL%NOTFOUND INSERT INTO VLRES_SNSTROS (VSN_CNCPTO_VLOR, VSN_NMRO_SNSTRO, VSN_CDGO_AMPRO, VSN_RAM_CDGO, VSN_LQDCION, VSN_VLOR_AVSDO, VSN_VLOR_CNSTTDO, VSN_FCHA_RPRTE, VSN_ESTDO, VSN_USRIO, VSN_FCHA_MDFCCION, VSN_PRDOS); UPDATE AMNTOS_SNSTROS SET AMN_VLOR_FRA = (:VSN_VLOR_AVSDO-:VSN_VLOR_CNSTTDO)/:VSN_PRDOS",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "VLRES_SNSTROS",
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "Recuperacion mensual en POST-UPDATE: para conceptos 'S' con avisado mayor al constituido y concepto base definido, se actualiza el concepto base (VPR_VLOR_BSE) del amparo en VLRES_SNSTROS con liquidacion '02': avisado = avisado - constituido y constituido = avisado - constituido. Si no existe fila (SQL%NOTFOUND) se inserta con VSN_LQDCION '02', VSN_ESTDO '02', constituido = (avisado - constituido)/VSN_PRDOS, fecha de reporte = SNA_FCHA_AVSO y VSN_PRDOS del concepto actual. Luego se guarda el valor mensual en AMNTOS_SNSTROS.AMN_VLOR_FRA = (avisado - constituido)/VSN_PRDOS del aumento del concepto en SNA_FCHA_SNSTRO."
+   "descripcion": "Recuperacion mensual en POST-UPDATE: para conceptos 'S' con avisado mayor al constituido y concepto base definido, se actualiza el concepto base (VPR_VLOR_BSE) del amparo en VLRES_SNSTROS con liquidacion '02': avisado = avisado - constituido y constituido = avisado - constituido. Si no existe fila (SQL%NOTFOUND) se inserta con VSN_LQDCION '02', VSN_ESTDO '02', constituido = (avisado - constituido)/VSN_PRDOS, fecha de reporte = SNA_FCHA_AVSO y VSN_PRDOS del concepto actual. Luego se guarda el valor mensual en AMNTOS_SNSTROS.AMN_VLOR_FRA = (avisado - constituido)/VSN_PRDOS del aumento del concepto en SNA_FCHA_SNSTRO.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-173-B-1",
@@ -1598,17 +1648,27 @@
    ],
    "precondicion": "INSERT INTO VLRES_SNSTROS (VSN_CNCPTO_VLOR, VSN_NMRO_SNSTRO, VSN_CDGO_AMPRO, VSN_RAM_CDGO, VSN_LQDCION, VSN_VLOR_AVSDO, VSN_VLOR_CNSTTDO, VSN_FCHA_RPRTE, VSN_ESTDO, VSN_USRIO, VSN_FCHA_MDFCCION, VSN_PRDOS) VALUES (:VPR_VLOR_BSE, ..., '02', :VSN_VLOR_AVSDO-:VSN_VLOR_CNSTTDO, ...); UPDATE AMNTOS_SNSTROS SET AMN_VLOR_FRA = (:VSN_VLOR_AVSDO-:VSN_VLOR_CNSTTDO)/:VSN_PRDOS",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "VLRES_SNSTROS",
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "Recuperacion mensual en POST-INSERT: el INSERT de VLRES_SNSTROS con VPR_VLOR_BSE es incondicional (no hace UPDATE previo) y el valor mensual se guarda con UPDATE de AMNTOS_SNSTROS.AMN_VLOR_FRA = (avisado - constituido)/VSN_PRDOS en el aumento del concepto. Doc indica las mismas condiciones que POST-UPDATE (concepto 'S', avisado mayor que constituido, aviso normal)."
+   "descripcion": "Recuperacion mensual en POST-INSERT: el INSERT de VLRES_SNSTROS con VPR_VLOR_BSE es incondicional (no hace UPDATE previo) y el valor mensual se guarda con UPDATE de AMNTOS_SNSTROS.AMN_VLOR_FRA = (avisado - constituido)/VSN_PRDOS en el aumento del concepto. Doc indica las mismas condiciones que POST-UPDATE (concepto 'S', avisado mayor que constituido, aviso normal).",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-174-A-1",
@@ -1620,16 +1680,26 @@
    ],
    "precondicion": "IF :VSN.VSN_CNCPTO_VLOR = '01' OR :VSN.VSN_CNCPTO_VLOR = '02' THEN INSERT INTO AMNTOS_SNSTROS (AMN_NMRO_SNSTRO, AMN_RAM_CDGO, AMN_CDGO_AMPRO, AMN_FCHA_AMNTO, AMN_SLCTUD, AMN_FCHA_MRA, AMN_CNCPTO, AMN_VLOR, AMN_VLOR_FRA, AMN_USRIO, AMN_FCHA_ACTLZCION)",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "Los conceptos de canon ('01') y cuota ('02') se registran en AMNTOS_SNSTROS (aumentos) en POST-INSERT para manejar los casos antiguos con valores distintos en Indemnizaciones y Seguro. Valores: siniestro, ramo, amparo, fecha de aumento = SNA_FCHA_SNSTRO, solicitud = SNA_NMRO_ITEM, fecha de mora, concepto, AMN_VLOR, AMN_VLOR_FRA = 0, usuario y fecha de actualizacion. Si falla, aborta."
+   "descripcion": "Los conceptos de canon ('01') y cuota ('02') se registran en AMNTOS_SNSTROS (aumentos) en POST-INSERT para manejar los casos antiguos con valores distintos en Indemnizaciones y Seguro. Valores: siniestro, ramo, amparo, fecha de aumento = SNA_FCHA_SNSTRO, solicitud = SNA_NMRO_ITEM, fecha de mora, concepto, AMN_VLOR, AMN_VLOR_FRA = 0, usuario y fecha de actualizacion. Si falla, aborta.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-174-B-1",
@@ -1664,16 +1734,26 @@
    ],
    "precondicion": "(:DRV_VLOR1 IS NOT NULL AND :DRV_VLOR2 IS NOT NULL) AND (:DRV_VLOR1<>:DRV_VLOR2) AND (:DRV_VLOR1<>0 AND :DRV_VLOR2<>0) => :SNA.SNA_DSCRPCION_ESTDO := 'A'; mes 2 si :VSN.VSN_PRDOS = 2",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "Si DRV_VLOR1 y DRV_VLOR2 no son nulos, son distintos y ninguno es cero, el siniestro se marca como aumento (SNA_DSCRPCION_ESTDO = 'A') y se inserta el aumento del mes 1 con DRV_VLOR2 en SNA_FCHA_SNSTRO con AMN_VLOR_FRA 0. Si VSN_PRDOS = 2 se inserta tambien el mes 2 con DRV_VLOR1 - DRV_VLOR2 en ADD_MONTHS(SNA_FCHA_SNSTRO,1). En otro caso se inserta una sola fila con VSN_VLOR_CNSTTDO / VSN_PRDOS. Todo dentro de conceptos '01'/'02'."
+   "descripcion": "Si DRV_VLOR1 y DRV_VLOR2 no son nulos, son distintos y ninguno es cero, el siniestro se marca como aumento (SNA_DSCRPCION_ESTDO = 'A') y se inserta el aumento del mes 1 con DRV_VLOR2 en SNA_FCHA_SNSTRO con AMN_VLOR_FRA 0. Si VSN_PRDOS = 2 se inserta tambien el mes 2 con DRV_VLOR1 - DRV_VLOR2 en ADD_MONTHS(SNA_FCHA_SNSTRO,1). En otro caso se inserta una sola fila con VSN_VLOR_CNSTTDO / VSN_PRDOS. Todo dentro de conceptos '01'/'02'.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-176-A-1",
@@ -1685,16 +1765,26 @@
    ],
    "precondicion": ":AMS.SVE_VSN_VLOR_AVSDO != :VSN.VSN_VLOR_AVSDO AND :VSN.VSN_CNCPTO_VLOR IN ('01','02') AND :SNA.SNA_DSCRPCION_ESTDO = 'A' => UPDATE AMNTOS_SNSTROS SET AMN_VLOR = (VSN_VLOR_AVSDO o VSN_VLOR_CNSTTDO)/VSN_PRDOS; DELETE AMNTOS_SNSTROS WHERE AMN_FCHA_AMNTO = ADD_MONTHS(:SNA.SNA_FCHA_SNSTRO,1) AND AMN_CNCPTO = :VSN.VSN_CNCPTO_VLOR",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "En POST-UPDATE, si cambio el valor avisado (AMS.SVE_VSN_VLOR_AVSDO != VSN_VLOR_AVSDO) y el concepto es '01' o '02' con aviso de aumento ('A'), el usuario decidio no pagar el aumento: se actualiza el aumento inicial (SNA_FCHA_SNSTRO) con AMN_VLOR = el menor de avisado y constituido dividido por VSN_PRDOS (avisado si es menor o igual al constituido; constituido en otro caso) y se elimina el aumento del mes siguiente (ADD_MONTHS(SNA_FCHA_SNSTRO,1)). Sin verificar SQL%NOTFOUND (gotcha 2)."
+   "descripcion": "En POST-UPDATE, si cambio el valor avisado (AMS.SVE_VSN_VLOR_AVSDO != VSN_VLOR_AVSDO) y el concepto es '01' o '02' con aviso de aumento ('A'), el usuario decidio no pagar el aumento: se actualiza el aumento inicial (SNA_FCHA_SNSTRO) con AMN_VLOR = el menor de avisado y constituido dividido por VSN_PRDOS (avisado si es menor o igual al constituido; constituido en otro caso) y se elimina el aumento del mes siguiente (ADD_MONTHS(SNA_FCHA_SNSTRO,1)). Sin verificar SQL%NOTFOUND (gotcha 2).",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-176-B-1",
@@ -1706,16 +1796,26 @@
    ],
    "precondicion": ":AMS.SVE_VSN_VLOR_AVSDO != :VSN.VSN_VLOR_AVSDO AND :VSN.VSN_CNCPTO_VLOR IN ('01','02') AND NVL(:SNA.SNA_DSCRPCION_ESTDO,'x') != 'A' => UPDATE AMNTOS_SNSTROS SET AMN_VLOR = ...",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "Rama sin aumento (SNA_DSCRPCION_ESTDO distinto de 'A') de POST-UPDATE para conceptos '01'/'02' con cambio de valor avisado: solo actualiza AMNTOS_SNSTROS.AMN_VLOR del aumento inicial con el menor entre avisado y constituido dividido por VSN_PRDOS (avisado si es menor o igual al constituido). No borra el mes siguiente."
+   "descripcion": "Rama sin aumento (SNA_DSCRPCION_ESTDO distinto de 'A') de POST-UPDATE para conceptos '01'/'02' con cambio de valor avisado: solo actualiza AMNTOS_SNSTROS.AMN_VLOR del aumento inicial con el menor entre avisado y constituido dividido por VSN_PRDOS (avisado si es menor o igual al constituido). No borra el mes siguiente.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-177-1",
@@ -1727,16 +1827,26 @@
    ],
    "precondicion": "IF :VSN.VSN_CNCPTO_VLOR = 'RM01' AND :SNA.SNA_DSCRPCION_ESTDO IS NULL THEN UPDATE AMNTOS_SNSTROS SET AMN_VLOR_FRA = ... WHERE AMN_CNCPTO = '01' AND AMN_FCHA_AMNTO = :SNA.SNA_FCHA_SNSTRO (RM02 igual con AMN_CNCPTO = '02')",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "AMNTOS_SNSTROS"
    ],
    "prioridad": "alta",
-   "descripcion": "Los conceptos de recuperacion mensual RM01 / RM02 actualizan AMN_VLOR_FRA del aumento del canon ('01') / cuota ('02') cuando el aviso es normal (SNA_DSCRPCION_ESTDO NULL). En POST-UPDATE el valor es VSN_VLOR_AVSDO; en POST-INSERT es VSN_VLOR_AVSDO - VSN_VLOR_CNSTTDO. El mensaje dice 'insertando' aunque es un UPDATE."
+   "descripcion": "Los conceptos de recuperacion mensual RM01 / RM02 actualizan AMN_VLOR_FRA del aumento del canon ('01') / cuota ('02') cuando el aviso es normal (SNA_DSCRPCION_ESTDO NULL). En POST-UPDATE el valor es VSN_VLOR_AVSDO; en POST-INSERT es VSN_VLOR_AVSDO - VSN_VLOR_CNSTTDO. El mensaje dice 'insertando' aunque es un UPDATE.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-178-1",
@@ -1748,10 +1858,10 @@
    ],
    "precondicion": "cursor C_DEUDA sobre VLRES_SNSTROS por :SNA.SNA_NMRO_SNSTRO; SELECT COUNT(9) FROM VLRES_DDAS WHERE VLD_NMRO_SLCTUD = :SNA.SNA_NMRO_ITEM AND VLD_FCHA_MRA = :SNA.SNA_FCHA_SNSTRO AND VLD_CNCPTO_VLOR = R_DEUDA.VSN_CNCPTO_VLOR = 0 => INSERT INTO VLRES_DDAS SELECT ... 'G',2 FROM VLRES_SNSTROS; valor: VSN_VLOR_CNSTTDO si COUNT(VLRES_PRDCTO con VPR_CDGO = concepto AND VPR_ESTDO_CNTA = 'S') > 0, si no VSN_VLOR_AVSDO",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "VLRES_DDAS",
@@ -1759,7 +1869,17 @@
     "VLRES_PRDCTO"
    ],
    "prioridad": "alta",
-   "descripcion": "Mantis 55286 (GGM 13/06/2017): en POST-INSERT, todo concepto del siniestro en VLRES_SNSTROS debe tener su fila en VLRES_DDAS. Si falta (cuenta por solicitud, fecha de siniestro y concepto), se inserta desde VLRES_SNSTROS: valor constituido para conceptos con VPR_ESTDO_CNTA = 'S' y avisado en los demas; pagado compania 0, pagado afianzado 0, origen 'G' y VLD_NMRO_PGOS = 2. En error informa (tipo E, FALSE), hace CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK) y PRESENTACION sin abortar. El POST-UPDATE visible no incluye este cursor."
+   "descripcion": "Mantis 55286 (GGM 13/06/2017): en POST-INSERT, todo concepto del siniestro en VLRES_SNSTROS debe tener su fila en VLRES_DDAS. Si falta (cuenta por solicitud, fecha de siniestro y concepto), se inserta desde VLRES_SNSTROS: valor constituido para conceptos con VPR_ESTDO_CNTA = 'S' y avisado en los demas; pagado compania 0, pagado afianzado 0, origen 'G' y VLD_NMRO_PGOS = 2. En error informa (tipo E, FALSE), hace CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK) y PRESENTACION sin abortar. El POST-UPDATE visible no incluye este cursor.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-179-1",
@@ -1771,16 +1891,26 @@
    ],
    "precondicion": "INSERT INTO SNSTROS_NUEVOS VALUES(:SNA_FCHA_PGO,:SNA_NMRO_PLZA,:SNA_NMRO_ITEM,:SNA_FCHA_SNSTRO,:SNA_NMRO_SNSTRO,:SNA_RAM_CDGO,'01','S',:PARAMETER.P_CODIGO_USUARIO,SYSDATE)",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "SNSTROS_NUEVOS"
    ],
    "prioridad": "alta",
-   "descripcion": "Mantis 70916 (GGM 02/01/2019): en POST-INSERT el siniestro nuevo se registra en SNSTROS_NUEVOS (sin esta fila no se generaba el pago en SIMON). Insert posicional: fecha de pago, poliza, item, fecha de siniestro, numero de siniestro, ramo, '01', 'S', usuario, SYSDATE. El duplicado (DUP_VAL_ON_INDEX) se ignora. Otro error: informa (E, FALSE), CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK) y PRESENTACION. El COMMIT esta comentado (JRIO 20/06/2019). Se intenta en cada concepto insertado."
+   "descripcion": "Mantis 70916 (GGM 02/01/2019): en POST-INSERT el siniestro nuevo se registra en SNSTROS_NUEVOS (sin esta fila no se generaba el pago en SIMON). Insert posicional: fecha de pago, poliza, item, fecha de siniestro, numero de siniestro, ramo, '01', 'S', usuario, SYSDATE. El duplicado (DUP_VAL_ON_INDEX) se ignora. Otro error: informa (E, FALSE), CLEAR_FORM(NO_COMMIT,FULL_ROLLBACK) y PRESENTACION. El COMMIT esta comentado (JRIO 20/06/2019). Se intenta en cada concepto insertado.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-180-1",
@@ -1792,17 +1922,27 @@
    ],
    "precondicion": "SELECT COUNT(8) INTO TIPO_SNSTRO FROM VLRES_SNSTROS WHERE VSN_NMRO_SNSTRO = :SNA_NMRO_SNSTRO AND VSN_CNCPTO_VLOR = '01'; IF NVL(TIPO_SNSTRO,0) = 0 THEN UPDATE SNSTROS_NUEVOS SET SNV_TIPO_SNSTRO = 'R' WHERE SNV_NMRO_SNSTRO = :SNA_NMRO_SNSTRO",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "VLRES_SNSTROS",
     "SNSTROS_NUEVOS"
    ],
    "prioridad": "alta",
-   "descripcion": "Al final de POST-UPDATE, si el siniestro ya no tiene ningun concepto '01' en VLRES_SNSTROS, el siniestro nuevo se marca como tipo 'R' (recuperacion) en SNSTROS_NUEVOS."
+   "descripcion": "Al final de POST-UPDATE, si el siniestro ya no tiene ningun concepto '01' en VLRES_SNSTROS, el siniestro nuevo se marca como tipo 'R' (recuperacion) en SNSTROS_NUEVOS.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-183-A-1",
@@ -2134,16 +2274,26 @@
    ],
    "precondicion": "IF TPO_NIT = 'P' AND PRINCIPAL = 'N' -> INSERT INTO DIRECCIONES (DI_SOLICITUD, DI_TPO_DRCCION, DI_DIRECCION, DI_DIVPOL_CODIGO, DI_USRIO, DI_FCHA_MDFCCION, DI_TLFNO, DI_EXTNSION, DI_ESTRTO, DI_AREA) VALUES (:SNA_NMRO_ITEM, 'R', :DRC.DIRECCION, COD_CODAZZI, :PARAMETER.P_CODIGO_USUARIO, SYSDATE, NULL, NULL, null, null); WHEN DUP_VAL_ON_INDEX THEN NULL",
    "esperado": {
-    "codigo": 1308,
-    "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "DIRECCIONES"
    ],
    "prioridad": "alta",
-   "descripcion": "Solo el primer arrendatario principal ('P', PRINCIPAL = 'N') dispara el INSERT de la dirección de riesgo (tipo 'R') con la dirección de DRC; después PRINCIPAL := 'S'. Un duplicado se ignora; si no inserta fila, falla."
+   "descripcion": "Solo el primer arrendatario principal ('P', PRINCIPAL = 'N') dispara el INSERT de la dirección de riesgo (tipo 'R') con la dirección de DRC; después PRINCIPAL := 'S'. Un duplicado se ignora; si no inserta fila, falla.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1308,
+     "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1308) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-238-B-1",
@@ -2155,16 +2305,26 @@
    ],
    "precondicion": "ELSIF TPO_NIT = 'I' AND PRINCIPAL = 'N' -> INSERT INTO DIRECCIONES VALUES (:SNA_NMRO_ITEM, 'R', :DRC.DIRECCION, COD_CODAZZI, :PARAMETER.P_CODIGO_USUARIO, SYSDATE, NULL, NULL, null, null)",
    "esperado": {
-    "codigo": 1308,
-    "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "DIRECCIONES"
    ],
    "prioridad": "alta",
-   "descripcion": "Si no hay principal, el primer inquilino ('I', PRINCIPAL = 'N') dispara el INSERT de la dirección de riesgo, con INSERT posicional sin lista de columnas; luego PRINCIPAL := 'S'."
+   "descripcion": "Si no hay principal, el primer inquilino ('I', PRINCIPAL = 'N') dispara el INSERT de la dirección de riesgo, con INSERT posicional sin lista de columnas; luego PRINCIPAL := 'S'.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1308,
+     "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1308) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-240-A-1",
@@ -3945,16 +4105,26 @@
    ],
    "precondicion": "IF VALOR > 0 THEN UPDATE VLRES_DDAS SET VLD_VLOR_CNSTTDO = VLD_VLOR_CNSTTDO + VALOR WHERE VLD_RAM_CDGO = VSN_RAM_CDGO AND VLD_CDGO_AMPRO = VSN_CDGO_AMPRO AND VLD_NMRO_SNSTRO = VSN_NMRO_SNSTRO AND VLD_NMRO_SLCTUD = NMRO_SLCTUD AND VLD_CNCPTO_VLOR = VSN_CNCPTO_VLOR; IF SQL%NOTFOUND THEN INSERT INTO VLRES_DDAS VALUES (NMRO_SLCTUD,FCHA_MRA,VSN_RAM_CDGO,VSN_CNCPTO_VLOR,VSN_NMRO_SNSTRO,VSN_CDGO_AMPRO,0,VALOR,VALOR_PGDO_AFNZDO,P_USUARIO,SYSDATE,'G',1)",
    "esperado": {
-    "codigo": 1309,
-    "constante": "C_ERR_PERSISTENCIA_VALORES",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "VLRES_DDAS"
    ],
    "prioridad": "alta",
-   "descripcion": "FU_ACTUALIZA_DEUDA, upsert (solo si VALOR > 0): UPDATE suma VALOR a VLD_VLOR_CNSTTDO (WHERE sin VLD_FCHA_MRA); si no existe fila, INSERT en VLRES_DDAS con pagado = VALOR_PGDO_AFNZDO, usuario de entrada (P_USUARIO; la forma guardaba USER de la base), SYSDATE, origen 'G' y VLD_NMRO_PGOS = 1 (otras unidades usan 0 y 2). INSERT posicional: en el diseño usar lista de columnas."
+   "descripcion": "FU_ACTUALIZA_DEUDA, upsert (solo si VALOR > 0): UPDATE suma VALOR a VLD_VLOR_CNSTTDO (WHERE sin VLD_FCHA_MRA); si no existe fila, INSERT en VLRES_DDAS con pagado = VALOR_PGDO_AFNZDO, usuario de entrada (P_USUARIO; la forma guardaba USER de la base), SYSDATE, origen 'G' y VLD_NMRO_PGOS = 1 (otras unidades usan 0 y 2). INSERT posicional: en el diseño usar lista de columnas.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1309,
+     "constante": "C_ERR_PERSISTENCIA_VALORES",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1309) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-011-1",
@@ -5058,17 +5228,27 @@
    ],
    "precondicion": "IF VALIDAR_DVA = 'N' THEN ... ELSE MOSTRAR_MENSAJE(...)",
    "esperado": {
-    "codigo": 1204,
-    "constante": "C_ERR_DEUDA_NO_GENERADA",
-    "categoria": "NO_ENCONTRADO",
-    "http": 404
+    "codigo": 3005,
+    "constante": "C_ERR_PERSISTENCIA_GENERICA",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "DDAS_VGNTES_ARRNDMNTOS",
     "AVSOS_SNSTROS"
    ],
    "prioridad": "media",
-   "descripcion": "Tras el POST, el aviso (cabecera DDAS_VGNTES_ARRNDMNTOS y AVSOS_SNSTROS) debe existir (VALIDAR_DVA = 'N'); si no, no se continúa. El mensaje usa SQLERRM de una sentencia anterior (normalmente ORA-0000)."
+   "descripcion": "Tras el POST, el aviso (cabecera DDAS_VGNTES_ARRNDMNTOS y AVSOS_SNSTROS) debe existir (VALIDAR_DVA = 'N'); si no, no se continúa. El mensaje usa SQLERRM de una sentencia anterior (normalmente ORA-0000).",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1204,
+     "constante": "C_ERR_DEUDA_NO_GENERADA",
+     "categoria": "NO_ENCONTRADO",
+     "http": 404
+    },
+    "da": "DA-42",
+    "motivo": "La rutina de la regla asigna 3005 con su propio mensaje en la rama que ya cubre este caso; el catálogo esperaba 1204."
+   }
   },
   {
    "id": "TC-RN-152-1",
@@ -5230,17 +5410,27 @@
    ],
    "precondicion": "IF INSERTO = 0 THEN OPEN C_ARRNDTRIOS ... INSERT INTO DDAS_ARRNDTRIOS VALUES (:SNA_NMRO_ITEM, :SNA_FCHA_SNSTRO, TPO_NIT, TPO_IDEN, NMRO_IDEN, :SNA_NMRO_PLZA, :SNA_CLSE_PLZA, :SNA_RAM_CDGO)",
    "esperado": {
-    "codigo": 1308,
-    "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
-    "categoria": "VALIDACION",
-    "http": 422
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
+    "categoria": "INTERNO",
+    "http": 500
    },
    "efecto_en_bd": [
     "ARRNDTRIOS",
     "DDAS_ARRNDTRIOS"
    ],
    "prioridad": "media",
-   "descripcion": "Fallback: si INSERTO = 0 tras todas las fuentes, se insertan en DDAS_ARRNDTRIOS los arrendatarios de ARRNDTRIOS por ARR_SES_NMRO = SNA_NMRO_ITEM. También se llega aquí cuando las fuentes anteriores tuvieron filas pero todas fallaron antes de INSERTO := 1."
+   "descripcion": "Fallback: si INSERTO = 0 tras todas las fuentes, se insertan en DDAS_ARRNDTRIOS los arrendatarios de ARRNDTRIOS por ARR_SES_NMRO = SNA_NMRO_ITEM. También se llega aquí cuando las fuentes anteriores tuvieron filas pero todas fallaron antes de INSERTO := 1.",
+   "reclasificado": {
+    "antes": {
+     "codigo": 1308,
+     "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+     "categoria": "VALIDACION",
+     "http": 422
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (1308) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-239-B-1",
@@ -5791,14 +5981,24 @@
    ],
    "precondicion": "exception when others then mostrar_mensaje('Error en dva_nmro_slctud  '||sqlerrm,'e',true)",
    "esperado": {
-    "codigo": 3005,
-    "constante": "C_ERR_PERSISTENCIA_GENERICA",
+    "codigo": 9999,
+    "constante": "C_ERR_INTERNO",
     "categoria": "INTERNO",
     "http": 500
    },
    "efecto_en_bd": [],
    "prioridad": "media",
-   "descripcion": "Cualquier excepción no controlada en WHEN-VALIDATE-ITEM de DVA_NMRO_SLCTUD se informa con el texto de SQLERRM y se aborta (raise TRUE)."
+   "descripcion": "Cualquier excepción no controlada en WHEN-VALIDATE-ITEM de DVA_NMRO_SLCTUD se informa con el texto de SQLERRM y se aborta (raise TRUE).",
+   "reclasificado": {
+    "antes": {
+     "codigo": 3005,
+     "constante": "C_ERR_PERSISTENCIA_GENERICA",
+     "categoria": "INTERNO",
+     "http": 500
+    },
+    "da": "DA-42",
+    "motivo": "Ante una falla de base la rutina de la regla termina en WHEN OTHERS y el paquete traduce el error con el mapeo por familia (PRC_MAPEAR_EXCEPCION): clave duplicada 1111, llave foránea conocida 1112, error de usuario de base 20xxx, dependencia 3114 y, para cualquier otro error, 9999. El catálogo esperaba un código propio (3005) que el paquete no asigna."
+   }
   },
   {
    "id": "TC-RN-NEW-21-1",

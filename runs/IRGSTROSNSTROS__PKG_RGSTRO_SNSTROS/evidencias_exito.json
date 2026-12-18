@@ -252,6 +252,138 @@
    "via": "ensayo",
    "archivo": "EXITO_CONTROLADO/LOTE_COMMIT_2026-12-14/RESULTADO_DA37_2026-12-14.md",
    "evidencia": "Modificacion con ROLLBACK del canon 01 digitado del siniestro de prueba de 3 periodos (2026-12-14, tras DA-37): codigo 0, 'Siniestro registrado'. Con el valor mensual de 1.000.000 a 1.100.000, el concepto y los acumulados del amparo y del aviso pasan de 3.000.000 a 3.300.000 (anterior - previo + nuevo); tras el ROLLBACK quedan en 3.000.000. Antes del DA-37 rechazaba con 1305 (D-21)."
+  },
+  "TC-RN-013-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/INFORME_LOTE_20261216T102447.md",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 sobre una retirada sin estudio con una deuda vigente 01 sin aviso para la misma mora (semilla de datos de prueba, usuario QA_SEMILLA): codigo 0, 'Siniestro registrado'. La deuda huerfana se borra y el alta inserta la suya (DDAS_VGNTES_ARRNDMNTOS: 1 nueva y 1 borrada). Segunda sesion sin filas y todo restaurado tras el ROLLBACK."
+  },
+  "TC-RN-164-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon y cuota vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. Poliza tipo C: el alta genera un movimiento de reserva (MVNTOS_RSRVA y su detalle)."
+  },
+  "TC-RN-165-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon y cuota vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. La base de la reserva es la suma de los valores asegurados vigentes del canon (01) y de la cuota (02): MRE_VLOR_CNON igual a esa suma en RSGOS_VGNTES_AVLOR; la reserva guardada es esa suma por los meses de reserva (MRE_MSES_RSRVA = 3)."
+  },
+  "TC-RN-166-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon y cuota vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. Con total acumulado distinto de cero la reserva se registra (camino positivo; no se probo el total en cero)."
+  },
+  "TC-RN-076-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon y cuota vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. El valor de desfase de la deuda es (dias de desfase / 30) por la suma de los valores asegurados del canon y la cuota: 60/30 por la suma de RSGOS_VGNTES_AVLOR, igual a DVA_VLOR_DSFSE."
+  },
+  "TC-RN-079-A-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_despues_DA-40_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 despues de DA-40 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon 683.150 y cuota 95.000 vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. El desfase crea RE01 para el canon y RE02 para la cuota, con VSN_LQDCION 02, VSN_ESTDO 02, constituido 0 y periodos = dias/30 (2)."
+  },
+  "TC-RN-201-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_despues_DA-40_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon y cuota vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. Mapeo de concepto asegurado a recuperacion: el 01 vigente da RE01 y el 02 da RE02."
+  },
+  "TC-RN-NEW-86-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_despues_DA-40_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon y cuota vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. Con valor de desfase distinto de cero el alta calcula y guarda RE01 y RE02 (VLRES_SNSTROS) y los refleja en VLRES_DDAS."
+  },
+  "TC-RN-NEW-87-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon y cuota vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. Los dias y el valor de desfase quedan guardados en la deuda (DDAS_VGNTES_ARRNDMNTOS: 60 dias y el valor calculado)."
+  },
+  "TC-RN-NEW-84-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon y cuota vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. Con dias previos en cero, el avisado del aviso es el de los conceptos vigentes mas DVA_VLOR_DSFSE una sola vez."
+  },
+  "TC-RN-200-1": {
+   "fecha": "2026-12-16",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_despues_DA-40_2026-12-16.json",
+   "evidencia": "Ensayo de alta con ROLLBACK en DEV el 2026-12-16 despues de DA-40 (tools/medir_alta_vigente.py) sobre una solicitud con riesgo vigente, poliza colectiva tipo C, canon 683.150 y cuota 95.000 vigentes y 60 dias de desfase digitados: codigo 0, segunda sesion sin filas y todo restaurado tras el ROLLBACK. El valor de recuperacion de cada concepto es (dias/30) por el valor asegurado: RE01 = 2 x 683.150 = 1.366.300 y RE02 = 2 x 95.000 = 190.000. La suma de VLRES_SNSTROS (3.112.600) coincide con el avisado del aviso. Corregido por DA-40 (D-24)."
+  },
+  "TC-RN-077-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_OLA2_2026-12-17/modificar_desfase60_2026101519.json",
+   "evidencia": "Ensayo de modificacion con ROLLBACK en DEV el 2026-12-17 (tools/medir_modificar_desfase.py) sobre un siniestro propio con riesgo vigente, poliza colectiva con tarifa M, canon 1.390.000 y cuota 800.000 vigentes y sin desfase previo. Al cambiar los dias de desfase de 0 a 60 el codigo es 0, la deuda queda con 60 dias y 4.380.000 (60/30 x (canon + cuota), oraculo de RSGOS_VGNTES_AVLOR) y se recalculan los conceptos de recuperacion: RE01 = 2 x 1.390.000 y RE02 = 2 x 800.000. Control con los mismos dias (0 a 0, modificar_desfase0_control_2026101519.json): codigo 0, sin conceptos de recuperacion y sin cambios en el aviso ni en el amparo. La segunda sesion no vio filas y todo volvio tras el ROLLBACK."
+  },
+  "TC-RN-NEW-85-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_OLA2_2026-12-17/modificar_desfase60_2026101519.json",
+   "evidencia": "Mismo ensayo con ROLLBACK de la modificacion del desfase (60 dias, valor de desfase 4.380.000): el avisado del aviso y del amparo pasa de 4.380.000 a 8.760.000, es decir suma el desfase una sola vez (un doble conteo daria 13.140.000); el constituido no cambia (4.380.000) y los conceptos RE01 y RE02 quedan con constituido 0. En el paquete el desfase se resta contra su valor previo (DA-09), asi que la modificacion en la misma edicion no duplica el efecto que la forma tenia en CALCULAR_DESFASE."
+  },
+  "TC-RN-105-A-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_despues_DA-40_2026-12-16.json",
+   "evidencia": "Despues de insertar el amparo en el alta, con el desfase activado se registra la recuperacion. Ensayo de alta con ROLLBACK en DEV (2026-12-16, tras DA-40) con 60 dias de desfase digitados en una solicitud con riesgo vigente: codigo 0 y se escriben RE01 = 2 x canon y RE02 = 2 x cuota (a 2 periodos). La otra rama que activa la recuperacion en la forma, un retiro de mas de un periodo, la muestran las altas con COMMIT del 2026-12-14 de retiradas con dos periodos (carpeta LOTE_COMMIT_2026-12-14): RE01 con 2 periodos. No se probo la combinacion de las dos en una misma alta."
+  },
+  "TC-RN-NEW-56-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/medicion_alta_vigente_desfase60_despues_DA-40_2026-12-16.json",
+   "evidencia": "Prioridad de fuentes de arrendatarios, dos de las tres fuentes. Riesgo vigente: el ensayo de alta con ROLLBACK del 2026-12-16 escribio 2 arrendatarios en la deuda y RSGOS_VGNTES_NITS de la solicitud tiene 2. Riesgo de recibos (solicitud sin riesgo vigente): los ensayos de alta del 2026-12-14 (LOTE_ALTAS) escribieron 2 y 3 arrendatarios y el SELECT del certificado de recibos mas reciente (MAX de CER_FCHA_DSDE_ACTUAL en CRTFCDOS) da 2 y 3 en esas solicitudes. La tercera fuente (ARRENDATARIOS_APROBADOS, solo con direccion requerida y sin seguro) no se observo."
+  },
+  "TC-RN-NEW-96-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/SEMILLA3_2026-12-17/modificar_reparto.json",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-17 (modificación de un siniestro propio, tools/medir_modificar_desfase.py) sobre la semilla 3 del DBA: deuda con 3.000.000 pagados por el afianzado en el concepto 01 y 0 en el 02. Código 0; otra sesión ve el estado inicial tras el ROLLBACK y no hubo bitácoras autónomas. RN-NEW-96: se sumó lo pagado (3.000.000) y se borraron los conceptos sin recibo cuyo estado de cuenta no es D (01 y 02, estado S): el 02 se reinsertó con el constituido del siniestro (1.600.000) en lugar de sumarse al anterior (920.000), lo que prueba el borrado previo."
+  },
+  "TC-RN-NEW-98-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/SEMILLA3_2026-12-17/modificar_reparto.json",
+   "evidencia": "Ensayo con ROLLBACK del 2026-12-17 (modificación de un siniestro propio, tools/medir_modificar_desfase.py) sobre la semilla 3 del DBA: deuda con 3.000.000 pagados por el afianzado en el concepto 01 y 0 en el 02. Código 0; otra sesión ve el estado inicial tras el ROLLBACK y no hubo bitácoras autónomas. RN-NEW-98: reparto secuencial hasta el valor de cada concepto: el 01 recibe 2.780.000 (su valor) y el sobrante de 220.000 pasa al 02, como en FU_ACTUALIZA_DEUDA de la forma."
+  },
+  "TC-RN-032-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/INFORME_LOTE_20261217T160537.md (lote EXITO_CONTROLADO/OLA5_2026-12-17/lote_rn032.json)",
+   "evidencia": "Ensayo de alta con ROLLBACK del 2026-12-17 en una solicitud retirada libre, con un solo concepto 01 de avisado y constituido 0: rechaza con 1031 RN-032 'No Puede Crear un Siniestro con Valores en Cero', sin siniestro creado; otra sesión no vio filas, todo quedó restaurado y no hubo filas autónomas."
+  },
+  "TC-RN-NEW-90-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/INFORME_LOTE_20261217T160653.md (lote EXITO_CONTROLADO/OLA5_2026-12-17/lote_rnnew90.json)",
+   "evidencia": "Ensayo de alta con ROLLBACK del 2026-12-17 en una solicitud con riesgo vigente (no retirada), digitando el concepto 01 (estado de cuenta S, distinto de R): rechaza con 1022 RN-NEW-90 'El concepto no esta permitido para el ramo y el amparo', como el filtro de la lista de valores de la forma; otra sesión no vio filas, todo quedó restaurado y no hubo filas autónomas."
+  },
+  "TC-RN-NEW-36-1": {
+   "fecha": "2026-12-17",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_ALTAS/INFORME_LOTE_20261217T162052.md (lote EXITO_CONTROLADO/OLA5_2026-12-17/lote_rnnew36.json)",
+   "evidencia": "Ensayo de alta con ROLLBACK del 2026-12-17 sobre la semilla 6 del DBA: una liquidación de canon en estado 03, de otra mora, origen A, que cubre la mora nueva. Rechaza con 1101 RN-031 (siniestro doble) sin crear siniestro; otra sesión no vio filas y todo quedó restaurado. La marca sale de RN-NEW-36: la otra vía a RN-031 (RN-NEW-35) exige un aviso con la mora del mes anterior, que la solicitud no tiene, y RN-027-A excluye el origen A."
+  },
+  "TC-RN-092-B-1": {
+   "fecha": "2026-12-18",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_OLA2_2026-12-17/modificar_aviso_A_constituido1000000_2026101524_DA46.json",
+   "evidencia": "Ensayo con ROLLBACK en DEV (tools/medir_modificar_desfase.py) de una modificacion de un siniestro propio con aviso de aumento (A), concepto 01, un periodo, avisado mensual 2.350.000 y constituido digitado 1.000.000. Codigo 0. RN-092-B: el aviso, el amparo, el concepto y la deuda quedan con constituido 2.350.000, igual al avisado, como el PRE-UPDATE de VSN de la forma; antes de DA-44 y DA-46 quedaba 1.000.000. Despues del ROLLBACK otra sesion ve el estado inicial."
+  },
+  "TC-RN-148-1": {
+   "fecha": "2026-12-18",
+   "via": "ensayo",
+   "archivo": "EXITO_CONTROLADO/LOTE_OLA2_2026-12-17/traza_RN148_duplicado_2026-12-18.txt",
+   "evidencia": "Ensayo con ROLLBACK en DEV (tools/trazar_ensayo_api.py, paquete compilado con DA-46) de la modificacion de un siniestro propio con aviso de aumento que ya tiene el ajuste de canon del alta, con un avisado mensual nuevo. RN-148: la suma indemnizada difiere del asegurado, PRC_INSERTAR_AJUSTE_CANON_CUOTA inserta el segundo ajuste con la misma llave fija (mora a las 09:08:06) y la base responde ORA-00001 sobre AMN_PK; el paquete devuelve 1111 (RN-256-A) sin escribir, como la forma, que tambien inserta y deshace todo. La segunda sesion ve el estado inicial."
   }
  }
 }

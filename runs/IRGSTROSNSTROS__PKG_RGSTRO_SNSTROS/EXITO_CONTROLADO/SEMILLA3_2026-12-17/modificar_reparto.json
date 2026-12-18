@@ -1,0 +1,119 @@
+{
+ "solicitud": 12402741,
+ "siniestro": 2026101519,
+ "mora": "2026-10-30",
+ "dias_desfase": null,
+ "codigo": 0,
+ "regla": null,
+ "mensaje": "Siniestro registrado",
+ "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|",
+ "client_info": "LIMITE_COBERTURA: 100",
+ "oraculo": {
+  "tipo_poliza": "C",
+  "tarifa": "M",
+  "asegurado": {
+   "01": 1390000.0,
+   "02": 800000.0
+  },
+  "liquidacion_diaria_esperada": {
+   "01": 46333.33,
+   "02": 26666.67
+  },
+  "suma_canon_cuota": 2190000.0,
+  "nits_vigentes": 2
+ },
+ "antes": {
+  "aviso": [
+   [
+    4380000.0,
+    4380000.0
+   ]
+  ],
+  "amparo": [
+   [
+    4380000.0,
+    4380000.0
+   ]
+  ],
+  "conceptos": [
+   [
+    "01",
+    2780000.0,
+    2780000.0,
+    2
+   ],
+   [
+    "02",
+    1600000.0,
+    1600000.0,
+    2
+   ]
+  ],
+  "desfase": [
+   [
+    0,
+    0.0
+   ]
+  ],
+  "deuda": [
+   [
+    "01",
+    2780000.0,
+    3000000.0
+   ],
+   [
+    "02",
+    920000.0,
+    0.0
+   ]
+  ]
+ },
+ "despues": {
+  "aviso": [
+   [
+    4380000.0,
+    4380000.0
+   ]
+  ],
+  "amparo": [
+   [
+    4380000.0,
+    4380000.0
+   ]
+  ],
+  "conceptos": [
+   [
+    "01",
+    2780000.0,
+    2780000.0,
+    2
+   ],
+   [
+    "02",
+    1600000.0,
+    1600000.0,
+    2
+   ]
+  ],
+  "desfase": [
+   [
+    0,
+    0.0
+   ]
+  ],
+  "deuda": [
+   [
+    "01",
+    2780000.0,
+    2780000.0
+   ],
+   [
+    "02",
+    1600000.0,
+    220000.0
+   ]
+  ]
+ },
+ "no_restauradas_tras_rollback": [],
+ "bitacoras_autonomas": {}
+}

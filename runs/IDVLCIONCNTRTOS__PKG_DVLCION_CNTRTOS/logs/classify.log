@@ -1,0 +1,39 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí `classification.json` con las 74 reglas de `rules_raw.json`, cada `id` una sola vez. No pude ejecutar un validador JSON porque no tengo shell en esta sesión. Escribí el archivo a mano y no lo releí.
+
+| Modo | Reglas |
+|---|---|
+| `directa` | 33 |
+| `adaptada` | 33 |
+| `descartada` | 8 |
+
+- **Descartadas:**
+  - Pantalla pura: R-G1-004, 005, 054, 071, 072, 073 y 074.
+  - Generador de Forms: R-G1-011.
+  - Duplicada: R-G1-053, de R-G1-057.
+- **Adaptadas:** los `MOSTRAR_MENSAJE` de error pasan a rechazo con código, los de aviso pasan a advertencia en el resultado, y `SHOW_ALERT` pasa al parámetro `P_CONFIRMAR`. Las teclas bloqueadas (R-G1-045 a 047) pasan a "la API no expone esa operación".
+- **Hallazgos:** los dejé anotados en `motivo`, sin corregir ni descartar:
+  - '09' nunca llega por el filtro (R-G1-001 y R-G1-025).
+  - R-G1-055 evalúa al revés lo que dice el catálogo.
+  - R-G1-056 oculta con su mensaje genérico el de "ya devuelto".
+- **Conflicto para el Gate 1:** R-G1-049 es persistencia del generador sobre `SSPNSNES_SNSTROS`. Choca con R-G1-066 y R-G1-069, donde la grabación real está en `PRC_DEVOLUCION` sobre `CNTRTOS_DVLVER`. La dejé `directa` por la regla de persistencia y marqué el conflicto.
+- **Decisión sobre R-G1-048:** el borrado previo es inalcanzable. La dejé `adaptada` (la API no borra) en vez de descartarla, porque ante la duda hay que preferir `adaptada`.
+- **Reglas que se solapan:** R-G1-037, 039 y 070 inicializan la fecha de devolución con SYSDATE. Las dejé separadas y lo anoté en R-G1-037.
+- **`rn_propuesto`:** los `doc_rn` compartidos llevan sufijo (por ejemplo `RN-005-A`/`RN-005-B`). Las demás reglas, incluidas las descartadas, tienen `RN-NEW-xx`.
+- **`orden`:** consulta de F2, validaciones de F3, persistencia, integración y cierre. Las descartadas van al final.

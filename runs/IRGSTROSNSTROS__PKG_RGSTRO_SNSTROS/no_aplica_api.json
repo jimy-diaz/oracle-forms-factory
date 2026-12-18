@@ -1,0 +1,172 @@
+{
+ "descripcion": "Casos sin resultado observable en la API por diseño (lógica de pantalla, inalcanzables desde las operaciones públicas o resueltos por una rutina externa). No cuentan como ejecutados ni como pendientes: salen del denominador de la guía. Lo escribe tools/marcar_no_aplica_api.py.",
+ "da": "DA-47",
+ "fecha": "2026-12-18",
+ "categorias": [
+  "pantalla",
+  "inalcanzable",
+  "integracion_externa"
+ ],
+ "casos": {
+  "TC-RN-020-A-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "POLDESEMPLEO es una variable interna del contexto y la salida de la consulta no la trae; solo cambia el aviso 5004, y en DEV las rutinas de desempleo están vacías (la marca siempre queda en N). No se observa nada que comprobar."
+  },
+  "TC-RN-020-B-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "POLDESEMPLEO es una variable interna del contexto y la salida de la consulta no la trae; solo cambia el aviso 5004, y en DEV las rutinas de desempleo están vacías (la marca siempre queda en N). No se observa nada que comprobar."
+  },
+  "TC-RN-042-A-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica)."
+  },
+  "TC-RN-042-B-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica)."
+  },
+  "TC-RN-053-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
+  },
+  "TC-RN-075-C-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "El significado del estado del amparo se muestra en la pantalla, pero la salida de la consulta no trae el amparo del aviso."
+  },
+  "TC-RN-122-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "Propiedad de pantalla (ítems no editables) sin equivalente en la API."
+  },
+  "TC-RN-127-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
+  },
+  "TC-RN-235-A-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma."
+  },
+  "TC-RN-235-B-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma."
+  },
+  "TC-RN-235-C-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "El aviso 5015 solo sale si PK_TERCEROS.CLIENTE_RESTRINGIDO devuelve P_ESTA = '1', y eso solo pasa con el módulo 'RSTDOS' (forma de resultados, Mantis 75295). La forma envía el módulo 3 y el paquete NULL, así que un cliente bloqueado devuelve '2' y no se avisa en ninguno de los dos: el paquete se comporta como la forma."
+  },
+  "TC-RN-268-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "El aviso 5008 acompaña un cambio de mora de un siniestro registrado, que desde DA-37 (D-19) rechaza con 1039 antes de emitirlo. En la forma ese UPDATE choca con SNA_DVA_FK, así que tampoco termina."
+  },
+  "TC-RN-NEW-03-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "El aviso 5010 solo se emite con modo nulo (consulta), pero la validación de la causa corre solo en el registro, donde el modo siempre es A, D o M. En el alta una causa inexistente rechaza con 1032 (RN-262-B)."
+  },
+  "TC-RN-NEW-12-1": {
+   "categoria": "integracion_externa",
+   "etiqueta": "Resuelto por otra rutina",
+   "motivo": "El nombre del arrendatario lo devuelve PK_TERCEROS.F_NOMBRES por DB link; además es un dato personal y la prueba solo podría comprobar que no esté vacío."
+  },
+  "TC-RN-NEW-26-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
+  },
+  "TC-RN-NEW-30-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
+  },
+  "TC-RN-NEW-31-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
+  },
+  "TC-RN-NEW-32-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
+  },
+  "TC-RN-NEW-33-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "El aviso 5007 exige un aviso con la misma mora en el alta, pero RN-012 rechaza antes con 1102. Con cambio de mora depende de D-19."
+  },
+  "TC-RN-NEW-38-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
+  },
+  "TC-RN-NEW-44-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "No observable en el estado final: la sincronización CO532 sobrescribe el usuario del aviso con ADMSISA."
+  },
+  "TC-RN-NEW-45-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "No observable en el estado final: el cobrador queda nulo en el alta y luego lo llena RN-155 (aviso 5020)."
+  },
+  "TC-RN-NEW-52-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "La API no recibe póliza, y la póliza, la clase y el ramo del aviso no se escriben en la modificación (en la forma son Update Allowed = No). No hay rechazo 1039 por póliza, ni en la forma ni en el paquete (DA-37, D-17; caso TC-HALLAZGO-D17)."
+  },
+  "TC-RN-NEW-57-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "NMRO_SLCTUD_ARR solo alimenta la petición de archivo de la solicitud (RN-240): no cambia ningún valor de la salida ni de las tablas del alta, así que no hay nada que comprobar."
+  },
+  "TC-RN-NEW-61-1": {
+   "categoria": "inalcanzable",
+   "etiqueta": "Inalcanzable en el paquete",
+   "motivo": "Borrado físico de amparo, aviso o deuda: la API no tiene esa operación (la anulación es lógica)."
+  },
+  "TC-RN-NEW-62-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
+  },
+  "TC-RN-NEW-66-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
+  },
+  "TC-RN-NEW-76-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
+  },
+  "TC-RN-NEW-77-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
+  },
+  "TC-RN-NEW-78-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
+  },
+  "TC-RN-NEW-79-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Cambio de mora antes de grabar el aviso: en la forma se recalcula el siniestro en pantalla (YA_GENERO) y SNA_FCHA_SNSTRO no es actualizable una vez grabado. En la API eso es un alta con la mora final, y un siniestro registrado no cambia de mora: rechaza con 1039, RN-NEW-38 (DA-37, D-19; caso TC-HALLAZGO-D19)."
+  },
+  "TC-RN-NEW-88-1": {
+   "categoria": "pantalla",
+   "etiqueta": "Lógica de pantalla",
+   "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
+  }
+ }
+}

@@ -13,50 +13,10 @@
     "riesgo_commit": "Llega a un COMMIT ajeno"
   },
   "casos": {
-    "TC-OP-PRC_BORRAR_LIQUIDACION_CONCEPTO": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-OP-PRC_CAMBIAR_LIQUIDACION": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-OP-PRC_CAMBIAR_SEGURO": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-OP-PRC_GENERAR_LIQUIDACION": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-OP-PRC_VALIDAR_CUOTA": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-095-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-096-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
     "TC-RN-206-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-209-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "La fecha de la novedad (mora a las 12:01:06) solo la ve PKG_OPERACION: PRC_VALIDA_MANUAL compara fechas sin hora contra la vigencia y PRC_NOVEDADES guarda 01:01:00 sin importar lo que envíe el paquete (CS-22). No hay salida ni tabla donde comprobar la hora enviada."
     },
     "TC-RN-210-A-1": {
       "categoria": "falla_de_base",
@@ -68,11 +28,6 @@
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
-    "TC-RN-214-A-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
     "TC-RN-214-B-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
@@ -83,67 +38,17 @@
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
-    "TC-RN-215-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-216-A-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-216-B-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-217-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-218-A-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-218-B-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-219-A-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
     "TC-RN-219-B-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-220-C-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige una tarifa U (única) en TRFA_AMPROS_PRDCTO; en DEV el amparo 01 del ramo 12 solo tiene M y A."
     },
     "TC-RN-224-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige un hasta en febrero bisiesto con mora el dia 29 o 30. Los triggers de LQDCNES_DTLLE rechazan las fechas de febrero de 2024 y de 2028 (RN-225 sin liquidación, ensayos del 2026-12-17 revertidos): solo se puede probar cuando una mora real caiga en ese febrero (2028)."
     },
     "TC-RN-225-1": {
-      "categoria": "falla_de_base",
-      "etiqueta": "No automatizable",
-      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-227-A-1": {
-      "categoria": "falla_de_base",
-      "etiqueta": "No automatizable",
-      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-227-B-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
@@ -152,11 +57,6 @@
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-227-D-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
     },
     "TC-RN-229-B-1": {
       "categoria": "falla_de_base",
@@ -183,21 +83,6 @@
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
-    "TC-RN-NEW-03-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-NEW-04-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-NEW-05-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "El aviso 1102 (riesgo no vigente) no detiene el cambio de liquidación: la operación sigue hasta borrar e insertar la liquidación. Se ve en un ensayo controlado con ROLLBACK, no en un caso de rechazo."
-    },
     "TC-RN-NEW-07-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
@@ -208,120 +93,35 @@
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
-    "TC-RN-NEW-11-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada."
-    },
     "TC-RN-NEW-12-2": {
       "categoria": "sin_dato",
       "etiqueta": "Sin dato en DEV",
       "motivo": "El 2002 exige una póliza sin forma de giro o con una forma de giro cuyo orden no tenga fechas de pago; en DEV todas las pólizas del ramo 12 tienen forma de giro con fechas (consulta del 2026-12-14)."
-    },
-    "TC-RN-NEW-15-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-NEW-17-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-NEW-18-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-NEW-19-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
     },
     "TC-RN-NEW-20-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "FECHA_RETIRO_SEG nunca da NO_DATA_FOUND (usa MAX) y devuelve nulo si el riesgo sigue vigente; el 1014 solo sale si la función falla (-20501)."
     },
-    "TC-RN-097-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada."
-    },
     "TC-RN-207-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-208-A-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "Todos los códigos que PKG_OPERACION.PRC_VALIDA_MANUAL asigna a su resultado (64 valores distintos en su código) están catalogados en RCHZOS_NVDDES del ramo 12, así que un rechazo no catalogado solo saldría si Operación cambiara."
     },
     "TC-RN-213-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "Cambiar seguro llega a PKG_OPERACION.PRC_VALIDA_MANUAL y PRC_NOVEDADES antes o en el momento de esta regla; PRC_NOVEDADES pasa por TASAS, que hace COMMIT. Solo se prueba en una campaña con COMMIT autorizada."
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "RN-213 compara el desde de cada liquidación de canon con su propia fecha de mora (LQT_FCHA_MRA), no con la mora que se envía: solo falla si existe una liquidación que empieza antes de su mora. Ninguna de las liquidaciones de los siniestros propios está así y no se puede crear. CS-42 (2026-12-17, COMMIT sobre un siniestro propio con aviso A y mora posterior al desde) dio 0 y corrigió las liquidaciones."
     },
     "TC-RN-228-A-1": {
-      "categoria": "defecto",
-      "etiqueta": "Bloqueado por un defecto",
-      "motivo": "Solo se alcanza por el defecto D-37 (comparación del avisado mensual con el total previo); con el total cambiado el desde se sube a la mora antes de validar. Evidencia en TC-HALLAZGO-D37-1."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "Con D-37 corregido (DA-45, 2026-12-18) el cambio de liquidación solo entra si el avisado total cambia, y entonces PRC_CALCULAR_FECHAS_PRIMER_MES sube el desde a la mora antes de validar; en DEV no hay riesgos vigentes del ramo 12 sin RVI_FCHA_DSDE_ACTUAL. El 1011 solo salía por el defecto (PROPUESTA_D37)."
     },
     "TC-RN-228-B-1": {
       "categoria": "inalcanzable",
       "etiqueta": "Inalcanzable en el paquete",
       "motivo": "En modo cambiar PRC_FORZAR_PERIODO_CAMBIO deja el valor del período 2 en 0, así que el período 2 nunca se liquida y su fecha desde no se valida (PROPUESTA_D37)."
-    },
-    "TC-RN-NEW-10-1": {
-      "categoria": "falla_de_base",
-      "etiqueta": "No automatizable",
-      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-093-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-208-B-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-229-A-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-NEW-01-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-NEW-02-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Con P_GENERA = S cambiar seguro termina en OK sin escribir, pero el ejecutor no corre una operación que escribe esperando 0. Se comprueba en un ensayo controlado."
-    },
-    "TC-RN-NEW-09-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-NEW-13-1": {
-      "categoria": "riesgo_commit",
-      "etiqueta": "Llega a un COMMIT ajeno",
-      "motivo": "El camino pasa por PKG_OPERACION.PRC_VALIDA_MANUAL o PRC_NOVEDADES; PRC_NOVEDADES llega a TASAS, que hace COMMIT. No se ejecuta con ROLLBACK: solo en una campaña con COMMIT autorizada."
-    },
-    "TC-RN-NEW-14-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
-    },
-    "TC-RN-NEW-21-1": {
-      "categoria": "exito_escritura",
-      "etiqueta": "Ensayo controlado",
-      "motivo": "Prueba un éxito que escribe. Se ensaya de a un caso, con ROLLBACK, y su COMMIT real lo autoriza la persona aprobadora."
     }
   }
 }

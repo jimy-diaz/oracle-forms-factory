@@ -18,7 +18,10 @@ Cuando la persona pida "actualizar los datos de prueba", "actualizar la guía" o
    ```powershell
    python -X utf8 tools/clasificar_no_ejecutables.py --run runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS
    python -X utf8 tools/clasificar_no_ejecutables.py --run runs/IRGSTROSNSTROS__PKG_LQDCN_SNSTROS
+   python -X utf8 tools/verificar_por_codigo.py --run runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS --run runs/IRGSTROSNSTROS__PKG_LQDCN_SNSTROS
+   python -X utf8 tools/marcar_no_aplica_api.py --run runs/IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS --run runs/IRGSTROSNSTROS__PKG_LQDCN_SNSTROS
    ```
+   El segundo deja los casos de falla de base como "Verificado por código" (DA-41, DA-42) y el tercero saca del total los que no aplican a la API (DA-47).
 3. **Guía consolidada de la forma**, interna y compartible:
    ```powershell
    python -X utf8 tools/generar_guia_qa.py --forma IRGSTROSNSTROS

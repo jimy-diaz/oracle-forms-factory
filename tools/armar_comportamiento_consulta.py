@@ -109,6 +109,70 @@ def oracle_first_concept(cursor, solicitud: int) -> dict | None:
     return dict(zip(("concepto", "prdos", "avisado", "constituido", "tipo"), row)) if row and row[1] else None
 
 
+def oracle_notice_policy(cursor, solicitud: int) -> dict | None:
+    """Llaves de póliza del primer aviso de la mora de la deuda vigente y póliza del riesgo vigente (RSGOS_VGNTES)."""
+    debt = oracle_debt(cursor, solicitud)
+    if not debt:
+        return None
+    row = one(cursor, """SELECT a.SNA_NMRO_PLZA, a.SNA_CLSE_PLZA, a.SNA_RAM_CDGO, v.RVI_NMRO_PLZA
+        FROM AVSOS_SNSTROS a JOIN RSGOS_VGNTES v ON v.RVI_NMRO_ITEM = a.SNA_NMRO_ITEM
+        WHERE a.SNA_NMRO_ITEM = :s AND a.SNA_FCHA_SNSTRO = TO_DATE(:m, 'YYYY-MM-DD') AND a.SNA_ESTDO_PGO IN ('00', '03')
+        ORDER BY a.SNA_RAM_CDGO, a.SNA_NMRO_SNSTRO FETCH FIRST 1 ROWS ONLY""", s=solicitud, m=debt["mora"])
+    return dict(zip(("plza", "clse", "ram", "plza_vigente"), row)) if row else None
+
+
+def oracle_first_insured(cursor, solicitud: int) -> dict | None:
+    """Primer concepto guardado de los avisos de la mora y su valor asegurado en RSGOS_VGNTES_AVLOR (lo que busca F_VALORES_ASEGURADOS)."""
+    debt = oracle_debt(cursor, solicitud)
+    if not debt:
+        return None
+    row = one(cursor, """SELECT v.VSN_CNCPTO_VLOR, l.RVL_VLOR FROM VLRES_SNSTROS v
+        INNER JOIN AVSOS_SNSTROS a ON a.SNA_NMRO_SNSTRO = v.VSN_NMRO_SNSTRO AND a.SNA_RAM_CDGO = v.VSN_RAM_CDGO
+        INNER JOIN RSGOS_VGNTES_AVLOR l ON l.RVL_NMRO_ITEM = a.SNA_NMRO_ITEM AND l.RVL_NMRO_PLZA = a.SNA_NMRO_PLZA AND l.RVL_CLSE_PLZA = '00'
+            AND l.RVL_RAM_CDGO = v.VSN_RAM_CDGO AND l.RVL_CDGO_AMPRO = v.VSN_CDGO_AMPRO AND l.RVL_CNCPTO_VLOR = v.VSN_CNCPTO_VLOR
+        WHERE a.SNA_NMRO_ITEM = :s AND a.SNA_FCHA_SNSTRO = TO_DATE(:m, 'YYYY-MM-DD') AND a.SNA_ESTDO_PGO IN ('00', '03')
+        ORDER BY v.VSN_RAM_CDGO, v.VSN_NMRO_SNSTRO, v.VSN_CDGO_AMPRO, v.VSN_CNCPTO_VLOR FETCH FIRST 1 ROWS ONLY""", s=solicitud, m=debt["mora"])
+    return {"concepto": row[0], "asegurado": row[1]} if row and row[1] is not None else None
+
+
+def oracle_vigente_values(cursor, solicitud: int) -> dict | None:
+    """Conceptos del amparo básico 01 en RSGOS_VGNTES_AVLOR ordenados por concepto (de 1 a 4), para una solicitud sin avisos ni recibos anteriores."""
+    if one(cursor, "SELECT 1 FROM AVSOS_SNSTROS WHERE SNA_NMRO_ITEM = :s AND ROWNUM = 1", s=solicitud):
+        return None
+    cursor.execute("""SELECT RVL_CNCPTO_VLOR, RVL_VLOR FROM RSGOS_VGNTES_AVLOR WHERE RVL_NMRO_ITEM = :s AND RVL_CDGO_AMPRO = '01'
+        AND RVL_CLSE_PLZA = '00' ORDER BY RVL_CNCPTO_VLOR""", s=solicitud)
+    rows = cursor.fetchall()
+    return {"conceptos": [(code, value) for code, value in rows]} if 0 < len(rows) <= 4 else None
+
+
+def vigente_values_checks(o: dict) -> list[dict] | None:
+    """RN-NEW-69: un concepto por cada valor del riesgo vigente, en orden de concepto, con asegurado y avisado mensual iguales a RVL_VLOR."""
+    if any(_whole(value) is None for _code, value in o["conceptos"]):
+        return None
+    checks = [eq("CONCEPTOS", len(o["conceptos"]))]
+    for index, (code, value) in enumerate(o["conceptos"], start=1):
+        checks += [eq(f"CONCEPTOS({index}).CNCPTO_VLOR", code), eq(f"CONCEPTOS({index}).ASGRDO", _whole(value)),
+                   eq(f"CONCEPTOS({index}).VLOR_AVSDO_MENSUAL", _whole(value))]
+    return checks
+
+
+def oracle_basic_coverage(cursor, solicitud: int) -> dict | None:
+    """Amparo básico (APR_TPO_AMPRO = 'B') del riesgo vigente de la solicitud, solo si hay exactamente uno con valor entero."""
+    cursor.execute("""SELECT a.RVA_CDGO_AMPRO, a.RVA_VLOR_ASGRDO_FLTNTE FROM RSGOS_VGNTES_AMPRO a
+        INNER JOIN AMPROS_PRDCTO p ON p.APR_CDGO_AMPRO = a.RVA_CDGO_AMPRO AND p.APR_RAM_CDGO = a.RVA_RAM_CDGO
+        WHERE a.RVA_NMRO_ITEM = :s AND p.APR_TPO_AMPRO = 'B'""", s=solicitud)
+    rows = cursor.fetchall()
+    if len(rows) != 1 or _whole(rows[0][1]) is None:
+        return None
+    return {"amparo": rows[0][0], "faltante": rows[0][1]}
+def basic_coverage_checks(o: dict) -> list[dict] | None:
+    """RN-NEW-67: el riesgo vigente devuelto trae el amparo básico y su valor asegurado faltante de RSGOS_VGNTES_AMPRO."""
+    return [eq("RIESGOS(1).CDGO_AMPRO", o["amparo"]), eq("RIESGOS(1).VLOR_ASGRDO_FLTNTE", _whole(o["faltante"]))]
+def oracle_vigente(cursor, solicitud: int) -> dict | None:
+    """Solicitud con riesgo vigente: sin amparo adicional la consulta carga riesgos y conceptos."""
+    return {"vigente": True} if one(cursor, "SELECT 1 FROM RSGOS_VGNTES WHERE RVI_NMRO_ITEM = :s AND ROWNUM = 1", s=solicitud) else None
+
+
 def _whole(value: float) -> int | None:
     """Entero si el valor no tiene decimales (se compara como número exacto); None si los tiene."""
     return int(value) if value is not None and float(value).is_integer() else None
@@ -139,6 +203,8 @@ class Spec:
     checks: Callable[[dict], list[dict] | None]
     note: str
     prefer: Callable[[dict], bool] = lambda oracle: True
+    entry_extra: dict | None = None
+    control: tuple[str, ...] = ()
 
 
 def eq(path: str, value) -> dict:
@@ -191,6 +257,23 @@ SPECS = [
          "significado del estado de pago en CG_REF_CODES, dominio ESTADO_SINIESPAGO"),
     Spec("TC-RN-NEW-09-1", oracle_first_concept, monthly_checks,
          "VLRES_SNSTROS del aviso guardado: el mensual avisado es VSN_VLOR_AVSDO / VSN_PRDOS (POST-QUERY de VSN en la forma)"),
+    Spec("TC-RN-NEW-05-1", oracle_notice_policy,
+         lambda o: [eq("NMRO_PLZA", int(o["plza"])), eq("CLSE_PLZA", o["clse"]), eq("RAM_CDGO", o["ram"])] if o["plza"] == o["plza_vigente"] else None,
+         "llaves de póliza y ramo del aviso guardado (AVSOS_SNSTROS), que el POST-QUERY de SNA copia a la deuda"),
+    Spec("TC-RN-NEW-11-1", oracle_first_insured, lambda o: [eq("CONCEPTOS(1).CNCPTO_VLOR", o["concepto"]), eq("CONCEPTOS(1).ASGRDO", _whole(o["asegurado"]))]
+         if _whole(o["asegurado"]) is not None else None,
+         "valor asegurado del primer concepto en RSGOS_VGNTES_AVLOR (RVL_VLOR), que es lo que busca F_VALORES_ASEGURADOS"),
+    Spec("TC-RN-NEW-69-1", oracle_vigente_values, vigente_values_checks,
+         "un concepto por cada fila de RSGOS_VGNTES_AVLOR del amparo 01, ordenados por concepto; el asegurado y el avisado mensual son RVL_VLOR (Mantis 25237)"),
+    Spec("TC-RN-NEW-67-1", oracle_basic_coverage, basic_coverage_checks,
+         "amparo básico del riesgo vigente (APR_TPO_AMPRO = 'B') y su RVA_VLOR_ASGRDO_FLTNTE; solo comprueba lo que la consulta "
+         "devuelve en RIESGOS, no los campos internos SNA_/AMS_VLOR_*"),
+    Spec("TC-RN-082-1", oracle_vigente, lambda o: [eq("CONCEPTOS", 0), eq("RIESGOS", 0)],
+         "con amparo adicional 04 la consulta no carga riesgos ni conceptos; control: sin amparo la misma solicitud carga riesgos y conceptos",
+         entry_extra={"P_CDGO_AMPRO": "04"}, control=("CONCEPTOS", "RIESGOS")),
+    Spec("TC-RN-110-1", oracle_vigente, lambda o: [eq("CONCEPTOS", 0), eq("RIESGOS", 0)],
+         "con amparo adicional 05 no se carga ningún riesgo ni concepto automático; control: sin amparo la misma solicitud los carga",
+         entry_extra={"P_CDGO_AMPRO": "05"}, control=("CONCEPTOS", "RIESGOS")),
     Spec("TC-RN-NEW-10-1", oracle_first_concept, recovery_checks,
          "VLRES_SNSTROS del aviso guardado: en recuperación (VPR_TPO_VLOR R) el constituido mensual es VSN_VLOR_CNSTTDO sin dividir"),
 ]
@@ -223,6 +306,12 @@ def sweep_candidates(run_dir: Path, limit: int) -> list[dict]:
     return out[:limit]
 
 
+def control_loads(consulta: Consulta, entry: dict, fields: tuple[str, ...]) -> bool:
+    """Control: la misma solicitud, sin el amparo adicional, devuelve cantidades mayores que 0 en los campos dados."""
+    code, _warnings, values = consulta.run(entry, list(fields))
+    return code == 0 and all(str(values.get(field, "0")).isdigit() and int(values[field]) > 0 for field in fields)
+
+
 def find_case(spec: Spec, cursor, consulta: Consulta, candidates: list[dict]) -> tuple[dict | None, int, int]:
     """(caso armado, candidatos con oráculo, candidatos que no coincidieron). Prefiere los que cumplen `prefer`."""
     usable, mismatches, found = 0, 0, []
@@ -232,8 +321,11 @@ def find_case(spec: Spec, cursor, consulta: Consulta, candidates: list[dict]) ->
         if not checks:
             continue
         usable += 1
-        code, _warnings, values = consulta.run(row["entrada"], [item["campo"] for item in checks])
+        entry_in = {**row["entrada"], **(spec.entry_extra or {})}
+        code, _warnings, values = consulta.run(entry_in, [item["campo"] for item in checks])
         report = check_output(checks, values, date.today().isoformat())
+        if spec.control and not control_loads(consulta, row["entrada"], spec.control):
+            continue
         if code == 0 and all(item["ok"] for item in report):
             found.append((spec.prefer(oracle), row, checks))
             if found[-1][0]:
@@ -243,7 +335,7 @@ def find_case(spec: Spec, cursor, consulta: Consulta, candidates: list[dict]) ->
     if not found:
         return None, usable, mismatches
     _, row, checks = sorted(found, key=lambda item: not item[0])[0]
-    entry = {key: value for key, value in row["entrada"].items() if key != "P_USUARIO"}
+    entry = {key: value for key, value in {**row["entrada"], **(spec.entry_extra or {})}.items() if key != "P_USUARIO"}
     datos = (f"Solicitud {row['solicitud']} (sucursal {entry['P_CDGO_SUCURSAL']}): el valor esperado sale de un SELECT a las tablas, "
              f"{spec.note}; no de la salida del paquete (barrido del {date.today().isoformat()})")
     return {"id": spec.case_id, "operacion": OPERATION, "entrada": entry, "datos": datos, "comprobar": checks}, usable, mismatches

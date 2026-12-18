@@ -1,0 +1,1225 @@
+{
+ "item": [
+  {
+   "id": "b11cdd8b-b754-4d23-b68e-95d0f8ea5a02",
+   "name": "A1 | retirada_ciclo | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Solicitud retirada (novedad 02 del amparo 01, sin vigente): carga automática de RE01 y RE02.\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_A}},\n    \"p_cdgo_sucursal\": {{camp_suc_A}},\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{camp_aviso}}\",\n    \"p_fcha_mra\": \"{{camp_mora_A}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"DIRECCION DE PRUEBA QA CAMPANA\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "94d51154-2d50-499a-905d-a47e27cf65b2",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"A1 | retirada_ciclo | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_A1')) {",
+       "  console.warn('Se omite ' + \"A1 | retirada_ciclo | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_A1') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}"
+      ],
+      "_lastExecutionId": "a5bc158c-d1bf-4b22-af79-eefcfe6fe642"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "52117a6c-7335-4cce-b7be-90a1941425c9",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "expectAdvertencia(\"5001\");",
+       "expectAdvertencia(\"5020\");",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"Siniestro registrado\"); });",
+       "pm.collectionVariables.set('out_A1_P_NMRO_SNSTRO_OUT', isEmpty(salida.P_NMRO_SNSTRO_OUT) ? '' : String(salida.P_NMRO_SNSTRO_OUT));",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_A1', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"A1\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "0f28fb06-5384-4a77-b4af-f0762b1a7462"
+     }
+    }
+   ]
+  },
+  {
+   "id": "0154ff67-a330-4fe9-837d-0618991f3c47",
+   "name": "B1 | retirada_ciclo | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Otra solicitud retirada con RE01 y RE02 (otra sucursal o póliza que A1).\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_B}},\n    \"p_cdgo_sucursal\": {{camp_suc_B}},\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{camp_aviso}}\",\n    \"p_fcha_mra\": \"{{camp_mora_B}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"DIRECCION DE PRUEBA QA CAMPANA\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "24917d51-a9e1-4be1-ab2a-e862b0e945b0",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"B1 | retirada_ciclo | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_B1')) {",
+       "  console.warn('Se omite ' + \"B1 | retirada_ciclo | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_B1') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}"
+      ],
+      "_lastExecutionId": "c1f3db33-a99a-4d81-bd3b-80db45f340fa"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "7db0fe14-86bb-4669-9709-8da59d270e84",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "expectAdvertencia(\"5001\");",
+       "expectAdvertencia(\"5020\");",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"Siniestro registrado\"); });",
+       "pm.collectionVariables.set('out_B1_P_NMRO_SNSTRO_OUT', isEmpty(salida.P_NMRO_SNSTRO_OUT) ? '' : String(salida.P_NMRO_SNSTRO_OUT));",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_B1', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"B1\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "a578b780-1063-4888-a697-be88b9e91702"
+     }
+    }
+   ]
+  },
+  {
+   "id": "02a714a8-bd16-4bf3-bc83-53989481816c",
+   "name": "C1 | retirada_anulacion | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Solicitud retirada con un solo concepto: se anula sin borrar.\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_C}},\n    \"p_cdgo_sucursal\": {{camp_suc_C}},\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{camp_aviso}}\",\n    \"p_fcha_mra\": \"{{camp_mora_C}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"DIRECCION DE PRUEBA QA CAMPANA\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": null,\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "274cfe06-df37-4103-b6fc-d05ada41a6b1",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"C1 | retirada_anulacion | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_C1')) {",
+       "  console.warn('Se omite ' + \"C1 | retirada_anulacion | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_C1') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}"
+      ],
+      "_lastExecutionId": "4e220b69-7955-418f-b6e8-2f432559d3c0"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "db6616cd-5162-4c8c-8692-aa9a79707df9",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "expectAdvertencia(\"5001\");",
+       "expectAdvertencia(\"5020\");",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"Siniestro registrado\"); });",
+       "pm.collectionVariables.set('out_C1_P_NMRO_SNSTRO_OUT', isEmpty(salida.P_NMRO_SNSTRO_OUT) ? '' : String(salida.P_NMRO_SNSTRO_OUT));",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_C1', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"C1\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "79a6a10a-9ae7-426a-9590-4eb4f6058e53"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f21d88ff-60e2-41c0-b916-2eb102b5e9e1",
+   "name": "D1 | retirada_digitada_avisos | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Retirada con el canon 01 digitado en 3 periodos y sin fechas: debe avisar 5014 (RN-086).\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_D}},\n    \"p_cdgo_sucursal\": {{camp_suc_D}},\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{camp_aviso}}\",\n    \"p_fcha_mra\": \"{{camp_mora_D}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"DIRECCION DE PRUEBA QA CAMPANA\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"01|3|1000000|1000000||\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "70d0f553-ba9b-4c5a-ab8f-a5ca59ce3449",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"D1 | retirada_digitada_avisos | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_D1')) {",
+       "  console.warn('Se omite ' + \"D1 | retirada_digitada_avisos | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_D1') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}"
+      ],
+      "_lastExecutionId": "e86c28c6-64e9-4380-9d6f-a63ca3862ed2"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "8fe87682-566e-42b7-90cc-4a5cafd7921b",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "expectAdvertencia(\"5014\");",
+       "expectAdvertencia(\"5020\");",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"Siniestro registrado\"); });",
+       "pm.collectionVariables.set('out_D1_P_NMRO_SNSTRO_OUT', isEmpty(salida.P_NMRO_SNSTRO_OUT) ? '' : String(salida.P_NMRO_SNSTRO_OUT));",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_D1', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"D1\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "482d0ae1-807e-45ff-a4bb-b0529badaa2f"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d8af7bd6-8114-4ed2-83c4-bf9e96ac30ba",
+   "name": "E1 | estudiada_digitada | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Estudiada y nunca asegurada (DA-31): conceptos digitados y dirección. Confirma con el ensayo qué avisos da y ajústalos en esperado.\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_REGISTRAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_E}},\n    \"p_cdgo_sucursal\": {{camp_suc_E}},\n    \"p_cdgo_compania\": 40,\n    \"p_rol_usuario\": null,\n    \"p_fcha_aviso\": \"{{camp_aviso}}\",\n    \"p_fcha_mra\": \"{{camp_mora_E}}\",\n    \"p_nmro_snstro\": null,\n    \"p_ram_cdgo\": null,\n    \"p_cdgo_ampro\": null,\n    \"p_cdgo_causa\": null,\n    \"p_vlor_slvmnto_rcbro\": null,\n    \"p_direccion_inmueble\": \"DIRECCION DE PRUEBA QA CAMPANA\",\n    \"p_dias_dsfse\": null,\n    \"p_vlor_dsfse\": null,\n    \"p_conceptos\": \"RE01|2|1000000|0||\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "22deb167-648a-4146-b192-1daa28571a30",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"E1 | estudiada_digitada | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_E1')) {",
+       "  console.warn('Se omite ' + \"E1 | estudiada_digitada | PRC_REGISTRAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_E1') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}"
+      ],
+      "_lastExecutionId": "d9a05990-16c3-4bf4-9b42-a9e21f407728"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "f616c380-f61f-4806-a803-2ae8104c6a2c",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"Siniestro registrado\"); });",
+       "pm.collectionVariables.set('out_E1_P_NMRO_SNSTRO_OUT', isEmpty(salida.P_NMRO_SNSTRO_OUT) ? '' : String(salida.P_NMRO_SNSTRO_OUT));",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_E1', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"E1\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "8e8d7129-ff64-412b-880c-ed15262029cf"
+     }
+    }
+   ]
+  },
+  {
+   "id": "54065b6f-6e66-47dc-b7ae-8af040592a49",
+   "name": "A2 | retirada_ciclo | PRC_BORRAR_CONCEPTO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Borra el concepto RE02 del siniestro de A1 (debe quedar otro concepto: RN-NEW-104).\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_BORRAR_CONCEPTO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_A}},\n    \"p_fcha_mra\": \"{{camp_mora_A}}\",\n    \"p_nmro_snstro\": {{out_A1_P_NMRO_SNSTRO_OUT}},\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"01\",\n    \"p_cncpto_vlor\": \"RE02\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "1cf3a88b-ff1e-4f81-bf6a-c96b911eb767",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"A2 | retirada_ciclo | PRC_BORRAR_CONCEPTO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_A2')) {",
+       "  console.warn('Se omite ' + \"A2 | retirada_ciclo | PRC_BORRAR_CONCEPTO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_A2') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (!pm.collectionVariables.get('out_A1_P_NMRO_SNSTRO_OUT')) {",
+       "  console.warn('Se omite ' + \"A2 | retirada_ciclo | PRC_BORRAR_CONCEPTO_API (ESCRIBE con COMMIT)\" + ': falta out_A1_P_NMRO_SNSTRO_OUT (el caso anterior de la cadena no terminó bien).');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}"
+      ],
+      "_lastExecutionId": "4c1ba7b4-4f81-44d9-857d-5a67614b520d"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "4a760070-5ba5-400a-a63c-8587161c6736",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"Concepto borrado\"); });",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_A2', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"A2\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "8be191e9-d1ec-4d1c-aba9-dc4224b15806"
+     }
+    }
+   ]
+  },
+  {
+   "id": "1ae6bcba-7b8d-421b-88fa-65c042ebf34d",
+   "name": "B2 | retirada_ciclo | PRC_BORRAR_CONCEPTO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Borra el concepto RE02 del siniestro de B1 (debe quedar otro concepto: RN-NEW-104).\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_BORRAR_CONCEPTO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_B}},\n    \"p_fcha_mra\": \"{{camp_mora_B}}\",\n    \"p_nmro_snstro\": {{out_B1_P_NMRO_SNSTRO_OUT}},\n    \"p_ram_cdgo\": \"12\",\n    \"p_cdgo_ampro\": \"01\",\n    \"p_cncpto_vlor\": \"RE02\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "462526e5-1c86-4382-9e76-407416afbadb",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"B2 | retirada_ciclo | PRC_BORRAR_CONCEPTO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_B2')) {",
+       "  console.warn('Se omite ' + \"B2 | retirada_ciclo | PRC_BORRAR_CONCEPTO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_B2') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (!pm.collectionVariables.get('out_B1_P_NMRO_SNSTRO_OUT')) {",
+       "  console.warn('Se omite ' + \"B2 | retirada_ciclo | PRC_BORRAR_CONCEPTO_API (ESCRIBE con COMMIT)\" + ': falta out_B1_P_NMRO_SNSTRO_OUT (el caso anterior de la cadena no terminó bien).');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}"
+      ],
+      "_lastExecutionId": "dc5e0901-4245-46c1-8bb4-56d7b0c71125"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "b9026972-38bd-4bd1-984b-2481e348d03d",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"Concepto borrado\"); });",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_B2', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"B2\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "116ed65e-a07e-4648-a212-f8de997a0b1e"
+     }
+    }
+   ]
+  },
+  {
+   "id": "02ab15c9-b1e5-44e5-b57c-30e08ef69edb",
+   "name": "A3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Anula el siniestro de A1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_A}},\n    \"p_fcha_mra\": \"{{camp_mora_A}}\",\n    \"p_nmro_snstro\": {{out_A1_P_NMRO_SNSTRO_OUT}},\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "f83c8c6d-1e4d-4105-8610-dc2c36880fc2",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"A3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_A3')) {",
+       "  console.warn('Se omite ' + \"A3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_A3') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (!pm.collectionVariables.get('out_A1_P_NMRO_SNSTRO_OUT')) {",
+       "  console.warn('Se omite ' + \"A3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': falta out_A1_P_NMRO_SNSTRO_OUT (el caso anterior de la cadena no terminó bien).');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.environment.get('channelOperation') === 'DEVELOP' && pm.environment.get('habilitarEscritura') === 'SI' && !pm.collectionVariables.get('hecho_A3') && !!pm.collectionVariables.get('hecho_A1') && !!pm.collectionVariables.get('out_A1_P_NMRO_SNSTRO_OUT')) {",
+       "  var faltan = Date.parse(pm.collectionVariables.get('hecho_A1')) + 360 * 1000 - Date.now();",
+       "  if (faltan > 0) {",
+       "    console.log('Espera ' + Math.ceil(faltan / 1000) + ' s antes de ' + \"A3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': un job crea lo que necesita después del COMMIT.');",
+       "    setTimeout(function () {}, faltan);",
+       "  }",
+       "}"
+      ],
+      "_lastExecutionId": "cfe81c11-53cd-4a3b-9502-92a0b0e8914a"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "41d13803-d009-4a3e-8e60-a39de03cd683",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"El siniestro ha sido anulado\"); });",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_A3', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"A3\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "c7c829f5-e6be-46c8-a437-e07d0a84e06e"
+     }
+    }
+   ]
+  },
+  {
+   "id": "66aa0825-f243-4a7e-8207-b2758a60c1aa",
+   "name": "B3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Anula el siniestro de B1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_B}},\n    \"p_fcha_mra\": \"{{camp_mora_B}}\",\n    \"p_nmro_snstro\": {{out_B1_P_NMRO_SNSTRO_OUT}},\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "3450eabf-0e4f-48fb-870d-eba96a920356",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"B3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_B3')) {",
+       "  console.warn('Se omite ' + \"B3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_B3') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (!pm.collectionVariables.get('out_B1_P_NMRO_SNSTRO_OUT')) {",
+       "  console.warn('Se omite ' + \"B3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': falta out_B1_P_NMRO_SNSTRO_OUT (el caso anterior de la cadena no terminó bien).');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.environment.get('channelOperation') === 'DEVELOP' && pm.environment.get('habilitarEscritura') === 'SI' && !pm.collectionVariables.get('hecho_B3') && !!pm.collectionVariables.get('hecho_B1') && !!pm.collectionVariables.get('out_B1_P_NMRO_SNSTRO_OUT')) {",
+       "  var faltan = Date.parse(pm.collectionVariables.get('hecho_B1')) + 360 * 1000 - Date.now();",
+       "  if (faltan > 0) {",
+       "    console.log('Espera ' + Math.ceil(faltan / 1000) + ' s antes de ' + \"B3 | retirada_ciclo | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': un job crea lo que necesita después del COMMIT.');",
+       "    setTimeout(function () {}, faltan);",
+       "  }",
+       "}"
+      ],
+      "_lastExecutionId": "954ec98f-d2ab-404a-9d3b-a6a628a39f98"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "f87c586e-88b2-43ff-a5b5-631edcf575cb",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"El siniestro ha sido anulado\"); });",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_B3', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"B3\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "11ded236-568a-4e40-9536-b286ef868792"
+     }
+    }
+   ]
+  },
+  {
+   "id": "e4998736-6417-40fb-b056-e2daf52098c9",
+   "name": "C2 | retirada_anulacion | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Anula el siniestro de C1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_C}},\n    \"p_fcha_mra\": \"{{camp_mora_C}}\",\n    \"p_nmro_snstro\": {{out_C1_P_NMRO_SNSTRO_OUT}},\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "345a12ba-da0c-4f89-926f-ca85f9d42bc3",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"C2 | retirada_anulacion | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_C2')) {",
+       "  console.warn('Se omite ' + \"C2 | retirada_anulacion | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_C2') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (!pm.collectionVariables.get('out_C1_P_NMRO_SNSTRO_OUT')) {",
+       "  console.warn('Se omite ' + \"C2 | retirada_anulacion | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': falta out_C1_P_NMRO_SNSTRO_OUT (el caso anterior de la cadena no terminó bien).');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.environment.get('channelOperation') === 'DEVELOP' && pm.environment.get('habilitarEscritura') === 'SI' && !pm.collectionVariables.get('hecho_C2') && !!pm.collectionVariables.get('hecho_C1') && !!pm.collectionVariables.get('out_C1_P_NMRO_SNSTRO_OUT')) {",
+       "  var faltan = Date.parse(pm.collectionVariables.get('hecho_C1')) + 360 * 1000 - Date.now();",
+       "  if (faltan > 0) {",
+       "    console.log('Espera ' + Math.ceil(faltan / 1000) + ' s antes de ' + \"C2 | retirada_anulacion | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': un job crea lo que necesita después del COMMIT.');",
+       "    setTimeout(function () {}, faltan);",
+       "  }",
+       "}"
+      ],
+      "_lastExecutionId": "881bc81c-0d82-4e29-9eb8-2932d834b937"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "8aa79cc9-36ee-4d01-b672-3bbf013dee26",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"El siniestro ha sido anulado\"); });",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_C2', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"C2\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "cff7e9f2-d3cf-4471-be91-6865494a8a81"
+     }
+    }
+   ]
+  },
+  {
+   "id": "b17a5c53-5b43-4967-9d6f-0af0f7ed1605",
+   "name": "D2 | retirada_digitada_avisos | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Anula el siniestro de D1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_D}},\n    \"p_fcha_mra\": \"{{camp_mora_D}}\",\n    \"p_nmro_snstro\": {{out_D1_P_NMRO_SNSTRO_OUT}},\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "f925af2d-c80b-4676-b622-278bf0cad871",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"D2 | retirada_digitada_avisos | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_D2')) {",
+       "  console.warn('Se omite ' + \"D2 | retirada_digitada_avisos | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_D2') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (!pm.collectionVariables.get('out_D1_P_NMRO_SNSTRO_OUT')) {",
+       "  console.warn('Se omite ' + \"D2 | retirada_digitada_avisos | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': falta out_D1_P_NMRO_SNSTRO_OUT (el caso anterior de la cadena no terminó bien).');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.environment.get('channelOperation') === 'DEVELOP' && pm.environment.get('habilitarEscritura') === 'SI' && !pm.collectionVariables.get('hecho_D2') && !!pm.collectionVariables.get('hecho_D1') && !!pm.collectionVariables.get('out_D1_P_NMRO_SNSTRO_OUT')) {",
+       "  var faltan = Date.parse(pm.collectionVariables.get('hecho_D1')) + 360 * 1000 - Date.now();",
+       "  if (faltan > 0) {",
+       "    console.log('Espera ' + Math.ceil(faltan / 1000) + ' s antes de ' + \"D2 | retirada_digitada_avisos | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': un job crea lo que necesita después del COMMIT.');",
+       "    setTimeout(function () {}, faltan);",
+       "  }",
+       "}"
+      ],
+      "_lastExecutionId": "9e86824e-587d-430f-9eee-92290d4b091b"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "fbbdea36-49ff-4021-8409-409885bb93fe",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"El siniestro ha sido anulado\"); });",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_D2', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"D2\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "d003c5ba-3285-4c8f-980a-6d810ee98e27"
+     }
+    }
+   ]
+  },
+  {
+   "id": "269616bf-92b4-471e-80af-b428f05a5bae",
+   "name": "E2 | estudiada_digitada | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)",
+   "request": {
+    "description": {
+     "content": "Anula el siniestro de E1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.\n\nEsperado: código 0. ESCRIBE con COMMIT.",
+     "type": "text/plain"
+    },
+    "url": {
+     "host": [
+      "{{baseUrl}}{{adapterPathV3}}"
+     ],
+     "query": [],
+     "variable": []
+    },
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "method": "POST",
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"owner\": \"ADMSISA\",\n  \"package\": \"PKG_RGSTRO_SNSTROS_API\",\n  \"procedure\": \"PRC_ANULAR_SINIESTRO_API\",\n  \"parameters\": {\n    \"p_usuario\": \"{{camp_usuario}}\",\n    \"p_nmro_slctud\": {{camp_sol_E}},\n    \"p_fcha_mra\": \"{{camp_mora_E}}\",\n    \"p_nmro_snstro\": {{out_E1_P_NMRO_SNSTRO_OUT}},\n    \"p_ram_cdgo\": \"12\",\n    \"p_confirmar\": \"S\"\n  },\n  \"useCache\": false\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    }
+   },
+   "response": [],
+   "event": [
+    {
+     "listen": "prerequest",
+     "script": {
+      "id": "f8fb721b-a7a2-4863-9fe4-915eeeb594f6",
+      "type": "text/javascript",
+      "exec": [
+       "if (pm.environment.get('channelOperation') !== 'DEVELOP' || pm.environment.get('habilitarEscritura') !== 'SI') {",
+       "  console.warn('Se omite ' + \"E2 | estudiada_digitada | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': escribe con COMMIT. Solo en DEV y con habilitarEscritura = SI.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.collectionVariables.get('hecho_E2')) {",
+       "  console.warn('Se omite ' + \"E2 | estudiada_digitada | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': ya se confirmó el ' + pm.collectionVariables.get('hecho_E2') + '.');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (!pm.collectionVariables.get('out_E1_P_NMRO_SNSTRO_OUT')) {",
+       "  console.warn('Se omite ' + \"E2 | estudiada_digitada | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': falta out_E1_P_NMRO_SNSTRO_OUT (el caso anterior de la cadena no terminó bien).');",
+       "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
+       "}",
+       "if (pm.environment.get('channelOperation') === 'DEVELOP' && pm.environment.get('habilitarEscritura') === 'SI' && !pm.collectionVariables.get('hecho_E2') && !!pm.collectionVariables.get('hecho_E1') && !!pm.collectionVariables.get('out_E1_P_NMRO_SNSTRO_OUT')) {",
+       "  var faltan = Date.parse(pm.collectionVariables.get('hecho_E1')) + 360 * 1000 - Date.now();",
+       "  if (faltan > 0) {",
+       "    console.log('Espera ' + Math.ceil(faltan / 1000) + ' s antes de ' + \"E2 | estudiada_digitada | PRC_ANULAR_SINIESTRO_API (ESCRIBE con COMMIT)\" + ': un job crea lo que necesita después del COMMIT.');",
+       "    setTimeout(function () {}, faltan);",
+       "  }",
+       "}"
+      ],
+      "_lastExecutionId": "610ed1dd-4a7b-4442-9dfe-4c627c4de2e5"
+     }
+    },
+    {
+     "listen": "test",
+     "script": {
+      "id": "a5d603d9-620d-4a5b-be49-8ae64ee7857e",
+      "type": "text/javascript",
+      "exec": [
+       "eval(pm.collectionVariables.get('helpers'));",
+       "expectCase(0);",
+       "var salida = readOut().out;",
+       "pm.test('P_MENSAJE esperado', function () { pm.expect(salida.P_MENSAJE).to.eql(\"El siniestro ha sido anulado\"); });",
+       "if (Number(salida.P_CODIGO) === 0) { pm.collectionVariables.set('hecho_E2', new Date().toISOString()); }",
+       "console.log('CAMPANA ' + \"E2\" + ' P_CODIGO=' + salida.P_CODIGO + ' P_REGLA=' + salida.P_REGLA + ' P_ADVERTENCIAS=' + salida.P_ADVERTENCIAS);"
+      ],
+      "_lastExecutionId": "fb7824ba-fdb2-41ec-8d0a-968a6b5b7ab6"
+     }
+    }
+   ]
+  }
+ ],
+ "auth": {
+  "type": "noauth",
+  "noauth": []
+ },
+ "event": [
+  {
+   "listen": "prerequest",
+   "script": {
+    "id": "c5ecce31-c1aa-4f7d-af29-40652894ea00",
+    "type": "text/javascript",
+    "exec": [
+     "// Fechas relativas de los casos (HOY, HOY+5, HOY-10): se calculan con la fecha local.",
+     "function fechaTexto(dias) { var d = new Date(); d.setDate(d.getDate() + dias);",
+     "  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }",
+     "pm.variables.set('hoyMenos10', fechaTexto(-10));",
+     "pm.variables.set('hoy', fechaTexto(0));",
+     "",
+     "// Contrato del adapter: Authorization = token SIN prefijo Bearer, mas headers channel y channel_operation.",
+     "// Las requests estan escritas en v3 (ruta {{adapterPathV3}}). Con adapterVersion = v2 se convierten a v2 antes de enviarse.",
+     "// Las requests 'Plantilla consulta ...' son ejemplos de formato fijo y nunca se convierten.",
+     "",
+     "function applyHeaders(token) {",
+     "  pm.request.headers.upsert({ key: 'Authorization', value: token });",
+     "  pm.request.headers.upsert({ key: 'channel', value: pm.environment.get('channel') || 'SAI' });",
+     "  pm.request.headers.upsert({ key: 'channel_operation', value: pm.environment.get('channelOperation') || 'DEVELOP' });",
+     "}",
+     "",
+     "// Un numero escrito como {{variable}} (sin comillas) deja el JSON invalido si la variable esta vacia: en ese caso se envia null.",
+     "function fillEmptyNumbers(raw) {",
+     "  return raw.replace(/(:\\s*)\\{\\{(\\w+)\\}\\}(?=\\s*[,}])/g, function (match, colon, name) {",
+     "    var value = pm.variables.get(name);",
+     "    if (value === undefined || value === null || String(value).trim() === '') { return colon + 'null'; }",
+     "    return colon + (isNaN(Number(value)) ? JSON.stringify(String(value)) : String(value).trim());",
+     "  });",
+     "}",
+     "",
+     "// v3 -> v2: pParameters es un texto con JSON y todos los valores viajan como texto (los null se mantienen).",
+     "function toV2Body(v3) {",
+     "  var parameters = {};",
+     "  Object.keys(v3.parameters || {}).forEach(function (key) {",
+     "    var value = v3.parameters[key];",
+     "    parameters[key] = (value === null || value === undefined) ? null : String(value);",
+     "  });",
+     "  return { pOwner: v3.owner, pPackage: v3.package, pProcedure: v3.procedure, pParameters: JSON.stringify({ Parameters: parameters }) };",
+     "}",
+     "",
+     "function prepareBody() {",
+     "  // Cada request decide su ruta: se descarta la ruta v2 que haya dejado la request anterior de la misma corrida.",
+     "  pm.variables.unset('adapterPathV3');",
+     "  var body = pm.request.body;",
+     "  if (!body || !body.raw) { return; }",
+     "  var raw = fillEmptyNumbers(body.raw);",
+     "  body.raw = raw;",
+     "  var keepFormat = /^Plantilla consulta/.test(pm.info.requestName);",
+     "  if ((pm.environment.get('adapterVersion') || 'v3') !== 'v2' || keepFormat) { return; }",
+     "  var v3;",
+     "  try { v3 = JSON.parse(pm.variables.replaceIn(raw)); } catch (e) { return; }",
+     "  if (!v3.procedure) { return; }",
+     "  pm.variables.set('adapterPathV3', pm.environment.get('adapterPath') || '/ejecutor_sai/api/v2/database/adapter');",
+     "  body.raw = JSON.stringify(toV2Body(v3), null, 2);",
+     "}",
+     "",
+     "function prepareRequest(token) {",
+     "  applyHeaders(token);",
+     "  prepareBody();",
+     "}",
+     "",
+     "// El token se guarda junto con el ambiente que lo emitio (baseUrl + clientId): al cambiar de DEV a STAGE se pide uno nuevo.",
+     "var tokenScope = pm.environment.get('baseUrl') + '|' + pm.environment.get('clientId');",
+     "var exp = Number(pm.collectionVariables.get('tokenExp') || 0);",
+     "var cached = pm.collectionVariables.get('accessToken');",
+     "if (cached && pm.collectionVariables.get('tokenScope') === tokenScope && Date.now() < exp - 30000) { prepareRequest(cached); return; }",
+     "var tokenUrl = pm.environment.get('tokenUrl') || (pm.environment.get('baseUrl') + '/oauth2/token');",
+     "var secret = pm.environment.get('clientSecret');",
+     "if (!pm.environment.get('clientId')) { throw new Error('Defina clientId en el environment seleccionado.'); }",
+     "if (!secret) { throw new Error('Defina clientSecret en el environment (no versionar).'); }",
+     "pm.sendRequest({",
+     "  url: tokenUrl,",
+     "  method: 'POST',",
+     "  header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+     "  body: { mode: 'urlencoded', urlencoded: [",
+     "    { key: 'scope', value: pm.environment.get('scope') || 'ServerTechnicalCognito/TechnicalApiScope' },",
+     "    { key: 'grant_type', value: 'client_credentials' },",
+     "    { key: 'client_id', value: pm.environment.get('clientId') },",
+     "    { key: 'client_secret', value: secret }",
+     "  ] }",
+     "}, function (err, res) {",
+     "  if (err) { throw new Error('Error llamando al token endpoint: ' + (err.message || err)); }",
+     "  if (res.code !== 200) { throw new Error('Token endpoint respondio HTTP ' + res.code + ': ' + res.text()); }",
+     "  var j = res.json();",
+     "  pm.collectionVariables.set('accessToken', j.access_token);",
+     "  pm.collectionVariables.set('tokenExp', String(Date.now() + j.expires_in * 1000));",
+     "  pm.collectionVariables.set('tokenScope', tokenScope);",
+     "  prepareRequest(j.access_token);",
+     "});"
+    ],
+    "_lastExecutionId": "c452da56-5af2-4806-8169-febf5f7164ab"
+   }
+  }
+ ],
+ "variable": [
+  {
+   "type": "any",
+   "value": "function flat(o, m) {\n  if (Array.isArray(o)) { o.forEach(function (x) { flat(x, m); }); }\n  else if (o && typeof o === 'object') {\n    Object.keys(o).forEach(function (k) {\n      var v = o[k];\n      if (v && typeof v === 'object') { flat(v, m); } else { m[k.toUpperCase()] = v; }\n    });\n  }\n  return m;\n}\nfunction isV3() { return (pm.environment.get('adapterVersion') || 'v3') === 'v3'; }\nfunction readOut() {\n  var body = {};\n  try { body = pm.response.json(); } catch (e) { body = {}; }\n  return { body: body, out: flat(isV3() ? body : body.respuesta, {}) };\n}\nfunction expectCase(codigo, estado) {\n  var r = readOut();\n  pm.test('HTTP 200 del adapter', function () { pm.response.to.have.status(200); });\n  if (!isV3()) { pm.test('resultado del ejecutor = 0', function () { pm.expect(r.body.resultado).to.eql(0); }); }\n  pm.test('P_CODIGO = ' + codigo, function () { pm.expect(Number(r.out.P_CODIGO)).to.eql(codigo); });\n  if (estado) { pm.test('P_ESTADO = ' + estado, function () { pm.expect(r.out.P_ESTADO).to.eql(estado); }); }\n  console.log('P_CODIGO=' + r.out.P_CODIGO + ' P_ESTADO=' + r.out.P_ESTADO + ' P_REGLA=' + r.out.P_REGLA + ' P_MENSAJE=' + r.out.P_MENSAJE);\n}\nfunction isEmpty(v) { return v === null || v === undefined || v === ''; }\n\nfunction fechaRelativa(dias) {\n  var d = new Date();\n  d.setDate(d.getDate() + dias);\n  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);\n}\nfunction registros(texto) { return isEmpty(texto) ? [] : String(texto).split(';'); }\nfunction campoRegistro(texto, registro, posicion) {\n  var r = registros(texto)[registro - 1];\n  return r === undefined ? undefined : String(r).split('|')[posicion - 1];\n}\nfunction comparar(descripcion, valor, operador, esperado) {\n  pm.test(descripcion, function () {\n    if (operador === 'igual') { pm.expect(String(valor)).to.eql(String(esperado)); }\n    else if (operador === 'minimo') { pm.expect(Number(valor)).to.be.at.least(Number(esperado)); }\n    else if (operador === 'maximo') { pm.expect(Number(valor)).to.be.at.most(Number(esperado)); }\n    else if (operador === 'no_nulo') { pm.expect(isEmpty(valor)).to.eql(false); }\n    else if (operador === 'nulo') { pm.expect(isEmpty(valor)).to.eql(true); }\n  });\n}\nfunction expectCampo(salida, operador, esperado) {\n  comparar(salida + ' ' + operador + (esperado === undefined ? '' : ' ' + esperado), readOut().out[salida], operador, esperado);\n}\nfunction expectConteo(salida, operador, esperado) {\n  comparar('registros de ' + salida + ' ' + operador + ' ' + esperado, registros(readOut().out[salida]).length, operador, esperado);\n}\nfunction expectCampoLista(salida, registro, posicion, nombre, operador, esperado) {\n  comparar(salida + '(' + registro + ').' + nombre + ' ' + operador + (esperado === undefined ? '' : ' ' + esperado),\n    campoRegistro(readOut().out[salida], registro, posicion), operador, esperado);\n}\nfunction expectAdvertencia(codigo) {\n  var codigos = registros(readOut().out.P_ADVERTENCIAS).map(function (r) { return String(r).split('|')[0]; });\n  pm.test('advertencia ' + codigo + ' informada', function () { pm.expect(codigos).to.include(String(codigo)); });\n}\nfunction expectRegla(regla) {\n  pm.test('P_REGLA = ' + regla, function () { pm.expect(readOut().out.P_REGLA).to.eql(regla); });\n}\n",
+   "key": "helpers"
+  },
+  {
+   "type": "any",
+   "value": "***",
+   "key": "accessToken"
+  },
+  {
+   "type": "any",
+   "value": "***",
+   "key": "tokenExp"
+  },
+  {
+   "type": "any",
+   "value": "***",
+   "key": "tokenScope"
+  },
+  {
+   "type": "any",
+   "value": "QA_EXITO_CTRL",
+   "key": "camp_usuario"
+  },
+  {
+   "type": "any",
+   "value": "2026-12-16",
+   "key": "camp_aviso"
+  },
+  {
+   "type": "any",
+   "value": "10668687",
+   "key": "camp_sol_A"
+  },
+  {
+   "type": "any",
+   "value": "7610",
+   "key": "camp_suc_A"
+  },
+  {
+   "type": "any",
+   "value": "2026-12-06",
+   "key": "camp_mora_A"
+  },
+  {
+   "type": "any",
+   "value": "11445158",
+   "key": "camp_sol_B"
+  },
+  {
+   "type": "any",
+   "value": "2501",
+   "key": "camp_suc_B"
+  },
+  {
+   "type": "any",
+   "value": "2026-12-06",
+   "key": "camp_mora_B"
+  },
+  {
+   "type": "any",
+   "value": "6423443",
+   "key": "camp_sol_C"
+  },
+  {
+   "type": "any",
+   "value": "6612",
+   "key": "camp_suc_C"
+  },
+  {
+   "type": "any",
+   "value": "2026-12-06",
+   "key": "camp_mora_C"
+  },
+  {
+   "type": "any",
+   "value": "10812209",
+   "key": "camp_sol_D"
+  },
+  {
+   "type": "any",
+   "value": "6811",
+   "key": "camp_suc_D"
+  },
+  {
+   "type": "any",
+   "value": "2026-12-06",
+   "key": "camp_mora_D"
+  },
+  {
+   "type": "any",
+   "value": "649451",
+   "key": "camp_sol_E"
+  },
+  {
+   "type": "any",
+   "value": "2501",
+   "key": "camp_suc_E"
+  },
+  {
+   "type": "any",
+   "value": "2026-12-06",
+   "key": "camp_mora_E"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_A1"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "out_A1_P_NMRO_SNSTRO_OUT"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_B1"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "out_B1_P_NMRO_SNSTRO_OUT"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_C1"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "out_C1_P_NMRO_SNSTRO_OUT"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_D1"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "out_D1_P_NMRO_SNSTRO_OUT"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_E1"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "out_E1_P_NMRO_SNSTRO_OUT"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_A2"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_B2"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_A3"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_B3"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_C2"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_D2"
+  },
+  {
+   "type": "any",
+   "value": "",
+   "key": "hecho_E2"
+  }
+ ],
+ "info": {
+  "_postman_id": "0a7880db-aa7b-49fd-9554-a3af382a5e19",
+  "name": "PKG_RGSTRO_SNSTROS_API - Campaña ciclo_siniestro",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": {
+   "content": "# Campaña ciclo_siniestro (ESCRIBE con COMMIT en DEV)\n\nAlta, borrado de concepto y anulación sobre el mismo siniestro, en 4 ramas (retirada con dos conceptos, retirada con uno, retirada con conceptos digitados y avisos, estudiada nunca asegurada). Fuera de alcance: la rama vigente (D-8, rechaza 1022) y la modificación (D-20, rechaza 1022). Elige solicitudes libres (0 avisos y 0 deudas para la mora) con EXITO_CONTROLADO/consultas_candidatas_alta.sql; los pasos siguientes de cada cadena usan la solicitud, la sucursal y la mora de su cadena (variables sol_X, suc_X y mora_X, fechas AAAA-MM-DD). Orden: primero las 5 altas, luego los borrados y al final las anulaciones, para que el job de cobranza (que crea el caso de cobranza que anular necesita) corra mientras newman sigue con otras cadenas.\n\nGenerada por `tools/campana.py coleccion`. Cada request se omite salvo en DEV con `habilitarEscritura = SI`, no se repite si ya se confirmó y se omite si falta la salida de un caso anterior de su cadena. Corre en orden, con `correr-campana.ps1`, justo después de `tools/campana.py linea-base`.",
+   "type": "text/plain"
+  }
+ },
+ "name": "collection",
+ "_postman_variable_scope": "collection",
+ "_postman_exported_at": "2026-12-16T14:44:52.320Z",
+ "_postman_exported_using": "Newman/6.2.1"
+}

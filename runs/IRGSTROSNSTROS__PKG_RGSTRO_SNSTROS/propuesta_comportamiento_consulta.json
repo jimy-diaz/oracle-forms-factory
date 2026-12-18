@@ -1,78 +1,26 @@
 {
  "casos": [
   {
-   "id": "TC-RN-075-A-1",
+   "id": "TC-RN-NEW-67-1",
    "operacion": "PRC_CONSULTAR_SOLICITUD",
    "entrada": {
-    "P_NMRO_SLCTUD": 11821664,
+    "P_NMRO_SLCTUD": 12504089,
     "P_CDGO_SUCURSAL": 2501,
     "P_CDGO_COMPANIA": 40,
     "P_FCHA_AVISO": "HOY"
    },
-   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, significado del estado del siniestro en CG_REF_CODES, dominio ESTADO_SINIESTRO; no de la salida del paquete (barrido del 2026-12-14)",
+   "datos": "Solicitud 12504089 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, amparo básico del riesgo vigente (APR_TPO_AMPRO = 'B') y su RVA_VLOR_ASGRDO_FLTNTE; solo comprueba lo que la consulta devuelve en RIESGOS, no los campos internos SNA_/AMS_VLOR_*; no de la salida del paquete (barrido del 2026-12-17)",
    "comprobar": [
     {
-     "campo": "AVISOS(1).ESTDO_SNSTRO",
+     "campo": "RIESGOS(1).CDGO_AMPRO",
      "igual": "01"
     },
     {
-     "campo": "AVISOS(1).SIGNIFICADO_ESTDO_SNSTRO",
-     "igual": "Nuevo"
-    }
-   ]
-  },
-  {
-   "id": "TC-RN-075-B-1",
-   "operacion": "PRC_CONSULTAR_SOLICITUD",
-   "entrada": {
-    "P_NMRO_SLCTUD": 11821664,
-    "P_CDGO_SUCURSAL": 2501,
-    "P_CDGO_COMPANIA": 40,
-    "P_FCHA_AVISO": "HOY"
-   },
-   "datos": "Solicitud 11821664 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, significado del estado de pago en CG_REF_CODES, dominio ESTADO_SINIESPAGO; no de la salida del paquete (barrido del 2026-12-14)",
-   "comprobar": [
-    {
-     "campo": "AVISOS(1).ESTDO_PGO",
-     "igual": "00"
-    },
-    {
-     "campo": "AVISOS(1).SIGNIFICADO_ESTDO_PGO",
-     "igual": "NUEVO"
-    }
-   ]
-  },
-  {
-   "id": "TC-RN-NEW-09-1",
-   "operacion": "PRC_CONSULTAR_SOLICITUD",
-   "entrada": {
-    "P_NMRO_SLCTUD": 11907653,
-    "P_CDGO_SUCURSAL": 2501,
-    "P_CDGO_COMPANIA": 40,
-    "P_FCHA_AVISO": "HOY"
-   },
-   "datos": "Solicitud 11907653 (sucursal 2501): el valor esperado sale de un SELECT a las tablas, VLRES_SNSTROS del aviso guardado: el mensual avisado es VSN_VLOR_AVSDO / VSN_PRDOS (POST-QUERY de VSN en la forma); no de la salida del paquete (barrido del 2026-12-14)",
-   "comprobar": [
-    {
-     "campo": "CONCEPTOS(1).CNCPTO_VLOR",
-     "igual": "01"
-    },
-    {
-     "campo": "CONCEPTOS(1).PRDOS",
-     "igual": 2
-    },
-    {
-     "campo": "CONCEPTOS(1).VLOR_AVSDO_MENSUAL",
-     "igual": 1714760
+     "campo": "RIESGOS(1).VLOR_ASGRDO_FLTNTE",
+     "igual": 1400000
     }
    ]
   }
  ],
- "pendientes": [
-  {
-   "id": "TC-RN-NEW-10-1",
-   "candidatos_con_oraculo": 0,
-   "discrepancias": 0
-  }
- ]
+ "pendientes": []
 }

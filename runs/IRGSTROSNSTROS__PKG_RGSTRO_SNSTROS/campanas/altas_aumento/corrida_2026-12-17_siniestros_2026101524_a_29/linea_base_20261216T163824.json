@@ -1,0 +1,4804 @@
+{
+ "t0": "2026-12-16T16:37:39",
+ "cadenas": {
+  "A1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": []
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": []
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "12389545",
+      "R",
+      "***",
+      "5088",
+      "900471034",
+      "2026-09-14 15:41:01",
+      "",
+      "",
+      "",
+      "1"
+     ],
+     [
+      "12389545",
+      "E",
+      "***",
+      "5088",
+      "ANALISIS_WEB",
+      "2026-09-07 00:00:00",
+      "***",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101522",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "6407379",
+      "12389545",
+      "E",
+      "***",
+      "5088",
+      "ANALISIS_WEB",
+      "2026-09-07 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "1012351228",
+      "2026-09-08 08:51:29",
+      "A"
+     ],
+     [
+      "6426705",
+      "12389545",
+      "R",
+      "***",
+      "5088",
+      "900471034",
+      "2026-09-14 15:41:01",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2026-09-14 15:41:01",
+      "A"
+     ],
+     [
+      "6426706",
+      "12389545",
+      "R",
+      "***",
+      "5088",
+      "900471034",
+      "2026-09-14 15:41:01",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2026-09-14 15:41:01",
+      "A"
+     ],
+     [
+      "6426707",
+      "12389545",
+      "E",
+      "***",
+      "5088",
+      "ANALISIS_WEB",
+      "2026-09-07 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2026-09-14 15:41:01",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": []
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": []
+   }
+  },
+  "B1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": []
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": []
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "7855897",
+      "E",
+      "***",
+      "76147",
+      "1035878841",
+      "2025-10-02 15:48:33",
+      "***",
+      "",
+      "",
+      ""
+     ],
+     [
+      "7855897",
+      "R",
+      "***",
+      "76147",
+      "14569273",
+      "2025-11-07 17:08:16",
+      "",
+      "",
+      "",
+      "1"
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101522",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "5700562",
+      "7855897",
+      "E",
+      "***",
+      "76147",
+      "1035878841",
+      "2025-10-02 15:48:33",
+      "",
+      "",
+      "",
+      "",
+      "37860782",
+      "2025-10-02 16:21:19",
+      "A"
+     ],
+     [
+      "5773927",
+      "7855897",
+      "R",
+      "***",
+      "76147",
+      "14569273",
+      "2025-11-07 17:08:16",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-07 17:08:16",
+      "A"
+     ],
+     [
+      "5773928",
+      "7855897",
+      "E",
+      "***",
+      "76147",
+      "1035878841",
+      "2025-10-02 15:48:33",
+      "***",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2025-11-07 17:08:16",
+      "A"
+     ],
+     [
+      "5773929",
+      "7855897",
+      "R",
+      "***",
+      "76147",
+      "14569273",
+      "2025-11-07 17:08:16",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-07 17:08:16",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": []
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": []
+   }
+  },
+  "C1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": []
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": []
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "11780399",
+      "E",
+      "***",
+      "5148000",
+      "ANALISIS_WEB",
+      "2025-10-21 00:00:00",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "11780399",
+      "R",
+      "***",
+      "5148000",
+      "800208711",
+      "2025-11-04 12:10:19",
+      "",
+      "",
+      "",
+      "1"
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101522",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "5759879",
+      "11780399",
+      "R",
+      "***",
+      "5148000",
+      "800208711",
+      "2025-11-04 12:10:19",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-04 12:10:19",
+      "A"
+     ],
+     [
+      "5759880",
+      "11780399",
+      "E",
+      "***",
+      "5148000",
+      "ANALISIS_WEB",
+      "2025-10-21 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2025-11-04 12:10:19",
+      "A"
+     ],
+     [
+      "5759881",
+      "11780399",
+      "R",
+      "***",
+      "5148000",
+      "800208711",
+      "2025-11-04 12:10:19",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-11-04 12:10:19",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": []
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": []
+   }
+  },
+  "D1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": []
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": []
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "7877984",
+      "E",
+      "***",
+      "41001",
+      "1036662732",
+      "2026-03-19 09:03:15",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "7877984",
+      "R",
+      "***",
+      "41001",
+      "1017229469",
+      "2026-05-25 16:44:14",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101522",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": []
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": []
+   }
+  },
+  "E1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": []
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": []
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "11714559",
+      "R",
+      "***",
+      "17001",
+      "900154298",
+      "2025-10-15 12:23:19",
+      "",
+      "",
+      "",
+      "1"
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101522",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "5619902",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "1015482151",
+      "2025-08-27 11:49:19",
+      "A"
+     ],
+     [
+      "5619995",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1015482151",
+      "2025-08-27 12:15:36",
+      "A"
+     ],
+     [
+      "5619996",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1015482151",
+      "2025-08-27 12:16:03",
+      "A"
+     ],
+     [
+      "5697696",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1022431667",
+      "2025-10-02 08:24:14",
+      "A"
+     ],
+     [
+      "5700665",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1022431667",
+      "2025-10-02 16:36:22",
+      "A"
+     ],
+     [
+      "5700812",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1022431667",
+      "2025-10-02 17:10:40",
+      "A"
+     ],
+     [
+      "5696545",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1094969552",
+      "2025-10-01 15:21:03",
+      "A"
+     ],
+     [
+      "5697445",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1022431667",
+      "2025-10-01 17:09:23",
+      "A"
+     ],
+     [
+      "5701667",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1128397149",
+      "2025-10-03 10:23:14",
+      "A"
+     ],
+     [
+      "5701668",
+      "11714559",
+      "E",
+      "***",
+      "66001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1128397149",
+      "2025-10-03 10:23:14",
+      "A"
+     ],
+     [
+      "5731967",
+      "11714559",
+      "E",
+      "***",
+      "17001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2025-10-15 11:17:35",
+      "A"
+     ],
+     [
+      "5732575",
+      "11714559",
+      "R",
+      "***",
+      "17001",
+      "900154298",
+      "2025-10-15 12:23:19",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-10-15 12:23:19",
+      "A"
+     ],
+     [
+      "6442624",
+      "11714559",
+      "E",
+      "***",
+      "17001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1024461389",
+      "2026-09-22 15:08:53",
+      "A"
+     ],
+     [
+      "6442625",
+      "11714559",
+      "E",
+      "***",
+      "17001",
+      "ANALISIS_WEB",
+      "2025-08-27 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "1024461389",
+      "2026-09-22 15:08:54",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": []
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": []
+   }
+  },
+  "F1": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "columnas": [
+     "DVA_NMRO_SLCTUD",
+     "DVA_FCHA_MRA",
+     "DVA_DIAS_DSFSE",
+     "DVA_VLOR_DSFSE",
+     "DVA_FCHA_DSCPCION",
+     "DVA_RPRTDO_CBRNZA",
+     "DVA_USRIO",
+     "DVA_FCHA_MDFCCION",
+     "DVA_FCHA_ULTMO_PGO",
+     "DVA_ESTDO",
+     "DVA_FCHA_DVLCION",
+     "DVA_FCHA_CRTA1",
+     "DVA_FCHA_CRTA2"
+    ],
+    "filas": []
+   },
+   "AVSOS_SNSTROS": {
+    "columnas": [
+     "SNA_NMRO_ITEM",
+     "SNA_NMRO_SNSTRO",
+     "SNA_CAUSA_SNSTRO",
+     "SNA_NMRO_PLZA",
+     "SNA_CLSE_PLZA",
+     "SNA_RAM_CDGO",
+     "SNA_FCHA_AVSO",
+     "SNA_FCHA_SNSTRO",
+     "SNA_VLOR_AVSDO",
+     "SNA_VLOR_CNSTTDO",
+     "SNA_VLOR_PGDO",
+     "SNA_ESTDO_SNSTRO",
+     "SNA_ESTDO_PGO",
+     "SNA_VLOR_GSTOS",
+     "SNA_FCHA_ESTDO",
+     "SNA_VLOR_SLVMNTO_RCBRO",
+     "SNA_NMRO_CRTFCDO",
+     "SNA_USRIO",
+     "SNA_FCHA_MDFCCION",
+     "SNA_FCHA_ULTMO_PGO",
+     "SNA_DSCRPCION_ESTDO",
+     "SNA_TPO_CBRNZA",
+     "SNA_TPOID_CBRDOR",
+     "SNA_NMROID_CBRDOR",
+     "CLASIFICACION_CASO",
+     "FECHA_CLASIFICACION",
+     "SNA_SNSTRO_SIMON",
+     "SNA_ESTDO_ANTRIOR",
+     "SNA_NMRO_EXPDNTE",
+     "SNA_MCA_ESTDO",
+     "SNA_POLIZA_SIMON",
+     "SNA_MARCA_POLIZA",
+     "SNA_MARCA_OPERA_SNSTRO",
+     "SNA_RPRTADO_CNTRLES_RSGOS"
+    ],
+    "filas": []
+   },
+   "AMPROS_SNSTROS": {
+    "columnas": [
+     "AMS_NMRO_SNSTRO",
+     "AMS_CDGO_AMPRO",
+     "AMS_RAM_CDGO",
+     "AMS_NMRO_ITEM",
+     "AMS_FCHA_MRA",
+     "AMS_NMRO_CRTFCDO",
+     "AMS_CDGO_CAUSA",
+     "AMS_VLOR_AVSDO",
+     "AMS_VLOR_CNSTTDO",
+     "AMS_VLOR_PGDO",
+     "AMS_ESTDO",
+     "AMS_USRIO",
+     "AMS_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "AMNTOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "VLRES_DDAS": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS"
+    ],
+    "filas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "DAR_NMRO_PLZA",
+     "DAR_CLSE_PLZA",
+     "DAR_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES": {
+    "columnas": [
+     "DI_SOLICITUD",
+     "DI_TPO_DRCCION",
+     "DI_DIRECCION",
+     "DI_DIVPOL_CODIGO",
+     "DI_USRIO",
+     "DI_FCHA_MDFCCION",
+     "DI_TLFNO",
+     "DI_EXTNSION",
+     "DI_ESTRTO",
+     "DI_AREA"
+    ],
+    "filas": [
+     [
+      "11739329",
+      "R",
+      "***",
+      "68001",
+      "900132571",
+      "2025-09-30 13:16:50",
+      "",
+      "",
+      "",
+      "1"
+     ]
+    ]
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "columnas": [
+     "SEA_CDGO_AREA",
+     "SEA_CIA_CDGO",
+     "SEA_NMRO_SLCTUD",
+     "SEA_USRIO_PIDE",
+     "SEA_USRIO",
+     "SEA_FCHA_ACTLZCION"
+    ],
+    "filas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "columnas": [
+     "SNV_FCHA_PGO",
+     "SNA_NMRO_PLZA",
+     "SNV_NMRO_ITEM",
+     "SNV_FCHA_MRA",
+     "SNV_NMRO_SNSTRO",
+     "SNV_RAM_CDGO",
+     "SNV_CDGO_AMPRO",
+     "SNV_TIPO_SNSTRO",
+     "SNV_USRIO_CREACION",
+     "SNV_FCHA_CREACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES": {
+    "columnas": [
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MVNTOS_RSRVA": {
+    "columnas": [
+     "MRE_CDGO_RSRVA",
+     "MRE_NMRO_SNSTRO",
+     "MRE_NMRO_ITEM",
+     "MRE_RAM_CDGO",
+     "MRE_NMRO_PLZA",
+     "MRE_FCHA_MRA",
+     "MRE_MSES_RSRVA",
+     "MRE_VLOR_CNON",
+     "MRE_VLOR_ADMON",
+     "MRE_VLOR_RSRVA",
+     "MRE_SBRPSO_RSRVA",
+     "MRE_VLOR_LBRDO",
+     "MRE_ESTDO_SNSTRO",
+     "MRE_ESTDO_RSRVA",
+     "MRE_OBSRVCNES",
+     "MRE_USRIO_CREA",
+     "MRE_FCHA_CREA",
+     "MRE_USRIO_MDFCCION",
+     "MRE_FCHA_MDFCCION",
+     "MRE_MSES_LBRDOS"
+    ],
+    "filas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "columnas": [
+     "DMR_COD_DLLERES",
+     "DMR_COD_RSRVA",
+     "DMR_FECHA_CIERRE",
+     "DMR_VAL_CONT_RSRVA",
+     "DMR_VAL_CONT_LBRCION",
+     "DMR_USU_CREA",
+     "DMR_FEC_CREA",
+     "DMR_USU_MOD",
+     "DMR_FEC_MOD",
+     "DMR_VAL_CONT_PAGO",
+     "DMR_TPO_OPER"
+    ],
+    "filas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "NMRCION_SNSTROS": {
+    "columnas": [
+     "NMS_ULTMO_SNSTRO_ASGNDO",
+     "NMS_RAM_CDGO",
+     "NMS_USRIO",
+     "NMS_FCHA_MDFCCION"
+    ],
+    "filas": [
+     [
+      "2026101522",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "columnas": [
+     "LIR_NMRO_ITEM",
+     "LIR_FCHA_MRA",
+     "LIR_NMRO_PLZA",
+     "LIR_CLSE_PLZA",
+     "LIR_RAM_CDGO",
+     "LIR_LMTE_INDMNZCION",
+     "LIR_USRIO",
+     "LIR_FCHA_MDFCCION",
+     "LIR_FCHA_RTRO",
+     "LIR_FCHA_INGRSO",
+     "LIR_FCHA_AMNTO",
+     "LIR_CNTDAD_PGOS",
+     "LIR_ULTMA_FCHA_HSTA",
+     "LIR_OBSRVCNES",
+     "LIR_CNTDAD_AUMNTO"
+    ],
+    "filas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "columnas": [
+     "ESN_SCNCIA",
+     "ESN_NMRO_SLCTUD",
+     "ESN_FCHA_SNSTRO",
+     "ESN_ESTDO_SNSTRO",
+     "ESN_ESTDO_PGO",
+     "ESN_USRIO",
+     "ESN_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "columnas": [
+     "EDV_SCNCIA",
+     "EDV_NMRO_SLCTUD",
+     "EDV_FCHA_MRA",
+     "EDV_ESTDO",
+     "EDV_USRIO",
+     "EDV_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "DDAS_PLZAS": {
+    "columnas": [
+     "DDP_NMRO_PLZA",
+     "DDP_CLSE_PLZA",
+     "DDP_RAM_CDGO",
+     "DDP_SERIE",
+     "DDP_NMRO_SLCTUD",
+     "DDP_FCHA_MRA",
+     "DDP_FCHA_DSDE",
+     "DDP_FCHA_HSTA",
+     "DDP_CNCPTO",
+     "DDP_VLOR_DDA",
+     "DDP_VLOR_PGDO",
+     "DDP_ORGEN",
+     "DDP_USRIO",
+     "DDP_FCHA_MDFCCION",
+     "DDP_PGDO",
+     "DDP_CAUSAL",
+     "DDP_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_VLRES_DDAS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "columnas": [
+     "SECUENCIA",
+     "DAR_NMRO_SLCTUD",
+     "DAR_FCHA_MRA",
+     "DAR_TPO_ARRNDTRIO",
+     "DAR_TPO_IDNTFCCION",
+     "DAR_NMRO_IDNTFCCION",
+     "TPO_OPRCION",
+     "FCHA_OPRCION",
+     "PROCESADO",
+     "FCHA_PROCESO"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES": {
+    "columnas": [
+     "SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_NMRO_SNSTRO",
+     "LQD_RAM_CDGO",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "columnas": [
+     "SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "columnas": [
+     "SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "COD_RIGHTNOW",
+     "FCREA",
+     "FMOD"
+    ],
+    "filas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "columnas": [
+     "AMN_RAM_CDGO",
+     "AMN_CDGO_AMPRO",
+     "AMN_FCHA_AMNTO",
+     "AMN_CNCPTO",
+     "AMN_VLOR",
+     "AMN_VLOR_FRA",
+     "AMN_SLCTUD",
+     "AMN_FCHA_MRA",
+     "AMN_USRIO",
+     "AMN_FCHA_ACTLZCION",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_BK": {
+    "columnas": [
+     "LQD_SECUENCIA",
+     "LQD_NMRO_SLCTUD",
+     "LQD_TPO_LQDCION",
+     "LQD_PRDO",
+     "LQD_FCHA_PGO",
+     "LQD_USER",
+     "LQD_FCHA_MDFCCION"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "columnas": [
+     "LQT_SECUENCIA",
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO"
+    ],
+    "filas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "columnas": [
+     "LQT_NMRO_SLCTUD",
+     "LQT_TPO_LQDCION",
+     "LQT_PRDO",
+     "LQT_SERIE",
+     "LQT_FCHA_DSDE",
+     "LQT_FCHA_HSTA",
+     "LQT_NMRO_DIAS",
+     "LQT_ESTDO_LQDCION",
+     "LQT_USER",
+     "LQT_FCHA_MDFCCION",
+     "LQT_FCHA_MRA",
+     "LQT_NMRO_SNSTRO",
+     "LQT_RAM_CDGO",
+     "LQT_USER_ACTLZCION",
+     "LQT_FCHA_ACTLZCION",
+     "LQT_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "columnas": [
+     "VLD_NMRO_SLCTUD",
+     "VLD_FCHA_MRA",
+     "VLD_RAM_CDGO",
+     "VLD_CNCPTO_VLOR",
+     "VLD_NMRO_SNSTRO",
+     "VLD_CDGO_AMPRO",
+     "VLD_VLOR_PGDO_CIA",
+     "VLD_VLOR_CNSTTDO",
+     "VLD_VLOR_PGDO_AFNZDO",
+     "VLD_USRIO",
+     "VLD_FCHA_MDFCCION",
+     "VLD_ORGEN",
+     "VLD_NMRO_PGOS",
+     "VLD_USRIO_BOR",
+     "VLD_FCHA_BORRADO",
+     "VLD_OPRCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "columnas": [
+     "VLQ_SECUENCIA",
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION"
+    ],
+    "filas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "columnas": [
+     "VLQ_NMRO_SLCTUD",
+     "VLQ_TPO_LQDCION",
+     "VLQ_PRDO",
+     "VLQ_SERIE",
+     "VLQ_RAM_CDGO",
+     "VLQ_CDGO_AMPRO",
+     "VLQ_CNCPTO_VLOR",
+     "VLQ_USER",
+     "VLQ_VLOR",
+     "VLQ_VLOR_ORGNAL",
+     "VLQ_FCHA_MDFCCION",
+     "VLQ_ORGEN",
+     "VLQ_DSCRPCION",
+     "USUARIO",
+     "FECHA_BORRADO",
+     "OPERACION"
+    ],
+    "filas": []
+   },
+   "DIRECCIONES_HIS": {
+    "columnas": [
+     "HDI_SECUENCIA",
+     "HDI_SOLICITUD",
+     "HDI_TPO_DRCCION",
+     "HDI_DIRECCION",
+     "HDI_DIVPOL_CODIGO",
+     "HDI_USRIO",
+     "HDI_FCHA_MDFCCION",
+     "HDI_TLFNO",
+     "HDI_EXTNSION",
+     "HDI_ESTRTO",
+     "HDI_AREA",
+     "HDI_USRIO_HSTRCO",
+     "HDI_FCHA_HSTRCO",
+     "HDI_OPERACION"
+    ],
+    "filas": [
+     [
+      "5675610",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "",
+      "",
+      "",
+      "",
+      "1036662732",
+      "2025-09-17 12:32:10",
+      "A"
+     ],
+     [
+      "5692769",
+      "11739329",
+      "R",
+      "***",
+      "68001",
+      "900132571",
+      "2025-09-30 13:16:50",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-09-30 13:16:50",
+      "A"
+     ],
+     [
+      "5692770",
+      "11739329",
+      "R",
+      "***",
+      "68001",
+      "900132571",
+      "2025-09-30 13:16:50",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-09-30 13:16:51",
+      "A"
+     ],
+     [
+      "5692771",
+      "11739329",
+      "R",
+      "***",
+      "68001",
+      "900132571",
+      "2025-09-30 13:16:50",
+      "",
+      "",
+      "",
+      "1",
+      "SAI_APP",
+      "2025-09-30 13:16:51",
+      "A"
+     ],
+     [
+      "5692772",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "SAI_APP",
+      "2025-09-30 13:16:51",
+      "A"
+     ],
+     [
+      "6046130",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "31570177",
+      "2026-03-16 08:55:28",
+      "A"
+     ],
+     [
+      "6046338",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "37860782",
+      "2026-03-16 09:48:54",
+      "A"
+     ],
+     [
+      "6046339",
+      "11739329",
+      "E",
+      "***",
+      "68001",
+      "ANALISIS_WEB",
+      "2025-09-17 00:00:00",
+      "***",
+      "",
+      "",
+      "",
+      "37860782",
+      "2026-03-16 09:48:56",
+      "A"
+     ]
+    ]
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "columnas": [
+     "SECUENCIA",
+     "SOLICITUD",
+     "FECHA_MORA",
+     "OBSERVACIONES",
+     "USUARIO",
+     "FECHA_CREACION"
+    ],
+    "filas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "omitida": "faltan los binds ['sin']"
+   },
+   "CO532_AUD_DIST": {
+    "columnas": [
+     "HIST_DISTR_COD_HIS_DIS",
+     "SINIESTRO_COD_SIN",
+     "COD_AUD",
+     "PASO",
+     "FECHA",
+     "FUNCION",
+     "OBSERVACION"
+    ],
+    "filas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "columnas": [
+     "ID_INT_SIN_SAI",
+     "FECHA_REPLICA",
+     "SINIESTRO_SAI",
+     "PROCESO",
+     "ESQUEMA_ORIGEN",
+     "ESQUEMA_DESTINO",
+     "DESCRIPCION_ERROR",
+     "SQL_CODE",
+     "SQL_ERRM"
+    ],
+    "filas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "columnas": [
+     "SECUENCIA_DEUDA",
+     "APR_CDGO_AMPRO",
+     "CODIGO_CLASE",
+     "CODIGO_UBICACION_DEUDA",
+     "RAM_CDGO",
+     "SECUENCIA_ENTIDAD",
+     "NUMERO_OBLIGACION",
+     "NUMERO_SINIESTRO",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "FECHA_INICIO_SINIESTRO",
+     "FECHA_INICIO_CONTRATO",
+     "FECHA_INICIO_DEUDA",
+     "TERMINO_INICIAL_CONTRATO",
+     "TIPO_INCREMENTO_PACTADO",
+     "INCREMENTO_PACTADO_CUOTA",
+     "VALOR_CUOTA_INICIAL",
+     "VALOR_CUOTA_ASEGURADA",
+     "VALOR_CUOTA_ACTUAL",
+     "VALOR_ADMON_INICIAL",
+     "VALOR_ADMON_ASEGURADO",
+     "VALOR_ADMON_ACTUAL",
+     "TIPO_INCREMENTO_ADMON",
+     "INCREMENTO_PACTADO_ADMON",
+     "VALOR_DEUDA_TOTAL",
+     "VALOR_TOTAL_ABONOS",
+     "VALOR_DEUDA_SINI",
+     "VALOR_ABONOS_SINI",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION",
+     "CODIGO_SUCURSAL",
+     "CODIGO_CIA",
+     "NUMERO_POLIZA",
+     "ESTADO_SINIESTRO",
+     "ESTADO_PAGO",
+     "NUMERO_PAGOS",
+     "TIPO_ID_AGENTE",
+     "NUMERO_ID_AGENTE",
+     "SECUENCIA_SUCURSAL_AGENTE",
+     "TIPO_AMPARO",
+     "DESCRIPCION_AMPARO",
+     "FECHA_TERMINA_DEUDA",
+     "FECHA_DESOCUPACION",
+     "ULTIMA_MORA"
+    ],
+    "filas": []
+   },
+   "DEUDORES": {
+    "columnas": [
+     "CODIGO_CLASE",
+     "SECUENCIA_DEUDA",
+     "TIPO_DEUDOR",
+     "TIPO_ID_DEUDOR",
+     "NUMERO_ID_DEUDOR",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "columnas": [
+     "NUMERO_ALISTAMIENTO",
+     "SECUENCIA_DEUDA",
+     "USUARIO_CREACION",
+     "FECHA_CREACION",
+     "USUARIO_MODIFICACION",
+     "FECHA_MODIFICACION"
+    ],
+    "filas": []
+   },
+   "CARPETA_UBICACION": {
+    "columnas": [
+     "NUMERO_CARPETA",
+     "NUMERO_ALISTAMIENTO",
+     "NUMERO_UBICACION",
+     "NUMERO_OBLIGACION",
+     "ESTADO",
+     "TIPO_ID_RESPONSABLE",
+     "ID_RESPONSABLE",
+     "FECHA_CREACION",
+     "USUARIO_CREACION",
+     "NUMERO_CAUSAL_TERMINACION",
+     "NUMERO_CARPETA_PADRE",
+     "MARCA_TIPO_CARPETA",
+     "FECHA_MODIFICACION",
+     "USUARIO_MODIFICACION",
+     "TIPO_ID_PER_IMPLICADA",
+     "ID_PER_IMPLICADA",
+     "NOMBRE_PER_IMPLICADA",
+     "VALOR",
+     "JUSTIFICACION",
+     "EN_ARCHIVO",
+     "CAUSAL_TERMINADO_PAGO"
+    ],
+    "filas": []
+   }
+  }
+ }
+}

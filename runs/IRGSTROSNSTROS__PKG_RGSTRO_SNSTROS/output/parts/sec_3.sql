@@ -876,6 +876,8 @@
     V_RAMO     VARCHAR2(2) := NVL(P_CTX.SNA_RAM_CDGO, NVL(P_CTX.RAM_CDGO, C_CNF_RAMO));
     V_AMPARO   VARCHAR2(2) := NVL(P_CTX.AMS_CDGO_AMPRO, C_AMPARO_BASICO);
     V_CUENTA   NUMBER;
+    V_DIGITADO VARCHAR2(1) := 'N';
+    V_IDX_ENT  PLS_INTEGER;
   BEGIN
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK OR NOT P_CTX.CONCEPTOS.EXISTS(P_CTX.IDX_CONCEPTO) THEN
       RETURN;
@@ -900,7 +902,18 @@
        AND A.VAR_CDGO_AMPRO = V_AMPARO
        AND A.VAR_CNCPTO_VLOR = V_CONCEPTO.CNCPTO_VLOR
        AND P.VPR_CDGO <> P.VPR_VLOR_BASE;
-    IF V_CUENTA = 0 OR (P_CTX.RETIRADA <> 'S' AND NVL(V_CONCEPTO.ESTDO_CNTA, ' ') <> 'R') THEN
+    -- RN-NEW-90: el filtro de estado de cuenta R es el de la lista de valores de la forma (Validate from List = Yes),
+    -- que solo valida lo que se digita. Los conceptos que carga el seguro vigente (01 y 02, estado S) no pasan por
+    -- ella, asi que el filtro aplica solo a los conceptos que llegan en la entrada (DA-38, D-8).
+    V_IDX_ENT := P_ENTRADA.P_CONCEPTOS.FIRST;
+    WHILE V_IDX_ENT IS NOT NULL LOOP
+      IF P_ENTRADA.P_CONCEPTOS(V_IDX_ENT).CNCPTO_VLOR = V_CONCEPTO.CNCPTO_VLOR THEN
+        V_DIGITADO := 'S';
+      END IF;
+      V_IDX_ENT := P_ENTRADA.P_CONCEPTOS.NEXT(V_IDX_ENT);
+    END LOOP;
+    IF V_CUENTA = 0
+       OR (V_DIGITADO = 'S' AND P_CTX.RETIRADA <> 'S' AND NVL(V_CONCEPTO.ESTDO_CNTA, ' ') <> 'R') THEN
       PRC_SET_ERROR(C_ERR_CONCEPTO_NO_EXISTE,
                     'El concepto no esta permitido para el ramo y el amparo', 'RN-NEW-90', P_RES);
       RETURN;
@@ -1124,6 +1137,12 @@
       -- PENDIENTE: el total del canon 01 en aviso normal lo provee la carga (secciones 2 y 6)
       V_CONCEPTO.VSN_VLOR_AVSDO   := V_CONCEPTO.DRV_VLOR_AVSDO * V_CONCEPTO.PRDOS;
       V_CONCEPTO.VSN_VLOR_CNSTTDO := V_CONCEPTO.DRV_VLOR_CNSTTDO * V_CONCEPTO.PRDOS;
+      -- Con aviso A el PRE-UPDATE de VSN (RN-092-B) deja el constituido igual al avisado: solo queda el valor inicial,
+      -- no el constituido digitado. Aplica a los conceptos 01 y 02; los demas conservan su calculo (DA-44, D-42).
+      IF V_CONCEPTO.EXISTE = 'S' AND P_CTX.SNA_DSCRPCION_ESTDO = C_DSCRPCION_AUMENTO
+         AND V_CONCEPTO.CNCPTO_VLOR IN (C_CONCEPTO_CANON, C_CONCEPTO_CUOTA) THEN
+        V_CONCEPTO.VSN_VLOR_CNSTTDO := V_CONCEPTO.DRV_VLOR_AVSDO * V_CONCEPTO.PRDOS;
+      END IF;
     END IF;
     IF V_CONCEPTO.TPO_VLOR = C_TPO_VLOR_RECUPERACION THEN
       IF V_CONCEPTO.EXISTE = 'S' THEN
@@ -1831,10 +1850,14 @@
     G_ENTRADA_LIQUIDACION.P_FCHA_HSTA1        := V_CONCEPTO.FCHA_HSTA1;
     G_ENTRADA_LIQUIDACION.P_VLOR1             := V_CONCEPTO.VLOR1;
     G_ENTRADA_LIQUIDACION.P_DIAS1             := V_CONCEPTO.DIAS1;
-    G_ENTRADA_LIQUIDACION.P_FCHA_DSDE2        := V_CONCEPTO.FCHA_DSDE2;
-    G_ENTRADA_LIQUIDACION.P_FCHA_HSTA2        := V_CONCEPTO.FCHA_HSTA2;
-    G_ENTRADA_LIQUIDACION.P_VLOR2             := V_CONCEPTO.VLOR2;
-    G_ENTRADA_LIQUIDACION.P_DIAS2             := V_CONCEPTO.DIAS2;
+    -- Liquidacion toma un periodo con algun dato como informado y lo exige completo: el periodo 2 sin fecha desde
+    -- (la carga del vigente lo deja con dias y valor en cero) no se envia (DA-39, D-23).
+    IF V_CONCEPTO.FCHA_DSDE2 IS NOT NULL THEN
+      G_ENTRADA_LIQUIDACION.P_FCHA_DSDE2      := V_CONCEPTO.FCHA_DSDE2;
+      G_ENTRADA_LIQUIDACION.P_FCHA_HSTA2      := V_CONCEPTO.FCHA_HSTA2;
+      G_ENTRADA_LIQUIDACION.P_VLOR2           := V_CONCEPTO.VLOR2;
+      G_ENTRADA_LIQUIDACION.P_DIAS2           := V_CONCEPTO.DIAS2;
+    END IF;
   END PRC_ARMAR_ENTRADA_LIQUIDACION;
 
   /*

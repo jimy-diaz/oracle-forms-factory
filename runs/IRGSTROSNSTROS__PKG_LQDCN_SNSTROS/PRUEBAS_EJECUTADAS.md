@@ -2,8 +2,8 @@
 
 Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las operaciones que escriben se llaman con `P_CONFIRMAR => FALSE`. No se edita a mano.
 
-- Casos: 13. OK: 13. FALLA: 0. ERROR: 0.
-- Filas del usuario de prueba antes: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'AMNTOS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0, 'RSGOS_VGNTES_AVLOR': 0}; después: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'AMNTOS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0, 'RSGOS_VGNTES_AVLOR': 0}.
+- Casos: 12. OK: 12. FALLA: 0. ERROR: 0.
+- Filas del usuario de prueba antes: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'AMNTOS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0, 'RSGOS_VGNTES_AVLOR': 7}; después: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'AMNTOS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0, 'RSGOS_VGNTES_AVLOR': 7}.
 
 | Caso | Regla | Operación | Esperado | Obtenido | Advertencias | Resultado | Mensaje |
 |---|---|---|---|---|---|---|---|
@@ -19,4 +19,3 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-RN-220-A-1 | RN-220-A | PRC_GENERAR_LIQUIDACION | 1018 | 1018 |  | OK | La Fecha Mayor es Menor |
 | TC-RN-NEW-12-1 | RN-NEW-12 | PRC_BORRAR_LIQUIDACION_CONCEPTO | 1021 | 1021 |  | OK | No se encontro fecha de pago. |
 | TC-RN-211-1 | RN-211 | PRC_VALIDAR_CUOTA | 1012 | 1012 |  | OK | Error creando el registro de cuota. |
-| TC-HALLAZGO-D37-1 | RN-NEW-18 | PRC_CAMBIAR_LIQUIDACION | 1011 | 1011 |  | OK | La fecha desde de la liquidacion es menor a la fecha mora. |

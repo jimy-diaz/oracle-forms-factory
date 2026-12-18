@@ -47,7 +47,8 @@ def rehearse(settings: dict, item: dict, mora: str | None) -> dict:
         args = argparse.Namespace(solicitud=item["solicitud"], mora=mora, siniestro=None, desde=None)
         binds = trz.make_binds(args, cursor)
         before = trz.capture(cursor, binds)
-        if any(before[t].get("filas") for t in ("AVSOS_SNSTROS", "DDAS_VGNTES_ARRNDMNTOS") if "filas" in before[t]):
+        guarded = ("AVSOS_SNSTROS",) if item.get("permitir_deuda_previa") else ("AVSOS_SNSTROS", "DDAS_VGNTES_ARRNDMNTOS")  # RN-013: la deuda sin aviso es el dato
+        if any(before[t].get("filas") for t in guarded if "filas" in before[t]):
             return {"solicitud": item["solicitud"], "inicio": started, "resultado": "OMITIDA", "motivo": "ya tiene aviso o deuda para esa mora"}
         parameters = {**trz.alta_parameters(binds, item["sucursal"]), **item.get("parametros", {})}
         out = api.call(cursor, "PRC_REGISTRAR_SINIESTRO_API", parameters)

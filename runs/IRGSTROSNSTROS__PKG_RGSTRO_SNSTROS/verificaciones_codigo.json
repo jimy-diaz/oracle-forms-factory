@@ -1,0 +1,1068 @@
+{
+ "descripcion": "Casos que esperan una falla de base y no se pueden provocar en DEV: se verifican por lectura del código (tools/verificar_por_codigo.py). No cuentan como casos ejecutados.",
+ "casos": {
+  "TC-RN-033-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ASIGNAR_CONSECUTIVO",
+   "linea": 3473,
+   "constante": "C_ERR_CONSECUTIVO_SINIESTRO",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ASIGNAR_CONSECUTIVO (línea 3473, WHEN OTHERS) está ligada a la regla RN-033 y responde con C_ERR_CONSECUTIVO_SINIESTRO = 1302; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-041-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ANULAR_AVISO_Y_DEUDA",
+   "linea": 6076,
+   "constante": "C_ERR_ANULACION_FALLIDA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ANULAR_AVISO_Y_DEUDA (línea 6076, sin manejador (validación directa)) está ligada a la regla RN-041 y responde con C_ERR_ANULACION_FALLIDA = 1301; se llega a ella desde PRC_ANULAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-078-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_UPSERT_RE01_DESDE_DESFASE",
+   "linea": 6180,
+   "constante": "C_ERR_PERSISTENCIA_DESFASE",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_UPSERT_RE01_DESDE_DESFASE (línea 6180, sin manejador (validación directa)) está ligada a la regla RN-078-B y responde con C_ERR_PERSISTENCIA_DESFASE = 1307; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-079-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_UPSERT_RECUPERACION_CONCEPTOS",
+   "linea": 6235,
+   "constante": "C_ERR_PERSISTENCIA_DESFASE",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_UPSERT_RECUPERACION_CONCEPTOS (línea 6235, sin manejador (validación directa)) está ligada a la regla RN-079-B y responde con C_ERR_PERSISTENCIA_DESFASE = 1307; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-080-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_REFLEJAR_RECUPERACION_EN_DEUDA",
+   "linea": 6288,
+   "constante": "C_ERR_PERSISTENCIA_DESFASE",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_REFLEJAR_RECUPERACION_EN_DEUDA (línea 6288, sin manejador (validación directa)) está ligada a la regla RN-080 y responde con C_ERR_PERSISTENCIA_DESFASE = 1307; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-107-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AMPARO_HIJOS",
+   "linea": 481,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AMPARO_HIJOS (línea 481, sin manejador (validación directa)) está ligada a la regla RN-107-A y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-107-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AMPARO_HIJOS",
+   "linea": 481,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AMPARO_HIJOS (línea 481, sin manejador (validación directa)) está ligada a la regla RN-107-B y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-107-C-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AMPARO_HIJOS",
+   "linea": 481,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AMPARO_HIJOS (línea 481, sin manejador (validación directa)) está ligada a la regla RN-107-C y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-107-D-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AMPARO_HIJOS",
+   "linea": 481,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AMPARO_HIJOS (línea 481, sin manejador (validación directa)) está ligada a la regla RN-107-D y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-149-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_AJUSTE_CANON_CUOTA",
+   "linea": 6309,
+   "constante": "C_ERR_REGISTRO_DUPLICADO",
+   "manejador": "WHEN OTHERS de PRC_INSERTAR_AJUSTE_CANON_CUOTA -> PRC_MAPEAR_EXCEPCION -> PRC_MAPEAR_PK_DUPLICADA",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_AJUSTE_CANON_CUOTA (línea 6309) está ligada a la regla RN-149 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_INSERTAR_AJUSTE_CANON_CUOTA -> PRC_MAPEAR_EXCEPCION -> PRC_MAPEAR_PK_DUPLICADA, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); la falla que corresponde a esta regla cae en la familia que responde C_ERR_REGISTRO_DUPLICADO = 1111. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-48. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-151-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_VERIFICAR_DEUDA_GENERADA",
+   "linea": 6514,
+   "constante": "C_ERR_DEUDA_NO_GENERADA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_VERIFICAR_DEUDA_GENERADA (línea 6514, sin manejador (validación directa)) está ligada a la regla RN-151 y responde con C_ERR_DEUDA_NO_GENERADA = 1204; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-154-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_AJUSTAR_DEUDA_CANON_CUOTA",
+   "linea": 6357,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_AJUSTAR_DEUDA_CANON_CUOTA -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_AJUSTAR_DEUDA_CANON_CUOTA (línea 6357) está ligada a la regla RN-154 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_AJUSTAR_DEUDA_CANON_CUOTA -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-155-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_COPIAR_RESPONSABLE_COBRO",
+   "linea": 6919,
+   "constante": "C_ERR_PERSISTENCIA_GENERICA",
+   "manejador": "WHEN TOO_MANY_ROWS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_COPIAR_RESPONSABLE_COBRO (línea 6919, WHEN TOO_MANY_ROWS) está ligada a la regla RN-155-B y responde con C_ERR_PERSISTENCIA_GENERICA = 3005; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-163-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_OBJETAR_POR_LIMITE",
+   "linea": 7119,
+   "constante": "C_ERR_OBJECION",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_OBJETAR_POR_LIMITE (línea 7119, sin manejador (validación directa)) está ligada a la regla RN-163 y responde con C_ERR_OBJECION = 1304; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-167-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INGRESAR_RESERVA",
+   "linea": 7154,
+   "constante": "C_ERR_RESERVA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INGRESAR_RESERVA (línea 7154, sin manejador (validación directa)) está ligada a la regla RN-167 y responde con C_ERR_RESERVA = 1303; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-173-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_UPSERT_RECUPERACION_MENSUAL",
+   "linea": 6609,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_UPSERT_RECUPERACION_MENSUAL -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_UPSERT_RECUPERACION_MENSUAL (línea 6609) está ligada a la regla RN-173-A y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_UPSERT_RECUPERACION_MENSUAL -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-173-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_UPSERT_RECUPERACION_MENSUAL",
+   "linea": 6609,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_UPSERT_RECUPERACION_MENSUAL -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_UPSERT_RECUPERACION_MENSUAL (línea 6609) está ligada a la regla RN-173-B y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_UPSERT_RECUPERACION_MENSUAL -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-174-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_AUMENTOS_CONCEPTO",
+   "linea": 6683,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_INSERTAR_AUMENTOS_CONCEPTO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_AUMENTOS_CONCEPTO (línea 6683) está ligada a la regla RN-174-A y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_INSERTAR_AUMENTOS_CONCEPTO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-174-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INVOCAR_LIQUIDACION_ALTA",
+   "linea": 7212,
+   "constante": "C_ERR_LIQUIDACION",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INVOCAR_LIQUIDACION_ALTA (línea 7212, sin manejador (validación directa)) está ligada a la regla RN-174-B y responde con C_ERR_LIQUIDACION = 1305; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-175-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_AUMENTOS_CONCEPTO",
+   "linea": 6683,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_INSERTAR_AUMENTOS_CONCEPTO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_AUMENTOS_CONCEPTO (línea 6683) está ligada a la regla RN-175 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_INSERTAR_AUMENTOS_CONCEPTO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-176-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO",
+   "linea": 6750,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO (línea 6750) está ligada a la regla RN-176-A y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-176-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO",
+   "linea": 6750,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO (línea 6750) está ligada a la regla RN-176-B y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_ACTUALIZAR_AUMENTOS_POR_CAMBIO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-177-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ACTUALIZAR_RECUPERACION_RM",
+   "linea": 6800,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_ACTUALIZAR_RECUPERACION_RM -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ACTUALIZAR_RECUPERACION_RM (línea 6800) está ligada a la regla RN-177 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_ACTUALIZAR_RECUPERACION_RM -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-178-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_VALORES_DEUDA_FALTANTES",
+   "linea": 6572,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_INSERTAR_VALORES_DEUDA_FALTANTES -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_VALORES_DEUDA_FALTANTES (línea 6572) está ligada a la regla RN-178 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_INSERTAR_VALORES_DEUDA_FALTANTES -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-179-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_REGISTRAR_SINIESTRO_NUEVO",
+   "linea": 6843,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_REGISTRAR_SINIESTRO_NUEVO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_REGISTRAR_SINIESTRO_NUEVO (línea 6843) está ligada a la regla RN-179 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_REGISTRAR_SINIESTRO_NUEVO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-180-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_REGISTRAR_SINIESTRO_NUEVO",
+   "linea": 6843,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_REGISTRAR_SINIESTRO_NUEVO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_REGISTRAR_SINIESTRO_NUEVO (línea 6843) está ligada a la regla RN-180 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_REGISTRAR_SINIESTRO_NUEVO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-183-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_BORRAR_CONCEPTO_DEUDA_Y_TOTALES",
+   "linea": 6020,
+   "constante": "C_ERR_BORRAR_DEUDA_CONCEPTO",
+   "manejador": "WHEN NO_DATA_FOUND",
+   "operaciones": [
+    "PRC_BORRAR_CONCEPTO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_BORRAR_CONCEPTO_DEUDA_Y_TOTALES (línea 6020, WHEN NO_DATA_FOUND) está ligada a la regla RN-183-A y responde con C_ERR_BORRAR_DEUDA_CONCEPTO = 1306; se llega a ella desde PRC_BORRAR_CONCEPTO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-202-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_UPSERT_RE01_DESDE_DESFASE",
+   "linea": 6180,
+   "constante": "C_ERR_PERSISTENCIA_DESFASE",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_UPSERT_RE01_DESDE_DESFASE (línea 6180, sin manejador (validación directa)) está ligada a la regla RN-202 y responde con C_ERR_PERSISTENCIA_DESFASE = 1307; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-204-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ASIGNAR_CONSECUTIVO",
+   "linea": 3473,
+   "constante": "C_ERR_CONSECUTIVO_SINIESTRO",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ASIGNAR_CONSECUTIVO (línea 3473, WHEN OTHERS) está ligada a la regla RN-204 y responde con C_ERR_CONSECUTIVO_SINIESTRO = 1302; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-229-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INVOCAR_BORRADO_LIQUIDACION",
+   "linea": 7366,
+   "constante": "C_ERR_LIQUIDACION",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_BORRAR_CONCEPTO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INVOCAR_BORRADO_LIQUIDACION (línea 7366, sin manejador (validación directa)) está ligada a la regla RN-229 y responde con C_ERR_LIQUIDACION = 1305; se llega a ella desde PRC_BORRAR_CONCEPTO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-234-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ANULAR_AVISO_Y_DEUDA",
+   "linea": 6076,
+   "constante": "C_ERR_ANULACION_FALLIDA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ANULAR_AVISO_Y_DEUDA (línea 6076, sin manejador (validación directa)) está ligada a la regla RN-234-A y responde con C_ERR_ANULACION_FALLIDA = 1301; se llega a ella desde PRC_ANULAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-234-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ANULAR_AVISO_Y_DEUDA",
+   "linea": 6076,
+   "constante": "C_ERR_ANULACION_FALLIDA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ANULAR_AVISO_Y_DEUDA (línea 6076, sin manejador (validación directa)) está ligada a la regla RN-234-B y responde con C_ERR_ANULACION_FALLIDA = 1301; se llega a ella desde PRC_ANULAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-234-C-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ANULAR_COBRANZA_Y_LIQUIDACIONES",
+   "linea": 6120,
+   "constante": "C_ERR_ANULACION_FALLIDA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ANULAR_COBRANZA_Y_LIQUIDACIONES (línea 6120, sin manejador (validación directa)) está ligada a la regla RN-234-C y responde con C_ERR_ANULACION_FALLIDA = 1301; se llega a ella desde PRC_ANULAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-234-D-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ANULAR_COBRANZA_Y_LIQUIDACIONES",
+   "linea": 6120,
+   "constante": "C_ERR_ANULACION_FALLIDA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ANULAR_COBRANZA_Y_LIQUIDACIONES (línea 6120, sin manejador (validación directa)) está ligada a la regla RN-234-D y responde con C_ERR_ANULACION_FALLIDA = 1301; se llega a ella desde PRC_ANULAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-237-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_DIRECCION_RIESGO",
+   "linea": 6986,
+   "constante": "C_ERR_PARAMETRO_CIUDAD",
+   "manejador": "WHEN NO_DATA_FOUND",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_DIRECCION_RIESGO (línea 6986, WHEN NO_DATA_FOUND) está ligada a la regla RN-237-A y responde con C_ERR_PARAMETRO_CIUDAD = 1203; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-237-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_DIRECCION_RIESGO",
+   "linea": 6986,
+   "constante": "C_ERR_PARAMETRO_CIUDAD",
+   "manejador": "WHEN NO_DATA_FOUND",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_DIRECCION_RIESGO (línea 6986, WHEN NO_DATA_FOUND) está ligada a la regla RN-237-B y responde con C_ERR_PARAMETRO_CIUDAD = 1203; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-238-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_DIRECCION_RIESGO",
+   "linea": 6936,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_INSERTAR_DIRECCION_RIESGO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_DIRECCION_RIESGO (línea 6936) está ligada a la regla RN-238-A y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_INSERTAR_DIRECCION_RIESGO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1308 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-238-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_DIRECCION_RIESGO",
+   "linea": 6936,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_INSERTAR_DIRECCION_RIESGO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_DIRECCION_RIESGO (línea 6936) está ligada a la regla RN-238-B y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_INSERTAR_DIRECCION_RIESGO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1308 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-240-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_SOLICITAR_ARCHIVO_SOLICITUD",
+   "linea": 7086,
+   "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_SOLICITAR_ARCHIVO_SOLICITUD (línea 7086, WHEN OTHERS) está ligada a la regla RN-240-A y responde con C_ERR_PERSISTENCIA_ARRENDATARIOS = 1308; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-240-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_SOLICITAR_ARCHIVO_SOLICITUD",
+   "linea": 7086,
+   "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_SOLICITAR_ARCHIVO_SOLICITUD (línea 7086, WHEN OTHERS) está ligada a la regla RN-240-B y responde con C_ERR_PERSISTENCIA_ARRENDATARIOS = 1308; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-240-C-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_SOLICITAR_ARCHIVO_SOLICITUD",
+   "linea": 7086,
+   "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_SOLICITAR_ARCHIVO_SOLICITUD (línea 7086, WHEN OTHERS) está ligada a la regla RN-240-C y responde con C_ERR_PERSISTENCIA_ARRENDATARIOS = 1308; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-101-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_CALCULAR_AJUSTE_CANON_CUOTA",
+   "linea": 3886,
+   "constante": "C_ERR_CONSULTA_VALORES_SEGURO",
+   "manejador": "WHEN TOO_MANY_ROWS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_CALCULAR_AJUSTE_CANON_CUOTA (línea 3886, WHEN TOO_MANY_ROWS) está ligada a la regla RN-NEW-101 y responde con C_ERR_CONSULTA_VALORES_SEGURO = 3004; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-102-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INVOCAR_VALIDAR_CUOTA",
+   "linea": 7327,
+   "constante": "C_ERR_LIQUIDACION",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INVOCAR_VALIDAR_CUOTA (línea 7327, sin manejador (validación directa)) está ligada a la regla RN-NEW-102 y responde con C_ERR_LIQUIDACION = 1305; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-50-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ASOCIAR_ARRENDATARIOS_DEUDA",
+   "linea": 7022,
+   "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ASOCIAR_ARRENDATARIOS_DEUDA (línea 7022, sin manejador (validación directa)) está ligada a la regla RN-NEW-50 y responde con C_ERR_PERSISTENCIA_ARRENDATARIOS = 1308; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-55-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ASOCIAR_ARRENDATARIOS_DEUDA",
+   "linea": 7022,
+   "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ASOCIAR_ARRENDATARIOS_DEUDA (línea 7022, sin manejador (validación directa)) está ligada a la regla RN-NEW-55 y responde con C_ERR_PERSISTENCIA_ARRENDATARIOS = 1308; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-91-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INVOCAR_LIQUIDACION_CAMBIO",
+   "linea": 7288,
+   "constante": "C_ERR_LIQUIDACION",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INVOCAR_LIQUIDACION_CAMBIO (línea 7288, sin manejador (validación directa)) está ligada a la regla RN-NEW-91 y responde con C_ERR_LIQUIDACION = 1305; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-99-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_RECONSTRUIR_DEUDA_VALORES",
+   "linea": 6406,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_RECONSTRUIR_DEUDA_VALORES -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_RECONSTRUIR_DEUDA_VALORES (línea 6406) está ligada a la regla RN-NEW-99 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_RECONSTRUIR_DEUDA_VALORES -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1309 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-047-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ANULAR_COBRANZA_Y_LIQUIDACIONES",
+   "linea": 6120,
+   "constante": "C_ERR_ANULACION_FALLIDA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ANULAR_COBRANZA_Y_LIQUIDACIONES (línea 6120, sin manejador (validación directa)) está ligada a la regla RN-047 y responde con C_ERR_ANULACION_FALLIDA = 1301; se llega a ella desde PRC_ANULAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-105-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_AVISO",
+   "linea": 5794,
+   "constante": "C_ERR_PERSISTENCIA_GENERICA",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "rutina llamada",
+   "rutina_de_la_regla": "PRC_ORQ_PERSISTIR_CABECERA_ALTA",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ORQ_PERSISTIR_CABECERA_ALTA, ligada a la regla RN-105-B, llama a PRC_INSERTAR_AVISO (línea 5794, WHEN OTHERS), que responde con C_ERR_PERSISTENCIA_GENERICA = 3005; se llega desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-116-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_CARGAR_FECHA_RETIRO",
+   "linea": 1139,
+   "constante": "C_ERR_FECHA_RETIRO_NO_ENCONTRADA",
+   "manejador": "WHEN NO_DATA_FOUND",
+   "operaciones": [
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_CARGAR_FECHA_RETIRO (línea 1139, WHEN NO_DATA_FOUND) está ligada a la regla RN-116-B y responde con C_ERR_FECHA_RETIRO_NO_ENCONTRADA = 1035; se llega a ella desde PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-134-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_CARGAR_FECHA_AUMENTO_RIESGO",
+   "linea": 1109,
+   "constante": "C_ERR_FECHA_AUMENTO_RIESGO",
+   "manejador": "WHEN NO_DATA_FOUND OR TOO_MANY_ROWS",
+   "operaciones": [
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_CARGAR_FECHA_AUMENTO_RIESGO (línea 1109, WHEN NO_DATA_FOUND OR TOO_MANY_ROWS) está ligada a la regla RN-134 y responde con C_ERR_FECHA_AUMENTO_RIESGO = 1202; se llega a ella desde PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-141-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_VALIDAR_COHERENCIA_FECHAS",
+   "linea": 3282,
+   "constante": "C_ERR_CONSULTA_POLIZA",
+   "manejador": "WHEN NO_DATA_FOUND OR TOO_MANY_ROWS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_VALIDAR_COHERENCIA_FECHAS (línea 3282, WHEN NO_DATA_FOUND OR TOO_MANY_ROWS) está ligada a la regla RN-141 y responde con C_ERR_CONSULTA_POLIZA = 3003; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-150-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_VERIFICAR_AVISO_CREADO",
+   "linea": 6551,
+   "constante": "C_ERR_PERSISTENCIA_GENERICA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_VERIFICAR_AVISO_CREADO (línea 6551, sin manejador (validación directa)) está ligada a la regla RN-150 y responde con C_ERR_PERSISTENCIA_GENERICA = 3005; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-152-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_VERIFICAR_DEUDA_GENERADA",
+   "linea": 6514,
+   "constante": "C_ERR_DEUDA_NO_GENERADA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_VERIFICAR_DEUDA_GENERADA (línea 6514, sin manejador (validación directa)) está ligada a la regla RN-152 y responde con C_ERR_DEUDA_NO_GENERADA = 1204; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-239-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_CARGAR_ARRENDATARIOS_FALLBACK",
+   "linea": 5568,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_REGISTRAR_SINIESTRO -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_CARGAR_ARRENDATARIOS_FALLBACK (línea 5568) está ligada a la regla RN-239-A y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_REGISTRAR_SINIESTRO -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 1308 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-239-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ASOCIAR_ARRENDATARIOS_DEUDA",
+   "linea": 7036,
+   "constante": "C_ERR_SIN_ARRENDATARIOS_DEUDA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ASOCIAR_ARRENDATARIOS_DEUDA (línea 7036, sin manejador (validación directa)) está ligada a la regla RN-239-B y responde con C_ERR_SIN_ARRENDATARIOS_DEUDA = 1110; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-250-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AVISO_HIJOS_2",
+   "linea": 464,
+   "constante": "C_ERR_RAMO_NO_EXISTE",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AVISO_HIJOS_2 (línea 464, sin manejador (validación directa)) está ligada a la regla RN-250 y responde con C_ERR_RAMO_NO_EXISTE = 1113; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-252-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AVISO_HIJOS_1",
+   "linea": 416,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AVISO_HIJOS_1 (línea 416, sin manejador (validación directa)) está ligada a la regla RN-252-A y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-252-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AVISO_HIJOS_1",
+   "linea": 416,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AVISO_HIJOS_1 (línea 416, sin manejador (validación directa)) está ligada a la regla RN-252-B y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-252-C-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AVISO_HIJOS_1",
+   "linea": 416,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AVISO_HIJOS_1 (línea 416, sin manejador (validación directa)) está ligada a la regla RN-252-C y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-252-D-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AVISO_HIJOS_1",
+   "linea": 416,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AVISO_HIJOS_1 (línea 416, sin manejador (validación directa)) está ligada a la regla RN-252-D y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-252-E-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AVISO_HIJOS_1",
+   "linea": 416,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AVISO_HIJOS_1 (línea 416, sin manejador (validación directa)) está ligada a la regla RN-252-E y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-252-F-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AVISO_HIJOS_2",
+   "linea": 454,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AVISO_HIJOS_2 (línea 454, sin manejador (validación directa)) está ligada a la regla RN-252-F y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-252-G-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_FK_AVISO_HIJOS_2",
+   "linea": 454,
+   "constante": "C_ERR_BORRADO_CON_HIJOS",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_FK_AVISO_HIJOS_2 (línea 454, sin manejador (validación directa)) está ligada a la regla RN-252-G y responde con C_ERR_BORRADO_CON_HIJOS = 1112; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-254-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_PK_DUPLICADA",
+   "linea": 388,
+   "constante": "C_ERR_REGISTRO_DUPLICADO",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_PK_DUPLICADA (línea 388, sin manejador (validación directa)) está ligada a la regla RN-254-A y responde con C_ERR_REGISTRO_DUPLICADO = 1111; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-254-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_PK_DUPLICADA",
+   "linea": 388,
+   "constante": "C_ERR_REGISTRO_DUPLICADO",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_PK_DUPLICADA (línea 388, sin manejador (validación directa)) está ligada a la regla RN-254-B y responde con C_ERR_REGISTRO_DUPLICADO = 1111; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-254-C-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_PK_DUPLICADA",
+   "linea": 388,
+   "constante": "C_ERR_REGISTRO_DUPLICADO",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_PK_DUPLICADA (línea 388, sin manejador (validación directa)) está ligada a la regla RN-254-C y responde con C_ERR_REGISTRO_DUPLICADO = 1111; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-256-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_PK_DUPLICADA",
+   "linea": 388,
+   "constante": "C_ERR_REGISTRO_DUPLICADO",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_PK_DUPLICADA (línea 388, sin manejador (validación directa)) está ligada a la regla RN-256-A y responde con C_ERR_REGISTRO_DUPLICADO = 1111; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-256-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_MAPEAR_ERROR_USUARIO_BD",
+   "linea": 528,
+   "constante": "C_ERR_ERROR_BD_USUARIO",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO",
+    "PRC_BORRAR_CONCEPTO",
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_MAPEAR_ERROR_USUARIO_BD (línea 528, sin manejador (validación directa)) está ligada a la regla RN-256-B y responde con C_ERR_ERROR_BD_USUARIO = 1114; se llega a ella desde PRC_ANULAR_SINIESTRO, PRC_BORRAR_CONCEPTO, PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-100-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_VERIFICAR_DEUDA_GENERADA",
+   "linea": 6514,
+   "constante": "C_ERR_DEUDA_NO_GENERADA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_VERIFICAR_DEUDA_GENERADA (línea 6514, sin manejador (validación directa)) está ligada a la regla RN-NEW-100 y responde con C_ERR_DEUDA_NO_GENERADA = 1204; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-19-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_ORQ_CONSULTAR_CABECERA",
+   "linea": 7392,
+   "constante": "C_ERR_INTERNO",
+   "manejador": "WHEN OTHERS de PRC_ORQ_CONSULTAR_CABECERA -> PRC_MAPEAR_EXCEPCION",
+   "operaciones": [
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "via": "mapeo por familia",
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_ORQ_CONSULTAR_CABECERA (línea 7392) está ligada a la regla RN-NEW-19 y no asigna un código propio; su falla la atrapa WHEN OTHERS de PRC_ORQ_CONSULTAR_CABECERA -> PRC_MAPEAR_EXCEPCION, que traduce por familia (clave duplicada 1111, llave foránea conocida 1112, error de usuario de base, dependencia 3114, cualquier otro 9999); para cualquier otro error, responde C_ERR_INTERNO = 9999. Se llega desde PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. El catálogo esperaba 3005 y se ajustó por DA-42. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-46-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_AVISO",
+   "linea": 5794,
+   "constante": "C_ERR_PERSISTENCIA_GENERICA",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_AVISO (línea 5794, WHEN OTHERS) está ligada a la regla RN-NEW-46 y responde con C_ERR_PERSISTENCIA_GENERICA = 3005; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-47-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_VALIDAR_PAGOS_ANULACION",
+   "linea": 3102,
+   "constante": "C_ERR_CONSULTA_PAGOS_INQUILINO",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_VALIDAR_PAGOS_ANULACION (línea 3102, WHEN OTHERS) está ligada a la regla RN-NEW-47 y responde con C_ERR_CONSULTA_PAGOS_INQUILINO = 3001; se llega a ella desde PRC_ANULAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-48-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_VALIDAR_PAGOS_ANULACION",
+   "linea": 3125,
+   "constante": "C_ERR_CONSULTA_PAGOS_INMOBILIARIA",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_ANULAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_VALIDAR_PAGOS_ANULACION (línea 3125, WHEN OTHERS) está ligada a la regla RN-NEW-48 y responde con C_ERR_CONSULTA_PAGOS_INMOBILIARIA = 3002; se llega a ella desde PRC_ANULAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-54-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_RESOLVER_NUMERO_SOLICITUD_ARRENDATARIO",
+   "linea": 3689,
+   "constante": "C_ERR_PERSISTENCIA_ARRENDATARIOS",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_RESOLVER_NUMERO_SOLICITUD_ARRENDATARIO (línea 3689, WHEN OTHERS) está ligada a la regla RN-NEW-54 y responde con C_ERR_PERSISTENCIA_ARRENDATARIOS = 1308; se llega a ella desde PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-81-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_RGSTRO_SNSTROS.pkb",
+   "procedimiento": "PRC_CARGAR_PERIODO_CONTABLE",
+   "linea": 957,
+   "constante": "C_ERR_CONSULTA_PERIODO",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_CONSULTAR_SOLICITUD",
+    "PRC_REGISTRAR_SINIESTRO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_RGSTRO_SNSTROS.pkb, sin ejecutar: la rutina PRC_CARGAR_PERIODO_CONTABLE (línea 957, WHEN OTHERS) está ligada a la regla RN-NEW-81 y responde con C_ERR_CONSULTA_PERIODO = 1205; se llega a ella desde PRC_CONSULTAR_SOLICITUD, PRC_REGISTRAR_SINIESTRO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  }
+ },
+ "sin_verificar": []
+}

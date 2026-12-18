@@ -190,21 +190,5 @@
   "traza": "Dos aumentos de cuota el mismo dia, solicitud 7318117",
   "comprobaciones": [],
   "resultado": "OK"
- },
- {
-  "caso": "TC-HALLAZGO-D37-1",
-  "regla": "RN-NEW-18",
-  "operacion": "PRC_CAMBIAR_LIQUIDACION",
-  "tipo": "caracterizacion",
-  "esperado": 1011,
-  "constante": "C_ERR_FECHA_DESDE_MENOR_MORA",
-  "datos": "Siniestro 2026095834 (solicitud 7784756, póliza 14101, aviso con aumento A): el concepto 01 tiene 2 períodos y avisado total 2.955.980. Un avisado mensual de 1.477.990 deja el total igual (1.477.990 x 2).",
-  "obtenido": 1011,
-  "regla_obtenida": "RN-213",
-  "advertencias": [],
-  "mensaje": "La fecha desde de la liquidacion es menor a la fecha mora.",
-  "traza": null,
-  "comprobaciones": [],
-  "resultado": "OK"
  }
 ]

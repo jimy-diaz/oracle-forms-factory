@@ -279,7 +279,14 @@
       IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
       PRC_VALIDAR_RECUPERACION_MENSUAL_BASE(P_ENTRADA, P_CTX, P_RES);
       IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
+      -- Los totales y la edicion de un concepto registrado leen EXISTE y CAMBIO_AVSDO, que marca PRC_PREPARAR_DATOS_CONCEPTO
+      -- (solo lectura de VLRES_SNSTROS; sin siniestro no hace nada). Antes de los totales marca EXISTE; despues recalcula
+      -- CAMBIO_AVSDO con el total ya calculado (DA-46, D-43).
+      PRC_PREPARAR_DATOS_CONCEPTO(P_ENTRADA, P_CTX, P_RES);
+      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
       PRC_CALCULAR_TOTALES_CONCEPTO(P_ENTRADA, P_CTX, P_RES);
+      IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
+      PRC_PREPARAR_DATOS_CONCEPTO(P_ENTRADA, P_CTX, P_RES);
       IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
       IF NVL(P_CTX.MODO, 'A') = 'M' THEN
         PRC_VALIDAR_EDICION_CONCEPTO_REGISTRADO(P_ENTRADA, P_CTX, P_RES);
@@ -498,6 +505,11 @@
     IF NVL(P_CTX.DVA_VLOR_DSFSE, 0) = 0 THEN
       RETURN;
     END IF;
+    -- La forma valida el valor de desfase (RN-078-B, RE01 = valor digitado) antes del POST-INSERT del concepto, donde
+    -- CALCULAR_DESFASE (RN-079-B) deja el valor final: RE01 = dias/30 x canon cuando hay valores vigentes. Si no los hay
+    -- (retirada), RE01 conserva el valor del desfase (DA-40, D-24).
+    PRC_UPSERT_RE01_DESDE_DESFASE(P_ENTRADA, P_CTX, P_RES);
+    IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     PRC_CALCULAR_CONCEPTOS_DESFASE(P_ENTRADA, P_CTX, P_RES);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     PRC_UPSERT_RECUPERACION_CONCEPTOS(P_ENTRADA, P_CTX, P_RES);
@@ -505,8 +517,6 @@
     PRC_REFLEJAR_RECUPERACION_EN_DEUDA(P_ENTRADA, P_CTX, P_RES);
     IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
     PRC_ACTUALIZAR_DESFASE_DEUDA(P_ENTRADA, P_CTX, P_RES);
-    IF NVL(P_RES.CODIGO, C_OK) <> C_OK THEN RETURN; END IF;
-    PRC_UPSERT_RE01_DESDE_DESFASE(P_ENTRADA, P_CTX, P_RES);
   END PRC_ORQ_PERSISTIR_DESFASE;
 
   /*

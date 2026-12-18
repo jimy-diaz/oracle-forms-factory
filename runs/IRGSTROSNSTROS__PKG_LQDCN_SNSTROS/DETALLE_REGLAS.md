@@ -72,6 +72,7 @@ SELECT RVL_VLOR INTO :VSN.DRV_ASGRDO FROM RSGOS_VGNTES_AVLOR WHERE RVL_CDGO_AMPR
 
 **Origen en la forma:** WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO) · `fmt:L7379-L7533`
 **Se implementa en:** `PRC_EVALUAR_PRECONDICIONES_CAMBIO`
+**Decisiones del aprobador:** DA-45: el cambio de liquidación y el de seguro comparan el avisado total con el total previo (D-37, opción A)
 
 ### RN-099 · Una recuperación no puede ingresarse con valor avisado en cero
 
@@ -156,6 +157,7 @@ ELSE de IF :DRV_VLOR_AVSDO < :DRV_ASGRDO
 **Mensaje al usuario:** El valor que esta ingresando es mayor al valor asegurado.
 **Origen en la forma:** WHEN-VALIDATE-ITEM (VSN.DRV_VLOR_AVSDO) · `fmt:L7379-L7533`
 **Se implementa en:** `PRC_EVALUAR_AVISADO_VS_ASEGURADO`
+**Decisiones del aprobador:** DA-43: `TC-RN-208-B-1` se acepta con 1101 y queda ejecutado
 
 ### RN-NEW-03 · El avisado total y los acumulados del amparo, siniestro y deuda se recalculan con el valor nuevo
 
@@ -368,6 +370,7 @@ IF :SNA.SNA_DSCRPCION_ESTDO = 'A' THEN PRC_NOVEDADES(... :DRV_ASGRDO, CERTIFICAD
 **Origen en la forma:** PR_CAMBIO_SEGURO · `fmt:L11818-L11948`
 **Se implementa en:** `PRC_REGISTRAR_NOVEDAD_AUMENTO`
 **Preguntas abiertas:** D-11: Origen de las constantes C_CNF_*. C_CNF_MODULO ('SNSTROS') no consta en el catalogo: es el; D-16: PKG_OPERACION.PRC_NOVEDADES hace COMMIT y ROLLBACK sin bandera. Con P_CONFIRMAR FALSE conf; D-24: TAP_TPO_PLZA de TRFA_AMPROS_PRDCTO se llena con POL_TPOPLZA, y compania y sucursal con POL
+**Decisiones del aprobador:** DA-27: valor anterior de la novedad de aumento = constituido mensual previo (D-40)
 
 ### RN-208-B · Si la novedad no entra por rechazo no bloqueante se audita que pasa el límite permitido
 
@@ -501,6 +504,7 @@ VALOR_NUEVO := NUEVO_VALOR/30; VALOR_ANTER := P_LQDCNES_DTLLE.VLQ_VLOR_ORGNAL; V
 **Origen en la forma:** PR_CORREGIR_LIQ_AUMENTOS · `fmt:L13793-L13914`
 **Tablas:** `VLRES_LQDCION`
 **Se implementa en:** `PRC_CORREGIR_LIQUIDACIONES`
+**Decisiones del aprobador:** DA-28: la liquidación guarda el valor diario del periodo (D-41)
 
 ### RN-214-B · La diferencia diaria se registra como liquidación adicional y los errores detienen el proceso
 
@@ -625,6 +629,7 @@ UPDATE VLRES_SNSTROS SET VSN_VLOR_AVSDO, VSN_VLOR_CNSTTDO WHERE <clave: VSN_NMRO
 **Origen en la forma:** POST-UPDATE (VSN) · `fmt:L6394-L6409`
 **Se implementa en:** `PRC_ORQ_CAMBIAR_LIQUIDACION`
 **Preguntas abiertas:** D-36: RN-NEW-18 y RN-NEW-19 decidian en la forma entre PR_CAMBIA_LIQUIDACION y PR_ENVIA_LIQUIDAC
+**Decisiones del aprobador:** DA-45: el cambio de liquidación y el de seguro comparan el avisado total con el total previo (D-37, opción A)
 
 ### RN-NEW-19 · Al crear un concepto 01 o 02 se genera la liquidación sin revisar el estado del aviso
 
@@ -786,6 +791,7 @@ IF :TAP_TPO_TSA = 'M' THEN MENOR_VLOR := MENOR_VLOR/30; IF :DRV_FCHA_HSTA1 > :DV
 **Origen en la forma:** PR_ENVIA_LIQUIDACION | PR_CAMBIA_LIQUIDACION · `fmt:L10901-L11516`
 **Se implementa en:** `PRC_APLICAR_TARIFA_PERIODO`
 **Preguntas abiertas:** D-24: TAP_TPO_PLZA de TRFA_AMPROS_PRDCTO se llena con POL_TPOPLZA, y compania y sucursal con POL
+**Decisiones del aprobador:** DA-28: la liquidación guarda el valor diario del periodo (D-41)
 
 ### RN-219-B · Con tarifa única el período es de un solo día y el valor es el menor frente al avisado
 
@@ -918,6 +924,7 @@ IF :DRV_FCHA_DSDE1 < :DVA_FCHA_MRA THEN
 **Mensaje al usuario:** La fecha desde de la liquidación es menor a la fecha mora. Verifique si cambio la fecha mora dé enter en la fecha Mora..
 **Origen en la forma:** PR_CAMBIA_LIQUIDACION · `fmt:L14214-L14495`
 **Se implementa en:** `PRC_VALIDAR_FECHA_DESDE_MORA`
+**Decisiones del aprobador:** DA-45: el cambio de liquidación y el de seguro comparan el avisado total con el total previo (D-37, opción A)
 
 ### RN-228-B · La fecha desde del período 2 no puede ser menor a la fecha de mora
 
@@ -935,6 +942,7 @@ IF :DRV_FCHA_DSDE2 < :DVA_FCHA_MRA THEN
 **Mensaje al usuario:** La fecha desde de la liquidación es menor a la fecha mora. Verifique si cambio la fecha mora dé enter en la fecha Mora..
 **Origen en la forma:** PR_CAMBIA_LIQUIDACION · `fmt:L14214-L14495`
 **Se implementa en:** `PRC_VALIDAR_FECHA_DESDE_MORA`
+**Decisiones del aprobador:** DA-45: el cambio de liquidación y el de seguro comparan el avisado total con el total previo (D-37, opción A)
 
 ### RN-227-A · Al cambiar la liquidación se borran los valores pendientes del concepto y período
 
@@ -1019,6 +1027,7 @@ INSERTA_CONCEPTO_LIQUIDACION(:SNA_NMRO_ITEM,:SNA_PRDO,:SNA_NMRO_SNSTRO,DESDE,:DR
 **Tablas:** `LQDCNES`, `LQDCNES_DTLLE`, `VLRES_LQDCION`
 **Se implementa en:** `PRC_INSERTAR_LIQUIDACION`
 **Preguntas abiertas:** D-26: Pregunta para negocio (DA-20): SNA_FCHA_ULTMO_PGO podria ser la fecha de pago que usa la f; D-35: Dependencia de triggers: TR_VLDAR_VLRES (-20500, valida avisado y constituido), TRI_ACT_LI
+**Decisiones del aprobador:** DA-28: la liquidación guarda el valor diario del periodo (D-41)
 
 ### RN-229-A · Un concepto se borra con sus aumentos y liquidaciones solo si se puede borrar su deuda
 

@@ -1,0 +1,580 @@
+{
+  "descripcion": "Casos de exito de PKG_LQDCN_SNSTROS ensayados con ROLLBACK (tools/ensayar_liquidacion.py). Las filas esperadas salen del texto de la regla (rules.json), no de la salida del paquete. Los casos con 'previos' ejecutan antes, en la misma sesion, otra operacion para dejar una liquidacion pendiente del periodo vigente. Cambiar seguro no se ensaya: llega a un COMMIT ajeno.",
+  "casos": [
+    {
+      "id": "ENS-GENERAR-01",
+      "catalogo": [
+        "TC-OP-PRC_GENERAR_LIQUIDACION",
+        "TC-RN-215-1",
+        "TC-RN-NEW-19-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-215: el tipo de liquidacion es 04. RN-218-A: con un periodo y valor igual al avisado se liquida el avisado (100000).",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 100000,
+        "P_FCHA_DSDE1": "2026-10-01",
+        "P_FCHA_HSTA1": "2026-10-30",
+        "P_VLOR1": 100000,
+        "P_DIAS1": 30
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "tipo": "04",
+            "desde": "2026-10-01",
+            "hasta": "2026-10-30",
+            "dias": 30,
+            "estado": "01"
+          }
+        },
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "tipo": "04",
+            "concepto": "01",
+            "valor": 3333.33,
+            "original": 3333.33
+          }
+        }
+      ],
+      "historial": [
+        "2026-12-18: oraculo de VLRES_LQDCION llevado a valor diario (MENOR_VLOR / 30 con tarifa M), la regla de la forma que adopto DA-28 (D-41); el ensayo del 2026-12-15 esperaba el valor mensual, anterior a DA-28."
+      ]
+    },
+    {
+      "id": "ENS-GENERAR-02",
+      "catalogo": [
+        "TC-RN-218-A-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-218-A: si el valor del periodo (150000) es mayor que el avisado (100000), se liquida el menor: el avisado.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 100000,
+        "P_FCHA_DSDE1": "2026-10-01",
+        "P_FCHA_HSTA1": "2026-10-30",
+        "P_VLOR1": 150000,
+        "P_DIAS1": 30
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "tipo": "04",
+            "concepto": "01",
+            "valor": 3333.33
+          }
+        }
+      ],
+      "historial": [
+        "2026-12-18: oraculo de VLRES_LQDCION llevado a valor diario (MENOR_VLOR / 30 con tarifa M), la regla de la forma que adopto DA-28 (D-41); el ensayo del 2026-12-15 esperaba el valor mensual, anterior a DA-28."
+      ]
+    },
+    {
+      "id": "ENS-GENERAR-03",
+      "catalogo": [
+        "TC-RN-218-A-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-218-A: si el valor del periodo (60000) es menor que el avisado (100000), se liquida el menor: 60000.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 100000,
+        "P_FCHA_DSDE1": "2026-10-01",
+        "P_FCHA_HSTA1": "2026-10-30",
+        "P_VLOR1": 60000,
+        "P_DIAS1": 30
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "tipo": "04",
+            "concepto": "01",
+            "valor": 2000.0
+          }
+        }
+      ],
+      "historial": [
+        "2026-12-18: oraculo de VLRES_LQDCION llevado a valor diario (MENOR_VLOR / 30 con tarifa M), la regla de la forma que adopto DA-28 (D-41); el ensayo del 2026-12-15 esperaba el valor mensual, anterior a DA-28."
+      ]
+    },
+    {
+      "id": "ENS-GENERAR-04",
+      "catalogo": [
+        "TC-RN-217-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-217: con 30 dias, periodo 2 en 0, rango real mayor de 30 y mora dia 01, la fecha hasta se reduce un dia: 2026-10-31.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 100000,
+        "P_FCHA_DSDE1": "2026-10-01",
+        "P_FCHA_HSTA1": "2026-11-01",
+        "P_VLOR1": 100000,
+        "P_DIAS1": 30
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "tipo": "04",
+            "desde": "2026-10-01",
+            "hasta": "2026-10-31",
+            "dias": 30
+          }
+        }
+      ]
+    },
+    {
+      "id": "ENS-BORRAR-01",
+      "catalogo": [
+        "TC-OP-PRC_BORRAR_LIQUIDACION_CONCEPTO",
+        "TC-RN-229-A-1"
+      ],
+      "operacion": "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+      "esperado": 0,
+      "razon": "RN-229: al borrar un concepto se borran sus aumentos, sus valores de liquidacion pendientes (estado 01) y el detalle del periodo. Se deja antes una liquidacion pendiente del periodo vigente con generar, en la misma sesion.",
+      "previos": [
+        {
+          "operacion": "PRC_GENERAR_LIQUIDACION",
+          "entrada": {
+            "P_USUARIO": "UTPLSQL",
+            "P_NMRO_SLCTUD": 6341511,
+            "P_NMRO_SNSTRO": 2026101484,
+            "P_RAM_CDGO": "12",
+            "P_FCHA_MRA": "2026-10-01",
+            "P_CDGO_AMPRO": "01",
+            "P_CNCPTO_VLOR": "01",
+            "P_VLOR_AVSDO": 100000,
+            "P_FCHA_DSDE1": "2026-10-01",
+            "P_FCHA_HSTA1": "2026-10-30",
+            "P_VLOR1": 100000,
+            "P_DIAS1": 30
+          }
+        }
+      ],
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01"
+      },
+      "filas_quitadas_esperadas": [
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "tipo": "04",
+            "concepto": "01",
+            "valor": 3333.33
+          }
+        },
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "tipo": "04",
+            "desde": "2026-10-01",
+            "hasta": "2026-10-30"
+          }
+        },
+        {
+          "tabla": "AMNTOS_SNSTROS",
+          "fila": {
+            "concepto": "01"
+          }
+        }
+      ],
+      "historial": [
+        "2026-12-18: oraculo de VLRES_LQDCION llevado a valor diario (MENOR_VLOR / 30 con tarifa M), la regla de la forma que adopto DA-28 (D-41); el ensayo del 2026-12-15 esperaba el valor mensual, anterior a DA-28."
+      ]
+    },
+    {
+      "id": "ENS-CAMBIAR-01",
+      "catalogo": [
+        "TC-OP-PRC_CAMBIAR_LIQUIDACION",
+        "TC-RN-227-D-1",
+        "TC-RN-NEW-18-1",
+        "TC-RN-NEW-05-1",
+        "TC-RN-227-A-1",
+        "TC-RN-227-B-1"
+      ],
+      "operacion": "PRC_CAMBIAR_LIQUIDACION",
+      "esperado": 1102,
+      "razon": "RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000).",
+      "previos": [
+        {
+          "operacion": "PRC_GENERAR_LIQUIDACION",
+          "entrada": {
+            "P_USUARIO": "UTPLSQL",
+            "P_NMRO_SLCTUD": 7784756,
+            "P_NMRO_SNSTRO": 2026095834,
+            "P_RAM_CDGO": "12",
+            "P_FCHA_MRA": "2026-09-01",
+            "P_CDGO_AMPRO": "01",
+            "P_CNCPTO_VLOR": "01",
+            "P_VLOR_AVSDO": 100000,
+            "P_FCHA_DSDE1": "2026-09-01",
+            "P_FCHA_HSTA1": "2026-09-30",
+            "P_VLOR1": 100000,
+            "P_DIAS1": 30
+          }
+        }
+      ],
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 7784756,
+        "P_NMRO_SNSTRO": 2026095834,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-09-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 1500000,
+        "P_VLOR_AVSDO_PREVIO": 2955980,
+        "P_FCHA_DSDE1": "2026-09-01",
+        "P_FCHA_HSTA1": "2026-10-31"
+      },
+      "filas_quitadas_esperadas": [
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "tipo": "04",
+            "concepto": "01",
+            "valor": 3333.33
+          }
+        }
+      ],
+      "filas_esperadas": [
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "tipo": "04",
+            "concepto": "01",
+            "valor": 50000.0
+          }
+        },
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "tipo": "04",
+            "dias": 60
+          }
+        }
+      ],
+      "historial": [
+        "2026-12-18: oraculo de VLRES_LQDCION llevado a valor diario (MENOR_VLOR / 30 con tarifa M), la regla de la forma que adopto DA-28 (D-41); el ensayo del 2026-12-15 esperaba el valor mensual, anterior a DA-28."
+      ]
+    },
+    {
+      "id": "ENS-CUOTA-01",
+      "catalogo": [
+        "TC-OP-PRC_VALIDAR_CUOTA",
+        "TC-RN-NEW-14-1"
+      ],
+      "operacion": "PRC_VALIDAR_CUOTA",
+      "esperado": 0,
+      "razon": "RN-NEW-14: validar cuota asegura el aumento 02 (cuota) de cada aumento 01 de la solicitud, siniestro y mora. Con un aumento 01 sin su 02 en la misma fecha, inserta el 02.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6947473,
+        "P_NMRO_SNSTRO": 2026099557,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-10"
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "AMNTOS_SNSTROS",
+          "fila": {
+            "fecha": "2026-11-10",
+            "concepto": "02"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ENS-GENERAR-05",
+      "catalogo": [
+        "TC-RN-218-B-1",
+        "TC-RN-NEW-21-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-218-B y RN-NEW-21: con dos periodos de valor distinto y ambos menores que el avisado (100000) se liquida cada uno con su valor: 40000 y 60000, en dos series con sus fechas y 15 dias cada una.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 100000,
+        "P_FCHA_DSDE1": "2026-10-01",
+        "P_FCHA_HSTA1": "2026-10-15",
+        "P_DIAS1": 15,
+        "P_FCHA_DSDE2": "2026-10-16",
+        "P_FCHA_HSTA2": "2026-10-30",
+        "P_DIAS2": 15,
+        "P_VLOR1": 40000,
+        "P_VLOR2": 60000
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "serie": 1,
+            "desde": "2026-10-01",
+            "hasta": "2026-10-15",
+            "dias": 15
+          }
+        },
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "serie": 2,
+            "desde": "2026-10-16",
+            "hasta": "2026-10-30",
+            "dias": 15
+          }
+        },
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "serie": 1,
+            "concepto": "01",
+            "valor": 1333.33
+          }
+        },
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "serie": 2,
+            "concepto": "01",
+            "valor": 2000.0
+          }
+        }
+      ],
+      "historial": [
+        "2026-12-18: oraculo de VLRES_LQDCION llevado a valor diario (MENOR_VLOR / 30 con tarifa M), la regla de la forma que adopto DA-28 (D-41); el ensayo del 2026-12-15 esperaba el valor mensual, anterior a DA-28."
+      ]
+    },
+    {
+      "id": "ENS-GENERAR-06",
+      "catalogo": [
+        "TC-RN-218-B-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-218-B: con valores distintos y ambos periodos distintos de cero, si el valor del periodo 1 (150000) es mayor o igual que el avisado se toma ese valor; el periodo 2 (60000), menor que el avisado, toma el suyo.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 100000,
+        "P_FCHA_DSDE1": "2026-10-01",
+        "P_FCHA_HSTA1": "2026-10-15",
+        "P_DIAS1": 15,
+        "P_FCHA_DSDE2": "2026-10-16",
+        "P_FCHA_HSTA2": "2026-10-30",
+        "P_DIAS2": 15,
+        "P_VLOR1": 150000,
+        "P_VLOR2": 60000
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "serie": 1,
+            "concepto": "01",
+            "valor": 5000.0
+          }
+        },
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "serie": 2,
+            "concepto": "01",
+            "valor": 2000.0
+          }
+        }
+      ],
+      "historial": [
+        "2026-12-18: oraculo de VLRES_LQDCION llevado a valor diario (MENOR_VLOR / 30 con tarifa M), la regla de la forma que adopto DA-28 (D-41); el ensayo del 2026-12-15 esperaba el valor mensual, anterior a DA-28."
+      ]
+    },
+    {
+      "id": "ENS-GENERAR-07",
+      "catalogo": [
+        "TC-RN-216-A-1",
+        "TC-RN-216-B-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-216-A: dos periodos con el mismo valor (50000) se unifican en uno de 100000 (una sola serie). RN-216-B: con mora dia 01 el desde del periodo unificado pasa a ser el desde del periodo 2 (2026-10-16) y el hasta queda en 2026-10-15.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 100000,
+        "P_FCHA_DSDE1": "2026-10-01",
+        "P_FCHA_HSTA1": "2026-10-15",
+        "P_DIAS1": 15,
+        "P_FCHA_DSDE2": "2026-10-16",
+        "P_FCHA_HSTA2": "2026-10-30",
+        "P_DIAS2": 15,
+        "P_VLOR1": 50000,
+        "P_VLOR2": 50000
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "serie": 1,
+            "desde": "2026-10-16",
+            "hasta": "2026-10-15"
+          }
+        },
+        {
+          "tabla": "VLRES_LQDCION",
+          "fila": {
+            "serie": 1,
+            "concepto": "01",
+            "valor": 3333.33
+          }
+        }
+      ],
+      "historial": [
+        "2026-12-18: oraculo de VLRES_LQDCION llevado a valor diario (MENOR_VLOR / 30 con tarifa M), la regla de la forma que adopto DA-28 (D-41); el ensayo del 2026-12-15 esperaba el valor mensual, anterior a DA-28."
+      ]
+    },
+    {
+      "id": "ENS-SEGURO-01",
+      "catalogo": [
+        "TC-RN-NEW-02-1"
+      ],
+      "operacion": "PRC_CAMBIAR_SEGURO",
+      "esperado": 0,
+      "razon": "RN-NEW-02: con P_GENERA = S el cambio de seguro termina OK sin hacer nada, aunque el avisado cambie (120000 contra 1900711). No se agrega, quita ni cambia ninguna fila.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 6341511,
+        "P_NMRO_SNSTRO": 2026101484,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-01",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 120000,
+        "P_VLOR_AVSDO_PREVIO": 1900711,
+        "P_GENERA": "S"
+      },
+      "filas_esperadas": [],
+      "sin_cambios": true
+    },
+    {
+      "id": "ENS-GENERAR-08",
+      "catalogo": [
+        "TC-RN-220-C-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-220-C: con un solo periodo previo (VSN_PRDOS 1), sin cambio de fecha ni retiro, aviso distinto de A y hasta1 menor que desde1 + 1 mes, el desde se adelanta un mes (2026-11-30) y FU_RESTA_MES30 con hasta 2026-11-15 da 0 dias, sin evaluar el mensaje.",
+      "requiere_semilla": "Semilla 1-bis de PEDIDOS_DESBLOQUEO/BORRADOR_semillas_2026-12-17.sql (SNA_DSCRPCION_ESTDO = 'VIGENTE' en 2026101518).",
+      "historial": "2026-12-17: con la semilla 1 sobre 2026101519 dio 0 con 16 dias y desde sin adelantar; ese siniestro tiene VSN_PRDOS 2 y toma la rama RN-220-A antes de llegar a RN-220-C.",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 12313540,
+        "P_NMRO_SNSTRO": 2026101518,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-30",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 1000000,
+        "P_FCHA_DSDE1": "2026-10-30",
+        "P_FCHA_HSTA1": "2026-11-15",
+        "P_VLOR1": 1000000,
+        "P_DIAS1": 16
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "dias": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ENS-GENERAR-09",
+      "catalogo": [
+        "TC-RN-219-A-1"
+      ],
+      "operacion": "PRC_GENERAR_LIQUIDACION",
+      "esperado": 0,
+      "razon": "RN-219-A: con tarifa M y fecha de desocupacion 2026-11-15 dentro del periodo (2026-10-30 a 2026-12-29), la fecha hasta se recorta a la desocupacion y el valor diario es el menor valor entre 30.",
+      "requiere_semilla": "Semilla 2 de PEDIDOS_DESBLOQUEO/BORRADOR_semillas_2026-12-17.sql (DVA_FCHA_DSCPCION = 2026-11-15 en la solicitud 12402741).",
+      "entrada": {
+        "P_USUARIO": "UTPLSQL",
+        "P_NMRO_SLCTUD": 12402741,
+        "P_NMRO_SNSTRO": 2026101519,
+        "P_RAM_CDGO": "12",
+        "P_FCHA_MRA": "2026-10-30",
+        "P_CDGO_AMPRO": "01",
+        "P_CNCPTO_VLOR": "01",
+        "P_VLOR_AVSDO": 2780000,
+        "P_FCHA_DSDE1": "2026-10-30",
+        "P_FCHA_HSTA1": "2026-12-29",
+        "P_VLOR1": 2780000,
+        "P_DIAS1": 60
+      },
+      "filas_esperadas": [
+        {
+          "tabla": "LQDCNES_DTLLE",
+          "fila": {
+            "desde": "2026-10-30",
+            "hasta": "2026-11-15"
+          }
+        }
+      ]
+    }
+  ]
+}

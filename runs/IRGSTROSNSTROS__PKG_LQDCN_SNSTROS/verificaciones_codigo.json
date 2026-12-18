@@ -1,0 +1,197 @@
+{
+ "descripcion": "Casos que esperan una falla de base y no se pueden provocar en DEV: se verifican por lectura del código (tools/verificar_por_codigo.py). No cuentan como casos ejecutados.",
+ "casos": {
+  "TC-RN-210-A-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_REGISTRAR_NOVEDAD_AUMENTO",
+   "linea": 1816,
+   "constante": "C_ERR_NOVEDAD_AUMENTO",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_REGISTRAR_NOVEDAD_AUMENTO (línea 1816, WHEN OTHERS) está ligada a la regla RN-210-A y responde con C_ERR_NOVEDAD_AUMENTO = 1009; se llega a ella desde PRC_CAMBIAR_SEGURO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-210-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_CORREGIR_LIQUIDACIONES",
+   "linea": 2333,
+   "constante": "C_ERR_CORRECCION_LIQUIDACIONES",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "via": "rutina llamada",
+   "rutina_de_la_regla": "PRC_ORQ_CORREGIR_LIQ_AUMENTO",
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_ORQ_CORREGIR_LIQ_AUMENTO, ligada a la regla RN-210-B, llama a PRC_CORREGIR_LIQUIDACIONES (línea 2333, WHEN OTHERS), que responde con C_ERR_CORRECCION_LIQUIDACIONES = 1010; se llega desde PRC_CAMBIAR_SEGURO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-214-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_LIQUIDACION_ADICIONAL",
+   "linea": 2190,
+   "constante": "C_ERR_CORRECCION_LIQUIDACIONES",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_LIQUIDACION_ADICIONAL (línea 2190, sin manejador (validación directa)) está ligada a la regla RN-214-B y responde con C_ERR_CORRECCION_LIQUIDACIONES = 1010; se llega a ella desde PRC_CAMBIAR_SEGURO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-214-C-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_ACTUALIZAR_VALOR_ORIGINAL",
+   "linea": 2232,
+   "constante": "C_ERR_ACTUALIZAR_VALOR_ORIGINAL",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_ACTUALIZAR_VALOR_ORIGINAL (línea 2232, sin manejador (validación directa)) está ligada a la regla RN-214-C y responde con C_ERR_ACTUALIZAR_VALOR_ORIGINAL = 1013; se llega a ella desde PRC_CAMBIAR_SEGURO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-225-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_INSERTAR_LIQUIDACION",
+   "linea": 2129,
+   "constante": "C_ERR_LIQUIDACION_NO_REALIZADA",
+   "manejador": "sin manejador (validación directa)",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_INSERTAR_LIQUIDACION (línea 2129, sin manejador (validación directa)) está ligada a la regla RN-225 y responde con C_ERR_LIQUIDACION_NO_REALIZADA = 1017; se llega a ella desde PRC_CAMBIAR_LIQUIDACION, PRC_GENERAR_LIQUIDACION. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-227-C-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_BORRAR_DETALLE_CABECERA_CAMBIO",
+   "linea": 1932,
+   "constante": "C_ERR_BORRAR_DETALLE_LIQUIDACION",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_BORRAR_DETALLE_CABECERA_CAMBIO (línea 1932, WHEN OTHERS) está ligada a la regla RN-227-C y responde con C_ERR_BORRAR_DETALLE_LIQUIDACION = 1022; se llega a ella desde PRC_CAMBIAR_LIQUIDACION, PRC_GENERAR_LIQUIDACION. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-229-B-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_BORRAR_VALOR_BASE",
+   "linea": 2055,
+   "constante": "C_ERR_BORRAR_VALOR_BASE",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_BORRAR_VALOR_BASE (línea 2055, WHEN OTHERS) está ligada a la regla RN-229-B y responde con C_ERR_BORRAR_VALOR_BASE = 3002; se llega a ella desde PRC_BORRAR_LIQUIDACION_CONCEPTO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-229-C-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_BORRAR_VALORES_LIQ_PENDIENTES",
+   "linea": 1884,
+   "constante": "C_ERR_BORRAR_LIQUIDACION",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_BORRAR_VALORES_LIQ_PENDIENTES (línea 1884, WHEN OTHERS) está ligada a la regla RN-229-C y responde con C_ERR_BORRAR_LIQUIDACION = 1019; se llega a ella desde PRC_BORRAR_LIQUIDACION_CONCEPTO, PRC_CAMBIAR_LIQUIDACION, PRC_GENERAR_LIQUIDACION. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-229-D-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_BORRAR_AUMENTOS_CONCEPTO",
+   "linea": 2007,
+   "constante": "C_ERR_BORRAR_AUMENTOS",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_BORRAR_AUMENTOS_CONCEPTO (línea 2007, WHEN OTHERS) está ligada a la regla RN-229-D y responde con C_ERR_BORRAR_AUMENTOS = 1020; se llega a ella desde PRC_BORRAR_LIQUIDACION_CONCEPTO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-229-E-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_BORRAR_VALORES_LIQ_PENDIENTES",
+   "linea": 1884,
+   "constante": "C_ERR_BORRAR_LIQUIDACION",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_BORRAR_VALORES_LIQ_PENDIENTES (línea 1884, WHEN OTHERS) está ligada a la regla RN-229-E y responde con C_ERR_BORRAR_LIQUIDACION = 1019; se llega a ella desde PRC_BORRAR_LIQUIDACION_CONCEPTO, PRC_CAMBIAR_LIQUIDACION, PRC_GENERAR_LIQUIDACION. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-229-F-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_BORRAR_DETALLE_CABECERA_CONCEPTO",
+   "linea": 1981,
+   "constante": "C_ERR_BORRAR_DETALLE_LIQUIDACION",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_BORRAR_DETALLE_CABECERA_CONCEPTO (línea 1981, WHEN OTHERS) está ligada a la regla RN-229-F y responde con C_ERR_BORRAR_DETALLE_LIQUIDACION = 1022; se llega a ella desde PRC_BORRAR_LIQUIDACION_CONCEPTO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-07-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_CONSULTAR_PERIODO_SEGURO",
+   "linea": 1085,
+   "constante": "C_ERR_PERIODO_NO_DISPONIBLE",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_CONSULTAR_PERIODO_SEGURO (línea 1085, WHEN OTHERS) está ligada a la regla RN-NEW-07 y responde con C_ERR_PERIODO_NO_DISPONIBLE = 2001; se llega a ella desde PRC_CAMBIAR_SEGURO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-08-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_VALIDAR_AUMENTO_OPERACION",
+   "linea": 1151,
+   "constante": "C_ERR_VALIDA_MANUAL_NO_DISPONIBLE",
+   "manejador": "WHEN OTHERS",
+   "operaciones": [
+    "PRC_CAMBIAR_SEGURO"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_VALIDAR_AUMENTO_OPERACION (línea 1151, WHEN OTHERS) está ligada a la regla RN-NEW-08 y responde con C_ERR_VALIDA_MANUAL_NO_DISPONIBLE = 2003; se llega a ella desde PRC_CAMBIAR_SEGURO. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  },
+  "TC-RN-NEW-20-1": {
+   "fecha": "2026-12-18",
+   "metodo": "lectura de código",
+   "archivo": "output/PKG_LQDCN_SNSTROS.pkb",
+   "procedimiento": "PRC_RESOLVER_RETIRO_PERIODO2",
+   "linea": 1529,
+   "constante": "C_ERR_FECHA_RETIRO",
+   "manejador": "WHEN NO_DATA_FOUND",
+   "operaciones": [
+    "PRC_CAMBIAR_LIQUIDACION",
+    "PRC_GENERAR_LIQUIDACION"
+   ],
+   "evidencia": "Verificado por lectura de PKG_LQDCN_SNSTROS.pkb, sin ejecutar: la rutina PRC_RESOLVER_RETIRO_PERIODO2 (línea 1529, WHEN NO_DATA_FOUND) está ligada a la regla RN-NEW-20 y responde con C_ERR_FECHA_RETIRO = 1014; se llega a ella desde PRC_CAMBIAR_LIQUIDACION, PRC_GENERAR_LIQUIDACION. No prueba que la base falle: prueba que el paquete responde con ese código si falla."
+  }
+ },
+ "sin_verificar": []
+}

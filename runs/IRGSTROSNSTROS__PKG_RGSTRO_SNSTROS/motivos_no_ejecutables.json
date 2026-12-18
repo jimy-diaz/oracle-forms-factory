@@ -13,11 +13,6 @@
     "riesgo_commit": "Llega a un COMMIT ajeno"
   },
   "casos": {
-    "TC-RN-013-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Semilla 1 lista (deuda 01 sin aviso): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."
-    },
     "TC-RN-018-1": {
       "categoria": "rutina_vacia",
       "etiqueta": "No ejecutable en DEV",
@@ -29,19 +24,19 @@
       "motivo": "La rutina de la que depende está vacía en DEV, así que la regla no se puede disparar."
     },
     "TC-RN-020-A-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "POLDESEMPLEO es una variable interna del contexto y la salida de la consulta no la trae; solo cambia el aviso 5004, y en DEV las rutinas de desempleo están vacías (la marca siempre queda en N). No se observa nada que comprobar."
     },
     "TC-RN-020-B-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "POLDESEMPLEO es una variable interna del contexto y la salida de la consulta no la trae; solo cambia el aviso 5004, y en DEV las rutinas de desempleo están vacías (la marca siempre queda en N). No se observa nada que comprobar."
     },
     "TC-RN-027-B-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "exito_escritura",
+      "etiqueta": "Ensayo controlado",
+      "motivo": "PRC_VALIDAR_PAGO_ANTERIOR solo corre en el alta (modo A), no en la consulta. El caso es un alta que sigue adelante porque la liquidación pagada que cubre la mora tiene valor menor o igual a 0 (RN-027-B); exige ese dato y un ensayo de éxito."
     },
     "TC-RN-033-1": {
       "categoria": "falla_de_base",
@@ -51,7 +46,7 @@
     "TC-RN-036-1": {
       "categoria": "sin_dato",
       "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
+      "motivo": "El aviso también queda en A por RN-113 (el vigente no tiene amparo básico a la mora), y los siniestros propios con A salieron de esa rama o cambiaron con cambiar seguro. Aislar RN-036 exige un alta en modo mixto con amparo básico a la mora y valores distintos de cero y distintos entre los dos periodos, medida con ensayo (tools/medir_alta_vigente.py)."
     },
     "TC-RN-037-A-1": {
       "categoria": "rutina_vacia",
@@ -73,20 +68,10 @@
       "etiqueta": "Lógica de pantalla",
       "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
-    "TC-RN-076-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
     "TC-RN-078-B-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-079-A-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
     },
     "TC-RN-079-B-1": {
       "categoria": "falla_de_base",
@@ -102,16 +87,6 @@
       "categoria": "calculo",
       "etiqueta": "Falta resultado esperado",
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
-    "TC-RN-092-B-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige un aviso de aumento (SNA_DSCRPCION_ESTDO = 'A'), que depende de dos valores asegurados distintos del riesgo vigente (D-8)."
-    },
-    "TC-RN-105-A-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
     },
     "TC-RN-107-A-1": {
       "categoria": "falla_de_base",
@@ -176,7 +151,7 @@
     "TC-RN-120-B-1": {
       "categoria": "calculo",
       "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "motivo": "Modo mixto (vigente más recibos): el SELECT da el valor del recibo y el del vigente, pero la consulta los combina con el recorte de RN-128 y con las fechas del periodo 2, y en DEV el valor del recibo solo difiere del vigente en pocas solicitudes. Comparar exige un resultado de referencia de la forma (método A o B de PLAN_REFERENCIA_CALCULO.md)."
     },
     "TC-RN-126-A-1": {
       "categoria": "calculo",
@@ -186,7 +161,7 @@
     "TC-RN-126-B-1": {
       "categoria": "calculo",
       "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "motivo": "Modo mixto (vigente más recibos): el SELECT da el valor del recibo y el del vigente, pero la consulta los combina con el recorte de RN-128 y con las fechas del periodo 2, y en DEV el valor del recibo solo difiere del vigente en pocas solicitudes. Comparar exige un resultado de referencia de la forma (método A o B de PLAN_REFERENCIA_CALCULO.md)."
     },
     "TC-RN-127-1": {
       "categoria": "pantalla",
@@ -243,11 +218,6 @@
       "etiqueta": "Falta resultado esperado",
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
-    "TC-RN-148-1": {
-      "categoria": "falla_de_base",
-      "etiqueta": "No automatizable",
-      "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
     "TC-RN-149-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
@@ -271,17 +241,12 @@
     "TC-RN-160-1": {
       "categoria": "sin_dato",
       "etiqueta": "Sin dato en DEV",
-      "motivo": "Semilla 2 lista (límite de cobertura de 12 meses): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."
+      "motivo": "Con la semilla de límite de cobertura (2026-12-16) la retirada llega a objetar (RN-163) y PKG_OBJETAR_SUBSANAR.PRC_SUSPENDE_LQDCION, de la base, rechaza con ORA-20021 porque exige una liquidación de concepto con estado de cuenta S (canon o administración), que una retirada no tiene. Se alcanza con un siniestro de riesgo vigente, que hoy rechaza 1305 por D-23."
     },
     "TC-RN-163-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-165-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
     },
     "TC-RN-167-1": {
       "categoria": "falla_de_base",
@@ -347,16 +312,6 @@
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-200-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
-    "TC-RN-201-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
     },
     "TC-RN-202-1": {
       "categoria": "falla_de_base",
@@ -443,20 +398,10 @@
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
-    "TC-RN-NEW-05-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
     "TC-RN-NEW-06-1": {
       "categoria": "sin_dato",
       "etiqueta": "Sin dato en DEV",
       "motivo": "Ninguna póliza de DEV carece de forma de giro."
-    },
-    "TC-RN-NEW-10-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Se arma con un SELECT a VLRES_SNSTROS (tools/armar_comportamiento_consulta.py), pero exige un concepto de recuperación guardado con constituido mayor que 0 y más de un periodo; en los avisos probados el constituido de recuperación es 0. Además depende de D-22."
     },
     "TC-RN-NEW-101-1": {
       "categoria": "falla_de_base",
@@ -467,11 +412,6 @@
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-NEW-11-1": {
-      "categoria": "integracion_externa",
-      "etiqueta": "Resuelto por otra rutina",
-      "motivo": "El valor asegurado del concepto lo devuelve F_VALORES_ASEGURADOS, la misma función que usa la forma."
     },
     "TC-RN-NEW-12-1": {
       "categoria": "integracion_externa",
@@ -494,9 +434,9 @@
       "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
     "TC-RN-NEW-27-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "categoria": "sin_dato",
+      "etiqueta": "Sin dato en DEV",
+      "motivo": "Exige una solicitud cuya póliza resuelta por IBUSCA_POLIZA difiera de la del riesgo vigente (cesión). En 3.620 consultas con traza del barrido ninguna tomó esa rama, y los avisos con póliza distinta son de 2026-09-01 o anteriores, que la consulta rechaza o no carga."
     },
     "TC-RN-NEW-28-1": {
       "categoria": "calculo",
@@ -544,9 +484,9 @@
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
     "TC-RN-NEW-57-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados."
+      "categoria": "inalcanzable",
+      "etiqueta": "Inalcanzable en el paquete",
+      "motivo": "NMRO_SLCTUD_ARR solo alimenta la petición de archivo de la solicitud (RN-240): no cambia ningún valor de la salida ni de las tablas del alta, así que no hay nada que comprobar."
     },
     "TC-RN-NEW-61-1": {
       "categoria": "inalcanzable",
@@ -563,17 +503,7 @@
       "etiqueta": "Lógica de pantalla",
       "motivo": "Describe banderas o eventos internos de la forma (triggers, GLOBAL.*, propiedades de bloques) sin un resultado visible en la API. Se revisa contra el código, no con datos."
     },
-    "TC-RN-NEW-67-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
     "TC-RN-NEW-68-1": {
-      "categoria": "calculo",
-      "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
-    },
-    "TC-RN-NEW-69-1": {
       "categoria": "calculo",
       "etiqueta": "Falta resultado esperado",
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
@@ -581,7 +511,7 @@
     "TC-RN-NEW-70-1": {
       "categoria": "calculo",
       "etiqueta": "Falta resultado esperado",
-      "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
+      "motivo": "Modo mixto (vigente más recibos): el SELECT da el valor del recibo y el del vigente, pero la consulta los combina con el recorte de RN-128 y con las fechas del periodo 2, y en DEV el valor del recibo solo difiere del vigente en pocas solicitudes. Comparar exige un resultado de referencia de la forma (método A o B de PLAN_REFERENCIA_CALCULO.md)."
     },
     "TC-RN-NEW-72-1": {
       "categoria": "calculo",
@@ -633,26 +563,6 @@
       "etiqueta": "Falta resultado esperado",
       "motivo": "Es un cálculo (períodos, recortes, valores). Falta un resultado calculado a mano por negocio para comparar."
     },
-    "TC-RN-NEW-84-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
-    "TC-RN-NEW-85-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
-    "TC-RN-NEW-86-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
-    "TC-RN-NEW-87-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
     "TC-RN-NEW-88-1": {
       "categoria": "pantalla",
       "etiqueta": "Lógica de pantalla",
@@ -662,16 +572,6 @@
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-NEW-96-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige una deuda con pagos previos para repartir lo ya pagado o afianzado."
-    },
-    "TC-RN-NEW-98-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige una deuda con pagos previos para repartir lo ya pagado o afianzado."
     },
     "TC-RN-NEW-99-1": {
       "categoria": "falla_de_base",
@@ -683,20 +583,10 @@
       "etiqueta": "Sin dato en DEV",
       "motivo": "La marca de póliza provisoria viene de Tronador y no apareció en las pólizas probadas."
     },
-    "TC-RN-032-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está."
-    },
     "TC-RN-047-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
-    },
-    "TC-RN-067-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Falta un usuario de prueba con permiso de desocupación (submódulo IDSCPCION). Lo crea el DBA."
     },
     "TC-RN-081-1": {
       "categoria": "sin_dato",
@@ -776,7 +666,7 @@
     "TC-RN-162-1": {
       "categoria": "sin_dato",
       "etiqueta": "Sin dato en DEV",
-      "motivo": "Semilla 2 lista (límite de cobertura de 12 meses, aviso 5016): BORRADOR_semillas_datos_prueba_2026-12-11.sql. Falta que la persona la ejecute."
+      "motivo": "Con la semilla de límite de cobertura (2026-12-16) la retirada llega a objetar (RN-163) y PKG_OBJETAR_SUBSANAR.PRC_SUSPENDE_LQDCION, de la base, rechaza con ORA-20021 porque exige una liquidación de concepto con estado de cuenta S, que una retirada no tiene. El aviso 5016 se alcanza con un siniestro de riesgo vigente, que hoy rechaza 1305 por D-23."
     },
     "TC-RN-172-1": {
       "categoria": "sin_dato",
@@ -893,11 +783,6 @@
       "etiqueta": "Inalcanzable en el paquete",
       "motivo": "El aviso 5007 exige un aviso con la misma mora en el alta, pero RN-012 rechaza antes con 1102. Con cambio de mora depende de D-19."
     },
-    "TC-RN-NEW-36-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Las liquidaciones candidatas son de un solo día con hora; la mora sin hora no cae en el rango."
-    },
     "TC-RN-NEW-46-1": {
       "categoria": "falla_de_base",
       "etiqueta": "No automatizable",
@@ -923,11 +808,6 @@
       "etiqueta": "No automatizable",
       "motivo": "Solo ocurre si la base falla al escribir o viola una llave; no se puede provocar sin tocar datos."
     },
-    "TC-RN-NEW-90-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "No se encontró en DEV una solicitud que cumpla la condición. Ver el motivo concreto si está."
-    },
     "TC-RN-042-A-1": {
       "categoria": "inalcanzable",
       "etiqueta": "Inalcanzable en el paquete",
@@ -943,45 +823,15 @@
       "etiqueta": "Lógica de pantalla",
       "motivo": "El significado del estado del amparo se muestra en la pantalla, pero la salida de la consulta no trae el amparo del aviso."
     },
-    "TC-RN-077-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
-    "TC-RN-082-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Se puede observar con una consulta de amparo adicional 04 o 05 (no debe cargar conceptos), pero exige una solicitud desocupada (RN-082); falta elegir el dato."
-    },
-    "TC-RN-110-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Se puede observar con una consulta de amparo adicional 04 o 05 (no debe cargar conceptos), pero exige una solicitud desocupada (RN-082); falta elegir el dato."
-    },
     "TC-RN-122-1": {
       "categoria": "inalcanzable",
       "etiqueta": "Inalcanzable en el paquete",
       "motivo": "Propiedad de pantalla (ítems no editables) sin equivalente en la API."
     },
-    "TC-RN-164-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
-    "TC-RN-166-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Exige valor asegurado vigente (desfase, reserva, límite o aumento). En solicitudes retiradas no existe y la rama de riesgo vigente rechaza con 1022 por D-8, pendiente con negocio."
-    },
     "TC-RN-NEW-44-1": {
       "categoria": "inalcanzable",
       "etiqueta": "Inalcanzable en el paquete",
       "motivo": "No observable en el estado final: la sincronización CO532 sobrescribe el usuario del aviso con ADMSISA."
-    },
-    "TC-RN-NEW-56-1": {
-      "categoria": "sin_dato",
-      "etiqueta": "Sin dato en DEV",
-      "motivo": "Solo se vio la fuente de riesgo de recibos (solicitudes retiradas); falta la de riesgo vigente y la de arrendatarios aprobados."
     },
     "TC-RN-NEW-62-1": {
       "categoria": "pantalla",

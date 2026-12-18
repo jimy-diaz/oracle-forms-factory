@@ -1,7 +1,7 @@
 {
   "aprobado_por": "jidiaz",
-  "fecha_utc": "2026-12-02T19:40:50+00:00",
+  "fecha_utc": "2026-12-18T14:49:57+00:00",
   "artefacto": "design.json",
-  "sha256": "152d968d64702fd671bc4019ae6e3b63745eed793678bf76589e5a9394dcd70b",
-  "excepciones": "Pre-check marca SNA_PRDO y SNA_FCHA_PGO en PRC_CARGAR_AVISO (la descripcion dice que NO se leen, DA-20) y SNA_PRDO en PRC_CARGAR_FECHA_PAGO (campo de contexto, el periodo sale de FUN_FCHA_PAGO). Falsos positivos de la verificacion previa; verify del codigo generado vuelve a comprobar las columnas. Reaprobado por DA-25."
+  "sha256": "e85a61eaa92b4f50c44ae7f81ed16e83947ed43956d13b234a802087b9e4c8bd",
+  "excepciones": "Pre-check marca SNA_PRDO y SNA_FCHA_PGO en PRC_CARGAR_AVISO (la descripcion dice que NO se leen, DA-20) y SNA_PRDO en PRC_CARGAR_FECHA_PAGO (campo de contexto, el periodo sale de FUN_FCHA_PAGO). Falsos positivos de la verificacion previa; verify del codigo generado vuelve a comprobar las columnas. Reaprobado por DA-45."
 }

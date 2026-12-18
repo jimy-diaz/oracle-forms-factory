@@ -44,6 +44,7 @@ FORBIDDEN_SQL_RE = re.compile(
 OPERATORS = {"=": lambda a, b: a == b, ">=": lambda a, b: a >= b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, "<": lambda a, b: a < b}
 SEVERITIES = ("defecto", "revisar")
 AUTOMATIC_BINDS = {"t0"}
+MAX_WAIT_SECONDS = 900
 
 
 class MissingOutput(KeyError):
@@ -115,6 +116,7 @@ def validate_campaign(campaign: dict) -> list[str]:
         errors += _case_errors(case, position, by_id, variables, confirm.get("nombre", ""))
         if isinstance(case.get("id"), str):
             by_id.setdefault(case["id"], case)
+    errors += _parameter_set_errors(cases)
     for where, text in _walk_strings({"variables": variables, "casos": cases}, "campana"):
         if PENDING in text:
             errors.append(f"falta definir {where} (dice {PENDING})")
@@ -146,10 +148,14 @@ def _case_errors(case: dict, position: int, earlier: dict[str, dict], variables:
     expected = case.get("esperado", {})
     if not isinstance(expected.get("codigo"), int):
         errors.append(f"{label}: esperado.codigo debe ser un entero")
+    errors += _optional_field_errors(case, label)
     parent = case.get("depende_de")
     if parent is not None and parent not in earlier:
         errors.append(f"{label}: depende_de {parent} no es un caso anterior")
     allowed = _ancestors(case, earlier) | ({parent} if parent in earlier else set())
+    wait_after = case.get("espera_despues_de")
+    if wait_after is not None and wait_after not in allowed:
+        errors.append(f"{label}: espera_despues_de {wait_after} debe ser un caso anterior de su cadena")
     for where, text in _walk_strings({"parametros": case.get("parametros", {}), "binds": case.get("binds", {})}, label):
         for ref_case, _ in REF_RE.findall(text):
             if ref_case not in allowed:
@@ -160,6 +166,48 @@ def _case_errors(case: dict, position: int, earlier: dict[str, dict], variables:
     for bind, output in case.get("binds_salida", {}).items():
         if not isinstance(output, str) or not IDENTIFIER_RE.match(output):
             errors.append(f"{label}: binds_salida.{bind} debe nombrar una salida (p.ej. P_NMRO_SNSTRO_OUT)")
+    return errors
+
+
+def _parameter_set_errors(cases: list[dict]) -> list[str]:
+    """Todos los casos de una operacion mandan las mismas claves de parametros.
+
+    El ensayo llama al procedimiento con binds por nombre y un parametro ausente queda en su valor por defecto, pero el adapter
+    rechaza la request con HTTP 400 (ADAP0004) si falta uno. Un caso sin una clave pasa el ensayo y falla con newman
+    (campana altas_aumento, 2026-12-16): un valor vacio se manda como null, no se quita.
+    """
+    errors: list[str] = []
+    reference: dict[str, tuple[str, set[str]]] = {}
+    for case in cases:
+        keys = set(case.get("parametros", {})) if isinstance(case.get("parametros"), dict) else set()
+        operation = case.get("operacion", "")
+        if operation not in reference:
+            reference[operation] = (case.get("id", "?"), keys)
+            continue
+        first_id, first_keys = reference[operation]
+        if keys != first_keys:
+            missing, extra = sorted(first_keys - keys), sorted(keys - first_keys)
+            errors.append(f"caso {case.get('id', '?')}: {operation} no manda los mismos parametros que {first_id}"
+                          + (f"; faltan {missing}" if missing else "") + (f"; sobran {extra}" if extra else "")
+                          + " (el adapter rechaza con ADAP0004 si falta uno: usa null)")
+    return errors
+
+
+def _optional_field_errors(case: dict, label: str) -> list[str]:
+    """Errores de los campos opcionales de un caso: esperado_ensayo, espera, tablas solo de COMMIT y catálogo."""
+    errors: list[str] = []
+    rehearsal = case.get("esperado_ensayo")
+    if rehearsal is not None and not isinstance(rehearsal.get("codigo"), int):
+        errors.append(f"{label}: esperado_ensayo.codigo debe ser un entero")
+    seconds = case.get("espera_segundos")
+    if seconds is not None and not (isinstance(seconds, int) and 0 < seconds <= MAX_WAIT_SECONDS):
+        errors.append(f"{label}: espera_segundos debe ser un entero entre 1 y {MAX_WAIT_SECONDS}")
+    if (seconds is None) != (case.get("espera_despues_de") is None):
+        errors.append(f"{label}: espera_segundos y espera_despues_de van juntos")
+    for key in ("solo_commit_tablas", "catalogo"):
+        value = case.get(key, [])
+        if not isinstance(value, list) or not all(isinstance(item, str) and item for item in value):
+            errors.append(f"{label}: {key} debe ser una lista de textos")
     return errors
 
 
@@ -297,10 +345,14 @@ def _as_number(value: object) -> object:
 
 
 def expectation_findings(case: dict, outputs: dict | None, stage: str) -> list[str]:
-    """Diferencias entre lo que dio un caso y lo esperado (código, advertencias que deben estar, mensaje)."""
+    """Diferencias entre lo que dio un caso y lo esperado (código, advertencias que deben estar, mensaje).
+
+    En el ensayo se usa `esperado_ensayo` si el caso lo define: hay efectos que solo existen con COMMIT
+    (p.ej. la fila de cobranza que crea un job después de confirmar el alta) y el ensayo no puede reproducirlos.
+    """
     if outputs is None:
         return [f"{case['id']} ({stage}): no se ejecutó"]
-    expected = case["esperado"]
+    expected = case["esperado_ensayo"] if stage == "ensayo" and case.get("esperado_ensayo") else case["esperado"]
     findings = []
     code = _as_number(outputs.get("P_CODIGO"))
     if code != expected["codigo"]:
@@ -315,8 +367,11 @@ def expectation_findings(case: dict, outputs: dict | None, stage: str) -> list[s
 
 
 def rehearsal_vs_commit(case: dict, rehearsal: dict | None, commit: dict | None) -> list[str]:
-    """Diferencias entre el ensayo y el commit del mismo caso: código, regla y conjunto de advertencias."""
-    if rehearsal is None or commit is None:
+    """Diferencias entre el ensayo y el commit del mismo caso: código, regla y conjunto de advertencias.
+
+    Un caso con `esperado_ensayo` no se compara: se espera que el ensayo y el COMMIT difieran.
+    """
+    if rehearsal is None or commit is None or case.get("esperado_ensayo"):
         return []
     findings = []
     for name in ("P_CODIGO", "P_REGLA"):
@@ -335,12 +390,25 @@ def change_counts(changes: dict) -> dict[str, tuple[int, int] | None]:
             for table, change in changes.items()}
 
 
-def compare_counts(predicted: dict, observed: dict, tables: list[dict]) -> list[dict]:
-    """Tablas donde el COMMIT no escribió lo mismo que el ensayo (las autónomas y las marcadas comparar=false no cuentan)."""
+def prediction_case_id(chain_executed: list[dict]) -> str:
+    """Último caso ejecutado cuya escritura el ensayo sí puede predecir (sin `esperado_ensayo`)."""
+    for case in reversed(chain_executed):
+        if not case.get("esperado_ensayo"):
+            return case["id"]
+    return chain_executed[-1]["id"]
+
+
+def commit_only_tables(chain_executed: list[dict]) -> set[str]:
+    """Tablas que los casos ejecutados escriben solo con COMMIT y que no se comparan con el ensayo."""
+    return {table for case in chain_executed for table in case.get("solo_commit_tablas", [])}
+
+
+def compare_counts(predicted: dict, observed: dict, tables: list[dict], skip: set[str] | None = None) -> list[dict]:
+    """Tablas donde el COMMIT no escribió lo mismo que el ensayo (las autónomas, las marcadas comparar=false y `skip` no cuentan)."""
     differences = []
     for table in tables:
         name = table["tabla"]
-        if table.get("autonoma") or table.get("comparar") is False:
+        if table.get("autonoma") or table.get("comparar") is False or name in (skip or set()):
             continue
         before, after = predicted.get(name), observed.get(name)
         if before is None or after is None:
@@ -513,7 +581,31 @@ def _guard_lines(case: dict, name: str, needed: list[str]) -> list[str]:
             "  if (pm.execution && pm.execution.skipRequest) { pm.execution.skipRequest(); }",
             "}",
         ]
-    return lines
+    return lines + _wait_lines(case, name, needed)
+
+
+def _wait_lines(case: dict, name: str, needed: list[str]) -> list[str]:
+    """Espera hasta `espera_segundos` después de confirmado `espera_despues_de` (solo si la request va a correr).
+
+    Sirve para efectos que crea un job después del COMMIT, como el caso de cobranza que necesita anular.
+    Se calcula contra la hora de la confirmación, así que las esperas de varias cadenas no se suman.
+    """
+    if not case.get("espera_despues_de"):
+        return []
+    anchor = f"hecho_{case['espera_despues_de']}".replace("-", "_")
+    done = f"hecho_{case['id']}".replace("-", "_")
+    conditions = ["pm.environment.get('channelOperation') === 'DEVELOP'", "pm.environment.get('habilitarEscritura') === 'SI'",
+                  f"!pm.collectionVariables.get('{done}')", f"!!pm.collectionVariables.get('{anchor}')"]
+    conditions += [f"!!pm.collectionVariables.get('{variable}')" for variable in needed]
+    return [
+        f"if ({' && '.join(conditions)}) {{",
+        f"  var faltan = Date.parse(pm.collectionVariables.get('{anchor}')) + {int(case['espera_segundos'])} * 1000 - Date.now();",
+        "  if (faltan > 0) {",
+        f"    console.log('Espera ' + Math.ceil(faltan / 1000) + ' s antes de ' + {_js(name)} + ': un job crea lo que necesita después del COMMIT.');",
+        "    setTimeout(function () {}, faltan);",
+        "  }",
+        "}",
+    ]
 
 
 def _test_lines(case: dict, keep: set[str]) -> list[str]:
@@ -565,3 +657,32 @@ def render_report(campaign: dict, verification: dict) -> str:
         "## Bitácoras autónomas\n\nNo se comparan; las de ensayos van a la limpieza del DBA.\n\n" + ("\n".join(autonomous) or "- ninguna"),
     ]
     return "\n\n".join(sections) + "\n"
+
+
+# ---------------------------------------------------------------- evidencia
+
+
+def evidence_entries(campaign: dict, verification: dict, known: set[str], today: str) -> dict[str, dict]:
+    """Entradas de `evidencias_exito.json` que deja una verificación sin hallazgos.
+
+    Solo se registra si no hay ningún hallazgo (ni defecto ni para revisar) y solo los casos de catálogo (`catalogo` del caso)
+    que su caso de campaña confirmó con el código esperado y que `known` aún no tiene. Sin números de solicitud ni de siniestro.
+    """
+    if verification["hallazgos"]:
+        return {}
+    committed = {row["id"]: row for row in verification["casos"]}
+    entries: dict[str, dict] = {}
+    for case in campaign["casos"]:
+        row = committed.get(case["id"])
+        if not row or str(row["commit"]) != str(case["esperado"]["codigo"]):
+            continue
+        for catalog_id in case.get("catalogo", []):
+            if catalog_id in known or catalog_id in entries:
+                continue
+            entries[catalog_id] = {
+                "fecha": today, "via": "commit", "archivo": f"campanas/{campaign['nombre']}/HALLAZGOS.md",
+                "evidencia": (f"Campaña {campaign['nombre']} del {today}, caso {case['id']} ({case['operacion']}): ensayo con ROLLBACK y "
+                              f"luego COMMIT en DEV con newman, código {row['commit']} como se esperaba, sin hallazgos al comparar tabla por "
+                              "tabla y evaluar las invariantes."),
+            }
+    return entries

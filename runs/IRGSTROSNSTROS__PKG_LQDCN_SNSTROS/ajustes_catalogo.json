@@ -1,0 +1,13 @@
+{
+ "descripcion": "Resultados esperados ajustados por la persona aprobadora sin tocar design.json. Los aplica la fase pruebas.",
+ "casos": {
+  "TC-RN-208-B-1": {
+   "codigo": 1101,
+   "constante": "C_NTF_VALOR_MAYOR_ASEGURADO",
+   "categoria": "NOTIFICACION",
+   "http": 200,
+   "da": "DA-43",
+   "motivo": "El rechazo 14 (tipo I) no bloquea, PRC_NOVEDADES aplica el aumento y el paquete notifica 1101 por RN-097 (todo aumento notifica). Un aumento no puede terminar en 0. Evidencia: campaña CS-41 con COMMIT."
+  }
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "descripcion": "Campana con COMMIT de PRC_CAMBIAR_SEGURO sobre siniestros propios de prueba en DEV (tools/campana_cambiar_seguro.py). Autorizada por la persona el 2026-12-15. Cambiar seguro llega a PRC_NOVEDADES y TASAS, que hacen COMMIT. Siniestros permitidos: los creados por la fabrica con COMMIT (lotes del 2026-12-03, 2026-12-09, 2026-12-11 y 2026-12-14), salvo 2026101509 (evidencia de D-22) y los anulados. El 2026-12-15 la persona autorizo tambien los siniestros con riesgo vigente 2026101499 a 2026101504, registrados por personas en DEV. El 2026-12-16 se agregaron los siniestros 2026101517 a 2026101519, altas con riesgo vigente de la campana altas_vigentes (COMMIT por newman el 2026-12-16, verificacion sin hallazgos); siguen abiertos. El 2026-12-17 se agregaron 2026101530 y 2026101531, altas en modo mixto con aviso de aumento (A) de la campana altas_aumento version 2 (COMMIT por newman, verificacion sin hallazgos) y liquidacion diaria (despues de DA-28). El 2026-12-17 la persona autorizó una campaña adicional con COMMIT (casos CS-40 a CS-42) y se agregó el siniestro propio 2026101525, alta con aviso de aumento (A) de la campaña altas_aumento versión 2.",
+ "siniestros_permitidos": [
+  2026101490,
+  2026101491,
+  2026101492,
+  2026101493,
+  2026101494,
+  2026101496,
+  2026101497,
+  2026101498,
+  2026101505,
+  2026101506,
+  2026101507,
+  2026101499,
+  2026101500,
+  2026101501,
+  2026101502,
+  2026101503,
+  2026101504,
+  2026101517,
+  2026101518,
+  2026101519,
+  2026101530,
+  2026101531,
+  2026101525
+ ],
+ "casos": [
+  {
+   "id": "CS-01",
+   "catalogo": [
+    "TC-RN-NEW-10-1"
+   ],
+   "esperado": 1009,
+   "razon": "RN-NEW-10: recuperacion RE01 de una retirada (sin asegurado vigente) con avisado mensual 3100000 (total 6200000 contra 6095800). Operacion devuelve un rechazo no bloqueante y PRC_NOVEDADES responde con mensaje ('la solicitud no se encuentra ingresada al seguro'); con rechazo no bloqueante un mensaje no nulo rechaza con 1009 (D-33).",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 11647355,
+    "P_NMRO_SNSTRO": 2026101507,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-12-01",
+    "P_CDGO_AMPRO": "01",
+    "P_CNCPTO_VLOR": "RE01",
+    "P_VLOR_AVSDO": 3100000,
+    "P_VLOR_AVSDO_PREVIO": 6095800,
+    "P_ADICIONALES": "N",
+    "P_GENERA": "N"
+   }
+  },
+  {
+   "id": "CS-02",
+   "catalogo": [],
+   "esperado": 1009,
+   "razon": "Exploratorio: recuperacion RE01 de otra retirada (2 periodos, 5474000) con avisado mensual 2800000. Comprueba si Operacion devuelve el mismo rechazo para otra solicitud retirada.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 11712225,
+    "P_NMRO_SNSTRO": 2026101490,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-11-23",
+    "P_CDGO_AMPRO": "01",
+    "P_CNCPTO_VLOR": "RE01",
+    "P_VLOR_AVSDO": 2800000,
+    "P_VLOR_AVSDO_PREVIO": 5474000,
+    "P_ADICIONALES": "N",
+    "P_GENERA": "N"
+   }
+  },
+  {
+   "id": "CS-03",
+   "catalogo": [],
+   "esperado": 1009,
+   "razon": "Exploratorio: canon 01 (tipo S) digitado en 3 periodos (3000000, constituido mensual 1000000) llevado a 900000 mensual. No supera el constituido mensual, asi que RN-098 no rechaza y el camino llega a Operacion y PRC_NOVEDADES.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 5853004,
+    "P_NMRO_SNSTRO": 2026101506,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-12-01",
+    "P_CDGO_AMPRO": "01",
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 900000,
+    "P_VLOR_AVSDO_PREVIO": 3000000,
+    "P_ADICIONALES": "N",
+    "P_GENERA": "N"
+   }
+  },
+  {
+   "id": "CS-10",
+   "catalogo": [],
+   "esperado": 1103,
+   "escribe": true,
+   "razon": "Disminucion: cuota de administracion 02 con asegurado vigente 130000 llevada a 120000 (1 periodo). Con avisado menor que el asegurado y sin adicionales, RN-095 avisa 1103 y se ejecuta el cambio de seguro por Operacion y PRC_NOVEDADES; si termina bien, RN-096 iguala constituido y asegurado al avisado.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 11437811,
+    "P_NMRO_SNSTRO": 2026101499,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-11-01",
+    "P_CDGO_AMPRO": "01",
+    "P_CNCPTO_VLOR": "02",
+    "P_VLOR_AVSDO": 120000,
+    "P_VLOR_AVSDO_PREVIO": 130000,
+    "P_ADICIONALES": "N",
+    "P_GENERA": "N"
+   }
+  },
+  {
+   "id": "CS-11",
+   "catalogo": [],
+   "esperado": 1101,
+   "escribe": true,
+   "razon": "Aumento: cuota 02 con asegurado vigente 601700 llevada a 650000 (1 periodo). Con avisado mayor que el asegurado, RN-097 avisa 1101; el concepto tiene base de recuperacion (07), asi que RN-098 no rechaza y el cambio sigue por Operacion y PRC_NOVEDADES.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 11611986,
+    "P_NMRO_SNSTRO": 2026101500,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-11-01",
+    "P_CDGO_AMPRO": "01",
+    "P_CNCPTO_VLOR": "02",
+    "P_VLOR_AVSDO": 650000,
+    "P_VLOR_AVSDO_PREVIO": 601700,
+    "P_ADICIONALES": "N",
+    "P_GENERA": "N"
+   }
+  },
+  {
+   "id": "CS-20",
+   "catalogo": [
+    "TC-RN-097-1"
+   ],
+   "esperado": 1101,
+   "escribe": true,
+   "razon": "Aumento con riesgo vigente: cuota 02 del siniestro propio 2026101519 (asegurado vigente 460.000 por mes, avisado 920.000 en 2 periodos) con avisado MENSUAL 840.000. Se armo el 2026-12-16 como disminucion (esperado 1103) tomando 840.000 como total, pero P_VLOR_AVSDO es el valor mensual: 840.000 > 460.000, asi que aplica RN-097 (1101) y se ejecuta el aumento por Operacion y PRC_NOVEDADES. Reclasificado a TC-RN-097-1 con el esperado del catalogo; el paquete no cambio.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 12402741,
+    "P_NMRO_SNSTRO": 2026101519,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-10-30",
+    "P_CDGO_AMPRO": "01",
+    "P_CNCPTO_VLOR": "02",
+    "P_VLOR_AVSDO": 840000,
+    "P_VLOR_AVSDO_PREVIO": 920000,
+    "P_ADICIONALES": "N",
+    "P_GENERA": "N"
+   }
+  },
+  {
+   "id": "CS-21",
+   "catalogo": [
+    "TC-RN-095-1"
+   ],
+   "esperado": 1103,
+   "escribe": true,
+   "razon": "Disminucion con riesgo vigente: cuota 02 del siniestro propio 2026101519, despues de CS-20 (asegurado vigente 840.000 por mes, avisado 1.680.000 en 2 periodos), llevada a 800.000 por mes. Con el avisado mensual menor que el asegurado y sin adicionales, RN-095 avisa 1103 y se ejecuta la disminucion por Operacion y PRC_NOVEDADES.",
+   "depende_de": "CS-20",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 12402741,
+    "P_NMRO_SNSTRO": 2026101519,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-10-30",
+    "P_CDGO_AMPRO": "01",
+    "P_CNCPTO_VLOR": "02",
+    "P_VLOR_AVSDO": 800000,
+    "P_VLOR_AVSDO_PREVIO": 1680000,
+    "P_ADICIONALES": "N",
+    "P_GENERA": "N"
+   }
+  },
+  {
+   "id": "CS-22",
+   "catalogo": [],
+   "esperado": 0,
+   "escribe": true,
+   "razon": "Cambio de seguro sin notificacion: cuota 02 del siniestro propio 2026101517 (asegurado mensual 95.000, avisado 190.000 en 2 periodos) llevada a 90.000 por mes con P_ADICIONALES = S. Con adicionales no se agrega el aviso 1103 (RN-095) y, como 90.000 < 95.000, tampoco el 1101 (RN-097): el cambio de seguro se ejecuta por Operacion y PRC_NOVEDADES y el resultado es 0. Los casos de catalogo se anotan despues de comprobar con tools/estado_cambio_seguro.py (antes y despues) que la base cambio como dice cada regla.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 11622156,
+    "P_NMRO_SNSTRO": 2026101517,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-10-30",
+    "P_CDGO_AMPRO": "01",
+    "P_ADICIONALES": "S",
+    "P_GENERA": "N",
+    "P_CNCPTO_VLOR": "02",
+    "P_VLOR_AVSDO": 90000,
+    "P_VLOR_AVSDO_PREVIO": 190000
+   }
+  },
+  {
+   "id": "CS-23",
+   "catalogo": [],
+   "esperado": 0,
+   "escribe": true,
+   "depende_de": "CS-22",
+   "razon": "Canon 01 del mismo siniestro (asegurado mensual 683.150, avisado 1.366.300 en 2 periodos, una liquidacion de canon en estado 01 del 2026-10-30 al 2026-12-29) llevado a 650.000 por mes con P_ADICIONALES = S. Prueba ademas la correccion de liquidaciones del canon (RN-NEW-13, RN-214-A): el valor diario nuevo es 650.000/30 y la diferencia con el original se liquida si no es cero.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 11622156,
+    "P_NMRO_SNSTRO": 2026101517,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-10-30",
+    "P_CDGO_AMPRO": "01",
+    "P_ADICIONALES": "S",
+    "P_GENERA": "N",
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 650000,
+    "P_VLOR_AVSDO_PREVIO": 1366300
+   }
+  },
+  {
+   "id": "CS-30",
+   "catalogo": [],
+   "esperado": 1101,
+   "escribe": true,
+   "razon": "Aumento del canon 01 con aviso de aumento (A) en el siniestro propio 2026101531 (solicitud 1328337, mora 2026-10-20, asegurado mensual 7.581.490, avisado 14.174.090 en 1 periodo, liquidaciones de canon con VLQ_VLOR_ORGNAL 252.716,33 (serie 1, 2026-10-20 a 2026-11-19) y 219.753,33 (serie 2, 2026-11-20 a 2026-12-19)) llevado a 7.800.000 por mes con P_ADICIONALES = S. Esperado: 0; correccion de liquidaciones (RN-NEW-13, RN-214-A): dos adicionales de origen A por 7.800.000/30 - original = 7.283,67 y 40.246,67, y VLQ_VLOR_ORGNAL de las originales en 260.000; acumulados de constituido recalculados (RN-NEW-04). Los casos de catalogo se anotan solo despues de comprobarlo con fotos. Corrida 2026-12-17 10:46 con COMMIT: dio 1101 (RN-097) y escribio todo lo esperado (fotos antes y despues). El esperado 0 estaba mal armado: RN-097 informa 1101 en todo aumento; P_ADICIONALES = S solo suprime el 1103 de la disminucion (RN-095). Esperado corregido a 1101; el paquete no cambio.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 1328337,
+    "P_NMRO_SNSTRO": 2026101531,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-10-20",
+    "P_CDGO_AMPRO": "01",
+    "P_ADICIONALES": "S",
+    "P_GENERA": "N",
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 7800000,
+    "P_VLOR_AVSDO_PREVIO": 14174090
+   }
+  },
+  {
+   "id": "CS-31",
+   "catalogo": [],
+   "esperado": 0,
+   "escribe": true,
+   "razon": "Disminucion del canon 01 con aviso A en el siniestro propio 2026101530 (solicitud 2620806, mora 2026-10-20, canon y cuota; asegurado mensual del canon 1.957.000, avisado 3.914.000 en 2 periodos, una liquidacion de canon de 60 dias 2026-10-20 a 2026-12-19 con VLQ_VLOR_ORGNAL 65.233,33) llevado a 1.900.000 por mes con P_ADICIONALES = S. Esperado: 0 (sin 1103 por adicionales, sin 1101 por ser menor al asegurado). Correccion (RN-NEW-13, RN-214-A): una adicional de origen A por 1.900.000/30 - 65.233,33 = -1.900,00 y VLQ_VLOR_ORGNAL de la original en 63.333,33; las liquidaciones de la cuota no se corrigen (solo canon); acumulados de constituido recalculados con aviso A (RN-NEW-04).",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 2620806,
+    "P_NMRO_SNSTRO": 2026101530,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-10-20",
+    "P_CDGO_AMPRO": "01",
+    "P_ADICIONALES": "S",
+    "P_GENERA": "N",
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 1900000,
+    "P_VLOR_AVSDO_PREVIO": 3914000
+   }
+  },
+  {
+   "id": "CS-40",
+   "catalogo": [
+    "TC-RN-208-A-1",
+    "TC-RN-NEW-11-1"
+   ],
+   "esperado": 1008,
+   "escribe": false,
+   "razon": "Aumento de la cuota 02 del siniestro propio 2026101519 (asegurado vigente 800.000 por mes, avisado 1.600.000 en 2 periodos) a 900.000 por mes con P_ADICIONALES = S y una fecha de mora (2014-01-10) anterior a la vigencia actual de la poliza (2014-08-01, sin SIMON). PKG_OPERACION.PRC_VALIDA_MANUAL devuelve el rechazo 60, tipo E en RCHZOS_NVDDES del ramo 12 (sonda con ROLLBACK del 2026-12-17: 60 con esa fecha para cualquier valor, sin rechazo con la fecha real). Esperado: 1008 (RN-208-A) sin llamar a PRC_NOVEDADES, y sin ningun cambio en las tablas (Flashback).",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 12402741,
+    "P_NMRO_SNSTRO": 2026101519,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2014-01-10",
+    "P_CDGO_AMPRO": "01",
+    "P_ADICIONALES": "S",
+    "P_GENERA": "N",
+    "P_CNCPTO_VLOR": "02",
+    "P_VLOR_AVSDO": 900000,
+    "P_VLOR_AVSDO_PREVIO": 1600000
+   }
+  },
+  {
+   "id": "CS-41",
+   "catalogo": [
+    "TC-RN-208-B-1"
+   ],
+   "esperado": 0,
+   "escribe": true,
+   "razon": "Aumento del canon 01 del siniestro propio 2026101518 (asegurado vigente 700.000 por mes, avisado 1.400.000 en 1 periodo y constituido 700.000) a 1.000.000 por mes con P_ADICIONALES = S. PKG_OPERACION.PRC_VALIDA_MANUAL devuelve el rechazo 14, tipo I (no bloqueante) en RCHZOS_NVDDES del ramo 12: la sonda con ROLLBACK del 2026-12-17 da 14 desde 1.000.000 y ningun rechazo hasta 900.000. Esperado: el cambio continua hasta PRC_NOVEDADES (RN-208-B) y, si ENTRO queda en 0, se registra la auditoria 'Pasa el limite permitido' en RSGOS_VGNTES_NVDDES.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 12313540,
+    "P_NMRO_SNSTRO": 2026101518,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-10-30",
+    "P_CDGO_AMPRO": "01",
+    "P_ADICIONALES": "S",
+    "P_GENERA": "N",
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 1000000,
+    "P_VLOR_AVSDO_PREVIO": 1400000
+   }
+  },
+  {
+   "id": "CS-42",
+   "catalogo": [
+    "TC-RN-213-1"
+   ],
+   "esperado": 1011,
+   "escribe": true,
+   "razon": "Disminucion del canon 01 con aviso A en el siniestro propio 2026101525 (asegurado mensual 840.000, avisado 1.640.000 en 1 periodo, liquidaciones de canon del 2026-10-20 al 2026-11-19 y del 2026-11-20 al 2026-12-19) a 800.000 por mes con P_ADICIONALES = S y una mora (2026-11-25) posterior al desde de la primera liquidacion. La correccion de liquidaciones corre despues de PRC_NOVEDADES (traza de CS-31): PRC_VALIDAR_FECHA_DESDE_MORA rechaza con 1011 (RN-213) porque el desde 2026-10-20 es menor que la mora. Esperado: 1011 con la novedad ya confirmada y sin correccion de liquidaciones.",
+   "entrada": {
+    "P_USUARIO": "UTPLSQL",
+    "P_NMRO_SLCTUD": 7855897,
+    "P_NMRO_SNSTRO": 2026101525,
+    "P_RAM_CDGO": "12",
+    "P_FCHA_MRA": "2026-11-25",
+    "P_CDGO_AMPRO": "01",
+    "P_ADICIONALES": "S",
+    "P_GENERA": "N",
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 800000,
+    "P_VLOR_AVSDO_PREVIO": 1640000
+   }
+  }
+ ]
+}

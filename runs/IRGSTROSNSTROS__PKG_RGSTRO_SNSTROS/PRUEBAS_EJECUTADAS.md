@@ -2,7 +2,7 @@
 
 Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las operaciones que escriben se llaman con `P_CONFIRMAR => FALSE`. No se edita a mano.
 
-- Casos: 96. OK: 96. FALLA: 0. ERROR: 0.
+- Casos: 104. OK: 104. FALLA: 0. ERROR: 0.
 - Filas del usuario de prueba antes: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0}; después: {'AVSOS_SNSTROS': 0, 'AMPROS_SNSTROS': 0, 'DDAS_VGNTES_ARRNDMNTOS': 0, 'VLRES_SNSTROS': 0}.
 
 | Caso | Regla | Operación | Esperado | Obtenido | Advertencias | Resultado | Mensaje |
@@ -103,6 +103,14 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-RN-NEW-09-1 | RN-NEW-09 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
 | TC-HALLAZGO-D22 | RN-270 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5001,5018 | OK | Consulta realizada |
 | TC-HALLAZGO-D19 | RN-NEW-38 | PRC_REGISTRAR_SINIESTRO | 1039 | 1039 |  | OK | La fecha de mora de un siniestro registrado no se puede cambiar. Anule el siniestro y regi |
+| TC-RN-NEW-05-1 | RN-NEW-05 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-RN-NEW-11-1 | RN-NEW-11 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-RN-082-1 | RN-082 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-RN-110-1 | RN-110 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-RN-NEW-69-1 | RN-NEW-69 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
+| TC-RN-067-1 | RN-067 | PRC_CONSULTAR_SOLICITUD | 5017 | 0 | 5019,5011,5017 | OK | Consulta realizada |
+| TC-RN-NEW-10-1 | RN-NEW-10 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5019,5001,5011,5018 | OK | Consulta realizada |
+| TC-RN-NEW-67-1 | RN-NEW-67 | PRC_CONSULTAR_SOLICITUD | 0 | 0 | 5018 | OK | Consulta realizada |
 
 ## Comprobaciones de la salida
 
@@ -114,7 +122,7 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-OP-PRC_CONSULTAR_SOLICITUD | TIPO_POLIZA | = C | C | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | PRS_TPO_IDNTFCCION | = NT | NT | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | PRS_NMRO_IDNTFCCION | no nulo | (con valor) | OK |
-| TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_AVISO | = 2026-12-14 | 2026-12-14 | OK |
+| TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_AVISO | = 2026-12-18 | 2026-12-18 | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_MRA | no nulo | (con valor) | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_DSDE_COBRO | no nulo | (con valor) | OK |
 | TC-OP-PRC_CONSULTAR_SOLICITUD | FCHA_HSTA_COBRO | no nulo | (con valor) | OK |
@@ -135,9 +143,9 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-HALLAZGO-D11 | CONCEPTOS | = 0 | 0 | OK |
 | TC-RN-025-1 | FCHA_MRA | = 2026-10-01 | 2026-10-01 | OK |
 | TC-RN-025-1 | NMRO_PLZA | = 1836 | 1836 | OK |
-| TC-RN-022-1 | FCHA_MRA | = 2026-05-28 | 2026-05-28 | OK |
-| TC-RN-023-1 | FCHA_MRA | = 2026-12-09 | 2026-12-09 | OK |
-| TC-RN-023-1 | FCHA_AVISO | = 2026-12-04 | 2026-12-04 | OK |
+| TC-RN-022-1 | FCHA_MRA | = 2026-06-01 | 2026-06-01 | OK |
+| TC-RN-023-1 | FCHA_MRA | = 2026-12-13 | 2026-12-13 | OK |
+| TC-RN-023-1 | FCHA_AVISO | = 2026-12-08 | 2026-12-08 | OK |
 | TC-RN-026-1 | FCHA_MRA | = 2026-09-01 | 2026-09-01 | OK |
 | TC-RN-074-1 | CONCEPTOS | >= 2 | 2 | OK |
 | TC-RN-NEW-18-1 | CONCEPTOS | >= 1 | 2 | OK |
@@ -188,3 +196,26 @@ Generado por la fase `ejecutar_pruebas`. Cada caso termina con ROLLBACK y las op
 | TC-RN-NEW-09-1 | CONCEPTOS(1).VLOR_AVSDO_MENSUAL | = 1714760 | 1714760 | OK |
 | TC-HALLAZGO-D22 | FCHA_MRA | = 2026-12-04 | 2026-12-04 | OK |
 | TC-HALLAZGO-D22 | AVISOS | = 1 | 1 | OK |
+| TC-RN-NEW-05-1 | NMRO_PLZA | = 11110 | 11110 | OK |
+| TC-RN-NEW-05-1 | CLSE_PLZA | = 00 | 00 | OK |
+| TC-RN-NEW-05-1 | RAM_CDGO | = 12 | 12 | OK |
+| TC-RN-NEW-11-1 | CONCEPTOS(1).CNCPTO_VLOR | = 01 | 01 | OK |
+| TC-RN-NEW-11-1 | CONCEPTOS(1).ASGRDO | = 2781890 | 2781890 | OK |
+| TC-RN-082-1 | CONCEPTOS | = 0 | 0 | OK |
+| TC-RN-082-1 | RIESGOS | = 0 | 0 | OK |
+| TC-RN-110-1 | CONCEPTOS | = 0 | 0 | OK |
+| TC-RN-110-1 | RIESGOS | = 0 | 0 | OK |
+| TC-RN-NEW-69-1 | CONCEPTOS | = 2 | 2 | OK |
+| TC-RN-NEW-69-1 | CONCEPTOS(1).CNCPTO_VLOR | = 01 | 01 | OK |
+| TC-RN-NEW-69-1 | CONCEPTOS(1).ASGRDO | = 1064000 | 1064000 | OK |
+| TC-RN-NEW-69-1 | CONCEPTOS(1).VLOR_AVSDO_MENSUAL | = 1064000 | 1064000 | OK |
+| TC-RN-NEW-69-1 | CONCEPTOS(2).CNCPTO_VLOR | = 02 | 02 | OK |
+| TC-RN-NEW-69-1 | CONCEPTOS(2).ASGRDO | = 216000 | 216000 | OK |
+| TC-RN-NEW-69-1 | CONCEPTOS(2).VLOR_AVSDO_MENSUAL | = 216000 | 216000 | OK |
+| TC-RN-067-1 | FCHA_PGO | no nulo | (con valor) | OK |
+| TC-RN-NEW-10-1 | AVISOS | = 1 | 1 | OK |
+| TC-RN-NEW-10-1 | CONCEPTOS(1).CNCPTO_VLOR | = RE01 | RE01 | OK |
+| TC-RN-NEW-10-1 | CONCEPTOS(1).VLOR_CNSTTDO_MENSUAL | = 600000 | 600000 | OK |
+| TC-RN-NEW-10-1 | CONCEPTOS(1).VLOR_AVSDO_MENSUAL | = 1000000 | 1000000 | OK |
+| TC-RN-NEW-67-1 | RIESGOS(1).CDGO_AMPRO | = 01 | 01 | OK |
+| TC-RN-NEW-67-1 | RIESGOS(1).VLOR_ASGRDO_FLTNTE | = 1400000 | 1400000 | OK |

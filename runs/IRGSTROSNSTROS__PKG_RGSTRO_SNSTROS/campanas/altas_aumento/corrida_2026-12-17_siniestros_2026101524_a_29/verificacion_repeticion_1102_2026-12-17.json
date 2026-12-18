@@ -1,0 +1,1258 @@
+{
+ "fecha": "2026-12-17T09:36:41",
+ "fecha_ensayo": "2026-12-17T08:27:00",
+ "linea_base": "2026-12-17T09:31:40",
+ "reportes": [
+  "reporte_newman_20261217T093329.json"
+ ],
+ "casos": [
+  {
+   "id": "A1",
+   "rama": "mixto_abierto",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 1102,
+   "advertencias": null
+  },
+  {
+   "id": "B1",
+   "rama": "mixto_abierto",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 1102,
+   "advertencias": null
+  },
+  {
+   "id": "C1",
+   "rama": "mixto_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 1102,
+   "advertencias": null
+  },
+  {
+   "id": "C2",
+   "rama": "mixto_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": "no se ejecutó",
+   "advertencias": ""
+  },
+  {
+   "id": "D1",
+   "rama": "mixto_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 1102,
+   "advertencias": null
+  },
+  {
+   "id": "D2",
+   "rama": "mixto_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": "no se ejecutó",
+   "advertencias": ""
+  },
+  {
+   "id": "E1",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 1102,
+   "advertencias": null
+  },
+  {
+   "id": "E2",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": "no se ejecutó",
+   "advertencias": ""
+  },
+  {
+   "id": "F1",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 1102,
+   "advertencias": null
+  },
+  {
+   "id": "F2",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": "no se ejecutó",
+   "advertencias": ""
+  }
+ ],
+ "hallazgos": [
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "A1 (COMMIT): código 1102, se esperaba 0 (regla RN-012, mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 20/10/2026')"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "A1 (COMMIT): faltan las advertencias 5020"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "A1 (COMMIT): mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 20/10/2026', se esperaba 'Siniestro registrado'"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "A1: P_CODIGO 0 en el ensayo y 1102 con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "A1: P_REGLA None en el ensayo y RN-012 con COMMIT"
+  },
+  {
+   "severidad": "revisar",
+   "tipo": "ensayo contra commit",
+   "detalle": "A1: advertencias ['5020'] en el ensayo y [] con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: DDAS_VGNTES_ARRNDMNTOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: VLRES_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: AMNTOS_SNSTROS ensayo (nuevas, borradas) [3, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: VLRES_DDAS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: DDAS_ARRNDTRIOS ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: SNSTROS_NUEVOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: INTRFAZ_CNTBLE ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: LMTES_IND_RSGOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: HSTRCO_VLRES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: MIG_AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: MIG_AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: MIG_VLRES_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: MIG_VLRES_DDAS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: MIG_LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: MIG_LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: MIG_VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: LQDCNES_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: LQDCNES_DTLLE_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: VLRES_DDAS_IMG ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: VLRES_LQDCION_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: SSPNSNES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: DEUDAS_CLIENTES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: DEUDORES ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: OBLIGACIONES_ALISTAMIENTO ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena A1 hasta A1: CARPETA_UBICACION ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "B1 (COMMIT): código 1102, se esperaba 0 (regla RN-012, mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 20/10/2026')"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "B1 (COMMIT): faltan las advertencias 5020"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "B1 (COMMIT): mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 20/10/2026', se esperaba 'Siniestro registrado'"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "B1: P_CODIGO 0 en el ensayo y 1102 con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "B1: P_REGLA None en el ensayo y RN-012 con COMMIT"
+  },
+  {
+   "severidad": "revisar",
+   "tipo": "ensayo contra commit",
+   "detalle": "B1: advertencias ['5020'] en el ensayo y [] con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: DDAS_VGNTES_ARRNDMNTOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: VLRES_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: AMNTOS_SNSTROS ensayo (nuevas, borradas) [3, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: VLRES_DDAS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: DDAS_ARRNDTRIOS ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: SNSTROS_NUEVOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: INTRFAZ_CNTBLE ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: LMTES_IND_RSGOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: HSTRCO_VLRES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: MIG_AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: MIG_AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: MIG_VLRES_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: MIG_VLRES_DDAS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: MIG_LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: MIG_LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: MIG_VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: LQDCNES_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: LQDCNES_DTLLE_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: VLRES_DDAS_IMG ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: VLRES_LQDCION_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: SSPNSNES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: DEUDAS_CLIENTES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: DEUDORES ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: OBLIGACIONES_ALISTAMIENTO ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena B1 hasta B1: CARPETA_UBICACION ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "C1 (COMMIT): código 1102, se esperaba 0 (regla RN-012, mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 20/10/2026')"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "C1 (COMMIT): faltan las advertencias 5020"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "C1 (COMMIT): mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 20/10/2026', se esperaba 'Siniestro registrado'"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "C1: P_CODIGO 0 en el ensayo y 1102 con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "C1: P_REGLA None en el ensayo y RN-012 con COMMIT"
+  },
+  {
+   "severidad": "revisar",
+   "tipo": "ensayo contra commit",
+   "detalle": "C1: advertencias ['5020'] en el ensayo y [] con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "C2 (COMMIT): no se ejecutó"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: DDAS_VGNTES_ARRNDMNTOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: VLRES_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: AMNTOS_SNSTROS ensayo (nuevas, borradas) [3, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: VLRES_DDAS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: DDAS_ARRNDTRIOS ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: SNSTROS_NUEVOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: INTRFAZ_CNTBLE ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: LMTES_IND_RSGOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: HSTRCO_VLRES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: MIG_AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: MIG_AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: MIG_VLRES_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: MIG_VLRES_DDAS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: MIG_LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: MIG_LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: MIG_VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: LQDCNES_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: LQDCNES_DTLLE_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: VLRES_DDAS_IMG ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: VLRES_LQDCION_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: SSPNSNES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: DEUDAS_CLIENTES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: DEUDORES ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: OBLIGACIONES_ALISTAMIENTO ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena C1 hasta C1: CARPETA_UBICACION ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "D1 (COMMIT): código 1102, se esperaba 0 (regla RN-012, mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 20/10/2026')"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "D1 (COMMIT): faltan las advertencias 5020"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "D1 (COMMIT): mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 20/10/2026', se esperaba 'Siniestro registrado'"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "D1: P_CODIGO 0 en el ensayo y 1102 con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "D1: P_REGLA None en el ensayo y RN-012 con COMMIT"
+  },
+  {
+   "severidad": "revisar",
+   "tipo": "ensayo contra commit",
+   "detalle": "D1: advertencias ['5020'] en el ensayo y [] con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "D2 (COMMIT): no se ejecutó"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: DDAS_VGNTES_ARRNDMNTOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: VLRES_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: AMNTOS_SNSTROS ensayo (nuevas, borradas) [3, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: VLRES_DDAS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: DDAS_ARRNDTRIOS ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: SNSTROS_NUEVOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: INTRFAZ_CNTBLE ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: LMTES_IND_RSGOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: HSTRCO_VLRES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: MIG_AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: MIG_AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: MIG_VLRES_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: MIG_VLRES_DDAS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: MIG_LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: MIG_LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: MIG_VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: LQDCNES_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: LQDCNES_DTLLE_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: VLRES_DDAS_IMG ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: VLRES_LQDCION_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: SSPNSNES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: DEUDAS_CLIENTES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: DEUDORES ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: OBLIGACIONES_ALISTAMIENTO ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D1: CARPETA_UBICACION ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "E1 (COMMIT): código 1102, se esperaba 0 (regla RN-012, mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 30/10/2026')"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "E1 (COMMIT): faltan las advertencias 5020"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "E1 (COMMIT): mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 30/10/2026', se esperaba 'Siniestro registrado'"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "E1: P_CODIGO 0 en el ensayo y 1102 con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "E1: P_REGLA None en el ensayo y RN-012 con COMMIT"
+  },
+  {
+   "severidad": "revisar",
+   "tipo": "ensayo contra commit",
+   "detalle": "E1: advertencias ['5019', '5020'] en el ensayo y [] con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "E2 (COMMIT): no se ejecutó"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: DDAS_VGNTES_ARRNDMNTOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: VLRES_SNSTROS ensayo (nuevas, borradas) [4, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: AMNTOS_SNSTROS ensayo (nuevas, borradas) [4, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: VLRES_DDAS ensayo (nuevas, borradas) [4, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: DDAS_ARRNDTRIOS ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: SNSTROS_NUEVOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: VLRES_LQDCION ensayo (nuevas, borradas) [4, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: INTRFAZ_CNTBLE ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: LMTES_IND_RSGOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: HSTRCO_VLRES_SNSTROS ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: MIG_AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: MIG_AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: MIG_VLRES_SNSTROS ensayo (nuevas, borradas) [4, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: MIG_VLRES_DDAS ensayo (nuevas, borradas) [4, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: MIG_LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: MIG_LQDCNES_DTLLE ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: MIG_VLRES_LQDCION ensayo (nuevas, borradas) [4, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: LQDCNES_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: LQDCNES_DTLLE_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: VLRES_DDAS_IMG ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: VLRES_LQDCION_BK ensayo (nuevas, borradas) [4, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: SSPNSNES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: DEUDAS_CLIENTES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: DEUDORES ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: OBLIGACIONES_ALISTAMIENTO ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: CARPETA_UBICACION ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "F1 (COMMIT): código 1102, se esperaba 0 (regla RN-012, mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 30/10/2026')"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "F1 (COMMIT): faltan las advertencias 5020"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "F1 (COMMIT): mensaje 'Ya existe un Siniestro Vigente para la Solicitud FECHA MORA: 30/10/2026', se esperaba 'Siniestro registrado'"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "F1: P_CODIGO 0 en el ensayo y 1102 con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "ensayo contra commit",
+   "detalle": "F1: P_REGLA None en el ensayo y RN-012 con COMMIT"
+  },
+  {
+   "severidad": "revisar",
+   "tipo": "ensayo contra commit",
+   "detalle": "F1: advertencias ['5019', '5020'] en el ensayo y [] con COMMIT"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "resultado",
+   "detalle": "F2 (COMMIT): no se ejecutó"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: DDAS_VGNTES_ARRNDMNTOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: VLRES_SNSTROS ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: AMNTOS_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: VLRES_DDAS ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: DDAS_ARRNDTRIOS ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: SNSTROS_NUEVOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: LQDCNES_DTLLE ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: INTRFAZ_CNTBLE ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: LMTES_IND_RSGOS ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: HSTRCO_VLRES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: MIG_AVSOS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: MIG_AMPROS_SNSTROS ensayo (nuevas, borradas) [1, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: MIG_VLRES_SNSTROS ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: MIG_VLRES_DDAS ensayo (nuevas, borradas) [2, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: MIG_LQDCNES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: MIG_LQDCNES_DTLLE ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: MIG_VLRES_LQDCION ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: LQDCNES_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: LQDCNES_DTLLE_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: VLRES_LQDCION_BK ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: SSPNSNES_SNSTROS ensayo (nuevas, borradas) [0, 0] y COMMIT None (no se pudo leer en uno de los dos)"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: DEUDAS_CLIENTES ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: DEUDORES ensayo (nuevas, borradas) [2, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: OBLIGACIONES_ALISTAMIENTO ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: CARPETA_UBICACION ensayo (nuevas, borradas) [1, 0] y COMMIT [0, 0]"
+  }
+ ],
+ "autonomas": {}
+}

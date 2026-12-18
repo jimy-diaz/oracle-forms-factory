@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-03",
+ "generado": "2026-12-18",
  "corrida": "IRGSTROSNSTROS__PKG_LQDCN_SNSTROS",
  "preguntas": [
   {
@@ -330,24 +330,8 @@
    "fecha": ""
   },
   {
-   "id": "Q-aba9726b0b",
-   "ref": "PRC_CARGAR_DESTINO_DIVISION:683",
-   "tipo": "pendiente_codigo",
-   "origen": "PKG_LQDCN_SNSTROS.pkb / PRC_CARGAR_DESTINO_DIVISION",
-   "titulo": "PRC_CARGAR_DESTINO_DIVISION: tipo de direccion (DI_TPO_DRCCION) sin definir, ver D-25; con varias filas devuelve error",
-   "pregunta": "En PRC_CARGAR_DESTINO_DIVISION: tipo de direccion (DI_TPO_DRCCION) sin definir, ver D-25; con varias filas devuelve error",
-   "propuesta": "",
-   "reglas": [],
-   "responsable": "negocio",
-   "prioridad": "media",
-   "estado": "abierta",
-   "respuesta": "",
-   "responde": "",
-   "fecha": ""
-  },
-  {
    "id": "Q-04b802602f",
-   "ref": "(cabecera):1494",
+   "ref": "(cabecera):1658",
    "tipo": "pendiente_codigo",
    "origen": "PKG_LQDCN_SNSTROS.pkb / (cabecera)",
    "titulo": "(cabecera): T_CONTEXTO no tiene un campo para el desde efectivo del periodo 2.",
@@ -363,7 +347,7 @@
   },
   {
    "id": "Q-eb8401601c",
-   "ref": "PRC_INSERTAR_LIQUIDACION:1876",
+   "ref": "PRC_INSERTAR_LIQUIDACION:2082",
    "tipo": "pendiente_codigo",
    "origen": "PKG_LQDCN_SNSTROS.pkb / PRC_INSERTAR_LIQUIDACION",
    "titulo": "PRC_INSERTAR_LIQUIDACION: el desde efectivo de cada periodo debe quedar en P_FCHA_DSDE1/P_FCHA_DSDE2 de la entrada (secciones 3 y 4)",
@@ -379,7 +363,7 @@
   },
   {
    "id": "Q-9e26af469e",
-   "ref": "PRC_AUDITAR_LIMITE_NOVEDAD:2249",
+   "ref": "PRC_AUDITAR_LIMITE_NOVEDAD:2491",
    "tipo": "pendiente_codigo",
    "origen": "PKG_LQDCN_SNSTROS.pkb / PRC_AUDITAR_LIMITE_NOVEDAD",
    "titulo": "PRC_AUDITAR_LIMITE_NOVEDAD: confirmar que el constituido mensual previo es SVE_VLOR_CNSTTDO / SVE_PRDOS (DRV_VLOR_CNSTTDO de la forma)",

@@ -41,6 +41,29 @@ El ensayo con ROLLBACK **predice** qué escribe cada cadena, tabla por tabla. ne
    - **revisar**: advertencias distintas entre ensayo y COMMIT, o invariantes que son hipótesis (p.ej. `totales_del_aviso_cuadran`).
 8. **Informa** los hallazgos, las filas autónomas y la propuesta de cada posible defecto, sin aplicarla.
 
+## Efectos que solo existen con COMMIT (2026-12-16)
+
+Hay efectos que crea un job después de confirmar y que el ensayo no ve. El caso conocido: `PRC_ANULAR_SINIESTRO` necesita una fila en `CASOS_CBRNZA` (RN-234-C), que la distribución de cobranza crea unos 3 minutos después del alta con COMMIT. Con ROLLBACK da 1301. Campos opcionales del caso:
+- `esperado_ensayo` `{codigo, regla}`: lo que debe dar el ensayo; `esperado` sigue siendo lo del COMMIT y no se compara ensayo contra COMMIT en ese caso.
+- `espera_despues_de` y `espera_segundos`: la request espera hasta N segundos después de la hora de confirmación del caso indicado (se mide contra esa hora, las esperas de varias cadenas no se suman). Pon primero todas las altas y al final las anulaciones. Si newman no respeta la espera, el síntoma es un 1301 con COMMIT.
+- `solo_commit_tablas`: tablas que solo escribe ese caso con COMMIT (por ejemplo `ESTDOS_SNSTROS`) y que no se comparan.
+- `catalogo`: casos del catálogo que cubre. Si `verificar` no deja hallazgos de ningún tipo, los anota en `evidencias_exito.json` (los ya anotados no se tocan).
+Solicitudes candidatas: la consulta de `consultas_candidatas_alta.sql` da retiradas libres; para RE01 y RE02 hace falta que el último recibo tenga los conceptos 01 y 02 (en DEV hubo 4 de 29: 10668687, 10880270, 11445158, 10193708).
+
+## Lecciones de las corridas con newman (2026-12-16)
+
+- **Primera corrida (`ciclo_siniestro`, retiradas):** 13 requests, 44 aserciones, 0 fallas; la espera de 360 s funcionó. `verificar` dio 0 hallazgos y no registró evidencia porque `catalogo` estaba vacío: una campaña solo sube el avance si sus casos declaran casos de catálogo **pendientes**. Revisa `CLASIFICACION_COMPLEJIDAD.md` antes de armar la campaña.
+- **Segunda corrida (`altas_vigentes`, riesgo vigente):** armada con `campanas/altas_vigentes/armar_campana.py` a partir de `ciclo_siniestro` (copia casos cambiando la letra de la cadena). Primera verificación: 7 "defectos" de escritura en `DTLLE_MVNTOS_RSRVA`, `LQDCNES_DTLLE_BK` y `LQDCNES_DTLLE_IMG`, todos de las anulaciones. No eran defectos: la anulación con riesgo vigente libera la reserva y copia la liquidación anulada, y el ensayo no lo predice porque da 1301. Se resolvió con `solo_commit_tablas` en las anulaciones y tres invariantes (reserva liberada, liquidación en 02, aviso en 06/02). Se verificó de nuevo con el **mismo reporte** de newman (no hace falta repetir el COMMIT) y quedó en 0. Guarda la primera verificación (`HALLAZGOS_primera_verificacion_*.md`) para dejar traza del cambio.
+- **Antes de llamar defecto a una diferencia de escritura**, mira con SELECT qué filas escribió el COMMIT y si el ensayo podía haberlas visto. Si es un efecto del camino que el ensayo no recorre, va a `solo_commit_tablas` con una invariante que lo compruebe; si no, es candidato a defecto (`PROPUESTA_Dnn_*.md`).
+- **Comandos en Windows:** `correr-campana.ps1` se llama con ruta (`& ".\runs\...\correr-campana.ps1" -Escribir`), con `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` si hace falta. `verificar` se corre desde `PoC_Factory` y `--reporte` lleva solo el nombre del archivo (se busca en la carpeta de la campaña).
+- **Limpieza:** las filas autónomas del ensayo comparten número de siniestro con las del COMMIT (el número se reutiliza tras el ROLLBACK). Separa por `COD_AUD` e `ID_INT_SIN_SAI` exactos y por hora (skill `factory-exito-controlado`).
+- **Guía para la persona:** cada campaña lleva `GUIA_EJECUCION.md` con la tabla de cadenas, el estado del ensayo, los tres comandos y el resultado de cada corrida.
+- **Tercera corrida (`altas_aumento`, primer intento):** 182 "posibles defectos", todos falsos. `armar_campana.py` quitaba `p_dias_dsfse` de las altas sin desfase; el adapter exige el juego completo de parámetros del procedimiento y respondió HTTP 400 `ADAP0004` en A–D y F, que no escribieron nada. La verificación comparó el ensayo (que sí escribió) contra "nada" y reportó cada tabla. Solo E1/E2 llegaron al paquete. Lecciones:
+  - **Nunca quites un parámetro**: manda `null`. `validar` ahora rechaza un caso cuyo juego de parámetros difiere del de la plantilla para el mismo procedimiento (`_parameter_set_errors`).
+  - **Antes de leer los hallazgos, mira el código HTTP** de cada ejecución en el reporte de newman. Un 400 o un 401 invalida la verificación de su cadena: es un error de armado, no del paquete.
+  - **Cambia la solicitud de una cadena que ya se confirmó** (E pasó de 11714559 a 11779541) y comprueba con SELECT que las nuevas no tienen aviso.
+  - **`coleccion` archiva `estado_coleccion.json`** (`estado_coleccion_<fecha>.json`): `correr-campana.ps1` prefiere ese estado a la colección, y sin archivarlo newman repetiría las requests viejas y omitiría los casos con `hecho_` de la corrida anterior.
+
 ## Para otro paquete
 
 La campaña es un JSON por corrida: `tablas` (filtro WHERE con binds `:sol`, `:mora`, `:sin`, `:t0`...), `casos` e `invariantes`. Toma como modelo la de registro. La plantilla de la colección es cualquier colección generada del adapter (aporta token, cabeceras, v2/v3 y helpers).

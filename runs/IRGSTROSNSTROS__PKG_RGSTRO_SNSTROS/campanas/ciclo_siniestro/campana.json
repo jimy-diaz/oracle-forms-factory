@@ -1,6 +1,6 @@
 {
   "nombre": "ciclo_siniestro",
-  "descripcion": "Alta, borrado de concepto y anulación sobre el mismo siniestro, en 4 ramas (retirada con dos conceptos, retirada con uno, retirada con conceptos digitados y avisos, estudiada nunca asegurada). Fuera de alcance: la rama vigente (D-8, rechaza 1022) y la modificación (D-20, rechaza 1022). Elige solicitudes libres (0 avisos y 0 deudas para la mora) con EXITO_CONTROLADO/consultas_candidatas_alta.sql; los pasos siguientes de cada cadena usan la solicitud, la sucursal y la mora de su cadena (variables sol_X, suc_X y mora_X, fechas AAAA-MM-DD).",
+  "descripcion": "Alta, borrado de concepto y anulación sobre el mismo siniestro, en 4 ramas (retirada con dos conceptos, retirada con uno, retirada con conceptos digitados y avisos, estudiada nunca asegurada). Fuera de alcance: la rama vigente (D-8, rechaza 1022) y la modificación (D-20, rechaza 1022). Elige solicitudes libres (0 avisos y 0 deudas para la mora) con EXITO_CONTROLADO/consultas_candidatas_alta.sql; los pasos siguientes de cada cadena usan la solicitud, la sucursal y la mora de su cadena (variables sol_X, suc_X y mora_X, fechas AAAA-MM-DD). Orden: primero las 5 altas, luego los borrados y al final las anulaciones, para que el job de cobranza (que crea el caso de cobranza que anular necesita) corra mientras newman sigue con otras cadenas.",
   "esquema": "ADMSISA",
   "paquete_api": "PKG_RGSTRO_SNSTROS_API",
   "host_desarrollo": "10.1.2.76",
@@ -15,22 +15,22 @@
   "minimo_ramas": 3,
   "variables": {
     "usuario": "QA_EXITO_CTRL",
-    "aviso": "POR_DEFINIR",
-    "sol_A": "POR_DEFINIR",
-    "suc_A": "POR_DEFINIR",
-    "mora_A": "POR_DEFINIR",
-    "sol_B": "POR_DEFINIR",
-    "suc_B": "POR_DEFINIR",
-    "mora_B": "POR_DEFINIR",
-    "sol_C": "POR_DEFINIR",
-    "suc_C": "POR_DEFINIR",
-    "mora_C": "POR_DEFINIR",
-    "sol_D": "POR_DEFINIR",
-    "suc_D": "POR_DEFINIR",
-    "mora_D": "POR_DEFINIR",
-    "sol_E": "POR_DEFINIR",
-    "suc_E": "POR_DEFINIR",
-    "mora_E": "POR_DEFINIR"
+    "aviso": "2026-12-16",
+    "sol_A": "10668687",
+    "suc_A": "7610",
+    "mora_A": "2026-12-06",
+    "sol_B": "11445158",
+    "suc_B": "2501",
+    "mora_B": "2026-12-06",
+    "sol_C": "6423443",
+    "suc_C": "6612",
+    "mora_C": "2026-12-06",
+    "sol_D": "10812209",
+    "suc_D": "6811",
+    "mora_D": "2026-12-06",
+    "sol_E": "649451",
+    "suc_E": "2501",
+    "mora_E": "2026-12-06"
   },
   "casos": [
     {
@@ -74,47 +74,6 @@
       }
     },
     {
-      "id": "A2",
-      "rama": "retirada_ciclo",
-      "operacion": "PRC_BORRAR_CONCEPTO_API",
-      "depende_de": "A1",
-      "descripcion": "Borra el concepto RE02 del siniestro de A1 (debe quedar otro concepto: RN-NEW-104).",
-      "parametros": {
-        "p_usuario": "{{usuario}}",
-        "p_nmro_slctud": "#{{sol_A}}",
-        "p_fcha_mra": "{{mora_A}}",
-        "p_nmro_snstro": "#{{caso:A1.P_NMRO_SNSTRO_OUT}}",
-        "p_ram_cdgo": "12",
-        "p_cdgo_ampro": "01",
-        "p_cncpto_vlor": "RE02"
-      },
-      "binds": {
-        "cncpto": "RE02"
-      },
-      "esperado": {
-        "codigo": 0,
-        "mensaje": "Concepto borrado"
-      }
-    },
-    {
-      "id": "A3",
-      "rama": "retirada_ciclo",
-      "operacion": "PRC_ANULAR_SINIESTRO_API",
-      "depende_de": "A2",
-      "descripcion": "Anula el siniestro de A1.",
-      "parametros": {
-        "p_usuario": "{{usuario}}",
-        "p_nmro_slctud": "#{{sol_A}}",
-        "p_fcha_mra": "{{mora_A}}",
-        "p_nmro_snstro": "#{{caso:A1.P_NMRO_SNSTRO_OUT}}",
-        "p_ram_cdgo": "12"
-      },
-      "esperado": {
-        "codigo": 0,
-        "mensaje": "El siniestro ha sido anulado"
-      }
-    },
-    {
       "id": "B1",
       "rama": "retirada_ciclo",
       "operacion": "PRC_REGISTRAR_SINIESTRO_API",
@@ -152,47 +111,6 @@
           "5001",
           "5020"
         ]
-      }
-    },
-    {
-      "id": "B2",
-      "rama": "retirada_ciclo",
-      "operacion": "PRC_BORRAR_CONCEPTO_API",
-      "depende_de": "B1",
-      "descripcion": "Borra el concepto RE02 del siniestro de B1 (debe quedar otro concepto: RN-NEW-104).",
-      "parametros": {
-        "p_usuario": "{{usuario}}",
-        "p_nmro_slctud": "#{{sol_B}}",
-        "p_fcha_mra": "{{mora_B}}",
-        "p_nmro_snstro": "#{{caso:B1.P_NMRO_SNSTRO_OUT}}",
-        "p_ram_cdgo": "12",
-        "p_cdgo_ampro": "01",
-        "p_cncpto_vlor": "RE02"
-      },
-      "binds": {
-        "cncpto": "RE02"
-      },
-      "esperado": {
-        "codigo": 0,
-        "mensaje": "Concepto borrado"
-      }
-    },
-    {
-      "id": "B3",
-      "rama": "retirada_ciclo",
-      "operacion": "PRC_ANULAR_SINIESTRO_API",
-      "depende_de": "B2",
-      "descripcion": "Anula el siniestro de B1.",
-      "parametros": {
-        "p_usuario": "{{usuario}}",
-        "p_nmro_slctud": "#{{sol_B}}",
-        "p_fcha_mra": "{{mora_B}}",
-        "p_nmro_snstro": "#{{caso:B1.P_NMRO_SNSTRO_OUT}}",
-        "p_ram_cdgo": "12"
-      },
-      "esperado": {
-        "codigo": 0,
-        "mensaje": "El siniestro ha sido anulado"
       }
     },
     {
@@ -236,24 +154,6 @@
       }
     },
     {
-      "id": "C2",
-      "rama": "retirada_anulacion",
-      "operacion": "PRC_ANULAR_SINIESTRO_API",
-      "depende_de": "C1",
-      "descripcion": "Anula el siniestro de C1.",
-      "parametros": {
-        "p_usuario": "{{usuario}}",
-        "p_nmro_slctud": "#{{sol_C}}",
-        "p_fcha_mra": "{{mora_C}}",
-        "p_nmro_snstro": "#{{caso:C1.P_NMRO_SNSTRO_OUT}}",
-        "p_ram_cdgo": "12"
-      },
-      "esperado": {
-        "codigo": 0,
-        "mensaje": "El siniestro ha sido anulado"
-      }
-    },
-    {
       "id": "D1",
       "rama": "retirada_digitada_avisos",
       "operacion": "PRC_REGISTRAR_SINIESTRO_API",
@@ -294,24 +194,6 @@
       }
     },
     {
-      "id": "D2",
-      "rama": "retirada_digitada_avisos",
-      "operacion": "PRC_ANULAR_SINIESTRO_API",
-      "depende_de": "D1",
-      "descripcion": "Anula el siniestro de D1.",
-      "parametros": {
-        "p_usuario": "{{usuario}}",
-        "p_nmro_slctud": "#{{sol_D}}",
-        "p_fcha_mra": "{{mora_D}}",
-        "p_nmro_snstro": "#{{caso:D1.P_NMRO_SNSTRO_OUT}}",
-        "p_ram_cdgo": "12"
-      },
-      "esperado": {
-        "codigo": 0,
-        "mensaje": "El siniestro ha sido anulado"
-      }
-    },
-    {
       "id": "E1",
       "rama": "estudiada_digitada",
       "operacion": "PRC_REGISTRAR_SINIESTRO_API",
@@ -349,11 +231,173 @@
       }
     },
     {
+      "id": "A2",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_BORRAR_CONCEPTO_API",
+      "depende_de": "A1",
+      "descripcion": "Borra el concepto RE02 del siniestro de A1 (debe quedar otro concepto: RN-NEW-104).",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_A}}",
+        "p_fcha_mra": "{{mora_A}}",
+        "p_nmro_snstro": "#{{caso:A1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12",
+        "p_cdgo_ampro": "01",
+        "p_cncpto_vlor": "RE02"
+      },
+      "binds": {
+        "cncpto": "RE02"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Concepto borrado"
+      }
+    },
+    {
+      "id": "B2",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_BORRAR_CONCEPTO_API",
+      "depende_de": "B1",
+      "descripcion": "Borra el concepto RE02 del siniestro de B1 (debe quedar otro concepto: RN-NEW-104).",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_B}}",
+        "p_fcha_mra": "{{mora_B}}",
+        "p_nmro_snstro": "#{{caso:B1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12",
+        "p_cdgo_ampro": "01",
+        "p_cncpto_vlor": "RE02"
+      },
+      "binds": {
+        "cncpto": "RE02"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "Concepto borrado"
+      }
+    },
+    {
+      "id": "A3",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "A2",
+      "descripcion": "Anula el siniestro de A1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_A}}",
+        "p_fcha_mra": "{{mora_A}}",
+        "p_nmro_snstro": "#{{caso:A1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      },
+      "esperado_ensayo": {
+        "codigo": 1301,
+        "regla": "RN-234-C"
+      },
+      "espera_despues_de": "A1",
+      "espera_segundos": 360,
+      "solo_commit_tablas": [
+        "ESTDOS_SNSTROS",
+        "ESTDOS_DDAS_VGNTES",
+        "DEUDAS_CLIENTES"
+      ]
+    },
+    {
+      "id": "B3",
+      "rama": "retirada_ciclo",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "B2",
+      "descripcion": "Anula el siniestro de B1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_B}}",
+        "p_fcha_mra": "{{mora_B}}",
+        "p_nmro_snstro": "#{{caso:B1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      },
+      "esperado_ensayo": {
+        "codigo": 1301,
+        "regla": "RN-234-C"
+      },
+      "espera_despues_de": "B1",
+      "espera_segundos": 360,
+      "solo_commit_tablas": [
+        "ESTDOS_SNSTROS",
+        "ESTDOS_DDAS_VGNTES",
+        "DEUDAS_CLIENTES"
+      ]
+    },
+    {
+      "id": "C2",
+      "rama": "retirada_anulacion",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "C1",
+      "descripcion": "Anula el siniestro de C1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_C}}",
+        "p_fcha_mra": "{{mora_C}}",
+        "p_nmro_snstro": "#{{caso:C1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      },
+      "esperado_ensayo": {
+        "codigo": 1301,
+        "regla": "RN-234-C"
+      },
+      "espera_despues_de": "C1",
+      "espera_segundos": 360,
+      "solo_commit_tablas": [
+        "ESTDOS_SNSTROS",
+        "ESTDOS_DDAS_VGNTES",
+        "DEUDAS_CLIENTES"
+      ]
+    },
+    {
+      "id": "D2",
+      "rama": "retirada_digitada_avisos",
+      "operacion": "PRC_ANULAR_SINIESTRO_API",
+      "depende_de": "D1",
+      "descripcion": "Anula el siniestro de D1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.",
+      "parametros": {
+        "p_usuario": "{{usuario}}",
+        "p_nmro_slctud": "#{{sol_D}}",
+        "p_fcha_mra": "{{mora_D}}",
+        "p_nmro_snstro": "#{{caso:D1.P_NMRO_SNSTRO_OUT}}",
+        "p_ram_cdgo": "12"
+      },
+      "esperado": {
+        "codigo": 0,
+        "mensaje": "El siniestro ha sido anulado"
+      },
+      "esperado_ensayo": {
+        "codigo": 1301,
+        "regla": "RN-234-C"
+      },
+      "espera_despues_de": "D1",
+      "espera_segundos": 360,
+      "solo_commit_tablas": [
+        "ESTDOS_SNSTROS",
+        "ESTDOS_DDAS_VGNTES",
+        "DEUDAS_CLIENTES"
+      ]
+    },
+    {
       "id": "E2",
       "rama": "estudiada_digitada",
       "operacion": "PRC_ANULAR_SINIESTRO_API",
       "depende_de": "E1",
-      "descripcion": "Anula el siniestro de E1.",
+      "descripcion": "Anula el siniestro de E1. En el ensayo da 1301 (RN-234-C): el caso de cobranza lo crea un job unos minutos después del COMMIT del alta, así que con newman espera 360 s desde el alta.",
       "parametros": {
         "p_usuario": "{{usuario}}",
         "p_nmro_slctud": "#{{sol_E}}",
@@ -364,7 +408,18 @@
       "esperado": {
         "codigo": 0,
         "mensaje": "El siniestro ha sido anulado"
-      }
+      },
+      "esperado_ensayo": {
+        "codigo": 1301,
+        "regla": "RN-234-C"
+      },
+      "espera_despues_de": "E1",
+      "espera_segundos": 360,
+      "solo_commit_tablas": [
+        "ESTDOS_SNSTROS",
+        "ESTDOS_DDAS_VGNTES",
+        "DEUDAS_CLIENTES"
+      ]
     }
   ],
   "tablas": [

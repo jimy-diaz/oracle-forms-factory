@@ -4,7 +4,7 @@
 **Alcance:** F2, F3, F4, F5, F6, F8, F9, F10, F11, F12, F15, F16, F17  
 **Reglas:** 417 (307 aplican, 110 descartadas)  
 **Catálogo:** aprobado por jidiaz el 2026-11-18 (vigente)  
-**Generado por la fábrica de reglas:** 2026-12-14
+**Generado por la fábrica de reglas:** 2026-12-18
 
 > Resumen de las reglas extraídas del código y la documentación de la forma, con un título corto por regla (la primera frase de su descripción; se puede reemplazar en `reglas_titulos.json`). Cada RN enlaza a su ficha en [DETALLE_REGLAS.md](DETALLE_REGLAS.md), con la descripción completa, la condición, el origen en la forma y lo que la conecta con el diseño, las preguntas abiertas y las decisiones del aprobador.
 
@@ -839,3 +839,13 @@
 - DA-35: un canon o cuota digitados sin periodos se registran sin liquidación (D-15)
 - DA-36: reglas evaluadas con los datos ya cargados en la modificación y en los conceptos (D-16, D-18 y D-20)
 - DA-37: consulta de un siniestro existente, póliza y mora no modificables y cambio de liquidación sin periodos (D-17, D-19, D-21 y D-22)
+- DA-38: el filtro de estado de cuenta R de RN-NEW-90 aplica solo a los conceptos digitados (D-8)
+- DA-39: el periodo 2 sin fecha desde no se envía a liquidación (D-23)
+- DA-40: RE01 conserva el valor calculado por CALCULAR_DESFASE y no el desfase total (D-24)
+- DA-41: estado "Verificado por código" para los casos de falla de base que no se pueden provocar en DEV
+- DA-42: resultado esperado de 20 casos de falla de base ajustado al comportamiento del paquete
+- DA-43: `TC-RN-208-B-1` se acepta con 1101 y queda ejecutado
+- DA-44: con aviso de aumento la modificación iguala el constituido de 01 y 02 al avisado (D-42)
+- DA-46: los totales y la edición de un concepto registrado se calculan con EXISTE ya marcado (D-43)
+- DA-47: estado "No aplica a la API" para los casos sin resultado observable en la API
+- DA-48: TC-RN-148-1 y TC-RN-149-1 esperan 1111 (corrige DA-42 para estos dos casos)

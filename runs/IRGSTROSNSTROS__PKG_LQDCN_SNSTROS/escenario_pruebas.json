@@ -12,61 +12,198 @@
   "P_VLOR_AVSDO_PREVIO": 100000,
   "P_ADICIONALES": "N"
  },
- "operaciones_solo_lectura": ["PRC_VALIDAR_EDICION_CONCEPTO"],
- "operaciones_con_rollback": ["PRC_GENERAR_LIQUIDACION", "PRC_CAMBIAR_LIQUIDACION", "PRC_BORRAR_LIQUIDACION_CONCEPTO", "PRC_VALIDAR_CUOTA", "PRC_CAMBIAR_SEGURO"],
+ "operaciones_solo_lectura": [
+  "PRC_VALIDAR_EDICION_CONCEPTO"
+ ],
+ "operaciones_con_rollback": [
+  "PRC_GENERAR_LIQUIDACION",
+  "PRC_CAMBIAR_LIQUIDACION",
+  "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+  "PRC_VALIDAR_CUOTA",
+  "PRC_CAMBIAR_SEGURO"
+ ],
  "vigilancia_escritura": [
-  {"tabla": "AVSOS_SNSTROS", "columna": "SNA_USRIO"},
-  {"tabla": "AMPROS_SNSTROS", "columna": "AMS_USRIO"},
-  {"tabla": "AMNTOS_SNSTROS", "columna": "AMN_USRIO"},
-  {"tabla": "DDAS_VGNTES_ARRNDMNTOS", "columna": "DVA_USRIO"},
-  {"tabla": "VLRES_SNSTROS", "columna": "VSN_USRIO"},
-  {"tabla": "RSGOS_VGNTES_AVLOR", "columna": "RVL_USRIO"}
+  {
+   "tabla": "AVSOS_SNSTROS",
+   "columna": "SNA_USRIO"
+  },
+  {
+   "tabla": "AMPROS_SNSTROS",
+   "columna": "AMS_USRIO"
+  },
+  {
+   "tabla": "AMNTOS_SNSTROS",
+   "columna": "AMN_USRIO"
+  },
+  {
+   "tabla": "DDAS_VGNTES_ARRNDMNTOS",
+   "columna": "DVA_USRIO"
+  },
+  {
+   "tabla": "VLRES_SNSTROS",
+   "columna": "VSN_USRIO"
+  },
+  {
+   "tabla": "RSGOS_VGNTES_AVLOR",
+   "columna": "RVL_USRIO"
+  }
  ],
  "casos": [
-  {"id": "TC-RN-094-1",
-   "entrada": {"P_CNCPTO_VLOR": "01", "P_VLOR_AVSDO": 100000},
-   "datos": "Siniestro 2026101484 (solicitud 6341511): el concepto 01 (canon, tipo S) está registrado con 1 período y avisado 1.900.711. Un avisado de 100.000 difiere del guardado."},
-  {"id": "TC-RN-NEW-06-1",
-   "entrada": {"P_NMRO_SLCTUD": 10825099, "P_NMRO_SNSTRO": 2026101482, "P_FCHA_MRA": "2026-09-01", "P_CNCPTO_VLOR": "RE01", "P_VLOR_AVSDO": 100000},
-   "datos": "Siniestro 2026101482 (solicitud 10825099): el concepto RE01 (recuperación canon, tipo R) está registrado con 1 período y avisado 1.439.000. Al no ser de tipo S el rechazo es el genérico de concepto registrado."},
-  {"id": "TC-RN-099-1",
-   "entrada": {"P_NMRO_SLCTUD": 10825099, "P_NMRO_SNSTRO": 2026101482, "P_FCHA_MRA": "2026-09-01", "P_CNCPTO_VLOR": "RE01", "P_VLOR_AVSDO": 0, "P_VLOR_AVSDO_PREVIO": 1439000},
-   "datos": "Recuperación RE01 (tipo R) del siniestro 2026101482 llevada a 0. Corta en la fase de validación de cambiar seguro, antes de PRC_NOVEDADES."},
-  {"id": "TC-RN-098-1",
-   "entrada": {"P_NMRO_SLCTUD": 12450648, "P_NMRO_SNSTRO": 2026087064, "P_FCHA_MRA": "2026-09-01", "P_CDGO_AMPRO": "12", "P_CNCPTO_VLOR": "C02", "P_VLOR_AVSDO": 150000, "P_VLOR_AVSDO_PREVIO": 113400},
-   "datos": "Siniestro 2026087064 (solicitud 12450648, póliza 503944, amparo 12): concepto C02 (tipo S, sin concepto de recuperación mensual en VLRES_PRDCTO), 1 período, constituido 113.400 y asegurado vigente 113.400. Un avisado de 150.000 supera ambos. Corta en la fase de validación, antes de PRC_NOVEDADES."},
-  {"id": "TC-RN-205-1",
-   "entrada": {"P_CNCPTO_VLOR": "01", "P_VLOR_AVSDO": 0, "P_VLOR_AVSDO_PREVIO": 1900711},
-   "datos": "Concepto 01 del siniestro 2026101484 (tipo S, avisado guardado 1.900.711) llevado a 0. Pasa la validación y corta en el primer paso del aumento (PRC_VALIDAR_AVISADO_NO_CERO), antes de consultar el período y de PRC_NOVEDADES."},
-  {"id": "TC-RN-222-1", "operacion": "PRC_GENERAR_LIQUIDACION",
-   "entrada": {"P_CNCPTO_VLOR": "01", "P_VLOR_AVSDO": 0, "P_FCHA_DSDE1": "2026-10-01", "P_FCHA_HSTA1": "2026-10-30", "P_VLOR1": 100000, "P_DIAS1": 30},
-   "datos": "Concepto 01 del siniestro 2026101484 (póliza 1836, tarifa M, forma de giro 20 con fecha de pago vigente). Con avisado 0 el valor a liquidar del período 1 es 0."},
-  {"id": "TC-RN-223-1", "operacion": "PRC_GENERAR_LIQUIDACION",
-   "entrada": {"P_CNCPTO_VLOR": "01", "P_VLOR_AVSDO": 100000, "P_FCHA_DSDE1": "2026-10-01", "P_FCHA_HSTA1": "2026-12-30", "P_VLOR1": 100000, "P_DIAS1": 90},
-   "datos": "Concepto 01 del siniestro 2026101484, sin fecha de desocupación. Con tarifa M los días se recalculan con FU_RESTA_MES30 del 2026-10-01 al 2026-12-30: 90 días, más de 60."},
-  {"id": "TC-RN-220-B-1", "operacion": "PRC_GENERAR_LIQUIDACION",
-   "entrada": {"P_CNCPTO_VLOR": "01", "P_VLOR_AVSDO": 300000, "P_RETIRO": "S", "P_CAMBIO_FECHA": "N", "P_FCHA_DSDE1": "2026-10-01", "P_FCHA_HSTA1": "2026-10-30", "P_VLOR1": 100000, "P_DIAS1": 30, "P_FCHA_DSDE2": "2026-12-01", "P_FCHA_HSTA2": "2026-12-30", "P_VLOR2": 100000, "P_DIAS2": 30},
-   "datos": "Siniestro 2026101484, mora día 01, solicitud marcada como retirada y sin cambio de fecha. Los dos períodos tienen el mismo valor: RN-216-B los unifica y, por ser mora día 01, el desde pasa a 2026-12-01 con el hasta en 2026-10-30. FU_RESTA_MES30 devuelve mensaje y, por ser retiro, se rechaza."},
-  {"id": "TC-RN-220-A-1", "operacion": "PRC_GENERAR_LIQUIDACION",
-   "entrada": {"P_NMRO_SLCTUD": 10825099, "P_NMRO_SNSTRO": 2026101482, "P_FCHA_MRA": "2026-09-01", "P_CNCPTO_VLOR": "01", "P_VLOR_AVSDO": 300000, "P_FCHA_DSDE1": "2026-09-01", "P_FCHA_HSTA1": "2026-09-30", "P_VLOR1": 100000, "P_DIAS1": 30, "P_FCHA_DSDE2": "2026-11-01", "P_FCHA_HSTA2": "2026-11-30", "P_VLOR2": 100000, "P_DIAS2": 30},
-   "datos": "Siniestro 2026101482 (solicitud 10825099): el concepto 01 está registrado con 2 períodos (VSN_PRDOS = 2), mora día 01 y póliza 1836 con tarifa M. La unificación deja el desde en 2026-11-01 y el hasta en 2026-09-30; con 2 períodos se evalúa el mensaje de FU_RESTA_MES30."},
-  {"id": "TC-RN-NEW-12-1",
-   "entrada": {"P_NMRO_SLCTUD": 5235469, "P_NMRO_SNSTRO": 2015051895, "P_FCHA_MRA": "2015-09-25", "P_CNCPTO_VLOR": "01"},
-   "datos": "Siniestro 2015051895 (solicitud 5235469) de la póliza 10682, con forma de giro 1: su orden de fecha 3 tiene fechas de pago pero todas cerradas (estado C), así que PKG_SINIESTROS.FUN_FCHA_PAGO devuelve nulo. Borrar corta ahí, antes de borrar aumentos y liquidaciones."},
-  {"id": "TC-RN-211-1",
-   "entrada": {"P_NMRO_SLCTUD": 7318117, "P_NMRO_SNSTRO": 2026088858, "P_FCHA_MRA": "2026-09-01"},
-   "datos": "Siniestro 2026088858 (solicitud 7318117, mora 2026-09-01): tiene un aumento de canon (01) el 2026-09-01 y dos aumentos de cuota (02) ese mismo día. La búsqueda del aumento de cuota devuelve dos filas. No hay aumentos de canon sin cuota, así que no se inserta nada antes del rechazo."},
-  {"id": "TC-HALLAZGO-D37-1", "operacion": "PRC_CAMBIAR_LIQUIDACION", "regla": "RN-NEW-18", "esperado": {"codigo": 1011, "constante": "C_ERR_FECHA_DESDE_MENOR_MORA", "categoria": "VALIDACION", "http": 422},
-   "entrada": {"P_NMRO_SLCTUD": 7784756, "P_NMRO_SNSTRO": 2026095834, "P_FCHA_MRA": "2026-09-01", "P_CNCPTO_VLOR": "01", "P_VLOR_AVSDO": 1477990, "P_VLOR_AVSDO_PREVIO": 2955980, "P_FCHA_DSDE1": "2026-08-01", "P_FCHA_HSTA1": "2026-09-30"},
-   "datos": "Siniestro 2026095834 (solicitud 7784756, póliza 14101, aviso con aumento A): el concepto 01 tiene 2 períodos y avisado total 2.955.980. Un avisado mensual de 1.477.990 deja el total igual (1.477.990 x 2).",
-   "nota": "Hallazgo D-37: el paquete compara el avisado mensual con el total previo y entra al cambio de liquidación aunque el total no cambió. La forma compara totales (SVE_VSN_VLOR_AVSDO contra VSN_VLOR_AVSDO) y no llamaría a PR_CAMBIA_LIQUIDACION. El 1011 es el comportamiento actual; con la corrección el caso termina OK sin hacer nada y hay que retirarlo o cambiarle el dato."}
+  {
+   "id": "TC-RN-094-1",
+   "entrada": {
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 100000
+   },
+   "datos": "Siniestro 2026101484 (solicitud 6341511): el concepto 01 (canon, tipo S) está registrado con 1 período y avisado 1.900.711. Un avisado de 100.000 difiere del guardado."
+  },
+  {
+   "id": "TC-RN-NEW-06-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10825099,
+    "P_NMRO_SNSTRO": 2026101482,
+    "P_FCHA_MRA": "2026-09-01",
+    "P_CNCPTO_VLOR": "RE01",
+    "P_VLOR_AVSDO": 100000
+   },
+   "datos": "Siniestro 2026101482 (solicitud 10825099): el concepto RE01 (recuperación canon, tipo R) está registrado con 1 período y avisado 1.439.000. Al no ser de tipo S el rechazo es el genérico de concepto registrado."
+  },
+  {
+   "id": "TC-RN-099-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10825099,
+    "P_NMRO_SNSTRO": 2026101482,
+    "P_FCHA_MRA": "2026-09-01",
+    "P_CNCPTO_VLOR": "RE01",
+    "P_VLOR_AVSDO": 0,
+    "P_VLOR_AVSDO_PREVIO": 1439000
+   },
+   "datos": "Recuperación RE01 (tipo R) del siniestro 2026101482 llevada a 0. Corta en la fase de validación de cambiar seguro, antes de PRC_NOVEDADES."
+  },
+  {
+   "id": "TC-RN-098-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 12450648,
+    "P_NMRO_SNSTRO": 2026087064,
+    "P_FCHA_MRA": "2026-09-01",
+    "P_CDGO_AMPRO": "12",
+    "P_CNCPTO_VLOR": "C02",
+    "P_VLOR_AVSDO": 150000,
+    "P_VLOR_AVSDO_PREVIO": 113400
+   },
+   "datos": "Siniestro 2026087064 (solicitud 12450648, póliza 503944, amparo 12): concepto C02 (tipo S, sin concepto de recuperación mensual en VLRES_PRDCTO), 1 período, constituido 113.400 y asegurado vigente 113.400. Un avisado de 150.000 supera ambos. Corta en la fase de validación, antes de PRC_NOVEDADES."
+  },
+  {
+   "id": "TC-RN-205-1",
+   "entrada": {
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 0,
+    "P_VLOR_AVSDO_PREVIO": 1900711
+   },
+   "datos": "Concepto 01 del siniestro 2026101484 (tipo S, avisado guardado 1.900.711) llevado a 0. Pasa la validación y corta en el primer paso del aumento (PRC_VALIDAR_AVISADO_NO_CERO), antes de consultar el período y de PRC_NOVEDADES."
+  },
+  {
+   "id": "TC-RN-222-1",
+   "operacion": "PRC_GENERAR_LIQUIDACION",
+   "entrada": {
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 0,
+    "P_FCHA_DSDE1": "2026-10-01",
+    "P_FCHA_HSTA1": "2026-10-30",
+    "P_VLOR1": 100000,
+    "P_DIAS1": 30
+   },
+   "datos": "Concepto 01 del siniestro 2026101484 (póliza 1836, tarifa M, forma de giro 20 con fecha de pago vigente). Con avisado 0 el valor a liquidar del período 1 es 0."
+  },
+  {
+   "id": "TC-RN-223-1",
+   "operacion": "PRC_GENERAR_LIQUIDACION",
+   "entrada": {
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 100000,
+    "P_FCHA_DSDE1": "2026-10-01",
+    "P_FCHA_HSTA1": "2026-12-30",
+    "P_VLOR1": 100000,
+    "P_DIAS1": 90
+   },
+   "datos": "Concepto 01 del siniestro 2026101484, sin fecha de desocupación. Con tarifa M los días se recalculan con FU_RESTA_MES30 del 2026-10-01 al 2026-12-30: 90 días, más de 60."
+  },
+  {
+   "id": "TC-RN-220-B-1",
+   "operacion": "PRC_GENERAR_LIQUIDACION",
+   "entrada": {
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 300000,
+    "P_RETIRO": "S",
+    "P_CAMBIO_FECHA": "N",
+    "P_FCHA_DSDE1": "2026-10-01",
+    "P_FCHA_HSTA1": "2026-10-30",
+    "P_VLOR1": 100000,
+    "P_DIAS1": 30,
+    "P_FCHA_DSDE2": "2026-12-01",
+    "P_FCHA_HSTA2": "2026-12-30",
+    "P_VLOR2": 100000,
+    "P_DIAS2": 30
+   },
+   "datos": "Siniestro 2026101484, mora día 01, solicitud marcada como retirada y sin cambio de fecha. Los dos períodos tienen el mismo valor: RN-216-B los unifica y, por ser mora día 01, el desde pasa a 2026-12-01 con el hasta en 2026-10-30. FU_RESTA_MES30 devuelve mensaje y, por ser retiro, se rechaza."
+  },
+  {
+   "id": "TC-RN-220-A-1",
+   "operacion": "PRC_GENERAR_LIQUIDACION",
+   "entrada": {
+    "P_NMRO_SLCTUD": 10825099,
+    "P_NMRO_SNSTRO": 2026101482,
+    "P_FCHA_MRA": "2026-09-01",
+    "P_CNCPTO_VLOR": "01",
+    "P_VLOR_AVSDO": 300000,
+    "P_FCHA_DSDE1": "2026-09-01",
+    "P_FCHA_HSTA1": "2026-09-30",
+    "P_VLOR1": 100000,
+    "P_DIAS1": 30,
+    "P_FCHA_DSDE2": "2026-11-01",
+    "P_FCHA_HSTA2": "2026-11-30",
+    "P_VLOR2": 100000,
+    "P_DIAS2": 30
+   },
+   "datos": "Siniestro 2026101482 (solicitud 10825099): el concepto 01 está registrado con 2 períodos (VSN_PRDOS = 2), mora día 01 y póliza 1836 con tarifa M. La unificación deja el desde en 2026-11-01 y el hasta en 2026-09-30; con 2 períodos se evalúa el mensaje de FU_RESTA_MES30."
+  },
+  {
+   "id": "TC-RN-NEW-12-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 5235469,
+    "P_NMRO_SNSTRO": 2015051895,
+    "P_FCHA_MRA": "2015-09-25",
+    "P_CNCPTO_VLOR": "01"
+   },
+   "datos": "Siniestro 2015051895 (solicitud 5235469) de la póliza 10682, con forma de giro 1: su orden de fecha 3 tiene fechas de pago pero todas cerradas (estado C), así que PKG_SINIESTROS.FUN_FCHA_PAGO devuelve nulo. Borrar corta ahí, antes de borrar aumentos y liquidaciones."
+  },
+  {
+   "id": "TC-RN-211-1",
+   "entrada": {
+    "P_NMRO_SLCTUD": 7318117,
+    "P_NMRO_SNSTRO": 2026088858,
+    "P_FCHA_MRA": "2026-09-01"
+   },
+   "datos": "Siniestro 2026088858 (solicitud 7318117, mora 2026-09-01): tiene un aumento de canon (01) el 2026-09-01 y dos aumentos de cuota (02) ese mismo día. La búsqueda del aumento de cuota devuelve dos filas. No hay aumentos de canon sin cuota, así que no se inserta nada antes del rechazo."
+  }
  ],
  "datos": {
   "fuente": "Consultas de solo lectura con oracle-sai el 2026-11-25 (camino feliz) y el 2026-12-14 (casos de rechazo)",
   "ramo": "12",
   "polizas": "1836 y 14101 (forma de giro 20, fecha de pago vigente, tarifa M en el amparo 01); 503944 (forma de giro 13); 10682 (forma de giro 1, sin fechas de pago vigentes)",
   "concepto": "03 (servicios públicos, tipo S) en el camino feliz. Sin fila en VLRES_SNSTROS para este siniestro, así que la edición no se rechaza y devuelve 0",
-  "alternativas": [[10667880, 2026101483, "2026-11-01"], [10825099, 2026101482, "2026-09-01"]]
+  "alternativas": [
+   [
+    10667880,
+    2026101483,
+    "2026-11-01"
+   ],
+   [
+    10825099,
+    2026101482,
+    "2026-09-01"
+   ]
+  ]
  },
  "operaciones_que_escriben": "Generar, cambiar y borrar liquidación y cambiar seguro solo corren en casos que esperan un rechazo, con P_CONFIRMAR FALSE y ROLLBACK. Cambiar seguro solo se usa con rechazos que cortan antes de PKG_OPERACION.PRC_NOVEDADES, porque esa rutina llega a TASAS, que hace COMMIT (RN-099, RN-098 y RN-205). Validar cuota se prueba con el rechazo de dos aumentos de cuota el mismo día (RN-211), que corta antes de insertar."
 }

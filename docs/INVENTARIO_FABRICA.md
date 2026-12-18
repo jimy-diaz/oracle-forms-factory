@@ -2,7 +2,7 @@
 
 > Generado por `python -X utf8 tools/inventario_fabrica.py`. No se edita a mano: la prueba `tests/test_inventario_fabrica.py` falla si queda desactualizado.
 
-Fases: 26 · Agentes: 9 · Skills: 13 · Steering: 5 · Hooks: 1 · Scripts en tools/: 42 (10 con prueba, 21 con una corrida o paquete escrito en el código).
+Fases: 26 · Agentes: 9 · Skills: 15 · Steering: 5 · Hooks: 1 · Scripts en tools/: 53 (10 con prueba, 25 con una corrida o paquete escrito en el código).
 
 ## Fases (`python orchestrator.py --fase <fase>`)
 
@@ -63,6 +63,7 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `factory-adapter-wrapper` | Diseña la capa escalar que permite consumir con el adapter SAI (comunes-adapter-sai-ms, ejecutor genérico de procedimientos) los paquetes que genera la fábrica Oracle Forms a PL/SQL, cuyas operaciones usan RECORD, colecciones, BOOLEAN y DATE. | adapter, comunes-adapter-sai-ms, postman, colección postman, envoltorio escalar, PRC_*_API, ejecutor genérico, consumir procedimiento |
 | `factory-barrido-casos` | Completa de forma masiva los casos de prueba de un paquete de la fábrica Oracle Forms a PL/SQL que están como plantilla, para que pasen a "Ejecutado" en la guía QA. | completar la suite, casos de prueba masivos, automatizar casos, barrido, plantilla, con datos y ejecutada, barrer_consulta, armar_escenario_consulta, cobertura de pruebas |
 | `factory-campana-commit` | Prepara, ensaya y verifica una campaña de pruebas con COMMIT en desarrollo para un paquete de la fábrica Oracle Forms a PL/SQL, con al menos 10 casos de al menos 3 ramas y cadenas alta, borrar concepto y anular sobre el mismo siniestro. | campaña, campana, newman, commit controlado, pruebas con commit, colección postman masiva, 10 datos, ensayo contra commit, invariantes, buscar bugs |
+| `factory-decisiones-catalogo` | Aplica las decisiones de la persona aprobadora que cambian qué se espera de un caso del catálogo de pruebas de un paquete de la fábrica Oracle Forms a PL/SQL, sin tocar design.json ni los gates. |  |
 | `factory-exito-controlado` | Prepara y ejecuta el caso de éxito controlado de un paquete de la fábrica Oracle Forms a PL/SQL en desarrollo (alta, cambio y anulación que sí escriben). | caso de exito, exito controlado, ensayo con rollback, candidatos, trazabilidad de tablas, alta real, p_confirmar S, sesion observadora, bitacora autonoma, limpieza DBA |
 | `factory-gate-review` | Prepara la revisión de un gate de la fábrica Oracle Forms a PL/SQL (Gate 1, catálogo de reglas; Gate 2, diseño del paquete). | revisar gate, gate 1, gate 2, aprobar reglas, aprobar diseño, guía del aprobador, decisiones del aprobador, preparar revisión |
 | `factory-guia-pruebas-pdf` | Redacta y genera el PDF "Guía de pruebas QA" de una forma de la fábrica Oracle Forms a PL/SQL (IRGSTROSNSTROS = registro + liquidación), con el estilo corporativo Bolívar. | PDF de pruebas, guía de pruebas QA, documentación QA, cómo probar los paquetes, GUIA_PRUEBAS_QA, generar_pdf_pruebas_qa |
@@ -70,6 +71,7 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `factory-referencia-calculo` | Da un resultado esperado independiente a los casos de cálculo (periodos, fechas, valores mensuales, recortes, desfases) de un paquete de la fábrica Oracle Forms a PL/SQL, tomando como referencia lo que la forma original calculó. | casos de calculo, resultado esperado, referencia historica, datos historicos, comparar con la forma, metodo B, periodos, recortes, valores mensuales, desfase, referencia_historica |
 | `factory-rule-tests` | Arma y ejecuta pruebas por regla de un paquete generado por la fábrica Oracle Forms a PL/SQL, desde Python y contra desarrollo, sin utPLSQL. | pruebas por regla, ejecutar_pruebas, escenario_pruebas, casos de prueba, pruebas_ejecutadas, PRUEBAS_EJECUTADAS, utPLSQL, probar reglas, test del paquete |
 | `factory-run-doctor` | Diagnostica una corrida de la fábrica Oracle Forms a PL/SQL que falló, está lenta o parece desactualizada. | corrida falló, fase en error, fábrica lenta, gate no vigente, diagnosticar corrida, run doctor, agente excedió, sesión vencida |
+| `factory-semillas-dba` | Diseña, comprueba y aprovecha semillas de datos de prueba que ejecuta una persona con rol de DBA en DEV para un paquete de la fábrica Oracle Forms a PL/SQL, cuando un caso no tiene dato en DEV (sin_dato). |  |
 | `oracle-dictionary-runner` | Ejecuta los pasos manuales de diccionario de la fábrica Oracle Forms a PL/SQL (pasos 2 a 4 de la receta del README). | diccionario, db_dictionary, diccionario_consultas, diccionario_resultados, tablas pendientes, columnas de la base, objetos_bd_pendientes |
 | `sai-negocio-contexto` | Explica el negocio de SAI (Sistema de Arrendamiento e Indemnizaciones, El Libertador y Seguros Bolívar) a quien no lo conoce: qué es el seguro de arrendamiento, el ciclo de vida de una solicitud, qué es un amparo, un concepto y un siniestro, qué dispara el flujo de registro de siniestros y qué hace cada procedimiento de PKG_RGSTRO_SNSTROS. | negocio, qué hace la compañía, amparo, siniestro, ciclo de vida, glosario, El Libertador, seguro de arrendamiento, onboarding, explicar el negocio |
 
@@ -106,7 +108,10 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `buscar_escenario.py` | no | no | no | - | Busca en desarrollo una entrada que dé el resultado esperado en una operación de solo lectura. |
 | `cache_generate_estado.py` | no | no | no | - | Dice qué pasos de `generate` (spec y sec_N) y `design` reutilizarían la caché y cuáles llamarían al agente. |
 | `campana.py` | sí | sí | sí | - | Campaña de pruebas con COMMIT en desarrollo: ensayo con ROLLBACK, colección newman y verificación contra la base. |
+| `campana_cambiar_seguro.py` | sí | sí | no | IRGSTROSNSTROS__PKG_LQDCN_SNSTROS | Campana con COMMIT de PRC_CAMBIAR_SEGURO de PKG_LQDCN_SNSTROS en desarrollo, sobre siniestros propios de prueba. |
+| `clasificar_complejidad.py` | sí | no | no | - | Clasifica los casos en plantilla de un paquete por complejidad de ejecución (de menor a mayor). |
 | `clasificar_no_ejecutables.py` | sí | no | sí | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Clasifica los casos en plantilla de una corrida y escribe `motivos_no_ejecutables.json`. |
+| `clasificar_olas.py` | sí | no | no | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Reparte los casos en plantilla de la forma en olas de esfuerzo (de menor a mayor). |
 | `cobertura_reglas_alta.py` | no | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS | Cobertura de reglas de PKG_RGSTRO_SNSTROS: que reglas alcanza el alta y cuales tienen caso de prueba. |
 | `comparar_fuente_bd.py` | no | no | no | - | Compara el cuerpo de un paquete en la base con una copia en disco (solo lectura), y la copia con otra. |
 | `consistencia_consulta_rgstro.py` | sí | no | no | - | Prueba de consistencia sin riesgo de la consulta de PKG_RGSTRO_SNSTROS (opción 3). |
@@ -114,18 +119,25 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `diagnostico_manuales.py` | no | no | no | ORGSNVDDES__PKG_NVDDES_AMPRS, PKG_NVDDES_AMPRS | Diagnóstico puntual: qué dice el diseño de AMPRS sobre CLIENTE_RESTRINGIDO y AMPROS_SNSTROS, y qué detecta verify sobre el cuerpo original generado (ensamblado de output/parts) frente al cuerpo corregido a mano. |
 | `ejecutar_bloque_traza.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS | Ejecuta un bloque de PRUEBAS_SQL_TRAZA.sql contra DEV y muestra la salida de DBMS_OUTPUT. |
 | `ejecutar_consultas_sql.py` | sí | no | no | - | Ejecuta un archivo de consultas de SOLO LECTURA contra desarrollo y muestra o guarda los resultados. |
+| `ensayar_liquidacion.py` | sí | no | no | IRGSTROSNSTROS__PKG_LQDCN_SNSTROS, PKG_LQDCN_SNSTROS | Ensayo con ROLLBACK de operaciones de PKG_LQDCN_SNSTROS que esperan exito (solo desarrollo). |
 | `ensayar_operacion_api.py` | sí | no | no | - | Ensaya con ROLLBACK una operación de la API delgada sobre un siniestro existente (solo desarrollo). |
+| `estado_cambio_seguro.py` | sí | no | no | - | Foto de solo lectura de un siniestro propio antes y despues de un caso de cambiar seguro (oraculo de las reglas). |
 | `generar_guia_qa.py` | sí | no | sí | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_LQDCN_SNSTROS | Genera la guia QA de una corrida: un HTML autonomo y los archivos para publicarla en Google Apps Script. |
 | `generar_pdf_pruebas_qa.py` | sí | no | sí | - | Genera el PDF "Guía de pruebas QA" de una forma, con el estilo corporativo Bolívar. |
 | `generar_postman_api.py` | sí | no | sí | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_NVDDES_SLCTDES | Genera la coleccion de Postman de `PKG_RGSTRO_SNSTROS_API` (capa escalar para el adapter SAI) a partir de las pruebas. |
 | `instrumentar_traza.py` | sí | no | no | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Instrumenta el cuerpo de un paquete de la fabrica con trazas DBMS_OUTPUT para depurar reglas en DEV. |
 | `inventario_fabrica.py` | sí | sí | sí | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Inventario de la fábrica: fases, agentes de Kiro, skills, steering, hooks y herramientas de tools/. |
+| `leer_rutina_bd.py` | no | no | no | - | Lee de ALL_SOURCE (solo lectura) el codigo de una rutina dentro de un paquete de la base. |
+| `marcar_no_aplica_api.py` | sí | no | no | - | Marca como "No aplica a la API" los casos en plantilla que no tienen un resultado observable en la API por diseño. |
+| `medir_alta_vigente.py` | sí | no | no | - | Mide, con ROLLBACK, lo que escribe el alta de una solicitud con riesgo vigente y lo compara con el oráculo de cada regla. |
 | `medir_briefs.py` | no | no | no | - | Compara, sin escribir nada ni llamar agentes, el código de la forma en los briefs de sección completos y compactos. |
 | `medir_logica.py` | no | no | no | - | Mide cuánta lógica tiene cada procedimiento de un .pkb, sin comentarios ni líneas vacías. |
+| `medir_modificar_desfase.py` | sí | no | no | - | Mide con ROLLBACK la modificación de los días de desfase de un siniestro propio con riesgo vigente (solo desarrollo). |
 | `perfilar_consulta.py` | sí | no | no | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Perfila la salida de PRC_CONSULTAR_SOLICITUD para solicitudes que ya dieron código 0 en el barrido. |
 | `probar_ajuste_tamanos.py` | no | no | no | - | Ensaya, sin escribir nada, el ajuste de tamaños que hace `generate` sobre las partes ya generadas de cada corrida. |
 | `probar_altas_lote.py` | sí | no | no | - | Ensayo en lote de altas de PKG_RGSTRO_SNSTROS_API (solo desarrollo, siempre con ROLLBACK). |
 | `probar_api_delgada.py` | sí | sí | sí | PKG_RGSTRO_SNSTROS | Prueba en desarrollo la capa delgada `PKG_RGSTRO_SNSTROS_API` con los mismos casos de las pruebas por regla. |
+| `probar_borrador_api_lqdcn.py` | no | no | no | IRGSTROSNSTROS__PKG_LQDCN_SNSTROS, PKG_LQDCN_SNSTROS | Prueba el borrador de PKG_LQDCN_SNSTROS_API sin crearlo en la base (solo desarrollo, con ROLLBACK). |
 | `probar_consulta.py` | no | no | no | - | Prueba de solo lectura de PRC_CONSULTAR_SOLICITUD sobre solicitudes reales de desarrollo. |
 | `probar_consulta_rgstro.py` | no | no | no | PKG_RGSTRO_SNSTROS | Prueba de solo lectura de PKG_RGSTRO_SNSTROS.PRC_CONSULTAR_SOLICITUD sobre solicitudes reales de desarrollo. |
 | `referencia_historica.py` | sí | no | sí | IRGSTROSNSTROS__PKG_RGSTRO_SNSTROS, PKG_RGSTRO_SNSTROS | Referencia histórica para los casos de cálculo de PKG_RGSTRO_SNSTROS: lo que la forma guardó contra lo que calcula el paquete. |
@@ -137,3 +149,4 @@ Las usa una persona en una sesión interactiva de Kiro; los agentes de la fábri
 | `trazar_ensayo_api.py` | sí | no | no | - | Traza un ítem de lote de altas/modificaciones por la API delgada (solo desarrollo, siempre con ROLLBACK). |
 | `trazar_exito_controlado.py` | sí | no | no | PKG_LQDCN_SNSTROS, PKG_RGSTRO_SNSTROS | Trazabilidad del caso de exito controlado de PKG_RGSTRO_SNSTROS_API (solo desarrollo). |
 | `ver_sin_cubrir.py` | no | no | no | - | Lista las tablas y unidades "Sin cubrir" de trazabilidad.json en cada corrida (revisión rápida). |
+| `verificar_por_codigo.py` | sí | no | no | - | Verifica por lectura del código los casos que esperan una falla de base y que no se pueden provocar en DEV. |

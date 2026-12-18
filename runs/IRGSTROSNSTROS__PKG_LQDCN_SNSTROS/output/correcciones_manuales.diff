@@ -26,3 +26,127 @@
      RCH_NO_BLOQUEANTE         BOOLEAN,
      MENSAJE_OPERACION         VARCHAR2(500),
      MENSAJE_INFORMATIVO       VARCHAR2(500),
+@@ -659,40 +659,27 @@
+       PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
+   END PRC_CARGAR_TIPO_AMPARO;
+ 
+-  /* Carga el destino del inmueble y la division politica de la solicitud. Reimplementa
+-     FUN_DESTINO_SOLICITUD y FUN_DIVISION_DIRECCION, que no existen en la base. Sin fila deja el dato nulo.
++  /* Carga el destino del inmueble y la division politica de la solicitud con las mismas funciones que llama la forma
++     (PR_CAMBIO_SEGURO): PKG_OPERACION.FUN_DESTINO_SOLICITUD (destino del estudio del arrendatario, Mantis 37877) y
++     PKG_OPERACION.FUN_DIVISION_DIRECCION (direccion del inmueble, tipo R). Las dos lanzan -20501 si no hallan una
++     sola fila; entonces la operacion se rechaza antes de Operacion, como fallaba la forma (DA-26, D-38 y D-39).
+      Reglas: ninguna (precondicion comun).
+-     Origen: FUN_DESTINO_SOLICITUD y FUN_DIVISION_DIRECCION de la forma de registro.
++     Origen: FUN_DESTINO_SOLICITUD y FUN_DIVISION_DIRECCION de PKG_OPERACION.
+      @param P_CTX contexto; se llenan DESTINO_INMUEBLE y DIVISION_POLITICA (IN OUT)
+-     @param P_RES resultado: error mapeado u OK (OUT) */
++     @param P_RES resultado: OK, C_ERR_VALIDA_MANUAL_NO_DISPONIBLE o error mapeado (OUT) */
+   PROCEDURE PRC_CARGAR_DESTINO_DIVISION(P_CTX IN OUT T_CONTEXTO,
+                                         P_RES OUT T_RESULTADO) IS
+-  BEGIN
+-    PRC_SET_OK(P_RES);
+-
+-    BEGIN
+-      SELECT SES_DSTNO_INMBLE
+-        INTO P_CTX.DESTINO_INMUEBLE
+-        FROM SLCTDES_ESTDIOS
+-       WHERE SES_NMRO = P_CTX.ENTRADA.P_NMRO_SLCTUD;
+-    EXCEPTION
+-      WHEN NO_DATA_FOUND THEN
+-        P_CTX.DESTINO_INMUEBLE := NULL;
+-    END;
+-
+-    -- PENDIENTE: tipo de direccion (DI_TPO_DRCCION) sin definir, ver D-25; con varias filas devuelve error
+-    BEGIN
+-      SELECT DI_DIVPOL_CODIGO
+-        INTO P_CTX.DIVISION_POLITICA
+-        FROM DIRECCIONES
+-       WHERE DI_SOLICITUD = P_CTX.ENTRADA.P_NMRO_SLCTUD;
+-    EXCEPTION
+-      WHEN NO_DATA_FOUND THEN
+-        P_CTX.DIVISION_POLITICA := NULL;
+-    END;
++    E_DATO_OPERACION EXCEPTION;
++    PRAGMA EXCEPTION_INIT(E_DATO_OPERACION, -20501);
++  BEGIN
++    PRC_SET_OK(P_RES);
++    P_CTX.DESTINO_INMUEBLE  := PKG_OPERACION.FUN_DESTINO_SOLICITUD(P_CTX.ENTRADA.P_NMRO_SLCTUD);
++    P_CTX.DIVISION_POLITICA := PKG_OPERACION.FUN_DIVISION_DIRECCION(P_CTX.ENTRADA.P_NMRO_SLCTUD);
+   EXCEPTION
+-    WHEN TOO_MANY_ROWS THEN
+-      PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
++    WHEN E_DATO_OPERACION THEN
++      PRC_LOG('DESTINO_DIVISION ' || SUBSTR(SQLERRM, 1, 120));
++      PRC_SET_ERROR(C_ERR_VALIDA_MANUAL_NO_DISPONIBLE,
++                    'No se encontro el destino o la direccion del inmueble de la solicitud.', NULL, P_RES);
+     WHEN OTHERS THEN
+       PRC_MAPEAR_EXCEPCION(SQLCODE, SQLERRM, P_RES);
+   END PRC_CARGAR_DESTINO_DIVISION;
+@@ -1576,7 +1563,10 @@
+     IF NVL(P_CTX.AVS_DSCRPCION_ESTDO, ' ') = C_AVISO_CON_AUMENTO THEN
+       V_VLOR_ENVIADO := P_CTX.VLOR_ASEGURADO_VIGENTE;
+     ELSE
+-      V_VLOR_ENVIADO := P_CTX.CNSTTDO_TOTAL;
++      -- Constituido mensual anterior del concepto (DRV_VLOR_CNSTTDO de la forma, RN-209). CNSTTDO_TOTAL aun no esta
++      -- calculado aqui (lo fija PRC_APLICAR_IGUALACION despues) y es el total nuevo: PRC_NOVEDADES recibia VALOR_ANT
++      -- nulo y fallaba con ORA-01407 en RSGOS_VGNTES (DA-27, D-40).
++      V_VLOR_ENVIADO := P_CTX.SVE_VLOR_CNSTTDO / NULLIF(P_CTX.SVE_PRDOS, 0);
+     END IF;
+     V_CDGO_NOVEDAD := NVL(P_CTX.CDGO_NOVEDAD, C_CNF_NOVEDAD_AUMENTO);
+     V_CERTIFICADO  := P_CTX.CERTIFICADO_AUMENTO;
+@@ -1876,13 +1866,17 @@
+       -- PENDIENTE: el desde efectivo de cada periodo debe quedar en P_FCHA_DSDE1/P_FCHA_DSDE2 de la entrada (secciones 3 y 4)
+       IF V_PERIODO = 1 THEN
+         V_LIQUIDAR := P_CTX.LIQUIDAR1;
+-        V_VLOR     := P_CTX.MENOR_VLOR1;
++        -- Valor diario del periodo (MENOR_VLOR / 30 con tarifa M, RN-219-A), el que inserta la forma; sin
++        -- tarifa M ni U no se calcula y se inserta MENOR_VLOR sin dividir, como la forma (DA-28, D-41).
++        V_VLOR     := NVL(P_CTX.VLOR_DIARIO1, P_CTX.MENOR_VLOR1);
+         V_DESDE    := P_CTX.ENTRADA.P_FCHA_DSDE1;
+         V_HASTA    := P_CTX.ENTRADA.P_FCHA_HSTA1;
+         V_DIAS     := P_CTX.ENTRADA.P_DIAS1;
+       ELSE
+         V_LIQUIDAR := P_CTX.LIQUIDAR2;
+-        V_VLOR     := P_CTX.MENOR_VLOR2;
++        -- Valor diario del periodo (MENOR_VLOR / 30 con tarifa M, RN-219-A), el que inserta la forma; sin
++        -- tarifa M ni U no se calcula y se inserta MENOR_VLOR sin dividir, como la forma (DA-28, D-41).
++        V_VLOR     := NVL(P_CTX.VLOR_DIARIO2, P_CTX.MENOR_VLOR2);
+         V_DESDE    := P_CTX.ENTRADA.P_FCHA_DSDE2;
+         V_HASTA    := P_CTX.ENTRADA.P_FCHA_HSTA2;
+         V_DIAS     := P_CTX.ENTRADA.P_DIAS2;
+@@ -2563,8 +2557,14 @@
+       RETURN;
+     END IF;
+ 
++    -- P_VLOR_AVSDO es mensual y P_VLOR_AVSDO_PREVIO es total: se compara el total (mensual por los periodos del
++    -- concepto), como el POST-UPDATE de VSN (RN-NEW-18). Sin fila del concepto se compara con un periodo (DA-45, D-37).
++    PRC_CARGAR_VALORES_PREVIOS(P_CTX, P_RES);
++    IF FUN_ES_ERROR(P_RES.CODIGO) THEN
++      RETURN;
++    END IF;
+     IF P_CTX.ENTRADA.P_CNCPTO_VLOR IN (C_CNF_CNCPTO_CANON, C_CNF_CNCPTO_CUOTA)
+-       AND NVL(P_CTX.ENTRADA.P_VLOR_AVSDO, 0) <> NVL(P_CTX.ENTRADA.P_VLOR_AVSDO_PREVIO, 0) THEN
++       AND NVL(P_CTX.ENTRADA.P_VLOR_AVSDO, 0) * NVL(P_CTX.SVE_PRDOS, 1) <> NVL(P_CTX.ENTRADA.P_VLOR_AVSDO_PREVIO, 0) THEN
+       IF P_CTX.AVS_DSCRPCION_ESTDO = C_AVISO_CON_AUMENTO THEN
+         PRC_ORQ_LIQUIDAR_CAMBIO(P_CTX, P_RES);
+       ELSE
+@@ -2868,8 +2868,16 @@
+   BEGIN
+     PRC_SET_OK(P_RES);
+ 
+-    IF NVL(P_CTX.ENTRADA.P_GENERA, C_NO) <> C_NO
+-       OR NVL(P_CTX.ENTRADA.P_VLOR_AVSDO, 0) = NVL(P_CTX.ENTRADA.P_VLOR_AVSDO_PREVIO, 0) THEN
++    IF NVL(P_CTX.ENTRADA.P_GENERA, C_NO) <> C_NO THEN
++      RETURN;
++    END IF;
++    -- El avisado total (mensual por los periodos del concepto) se compara con el total previo, como el
++    -- WHEN-VALIDATE-ITEM de DRV_VLOR_AVSDO (RN-NEW-02). Sin fila del concepto se compara con un periodo (DA-45, D-37).
++    PRC_CARGAR_VALORES_PREVIOS(P_CTX, P_RES);
++    IF FUN_ES_ERROR(P_RES.CODIGO) THEN
++      RETURN;
++    END IF;
++    IF NVL(P_CTX.ENTRADA.P_VLOR_AVSDO, 0) * NVL(P_CTX.SVE_PRDOS, 1) = NVL(P_CTX.ENTRADA.P_VLOR_AVSDO_PREVIO, 0) THEN
+       RETURN;
+     END IF;
+ 

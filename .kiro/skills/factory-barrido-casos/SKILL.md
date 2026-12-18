@@ -67,6 +67,8 @@ Reglas para una `Spec` nueva: el oráculo lee tablas, no el paquete; compara dat
 
 Opciones nuevas: `--solicitudes SOL:SUC,...` (candidatos explícitos, por ejemplo siniestros propios recién confirmados) y `--casos ID1,ID2` (solo esas Spec).
 
+**Oráculo agregado el 2026-12-18:** `TC-RN-NEW-67-1` (`oracle_basic_coverage`): el amparo básico del riesgo vigente (`RSGOS_VGNTES_AMPRO` con `AMPROS_PRDCTO.APR_TPO_AMPRO = 'B'`, exactamente uno) y su `RVA_VLOR_ASGRDO_FLTNTE` contra `RIESGOS(1).CDGO_AMPRO` y `VLOR_ASGRDO_FLTNTE`. Solo compara lo que devuelve la consulta, no los campos internos `SNA_/AMS_VLOR_*` que también describe la regla: dilo en `datos`. Antes de escribir una `Spec`, mira con `tools/perfilar_consulta.py --solicitudes N` y en `T_CONSULTA_SOLICITUD` (`.pks`) si el dato de la regla sale en la API. RN-NEW-68 (causa, fecha de aviso y estado del amparo por defecto) y RN-NEW-70 (valores del recibo) **no salen en la consulta**: solo se ven en un alta (ensayo de éxito). RN-NEW-28 no tiene candidatos (`0 candidatos con oráculo`), por lo mismo que antes. Un `--aplicar` exitoso solo agrega el caso; córrelo con `ejecutar_pruebas` antes de contarlo.
+
 **Defecto D-22 (2026-12-14): la consulta con fecha de aviso y sin mora no carga la mora de la deuda.** `PRC_CALCULAR_RANGO_COBRO` fija la mora en el inicio del rango de cobro antes de que `PRC_CARGAR_DEUDA_CONSULTA` la lea (`NVL`). Un aviso existente solo aparece si su mora coincide con el inicio del cobro del mes. Consecuencias para armar casos:
 - Los casos que miran avisos o conceptos guardados (RN-071, RN-270, RN-072, RN-NEW-13, RN-075-A y B, RN-NEW-09) **pasan por coincidencia** con la solicitud 11821664 (mora 2026-11-01) y fallarán cuando cambie el mes. Al rearmarlos, busca deudas con mora igual al primer día del mes anterior al aviso.
 - Que el armador no tome un candidato con aviso suele ser D-22, no un dato malo: revisa `FCHA_MRA` de la salida.
@@ -163,6 +165,29 @@ Lee el procedimiento privado de la regla en el `.pkb` y arma el SELECT desde lo 
 - **VPN.** Si `ORA-12170` o el puerto 1521 no responde, la VPN cayó; reconecta y reanuda. Se cayó una vez en esta sesión y volvió sola a los pocos minutos.
 - **Barrido secuencial.** Cada llamada tarda unos 0,4 s. 180 solicitudes por 5 variantes son unos 6 minutos; con 9 variantes y 150 solicitudes, unos 10. Lánzalo en segundo plano (`control_pwsh_process`) y revisa el avance.
 - **Consultas con `oracle-sai::query`** rechazan palabras como COMMIT. Para explorar con muchas consultas usa un script Python con `factory.compile_phase.connect`.
+
+## Priorizar por complejidad (2026-12-16)
+
+`python -X utf8 tools/clasificar_complejidad.py --run runs/<corrida> [--run ...]` ordena los casos en plantilla en seis niveles y escribe `CLASIFICACION_COMPLEJIDAD.md` y `.json` en la corrida. Córrelo después de `clasificar_no_ejecutables.py`, porque usa sus motivos:
+
+| Nivel | Qué es | Cómo se ataca |
+|---|---|---|
+| N1 | Consulta con rechazo o aviso | barrido (`barrer_consulta.py`) |
+| N2 | Consulta con 0 y oráculo SQL | `armar_comportamiento_consulta.py` |
+| N3 | Escritura con rechazo de validación | lote del grupo C con barrera ZZ |
+| N4 | Éxito con escritura | ensayo con ROLLBACK, `medir_alta_vigente.py`, campaña newman |
+| N5 | Cálculo, pantalla o rutina externa | referencia de negocio (skill `factory-referencia-calculo`) |
+| N6 | Falla de base, rutina vacía, inalcanzable o defecto | no automatizable en DEV |
+
+Medido el 2026-12-16: el barrido ya había agotado N1 a N3 (todo sin dato en DEV: pólizas SIMON, desempleo, formas de giro). El avance vino de **destrabar N4 corrigiendo defectos del camino feliz** (D-8, D-23, D-24 en registro; D-38, D-39 en liquidación) y midiendo con oráculo: de 172 a 183 casos ejecutados y de 143 a 154 reglas probadas. Cuando el barrido ya no da datos, busca qué defecto bloquea el camino exitoso de la rama con más casos N4.
+
+## Olas por esfuerzo y desbloqueo (2026-12-17)
+
+`python -X utf8 tools/clasificar_olas.py --forma IRGSTROSNSTROS` junta los casos en plantilla de los paquetes de la forma en seis olas (1 bajo esfuerzo, 2 bajo-medio, 3 medio, 4 cálculo con referencia de la forma, 5 depende de otro equipo, 6 no ejecutable en DEV) y escribe `PLAN_OLAS_IRGSTROSNSTROS.md`. Córrelo después de `clasificar_no_ejecutables.py` y de `verificar_por_codigo.py`. Cuando las olas 1 a 3 se agotan:
+
+- **Sin dato en DEV:** semilla del DBA sobre datos propios (skill `factory-semillas-dba`). Con tres semillas se ejecutaron cuatro casos (RN-220-C, RN-219-A, RN-NEW-96, RN-NEW-98).
+- **No ejecutable en DEV:** estado "Verificado por código" (`tools/verificar_por_codigo.py`, skill `factory-guia-qa`), que no cuenta como ejecutado.
+- **Otros equipos, aprobador o registro con la forma:** pedidos en `PEDIDOS_DESBLOQUEO/` (índice en su `README.md`).
 
 ## Al terminar, informa
 

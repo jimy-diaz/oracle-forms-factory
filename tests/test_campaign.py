@@ -12,9 +12,9 @@ from pathlib import Path
 from unittest import mock
 
 from factory.campaign import (
-    MissingOutput, build_collection, case_parameters, chain_binds, chains, compare_counts, expectation_findings,
-    invariant_applies, invariant_holds, merge_reports, read_newman_report, rehearsal_vs_commit, render_report, resolve,
-    validate_campaign, warning_codes,
+    MissingOutput, build_collection, case_parameters, chain_binds, chains, commit_only_tables, compare_counts, evidence_entries,
+    expectation_findings, invariant_applies, invariant_holds, merge_reports, prediction_case_id, read_newman_report,
+    rehearsal_vs_commit, render_report, resolve, validate_campaign, warning_codes,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,12 +67,39 @@ class ValidationTest(unittest.TestCase):
     def test_given_sample_when_validating_then_valid(self) -> None:
         self.assertEqual(validate_campaign(sample_campaign()), [])
 
-    def test_given_rgstro_template_when_validating_then_only_pending_values_remain(self) -> None:
+    def test_given_rgstro_campaign_when_validating_then_valid_or_only_pending_values_remain(self) -> None:
         campaign = json.loads(RGSTRO_CAMPAIGN.read_text(encoding="utf-8"))
         errors = validate_campaign(campaign)
-        self.assertTrue(errors)
         self.assertTrue(all("POR_DEFINIR" in error for error in errors), errors)
         self.assertGreaterEqual(len(campaign["casos"]), 10)
+
+    def test_given_bad_optional_fields_when_validating_then_reported(self) -> None:
+        campaign = sample_campaign()
+        campaign["casos"][2]["esperado_ensayo"] = {"codigo": "x"}
+        campaign["casos"][2]["espera_segundos"] = 5000
+        campaign["casos"][5]["espera_segundos"] = 30
+        campaign["casos"][8]["espera_despues_de"] = "D1"
+        campaign["casos"][8]["espera_segundos"] = 30
+        campaign["casos"][1]["solo_commit_tablas"] = "AVISOS"
+        errors = " | ".join(validate_campaign(campaign))
+        for text in ("esperado_ensayo.codigo", "espera_segundos debe ser", "van juntos", "debe ser un caso anterior de su cadena", "solo_commit_tablas"):
+            self.assertIn(text, errors)
+
+    def test_given_case_without_a_parameter_of_its_operation_when_validating_then_rejected(self) -> None:
+        campaign = sample_campaign()
+        campaign["casos"][3]["parametros"].pop("p_mora")
+        errors = " | ".join(validate_campaign(campaign))
+        self.assertIn("no manda los mismos parametros que A1", errors)
+        self.assertIn("faltan ['p_mora']", errors)
+        campaign = sample_campaign()
+        campaign["casos"][3]["parametros"]["p_mora"] = None
+        self.assertEqual(validate_campaign(campaign), [])
+
+    def test_given_valid_wait_and_rehearsal_expectation_when_validating_then_valid(self) -> None:
+        campaign = sample_campaign()
+        campaign["casos"][2].update({"esperado_ensayo": {"codigo": 1301}, "espera_despues_de": "A1", "espera_segundos": 60,
+                                     "solo_commit_tablas": ["VALORES"], "catalogo": ["TC-X"]})
+        self.assertEqual(validate_campaign(campaign), [])
 
     def test_given_few_cases_or_branches_when_validating_then_rejected(self) -> None:
         campaign = sample_campaign()
@@ -245,6 +272,68 @@ class ReportTest(unittest.TestCase):
         self.assertTrue(invariant_applies(invariant, {"PRC_ALTA_API", "PRC_BORRAR_API"}))
 
 
+class RehearsalDifferenceTest(unittest.TestCase):
+    def anular(self) -> dict:
+        case = step("A3", "A2", "PRC_ANULAR_API")
+        case.update({"esperado_ensayo": {"codigo": 1301}, "espera_despues_de": "A1", "espera_segundos": 60, "solo_commit_tablas": ["VALORES"]})
+        return case
+
+    def test_given_rehearsal_expectation_when_checking_then_stage_decides_expected_code(self) -> None:
+        case = self.anular()
+        self.assertEqual(expectation_findings(case, {"P_CODIGO": 1301}, "ensayo"), [])
+        self.assertTrue(expectation_findings(case, {"P_CODIGO": 1301}, "COMMIT"))
+        self.assertTrue(expectation_findings(case, {"P_CODIGO": 0}, "ensayo"))
+
+    def test_given_rehearsal_expectation_when_comparing_with_commit_then_not_a_finding(self) -> None:
+        self.assertEqual(rehearsal_vs_commit(self.anular(), {"P_CODIGO": 1301, "P_REGLA": "RN-234-C"}, {"P_CODIGO": 0}), [])
+
+    def test_given_commit_only_tables_when_comparing_counts_then_skipped(self) -> None:
+        tables = [{"tabla": "VALORES"}, {"tabla": "AVISOS"}]
+        self.assertTrue(compare_counts({"VALORES": (1, 0), "AVISOS": (1, 0)}, {"VALORES": (2, 0), "AVISOS": (1, 0)}, tables))
+        self.assertEqual(compare_counts({"VALORES": (1, 0), "AVISOS": (1, 0)}, {"VALORES": (2, 0), "AVISOS": (1, 0)}, tables, {"VALORES"}), [])
+
+    def test_given_chain_ending_in_rehearsal_difference_when_predicting_then_last_predictable_case(self) -> None:
+        executed = [alta("A1", "r1"), step("A2", "A1", "PRC_BORRAR_API"), self.anular()]
+        self.assertEqual(prediction_case_id(executed), "A2")
+        self.assertEqual(commit_only_tables(executed), {"VALORES"})
+        self.assertEqual(prediction_case_id(executed[:1]), "A1")
+
+    def test_given_wait_when_building_collection_then_request_waits_from_anchor_confirmation(self) -> None:
+        campaign = sample_campaign()
+        campaign["casos"][2].update({"espera_despues_de": "A1", "espera_segundos": 90})
+        items = {item["name"].split(" | ")[0]: item for item in build_collection(campaign, TEMPLATE)["item"]}
+        script = "\n".join(items["A3"]["event"][0]["script"]["exec"])
+        self.assertIn("hecho_A1", script)
+        self.assertIn("90 * 1000", script)
+        self.assertIn("setTimeout", script)
+        self.assertNotIn("setTimeout", "\n".join(items["B3"]["event"][0]["script"]["exec"]))
+
+
+class EvidenceTest(unittest.TestCase):
+    def verification(self, findings: list, code: object = 0) -> dict:
+        return {"hallazgos": findings, "casos": [{"id": "A1", "commit": code}, {"id": "A2", "commit": 0}]}
+
+    def campaign(self) -> dict:
+        campaign = sample_campaign()
+        campaign["casos"][0]["catalogo"] = ["TC-NUEVO", "TC-VIEJO"]
+        campaign["casos"][1]["catalogo"] = ["TC-OTRO"]
+        return campaign
+
+    def test_given_no_findings_when_registering_then_new_catalog_cases_only(self) -> None:
+        entries = evidence_entries(self.campaign(), self.verification([]), {"TC-VIEJO"}, "2026-12-16")
+        self.assertEqual(sorted(entries), ["TC-NUEVO", "TC-OTRO"])
+        self.assertEqual(entries["TC-NUEVO"]["via"], "commit")
+        self.assertNotIn("100", json.dumps(entries))
+
+    def test_given_any_finding_when_registering_then_nothing(self) -> None:
+        finding = [{"severidad": "revisar", "tipo": "invariante", "detalle": "x"}]
+        self.assertEqual(evidence_entries(self.campaign(), self.verification(finding), set(), "2026-12-16"), {})
+
+    def test_given_unexpected_code_when_registering_then_case_skipped(self) -> None:
+        entries = evidence_entries(self.campaign(), self.verification([], code=1022), set(), "2026-12-16")
+        self.assertEqual(sorted(entries), ["TC-OTRO"])
+
+
 class ScrubTest(unittest.TestCase):
     def test_given_report_with_secrets_when_scrubbing_then_removed(self) -> None:
         report = {"environment": {"values": [{"key": "clientSecret", "value": "s3cr3t"}]}, "globals": {},
@@ -254,6 +343,22 @@ class ScrubTest(unittest.TestCase):
         self.assertNotIn("s3cr3t", text)
         self.assertNotIn("tok", text)
         self.assertIn('"camp_sol_A", "value": "1"', text)
+
+
+class StaleStateTest(unittest.TestCase):
+    def test_given_previous_state_when_regenerating_collection_then_state_archived(self) -> None:
+        # Given: el estado exportado por newman de una corrida anterior (correr-campana.ps1 lo prefiere a la colección)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / campana.STATE_FILE).write_text('{"viejo": true}', encoding="utf-8")
+            # When
+            with mock.patch("builtins.print"):
+                campana._archive_stale_state(folder)
+            # Then: ya no está con el nombre que usa el script, pero se conserva su contenido
+            self.assertFalse((folder / campana.STATE_FILE).exists())
+            archived = list(folder.glob("estado_coleccion_*.json"))
+            self.assertEqual(len(archived), 1)
+            self.assertEqual(archived[0].read_text(encoding="utf-8"), '{"viejo": true}')
 
 
 # ------------------------------------------------------------------ base falsa en memoria

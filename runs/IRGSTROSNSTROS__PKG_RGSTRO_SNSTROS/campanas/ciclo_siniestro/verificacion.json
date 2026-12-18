@@ -1,0 +1,123 @@
+{
+ "fecha": "2026-12-16T09:56:49",
+ "fecha_ensayo": "2026-12-16T09:31:30",
+ "linea_base": "2026-12-16T09:35:18",
+ "reportes": [
+  "reporte_newman_20261216T093837.json"
+ ],
+ "casos": [
+  {
+   "id": "A1",
+   "rama": "retirada_ciclo",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5001|La solicitud se encuentra retirada.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "A2",
+   "rama": "retirada_ciclo",
+   "operacion": "PRC_BORRAR_CONCEPTO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "A3",
+   "rama": "retirada_ciclo",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "B1",
+   "rama": "retirada_ciclo",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5001|La solicitud se encuentra retirada.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "B2",
+   "rama": "retirada_ciclo",
+   "operacion": "PRC_BORRAR_CONCEPTO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "B3",
+   "rama": "retirada_ciclo",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "C1",
+   "rama": "retirada_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5001|La solicitud se encuentra retirada.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "C2",
+   "rama": "retirada_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "D1",
+   "rama": "retirada_digitada_avisos",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5001|La solicitud se encuentra retirada.|;5014|No puede cambiar los periodos. El sistema ha detectado un retiro del seguro.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "D2",
+   "rama": "retirada_digitada_avisos",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "E1",
+   "rama": "estudiada_digitada",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5001|La solicitud se encuentra retirada.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "E2",
+   "rama": "estudiada_digitada",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  }
+ ],
+ "hallazgos": [],
+ "autonomas": {
+  "CO532_AUD_DIST": 60,
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": 7
+ }
+}

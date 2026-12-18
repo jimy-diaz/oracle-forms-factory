@@ -1,6 +1,6 @@
 # Preguntas abiertas: ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES
 
-**Generado por la fábrica de reglas:** 2026-12-03  
+**Generado por la fábrica de reglas:** 2026-12-18  
 **Preguntas abiertas:** 20. Reglas implícitas de triggers por confirmar: 0 (ver el tablero).
 
 > Responsable y prioridad son una sugerencia por palabras clave; se corrigen en el tablero.

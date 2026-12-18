@@ -1,11 +1,11 @@
 # Preguntas abiertas: IRGSTROSNSTROS__PKG_LQDCN_SNSTROS
 
-**Generado por la fábrica de reglas:** 2026-12-03  
-**Preguntas abiertas:** 21. Reglas implícitas de triggers por confirmar: 0 (ver el tablero).
+**Generado por la fábrica de reglas:** 2026-12-18  
+**Preguntas abiertas:** 20. Reglas implícitas de triggers por confirmar: 0 (ver el tablero).
 
 > Responsable y prioridad son una sugerencia por palabras clave; se corrigen en el tablero.
 
-## Negocio (13)
+## Negocio (12)
 
 - **D-20** [alta] Los periodos DRV_FCHA_DSDE1/HSTA1, DRV_VLOR1, DRV_DIAS1 y los del periodo 2 se calculaban en la pantalla fuera de las funcionalidades F13 y F14. El catalogo solo explica el periodo 1 al cambiar (RN-NEW-05, RN-227-D). Ademas, al generar por la rama no A de PRC_CAMBIAR_LIQUIDACION tambien se necesitan.
   - Propuesta: Recibirlos en T_ENTRADA para generar liquidacion y para cambiar liquidacion cuando el aviso no es A (los valida PRC_VALIDAR_ENTRADA). Si registro no puede calcularlos, definir la regla de calculo en otra corrida.
@@ -32,7 +32,7 @@
   - Origen: design.json. Reglas: RN-NEW-18, RN-NEW-19.  
   - Respuesta: ______________________
 
-- **(cabecera):1494** [media] En (cabecera): T_CONTEXTO no tiene un campo para el desde efectivo del periodo 2.
+- **(cabecera):1658** [media] En (cabecera): T_CONTEXTO no tiene un campo para el desde efectivo del periodo 2.
   - Origen: PKG_LQDCN_SNSTROS.pkb / (cabecera).  
   - Respuesta: ______________________
 
@@ -61,11 +61,7 @@
   - Origen: design.json. Reglas: RN-214-B.  
   - Respuesta: ______________________
 
-- **PRC_CARGAR_DESTINO_DIVISION:683** [media] En PRC_CARGAR_DESTINO_DIVISION: tipo de direccion (DI_TPO_DRCCION) sin definir, ver D-25; con varias filas devuelve error
-  - Origen: PKG_LQDCN_SNSTROS.pkb / PRC_CARGAR_DESTINO_DIVISION.  
-  - Respuesta: ______________________
-
-- **PRC_INSERTAR_LIQUIDACION:1876** [media] En PRC_INSERTAR_LIQUIDACION: el desde efectivo de cada periodo debe quedar en P_FCHA_DSDE1/P_FCHA_DSDE2 de la entrada (secciones 3 y 4)
+- **PRC_INSERTAR_LIQUIDACION:2082** [media] En PRC_INSERTAR_LIQUIDACION: el desde efectivo de cada periodo debe quedar en P_FCHA_DSDE1/P_FCHA_DSDE2 de la entrada (secciones 3 y 4)
   - Origen: PKG_LQDCN_SNSTROS.pkb / PRC_INSERTAR_LIQUIDACION.  
   - Respuesta: ______________________
 
@@ -101,7 +97,7 @@
   - Origen: design.json. Reglas: RN-NEW-04.  
   - Respuesta: ______________________
 
-- **PRC_AUDITAR_LIMITE_NOVEDAD:2249** [media] En PRC_AUDITAR_LIMITE_NOVEDAD: confirmar que el constituido mensual previo es SVE_VLOR_CNSTTDO / SVE_PRDOS (DRV_VLOR_CNSTTDO de la forma)
+- **PRC_AUDITAR_LIMITE_NOVEDAD:2491** [media] En PRC_AUDITAR_LIMITE_NOVEDAD: confirmar que el constituido mensual previo es SVE_VLOR_CNSTTDO / SVE_PRDOS (DRV_VLOR_CNSTTDO de la forma)
   - Origen: PKG_LQDCN_SNSTROS.pkb / PRC_AUDITAR_LIMITE_NOVEDAD.  
   - Respuesta: ______________________
 

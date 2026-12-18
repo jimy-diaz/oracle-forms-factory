@@ -41,3 +41,8 @@ COMMIT;
 -- Despues, desde la fabrica (solo lectura, ROLLBACK en cada llamada):
 --   python -X utf8 tools/barrer_consulta.py --extra --reanudar --usuario QA_DESOCUPACION --grupos desocupada
 --   python -X utf8 tools/armar_escenario_consulta.py
+
+-- RESULTADO 2026-12-17: ejecutado con COMMIT por la persona. Comprobado desde otra sesion: 1 usuario, 1 rol 78 y
+--   FUN_PERMISO_USUARIO('QA_DESOCUPACION', 'IDSCPCION') = '1'. Barrido desocupada (12 solicitudes): 5017 solo en 12402741, que tiene
+--   fecha de desocupacion por la semilla 2 de PEDIDOS_DESBLOQUEO/BORRADOR_semillas_2026-12-17.sql. TC-RN-067-1 ejecutado (102 de 102 OK).
+--   Si se revierte este usuario o la semilla 2, el caso vuelve a quedar sin dato.

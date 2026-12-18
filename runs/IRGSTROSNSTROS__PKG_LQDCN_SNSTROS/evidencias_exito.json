@@ -1,0 +1,245 @@
+{
+  "descripcion": "Casos del catalogo verificados fuera de ejecutar_pruebas con un ensayo con ROLLBACK (via ensayo). La guia QA los muestra como ejecutados con su etiqueta. Sin numeros de solicitud ni de siniestro: el detalle esta en ensayos_liquidacion_resultados.json.",
+  "casos": {
+    "TC-OP-PRC_GENERAR_LIQUIDACION": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-215: el tipo de liquidacion es 04. RN-218-A: con un periodo y valor igual al avisado se liquida el avisado (100000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-215-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-215: el tipo de liquidacion es 04. RN-218-A: con un periodo y valor igual al avisado se liquida el avisado (100000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-218-A-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-03 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-218-A: si el valor del periodo (60000) es menor que el avisado (100000), se liquida el menor: 60000. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-217-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-04 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-217: con 30 dias, periodo 2 en 0, rango real mayor de 30 y mora dia 01, la fecha hasta se reduce un dia: 2026-10-31. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-OP-PRC_BORRAR_LIQUIDACION_CONCEPTO": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-BORRAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-229: al borrar un concepto se borran sus aumentos, sus valores de liquidacion pendientes (estado 01) y el detalle del periodo. Se deja antes una liquidacion pendiente del periodo vigente con generar, en la misma sesion. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-229-A-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-BORRAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-229: al borrar un concepto se borran sus aumentos, sus valores de liquidacion pendientes (estado 01) y el detalle del periodo. Se deja antes una liquidacion pendiente del periodo vigente con generar, en la misma sesion. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-OP-PRC_CAMBIAR_LIQUIDACION": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-227-D-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-NEW-18-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-NEW-05-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-OP-PRC_VALIDAR_CUOTA": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-CUOTA-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-NEW-14: validar cuota asegura el aumento 02 (cuota) de cada aumento 01 de la solicitud, siniestro y mora. Con un aumento 01 sin su 02 en la misma fecha, inserta el 02. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-NEW-14-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-CUOTA-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-NEW-14: validar cuota asegura el aumento 02 (cuota) de cada aumento 01 de la solicitud, siniestro y mora. Con un aumento 01 sin su 02 en la misma fecha, inserta el 02. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-NEW-19-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-215: el tipo de liquidacion es 04. RN-218-A: con un periodo y valor igual al avisado se liquida el avisado (100000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-227-A-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-227-B-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-CAMBIAR-01 con ROLLBACK en DEV: codigo 1102 como se esperaba; RN-NEW-05: el aviso 1102 (riesgo no vigente) no detiene el cambio. RN-NEW-18: con aviso de aumento (A) y total avisado distinto (1500000 x 2 periodos contra 2955980), cambia la liquidacion. RN-227: borra lo pendiente del periodo (lo que dejo generar) y reinserta con el periodo 1 igual al avisado por los periodos (60 dias y valor 1500000). Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-218-B-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-06 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-218-B: con valores distintos y ambos periodos distintos de cero, si el valor del periodo 1 (150000) es mayor o igual que el avisado se toma ese valor; el periodo 2 (60000), menor que el avisado, toma el suyo. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-NEW-21-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-05 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-218-B y RN-NEW-21: con dos periodos de valor distinto y ambos menores que el avisado (100000) se liquida cada uno con su valor: 40000 y 60000, en dos series con sus fechas y 15 dias cada una. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-216-A-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-07 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-216-A: dos periodos con el mismo valor (50000) se unifican en uno de 100000 (una sola serie). RN-216-B: con mora dia 01 el desde del periodo unificado pasa a ser el desde del periodo 2 (2026-10-16) y el hasta queda en 2026-10-15. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-216-B-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-07 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-216-A: dos periodos con el mismo valor (50000) se unifican en uno de 100000 (una sola serie). RN-216-B: con mora dia 01 el desde del periodo unificado pasa a ser el desde del periodo 2 (2026-10-16) y el hasta queda en 2026-10-15. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-NEW-02-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-SEGURO-01 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-NEW-02: con P_GENERA = S el cambio de seguro termina OK sin hacer nada, aunque el avisado cambie (120000 contra 1900711). No se agrega, quita ni cambia ninguna fila. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-NEW-10-1": {
+      "fecha": "2026-12-15",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "via": "commit",
+      "evidencia": "Campana CS-01 con COMMIT en DEV sobre un siniestro propio: codigo 1009 (RN-NEW-10) como se esperaba. RN-NEW-10: recuperacion RE01 de una retirada (sin asegurado vigente) con avisado mensual 3100000 (total 6200000 contra 6095800). Operacion devuelve un rechazo no bloqueante y PRC_NOVEDADES responde con mensaje ('la solicitud no se encuentra ingresada al seguro'); con rechazo no bloqueante un mensaje no nulo rechaza con 1009 (D-33). Flashback: ninguna tabla cambio."
+    },
+    "TC-RN-097-1": {
+      "fecha": "2026-12-16",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-20 con COMMIT en DEV sobre un siniestro propio con riesgo vigente (cuota 02, asegurado mensual 460.000, avisado mensual nuevo 840.000): codigo 1101 (RN-097, valor mayor al asegurado) y aumento ejecutado por PKG_OPERACION.PRC_NOVEDADES. Flashback: cambiaron el riesgo vigente y sus valores, el aviso, el amparo y el valor del siniestro, y se creo la novedad de aumento (04). Tras DA-26 y DA-27."
+    },
+    "TC-RN-095-1": {
+      "fecha": "2026-12-16",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "via": "commit",
+      "evidencia": "Campana CS-21 con COMMIT en DEV sobre un siniestro propio: codigo 1103 (RN-095) como se esperaba. Disminucion con riesgo vigente: cuota 02 del siniestro propio 2026101519, despues de CS-20 (asegurado vigente 840.000 por mes, avisado 1.680.000 en 2 periodos), llevada a 800.000 por mes. Con el avisado mensual menor que el asegurado y sin adicionales, RN-095 avisa 1103 y se ejecuta la disminucion por Operacion y PRC_NOVEDADES. Flashback: ninguna tabla cambio."
+    },
+    "TC-OP-PRC_CAMBIAR_SEGURO": {
+      "fecha": "2026-12-16",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-22 y CS-23 con COMMIT en DEV (2026-12-16) sobre el siniestro propio 2026101517 con riesgo vigente, tras DA-26 y DA-27: cuota 02 de 95.000 a 90.000 por mes y canon 01 de 683.150 a 650.000 por mes, con P_ADICIONALES = S; codigo 0 en los dos. Comprobado con fotos de solo lectura antes y despues (tools/estado_cambio_seguro.py, campana_cambiar_seguro_fotos/antes_2026101517.json, despues_CS-22_2026101517.json y despues_CS-23_2026101517.json). La operacion termina en 0 y escribe el cambio de seguro: asegurado vigente, riesgo vigente, valores del siniestro, amparo y aviso."
+    },
+    "TC-RN-096-1": {
+      "fecha": "2026-12-16",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-22 y CS-23 con COMMIT en DEV (2026-12-16) sobre el siniestro propio 2026101517 con riesgo vigente, tras DA-26 y DA-27: cuota 02 de 95.000 a 90.000 por mes y canon 01 de 683.150 a 650.000 por mes, con P_ADICIONALES = S; codigo 0 en los dos. Comprobado con fotos de solo lectura antes y despues (tools/estado_cambio_seguro.py, campana_cambiar_seguro_fotos/antes_2026101517.json, despues_CS-22_2026101517.json y despues_CS-23_2026101517.json). Sin mensaje de PRC_NOVEDADES, constituido y asegurado quedan igualados al avisado: VLRES_SNSTROS 02 = 180.000 / 180.000 (90.000 x 2) y 01 = 1.300.000 / 1.300.000; RSGOS_VGNTES_AVLOR 02 = 90.000 y 01 = 650.000."
+    },
+    "TC-RN-209-1": {
+      "fecha": "2026-12-16",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-22 y CS-23 con COMMIT en DEV (2026-12-16) sobre el siniestro propio 2026101517 con riesgo vigente, tras DA-26 y DA-27: cuota 02 de 95.000 a 90.000 por mes y canon 01 de 683.150 a 650.000 por mes, con P_ADICIONALES = S; codigo 0 en los dos. Comprobado con fotos de solo lectura antes y despues (tools/estado_cambio_seguro.py, campana_cambiar_seguro_fotos/antes_2026101517.json, despues_CS-22_2026101517.json y despues_CS-23_2026101517.json). Sin aviso de aumento la novedad se registra con el constituido mensual anterior como valor anterior: RVI_VLOR_ASGRDO_BIEN 2.778.150 - 95.000 + 90.000 = 2.773.150 y luego - 683.150 + 650.000 = 2.740.000."
+    },
+    "TC-RN-NEW-03-1": {
+      "fecha": "2026-12-16",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-22 y CS-23 con COMMIT en DEV (2026-12-16) sobre el siniestro propio 2026101517 con riesgo vigente, tras DA-26 y DA-27: cuota 02 de 95.000 a 90.000 por mes y canon 01 de 683.150 a 650.000 por mes, con P_ADICIONALES = S; codigo 0 en los dos. Comprobado con fotos de solo lectura antes y despues (tools/estado_cambio_seguro.py, campana_cambiar_seguro_fotos/antes_2026101517.json, despues_CS-22_2026101517.json y despues_CS-23_2026101517.json). Los acumulados de avisado se recalculan restando el previo y sumando el nuevo: amparo y aviso 1.556.300 - 190.000 + 180.000 = 1.546.300 y luego - 1.366.300 + 1.300.000 = 1.480.000."
+    },
+    "TC-RN-NEW-09-1": {
+      "fecha": "2026-12-16",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-22 y CS-23 con COMMIT en DEV (2026-12-16) sobre el siniestro propio 2026101517 con riesgo vigente, tras DA-26 y DA-27: cuota 02 de 95.000 a 90.000 por mes y canon 01 de 683.150 a 650.000 por mes, con P_ADICIONALES = S; codigo 0 en los dos. Comprobado con fotos de solo lectura antes y despues (tools/estado_cambio_seguro.py, campana_cambiar_seguro_fotos/antes_2026101517.json, despues_CS-22_2026101517.json y despues_CS-23_2026101517.json). La novedad registrada es de tipo 04 (RSGOS_RCBOS_NVDAD.REN_TPO_NVDAD = '04') en la mora del siniestro."
+    },
+    "TC-RN-NEW-15-1": {
+      "fecha": "2026-12-16",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-22 y CS-23 con COMMIT en DEV (2026-12-16) sobre el siniestro propio 2026101517 con riesgo vigente, tras DA-26 y DA-27: cuota 02 de 95.000 a 90.000 por mes y canon 01 de 683.150 a 650.000 por mes, con P_ADICIONALES = S; codigo 0 en los dos. Comprobado con fotos de solo lectura antes y despues (tools/estado_cambio_seguro.py, campana_cambiar_seguro_fotos/antes_2026101517.json, despues_CS-22_2026101517.json y despues_CS-23_2026101517.json). El asegurado vigente sale de RSGOS_VGNTES_AVLOR (95.000 para la cuota): con 0 el avisado de 90.000 habria dado 1101 (RN-097) y dio 0."
+    },
+    "TC-RN-NEW-17-1": {
+      "fecha": "2026-12-16",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-22 y CS-23 con COMMIT en DEV (2026-12-16) sobre el siniestro propio 2026101517 con riesgo vigente, tras DA-26 y DA-27: cuota 02 de 95.000 a 90.000 por mes y canon 01 de 683.150 a 650.000 por mes, con P_ADICIONALES = S; codigo 0 en los dos. Comprobado con fotos de solo lectura antes y despues (tools/estado_cambio_seguro.py, campana_cambiar_seguro_fotos/antes_2026101517.json, despues_CS-22_2026101517.json y despues_CS-23_2026101517.json). Al guardar el concepto se actualizan VSN_VLOR_AVSDO y VSN_VLOR_CNSTTDO de VLRES_SNSTROS con el avisado nuevo por los periodos."
+    },
+    "TC-RN-NEW-13-1": {
+      "fecha": "2026-12-17",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-31 con COMMIT en DEV (2026-12-17 10:49), tras DA-28, sobre el siniestro propio 2026101530 (solicitud 2620806, aviso con aumento A, alta en modo mixto de la campana altas_aumento version 2): canon 01 de 1.957.000 a 1.900.000 por mes con P_ADICIONALES = S; codigo 0. Fotos de solo lectura: campana_cambiar_seguro_fotos/antes_2026101530.json y despues_CS-31_2026101530.json. Solo se corrigio la liquidacion de canon 01 no adicional con hasta >= mora (serie 1, 2026-10-20 a 2026-12-19); las dos de la cuota 02 (series 2 y 3) no cambiaron. CS-30 (2026101531, dos liquidaciones de canon) corrigio las dos."
+    },
+    "TC-RN-214-A-1": {
+      "fecha": "2026-12-17",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-31 con COMMIT en DEV (2026-12-17 10:49), tras DA-28, sobre el siniestro propio 2026101530 (solicitud 2620806, aviso con aumento A, alta en modo mixto de la campana altas_aumento version 2): canon 01 de 1.957.000 a 1.900.000 por mes con P_ADICIONALES = S; codigo 0. Fotos de solo lectura: campana_cambiar_seguro_fotos/antes_2026101530.json y despues_CS-31_2026101530.json. Valor diario nuevo 1.900.000 / 30 = 63.333,33 contra VLQ_VLOR_ORGNAL 65.233,33: adicional de origen A por -1.900,00 en una serie nueva (4) con las fechas de la original y 60 dias (FU_RESTA_MES30); el original quedo en 63.333,33 (RN-214-C). En CS-30: 7.283,67 y 40.246,67, originales en 260.000."
+    },
+    "TC-RN-NEW-04-1": {
+      "fecha": "2026-12-17",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "Campana CS-31 con COMMIT en DEV (2026-12-17 10:49), tras DA-28, sobre el siniestro propio 2026101530 (solicitud 2620806, aviso con aumento A, alta en modo mixto de la campana altas_aumento version 2): canon 01 de 1.957.000 a 1.900.000 por mes con P_ADICIONALES = S; codigo 0. Fotos de solo lectura: campana_cambiar_seguro_fotos/antes_2026101530.json y despues_CS-31_2026101530.json. Con aviso A se recalcularon los acumulados de constituido: AMPROS_SNSTROS y AVSOS_SNSTROS de 5.271.900 a 5.157.900 (5.271.900 - 3.914.000 + 3.800.000); VLRES_SNSTROS 01 con avisado y constituido 3.800.000 (1.900.000 x 2 periodos)."
+    },
+    "TC-RN-208-A-1": {
+      "fecha": "2026-12-17",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "via": "commit",
+      "evidencia": "Caso CS-40 de la campana de cambiar seguro (2026-12-17), corrido en modo COMMIT pero sin escribir: aumento de la cuota 02 de un siniestro propio (asegurado vigente 800.000 por mes, avisado 900.000, P_ADICIONALES = S) con una mora (2014-01-10) anterior a la vigencia de la poliza (2014-08-01, sin SIMON). PKG_OPERACION.PRC_VALIDA_MANUAL devuelve el rechazo 60, de tipo E en RCHZOS_NVDDES del ramo 12, y el paquete responde 1008 (RN-208-A) con el mensaje de Operacion 'La fecha de ingreso del riesgo es anterior a la fecha de vigencia de la poliza', sin llamar a PRC_NOVEDADES. Con Flashback ninguna tabla cambio y no quedaron filas autonomas."
+    },
+    "TC-RN-NEW-11-1": {
+      "fecha": "2026-12-17",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "via": "commit",
+      "evidencia": "Caso CS-40 de la campana de cambiar seguro (2026-12-17), corrido en modo COMMIT pero sin escribir: aumento de la cuota 02 de un siniestro propio (asegurado vigente 800.000 por mes, avisado 900.000, P_ADICIONALES = S) con una mora (2014-01-10) anterior a la vigencia de la poliza (2014-08-01, sin SIMON). PKG_OPERACION.PRC_VALIDA_MANUAL devuelve el rechazo 60, de tipo E en RCHZOS_NVDDES del ramo 12, y el paquete responde 1008 (RN-208-A) con el mensaje de Operacion 'La fecha de ingreso del riesgo es anterior a la fecha de vigencia de la poliza', sin llamar a PRC_NOVEDADES. Con Flashback ninguna tabla cambio y no quedaron filas autonomas."
+    },
+    "TC-RN-NEW-01-1": {
+      "fecha": "2026-12-17",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_fotos",
+      "evidencia": "Antes de editar el avisado de un concepto se guardan el valor previo del concepto y los totales del amparo (SVE_*). Las campanas CS-22 y CS-23 con COMMIT (2026-12-16) sobre un siniestro propio con riesgo vigente, medidas con fotos de solo lectura antes y despues (tools/estado_cambio_seguro.py), dejan los totales del amparo y del aviso en anterior - previo + nuevo: 1.556.300 - 190.000 + 180.000 = 1.546.300 (cuota 02) y 1.546.300 - 1.366.300 + 1.300.000 = 1.480.000 (canon 01). La campana CS-41 del 2026-12-17 repite el calculo en un aumento: 1.400.000 - 1.400.000 + 1.000.000 = 1.000.000 en aviso, amparo y concepto."
+    },
+    "TC-RN-093-1": {
+      "fecha": "2026-12-17",
+      "via": "commit",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "evidencia": "El tipo del concepto (S, R o D) se consulta en VLRES_PRDCTO del ramo del aviso y decide las reglas por tipo. En DEV los conceptos 01 y 02 son de tipo S y RE01, RE02 y RE03 de tipo R (SELECT del 2026-12-17). Con tipo S, un aumento sobre el asegurado avisa 1101 (RN-097: CS-20 y CS-41), una disminucion avisa 1103 (RN-095: CS-21) y sin notificacion el cambio se ejecuta (CS-22, CS-23); en todas la traza muestra PRC_CARGAR_TIPO_CONCEPTO con codigo 0. La rama de un concepto que no existe en VLRES_PRDCTO (solo se informa el error y el cambio sigue) no se ejecuto."
+    },
+    "TC-RN-220-C-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-08 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-220-C: con un solo periodo previo (VSN_PRDOS 1), sin cambio de fecha ni retiro, aviso distinto de A y hasta1 menor que desde1 + 1 mes, el desde se adelanta un mes (2026-11-30) y FU_RESTA_MES30 con hasta 2026-11-15 da 0 dias, sin evaluar el mensaje. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-219-A-1": {
+      "fecha": "2026-12-18",
+      "archivo": "ensayos_liquidacion_resultados.json",
+      "via": "ensayo",
+      "evidencia": "Ensayo ENS-GENERAR-09 con ROLLBACK en DEV: codigo 0 como se esperaba; RN-219-A: con tarifa M y fecha de desocupacion 2026-11-15 dentro del periodo (2026-10-30 a 2026-12-29), la fecha hasta se recorta a la desocupacion y el valor diario es el menor valor entre 30. Despues del ROLLBACK otra sesion ve el estado inicial."
+    },
+    "TC-RN-208-B-1": {
+      "fecha": "2026-12-17",
+      "archivo": "campana_cambiar_seguro_resultados.json",
+      "via": "commit",
+      "evidencia": "Caso CS-41 de la campana de cambiar seguro (2026-12-17), con COMMIT sobre un siniestro propio. Con 1.000.000 por mes Operacion devuelve el rechazo 14, de tipo I (no bloqueante); el paquete sigue por esa rama, PRC_NOVEDADES aplica el aumento (asegurado de 700.000 a 1.000.000) y responde 1101 (RN-097: todo aumento notifica). El catalogo esperaba 0, que no es alcanzable con un aumento; la persona aprobadora acepto 1101 como resultado esperado (DA-43)."
+    }
+  }
+}

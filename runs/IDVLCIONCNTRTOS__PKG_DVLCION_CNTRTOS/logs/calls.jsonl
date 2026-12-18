@@ -1,0 +1,5 @@
+{"log": "extract_g1.log", "agente": "factory-extract-func", "resultado": "error", "segundos": 10.0, "llamadas_herramientas": 0, "bytes_log": 88, "epoch": 1797613471.9292727}
+{"log": "extract_g1.log", "agente": "factory-extract-func", "resultado": "ok", "segundos": 254.7, "llamadas_herramientas": 29, "bytes_log": 4444, "epoch": 1797613866.4023626}
+{"log": "classify.log", "agente": "factory-classify", "resultado": "ok", "segundos": 37.1, "llamadas_herramientas": 0, "bytes_log": 158, "epoch": 1797613904.063506}
+{"log": "classify.log", "agente": "factory-classify", "resultado": "ok", "segundos": 0.0, "llamadas_herramientas": 0, "bytes_log": 0, "epoch": 1797613913.363447}
+{"log": "classify.log", "agente": "factory-classify", "resultado": "ok", "segundos": 128.4, "llamadas_herramientas": 5, "bytes_log": 2340, "epoch": 1797614161.1297696}

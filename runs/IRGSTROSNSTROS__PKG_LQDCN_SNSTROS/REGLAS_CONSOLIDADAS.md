@@ -4,7 +4,7 @@
 **Alcance:** F13, F14  
 **Reglas:** 74 (67 aplican, 7 descartadas)  
 **Catálogo:** aprobado por jidiaz el 2026-11-18 (vigente)  
-**Generado por la fábrica de reglas:** 2026-12-02
+**Generado por la fábrica de reglas:** 2026-12-18
 
 > Resumen de las reglas extraídas del código y la documentación de la forma, con un título corto por regla (la primera frase de su descripción; se puede reemplazar en `reglas_titulos.json`). Cada RN enlaza a su ficha en [DETALLE_REGLAS.md](DETALLE_REGLAS.md), con la descripción completa, la condición, el origen en la forma y lo que la conecta con el diseño, las preguntas abiertas y las decisiones del aprobador.
 
@@ -204,3 +204,11 @@
 - DA-23: cerrar D-02 (`SNA_NMRO_ITEM` es el número de solicitud)
 - DA-24: cerrar D-08 (borrado por concepto de deuda)
 - DA-25: largo del concepto de valor en la entrada (D-10)
+- DA-26: destino del inmueble y división política con las funciones de `PKG_OPERACION` (D-38 y D-39)
+- DA-27: valor anterior de la novedad de aumento = constituido mensual previo (D-40)
+- DA-28: la liquidación guarda el valor diario del periodo (D-41)
+- DA-41: estado "Verificado por código" para los casos de falla de base que no se pueden provocar en DEV
+- DA-42: resultado esperado de casos de falla de base (registro)
+- DA-43: `TC-RN-208-B-1` se acepta con 1101 y queda ejecutado
+- DA-45: el cambio de liquidación y el de seguro comparan el avisado total con el total previo (D-37, opción A)
+- DA-47: estado "No aplica a la API" para los casos sin resultado observable en la API

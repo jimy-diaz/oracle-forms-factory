@@ -21,6 +21,15 @@ Prepara la revisión; la decisión es de la persona. La guía completa de la per
 5. Contrasta las tablas de las reglas de persistencia con `OPERACIONES_BD.md` y las columnas con `db_dictionary.json`.
 6. Entrega: lista priorizada de qué mirar (primero baja confianza y descartes con motivo débil), con el id de cada regla y el archivo donde verla.
 
+### Atajo y lecciones (forma nueva, IDVLCIONCNTRTOS)
+
+- `python -X utf8 tools/preparar_revision_gate1.py --run runs/<FORMA>__<PAQUETE>` hace los pasos 1 a 5 que salen de `rules.json`: cifras, baja confianza, hallazgos que la fábrica marcó en `motivo`, estados usados, descartes con cita rota, tablas ausentes de `OPERACIONES_BD.md` y si faltan `diccionario` y `objetos_bd`. Escribe `PREPARACION_GATE1.md`. Después redacta `BORRADOR_decisiones_gate1.md` (no `decisiones_aprobador.md`, que es de la persona).
+- **Códigos de estado:** no confíes en la documentación funcional. Consulta `CG_REF_CODES` (dominios `ESTADO_SINIESTRO` y `ESTADO_SINIESPAGO`) con `oracle-sai::query`. En SAI: 03 Terminado, 04 Desistido, 05 Desocupado, 06 Anulado, 09 Objetado. La documentación de IDVLCIONCNTRTOS llamaba "terminados/desistidos" a 06 y 09. Una rama que usa un código que el WHERE ya excluye es inalcanzable.
+- **Defectos típicos de Forms:** un `MOSTRAR_MENSAJE(..., TRUE)` dentro de un bloque con `WHEN OTHERS` queda atrapado y el usuario ve el mensaje genérico. Busca esto en las reglas con "Hallazgo" en `motivo`.
+- **Reglas deducidas:** una regla `confianza: baja` que dice "se deduce de los ítems" (un INSERT que la forma no hace) suele ser el trabajo de una rutina de la base; contrástala con `OBJETOS_BD.md` antes de aceptarla.
+- **Agentes largos:** `--fase todas` tarda varios minutos. Lánzala con `control_pwsh_process` y revisa la salida; la herramienta de comandos corta a los 2 minutos y deja un `KeyboardInterrupt`. Si falla con "sesión de Kiro CLI vencida", la persona ejecuta `kiro-cli login`. Si falla con `PermissionError` al abrir un log, reintenta (era un proceso anterior que aún soltaba el archivo).
+- **Semillas de `locate`:** el aviso "semillas sin coincidencia" en una forma nueva es normal (vienen de otra forma); lo que importa es la cobertura de `recall.md`.
+
 ## Gate 2: diseño
 
 1. Lee `design.md`, incluida la sección «Verificación previa al Gate 2». Si tiene hallazgos, esos van primero: la persona debe corregir (`--fase design --forzar`) o aceptar con motivo.
@@ -31,7 +40,7 @@ Prepara la revisión; la decisión es de la persona. La guía completa de la per
 
 ## Borradores de decisiones
 
-Formato de `decisiones_aprobador.md`: `### DA-nn: tema`, qué se decide, por qué y qué evidencia la sustenta (consulta, regla, línea de código). Márcalos «BORRADOR para la persona aprobadora». Para ajustes de reglas, propón el bloque JSON de `ajustes_aprobador.json` con el `DA-xx` citado en `motivo`.
+Formato de `decisiones_aprobador.md`: `### DA-nn: tema`, qué se decide, por qué y qué evidencia la sustenta (consulta, regla, línea de código). Márcalos «BORRADOR para la persona aprobadora». Para ajustes de reglas, propón el bloque JSON de `ajustes_aprobador.json` con el `DA-xx` citado en `motivo`. Desde DA-41 la numeración DA es compartida por las corridas de la forma: toma el número siguiente de todas. Cuando la persona apruebe un cambio del **esperado de un caso** (reclasificar un código, aceptar un resultado, verificado por código, retirar un hallazgo), aplícalo con la skill `factory-decisiones-catalogo`, no editando `design.json`.
 
 ## Cierre
 

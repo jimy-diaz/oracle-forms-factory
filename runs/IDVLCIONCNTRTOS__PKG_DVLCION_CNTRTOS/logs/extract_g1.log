@@ -1,0 +1,104 @@
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[sandbox] Sandbox is off; network policy is not enforced by the local sandbox.
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Tool Call
+[tool] status: Failed: Tool Call
+[tool] Tool Load
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Read File
+[tool] status: InProgress
+[tool] status: Completed
+[tool] Write File
+[tool] status: Pending
+[tool] status: Completed
+Escribí 74 reglas en `rules_raw_forma_g1.json`. No pude comprobar que el archivo sea JSON válido porque no tengo ejecución de comandos aquí. Revisé a mano comillas y barras invertidas y no vi problemas, pero conviene correr `python -m json.tool` sobre el archivo.
+
+- **Cobertura:** los 16 RN del catálogo (RN-003 a RN-007, RN-009 a RN-019) quedan en algún `doc_rn`. RN-008 no está en el catálogo, pero lo cité en dos reglas porque `doc_grupo_1.md` lo nombra. Las marqué con `en_catalogo_doc: true`, cuando en rigor deberían ir con `false`.
+- **Mensajes:** copié los mensajes tal como están en el código. Donde el catálogo difiere, gana el código:
+  - RN-010 dice "pueder" en el código y "puede" en el catálogo.
+  - RN-015 usa `ESTADO = '02' AND :SNA_ESTDO_PGO != '02'`, no la condición del doc (`DVA_ESTDO != '02'`).
+- **Excepciones que cambian el comportamiento** (las anoté en `descripcion`):
+  - En `CONSULTAR_DEVUELTO`, el `WHEN OTHERS` atrapa el error de "ya devuelto". La persona ve el mensaje genérico "problemas procedimiento consultar devuelto " y no el literal.
+  - En `GRABAR`, el `WHEN OTHERS` envuelve todo el cuerpo. Un error de validación termina en `CLEAR_FORM(NO_VALIDATE, FULL_ROLLBACK)` y reinicia la presentación.
+  - El estado '09' del RN-006 nunca llega a la pantalla, porque el WHERE del bloque SNA lo excluye.
+- **Persistencia implícita:** el bloque SNA solo tiene SEL sobre `AVSOS_SNSTROS` y no tiene regla de persistencia propia. Sobre el bloque CND registré dos reglas con `confianza: "baja"`:
+  - R-G1-049: INSERT en `SSPNSNES_SNSTROS`. Es la tabla base copiada por el generador. El bloque tiene DML target "None" y `KEY-COMMIT` solo llama a `GRABAR`, sin `COMMIT_FORM`.
+  - R-G1-069: INSERT en `CNTRTOS_DVLVER`, deducido de los ítems `CND_*`. Lo escribe `PRC_DEVOLUCION`, no la forma. Su `fuente` es `doc:L520-L540`, una línea aproximada.
+- **Líneas de `fmt:`:** no pude buscar texto en el `.fmt`. Las líneas del bloque CND (L1564-L1572, L1642-L1648, L1692-L1696 y L1480-L1524) las calculé contando a mano y pueden estar desfasadas unas pocas líneas. Las demás salen de `pack_index.md`.
+- **`PRE-DELETE` de SNA (R-G1-048):** quedó vigente con confianza media. Es prácticamente inalcanzable porque `KEY-DELREC` está bloqueado y el bloque tiene Delete Allowed = No.
+
+No creé archivos temporales.

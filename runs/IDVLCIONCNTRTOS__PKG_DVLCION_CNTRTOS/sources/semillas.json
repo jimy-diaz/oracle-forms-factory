@@ -1,0 +1,56 @@
+{
+ "forma": "IDVLCIONCNTRTOS",
+ "triggers_forma": {
+  "coinciden": [
+   "KEY-COMMIT",
+   "POST-FORM"
+  ],
+  "sin_coincidencia": []
+ },
+ "bloques": {
+  "coinciden": [
+   "SNA"
+  ],
+  "sin_coincidencia": [
+   "AMS",
+   "ARR_RET",
+   "ARR_VIG",
+   "DVA",
+   "VSN"
+  ]
+ },
+ "items": {
+  "coinciden": [],
+  "sin_coincidencia": [
+   "TOOLBAR.ANULAR",
+   "TOOLBAR.ARRENDATARIOS",
+   "TOOLBAR.DESOCUPA"
+  ]
+ },
+ "disponibles": {
+  "triggers_forma": [
+   "BARRA",
+   "KEY-CLRBLK",
+   "KEY-CLRFRM",
+   "KEY-COMMIT",
+   "KEY-CQUERY",
+   "KEY-ENTQRY",
+   "KEY-EXEQRY",
+   "KEY-MENU",
+   "KEY-NXTKEY",
+   "ON-ERROR",
+   "ON-MESSAGE",
+   "ON-POPULATE-DETAILS",
+   "OPCION1",
+   "OPCION2",
+   "POST-FORM",
+   "PRE-FORM",
+   "WHEN-NEW-BLOCK-INSTANCE",
+   "WHEN-NEW-FORM-INSTANCE"
+  ],
+  "bloques": [
+   "CND",
+   "SNA"
+  ]
+ }
+}

@@ -2,7 +2,7 @@
 
 **Forma:** `ORGSNVDDES`  
 **Corrida:** `ORGSNVDDES__PKG_NVDDES_AMPRS`  
-**Generado por la fábrica de reglas:** 2026-12-03
+**Generado por la fábrica de reglas:** 2026-12-18
 
 - **Gate 1:** vigente (jidiaz, 2026-11-18)
 - **Gate 2:** vigente (jidiaz, 2026-11-19)
@@ -233,6 +233,29 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 - `PRC_RETIRAR_CUOTA`
 - `PRC_INGRESAR_DIRECCION_RIESGO`
 - `PRC_RELIQUIDAR_TASA`
+
+## Calidad y costo
+
+| Medida | Valor |
+|---|---|
+| Código corregido a mano (sin traza ni formato) | 0.2 % (14 de 7204 líneas) |
+| En las partes / solo en el .pkb | 0 / 14 |
+| Base de comparación | git 7f7d4f8 (2026-12-01): cota inferior, no incluye correcciones anteriores a ese commit |
+| Procedimientos corregidos a mano | 5 de 202 |
+| Líneas de traza agregadas (no cuentan) | 0 |
+| Invocaciones a agentes (fallidas) | 26 (0, 0%) |
+| Minutos de agente | 20.1 |
+| Pruebas ejecutadas en DEV (OK) | 2 (2, 100%) |
+
+### Procedimientos con más corrección manual
+
+| Unidad | Líneas corregidas |
+|---|---|
+| PRC_VALIDAR_ORDEN_SUSPENSION | 7 |
+| PRC_VALIDAR_CIUDAD | 2 |
+| PRC_VALIDAR_FECHA_INGRESO_CESION | 2 |
+| PRC_CALCULAR_RANGO_LIQUIDACION | 2 |
+| PRC_VALIDAR_MES_EXPEDICION | 1 |
 
 ## Preguntas abiertas
 

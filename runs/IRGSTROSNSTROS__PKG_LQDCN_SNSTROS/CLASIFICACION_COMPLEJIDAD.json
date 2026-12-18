@@ -1,0 +1,59 @@
+{
+ "corrida": "IRGSTROSNSTROS__PKG_LQDCN_SNSTROS",
+ "ejecutados": 52,
+ "verificados_codigo": 14,
+ "total": 74,
+ "no_aplica_api": 4,
+ "niveles": {
+  "3": [
+   {
+    "id": "TC-RN-NEW-12-2",
+    "regla": "RN-NEW-12",
+    "esperado": 2002,
+    "operaciones": [
+     "PRC_BORRAR_LIQUIDACION_CONCEPTO",
+     "PRC_CAMBIAR_LIQUIDACION",
+     "PRC_CAMBIAR_SEGURO",
+     "PRC_GENERAR_LIQUIDACION"
+    ],
+    "motivo_categoria": "sin_dato",
+    "motivo": "El 2002 exige una póliza sin forma de giro o con una forma de giro cuyo orden no tenga fechas de pago; en DEV todas las pólizas del ramo 12 tienen forma de giro con fechas (consulta del 2026-12-14)."
+   },
+   {
+    "id": "TC-RN-213-1",
+    "regla": "RN-213",
+    "esperado": 1011,
+    "operaciones": [
+     "PRC_CAMBIAR_LIQUIDACION",
+     "PRC_CAMBIAR_SEGURO"
+    ],
+    "motivo_categoria": "sin_dato",
+    "motivo": "RN-213 compara el desde de cada liquidación de canon con su propia fecha de mora (LQT_FCHA_MRA), no con la mora que se envía: solo falla si existe una liquidación que empieza antes de su mora. Ninguna de las liquidaciones de los siniestros propios está así y no se puede crear. CS-42 (2026-12-17, COMMIT sobre un siniestro propio con aviso A y mora posterior al desde) dio 0 y corrigió las liquidaciones."
+   }
+  ],
+  "4": [
+   {
+    "id": "TC-RN-219-B-1",
+    "regla": "RN-219-B",
+    "esperado": 0,
+    "operaciones": [
+     "PRC_CAMBIAR_LIQUIDACION",
+     "PRC_GENERAR_LIQUIDACION"
+    ],
+    "motivo_categoria": "sin_dato",
+    "motivo": "Exige una tarifa U (única) en TRFA_AMPROS_PRDCTO; en DEV el amparo 01 del ramo 12 solo tiene M y A."
+   },
+   {
+    "id": "TC-RN-224-1",
+    "regla": "RN-224",
+    "esperado": 0,
+    "operaciones": [
+     "PRC_CAMBIAR_LIQUIDACION",
+     "PRC_GENERAR_LIQUIDACION"
+    ],
+    "motivo_categoria": "sin_dato",
+    "motivo": "Exige un hasta en febrero bisiesto con mora el dia 29 o 30. Los triggers de LQDCNES_DTLLE rechazan las fechas de febrero de 2024 y de 2028 (RN-225 sin liquidación, ensayos del 2026-12-17 revertidos): solo se puede probar cuando una mora real caiga en ese febrero (2028)."
+   }
+  ]
+ }
+}

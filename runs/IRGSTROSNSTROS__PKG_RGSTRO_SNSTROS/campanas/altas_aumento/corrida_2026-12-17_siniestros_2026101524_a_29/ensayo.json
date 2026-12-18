@@ -1,0 +1,2047 @@
+{
+ "fecha": "2026-12-17T08:27:00",
+ "cadenas": [
+  {
+   "cadena": "A1",
+   "t0": "2026-12-17T08:22:51",
+   "pasos": [
+    {
+     "id": "A1",
+     "salidas": {
+      "P_CODIGO": 0,
+      "P_ESTADO": "OK",
+      "P_MENSAJE": "Siniestro registrado",
+      "P_REGLA": null,
+      "P_NMRO_SNSTRO_OUT": 2026101524,
+      "P_ADVERTENCIAS": "5020|INFORMACION ACTUALIZADA|"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       3,
+       0
+      ],
+      "VLRES_DDAS": [
+       1,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       0,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       0,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       0,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       1,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       2,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       1,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       1,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       0,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    }
+   ],
+   "confirmado_antes_del_rollback": [],
+   "quedo_despues_del_rollback": [],
+   "autonomas": {
+    "CO532_AUD_DIST": 1
+   }
+  },
+  {
+   "cadena": "B1",
+   "t0": "2026-12-17T08:23:36",
+   "pasos": [
+    {
+     "id": "B1",
+     "salidas": {
+      "P_CODIGO": 0,
+      "P_ESTADO": "OK",
+      "P_MENSAJE": "Siniestro registrado",
+      "P_REGLA": null,
+      "P_NMRO_SNSTRO_OUT": 2026101524,
+      "P_ADVERTENCIAS": "5020|INFORMACION ACTUALIZADA|"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       3,
+       0
+      ],
+      "VLRES_DDAS": [
+       1,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       0,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       0,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       0,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       1,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       2,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       1,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       1,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       0,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    }
+   ],
+   "confirmado_antes_del_rollback": [],
+   "quedo_despues_del_rollback": [],
+   "autonomas": {
+    "CO532_AUD_DIST": 1
+   }
+  },
+  {
+   "cadena": "C1",
+   "t0": "2026-12-17T08:24:10",
+   "pasos": [
+    {
+     "id": "C1",
+     "salidas": {
+      "P_CODIGO": 0,
+      "P_ESTADO": "OK",
+      "P_MENSAJE": "Siniestro registrado",
+      "P_REGLA": null,
+      "P_NMRO_SNSTRO_OUT": 2026101524,
+      "P_ADVERTENCIAS": "5020|INFORMACION ACTUALIZADA|"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       3,
+       0
+      ],
+      "VLRES_DDAS": [
+       1,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       0,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       0,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       0,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       1,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       2,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       1,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       1,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       0,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    },
+    {
+     "id": "C2",
+     "salidas": {
+      "P_CODIGO": 1301,
+      "P_ESTADO": "ERROR",
+      "P_MENSAJE": "Error al anular el caso en cobranza",
+      "P_REGLA": "RN-234-C"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       3,
+       0
+      ],
+      "VLRES_DDAS": [
+       1,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       2,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       1,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       1,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       0,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       1,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       2,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       1,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       2,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       1,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    }
+   ],
+   "confirmado_antes_del_rollback": [],
+   "quedo_despues_del_rollback": [],
+   "autonomas": {
+    "CO532_AUD_DIST": 1,
+    "CO532_AUD_INTEGR_SINIESTRO_SAI": 1
+   }
+  },
+  {
+   "cadena": "D1",
+   "t0": "2026-12-17T08:24:54",
+   "pasos": [
+    {
+     "id": "D1",
+     "salidas": {
+      "P_CODIGO": 0,
+      "P_ESTADO": "OK",
+      "P_MENSAJE": "Siniestro registrado",
+      "P_REGLA": null,
+      "P_NMRO_SNSTRO_OUT": 2026101524,
+      "P_ADVERTENCIAS": "5020|INFORMACION ACTUALIZADA|"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       3,
+       0
+      ],
+      "VLRES_DDAS": [
+       1,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       0,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       0,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       0,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       1,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       2,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       1,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       1,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       0,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    },
+    {
+     "id": "D2",
+     "salidas": {
+      "P_CODIGO": 1301,
+      "P_ESTADO": "ERROR",
+      "P_MENSAJE": "Error al anular el caso en cobranza",
+      "P_REGLA": "RN-234-C"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       3,
+       0
+      ],
+      "VLRES_DDAS": [
+       1,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       2,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       1,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       1,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       0,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       1,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       2,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       1,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       2,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       1,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    }
+   ],
+   "confirmado_antes_del_rollback": [],
+   "quedo_despues_del_rollback": [],
+   "autonomas": {
+    "CO532_AUD_DIST": 1,
+    "CO532_AUD_INTEGR_SINIESTRO_SAI": 1
+   }
+  },
+  {
+   "cadena": "E1",
+   "t0": "2026-12-17T08:25:38",
+   "pasos": [
+    {
+     "id": "E1",
+     "salidas": {
+      "P_CODIGO": 0,
+      "P_ESTADO": "OK",
+      "P_MENSAJE": "Siniestro registrado",
+      "P_REGLA": null,
+      "P_NMRO_SNSTRO_OUT": 2026101524,
+      "P_ADVERTENCIAS": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       4,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       4,
+       0
+      ],
+      "VLRES_DDAS": [
+       4,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION": [
+       4,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       0,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       0,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       2,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       4,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       4,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       4,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       2,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       4,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       1,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       0,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    },
+    {
+     "id": "E2",
+     "salidas": {
+      "P_CODIGO": 1301,
+      "P_ESTADO": "ERROR",
+      "P_MENSAJE": "Error al anular el caso en cobranza",
+      "P_REGLA": "RN-234-C"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       4,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       4,
+       0
+      ],
+      "VLRES_DDAS": [
+       4,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION": [
+       4,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       2,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       1,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       1,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       2,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       4,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       4,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       2,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       4,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       2,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       4,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       2,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       1,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    }
+   ],
+   "confirmado_antes_del_rollback": [],
+   "quedo_despues_del_rollback": [],
+   "autonomas": {
+    "CO532_AUD_DIST": 1,
+    "CO532_AUD_INTEGR_SINIESTRO_SAI": 1
+   }
+  },
+  {
+   "cadena": "F1",
+   "t0": "2026-12-17T08:26:20",
+   "pasos": [
+    {
+     "id": "F1",
+     "salidas": {
+      "P_CODIGO": 0,
+      "P_ESTADO": "OK",
+      "P_MENSAJE": "Siniestro registrado",
+      "P_REGLA": null,
+      "P_NMRO_SNSTRO_OUT": 2026101524,
+      "P_ADVERTENCIAS": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       0,
+       0
+      ],
+      "VLRES_DDAS": [
+       2,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       1,
+       0
+      ],
+      "VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       0,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       0,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       0,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       2,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       2,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       1,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       0,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       1,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       0,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    },
+    {
+     "id": "F2",
+     "salidas": {
+      "P_CODIGO": 1301,
+      "P_ESTADO": "ERROR",
+      "P_MENSAJE": "Error al anular el caso en cobranza",
+      "P_REGLA": "RN-234-C"
+     },
+     "conteos": {
+      "DDAS_VGNTES_ARRNDMNTOS": [
+       1,
+       0
+      ],
+      "AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "VLRES_SNSTROS": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS": [
+       0,
+       0
+      ],
+      "VLRES_DDAS": [
+       2,
+       0
+      ],
+      "DDAS_ARRNDTRIOS": [
+       2,
+       0
+      ],
+      "DIRECCIONES": [
+       0,
+       0
+      ],
+      "SLCTDES_ENVIAR_AREAS": [
+       0,
+       0
+      ],
+      "SNSTROS_NUEVOS": [
+       1,
+       0
+      ],
+      "LQDCNES": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE": [
+       1,
+       0
+      ],
+      "VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "MVNTOS_RSRVA": [
+       1,
+       0
+      ],
+      "DTLLE_MVNTOS_RSRVA": [
+       2,
+       0
+      ],
+      "INTRFAZ_CNTBLE": [
+       2,
+       0
+      ],
+      "NMRCION_SNSTROS": [
+       1,
+       1
+      ],
+      "LMTES_IND_RSGOS": [
+       1,
+       0
+      ],
+      "ESTDOS_SNSTROS": [
+       1,
+       0
+      ],
+      "ESTDOS_DDAS_VGNTES": [
+       1,
+       0
+      ],
+      "HSTRCO_VLRES_SNSTROS": [
+       0,
+       0
+      ],
+      "DDAS_PLZAS": [
+       0,
+       0
+      ],
+      "MIG_AVSOS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_AMPROS_SNSTROS": [
+       1,
+       0
+      ],
+      "MIG_VLRES_SNSTROS": [
+       2,
+       0
+      ],
+      "MIG_VLRES_DDAS": [
+       2,
+       0
+      ],
+      "MIG_DDAS_ARRNDTRIOS": [
+       0,
+       0
+      ],
+      "MIG_LQDCNES": [
+       1,
+       0
+      ],
+      "MIG_LQDCNES_DTLLE": [
+       1,
+       0
+      ],
+      "MIG_VLRES_LQDCION": [
+       2,
+       0
+      ],
+      "AMNTOS_SNSTROS_BK": [
+       0,
+       0
+      ],
+      "LQDCNES_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_BK": [
+       1,
+       0
+      ],
+      "LQDCNES_DTLLE_IMG": [
+       0,
+       0
+      ],
+      "VLRES_DDAS_IMG": [
+       0,
+       0
+      ],
+      "VLRES_LQDCION_BK": [
+       2,
+       0
+      ],
+      "VLRES_LQDCION_IMG": [
+       0,
+       0
+      ],
+      "DIRECCIONES_HIS": [
+       0,
+       0
+      ],
+      "INCONSISTENCIAS_DEUDAS": [
+       0,
+       0
+      ],
+      "SSPNSNES_SNSTROS": [
+       0,
+       0
+      ],
+      "CO532_AUD_DIST": [
+       2,
+       0
+      ],
+      "CO532_AUD_INTEGR_SINIESTRO_SAI": [
+       1,
+       0
+      ],
+      "DEUDAS_CLIENTES": [
+       1,
+       0
+      ],
+      "DEUDORES": [
+       2,
+       0
+      ],
+      "OBLIGACIONES_ALISTAMIENTO": [
+       1,
+       0
+      ],
+      "CARPETA_UBICACION": [
+       1,
+       0
+      ]
+     },
+     "hallazgos": []
+    }
+   ],
+   "confirmado_antes_del_rollback": [],
+   "quedo_despues_del_rollback": [],
+   "autonomas": {
+    "CO532_AUD_DIST": 1,
+    "CO532_AUD_INTEGR_SINIESTRO_SAI": 1
+   }
+  }
+ ]
+}

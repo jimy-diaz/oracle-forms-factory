@@ -1,0 +1,141 @@
+{
+ "fecha": "2026-12-16T11:57:05",
+ "fecha_ensayo": "2026-12-16T11:38:14",
+ "linea_base": "2026-12-16T11:43:55",
+ "reportes": [
+  "reporte_newman_20261216T114534.json"
+ ],
+ "casos": [
+  {
+   "id": "A1",
+   "rama": "vigente_base",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "B1",
+   "rama": "vigente_base",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "C1",
+   "rama": "vigente_base",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "D1",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "D2",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_BORRAR_CONCEPTO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "D3",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "E1",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "E2",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "F1",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "F2",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  }
+ ],
+ "hallazgos": [
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena D1 hasta D2: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [2, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [2, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: LQDCNES_DTLLE_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [2, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena E1 hasta E1: LQDCNES_DTLLE_IMG ensayo (nuevas, borradas) [0, 0] y COMMIT [1, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: DTLLE_MVNTOS_RSRVA ensayo (nuevas, borradas) [1, 0] y COMMIT [2, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: LQDCNES_DTLLE_BK ensayo (nuevas, borradas) [1, 0] y COMMIT [2, 0]"
+  },
+  {
+   "severidad": "defecto",
+   "tipo": "escritura",
+   "detalle": "cadena F1 hasta F1: LQDCNES_DTLLE_IMG ensayo (nuevas, borradas) [0, 0] y COMMIT [1, 0]"
+  }
+ ],
+ "autonomas": {
+  "CO532_AUD_DIST": 60,
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": 4
+ }
+}

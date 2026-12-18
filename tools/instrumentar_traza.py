@@ -31,6 +31,13 @@ OPERACIONES_PUBLICAS = {
     "PRC_REGISTRAR_SINIESTRO": True,
     "PRC_ANULAR_SINIESTRO": True,
     "PRC_BORRAR_CONCEPTO": True,
+    # PKG_LQDCN_SNSTROS (2026-12-16): misma T_ENTRADA con solicitud, mora, siniestro, ramo, amparo y concepto
+    "PRC_GENERAR_LIQUIDACION": True,
+    "PRC_CAMBIAR_LIQUIDACION": True,
+    "PRC_BORRAR_LIQUIDACION_CONCEPTO": True,
+    "PRC_VALIDAR_CUOTA": True,
+    "PRC_CAMBIAR_SEGURO": True,
+    "PRC_VALIDAR_EDICION_CONCEPTO": False,
 }
 SIN_LLAMADA_TRAZADA = {
     "PRC_LOG", "PRC_SET_OK", "PRC_SET_ERROR", "PRC_AGREGAR_ADVERTENCIA", "PRC_INICIALIZAR_CONTEXTO",
@@ -324,7 +331,9 @@ class Instrumentador:
         if self.pila_excepcion and s == self.pila_excepcion[-1] + 2 and re.match(r"^WHEN\b.*\bTHEN$", texto):
             self.copiar(i, i)
             manejador = re.sub(r"^WHEN\s+|\s+THEN$", "", texto)
-            self.traza_texto(s + 2, f"{self.etiqueta()} rama EXCEPTION WHEN {condicion_corta(manejador)}")
+            # SQLERRM completo en el manejador: CLIENT_INFO corta a 64 caracteres y oculta, por ejemplo, la columna de un ORA-01407
+            self.traza_texto(s + 2, f"{self.etiqueta()} rama EXCEPTION WHEN {condicion_corta(manejador)}",
+                             "' sqlerrm=' || SUBSTR(SQLERRM, 1, 220)")
             self.contadores["excepciones"] += 1
             return i + 1
         if self.procedimiento in OPERACIONES_PUBLICAS and re.match(r"^P_RESULTADO := V_RES;$", texto):
@@ -410,10 +419,18 @@ class Instrumentador:
 
 
 def insertar_ayudantes(salida: list[tuple[str, str, str | None]]) -> list[tuple[str, str, str | None]]:
+    """Declara G_TRAZA y agrega PRC_TRZ despues de PRC_LOG.
+
+    G_TRAZA va tras G_ENTRADA_LIQUIDACION (registro) o, si el cuerpo no la tiene (liquidacion, 2026-12-16: sin esto
+    el cuerpo compilo INVALID con PLS-00201), justo despues de la linea CREATE OR REPLACE PACKAGE BODY.
+    """
+    tiene_ancla = any(tipo == "orig" and re.match(r"^  G_ENTRADA_LIQUIDACION\s", texto) for texto, tipo, _ in salida)
     resultado: list[tuple[str, str, str | None]] = []
     for texto, tipo, original in salida:
         resultado.append((texto, tipo, original))
-        if tipo == "orig" and re.match(r"^  G_ENTRADA_LIQUIDACION\s", texto):
+        es_ancla = re.match(r"^  G_ENTRADA_LIQUIDACION\s", texto) if tiene_ancla else re.match(
+            r"^\s*CREATE\s+OR\s+REPLACE\s+PACKAGE\s+BODY\b", texto, re.IGNORECASE)
+        if tipo == "orig" and es_ancla:
             resultado.append(("", "ins", None))
             resultado.append((AYUDANTE_VARIABLE.rstrip("\n"), "ins", None))
         if tipo == "orig" and texto.strip() == "END PRC_LOG;":
@@ -453,6 +470,10 @@ def validar(salida: list[tuple[str, str, str | None]], original: list[str]) -> l
             if "&" in texto:
                 problemas.append(f"linea {numero}: contiene &")
         profundidad += codigo.count("(") - codigo.count(")")
+    if not any(texto == AYUDANTE_VARIABLE.rstrip("\n") for texto, _, _ in salida):
+        problemas.append("no se declaro G_TRAZA: el cuerpo no compilaria (PLS-00201)")
+    if not any(texto.strip().startswith("PROCEDURE PRC_TRZ") for texto, _, _ in salida):
+        problemas.append("no se agrego PRC_TRZ: falta el ancla END PRC_LOG;")
     return problemas
 
 

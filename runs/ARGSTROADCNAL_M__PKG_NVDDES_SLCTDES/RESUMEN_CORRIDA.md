@@ -2,7 +2,7 @@
 
 **Forma:** `ARGSTROADCNAL_M`  
 **Corrida:** `ARGSTROADCNAL_M__PKG_NVDDES_SLCTDES`  
-**Generado por la fábrica de reglas:** 2026-12-03
+**Generado por la fábrica de reglas:** 2026-12-18
 
 - **Gate 1:** vigente (aprobador-poc, 2026-11-13)
 - **Gate 2:** vigente (aprobador-poc, 2026-11-13)
@@ -170,6 +170,14 @@ Análisis estático del `.fmt` y diccionario de la base de datos.
 - `PRC_TRASLADO`
 - `PRC_EJECUTAR_NOVEDAD`
 - `PRC_CONSULTAR_INMOBILIARIA`
+
+## Calidad y costo
+
+| Medida | Valor |
+|---|---|
+| Código corregido a mano | sin datos (generate guarda output/agente/; verify escribe output/correcciones_manuales.diff) |
+| Invocaciones a agentes (fallidas) | 125 (0, 0%) |
+| Minutos de agente | 66.8 |
 
 ## Preguntas abiertas
 

@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 from factory.campaign import (  # noqa: E402
     BIND_RE, MissingOutput, build_collection, case_parameters, chain_binds, chains, change_counts, compare_counts,
     expectation_findings, invariant_applies, invariant_holds, kept_outputs, load_campaign, merge_reports,
-    referenced_outputs, rehearsal_vs_commit, render_report, validate_campaign,
+    commit_only_tables, evidence_entries, prediction_case_id, referenced_outputs, rehearsal_vs_commit, render_report, validate_campaign,
 )
 from factory.compile_phase import CompileError, connect, connection_settings  # noqa: E402
 
@@ -326,6 +326,19 @@ exit $codigo
 """
 
 
+def _archive_stale_state(folder: Path) -> None:
+    """Renombra el estado exportado de una corrida anterior: correr-campana.ps1 lo prefiere a la colección nueva.
+
+    Sin esto, regenerar la colección no tiene efecto (newman corre las requests viejas) y los `hecho_<id>`
+    de la corrida anterior omiten casos que ahora apuntan a otros datos.
+    """
+    state = folder / STATE_FILE
+    if state.exists():
+        archived = folder / f"{state.stem}_{datetime.now():%Y%m%dT%H%M%S}{state.suffix}"
+        state.rename(archived)
+        print(f"Estado de la corrida anterior archivado en {archived.name}: la próxima corrida usa la colección nueva.")
+
+
 def stage_collection(campaign: dict, _: argparse.Namespace) -> int:
     """Escribe la colección de newman y el script que la corre."""
     _require_valid(campaign)
@@ -336,6 +349,7 @@ def stage_collection(campaign: dict, _: argparse.Namespace) -> int:
         if not path.is_file():
             raise CompileError(f"No existe {path}")
     collection = build_collection(campaign, json.loads(template_path.read_text(encoding="utf-8")))
+    _archive_stale_state(folder)
     _write_json(folder / COLLECTION_FILE, collection)
     relative = os.path.relpath(environment, folder).replace("/", "\\")
     (folder / RUNNER_FILE).write_text(runner_script(relative), encoding="utf-8-sig")
@@ -417,12 +431,12 @@ def stage_verify(campaign: dict, args: argparse.Namespace) -> int:
                 continue
             binds = {**chain_binds(campaign, executed, outputs), "t0": t0}
             observed = diff(base["cadenas"].get(root, {}), capture(cursor, campaign, binds))
-            last = executed[-1]["id"]
+            last = prediction_case_id(executed)
             predicted = steps.get(last, {}).get("conteos")
             if predicted is None:
                 findings.append({"severidad": "revisar", "tipo": "escritura", "detalle": f"cadena {root}: el ensayo no llegó a {last}; no hay predicción"})
             else:
-                for difference in compare_counts(predicted, change_counts(observed), campaign["tablas"]):
+                for difference in compare_counts(predicted, change_counts(observed), campaign["tablas"], commit_only_tables(executed)):
                     findings.append({"severidad": "defecto", "tipo": "escritura", "detalle":
                                      f"cadena {root} hasta {last}: {difference['tabla']} ensayo (nuevas, borradas) {difference['ensayo']} "
                                      f"y COMMIT {difference['commit']}{' (' + difference['nota'] + ')' if difference.get('nota') else ''}"})
@@ -448,9 +462,26 @@ def stage_verify(campaign: dict, args: argparse.Namespace) -> int:
                     "autonomas": {table: len(found) for table, found in autonomous.items() if found}}
     _write_json(folder / VERIFY_FILE, verification)
     (folder / REPORT_FILE).write_text(render_report(campaign, verification), encoding="utf-8")
+    register_evidence(campaign, verification)
     defects = sum(1 for item in findings if item["severidad"] == "defecto")
     print(f"Verificación: {folder / REPORT_FILE}. Posibles defectos: {defects}; para revisar: {len(findings) - defects}.")
     return 1 if defects else 0
+
+
+def register_evidence(campaign: dict, verification: dict) -> None:
+    """Anota en `evidencias_exito.json` los casos de catálogo que confirmó una verificación sin hallazgos."""
+    file = _run_dir(campaign) / "evidencias_exito.json"
+    if not file.exists():
+        return
+    data = json.loads(file.read_text(encoding="utf-8"))
+    entries = evidence_entries(campaign, verification, set(data["casos"]), datetime.now().strftime("%Y-%m-%d"))
+    if not entries:
+        print("Evidencia: no se registró ningún caso (hay hallazgos o los casos de catálogo ya estaban registrados).")
+        return
+    data["casos"].update(entries)
+    with file.open("w", encoding="utf-8", newline="\r\n") as handle:  # mismo formato del archivo (sangría 1, CRLF) para un diff mínimo
+        handle.write(json.dumps(data, ensure_ascii=False, indent=1))
+    print(f"Evidencia: se registraron {len(entries)} casos en {file.name}: {', '.join(sorted(entries))}")
 
 
 STAGES = {"validar": stage_validate, "ensayo": stage_rehearsal, "linea-base": stage_baseline, "coleccion": stage_collection,

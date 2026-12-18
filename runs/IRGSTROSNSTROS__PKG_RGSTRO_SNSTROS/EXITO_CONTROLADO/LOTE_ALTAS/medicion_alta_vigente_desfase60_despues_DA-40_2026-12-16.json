@@ -1,0 +1,84 @@
+{
+ "solicitud": 11622156,
+ "mora": "2026-10-30",
+ "codigo": 0,
+ "regla": null,
+ "advertencias": "5020|INFORMACION ACTUALIZADA|",
+ "oraculo": {
+  "tipo_poliza": "C",
+  "asegurado": {
+   "01": 683150.0,
+   "02": 95000.0
+  },
+  "suma_canon_cuota": 778150.0,
+  "nits_vigentes": 2
+ },
+ "escrito": {
+  "reserva": [
+   [
+    2334450.0,
+    778150.0,
+    0.0,
+    3
+   ]
+  ],
+  "detalle_reserva": [
+   [
+    2334450.0
+   ]
+  ],
+  "valores_siniestro": [
+   [
+    "01",
+    1366300.0,
+    1366300.0,
+    2,
+    "02",
+    "02"
+   ],
+   [
+    "02",
+    190000.0,
+    190000.0,
+    2,
+    "02",
+    "02"
+   ],
+   [
+    "RE01",
+    1366300.0,
+    0.0,
+    2,
+    "02",
+    "02"
+   ],
+   [
+    "RE02",
+    190000.0,
+    0.0,
+    2,
+    "02",
+    "02"
+   ]
+  ],
+  "deuda": [
+   [
+    60,
+    1556300.0
+   ]
+  ],
+  "aviso": [
+   [
+    3112600.0,
+    1556300.0
+   ]
+  ],
+  "arrendatarios_deuda": 2,
+  "limite": [
+   [
+    36
+   ]
+  ]
+ },
+ "quedo_tras_rollback": []
+}

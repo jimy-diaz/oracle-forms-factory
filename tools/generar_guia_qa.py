@@ -373,10 +373,21 @@ def build_cases(run: Path, design: dict, titles: dict, rules_by_id: dict) -> lis
         case["via"], case["evidencia"] = (proof.get("via", "commit"), proof["evidencia"]) if proof else ("", "")
         if proof:
             case["estado"], case["resultado"] = "ejecutado", "OK"
+    code_file = run / "verificaciones_codigo.json"
+    code_checks = load_json(code_file)["casos"] if code_file.exists() else {}
+    for case in cases:
+        check = code_checks.get(case["id"]) if case["estado"] == "plantilla" else None
+        if check:
+            case["estado"], case["via"], case["evidencia"] = "verificado", "codigo", check["evidencia"]
+    not_applicable_file = run / "no_aplica_api.json"
+    not_applicable = load_json(not_applicable_file)["casos"] if not_applicable_file.exists() else {}
+    for case in cases:
+        if case["estado"] == "plantilla" and case["id"] in not_applicable:
+            case["estado"] = "no_aplica"
     reasons_file = run / "motivos_no_ejecutables.json"
     reasons = load_json(reasons_file)["casos"] if reasons_file.exists() else {}
     for case in cases:
-        reason = reasons.get(case["id"]) if case["estado"] == "plantilla" else None
+        reason = reasons.get(case["id"]) if case["estado"] in ("plantilla", "verificado", "no_aplica") else None
         case["motivo"] = reason["motivo"] if reason else ""
         case["categoria"] = reason["etiqueta"] if reason else ""
         if reason and reason["categoria"] == "riesgo_commit" and case["sql"]:
@@ -440,12 +451,18 @@ def build_rules(rules: list[dict], titles: dict, cases: list[dict], procs: dict)
         rn = rule_key(rule)
         mine = cases_by_rule.get(rn, [])
         verified = any(c["estado"] == "ejecutado" for c in mine)
+        # Sin caso ejecutado, una regla con un caso verificado por lectura del codigo queda aparte: no cuenta como probada.
+        by_code = not verified and any(c["estado"] == "verificado" for c in mine)
+        # Una regla cuyos casos no aplican a la API (DA-47) sale del denominador, como sus casos.
+        not_applicable = bool(mine) and all(c["estado"] == "no_aplica" for c in mine)
         out.append({
             "rn": rn, "id": rule["id"], "titulo": titles.get(rn) or titles.get(rule["id"]) or short_text(rule["descripcion"], 110), "tipo": rule.get("tipo"),
             "modo": rule.get("modo_aplicacion"), "descripcion": rule["descripcion"], "regla_api": rule.get("regla_api") or "",
             "mensaje": rule.get("mensaje") or "", "tablas": rule.get("tablas") or [], "origen": rule.get("origen") or "",
             "condicion": rule.get("condicion") or "", "procedimientos": procs_by_rule.get(rn, []),
-            "casos": [c["id"] for c in mine], "estado": "verificada" if verified else ("con_caso" if mine else "sin_caso"),
+            "casos": [c["id"] for c in mine],
+            "estado": "verificada" if verified else ("codigo" if by_code else ("no_aplica" if not_applicable
+                                                                                else ("con_caso" if mine else "sin_caso"))),
         })
     return out
 
@@ -639,13 +656,21 @@ def spec_records(spec_text: str) -> dict[str, list[dict]]:
 def build_technical(run: Path, payload: dict) -> dict:
     """Datos de seguimiento integral. No incluye servidor, base ni credenciales."""
     compiled = load_json(run / "compilacion.json") if (run / "compilacion.json").exists() else {}
-    states = {k: {"estado": v.get("estado"), "ddl": v.get("ddl")} for k, v in compiled.get("estado_actual", {}).items()}
-    executed = [c for c in payload["casos"] if c["estado"] != "plantilla"]
+    # Tras compilar, estado_actual es el de antes de la compilación; el vigente es estado_final.
+    current = compiled.get("estado_final") or compiled.get("estado_actual", {})
+    states = {k: {"estado": v.get("estado"), "ddl": v.get("ddl")} for k, v in current.items()}
+    executed = [c for c in payload["casos"] if c["estado"] in ("ejecutado", "falla")]
     gates = {g: (run / f"{g}.approved.json").exists() for g in ("gate1", "gate2")}
     digest = hashlib.sha256(json.dumps(payload["casos"], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
     return {"ambiente": "DEV", "compilacion": states, "gates": gates, "huella_casos": digest,
             "casos_total": len(payload["casos"]), "casos_ejecutados": len(executed),
             "casos_con_falla": sum(c["estado"] == "falla" for c in payload["casos"]),
+            "casos_verificados_codigo": sum(c["estado"] == "verificado" for c in payload["casos"]),
+            "reglas_total": len(payload["reglas"]),
+            "reglas_probadas": sum(r["estado"] == "verificada" for r in payload["reglas"]),
+            "reglas_verificadas_codigo": sum(r["estado"] == "codigo" for r in payload["reglas"]),
+            "casos_no_aplica_api": sum(c["estado"] == "no_aplica" for c in payload["casos"]),
+            "reglas_no_aplica_api": sum(r["estado"] == "no_aplica" for r in payload["reglas"]),
             "esquemas": {"guia": 2}}
 
 

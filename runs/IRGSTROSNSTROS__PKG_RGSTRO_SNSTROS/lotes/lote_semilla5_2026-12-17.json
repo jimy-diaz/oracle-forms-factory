@@ -1,0 +1,33 @@
+{
+  "casos": [
+    {
+      "id": "TC-RN-NEW-10-1",
+      "operacion": "PRC_CONSULTAR_SOLICITUD",
+      "entrada": {
+        "P_NMRO_SLCTUD": 11209572,
+        "P_CDGO_SUCURSAL": 513,
+        "P_CDGO_COMPANIA": 40,
+        "P_FCHA_AVISO": "HOY"
+      },
+      "datos": "Semilla 5 del DBA (2026-12-17): siniestro propio 2026101497 con un solo concepto RE01 de 2 periodos, avisado 2.000.000 y constituido 600.000; la consulta sin mora toma la mora de la deuda vigente 2026-11-23 (DA-37). Esperado de la forma (POST-QUERY de VSN): en recuperación el constituido mensual es el total sin dividir, 600.000; dividido serían 300.000. El avisado mensual sí se divide: 1.000.000.",
+      "comprobar": [
+        {
+          "campo": "AVISOS",
+          "igual": 1
+        },
+        {
+          "campo": "CONCEPTOS(1).CNCPTO_VLOR",
+          "igual": "RE01"
+        },
+        {
+          "campo": "CONCEPTOS(1).VLOR_CNSTTDO_MENSUAL",
+          "igual": 600000
+        },
+        {
+          "campo": "CONCEPTOS(1).VLOR_AVSDO_MENSUAL",
+          "igual": 1000000
+        }
+      ]
+    }
+  ]
+}

@@ -67,7 +67,7 @@ En la guía de forma el hash lleva el paquete: `#PKG_LQDCN_SNSTROS/casos/TC-RN-N
 
 `el()` (nunca `innerHTML`), `badge(kind, texto)`, `chip(texto, onclick)`, `stateBadge(mapa, clave)`, `legend(mapa)`, `titleBlock(icono, texto)`, `progressCard(n, total, etiqueta, onclick, alerta)`, `bar(etiqueta, valor, total, 'ok'|'warn'|'bad')`, `kpi(valor, etiqueta)`, `table(encabezados, filas, densa)`, `dtable(...)` (tabla con filtro, paginado y CSV), `dashCard(...)`, `alertBox('info'|'warning'|'error', ...)`, `codeBlock(sql, etiqueta)`, `field(label, control)`, `selectBox(opciones, valor, onchange)`, `icon(nombre)`. Clases de maquetación ya probadas: `home`, `hero`, `hero__progress`, `home__intro`, `grid`, `card card--clickable`, `kpis`, `sb-card section`, `group__title`, `note`, `count`.
 
-Estados y etiquetas: `CASE_STATE` (Ejecutado, Con falla, Sin datos), `RULE_STATE` (Probada, Por probar, Sin caso), `LEVEL` (Solo lectura, Ensayo con ROLLBACK, Escribe con COMMIT), `KIND`, `CODE_CAT`. No escribas otros nombres a mano. Un caso en FALLA nunca se cuenta como verificado, y no hay forma de marcar un caso como ejecutado sin correrlo (skill `factory-barrido-casos`).
+Estados y etiquetas: `CASE_STATE` (Ejecutado, Con falla, Sin datos, Verificado por código), `RULE_STATE` (Probada, Verificada por código, Por probar, Sin caso), `LEVEL` (Solo lectura, Ensayo con ROLLBACK, Escribe con COMMIT), `KIND`, `CODE_CAT`. No escribas otros nombres a mano. Un caso en FALLA nunca se cuenta como verificado, y no hay forma de marcar un caso como ejecutado sin correrlo (skill `factory-barrido-casos`).
 
 ### Cómo está armada (para cambiarla sin romperla)
 
@@ -104,7 +104,28 @@ Números de solicitud y siniestro como tokens `SOL-xxxxxx` / `SNS-xxxxxx` (HMAC,
 
 ## Casos verificados con COMMIT
 
-Los éxitos que escriben se registran en `runs/<corrida>/evidencias_exito.json` (`casos: {ID: {fecha, archivo, evidencia, via}}`, `via` = `commit` o `ensayo`); la guía los muestra como ejecutados con su etiqueta. Evidencia sin números de solicitud ni siniestro (cita el `RESULTADO_*.md`). Solo si el COMMIT prueba exactamente lo que dice el caso; una falla de persistencia no se cubre con un éxito. Un comportamiento leído con SELECT tras un COMMIT no cuenta si otro proceso sobrescribe la columna (CO532 pisa `SNA_USRIO`).
+Los éxitos que escriben se registran en `runs/<corrida>/evidencias_exito.json` (`casos: {ID: {fecha, archivo, evidencia, via}}`, `via` = `commit` o `ensayo`); la guía los muestra como ejecutados con su etiqueta. Evidencia sin números de solicitud ni siniestro (cita el `RESULTADO_*.md`). Solo si el COMMIT prueba exactamente lo que dice el caso; una falla de persistencia no se cubre con un éxito. Un comportamiento leído con SELECT tras un COMMIT no cuenta si otro proceso sobrescribe la columna (CO532 pisa `SNA_USRIO`). Los ensayos sobre semillas del DBA se registran igual, con `via: ensayo` (skill `factory-semillas-dba`).
+
+## Casos verificados por código
+
+Estado aparte, aceptado por la persona el 2026-12-17 (DA-41) para casos que no se pueden ejecutar en DEV. `python -X utf8 tools/verificar_por_codigo.py --run runs/<corrida>` lee el `.pkb` y escribe `verificaciones_codigo.json` (`--solo-informe` no escribe). Un caso queda verificado por uno de tres caminos, en este orden, y la evidencia dice cuál:
+1. Una rutina ligada a la regla asigna el código esperado.
+2. Una rutina que esa llama lo asigna (`via: rutina llamada`). Pasa cuando la rutina que asigna cita otra regla en su traza: `TC-RN-105-B-1` llega a 3005 por `PRC_INSERTAR_AVISO` y `TC-RN-210-B-1` a 1010 por `PRC_CORREGIR_LIQUIDACIONES`.
+3. Solo si el caso fue reclasificado por la persona aprobadora (`reclasificado` en `casos_prueba.json`), y en ese caso se prueba primero: un `WHEN OTHERS` de la rutina o de un llamador alcanzable llama a `PRC_MAPEAR_EXCEPCION`, y la constante esperada la asigna el mapeador (9999 para un error sin familia, DA-42) o una de sus rutinas de familia (1111 de `PRC_MAPEAR_PK_DUPLICADA`, DA-48) (`via: mapeo por familia`).
+
+Antes de reclasificar a 9999, pregunta qué falla de base puede ocurrir de verdad en esa rutina. Si es una llave duplicada, el paquete responde 1111, no 9999. Fue el caso de RN-148 y RN-149: el ajuste de `AMNTOS_SNSTROS` usa una llave fija. Si la falla se puede provocar con datos propios y ROLLBACK, el caso pasa a ejecutado con la traza como evidencia (`TC-RN-148-1`). El grafo de llamadas se calcula una vez (`direct_calls`), así que la herramienta tarda 1 segundo.
+
+Si ningún camino vale, el caso queda en `sin_verificar`. Antes de proponer reclasificar un caso, revisa el camino 2: en el punto 2 del pedido al aprobador, 2 de los 22 casos "sin rama propia" sí la tenían. `clasificar_no_ejecutables.py` trata como falla de base a un caso reclasificado cuyo código original lo era, para que siga en esta categoría. **No cuenta como ejecutado**: la guía lo muestra con su insignia, su barra y la columna "Verificados por código" (`casos_verificados_codigo`), y `executed` sigue siendo ejecutado más con falla. Una regla sin caso ejecutado y con un caso verificado queda en el estado de regla `codigo` (Verificada por código), que tampoco cuenta como probada. El avance de la forma lo muestra en el héroe, en las tarjetas de cada paquete y en la sección "Panorama de la migración" (`#panorama`: casos y reglas por estado, cobertura y casos sin datos por motivo, que sale de `categoria`). `clasificar_complejidad.py` y `clasificar_olas.py` lo leen y lo sacan de las olas.
+
+## Casos que no aplican a la API (DA-47)
+
+Estado aparte, aprobado por `jidiaz` el 2026-12-18, para los casos en plantilla de las categorías `pantalla`, `inalcanzable` e `integracion_externa`. `python -X utf8 tools/marcar_no_aplica_api.py --run runs/<corrida>` escribe `no_aplica_api.json` (`--solo-informe` no escribe). Córrelo después de `clasificar_no_ejecutables.py` y de `verificar_por_codigo.py`: un caso ejecutado o verificado nunca queda como "no aplica".
+
+- **En la guía:** el caso tiene el estado `no_aplica` (`CASE_STATE.no_aplica`, neutral) y una nota con su motivo. Una regla cuyos casos son todos `no_aplica` tiene `RULE_STATE.no_aplica`.
+- **Porcentajes:** todos los de casos y reglas (héroe, tarjetas de paquete, panorama, `viewInicio`) usan como total los que aplican (`capl`, `rapl` en `packageSummary`). Los que no aplican se informan aparte, con su cuenta.
+- **Detalle por paquete:** la tabla sigue con 10 columnas. Los que no aplican van entre paréntesis en la celda Casos, como texto con espacio no separable (`\u00a0`). Un chip dentro de la celda la parte en varias líneas.
+- **`clasificar_complejidad.py`:** los saca de los niveles y los cuenta en `no_aplica_api`.
+- Resultado al 2026-12-18: 36 casos (32 de registro y 4 de liquidación) y 34 reglas fuera del total. Casos ejecutados 219 de 372 (59 %), reglas probadas 189 de 340 (56 %).
 
 ## Revisar con capturas (Chrome headless)
 

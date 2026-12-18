@@ -1,0 +1,1376 @@
+[
+  {
+    "id": "R-G1-001",
+    "doc_rn": "RN-003",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "El bloque SNA consulta solo avisos de siniestro de la solicitud, excluyendo estados '06' y '09'. La documentación habla de terminados/desistidos, pero el WHERE del bloque excluye '06' y '09'; el estado '04' (desistido) sí se consulta.",
+    "condicion": "SNA_NMRO_ITEM = :SNA_NMRO_ITEM AND SNA_ESTDO_SNSTRO NOT IN ('06','09')",
+    "mensaje": null,
+    "origen": "SNA (WHERE Clause)",
+    "fuente": "fmt:L474-L476",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-002",
+    "doc_rn": "RN-004",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Los siniestros se ordenan del más reciente al más antiguo por fecha de siniestro.",
+    "condicion": "ORDER BY SNA_FCHA_SNSTRO DESC",
+    "mensaje": null,
+    "origen": "SNA (ORDER BY Clause)",
+    "fuente": "fmt:L477",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-003",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "PRE-QUERY: si GLOBAL.SOLICITUD es distinto de '0', el número de solicitud de consulta se toma de la global (NVL a 0).",
+    "condicion": "IF :GLOBAL.SOLICITUD <> '0' THEN :SNA.SNA_NMRO_ITEM := nvl(:GLOBAL.SOLICITUD,0);",
+    "mensaje": null,
+    "origen": "PRE-QUERY (SNA)",
+    "fuente": "fmt:L842-L853",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-004",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "PRE-QUERY limpia los datos de devolución previa (causal, fecha, texto y descripción) antes de consultar.",
+    "condicion": ":CND_CDGO_DVLCION := NULL; :CND_FCHA_DVLCION := NULL; :CND_TXTO := NULL; :DSP_CND_DSCRPCION := NULL;",
+    "mensaje": null,
+    "origen": "PRE-QUERY (SNA)",
+    "fuente": "fmt:L842-L853",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-005",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "ui",
+    "descripcion": "KEY-ENTQRY limpia los campos derivados de la solicitud (fecha de ingreso, canon, cuota, dirección, inquilino) y de la devolución, y entra en modo consulta.",
+    "condicion": ":SES_FCHA_INGRSO := NULL; :SES_CNON_ARRNDMNTO := NULL; :SES_CTA_ADMNSTRCION := NULL; :DIR_DRCCION := NULL; :ARR_NMRO_IDNTFCCION := NULL; :ARR_NMBRE := NULL; :ARR_TPO_IDNTFCCION := NULL; :CND_CDGO_DVLCION := NULL; :CND_FCHA_DVLCION := NULL; :CND_TXTO := NULL; :DSP_CND_DSCRPCION := NULL; ENTER_QUERY",
+    "mensaje": null,
+    "origen": "KEY-ENTQRY (SNA)",
+    "fuente": "fmt:L857-L869",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-006",
+    "doc_rn": "RN-005",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "integracion",
+    "descripcion": "TRAER_NOMBRE_POLIZA obtiene el nombre de la inmobiliaria con PK_TERCEROS.F_NOMBRES para la póliza que pertenece a la sucursal y compañía del parámetro. Se invoca desde el POST-QUERY y asigna DSP_NMBRE_PLZA.",
+    "condicion": "SELECT PK_TERCEROS.F_NOMBRES(POL_PRS_NMRO_IDNTFCCION,POL_PRS_TPO_IDNTFCCION) FROM PLZAS WHERE POL_NMRO_PLZA = POLIZA AND POL_SUC_CDGO = :PARAMETER.P_CODIGO_SUCURSAL AND POL_SUC_CIA_CDGO = :PARAMETER.P_CODIGO_COMPAÑIA",
+    "mensaje": null,
+    "origen": "TRAER_NOMBRE_POLIZA",
+    "fuente": "fmt:L2387-L2405",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-007",
+    "doc_rn": "RN-005",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Si la póliza no pertenece a la sucursal/compañía del parámetro (NO_DATA_FOUND) y P_PERMISOS no es 2, error que levanta FORM_TRIGGER_FAILURE. Con P_PERMISOS = 2 (solo consulta) no hay mensaje y la función retorna NULL.",
+    "condicion": "WHEN NO_DATA_FOUND THEN IF :parameter.p_permisos = 2 THEN NULL; ELSE MOSTRAR_MENSAJE(...,'E',TRUE)",
+    "mensaje": "La solicitud pertenece a una póliza de una Sucursal diferente. Ingrese al sistema con la Sucursal respectiva.",
+    "origen": "TRAER_NOMBRE_POLIZA",
+    "fuente": "fmt:L2387-L2405",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-008",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Obtiene la identificación del tomador de la póliza (V_IDENTIFICACION) para comparar con el usuario que ingresó el siniestro. Ante cualquier error queda NULL.",
+    "condicion": "SELECT POL_PRS_NMRO_IDNTFCCION INTO V_IDENTIFICACION FROM PLZAS WHERE POL_NMRO_PLZA = :SNA_NMRO_PLZA; EXCEPTION WHEN OTHERS THEN V_IDENTIFICACION := NULL",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "PLZAS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-009",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Decodifica el estado del siniestro con el dominio ESTADO_SINIESTRO de CG_REF_CODES; si no existe, la descripción queda NULL.",
+    "condicion": "CGDV$CHK_CHAR_REF_CODES(:SNA.SNA_ESTDO_SNSTRO, :SNA.MEAN_ESTDO_SNSTRO, 'ESTADO_SINIESTRO'); WHEN NO_DATA_FOUND THEN :SNA.MEAN_ESTDO_SNSTRO := NULL",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA) / CGDV$CHK_CHAR_REF_CODES",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "CG_REF_CODES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-010",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Decodifica el estado de pago con el dominio ESTADO_SINIESPAGO de CG_REF_CODES; si no existe, la descripción queda NULL.",
+    "condicion": "CGDV$CHK_CHAR_REF_CODES(:SNA.SNA_ESTDO_PGO, :SNA.MEAN_ESTDO_PGO, 'ESTADO_SINIESPAGO'); WHEN NO_DATA_FOUND THEN :SNA.MEAN_ESTDO_PGO := NULL",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA) / CGDV$CHK_CHAR_REF_CODES",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "CG_REF_CODES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-011",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Procedimiento de decodificación de dominios: busca el valor por RV_LOW_VALUE/RV_ABBREVIATION o por rango en CG_REF_CODES para el dominio dado y devuelve RV_MEANING (ROWNUM = 1).",
+    "condicion": "SELECT decode(RV_HIGH_VALUE,NULL,RV_LOW_VALUE,curr_value), RV_MEANING FROM CG_REF_CODES WHERE ((RV_HIGH_VALUE IS NULL AND curr_value IN (RV_LOW_VALUE,RV_ABBREVIATION)) OR (curr_value BETWEEN RV_LOW_VALUE AND RV_HIGH_VALUE)) AND ROWNUM = 1 AND RV_DOMAIN = P_DOMAIN",
+    "mensaje": null,
+    "origen": "CGDV$CHK_CHAR_REF_CODES",
+    "fuente": "fmt:L2410-L2438",
+    "tablas": [
+      "CG_REF_CODES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-012",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Canon de arrendamiento vigente: valor del concepto '01' en RSGOS_VGNTES_VLRES para la solicitud, póliza, clase (P_CODIGO_CLASE) y ramo (P_CODIGO_RAMO).",
+    "condicion": "SELECT rvv_vlor INTO :SES_CNON_ARRNDMNTO FROM Rsgos_Vgntes_Vlres WHERE rvv_nmro_item=:SNA_NMRO_ITEM AND rvv_nmro_plza=:SNA_NMRO_PLZA AND rvv_clse_plza=:PARAMETER.P_CODIGO_CLASE AND rvv_ram_cdgo=:PARAMETER.P_CODIGO_RAMO AND rvv_cncpto_vlor='01'",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "RSGOS_VGNTES_VLRES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-013",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si no hay canon vigente, toma el último canon (concepto '01', máxima RHV_FCHA_MDFCCION) de RSGOS_RCBO_VLOR. Si tampoco hay dato, el canon es 0; ante otro error informa sin detener.",
+    "condicion": "SELECT rhv_vlor FROM Rsgos_rcbo_Vlor WHERE rhv_nmro_item=:SNA_NMRO_ITEM AND rhv_nmro_plza=:SNA_NMRO_PLZA AND rhv_clse_plza=:PARAMETER.P_CODIGO_CLASE AND rhv_ram_cdgo=:PARAMETER.P_CODIGO_RAMO AND rhv_cncpto_vlor='01' AND rhv_fcha_mdfccion=(SELECT MAX(rhv_fcha_mdfccion) ...); NO_DATA_FOUND => :SES_CNON_ARRNDMNTO := 0",
+    "mensaje": "Error seleccionando el canon ",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "RSGOS_RCBO_VLOR"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-014",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Cuota de administración vigente: valor del concepto '02' en RSGOS_VGNTES_VLRES.",
+    "condicion": "SELECT rvv_vlor INTO :SES_CTA_ADMNSTRCION FROM Rsgos_Vgntes_Vlres WHERE rvv_nmro_item=:SNA_NMRO_ITEM AND rvv_nmro_plza=:SNA_NMRO_PLZA AND rvv_clse_plza=:PARAMETER.P_CODIGO_CLASE AND rvv_ram_cdgo=:PARAMETER.P_CODIGO_RAMO AND rvv_cncpto_vlor='02'",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "RSGOS_VGNTES_VLRES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-015",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si no hay cuota vigente, toma la última (concepto '02', máxima RHV_FCHA_MDFCCION) de RSGOS_RCBO_VLOR; si no hay dato, la cuota es 0; ante otro error informa sin detener.",
+    "condicion": "SELECT rhv_vlor FROM Rsgos_rcbo_Vlor WHERE ... AND rhv_cncpto_vlor='02' AND rhv_fcha_mdfccion=(SELECT MAX(rhv_fcha_mdfccion) ...); NO_DATA_FOUND => :SES_CTA_ADMNSTRCION := 0",
+    "mensaje": "Error seleccionando cuota admon ",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "RSGOS_RCBO_VLOR"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-016",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Fecha de ingreso de la solicitud: se lee de SLCTDES_ESTDIOS por SES_NMRO = número de solicitud.",
+    "condicion": "SELECT SES_FCHA_INGRSO INTO :SES_FCHA_INGRSO FROM SLCTDES_ESTDIOS WHERE SES_NMRO=:SNA_NMRO_ITEM",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-017",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si la solicitud no está en SLCTDES_ESTDIOS, busca ARR_SES_NMRO en ARRNDTRIOS por ARR_NMRO_SLCTUD y toma la fecha de ingreso de esa solicitud.",
+    "condicion": "SELECT ARR_SES_NMRO INTO V_ARR_NUMERO_SOL FROM ARRNDTRIOS WHERE ARR_NMRO_SLCTUD = :SNA_NMRO_ITEM; SELECT SES_FCHA_INGRSO FROM SLCTDES_ESTDIOS WHERE SES_NMRO=V_ARR_NUMERO_SOL",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "ARRNDTRIOS",
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-018",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Si tampoco se encuentra en ARRNDTRIOS, error y se detiene la consulta; con otros errores solo informa. Nota: el bloque anidado atrapa NO_DATA_FOUND de la segunda consulta también.",
+    "condicion": "EXCEPTION WHEN NO_DATA_FOUND THEN mostrar_mensaje('No se encuentra la solicitud','E',TRUE); WHEN OTHERS THEN MOSTRAR_MENSAJE('Error en fecha de ingreso '||SQLERRM,'E',false)",
+    "mensaje": "No se encuentra la solicitud",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "ARRNDTRIOS",
+      "SLCTDES_ESTDIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-019",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Inquilino vigente: identificación, tipo y nombre (PK_TERCEROS.F_NOMBRES) desde RSGOS_VGNTES por solicitud, póliza, clase y ramo.",
+    "condicion": "SELECT RVI_PRS_NMRO_IDNTFCCION, RVI_PRS_TPO_IDNTFCCION, PK_TERCEROS.F_NOMBRES(...) FROM RSGOS_VGNTES WHERE RVI_NMRO_ITEM=:SNA_NMRO_ITEM AND RVI_NMRO_PLZA=:SNA_NMRO_PLZA AND RVI_CLSE_PLZA=:PARAMETER.P_CODIGO_CLASE AND RVI_RAM_CDGO=:PARAMETER.P_CODIGO_RAMO",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "RSGOS_VGNTES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-020",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Primer respaldo del inquilino: último registro (máxima RIR_FCHA_MDFCCION) de RSGOS_RCBOS. Otro error informa sin detener.",
+    "condicion": "SELECT RIR_NMRO_IDNTFCCION, RIR_TPO_IDNTFCCION, PK_TERCEROS.F_NOMBRES(...) FROM RSGOS_RCBOS WHERE RIR_NMRO_ITEM=:SNA_NMRO_ITEM AND RIR_NMRO_PLZA=:SNA_NMRO_PLZA AND RIR_CLSE_PLZA=:PARAMETER.P_CODIGO_CLASE AND RIR_RAM_CDGO=:PARAMETER.P_CODIGO_RAMO AND RIR_FCHA_MDFCCION=(SELECT MAX(RIR_FCHA_MDFCCION) ...)",
+    "mensaje": "Error en personas ",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "RSGOS_RCBOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-021",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Segundo respaldo del inquilino: arrendatario principal (ARR_TPO_ARRNDTRIO = 'P') de ARRNDTRIOS por ARR_SES_NMRO.",
+    "condicion": "SELECT ARR_NMRO_IDNTFCCION, ARR_TPO_IDNTFCCION, PK_TERCEROS.F_NOMBRES(...) FROM ARRNDTRIOS WHERE ARR_SES_NMRO=:SNA_NMRO_ITEM AND ARR_TPO_ARRNDTRIO='P'",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-022",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Tercer respaldo del inquilino: arrendatario con tipo 'I' de ARRNDTRIOS; si no existe, los datos quedan sin asignar (NULL).",
+    "condicion": "SELECT ARR_NMRO_IDNTFCCION, ARR_TPO_IDNTFCCION, PK_TERCEROS.F_NOMBRES(...) FROM ARRNDTRIOS WHERE ARR_SES_NMRO=:SNA_NMRO_ITEM AND ARR_TPO_ARRNDTRIO='I'; NO_DATA_FOUND => NULL",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "ARRNDTRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-023",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Dirección de riesgo: DI_DIRECCION de DIRECCIONES con tipo 'R' para la solicitud.",
+    "condicion": "SELECT DI_DIRECCION INTO :DIR_DRCCION FROM DIRECCIONES WHERE DI_SOLICITUD=:SNA_NMRO_ITEM AND DI_TPO_DRCCION='R'",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "DIRECCIONES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-024",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Si no hay dirección de riesgo, solo informa (FALSE, no detiene). Otros errores también solo informan.",
+    "condicion": "WHEN NO_DATA_FOUND THEN MOSTRAR_MENSAJE('No tiene dirección de riesgo asociada','E',FALSE); WHEN OTHERS THEN MOSTRAR_MENSAJE('Error en direcciones '||SQLERRM,'E',false)",
+    "mensaje": "No tiene dirección de riesgo asociada",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "DIRECCIONES"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-025",
+    "doc_rn": "RN-006",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "estado",
+    "descripcion": "Informa que el contrato está terminado cuando el estado del siniestro es '03' o '09'. El tercer parámetro es FALSE: el mensaje no detiene el flujo. Nota: '09' nunca llega porque el WHERE lo excluye.",
+    "condicion": "IF :SNA.SNA_ESTDO_SNSTRO IN ('03','09')",
+    "mensaje": "El contrato se encuentra terminado.",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-026",
+    "doc_rn": "RN-007",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "estado",
+    "descripcion": "Informa que el contrato está desistido cuando el estado del siniestro es '04'. Tercer parámetro FALSE: no detiene.",
+    "condicion": "IF :SNA.SNA_ESTDO_SNSTRO = '04'",
+    "mensaje": "El contrato se encuentra desistido.",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-027",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Determina la clase de siniestro (recuperatorio o no) con VALIDA_SIN_RECUP sobre el número de siniestro.",
+    "condicion": "CLASE_SNSTRO := VALIDA_SIN_RECUP(:SNA_NMRO_SNSTRO)",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA) / VALIDA_SIN_RECUP",
+    "fuente": "fmt:L517-L838",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-028",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Calcula la deuda redondeada a 0 decimales con CONSULTAR_DEUDA_DEV (librería LIQUIDADEUDAS), con NVL a 0.",
+    "condicion": ":DEUDA := ROUND(NVL(CONSULTAR_DEUDA_DEV(:SNA_NMRO_ITEM, :SNA_FCHA_SNSTRO, CLASE_SNSTRO),0),0)",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA) / CONSULTAR_DEUDA_DEV",
+    "fuente": "fmt:L517-L838",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-029",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Si falla el cálculo de la deuda, error que detiene la consulta.",
+    "condicion": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE('Error en la consulta e la deuda del siniestro.','E',TRUE)",
+    "mensaje": "Error en la consulta e la deuda del siniestro.",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-030",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Texto de la deuda: si es 0, no hay valores para descontar; si es menor a 0, valor a girar (deuda * -1); si es mayor a 0, valor a descontar. Formato '999,999,999'.",
+    "condicion": "IF :DEUDA = 0 THEN :TEXTO := 'No hay valores para descontar a la inmobiliaria. '; ELSIF :DEUDA < 0 THEN :TEXTO := 'El valor a girar a la inmobiliaria es :   '||TO_CHAR(:DEUDA*-1,'999,999,999'); ELSIF :DEUDA > 0 THEN :TEXTO := 'El valor a descontar a la inmobiliaria es :   '||TO_CHAR(:DEUDA,'999,999,999')",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-031",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Amparo del siniestro: código, descripción y usuario (AMS_USRIO) uniendo AMPROS_SNSTROS con AMPROS_PRDCTO por ramo y código de amparo.",
+    "condicion": "SELECT AMS_CDGO_AMPRO, APR_DSCRPCION, AMS_USRIO INTO :AMS_CDGO_AMPRO, :AMS_DSCRPCION, V_USRIO FROM AMPROS_SNSTROS, AMPROS_PRDCTO WHERE AMS_NMRO_SNSTRO=:SNA_NMRO_SNSTRO AND AMS_RAM_CDGO=:SNA_RAM_CDGO AND APR_CDGO_AMPRO=AMS_CDGO_AMPRO AND APR_RAM_CDGO=:SNA_RAM_CDGO",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "AMPROS_SNSTROS",
+      "AMPROS_PRDCTO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-032",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Si no hay amparo del siniestro, error que detiene la consulta.",
+    "condicion": "EXCEPTION WHEN NO_DATA_FOUND THEN MOSTRAR_MENSAJE('No encuentra registro del amparo de siniestros.','E',TRUE)",
+    "mensaje": "No encuentra registro del amparo de siniestros.",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "AMPROS_SNSTROS",
+      "AMPROS_PRDCTO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-033",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Cualquier otro error al consultar el amparo detiene la consulta.",
+    "condicion": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE('Error consultando el amparo.','E',TRUE)",
+    "mensaje": "Error consultando el amparo.",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "AMPROS_SNSTROS",
+      "AMPROS_PRDCTO"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-034",
+    "doc_rn": "RN-008",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "estado",
+    "descripcion": "Advertencia informativa si el siniestro está en estado '01' o '02' y el estado de pago es '02' (suspendido). Muestra las causales con F_SSPNDDOS. Tipo 'I' y FALSE: no detiene.",
+    "condicion": "IF :SNA_ESTDO_SNSTRO IN ('01','02') AND :SNA_ESTDO_PGO = '02'",
+    "mensaje": "Advertencia: El siniestro se encuentra suspendido por:  ' ||F_SSPNDDOS",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "SSPNSNES_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-035",
+    "doc_rn": "RN-008",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "F_SSPNDDOS concatena ' <código>-<texto>' de cada suspensión del siniestro (SSPNSNES_SNSTROS) para el ramo P_CODIGO_RAMO y el amparo en pantalla.",
+    "condicion": "SELECT SSN_CDGO_SSPNSION, SSN_TXTO FROM SSPNSNES_SNSTROS WHERE SSN_NMRO_SNSTRO=:SNA_NMRO_SNSTRO AND SSN_RAM_CDGO=:PARAMETER.P_CODIGO_RAMO AND SSN_CDGO_AMPRO=:AMS_CDGO_AMPRO; CADENA := CADENA||' '||CODIGO||'-'||TEXTO",
+    "mensaje": null,
+    "origen": "F_SSPNDDOS",
+    "fuente": "fmt:L2571-L2596",
+    "tablas": [
+      "SSPNSNES_SNSTROS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-036",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Usuario que ingresó el siniestro: si el usuario del amparo coincide con la identificación del tomador se muestra 'SIOS'; si no, el código del usuario.",
+    "condicion": "IF V_USRIO = TO_CHAR(V_IDENTIFICACION) THEN :USUARIO_INGRESO := 'SIOS'; ELSE :USUARIO_INGRESO := V_USRIO;",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-037",
+    "doc_rn": null,
+    "novedades": [
+      "F2",
+      "F3"
+    ],
+    "tipo": "calculo",
+    "descripcion": "La fecha de devolución se inicializa con SYSDATE en el POST-QUERY.",
+    "condicion": ":CND_FCHA_DVLCION := SYSDATE",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-038",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Devolución previa: lee causal, fecha, texto, descripción, usuario y fecha de modificación de CNTRTOS_DVLVER unido a DVLCION_CNTRTOS por el número de siniestro.",
+    "condicion": "SELECT CN.CND_CDGO_DVLCION, CN.CND_FCHA_DVLCION, CN.CND_TXTO, DVC.DVC_DSCRPCION, CND_USRIO, CND_FCHA_MDFCCION FROM DVLCION_CNTRTOS DVC, CNTRTOS_DVLVER CN WHERE DVC.DVC_CDGO = CN.CND_CDGO_DVLCION AND CN.CND_NMRO_SNSTRO = :SNA_NMRO_SNSTRO",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "CNTRTOS_DVLVER",
+      "DVLCION_CNTRTOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-039",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Sin devolución previa se limpian causal, texto, descripción, usuario, fecha de modificación y nombre de usuario, y la fecha de devolución queda en SYSDATE (cambio de Mantis 6409, 23/04/2012).",
+    "condicion": "WHEN NO_DATA_FOUND THEN :CND_CDGO_DVLCION := NULL; :CND_TXTO := NULL; :DSP_CND_DSCRPCION := NULL; :CND_USRIO := NULL; :CND_FCHA_MDFCCION := NULL; :NMBRE_USRIO := NULL; :CND_FCHA_DVLCION := SYSDATE",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "CNTRTOS_DVLVER"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-040",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Otro error al consultar la devolución previa detiene el flujo.",
+    "condicion": "WHEN OTHERS THEN MOSTRAR_MENSAJE('Error consultando los datos de la devolución.  '||sqlerrm,'E',TRUE)",
+    "mensaje": "Error consultando los datos de la devolución.  ",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "CNTRTOS_DVLVER",
+      "DVLCION_CNTRTOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-041",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si la devolución previa tiene usuario, busca su nombre en USRIOS (comparación en mayúsculas, ROWNUM = 1) y marca ES_USRIO_SAI = 'SI'.",
+    "condicion": "IF :CND_USRIO IS NOT NULL THEN SELECT USR_NMBRE INTO :NMBRE_USRIO FROM USRIOS WHERE UPPER(USR_CDGO_USRIO)=UPPER(:CND_USRIO) AND ROWNUM=1; :ES_USRIO_SAI := 'SI'",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "USRIOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-042",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Si el usuario no está en USRIOS, ES_USRIO_SAI = 'NO' y el nombre se busca en PK_TERCEROS.F_NOMBRES con tipo 'CC' y, si es NULL, con tipo 'NT'. Cualquier error deja el nombre NULL (ESTCORE-10289, 15/05/2024; Mantis 65961).",
+    "condicion": ":ES_USRIO_SAI := 'NO'; :NMBRE_USRIO := PK_TERCEROS.F_NOMBRES(:CND_USRIO,'CC'); IF :NMBRE_USRIO IS NULL THEN :NMBRE_USRIO := PK_TERCEROS.F_NOMBRES(:CND_USRIO,'NT')",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [
+      "PK_TERCEROS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-043",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Sin usuario de devolución, el nombre de usuario queda NULL.",
+    "condicion": "ELSE :NMBRE_USRIO := NULL",
+    "mensaje": null,
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-044",
+    "doc_rn": null,
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Cualquier excepción no controlada del POST-QUERY detiene el flujo con mensaje.",
+    "condicion": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE('Error en Post-Query. '||sqlerrm,'E',TRUE)",
+    "mensaje": "Error en Post-Query. ",
+    "origen": "POST-QUERY (SNA)",
+    "fuente": "fmt:L517-L838",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-045",
+    "doc_rn": "RN-017",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "seguridad",
+    "descripcion": "No se permite crear siniestros desde esta forma; KEY-CREREC siempre levanta error.",
+    "condicion": "KEY-CREREC (SNA): MOSTRAR_MENSAJE(...,'E',TRUE)",
+    "mensaje": "No puede ingresar siniestros por esta opción.",
+    "origen": "KEY-CREREC (SNA)",
+    "fuente": "fmt:L500-L502",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-046",
+    "doc_rn": "RN-018",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "seguridad",
+    "descripcion": "No se permite actualizar datos del siniestro; KEY-UPDREC siempre levanta error.",
+    "condicion": "KEY-UPDREC (SNA): MOSTRAR_MENSAJE(...,'E',TRUE)",
+    "mensaje": "No puede actualizar datos del siniestro.",
+    "origen": "KEY-UPDREC (SNA)",
+    "fuente": "fmt:L506-L507",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-047",
+    "doc_rn": "RN-019",
+    "novedades": [
+      "F2"
+    ],
+    "tipo": "seguridad",
+    "descripcion": "No se permite borrar el siniestro; KEY-DELREC siempre levanta error.",
+    "condicion": "KEY-DELREC (SNA): MOSTRAR_MENSAJE(...,'E',TRUE)",
+    "mensaje": "No puede borrar el siniestro.",
+    "origen": "KEY-DELREC (SNA)",
+    "fuente": "fmt:L511-L513",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-048",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "PRE-DELETE del bloque SNA borra la devolución previa del siniestro en CNTRTOS_DVLVER. Con KEY-DELREC bloqueado (RN-019) y Delete Allowed = No en el bloque, la ruta es prácticamente inalcanzable. Un error solo informa (FALSE).",
+    "condicion": "DELETE FROM CNTRTOS_DVLVER WHERE CND_NMRO_SNSTRO = :SNA.SNA_NMRO_SNSTRO AND CND_RAM_CDGO = :SNA.SNA_RAM_CDGO",
+    "mensaje": "Error borrando contratos devolver",
+    "origen": "PRE-DELETE (SNA)",
+    "fuente": "fmt:L487-L496",
+    "tablas": [
+      "CNTRTOS_DVLVER"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-049",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Commit implícito del bloque CND. TABLE USAGES lista como base SSPNSNES_SNSTROS (SEL INS), copiada del generador; el bloque tiene Insert Allowed = Yes, Update/Delete = No y DML Data Target Type = None, y KEY-COMMIT solo ejecuta GRABAR (sin COMMIT_FORM). La grabación real de la devolución la hace PKG_NVDDES_INDMNZCNES.PRC_DEVOLUCION.",
+    "condicion": "INSERT INTO SSPNSNES_SNSTROS (SSN_CDGO_SSPNSION, SSN_FCHA_SSPNSION, SSN_TXTO, SSN_RAM_CDGO, SSN_NMRO_SNSTRO, SSN_USRIO)",
+    "mensaje": null,
+    "origen": "Commit implicito del bloque CND",
+    "fuente": "fmt:L1480-L1524",
+    "tablas": [
+      "SSPNSNES_SNSTROS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "baja"
+  },
+  {
+    "id": "R-G1-050",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "WHEN-VALIDATE-ITEM de CND_CDGO_DVLCION: busca la descripción de la causal en DVLCION_CNTRTOS; si falla, la descripción queda NULL.",
+    "condicion": "SELECT DVC.DVC_DSCRPCION INTO :DSP_CND_DSCRPCION FROM DVLCION_CNTRTOS DVC WHERE DVC.DVC_CDGO = :CND_CDGO_DVLCION; EXCEPTION WHEN OTHERS THEN :DSP_CND_DSCRPCION := NULL",
+    "mensaje": null,
+    "origen": "WHEN-VALIDATE-ITEM (CND_CDGO_DVLCION)",
+    "fuente": "fmt:L1564-L1572",
+    "tablas": [
+      "DVLCION_CNTRTOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-051",
+    "doc_rn": "RN-009",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Antes de validar la fecha de devolución debe haberse ingresado la causal.",
+    "condicion": "IF :CND.CND_CDGO_DVLCION IS NULL",
+    "mensaje": "Ingrese la Causal por la cual se da la Devolución del Contrato.",
+    "origen": "WHEN-VALIDATE-ITEM (CND_FCHA_DVLCION)",
+    "fuente": "fmt:L1642-L1644",
+    "tablas": [
+      "CNTRTOS_DVLVER"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-052",
+    "doc_rn": "RN-010",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "La fecha de devolución no puede ser mayor a SYSDATE. El mensaje del código dice 'pueder' (el catálogo lo transcribe como 'puede'); gana el código.",
+    "condicion": "IF :CND_FCHA_DVLCION > SYSDATE",
+    "mensaje": "La fecha de devolución no pueder ser mayor a la actual.",
+    "origen": "WHEN-VALIDATE-ITEM (CND_FCHA_DVLCION)",
+    "fuente": "fmt:L1646-L1648",
+    "tablas": [
+      "CNTRTOS_DVLVER"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-053",
+    "doc_rn": "RN-011",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Al cambiar el radio ESTADO, el módulo jurídico ('5') no puede elegir Desistido ('04').",
+    "condicion": "IF :PARAMETER.P_CODIGO_MODULO = '5' THEN IF :ESTADO = '04'",
+    "mensaje": "En el módulo jurídico no se pueden devolver contratos por este concepto.",
+    "origen": "WHEN-RADIO-CHANGED (ESTADO)",
+    "fuente": "fmt:L1692-L1696",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-054",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "ui",
+    "descripcion": "KEY-COMMIT ejecuta solo el procedimiento GRABAR; no llama COMMIT_FORM, por lo que el bloque no se graba por el flujo estándar.",
+    "condicion": "KEY-COMMIT: GRABAR;",
+    "mensaje": null,
+    "origen": "KEY-COMMIT",
+    "fuente": "fmt:L74-L76",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-055",
+    "doc_rn": "RN-015",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "estado",
+    "descripcion": "CONSULTAR_DEVUELTO lee DVA_ESTDO de DDAS_VGNTES_ARRNDMNTOS por solicitud y fecha de siniestro. Si es '02' y el estado de pago no es '02', el contrato ya fue devuelto. Como el IF está dentro del bloque con WHEN OTHERS, el FORM_TRIGGER_FAILURE de MOSTRAR_MENSAJE lo atrapa y se muestra el mensaje genérico 'problemas procedimiento consultar devuelto ' en lugar del literal. El doc_rn del catálogo dice DVA_ESTDO != '02' (doc L831); el código lo evalúa al revés con excepción.",
+    "condicion": "SELECT DVA_ESTDO INTO ESTADO FROM DDAS_VGNTES_ARRNDMNTOS WHERE DVA_NMRO_SLCTUD=:SNA_NMRO_ITEM AND DVA_FCHA_MRA=:SNA_FCHA_SNSTRO; IF ESTADO = '02' AND :SNA_ESTDO_PGO != '02'",
+    "mensaje": "El contrato ya ha sido devuelto.",
+    "origen": "CONSULTAR_DEVUELTO (invocado desde GRABAR)",
+    "fuente": "fmt:L2485-L2500",
+    "tablas": [
+      "DDAS_VGNTES_ARRNDMNTOS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-056",
+    "doc_rn": "RN-015",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Cualquier excepción en CONSULTAR_DEVUELTO (incluida NO_DATA_FOUND, sin fila en DDAS_VGNTES_ARRNDMNTOS, y la excepción de la regla anterior) detiene el flujo con este mensaje.",
+    "condicion": "EXCEPTION WHEN OTHERS THEN mostrar_mensaje('problemas procedimiento consultar devuelto '||SQLERRM,'e',TRUE)",
+    "mensaje": "problemas procedimiento consultar devuelto ",
+    "origen": "CONSULTAR_DEVUELTO",
+    "fuente": "fmt:L2485-L2500",
+    "tablas": [
+      "DDAS_VGNTES_ARRNDMNTOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-057",
+    "doc_rn": "RN-011",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "En GRABAR, el módulo jurídico ('5') no puede devolver con estado Desistido ('04').",
+    "condicion": "IF :PARAMETER.P_CODIGO_MODULO = '5' THEN IF :ESTADO = '04'",
+    "mensaje": "En el módulo jurídico no se pueden devolver contratos por este concepto.",
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-058",
+    "doc_rn": "RN-012",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "estado",
+    "descripcion": "No se opera sobre un contrato con siniestro en estado '03', '04' o '09'.",
+    "condicion": "IF :SNA.SNA_ESTDO_SNSTRO IN ('03','04','09')",
+    "mensaje": "El contrato se encuentra desistido o terminado. No puede realizar la operación.",
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-059",
+    "doc_rn": "RN-013",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "estado",
+    "descripcion": "Con siniestro vigente (estado distinto de '01') no se puede desistir ('04'); se debe terminar.",
+    "condicion": "ELSIF :SNA.SNA_ESTDO_SNSTRO != '01' AND :ESTADO = '04'",
+    "mensaje": "El siniestro esta vigente no se puede desistir, se debe terminar el contrato.",
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [
+      "AVSOS_SNSTROS"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-060",
+    "doc_rn": "RN-014",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Con siniestro nuevo ('01') y estado Terminado ('03') se consulta si hay pagos previos con PKG_NVDDES_INDMNZCNES.FUN_VALIDA_PAGOS (retorna 'S'/'N').",
+    "condicion": "ELSIF :SNA.SNA_ESTDO_SNSTRO = '01' AND :ESTADO = '03' THEN PAGO := PKG_NVDDES_INDMNZCNES.FUN_VALIDA_PAGOS(:SNA_NMRO_ITEM,:SNA_FCHA_SNSTRO)",
+    "mensaje": null,
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-061",
+    "doc_rn": "RN-014",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Si FUN_VALIDA_PAGOS devuelve 'N', suma el valor pagado en V_ABRESTDCUENTASTT (criterio de consulta 'S', estado que empieza por 'PAGADO').",
+    "condicion": "IF PAGO = 'N' THEN SELECT SUM(V.EST_VLOR_CIA) INTO VALOR FROM V_ABRESTDCUENTASTT V WHERE V.EST_SLCTUD=:SNA_NMRO_ITEM AND V.EST_FCHA_MRA=:SNA_FCHA_SNSTRO AND V.EST_CRTRIO_CNSLTA='S' AND V.EST_ESTADO LIKE 'PAGADO%'",
+    "mensaje": null,
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [
+      "V_ABRESTDCUENTASTT"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-062",
+    "doc_rn": "RN-014",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "estado",
+    "descripcion": "Siniestro nuevo sin pagos (PAGO = 'N' y suma NVL = 0) no se puede terminar; se debe desistir.",
+    "condicion": "IF nvl(valor,0) = 0",
+    "mensaje": "El siniestro es nuevo no se puede devolver, se debe desistir el contrato.",
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [
+      "V_ABRESTDCUENTASTT"
+    ],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-063",
+    "doc_rn": "RN-016",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Deuda igual a 0: si el estado es '04' y el estado de pago es '00' no se pregunta nada; en caso contrario informa 'No hay valores para descontar' y pide confirmación. Si el usuario no pulsa el botón 1, se levanta FORM_TRIGGER_FAILURE.",
+    "condicion": "IF :DEUDA = 0 THEN IF :ESTADO = '04' AND :SNA_ESTDO_PGO = '00' THEN NULL; ELSE MOSTRAR_MENSAJE(...,'I',FALSE); RESP := SHOW_ALERT('MSG_PREGUNTA'); IF RESP != ALERT_BUTTON1 THEN RAISE Form_Trigger_Failure",
+    "mensaje": "No hay valores para descontar a la inmobiliaria. | Desea Continuar con la devolución ? ",
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-064",
+    "doc_rn": "RN-016",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Deuda menor a 0 (valor a girar): con estado '04' y pago '00' no pregunta; con '04' y otro estado de pago, o con '03', informa el valor a girar (deuda * -1) y pide confirmación. Sin confirmación, FORM_TRIGGER_FAILURE.",
+    "condicion": "ELSIF :DEUDA < 0 THEN IF :ESTADO = '04' THEN IF :SNA_ESTDO_PGO = '00' THEN NULL; ELSE (informa y pregunta) ELSIF :ESTADO = '03' THEN (informa y pregunta)",
+    "mensaje": "El valor a girar a la inmobiliaria es: <deuda*-1> | Desea Continuar con la devolución ? ",
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-065",
+    "doc_rn": "RN-016",
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "precondicion",
+    "descripcion": "Deuda mayor a 0 (valor a descontar): siempre informa el valor y pide confirmación, sin importar el estado. Sin confirmación, FORM_TRIGGER_FAILURE.",
+    "condicion": "ELSIF :DEUDA > 0 THEN MOSTRAR_MENSAJE(...,'I',FALSE); RESP := SHOW_ALERT('MSG_PREGUNTA'); IF RESP != ALERT_BUTTON1 THEN RAISE Form_Trigger_Failure",
+    "mensaje": "El valor a descontar a la inmobiliaria es: <deuda> | Desea Continuar con la devolución ? ",
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [],
+    "en_catalogo_doc": true,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-066",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "integracion",
+    "descripcion": "Ejecuta la devolución con PKG_NVDDES_INDMNZCNES.PRC_DEVOLUCION (solicitud, fecha de siniestro, fecha de devolución, usuario P_CODIGO_USUARIO, estado '03'/'04', módulo P_CODIGO_MODULO, observaciones, causal) y hace COMMIT. Cambia el estado del siniestro y liquida según la documentación.",
+    "condicion": "PKG_NVDDES_INDMNZCNES.PRC_DEVOLUCION(:SNA.SNA_NMRO_ITEM,:SNA_FCHA_SNSTRO,:CND_FCHA_DVLCION,:PARAMETER.P_CODIGO_USUARIO,:ESTADO,:PARAMETER.P_CODIGO_MODULO,:CND.CND_TXTO,:CND.CND_CDGO_DVLCION); COMMIT",
+    "mensaje": null,
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [
+      "CNTRTOS_DVLVER",
+      "AVSOS_SNSTROS",
+      "DDAS_VGNTES_ARRNDMNTOS"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-067",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "validacion_campo",
+    "descripcion": "Éxito de la devolución: mensaje con tipo 'E' y FALSE (solo informa). Si PRC_DEVOLUCION falla, muestra SQLERRM y levanta FORM_TRIGGER_FAILURE.",
+    "condicion": "MOSTRAR_MENSAJE('La Devolución fue Realizada. ','E',FALSE); EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE(SQLERRM,'E',TRUE)",
+    "mensaje": "La Devolución fue Realizada. ",
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-068",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "auditoria",
+    "descripcion": "Ante cualquier excepción en GRABAR (incluida FORM_TRIGGER_FAILURE de las validaciones, ya que el handler envuelve todo el cuerpo), informa SQLERRM como 'I', hace CLEAR_FORM(NO_VALIDATE, FULL_ROLLBACK) y reinicia la presentación. Por esto los errores de las reglas de GRABAR terminan limpiando la forma.",
+    "condicion": "EXCEPTION WHEN OTHERS THEN MOSTRAR_MENSAJE(SQLERRM,'I',FALSE); CLEAR_FORM(NO_VALIDATE,FULL_ROLLBACK); PRESENTACION",
+    "mensaje": null,
+    "origen": "GRABAR",
+    "fuente": "fmt:L2601-L2709",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-069",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "persistencia",
+    "descripcion": "Datos que se registran en la devolución por PRC_DEVOLUCION/CNTRTOS_DVLVER según los campos del bloque CND: causal, fecha, observaciones, ramo, siniestro, usuario P_CODIGO_USUARIO (CND_USRIO), fecha de modificación y módulo P_CODIGO_MODULO (CND_MDLO_RLZA). La forma no hace este INSERT directo; se deduce de los ítems con columna CND_* y el PRE-DELETE.",
+    "condicion": "INSERT INTO CNTRTOS_DVLVER (CND_CDGO_DVLCION, CND_FCHA_DVLCION, CND_TXTO, CND_RAM_CDGO, CND_NMRO_SNSTRO, CND_USRIO, CND_FCHA_MDFCCION, CND_MDLO_RLZA)",
+    "mensaje": null,
+    "origen": "Commit implicito del bloque CND",
+    "fuente": "doc:L520-L540",
+    "tablas": [
+      "CNTRTOS_DVLVER"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "baja"
+  },
+  {
+    "id": "R-G1-070",
+    "doc_rn": null,
+    "novedades": [
+      "F3"
+    ],
+    "tipo": "calculo",
+    "descripcion": "Valores iniciales de la devolución: CND_USRIO = P_CODIGO_USUARIO, CND_MDLO_RLZA = P_CODIGO_MODULO, CND_FCHA_MDFCCION = fecha de base de datos, CND_FCHA_DVLCION = fecha de base de datos; el radio ESTADO inicia en 'N' (opciones Desistido '04', Terminado '03').",
+    "condicion": "CND_USRIO := :PARAMETER.P_CODIGO_USUARIO; CND_MDLO_RLZA := :PARAMETER.P_CODIGO_MODULO; CND_FCHA_MDFCCION := $$DBDATETIME$$; CND_FCHA_DVLCION := $$DBDATETIME$$; ESTADO := 'N'",
+    "mensaje": null,
+    "origen": "Valores iniciales del bloque CND",
+    "fuente": "fmt:L1607-L1636",
+    "tablas": [
+      "CNTRTOS_DVLVER"
+    ],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "media"
+  },
+  {
+    "id": "R-G1-071",
+    "doc_rn": null,
+    "novedades": [
+      "F2",
+      "F3"
+    ],
+    "tipo": "ui",
+    "descripcion": "KEY-NEXT-ITEM de SNA_NMRO_ITEM navega al bloque CND, campo CND_CDGO_DVLCION.",
+    "condicion": "GO_BLOCK('CND'); GO_ITEM('CND_CDGO_DVLCION')",
+    "mensaje": null,
+    "origen": "KEY-NEXT-ITEM (SNA.SNA_NMRO_ITEM)",
+    "fuente": "fmt:L946-L949",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-072",
+    "doc_rn": null,
+    "novedades": [
+      "F2",
+      "F3"
+    ],
+    "tipo": "ui",
+    "descripcion": "POST-FORM guarda las claves del registro actual en variables GLOBAL.CG$* y limpia GLOBAL.SOLICITUD al salir.",
+    "condicion": ":GLOBAL.SOLICITUD := NULL; :GLOBAL.CG$SNA_SNA_NMRO_SNSTRO := :SNA.SNA_NMRO_SNSTRO; ...",
+    "mensaje": null,
+    "origen": "POST-FORM",
+    "fuente": "fmt:L196-L208",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-073",
+    "doc_rn": null,
+    "novedades": [
+      "F2",
+      "F3"
+    ],
+    "tipo": "ui",
+    "descripcion": "ON-ERROR traduce códigos de error de Forms a mensajes (MENSAJE_ERRORES), revisa violaciones de constraint (CGTE$CHECK_CONSTRAINT_VIO) y levanta FORM_TRIGGER_FAILURE con el texto de error por defecto.",
+    "condicion": "ON-ERROR (SNA): MENSAJE_ERRORES; IF err_type='FRM' AND err_code IN (40506,40508,40509,40510) ...; message(err_type||'-'||err_code||': '||ERROR_TEXT); RAISE FORM_TRIGGER_FAILURE",
+    "mensaje": null,
+    "origen": "ON-ERROR (SNA)",
+    "fuente": "fmt:L873-L909",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  },
+  {
+    "id": "R-G1-074",
+    "doc_rn": null,
+    "novedades": [
+      "F2",
+      "F3"
+    ],
+    "tipo": "ui",
+    "descripcion": "Barra de botones y presentación del encabezado: botones de menú 'Autorización' y 'Consulta Suspención', compañía, sucursal, usuario, fecha y título de ventana.",
+    "condicion": "BOTON_BARRA('resends','AYUDA.OPCION1','Autorización',TRUE); BOTON_BARRA('FNDCLEAR','AYUDA.OPCION2','Consulta Suspención',TRUE); :b_presentacion.presentacion_usuario := user",
+    "mensaje": null,
+    "origen": "PRESENTACION / BOTON_BARRA",
+    "fuente": "fmt:L2540-L2566",
+    "tablas": [],
+    "en_catalogo_doc": false,
+    "vigente": true,
+    "confianza": "alta"
+  }
+]

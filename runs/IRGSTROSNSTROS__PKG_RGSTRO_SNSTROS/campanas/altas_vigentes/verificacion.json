@@ -1,0 +1,105 @@
+{
+ "fecha": "2026-12-16T12:04:46",
+ "fecha_ensayo": "2026-12-16T11:38:14",
+ "linea_base": "2026-12-16T11:43:55",
+ "reportes": [
+  "reporte_newman_20261216T114534.json"
+ ],
+ "casos": [
+  {
+   "id": "A1",
+   "rama": "vigente_base",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "B1",
+   "rama": "vigente_base",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "C1",
+   "rama": "vigente_base",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "D1",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "D2",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_BORRAR_CONCEPTO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "D3",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "E1",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "E2",
+   "rama": "vigente_anulacion",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  },
+  {
+   "id": "F1",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_REGISTRAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 0,
+   "commit": 0,
+   "advertencias": "5019|La solicitud digitada no existe.|;5020|INFORMACION ACTUALIZADA|"
+  },
+  {
+   "id": "F2",
+   "rama": "vigente_desfase",
+   "operacion": "PRC_ANULAR_SINIESTRO_API",
+   "esperado": 0,
+   "ensayo": 1301,
+   "commit": 0,
+   "advertencias": ""
+  }
+ ],
+ "hallazgos": [],
+ "autonomas": {
+  "CO532_AUD_DIST": 60,
+  "CO532_AUD_INTEGR_SINIESTRO_SAI": 4
+ }
+}

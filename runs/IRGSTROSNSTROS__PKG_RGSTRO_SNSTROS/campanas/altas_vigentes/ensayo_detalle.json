@@ -1,0 +1,9286 @@
+[
+ {
+  "cadena": "A1",
+  "caso": "A1",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11622156",
+      "2026-10-30 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:39",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "11622156",
+      "2026101517",
+      "01",
+      "11525",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "1556300.0",
+      "1556300.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2237946",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:39",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:34:39",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "11622156",
+      "2026-10-30 00:00:00",
+      "2237946",
+      "01",
+      "1556300.0",
+      "1556300.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:39"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "1366300.0",
+      "1366300.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "190000.0",
+      "190000.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "11622156",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "1366300.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "G",
+      "1"
+     ],
+     [
+      "11622156",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "190000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11622156",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "11525",
+      "00",
+      "12"
+     ],
+     [
+      "11622156",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "11525",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "11525",
+      "11622156",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "11622156",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "683150.0",
+      "683150.0",
+      "2026-12-16 11:34:40",
+      "G",
+      ""
+     ],
+     [
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "95000.0",
+      "95000.0",
+      "2026-12-16 11:34:40",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606502",
+      "2026101517",
+      "11622156",
+      "12",
+      "11525",
+      "2026-10-30 00:00:00",
+      "3",
+      "778150.0",
+      "0.0",
+      "2334450.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "0"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309795",
+      "606502",
+      "",
+      "2334450.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "",
+      "I"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5013",
+      "SAR",
+      "2026-12-16 11:34:40",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "2334450.0",
+      "0.0",
+      "R",
+      "901891587",
+      "",
+      "",
+      "2026-12-16 11:34:40",
+      "2026-12-16 11:34:40",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5013",
+      "SAR",
+      "2026-12-16 11:34:40",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "0.0",
+      "2334450.0",
+      "R",
+      "901891587",
+      "",
+      "",
+      "2026-12-16 11:34:40",
+      "2026-12-16 11:34:40",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11622156",
+      "2026-10-30 00:00:00",
+      "11525",
+      "00",
+      "12",
+      "36",
+      "ADMSISA",
+      "2026-12-16 11:34:40",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584231",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:34:39",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584232",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:34:39",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584233",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:34:40",
+      ""
+     ],
+     [
+      "445584238",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:34:40",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584241",
+      "11622156",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:34:40",
+      ""
+     ],
+     [
+      "445584242",
+      "11622156",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:34:40",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "445584235",
+      "11622156",
+      "04",
+      "122026",
+      "2026101517",
+      "",
+      "",
+      "2026-12-16 11:34:40",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "445584236",
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-16 11:34:40",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584237",
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:34:40",
+      ""
+     ],
+     [
+      "445584239",
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:34:40",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4264997",
+      "11622156",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:34:40"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548138",
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192298",
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "683150.0",
+      "683150.0",
+      "2026-12-16 11:34:40",
+      "G",
+      ""
+     ],
+     [
+      "16192299",
+      "11622156",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "95000.0",
+      "95000.0",
+      "2026-12-16 11:34:40",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539908.0",
+      "99",
+      "2026-12-16 11:34:39",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717401",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "11622156",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "683150",
+      "683150",
+      "0",
+      "95000",
+      "95000",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:39",
+      "",
+      "",
+      "6811",
+      "40",
+      "11525",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "33268651",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717401",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:34:39",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717401",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:34:39",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352438",
+      "1717401",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:34:40",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412894",
+      "1352438",
+      "1",
+      "11622156",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:34:40",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:34:40",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "B1",
+  "caso": "B1",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "12313540",
+      "2026-10-30 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "12313540",
+      "2026101517",
+      "01",
+      "12408",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "1400000.0",
+      "700000.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2238094",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:35:12",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "12313540",
+      "2026-10-30 00:00:00",
+      "2238094",
+      "01",
+      "1400000.0",
+      "700000.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "1400000.0",
+      "700000.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "1",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "12313540",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "700000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "12313540",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "12408",
+      "00",
+      "12"
+     ],
+     [
+      "12313540",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "12408",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "12408",
+      "12313540",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "12313540",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "12313540",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-11-29 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "12313540",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "700000.0",
+      "700000.0",
+      "2026-12-16 11:35:12",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606503",
+      "2026101517",
+      "12313540",
+      "12",
+      "12408",
+      "2026-10-30 00:00:00",
+      "3",
+      "700000.0",
+      "0.0",
+      "2100000.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "0"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309796",
+      "606503",
+      "",
+      "2100000.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "",
+      "I"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5012",
+      "SAR",
+      "2026-12-16 11:35:12",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "2100000.0",
+      "0.0",
+      "R",
+      "901008281",
+      "",
+      "",
+      "2026-12-16 11:35:12",
+      "2026-12-16 11:35:12",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5012",
+      "SAR",
+      "2026-12-16 11:35:12",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "0.0",
+      "2100000.0",
+      "R",
+      "901008281",
+      "",
+      "",
+      "2026-12-16 11:35:12",
+      "2026-12-16 11:35:12",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "12313540",
+      "2026-10-30 00:00:00",
+      "12408",
+      "00",
+      "12",
+      "36",
+      "ADMSISA",
+      "2026-12-16 11:35:12",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584244",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:35:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584245",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:35:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584246",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:35:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584252",
+      "12313540",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:35:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "445584248",
+      "12313540",
+      "04",
+      "122026",
+      "2026101517",
+      "",
+      "",
+      "2026-12-16 11:35:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "445584249",
+      "12313540",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-16 11:35:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584250",
+      "12313540",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:35:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4264998",
+      "12313540",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:35:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548139",
+      "12313540",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-11-29 00:00:00",
+      "30",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192300",
+      "12313540",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "700000.0",
+      "700000.0",
+      "2026-12-16 11:35:12",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539909.0",
+      "99",
+      "2026-12-16 11:35:12",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717402",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "12313540",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "700000",
+      "700000",
+      "0",
+      "0",
+      "0",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "",
+      "",
+      "6612",
+      "40",
+      "12408",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "21021112",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717402",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:35:12",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717402",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:35:12",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352439",
+      "1717402",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:12",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412895",
+      "1352439",
+      "1",
+      "12313540",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:35:12",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:35:12",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "C1",
+  "caso": "C1",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "12402741",
+      "2026-10-30 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "12402741",
+      "2026101517",
+      "01",
+      "10702",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "3700000.0",
+      "3700000.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2237572",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:35:42",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "12402741",
+      "2026-10-30 00:00:00",
+      "2237572",
+      "01",
+      "3700000.0",
+      "3700000.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "2780000.0",
+      "2780000.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "920000.0",
+      "920000.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "12402741",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "2780000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "G",
+      "1"
+     ],
+     [
+      "12402741",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "920000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "12402741",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "10702",
+      "00",
+      "12"
+     ],
+     [
+      "12402741",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "10702",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "10702",
+      "12402741",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "12402741",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1390000.0",
+      "1390000.0",
+      "2026-12-16 11:35:42",
+      "G",
+      ""
+     ],
+     [
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "460000.0",
+      "460000.0",
+      "2026-12-16 11:35:42",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606504",
+      "2026101517",
+      "12402741",
+      "12",
+      "10702",
+      "2026-10-30 00:00:00",
+      "3",
+      "1850000.0",
+      "0.0",
+      "5550000.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "0"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309797",
+      "606504",
+      "",
+      "5550000.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "",
+      "I"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5014",
+      "SAR",
+      "2026-12-16 11:35:42",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "5550000.0",
+      "0.0",
+      "R",
+      "900738573",
+      "",
+      "",
+      "2026-12-16 11:35:42",
+      "2026-12-16 11:35:42",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5014",
+      "SAR",
+      "2026-12-16 11:35:42",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "0.0",
+      "5550000.0",
+      "R",
+      "900738573",
+      "",
+      "",
+      "2026-12-16 11:35:42",
+      "2026-12-16 11:35:42",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "12402741",
+      "2026-10-30 00:00:00",
+      "10702",
+      "00",
+      "12",
+      "36",
+      "ADMSISA",
+      "2026-12-16 11:35:42",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584254",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584255",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584256",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ],
+     [
+      "445584261",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584264",
+      "12402741",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ],
+     [
+      "445584265",
+      "12402741",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "445584258",
+      "12402741",
+      "04",
+      "122026",
+      "2026101517",
+      "",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "445584259",
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584260",
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ],
+     [
+      "445584262",
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:35:42",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4264999",
+      "12402741",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:35:42"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548140",
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192301",
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "1390000.0",
+      "1390000.0",
+      "2026-12-16 11:35:42",
+      "G",
+      ""
+     ],
+     [
+      "16192302",
+      "12402741",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "460000.0",
+      "460000.0",
+      "2026-12-16 11:35:42",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539910.0",
+      "99",
+      "2026-12-16 11:35:42",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717403",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "12402741",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "1390000",
+      "1390000",
+      "0",
+      "460000",
+      "460000",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "",
+      "",
+      "7610",
+      "40",
+      "10702",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "17902222",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717403",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:35:42",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717403",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:35:42",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352440",
+      "1717403",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:35:42",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412896",
+      "1352440",
+      "1",
+      "12402741",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:35:42",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:35:42",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "D1",
+  "caso": "D1",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "60",
+      "36377842.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026101517",
+      "01",
+      "10927",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "72755684.0",
+      "36377842.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2237663",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "10629222",
+      "2026-10-30 00:00:00",
+      "2237663",
+      "01",
+      "72755684.0",
+      "36377842.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "31498438.0",
+      "31498438.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "4879404.0",
+      "4879404.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "31498438.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "RE02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "4879404.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "P",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "10927",
+      "10629222",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "15749219.0",
+      "15749219.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ],
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "2439702.0",
+      "2439702.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606505",
+      "2026101517",
+      "10629222",
+      "12",
+      "10927",
+      "2026-10-30 00:00:00",
+      "3",
+      "18188921.0",
+      "0.0",
+      "54566763.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "0"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309798",
+      "606505",
+      "",
+      "54566763.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "I"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5014",
+      "SAR",
+      "2026-12-16 11:36:12",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "54566763.0",
+      "0.0",
+      "R",
+      "800206436",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "2026-12-16 11:36:12",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5014",
+      "SAR",
+      "2026-12-16 11:36:12",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "0.0",
+      "54566763.0",
+      "R",
+      "800206436",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "2026-12-16 11:36:12",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "10927",
+      "00",
+      "12",
+      "36",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "36377842.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "A"
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "36377842.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "A"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584267",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584268",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584270",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584275",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584269",
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584280",
+      "RE02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584285",
+      "10629222",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584286",
+      "10629222",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584287",
+      "10629222",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584288",
+      "10629222",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "445584272",
+      "10629222",
+      "04",
+      "122026",
+      "2026101517",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "445584273",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584274",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584276",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4265000",
+      "10629222",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:36:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548141",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "D"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192303",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "15749219.0",
+      "15749219.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ],
+     [
+      "16192304",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "2439702.0",
+      "2439702.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539911.0",
+      "99",
+      "2026-12-16 11:36:12",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717404",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "10629222",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "15749219",
+      "15749219",
+      "0",
+      "2439702",
+      "2439702",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "7610",
+      "40",
+      "10927",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "6110507",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717404",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717404",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717404",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352441",
+      "1717404",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412897",
+      "1352441",
+      "1",
+      "10629222",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "D1",
+  "caso": "D2",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "60",
+      "36377842.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026101517",
+      "01",
+      "10927",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "67876280.0",
+      "36377842.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2237663",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "10629222",
+      "2026-10-30 00:00:00",
+      "2237663",
+      "01",
+      "67876280.0",
+      "36377842.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "31498438.0",
+      "31498438.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "4879404.0",
+      "4879404.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "31498438.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "P",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "10927",
+      "10629222",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "15749219.0",
+      "15749219.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ],
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "2439702.0",
+      "2439702.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606505",
+      "2026101517",
+      "10629222",
+      "12",
+      "10927",
+      "2026-10-30 00:00:00",
+      "3",
+      "18188921.0",
+      "0.0",
+      "54566763.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "0"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309798",
+      "606505",
+      "",
+      "54566763.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "I"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5014",
+      "SAR",
+      "2026-12-16 11:36:12",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "54566763.0",
+      "0.0",
+      "R",
+      "800206436",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "2026-12-16 11:36:12",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5014",
+      "SAR",
+      "2026-12-16 11:36:12",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "0.0",
+      "54566763.0",
+      "R",
+      "800206436",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "2026-12-16 11:36:12",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "10927",
+      "00",
+      "12",
+      "36",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "36377842.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "A"
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "36377842.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "A"
+     ],
+     [
+      "RE02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "4879404.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:36:21",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584267",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584268",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584270",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584275",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584269",
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584285",
+      "10629222",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584286",
+      "10629222",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584287",
+      "10629222",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584274",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584276",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4265000",
+      "10629222",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:36:12"
+     ],
+     [
+      "4265001",
+      "10629222",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:36:21"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548141",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ],
+     [
+      "7548142",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "ADMSISA",
+      "2026-12-16 11:36:21",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "D"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "D"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1",
+      "ADMSISA",
+      "2026-12-16 11:36:21",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192303",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "15749219.0",
+      "15749219.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ],
+     [
+      "16192304",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "2439702.0",
+      "2439702.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539911.0",
+      "99",
+      "2026-12-16 11:36:12",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ],
+     [
+      "93",
+      "2026101517",
+      "223539912.0",
+      "-1",
+      "2026-12-16 11:36:21",
+      "CO532_TR_SINCRONIZA_SINIESTRO",
+      "ok"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [
+     [
+      "1658640",
+      "2026-12-16 11:36:21",
+      "2026101517",
+      "actualizar_siniestros",
+      "SAI",
+      "CO532",
+      "Error al actualizar el siniestro desde SAI",
+      "-4092",
+      "ORA-04092: cannot COMMIT in a trigger"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717404",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "10629222",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "15749219",
+      "15749219",
+      "0",
+      "2439702",
+      "2439702",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "7610",
+      "40",
+      "10927",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "6110507",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717404",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717404",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717404",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352441",
+      "1717404",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412897",
+      "1352441",
+      "1",
+      "10629222",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "D1",
+  "caso": "D3",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "60",
+      "36377842.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:29",
+      "",
+      "04",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026101517",
+      "01",
+      "10927",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "67876280.0",
+      "36377842.0",
+      "0.0",
+      "06",
+      "02",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2237663",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "10629222",
+      "2026-10-30 00:00:00",
+      "2237663",
+      "01",
+      "67876280.0",
+      "36377842.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "31498438.0",
+      "31498438.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "4879404.0",
+      "4879404.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "31498438.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "P",
+      "***",
+      "***",
+      "10927",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "10927",
+      "10629222",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "15749219.0",
+      "15749219.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ],
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "2439702.0",
+      "2439702.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606505",
+      "2026101517",
+      "10629222",
+      "12",
+      "10927",
+      "2026-10-30 00:00:00",
+      "3",
+      "18188921.0",
+      "0.0",
+      "54566763.0",
+      "0.0",
+      "54566763.0",
+      "06",
+      "07",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "3"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309798",
+      "606505",
+      "",
+      "54566763.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      "I"
+     ],
+     [
+      "2309799",
+      "606505",
+      "",
+      "0.0",
+      "54566763.0",
+      "",
+      "2026-12-16 11:36:29",
+      "",
+      "2026-12-16 11:36:29",
+      "",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5014",
+      "SAR",
+      "2026-12-16 11:36:12",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "54566763.0",
+      "54566763.0",
+      "R",
+      "800206436",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "2026-12-16 11:36:12",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5014",
+      "SAR",
+      "2026-12-16 11:36:12",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "54566763.0",
+      "54566763.0",
+      "R",
+      "800206436",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "2026-12-16 11:36:12",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "10927",
+      "00",
+      "12",
+      "36",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "26357282",
+      "10629222",
+      "2026-10-30 00:00:00",
+      "01",
+      "00",
+      "ADMSISA",
+      "2026-12-16 11:36:29"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [
+     [
+      "8461538",
+      "10629222",
+      "2026-10-30 00:00:00",
+      "01",
+      "ADMSISA",
+      "2026-12-16 11:36:29"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "36377842.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "A"
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "36377842.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "A"
+     ],
+     [
+      "RE02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "4879404.0",
+      "0.0",
+      "2026-12-16 11:36:12",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:36:21",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584267",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584268",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584270",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584275",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584269",
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584285",
+      "10629222",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584286",
+      "10629222",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584287",
+      "10629222",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584274",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ],
+     [
+      "445584276",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:36:12",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4265000",
+      "10629222",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:36:12"
+     ],
+     [
+      "4265001",
+      "10629222",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:36:21"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548141",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ],
+     [
+      "7548142",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "ADMSISA",
+      "2026-12-16 11:36:21",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "31498438.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "D"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "D"
+     ],
+     [
+      "10629222",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "4879404.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "G",
+      "1",
+      "ADMSISA",
+      "2026-12-16 11:36:21",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192303",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "15749219.0",
+      "15749219.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ],
+     [
+      "16192304",
+      "10629222",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "2439702.0",
+      "2439702.0",
+      "2026-12-16 11:36:12",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539911.0",
+      "99",
+      "2026-12-16 11:36:12",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ],
+     [
+      "93",
+      "2026101517",
+      "223539912.0",
+      "-1",
+      "2026-12-16 11:36:21",
+      "CO532_TR_SINCRONIZA_SINIESTRO",
+      "ok"
+     ],
+     [
+      "93",
+      "2026101517",
+      "223539913.0",
+      "-1",
+      "2026-12-16 11:36:29",
+      "CO532_TR_SINCRONIZA_SINIESTRO",
+      "ok"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [
+     [
+      "1658640",
+      "2026-12-16 11:36:21",
+      "2026101517",
+      "actualizar_siniestros",
+      "SAI",
+      "CO532",
+      "Error al actualizar el siniestro desde SAI",
+      "-4092",
+      "ORA-04092: cannot COMMIT in a trigger"
+     ],
+     [
+      "1658641",
+      "2026-12-16 11:36:29",
+      "2026101517",
+      "actualizar_siniestros",
+      "SAI",
+      "CO532",
+      "Error al actualizar el siniestro desde SAI",
+      "-4092",
+      "ORA-04092: cannot COMMIT in a trigger"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717404",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "10629222",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "15749219",
+      "15749219",
+      "0",
+      "2439702",
+      "2439702",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:29",
+      "7610",
+      "40",
+      "10927",
+      "06",
+      "02",
+      "0",
+      "***",
+      "***",
+      "6110507",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717404",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717404",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717404",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352441",
+      "1717404",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:12",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412897",
+      "1352441",
+      "1",
+      "10629222",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:36:12",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "E1",
+  "caso": "E1",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026101517",
+      "01",
+      "11233",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "2188540.0",
+      "2188540.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2237788",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:36:59",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "11913919",
+      "2026-10-30 00:00:00",
+      "2237788",
+      "01",
+      "2188540.0",
+      "2188540.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "1618540.0",
+      "1618540.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "570000.0",
+      "570000.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "1618540.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "G",
+      "1"
+     ],
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "570000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "11233",
+      "00",
+      "12"
+     ],
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "11233",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "11233",
+      "11913919",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "809270.0",
+      "809270.0",
+      "2026-12-16 11:36:59",
+      "G",
+      ""
+     ],
+     [
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "285000.0",
+      "285000.0",
+      "2026-12-16 11:36:59",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606506",
+      "2026101517",
+      "11913919",
+      "12",
+      "11233",
+      "2026-10-30 00:00:00",
+      "3",
+      "1094270.0",
+      "0.0",
+      "3282810.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "0"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309800",
+      "606506",
+      "",
+      "3282810.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "",
+      "I"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5013",
+      "SAR",
+      "2026-12-16 11:36:59",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "3282810.0",
+      "0.0",
+      "R",
+      "900569657",
+      "",
+      "",
+      "2026-12-16 11:36:59",
+      "2026-12-16 11:36:59",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5013",
+      "SAR",
+      "2026-12-16 11:36:59",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "0.0",
+      "3282810.0",
+      "R",
+      "900569657",
+      "",
+      "",
+      "2026-12-16 11:36:59",
+      "2026-12-16 11:36:59",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "11233",
+      "00",
+      "12",
+      "36",
+      "ADMSISA",
+      "2026-12-16 11:36:59",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584297",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584298",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584299",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ],
+     [
+      "445584304",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584307",
+      "11913919",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ],
+     [
+      "445584308",
+      "11913919",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "445584301",
+      "11913919",
+      "04",
+      "122026",
+      "2026101517",
+      "",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "445584302",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584303",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ],
+     [
+      "445584305",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4265002",
+      "11913919",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:36:59"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548143",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192305",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "809270.0",
+      "809270.0",
+      "2026-12-16 11:36:59",
+      "G",
+      ""
+     ],
+     [
+      "16192306",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "285000.0",
+      "285000.0",
+      "2026-12-16 11:36:59",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539914.0",
+      "99",
+      "2026-12-16 11:36:59",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717405",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "11913919",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "809270",
+      "809270",
+      "0",
+      "285000",
+      "285000",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "",
+      "",
+      "6811",
+      "40",
+      "11233",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "16842445",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717405",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:59",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717405",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:59",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352442",
+      "1717405",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412898",
+      "1352442",
+      "1",
+      "11913919",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "E1",
+  "caso": "E2",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "0",
+      "0.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:09",
+      "",
+      "04",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026101517",
+      "01",
+      "11233",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "2188540.0",
+      "2188540.0",
+      "0.0",
+      "06",
+      "02",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2237788",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:36:59",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "11913919",
+      "2026-10-30 00:00:00",
+      "2237788",
+      "01",
+      "2188540.0",
+      "2188540.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "1618540.0",
+      "1618540.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "570000.0",
+      "570000.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "1618540.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "G",
+      "1"
+     ],
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "570000.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "11233",
+      "00",
+      "12"
+     ],
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "11233",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "11233",
+      "11913919",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "809270.0",
+      "809270.0",
+      "2026-12-16 11:36:59",
+      "G",
+      ""
+     ],
+     [
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "285000.0",
+      "285000.0",
+      "2026-12-16 11:36:59",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606506",
+      "2026101517",
+      "11913919",
+      "12",
+      "11233",
+      "2026-10-30 00:00:00",
+      "3",
+      "1094270.0",
+      "0.0",
+      "3282810.0",
+      "0.0",
+      "3282810.0",
+      "06",
+      "07",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "3"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309800",
+      "606506",
+      "",
+      "3282810.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "",
+      "I"
+     ],
+     [
+      "2309801",
+      "606506",
+      "",
+      "0.0",
+      "3282810.0",
+      "",
+      "2026-12-16 11:37:09",
+      "",
+      "2026-12-16 11:37:09",
+      "",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5013",
+      "SAR",
+      "2026-12-16 11:36:59",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "3282810.0",
+      "3282810.0",
+      "R",
+      "900569657",
+      "",
+      "",
+      "2026-12-16 11:36:59",
+      "2026-12-16 11:36:59",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5013",
+      "SAR",
+      "2026-12-16 11:36:59",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "3282810.0",
+      "3282810.0",
+      "R",
+      "900569657",
+      "",
+      "",
+      "2026-12-16 11:36:59",
+      "2026-12-16 11:36:59",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11913919",
+      "2026-10-30 00:00:00",
+      "11233",
+      "00",
+      "12",
+      "36",
+      "ADMSISA",
+      "2026-12-16 11:36:59",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "26357284",
+      "11913919",
+      "2026-10-30 00:00:00",
+      "01",
+      "00",
+      "ADMSISA",
+      "2026-12-16 11:37:09"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [
+     [
+      "8461540",
+      "11913919",
+      "2026-10-30 00:00:00",
+      "01",
+      "ADMSISA",
+      "2026-12-16 11:37:09"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584297",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584298",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584299",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ],
+     [
+      "445584304",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584307",
+      "11913919",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ],
+     [
+      "445584308",
+      "11913919",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "445584301",
+      "11913919",
+      "04",
+      "122026",
+      "2026101517",
+      "",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "445584302",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584303",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ],
+     [
+      "445584305",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:36:59",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4265002",
+      "11913919",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:36:59"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548143",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192305",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "809270.0",
+      "809270.0",
+      "2026-12-16 11:36:59",
+      "G",
+      ""
+     ],
+     [
+      "16192306",
+      "11913919",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "285000.0",
+      "285000.0",
+      "2026-12-16 11:36:59",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539914.0",
+      "99",
+      "2026-12-16 11:36:59",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ],
+     [
+      "93",
+      "2026101517",
+      "223539915.0",
+      "-1",
+      "2026-12-16 11:37:09",
+      "CO532_TR_SINCRONIZA_SINIESTRO",
+      "ok"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [
+     [
+      "1658642",
+      "2026-12-16 11:37:09",
+      "2026101517",
+      "actualizar_siniestros",
+      "SAI",
+      "CO532",
+      "Error al actualizar el siniestro desde SAI",
+      "-4092",
+      "ORA-04092: cannot COMMIT in a trigger"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717405",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "11913919",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "809270",
+      "809270",
+      "0",
+      "285000",
+      "285000",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:09",
+      "6811",
+      "40",
+      "11233",
+      "06",
+      "02",
+      "0",
+      "***",
+      "***",
+      "16842445",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717405",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:59",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717405",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:36:59",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352442",
+      "1717405",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:36:59",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412898",
+      "1352442",
+      "1",
+      "11913919",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:36:59",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "F1",
+  "caso": "F1",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "60",
+      "7884000.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "",
+      "01",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026101517",
+      "01",
+      "13002",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "15768000.0",
+      "7884000.0",
+      "0.0",
+      "01",
+      "00",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2238266",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:37:43",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "11821175",
+      "2026-10-30 00:00:00",
+      "2238266",
+      "01",
+      "15768000.0",
+      "7884000.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "7433796.0",
+      "7433796.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "450204.0",
+      "450204.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "7433796.0",
+      "0.0",
+      "2026-12-16 11:37:43",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "RE02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "450204.0",
+      "0.0",
+      "2026-12-16 11:37:43",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "7433796.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "1"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "450204.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "1"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "7433796.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "1"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "450204.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "13002",
+      "00",
+      "12"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "13002",
+      "00",
+      "12"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "13002",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "13002",
+      "11821175",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "3716898.0",
+      "3716898.0",
+      "2026-12-16 11:37:43",
+      "G",
+      ""
+     ],
+     [
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "225102.0",
+      "225102.0",
+      "2026-12-16 11:37:43",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606507",
+      "2026101517",
+      "11821175",
+      "12",
+      "13002",
+      "2026-10-30 00:00:00",
+      "3",
+      "3942000.0",
+      "0.0",
+      "11826000.0",
+      "0.0",
+      "0.0",
+      "01",
+      "01",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:44",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:44",
+      "0"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309802",
+      "606507",
+      "",
+      "11826000.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:44",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:44",
+      "",
+      "I"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5011",
+      "SAR",
+      "2026-12-16 11:37:43",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "11826000.0",
+      "0.0",
+      "R",
+      "890904169",
+      "",
+      "",
+      "2026-12-16 11:37:43",
+      "2026-12-16 11:37:44",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5011",
+      "SAR",
+      "2026-12-16 11:37:44",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "0.0",
+      "11826000.0",
+      "R",
+      "890904169",
+      "",
+      "",
+      "2026-12-16 11:37:43",
+      "2026-12-16 11:37:44",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "13002",
+      "00",
+      "12",
+      "100",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "7884000.0",
+      "0.0",
+      "2026-12-16 11:37:43",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "A"
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "7884000.0",
+      "0.0",
+      "2026-12-16 11:37:43",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "A"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584311",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584312",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584314",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584319",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584313",
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584324",
+      "RE02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584329",
+      "11821175",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584330",
+      "11821175",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584331",
+      "11821175",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584332",
+      "11821175",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "445584316",
+      "11821175",
+      "04",
+      "122026",
+      "2026101517",
+      "",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "445584317",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584318",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584320",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4265003",
+      "11821175",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:37:43"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548144",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "7433796.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "D"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "450204.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192307",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "3716898.0",
+      "3716898.0",
+      "2026-12-16 11:37:43",
+      "G",
+      ""
+     ],
+     [
+      "16192308",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "225102.0",
+      "225102.0",
+      "2026-12-16 11:37:43",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539916.0",
+      "99",
+      "2026-12-16 11:37:43",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717406",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "11821175",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "3716898",
+      "3716898",
+      "0",
+      "225102",
+      "225102",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "",
+      "",
+      "0513",
+      "40",
+      "13002",
+      "01",
+      "00",
+      "0",
+      "***",
+      "***",
+      "5311421",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "S"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717406",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717406",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717406",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352443",
+      "1717406",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412899",
+      "1352443",
+      "1",
+      "11821175",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:37:43",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:37:43",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ },
+ {
+  "cadena": "F1",
+  "caso": "F2",
+  "cambios": {
+   "DDAS_VGNTES_ARRNDMNTOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "60",
+      "7884000.0",
+      "",
+      "N",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:51",
+      "",
+      "04",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026101517",
+      "01",
+      "13002",
+      "00",
+      "12",
+      "2026-12-16 00:00:00",
+      "2026-10-30 00:00:00",
+      "15768000.0",
+      "7884000.0",
+      "0.0",
+      "06",
+      "02",
+      "0.0",
+      "2026-12-16 00:00:00",
+      "0.0",
+      "2238266",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "",
+      "",
+      "C",
+      "",
+      "",
+      "1",
+      "2026-12-16 11:37:43",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "01",
+      "12",
+      "11821175",
+      "2026-10-30 00:00:00",
+      "2238266",
+      "01",
+      "15768000.0",
+      "7884000.0",
+      "0.0",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "7433796.0",
+      "7433796.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "450204.0",
+      "450204.0",
+      "2026-12-16 00:00:00",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "7433796.0",
+      "0.0",
+      "2026-12-16 11:37:43",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "",
+      ""
+     ],
+     [
+      "RE02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "450204.0",
+      "0.0",
+      "2026-12-16 11:37:43",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "0.0",
+      "7433796.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "1"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "0.0",
+      "450204.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "1"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "7433796.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "1"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "450204.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "1"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "13002",
+      "00",
+      "12"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "C",
+      "***",
+      "***",
+      "13002",
+      "00",
+      "12"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "I",
+      "***",
+      "***",
+      "13002",
+      "00",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SLCTDES_ENVIAR_AREAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SNSTROS_NUEVOS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026-12-22 00:00:00",
+      "13002",
+      "11821175",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12",
+      "01",
+      "S",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "3716898.0",
+      "3716898.0",
+      "2026-12-16 11:37:43",
+      "G",
+      ""
+     ],
+     [
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "225102.0",
+      "225102.0",
+      "2026-12-16 11:37:43",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "606507",
+      "2026101517",
+      "11821175",
+      "12",
+      "13002",
+      "2026-10-30 00:00:00",
+      "3",
+      "3942000.0",
+      "0.0",
+      "11826000.0",
+      "0.0",
+      "11826000.0",
+      "06",
+      "07",
+      "Nuevo Siniestro",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:44",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:44",
+      "3"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DTLLE_MVNTOS_RSRVA": {
+    "nuevas_o_modificadas": [
+     [
+      "2309802",
+      "606507",
+      "",
+      "11826000.0",
+      "",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:44",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:44",
+      "",
+      "I"
+     ],
+     [
+      "2309803",
+      "606507",
+      "",
+      "0.0",
+      "11826000.0",
+      "",
+      "2026-12-16 11:37:51",
+      "",
+      "2026-12-16 11:37:51",
+      "",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "INTRFAZ_CNTBLE": {
+    "nuevas_o_modificadas": [
+     [
+      "3",
+      "5011",
+      "SAR",
+      "2026-12-16 11:37:43",
+      "511105005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "11826000.0",
+      "11826000.0",
+      "R",
+      "890904169",
+      "",
+      "",
+      "2026-12-16 11:37:43",
+      "2026-12-16 11:37:44",
+      "",
+      "NT"
+     ],
+     [
+      "3",
+      "5011",
+      "SAR",
+      "2026-12-16 11:37:44",
+      "265405005",
+      "2026101517",
+      "12",
+      "N",
+      "2",
+      "0",
+      "N",
+      "N ",
+      "0",
+      "11826000.0",
+      "11826000.0",
+      "R",
+      "890904169",
+      "",
+      "",
+      "2026-12-16 11:37:43",
+      "2026-12-16 11:37:44",
+      "",
+      "NT"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "NMRCION_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "2026101517",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ],
+    "borradas_o_previas": [
+     [
+      "2026101516",
+      "12",
+      "52969591",
+      "2026-10-07 12:15:25"
+     ]
+    ]
+   },
+   "LMTES_IND_RSGOS": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "13002",
+      "00",
+      "12",
+      "100",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "26357286",
+      "11821175",
+      "2026-10-30 00:00:00",
+      "01",
+      "00",
+      "ADMSISA",
+      "2026-12-16 11:37:51"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "ESTDOS_DDAS_VGNTES": {
+    "nuevas_o_modificadas": [
+     [
+      "8461543",
+      "11821175",
+      "2026-10-30 00:00:00",
+      "01",
+      "ADMSISA",
+      "2026-12-16 11:37:51"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "HSTRCO_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "7884000.0",
+      "0.0",
+      "2026-12-16 11:37:43",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "A"
+     ],
+     [
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "7884000.0",
+      "0.0",
+      "2026-12-16 11:37:43",
+      "02",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "A"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DDAS_PLZAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_AVSOS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584311",
+      "2026101517",
+      "12",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_AMPROS_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584312",
+      "2026101517",
+      "01",
+      "12",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_SNSTROS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584314",
+      "01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584319",
+      "02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584313",
+      "RE01",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584324",
+      "RE02",
+      "2026101517",
+      "01",
+      "12",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_DDAS": {
+    "nuevas_o_modificadas": [
+     [
+      "445584329",
+      "11821175",
+      "12",
+      "01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584330",
+      "11821175",
+      "12",
+      "02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584331",
+      "11821175",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584332",
+      "11821175",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_DDAS_ARRNDTRIOS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES": {
+    "nuevas_o_modificadas": [
+     [
+      "445584316",
+      "11821175",
+      "04",
+      "122026",
+      "2026101517",
+      "",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_LQDCNES_DTLLE": {
+    "nuevas_o_modificadas": [
+     [
+      "445584317",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "MIG_VLRES_LQDCION": {
+    "nuevas_o_modificadas": [
+     [
+      "445584318",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ],
+     [
+      "445584320",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "",
+      "2026-12-16 11:37:43",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "AMNTOS_SNSTROS_BK": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "4265003",
+      "11821175",
+      "04",
+      "122026",
+      "2026-12-22 00:00:00",
+      "ADMSISA",
+      "2026-12-16 11:37:43"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "7548144",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "2026-10-30 00:00:00",
+      "2026-12-29 00:00:00",
+      "60",
+      "01",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "2026-10-30 00:00:00",
+      "2026101517",
+      "12"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "LQDCNES_DTLLE_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "VLRES_DDAS_IMG": {
+    "nuevas_o_modificadas": [
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE01",
+      "2026101517",
+      "01",
+      "0.0",
+      "7433796.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "D"
+     ],
+     [
+      "11821175",
+      "2026-10-30 00:00:00",
+      "12",
+      "RE02",
+      "2026101517",
+      "01",
+      "0.0",
+      "450204.0",
+      "0.0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "G",
+      "0",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "D"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_BK": {
+    "nuevas_o_modificadas": [
+     [
+      "16192307",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "01",
+      "QA_EXITO_CTRL",
+      "3716898.0",
+      "3716898.0",
+      "2026-12-16 11:37:43",
+      "G",
+      ""
+     ],
+     [
+      "16192308",
+      "11821175",
+      "04",
+      "122026",
+      "1",
+      "12",
+      "01",
+      "02",
+      "QA_EXITO_CTRL",
+      "225102.0",
+      "225102.0",
+      "2026-12-16 11:37:43",
+      "G",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "VLRES_LQDCION_IMG": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "DIRECCIONES_HIS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "INCONSISTENCIAS_DEUDAS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "SSPNSNES_SNSTROS": {
+    "nuevas_o_modificadas": [],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_DIST": {
+    "nuevas_o_modificadas": [
+     [
+      "-1",
+      "2026101517",
+      "223539916.0",
+      "99",
+      "2026-12-16 11:37:43",
+      "DATOS ALISTAMIENTO",
+      "No se encuentra informacion de alistamiento ni de ubicacion, ORA-01403: no data found"
+     ],
+     [
+      "93",
+      "2026101517",
+      "223539917.0",
+      "-1",
+      "2026-12-16 11:37:51",
+      "CO532_TR_SINCRONIZA_SINIESTRO",
+      "ok"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CO532_AUD_INTEGR_SINIESTRO_SAI": {
+    "nuevas_o_modificadas": [
+     [
+      "1658643",
+      "2026-12-16 11:37:51",
+      "2026101517",
+      "actualizar_siniestros",
+      "SAI",
+      "CO532",
+      "Error al actualizar el siniestro desde SAI",
+      "-4092",
+      "ORA-04092: cannot COMMIT in a trigger"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDAS_CLIENTES": {
+    "nuevas_o_modificadas": [
+     [
+      "1717406",
+      "01",
+      "1",
+      "2",
+      "12",
+      "3",
+      "11821175",
+      "2026101517",
+      "***",
+      "***",
+      "2026-10-30 00:00:00",
+      "",
+      "2026-10-30 00:00:00",
+      "0",
+      "",
+      "",
+      "0",
+      "3716898",
+      "3716898",
+      "0",
+      "225102",
+      "225102",
+      "",
+      "",
+      "0",
+      "0",
+      "0",
+      "0",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:51",
+      "0513",
+      "40",
+      "13002",
+      "06",
+      "02",
+      "0",
+      "***",
+      "***",
+      "5311421",
+      "B",
+      "AMPARO BASICO",
+      "",
+      "",
+      "N"
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "DEUDORES": {
+    "nuevas_o_modificadas": [
+     [
+      "1",
+      "1717406",
+      "14",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717406",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "",
+      ""
+     ],
+     [
+      "1",
+      "1717406",
+      "15",
+      "***",
+      "***",
+      "ADMSISA",
+      "2026-12-16 11:37:43",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "OBLIGACIONES_ALISTAMIENTO": {
+    "nuevas_o_modificadas": [
+     [
+      "1352443",
+      "1717406",
+      "QA_EXITO_CTRL",
+      "2026-12-16 11:37:43",
+      "",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   },
+   "CARPETA_UBICACION": {
+    "nuevas_o_modificadas": [
+     [
+      "1412899",
+      "1352443",
+      "1",
+      "11821175",
+      "D",
+      "",
+      "",
+      "2026-12-16 11:37:43",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "P",
+      "2026-12-16 11:37:43",
+      "QA_EXITO_CTRL",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "N",
+      ""
+     ]
+    ],
+    "borradas_o_previas": []
+   }
+  }
+ }
+]

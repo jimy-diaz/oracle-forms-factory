@@ -1,0 +1,194 @@
+{
+ "forma": "IDVLCIONCNTRTOS",
+ "tablas": {
+  "AMPROS_SNSTROS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "ARRNDTRIOS": {
+   "operaciones": {
+    "SELECT": 3
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "AVSOS_SNSTROS": {
+   "operaciones": {},
+   "escriben": [],
+   "leen": [],
+   "bloques": [
+    "SNA"
+   ],
+   "record_groups": []
+  },
+  "CG_REF_CODES": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CGDV$CHK_CHAR_REF_CODES"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "CNTRTOS_DVLVER": {
+   "operaciones": {
+    "DELETE": 1
+   },
+   "escriben": [
+    "PRE-DELETE (SNA)"
+   ],
+   "leen": [],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DDAS_VGNTES_ARRNDMNTOS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "CONSULTAR_DEVUELTO"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DIRECCIONES": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "DVLCION_CNTRTOS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)",
+    "WHEN-VALIDATE-ITEM (CND.CND_CDGO_DVLCION)"
+   ],
+   "bloques": [],
+   "record_groups": [
+    "CGFK$CND_CND_CDGO_DVLCION"
+   ]
+  },
+  "PLZAS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)",
+    "TRAER_NOMBRE_POLIZA"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBOS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_RCBO_VLOR": {
+   "operaciones": {
+    "SELECT": 4
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "RSGOS_VGNTES_VLRES": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SLCTDES_ESTDIOS": {
+   "operaciones": {
+    "SELECT": 2
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "SSPNSNES_SNSTROS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "F_SSPNDDOS"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "USRIOS": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "POST-QUERY (SNA)"
+   ],
+   "bloques": [],
+   "record_groups": []
+  },
+  "V_ABRESTDCUENTASTT": {
+   "operaciones": {
+    "SELECT": 1
+   },
+   "escriben": [],
+   "leen": [
+    "GRABAR"
+   ],
+   "bloques": [],
+   "record_groups": []
+  }
+ }
+}
